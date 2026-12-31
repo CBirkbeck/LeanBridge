@@ -5,8 +5,8 @@ import LeanBridge.ForMathlib.Tactic.QExpansion.Compute
 
 This file demonstrates the two user-facing tools from `Compute.lean`:
 
-* `#qexp` — a query command that *prints* q-expansion coefficients of an `E₄/E₆` polynomial
-  (like `#eval`, no proof obligation). A polynomial is given as `[(a, b, c), …] : List (ℕ × ℕ × ℚ)`,
+* `#qexp` — a query command that *prints* q-expansion coefficients of an `E₄/E₆` polynomial (like
+  `#eval`, no proof obligation). A polynomial is given as `[(a, b, c), …] : List (ℕ × ℕ × ℚ)`,
   meaning `Σ c · E₄^a · E₆^b`.
 * `qexp_coeff` — a tactic that *proves* `(coeff n) (qExpansion 1 (f : ℍ → ℂ)) = v` for a form `f`
   defined as a sum of `(c : ℂ) • mkMonomForm a b k _`. It auto-derives the `evalEisPS` bridge and

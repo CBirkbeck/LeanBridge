@@ -7,8 +7,8 @@ Let `K` be a finite extension of `ℚ_p`. The absolute Galois group `Gal(K̄/K)`
 finitely generated (Tau Ceti, after NSW (7.4.1)), and a continuous homomorphism from it to a finite
 Hausdorff (that is, discrete) group `G` is determined by its values on a finite topological
 generating set, so there are only finitely many such homomorphisms. For `K = ℚ_p` this is the
-finiteness of the set `Hom(Γ_{ℚ_p}, G)` on which the LMFDB knowl `nf.inertial_height_function`
-takes its auxiliary local heights `H_p` at the primes `p ∣ #G`, the arguments `H` of
+finiteness of the set `Hom(Γ_{ℚ_p}, G)` on which the LMFDB knowl `nf.inertial_height_function` takes
+its auxiliary local heights `H_p` at the primes `p ∣ #G`, the arguments `H` of
 `NumberField.WeightFunction.inertialHeight`.
 
 The same theorem gives the classical finiteness of the extensions of `K` of a given degree `n`
@@ -25,9 +25,9 @@ intermediate field of the Galois extension `K̄/K` is the fixed field of its fix
   homomorphisms `Gal(K̄/K) → G`.
 * `IsNonarchimedeanLocalField.finite_setOfPred_finrank_eq`: a finite extension `K` of `ℚ_p` has
   finitely many extensions of degree `n ≠ 0` inside `K̄`.
-* `Padic.finite_continuousMonoidHom_absoluteGaloisGroup` (LMFDB `nf.inertial_height_function`):
-  the set `Hom(Γ_{ℚ_p}, G)` of continuous homomorphisms `Gal(ℚ̄_p/ℚ_p) → G` is finite for every
-  finite Hausdorff group `G`.
+* `Padic.finite_continuousMonoidHom_absoluteGaloisGroup` (LMFDB `nf.inertial_height_function`): the
+  set `Hom(Γ_{ℚ_p}, G)` of continuous homomorphisms `Gal(ℚ̄_p/ℚ_p) → G` is finite for every finite
+  Hausdorff group `G`.
 
 ## References
 

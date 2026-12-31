@@ -5,25 +5,25 @@ import TauCeti.NumberTheory.LocalField.UnitFiltration.RamificationGroup
 # The degree of the Galois closure from the slope content
 
 Let `L / K` be a finite Galois extension of nonarchimedean local fields of residue characteristic
-`p`, with group `G`, ramification index `e`, residue degree `f`, lower ramification groups `G_i`
-and upper ramification groups `G^v`. The LMFDB (`lf.slope_content`) writes `G^{(s)} = G^{s - 1}`
-and `G^{(s+)} = ⋃_{ε > 0} G^{(s + ε)}`. We show `G^{(0)} = G`, `G^{(1)} = G_0` and
-`G^{(1+)} = G_1`, so that `G^{(1)} / G^{(1+)} = G_0 / G_1` is cyclic of order the tame degree `t`
-(prime to `p`). Since there are `v_p(e)` wild Artin slopes, `[L : K] = e f = t u p ^ k` for the
-Artin slope content `[s_1, …, s_k]_t^u`; applied to the Galois closure of a finite separable
-extension this is the LMFDB's `[L^gal : K] = t u p ^ k`.
+`p`, with group `G`, ramification index `e`, residue degree `f`, lower ramification groups `G_i` and
+upper ramification groups `G^v`. The LMFDB (`lf.slope_content`) writes `G^{(s)} = G^{s - 1}` and
+`G^{(s+)} = ⋃_{ε > 0} G^{(s + ε)}`. We show `G^{(0)} = G`, `G^{(1)} = G_0` and `G^{(1+)} = G_1`, so
+that `G^{(1)} / G^{(1+)} = G_0 / G_1` is cyclic of order the tame degree `t` (prime to `p`). Since
+there are `v_p(e)` wild Artin slopes, `[L : K] = e f = t u p ^ k` for the Artin slope content
+`[s_1, …, s_k]_t^u`; applied to the Galois closure of a finite separable extension this is the
+LMFDB's `[L^gal : K] = t u p ^ k`.
 
 ## Main theorems
 
 * `IsNonarchimedeanLocalField.finrank_galoisClosure_eq` (LMFDB `lf.slope_content`):
   `[L^gal : K] = t u p ^ k`.
 * `IsNonarchimedeanLocalField.upperRamificationGroup_neg_one` and
-  `IsNonarchimedeanLocalField.upperRamificationGroup_zero` (LMFDB `lf.slope_content`):
-  `G^{(0)} = G` and `G^{(1)} = G_0`, the inertia group.
+  `IsNonarchimedeanLocalField.upperRamificationGroup_zero` (LMFDB `lf.slope_content`): `G^{(0)} = G`
+  and `G^{(1)} = G_0`, the inertia group.
 * `IsNonarchimedeanLocalField.iUnion_upperRamificationGroup_pos` (LMFDB `lf.slope_content`):
   `G^{(1+)} = ⋃_{ε > 0} G^ε = G_1`.
-* `IsNonarchimedeanLocalField.relIndex_lowerRamificationGroup_one_zero` (LMFDB
-  `lf.slope_content`): `[G^{(1)} : G^{(1+)}] = [G_0 : G_1] = t`.
+* `IsNonarchimedeanLocalField.relIndex_lowerRamificationGroup_one_zero` (LMFDB `lf.slope_content`):
+  `[G^{(1)} : G^{(1+)}] = [G_0 : G_1] = t`.
 * `IsNonarchimedeanLocalField.isCyclic_quotient_lowerRamificationGroup_one` (LMFDB
   `lf.slope_content`): `G^{(1)} / G^{(1+)} = G_0 / G_1` is cyclic.
 -/
@@ -66,8 +66,8 @@ lemma upperRamificationGroup_neg_one : upperRamificationGroup K L ⟨-1, Set.sel
 
 /-- **`G^{(1)}` is the inertia group** (LMFDB `lf.slope_content`): the upper ramification group
 `G^0` is the lower ramification group `G_0`, the inertia group (Tau Ceti's
-`TauCeti.LocalFieldsRamification.lowerRamificationGroup_zero`), which is the kernel of the action
-on the residue field (Tau Ceti's `TauCeti.ker_residueField_toAlgAut`). -/
+`TauCeti.LocalFieldsRamification.lowerRamificationGroup_zero`), which is the kernel of the action on
+the residue field (Tau Ceti's `TauCeti.ker_residueField_toAlgAut`). -/
 lemma upperRamificationGroup_zero :
     upperRamificationGroup K L ⟨0, by norm_num⟩ = lowerRamificationGroup K L 0 := by
   rw [upperRamificationGroup_of_coe_le_zero K L le_rfl, lowerRamificationGroupReal_def]

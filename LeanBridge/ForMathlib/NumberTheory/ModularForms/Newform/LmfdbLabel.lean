@@ -12,11 +12,11 @@ The LMFDB labels a newform orbit `[f]` (LMFDB `cmf.galois_orbit`, LeanBridge's
 `character.dirichlet.galois_orbit_label`) and `x` is the letter label of `[f]` in its space of
 newforms `S_k^new(N, [χ])` (LMFDB `cmf.hecke_galois_orbit`,
 `HeckeRing.GL2.NewformOrbit.letterLabel`). The letter `a` is the letter code of the orbit index of
-`χ` minus one (LMFDB `character.dirichlet.galois_orbit_index`, `DirichletCharacter.orbitIndex`).
-The orbit index lists the Galois orbits by the order of their characters first and then by their
-traces. Tau Ceti's label prefix `N.k.a` (`HeckeRing.GL2.Newform.labelPrefix`) lists the orbits of
-the nontrivial characters by their traces alone, so its letter can be another one, and it is not
-used here.
+`χ` minus one (LMFDB `character.dirichlet.galois_orbit_index`, `DirichletCharacter.orbitIndex`). The
+orbit index lists the Galois orbits by the order of their characters first and then by their traces.
+Tau Ceti's label prefix `N.k.a` (`HeckeRing.GL2.Newform.labelPrefix`) lists the orbits of the
+nontrivial characters by their traces alone, so its letter can be another one, and it is not used
+here.
 
 Each embedding `ι` of the coefficient field of `f` into `ℂ` gives a complex newform `ι(f)` in the
 orbit (LMFDB `cmf.embedding`, `HeckeRing.GL2.Newform.IsEmbedding`), and every newform of the orbit
@@ -39,25 +39,25 @@ and `x` are the letter codes of the indices recorded here, and the letter code i
 * `HeckeRing.GL2.NewformOrbit.Label`, `HeckeRing.GL2.NewformOrbit.lmfdbLabel` (LMFDB `cmf.label`):
   the label `N.k.a.x` of a newform orbit, and `HeckeRing.GL2.NewformOrbit.Label.toLmfdbString`, the
   label written with letters and dots.
-* `HeckeRing.GL2.Newform.lmfdbEmbeddingKey`: the sequence `(ι(a₁), ι(a₂), …)` of a newform
-  `ι(f)`, by real and imaginary parts, in the lexicographic order.
-* `HeckeRing.GL2.Newform.lmfdbEmbeddingIndex` (LMFDB `cmf.label`, `cmf.embedding_label`): the
-  index `i` of a newform among the newforms of its orbit with its nebentypus.
+* `HeckeRing.GL2.Newform.lmfdbEmbeddingKey`: the sequence `(ι(a₁), ι(a₂), …)` of a newform `ι(f)`,
+  by real and imaginary parts, in the lexicographic order.
+* `HeckeRing.GL2.Newform.lmfdbEmbeddingIndex` (LMFDB `cmf.label`, `cmf.embedding_label`): the index
+  `i` of a newform among the newforms of its orbit with its nebentypus.
 * `HeckeRing.GL2.NewformOrbit.EmbeddedLabel`, `HeckeRing.GL2.Newform.lmfdbLabel` (LMFDB
   `cmf.label`): the label `N.k.a.x.n.i` of a complex newform, and
   `HeckeRing.GL2.NewformOrbit.EmbeddedLabel.toLmfdbString`, the label written with dots.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.galoisOrbitLabel_dirichletLift`: the letter `a` of the label is that of
-  the label of the Galois orbit of the nebentypus.
+* `HeckeRing.GL2.Newform.galoisOrbitLabel_dirichletLift`: the letter `a` of the label is that of the
+  label of the Galois orbit of the nebentypus.
 * `HeckeRing.GL2.NewformOrbit.characterOrbitIndex_eq_charOrbit_lmfdbLabel_add_one`: the character
   key of the LMFDB's sort order is one more than the index `a` of the label.
 * `HeckeRing.GL2.NewformOrbit.lmfdbLabel_injective`,
-  `HeckeRing.GL2.AllNewformOrbits.injective_lmfdbLabel`: the label `N.k.a.x` determines the
-  newform orbit, in a given level and weight and among all of them.
-* `HeckeRing.GL2.Newform.IsGaloisConjugate.relativeDimension_eq`: Galois conjugate newforms have
-  the same relative dimension.
+  `HeckeRing.GL2.AllNewformOrbits.injective_lmfdbLabel`: the label `N.k.a.x` determines the newform
+  orbit, in a given level and weight and among all of them.
+* `HeckeRing.GL2.Newform.IsGaloisConjugate.relativeDimension_eq`: Galois conjugate newforms have the
+  same relative dimension.
 * `HeckeRing.GL2.Newform.image_lmfdbEmbeddingIndex`: the indices `i` of the newforms of an orbit
   with a given nebentypus are `1, …, d`, where `d` is the relative dimension.
 * `HeckeRing.GL2.Newform.lmfdbEmbeddingIndex_eq_iff`: the index `i` distinguishes the newforms of an
@@ -68,8 +68,8 @@ and `x` are the letter codes of the indices recorded here, and the letter code i
 
 ## References
 
-* A. J. Best, J. Bober, A. R. Booker, E. Costa, J. E. Cremona, M. Derickx, M. Lee, D. Lowry-Duda,
-  D. Roe, A. V. Sutherland, J. Voight, *Computing classical modular forms*, §9.
+* A. J. Best, J. Bober, A. R. Booker, E. Costa, J. E. Cremona, M. Derickx, M. Lee, D. Lowry-Duda, D.
+  Roe, A. V. Sutherland, J. Voight, *Computing classical modular forms*, §9.
 -/
 
 open UpperHalfPlane TauCeti DirichletCharacter
@@ -94,9 +94,9 @@ structure Label where
   /-- The position of the newform orbit in its space of newforms, written `x` by the LMFDB. -/
   orbitPosition : ℕ
 
-/-- The **label** `N.k.a.x.n.i` of a complex newform (LMFDB `cmf.label`, `cmf.embedding_label`):
-the label `N.k.a.x` of its orbit, followed by the Conrey index `n` of its nebentypus and its index
-`i` among the newforms of its orbit with its nebentypus. -/
+/-- The **label** `N.k.a.x.n.i` of a complex newform (LMFDB `cmf.label`, `cmf.embedding_label`): the
+label `N.k.a.x` of its orbit, followed by the Conrey index `n` of its nebentypus and its index `i`
+among the newforms of its orbit with its nebentypus. -/
 @[ext]
 structure EmbeddedLabel extends Label where
   /-- The Conrey index `n` of the nebentypus, with Conrey label `N.n`. -/
@@ -190,9 +190,9 @@ lemma galoisOrbitLabel_dirichletLift : g.dirichletLift.galoisOrbitLabel = toStri
     letterCode g.newformOrbit.lmfdbLabel.charOrbit :=
   rfl
 
-/-- **Galois conjugate newforms have the same relative dimension** (LMFDB
-`cmf.relative_dimension`): an automorphism `σ` of `ℂ` with `g = σ(f)` maps the Galois conjugates of
-`f` with the nebentypus of `f` onto those of `g` with the nebentypus of `g`. -/
+/-- **Galois conjugate newforms have the same relative dimension** (LMFDB `cmf.relative_dimension`):
+an automorphism `σ` of `ℂ` with `g = σ(f)` maps the Galois conjugates of `f` with the nebentypus of
+`f` onto those of `g` with the nebentypus of `g`. -/
 lemma IsGaloisConjugate.relativeDimension_eq (hfg : f.IsGaloisConjugate g) :
     f.relativeDimension = g.relativeDimension := by
   rcases hfg with ⟨σ, hσ⟩

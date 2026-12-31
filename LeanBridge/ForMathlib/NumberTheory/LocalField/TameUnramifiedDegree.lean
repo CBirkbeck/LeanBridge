@@ -15,8 +15,8 @@ subextension `L^un = unramifiedExtension K L f`, where `f = inertiaDegree K L`. 
   `e = [L : L^un]`.
 * `IsNonarchimedeanLocalField.galoisTameDegree` (LMFDB `lf.tame_degree`): the tame degree of the
   Galois closure.
-* `IsNonarchimedeanLocalField.galoisUnramifiedDegree` (LMFDB `lf.unramified_degree`): the
-  unramified degree of the Galois closure.
+* `IsNonarchimedeanLocalField.galoisUnramifiedDegree` (LMFDB `lf.unramified_degree`): the unramified
+  degree of the Galois closure.
 
 The unramified degree `[L^un : K]` itself (LMFDB `lf.unramified_degree`) is Tau Ceti's
 `TauCeti.inertiaDegree K L`, by `TauCeti.finrank_unramifiedExtension_inertiaDegree`.
@@ -70,8 +70,8 @@ noncomputable def galoisTameDegree : ℕ :=
     finiteIntermediateField_isNonarchimedeanLocalField K _ _
   tameDegree K (Algebra.galoisClosure K E)
 
-/-- The **Galois unramified degree** (LMFDB `lf.unramified_degree`) of a finite extension `E / K`
-of a nonarchimedean local field: the unramified degree, i.e. residue degree, of its Galois closure
+/-- The **Galois unramified degree** (LMFDB `lf.unramified_degree`) of a finite extension `E / K` of
+a nonarchimedean local field: the unramified degree, i.e. residue degree, of its Galois closure
 `Algebra.galoisClosure K E`, equipped with Tau Ceti's spectral-norm local-field structure. -/
 noncomputable def galoisUnramifiedDegree : ℕ :=
   letI : ValuativeRel (Algebra.galoisClosure K E) := finiteIntermediateFieldValuativeRel K _ _

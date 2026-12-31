@@ -22,9 +22,9 @@ quadratic extension `K / ℚ`, Mathlib's `Algebra.IsQuadraticExtension`). The ri
 is Euclidean for the absolute value of the norm as soon as every `x ∈ K` has an algebraic integer
 `q` with `|N(x - q)| < 1`: divide `a` by `b` with quotient `q` for `x = a / b`. For `d = 1, 2`, take
 `q = m + n θ` with `m` and `n` the nearest integers to `u` and `v`, so that
-`N(x - q) ≤ 1/4 + d/4 < 1`. For `d = 3, 7, 11`, take `q = m + n ω` with `ω = (1 + θ) / 2`, a root
-of `X² - X + (d + 1)/4`, `n` the nearest integer to `2 v` and `m` the nearest integer to
-`u - n / 2`, so that `N(x - q) ≤ 1/4 + d/16 < 1`. The rings of integers need not be computed.
+`N(x - q) ≤ 1/4 + d/4 < 1`. For `d = 3, 7, 11`, take `q = m + n ω` with `ω = (1 + θ) / 2`, a root of
+`X² - X + (d + 1)/4`, `n` the nearest integer to `2 v` and `m` the nearest integer to `u - n / 2`,
+so that `N(x - q) ≤ 1/4 + d/16 < 1`. The rings of integers need not be computed.
 
 ## Main results
 
@@ -63,8 +63,8 @@ lemma isIntegral_half_of_sq_eq_neg (hθ : θ ^ 2 = -d) {k : ℕ} (hk : 4 * k = d
 variable [NumberField K]
 
 /-- **A number field containing a square root of `-d`, `d > 0`, is totally complex** (LMFDB
-`dq.mf.bianchi.source`): every complex embedding sends the square root to a non-real complex
-number, so it is not real. So the fields `ℚ(√-d)` are imaginary quadratic. -/
+`dq.mf.bianchi.source`): every complex embedding sends the square root to a non-real complex number,
+so it is not real. So the fields `ℚ(√-d)` are imaginary quadratic. -/
 lemma isTotallyComplex_of_sq_eq_neg (hd : 0 < d) (hθ : θ ^ 2 = -d) : IsTotallyComplex K := by
   refine ⟨fun v ↦ InfinitePlace.not_isReal_iff_isComplex.mp fun hv ↦ ?_⟩
   have hθ' : v.embedding θ ^ 2 = -(d : ℂ) := by rw [← map_pow, hθ, map_neg, map_natCast]
@@ -77,8 +77,8 @@ lemma isTotallyComplex_of_sq_eq_neg (hd : 0 < d) (hθ : θ ^ 2 = -d) : IsTotally
 
 /-- **The norm-Euclidean criterion**: if every element `x` of a number field `K` is at distance less
 than `1` from the ring of integers for the norm, `|N(x - q)| < 1` for some algebraic integer `q`,
-then the ring of integers is Euclidean (LMFDB `ring.euclidean_domain`) for the absolute value of
-the norm: `a = b q + r` with `|N(r)| = |N(b)| |N(a / b - q)| < |N(b)|`. -/
+then the ring of integers is Euclidean (LMFDB `ring.euclidean_domain`) for the absolute value of the
+norm: `a = b q + r` with `|N(r)| = |N(b)| |N(a / b - q)| < |N(b)|`. -/
 lemma isNatEuclidean_of_forall_exists_abs_norm_sub_lt_one
     (h : ∀ x : K, ∃ q : 𝓞 K, |Algebra.norm ℚ (x - q)| < 1) : IsNatEuclidean (𝓞 K) := by
   refine ⟨fun r ↦ (Algebra.norm ℤ r).natAbs, fun a b hb ↦ ?_⟩
@@ -206,12 +206,12 @@ lemma exists_abs_norm_sub_lt_one_of_lt_twelve (hK : finrank ℚ K = 2) (hθ : θ
     abs_nonneg (u - round (2 * v) / 2 - round (u - round (2 * v) / 2)),
     abs_nonneg (v - round (2 * v) / 2)]
 
-/-- **The rings of integers of `ℚ(√-1)`, `ℚ(√-2)`, `ℚ(√-3)`, `ℚ(√-7)` and `ℚ(√-11)` are
-Euclidean** (LMFDB `dq.mf.bianchi.source`, `ring.euclidean_domain`): for a number field `K` of
-degree `2` containing a square root `θ` of `-d`, with `d` one of `1, 2, 3, 7, 11`, the ring of
-integers of `K` is Euclidean for the absolute value of the norm. For `d = 1, 2` the nearest point of
-`ℤ[θ]` is at norm distance at most `1/4 + d/4 < 1`, and for `d = 3, 7, 11` the nearest point of
-`ℤ[(1 + θ) / 2]` at norm distance at most `1/4 + d/16 < 1`. -/
+/-- **The rings of integers of `ℚ(√-1)`, `ℚ(√-2)`, `ℚ(√-3)`, `ℚ(√-7)` and `ℚ(√-11)` are Euclidean**
+(LMFDB `dq.mf.bianchi.source`, `ring.euclidean_domain`): for a number field `K` of degree `2`
+containing a square root `θ` of `-d`, with `d` one of `1, 2, 3, 7, 11`, the ring of integers of `K`
+is Euclidean for the absolute value of the norm. For `d = 1, 2` the nearest point of `ℤ[θ]` is at
+norm distance at most `1/4 + d/4 < 1`, and for `d = 3, 7, 11` the nearest point of `ℤ[(1 + θ) / 2]`
+at norm distance at most `1/4 + d/16 < 1`. -/
 lemma isNatEuclidean_ringOfIntegers_of_sq_eq_neg (hK : finrank ℚ K = 2) (hθ : θ ^ 2 = -d)
     (hd : d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 7 ∨ d = 11) : IsNatEuclidean (𝓞 K) := by
   refine isNatEuclidean_of_forall_exists_abs_norm_sub_lt_one fun x ↦ ?_

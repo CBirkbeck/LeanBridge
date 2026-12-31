@@ -15,12 +15,12 @@ fixed fields of the subgroups of `G`, two of them being isomorphic exactly when 
 conjugate (`IntermediateField.nonempty_algEquiv_fixedField_iff`). Perlis's theorem says that the
 fixed field of `H₂` is arithmetically equivalent to `K` (same Dedekind zeta function, LMFDB
 `nf.arithmetically_equivalent`) exactly when `H₂` is Gassmann equivalent to `H₁`:
-`|H₁ ∩ C| = |H₂ ∩ C|` for every conjugacy class `C` of `G`. So the number of fields
-arithmetically equivalent to `K`, other than `K` and up to isomorphism, is the number of conjugacy
-classes of subgroups of `G` Gassmann equivalent to `H₁`, other than that of `H₁`: a function of the
-permutation group `G`, independent of the chosen point since `G` is transitive. The count is
-defined group-theoretically, as the LMFDB computes it. Perlis's theorem, proved with the Chebotarev
-density theorem and no Artin formalism in `LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis`,
+`|H₁ ∩ C| = |H₂ ∩ C|` for every conjugacy class `C` of `G`. So the number of fields arithmetically
+equivalent to `K`, other than `K` and up to isomorphism, is the number of conjugacy classes of
+subgroups of `G` Gassmann equivalent to `H₁`, other than that of `H₁`: a function of the permutation
+group `G`, independent of the chosen point since `G` is transitive. The count is defined
+group-theoretically, as the LMFDB computes it. Perlis's theorem, proved with the Chebotarev density
+theorem and no Artin formalism in `LeanBridge.ForMathlib.NumberTheory.NumberField.Perlis`,
 identifies it with the number of fields (`NumberField.arithmeticallyEquivalentFieldCount_eq`).
 Gassmann equivalent subgroups of a finite group have the same order and the same index (Tau Ceti's
 `Subgroup.AlmostConjugate.natCard_eq` and `Subgroup.AlmostConjugate.index_eq`), so the
@@ -28,10 +28,10 @@ arithmetically equivalent fields have the same degree.
 
 ## Main definitions
 
-* `Subgroup.arithmeticallyEquivalentSiblings` (LMFDB `gg.arithmetically_equivalent`): the
-  conjugacy classes of subgroups Gassmann equivalent to `H`, other than that of `H`.
-* `MulAction.arithmeticallyEquivalentCount` (LMFDB `gg.arithmetically_equivalent`): their number
-  for the stabiliser of a point of a permutation group.
+* `Subgroup.arithmeticallyEquivalentSiblings` (LMFDB `gg.arithmetically_equivalent`): the conjugacy
+  classes of subgroups Gassmann equivalent to `H`, other than that of `H`.
+* `MulAction.arithmeticallyEquivalentCount` (LMFDB `gg.arithmetically_equivalent`): their number for
+  the stabiliser of a point of a permutation group.
 
 ## Main results
 
@@ -55,10 +55,10 @@ onto `C ∩ g H g⁻¹` for every conjugacy class `C`. -/
 lemma isGassmannEquivalent_conjAct_smul : (g • H).IsGassmannEquivalent H :=
   (almostConjugate_conj_smul (ConjAct.ofConjAct g) H).symm
 
-/-- The **arithmetically equivalent siblings** (LMFDB `gg.arithmetically_equivalent`) of a
-subgroup `H` of a group `G`: the conjugacy classes of subgroups `H₂` of `G`, other than that of
-`H`, that are Gassmann equivalent to `H`, i.e. `|H ∩ C| = |H₂ ∩ C|` for every conjugacy class `C`
-of `G`. Gassmann equivalence does not depend on the representative `H₂` of its class
+/-- The **arithmetically equivalent siblings** (LMFDB `gg.arithmetically_equivalent`) of a subgroup
+`H` of a group `G`: the conjugacy classes of subgroups `H₂` of `G`, other than that of `H`, that are
+Gassmann equivalent to `H`, i.e. `|H ∩ C| = |H₂ ∩ C|` for every conjugacy class `C` of `G`. Gassmann
+equivalence does not depend on the representative `H₂` of its class
 (`isGassmannEquivalent_conjAct_smul`). For `G` the Galois group of the Galois closure of a number
 field `F` and `H` the stabiliser of an embedding of `F`, they are the isomorphism classes of the
 number fields arithmetically equivalent to `F`, other than `F`, by Perlis's theorem
@@ -85,13 +85,13 @@ namespace MulAction
 variable (G : Type*) [Group G] {X : Type*} [MulAction G X] (x : X)
 
 /-- The **number of arithmetically equivalent siblings** (LMFDB `gg.arithmetically_equivalent`,
-`gg.arithmetically_equiv_input`) of a permutation group `G` of a set `X`, at a point `x`: the
-number of conjugacy classes of subgroups of `G` Gassmann equivalent to the stabiliser `H₁` of `x`,
-other than that of `H₁` (`Subgroup.arithmeticallyEquivalentSiblings`), and `0` if there are
-infinitely many. For a transitive group `G ≤ S_n` it does not depend on `x`
+`gg.arithmetically_equiv_input`) of a permutation group `G` of a set `X`, at a point `x`: the number
+of conjugacy classes of subgroups of `G` Gassmann equivalent to the stabiliser `H₁` of `x`, other
+than that of `H₁` (`Subgroup.arithmeticallyEquivalentSiblings`), and `0` if there are infinitely
+many. For a transitive group `G ≤ S_n` it does not depend on `x`
 (`arithmeticallyEquivalentCount_eq`); for the Galois group of the Galois closure of a number field
-`F` of degree `n` it is, by Perlis's theorem, the number of fields arithmetically equivalent to
-`F`, not including `F`, up to isomorphism (`NumberField.arithmeticallyEquivalentFieldCount_eq`). -/
+`F` of degree `n` it is, by Perlis's theorem, the number of fields arithmetically equivalent to `F`,
+not including `F`, up to isomorphism (`NumberField.arithmeticallyEquivalentFieldCount_eq`). -/
 noncomputable def arithmeticallyEquivalentCount : ℕ :=
   (stabilizer G x).arithmeticallyEquivalentSiblings.ncard
 
@@ -102,8 +102,8 @@ lemma arithmeticallyEquivalentCount_smul (g : G) :
   exact congrArg Set.ncard <|
     (stabilizer G x).arithmeticallyEquivalentSiblings_conjAct_smul (ConjAct.toConjAct g)
 
-/-- **For a transitive permutation group, the number of arithmetically equivalent siblings does
-not depend on the point**: it is a function of the permutation group. -/
+/-- **For a transitive permutation group, the number of arithmetically equivalent siblings does not
+depend on the point**: it is a function of the permutation group. -/
 lemma arithmeticallyEquivalentCount_eq [IsPretransitive G X] (y : X) :
     arithmeticallyEquivalentCount G x = arithmeticallyEquivalentCount G y := by
   rcases exists_smul_eq G x y with ⟨g, rfl⟩

@@ -42,8 +42,8 @@ either, as their genus does not change under extension of the base field; this i
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford Graduate Texts in Mathematics 6,
-  Oxford University Press, 2002, Proposition 7.4.24.
+* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford Graduate Texts in Mathematics 6, Oxford
+  University Press, 2002, Proposition 7.4.24.
 -/
 
 open Polynomial TauCeti LeanBridge

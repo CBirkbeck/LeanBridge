@@ -26,8 +26,8 @@ of `M₂(ℤ)`. In the second case fix an order `O`.
 * For a maximal order `O'`, a multiple `I` of the lattice `O' O` lies in `O`, and `J = α⁻¹ I`, for
   `α` as above, lies between `O` and `(C!)⁻¹ O`. The conjugate `α⁻¹ O' α` maps `J` into itself, so
   it lies in the left order `{x : x J ⊆ J}` of `J` (Tau Ceti's `Submodule.leftOrder`, an order), and
-  is equal to it, being maximal. As there are finitely many lattices between `O` and `(C!)⁻¹ O`,
-  the maximal orders fall into finitely many classes.
+  is equal to it, being maximal. As there are finitely many lattices between `O` and `(C!)⁻¹ O`, the
+  maximal orders fall into finitely many classes.
 
 ## Main definitions
 

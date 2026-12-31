@@ -9,14 +9,14 @@ schemes is finite and surjective. The LMFDB asks instead for a surjective homomo
 kernel, which is equivalent for a homomorphism of abelian varieties. Only one half of this
 equivalence is proved here: the kernel of an isogeny in Tau Ceti's sense is finite.
 
-Two abelian varieties are isogenous if there is an isogeny from one to the other. Being isogenous
-is reflexive and transitive, it only depends on the isomorphism classes of the two abelian
-varieties, and it is preserved by extension of the base field. Its symmetry, which makes it the
-equivalence relation whose classes are the isogeny classes of LMFDB `av.isogeny_class`, is proved
-over a field of characteristic zero, from the factorisation of multiplication by the degree `n` of
-an isogeny through it, in `LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass`.
-Over a field of characteristic `p > 0` it is proved there only for the isogenies of degree prime to
-`p`: for the others it needs the theorem of the cube, which is not formalised.
+Two abelian varieties are isogenous if there is an isogeny from one to the other. Being isogenous is
+reflexive and transitive, it only depends on the isomorphism classes of the two abelian varieties,
+and it is preserved by extension of the base field. Its symmetry, which makes it the equivalence
+relation whose classes are the isogeny classes of LMFDB `av.isogeny_class`, is proved over a field
+of characteristic zero, from the factorisation of multiplication by the degree `n` of an isogeny
+through it, in `LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.IsogenyClass`. Over a field
+of characteristic `p > 0` it is proved there only for the isogenies of degree prime to `p`: for the
+others it needs the theorem of the cube, which is not formalised.
 
 ## Main definitions
 
@@ -24,8 +24,8 @@ Over a field of characteristic `p > 0` it is proved there only for the isogenies
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isFinite_pullback_snd_zeroSection`: the
-  kernel of an isogeny is finite.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.isFinite_pullback_snd_zeroSection`: the kernel
+  of an isogeny is finite.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.refl` and
   `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogenous.trans`: being isogenous is reflexive and
   transitive.
@@ -47,8 +47,8 @@ lemma IsIsogeny.isFinite_pullback_snd_zeroSection (hf : IsIsogeny f) :
   inferInstance
 
 variable (A B) in
-/-- Two abelian varieties `A` and `B` over `K` are **isogenous** (LMFDB `av.isogeny`) if there is
-an isogeny `A ⟶ B`, that is a homomorphism whose underlying morphism of schemes is finite and
+/-- Two abelian varieties `A` and `B` over `K` are **isogenous** (LMFDB `av.isogeny`) if there is an
+isogeny `A ⟶ B`, that is a homomorphism whose underlying morphism of schemes is finite and
 surjective. -/
 def IsIsogenous : Prop :=
   ∃ f : A ⟶ B, IsIsogeny f

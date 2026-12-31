@@ -6,18 +6,18 @@ import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.SplitCartanConjugacy
 
 The invertible upper triangular `2 × 2` matrices whose two diagonal entries agree up to sign,
 `(a b; 0 ±a)`, form a subgroup of the Borel subgroup of `GL₂(R)`. Up to conjugation it is the image
-of a maximal mod-`ℓ` Galois representation of an elliptic curve over `ℚ` with complex
-multiplication by an order in which `ℓ` ramifies (LMFDB `ec.maximal_galois_rep`): the Cartan
-subgroup of the dual numbers `𝔽_ℓ[ε]`, of the matrices `(a b; 0 a)`, together with the matrix
-`(-1 0; 0 1)` of the conjugation `ε ↦ -ε`.
+of a maximal mod-`ℓ` Galois representation of an elliptic curve over `ℚ` with complex multiplication
+by an order in which `ℓ` ramifies (LMFDB `ec.maximal_galois_rep`): the Cartan subgroup of the dual
+numbers `𝔽_ℓ[ε]`, of the matrices `(a b; 0 a)`, together with the matrix `(-1 0; 0 1)` of the
+conjugation `ε ↦ -ε`.
 
-Over `𝔽_p` it is the whole Borel subgroup exactly when `p ≤ 3`: the units of `𝔽₂` and `𝔽₃` are
-`±1`, while for `p ≥ 5` the matrix `(1 0; 0 2)` is upper triangular with `2 ≠ ±1`. So a conjugate of
-it is a Borel subgroup exactly when `p ≤ 3`, both groups having `p (p - 1)²` elements then, and the
-Borel subgroup being larger otherwise.
+Over `𝔽_p` it is the whole Borel subgroup exactly when `p ≤ 3`: the units of `𝔽₂` and `𝔽₃` are `±1`,
+while for `p ≥ 5` the matrix `(1 0; 0 2)` is upper triangular with `2 ≠ ±1`. So a conjugate of it is
+a Borel subgroup exactly when `p ≤ 3`, both groups having `p (p - 1)²` elements then, and the Borel
+subgroup being larger otherwise.
 
-For a free algebra of rank `2` over a field with a basis `(ε, 1)` such that `ε² = 0`, a ring of
-dual numbers, the Cartan subgroup (the image of the units in `GL₂`) consists of the matrices
+For a free algebra of rank `2` over a field with a basis `(ε, 1)` such that `ε² = 0`, a ring of dual
+numbers, the Cartan subgroup (the image of the units in `GL₂`) consists of the matrices
 `(a b; 0 a)`.
 
 ## Main definitions
@@ -71,9 +71,9 @@ lemma mem_upperTriangularPlusMinus {g : GL (Fin 2) R} :
 lemma upperTriangularPlusMinus_le_gl2Borel : upperTriangularPlusMinus ≤ GL2Borel R :=
   fun _ hg ↦ GL2Borel.mem_iff.mpr hg.1
 
-/-- **Over `𝔽_p` the matrices `(a b; 0 ±a)` form the Borel subgroup exactly when `p ≤ 3`**
-(LMFDB `ec.maximal_galois_rep`): the units of `𝔽₂` and `𝔽₃` are `±1`, while for `p ≥ 5` the
-diagonal matrix `(1 0; 0 2)` is upper triangular but `2 ≠ ±1`. -/
+/-- **Over `𝔽_p` the matrices `(a b; 0 ±a)` form the Borel subgroup exactly when `p ≤ 3`** (LMFDB
+`ec.maximal_galois_rep`): the units of `𝔽₂` and `𝔽₃` are `±1`, while for `p ≥ 5` the diagonal matrix
+`(1 0; 0 2)` is upper triangular but `2 ≠ ±1`. -/
 lemma upperTriangularPlusMinus_eq_gl2Borel_iff :
     upperTriangularPlusMinus = GL2Borel (ZMod p) ↔ p ≤ 3 := by
   refine ⟨fun h ↦ ?_, fun hp ↦ le_antisymm upperTriangularPlusMinus_le_gl2Borel fun g hg ↦

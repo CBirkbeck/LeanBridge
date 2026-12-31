@@ -21,8 +21,8 @@ the additive character `ψ_p(x) = e ^ (2πi {x}_p)` and the self-dual Haar measu
 in the knowl, the trivial and sign characters have root numbers `1` and `-i`. These normalisations
 make the global root number the product of the local ones: for a Dirichlet character `ψ` of
 conductor `p ^ a`, the local root numbers at `∞` and `p` of the idele class character of `ψ`
-multiply to the root number of `L(s, ψ)` (`Padic.real_tateRootNumber_mul_tateRootNumber`),
-Mathlib's `DirichletCharacter.rootNumber`.
+multiply to the root number of `L(s, ψ)` (`Padic.real_tateRootNumber_mul_tateRootNumber`), Mathlib's
+`DirichletCharacter.rootNumber`.
 
 The conductor exponent `a` of a character of `ℚ_p^×` is the least `a` such that the character is
 trivial on the units `u ≡ 1 mod p ^ a`, and on all units of `ℤ_p` for `a = 0`. A character with no
@@ -37,11 +37,11 @@ such `a` is not continuous and has no local root number; it takes the junk value
 
 ## Main results
 
-* `Real.tateRootNumber_one`, `Real.tateRootNumber_of_apply_neg_one_ne_one`: the trivial character
-  of `ℝ^×` has local root number `1` and the sign character `-i`.
+* `Real.tateRootNumber_one`, `Real.tateRootNumber_of_apply_neg_one_ne_one`: the trivial character of
+  `ℝ^×` has local root number `1` and the sign character `-i`.
 * `Padic.tateRootNumber_eq_one`: an unramified character has local root number `1`.
-* `Padic.tateRootNumber_eq_gaussSum_div`: the local component at `p` of the idele class character
-  of a Dirichlet character `ψ` of conductor `N = p ^ a` has local root number `τ(ψ) / √N`.
+* `Padic.tateRootNumber_eq_gaussSum_div`: the local component at `p` of the idele class character of
+  a Dirichlet character `ψ` of conductor `N = p ^ a` has local root number `τ(ψ) / √N`.
 * `Padic.real_tateRootNumber_mul_tateRootNumber`: for a Dirichlet character of conductor `p ^ a`,
   the product of the local root numbers at `∞` and `p` is the root number of its L-function.
 -/
@@ -85,8 +85,8 @@ is unramified. A continuous character has one; otherwise the value is the junk v
 noncomputable def charConductorExponent : ℕ :=
   sInf {n | IsTrivialOnUnitsMod χ n}
 
-/-- The value `χ(m)` of a character `χ` of `ℚ_p^×` at a natural number `m ≠ 0`, as a complex
-number, with the junk value `0` at `m = 0`. -/
+/-- The value `χ(m)` of a character `χ` of `ℚ_p^×` at a natural number `m ≠ 0`, as a complex number,
+with the junk value `0` at `m = 0`. -/
 noncomputable def charValueNat (m : ℕ) : ℂ :=
   if h : m = 0 then 0 else χ (Units.mk0 (m : ℚ_[p]) (Nat.cast_ne_zero.mpr h))
 
@@ -141,11 +141,11 @@ lemma tateRootNumber_eq_gaussSum_div (ha : charConductorExponent χ ≠ 0) (hp :
   refine congrArg (· / _) <| Finset.sum_congr rfl fun m hm ↦ ?_
   rw [hψ m (Finset.mem_filter.mp hm).2, inv_inv]
 
-/-- **The local root numbers of a Dirichlet character multiply to its root number**: for a
-Dirichlet character `ψ` modulo `p ^ a`, the local components `χ'` at `∞` and `χ` at `p` of its idele
-class character, characterised by `χ'(-1) = ψ(-1)`, the conductor `p ^ a` of `χ`, `χ(p) = 1` and
-`χ(m) = ψ(m)⁻¹` for the integers `m` prime to `p`, have local root numbers whose product is the
-root number of `L(s, ψ)`, Mathlib's `DirichletCharacter.rootNumber`. -/
+/-- **The local root numbers of a Dirichlet character multiply to its root number**: for a Dirichlet
+character `ψ` modulo `p ^ a`, the local components `χ'` at `∞` and `χ` at `p` of its idele class
+character, characterised by `χ'(-1) = ψ(-1)`, the conductor `p ^ a` of `χ`, `χ(p) = 1` and
+`χ(m) = ψ(m)⁻¹` for the integers `m` prime to `p`, have local root numbers whose product is the root
+number of `L(s, ψ)`, Mathlib's `DirichletCharacter.rootNumber`. -/
 lemma real_tateRootNumber_mul_tateRootNumber {χ' : ℝˣ →* ℂˣ} (hp : charValueNat χ p = 1)
     (hψ : ∀ m, p.Coprime m → charValueNat χ m = (ψ m)⁻¹) (hψ' : (χ' (-1) : ℂ) = ψ (-1)) :
     Real.tateRootNumber χ' * tateRootNumber χ = ψ.rootNumber := by

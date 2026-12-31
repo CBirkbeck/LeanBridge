@@ -469,8 +469,8 @@ lemma sq_setIntegral_norm_rectangle_le (hg : g ∈ maassCuspidalSpace N χ) :
     ENNReal.toReal_nonneg
 
 /-- **The average of a cuspidal function high in the cusp**: for `g` cuspidal on `Γ₀(N)`, `N ≠ 0`,
-`σ ∈ SL(2, ℤ)`, `φ` of class `C¹` vanishing on `[3, ∞)` with `|φ'| ≤ A` on `[1, ∞)`, and
-`Im z ≥ 6`, `|∫_ℍ φ(cosh d(z, w)) g(σ w) dμ(w)|² ≤ (12 A N)² vol(𝒟) ‖g‖²`. -/
+`σ ∈ SL(2, ℤ)`, `φ` of class `C¹` vanishing on `[3, ∞)` with `|φ'| ≤ A` on `[1, ∞)`, and `Im z ≥ 6`,
+`|∫_ℍ φ(cosh d(z, w)) g(σ w) dμ(w)|² ≤ (12 A N)² vol(𝒟) ‖g‖²`. -/
 lemma sq_norm_integral_kernel_mul_comp_smul_le (hN : 0 < N) (hφ : ContDiff ℝ 1 φ)
     (hA : ∀ c, 1 ≤ c → |deriv φ c| ≤ A) (hφ0 : ∀ c, 3 ≤ c → φ c = 0)
     (hg : g ∈ maassCuspidalSpace N χ) (hz : 6 ≤ z.im) :

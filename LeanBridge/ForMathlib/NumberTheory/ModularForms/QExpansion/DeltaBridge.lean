@@ -57,8 +57,7 @@ lemma qExpansion_deltaForm :
   rw [ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL E₄ 3,
     ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL E₆ 2]
 
-/-- The qExpansion of the discriminant equals `(1/1728) • ((qE₄)^3 - (qE₆)^2)` as
-a power series. -/
+/-- The qExpansion of the discriminant equals `(1/1728) • ((qE₄)^3 - (qE₆)^2)` as a power series. -/
 lemma discriminant_qExpansion_eq :
     qExpansion 1 (ModularForm.discriminant : ℍ → ℂ) =
       (1 / 1728 : ℂ) • ((qExpansion 1 (E₄ : ℍ → ℂ)) ^ 3 - (qExpansion 1 (E₆ : ℍ → ℂ)) ^ 2) := by
@@ -66,8 +65,8 @@ lemma discriminant_qExpansion_eq :
 
 /-! ## Main bridge theorem -/
 
-/-- For any `n < N`, the `n`-th coefficient of `qExpansion 1 ModularForm.discriminant`
-equals the `n`-th entry of `Delta_qexpList N` (cast to ℂ). -/
+/-- For any `n < N`, the `n`-th coefficient of `qExpansion 1 ModularForm.discriminant` equals the
+`n`-th entry of `Delta_qexpList N` (cast to ℂ). -/
 lemma discriminant_qExpansion_coeff_eq_Delta_qexpList (N : ℕ) (n : ℕ) (hn : n < N) :
     (PowerSeries.coeff (R := ℂ) n) (qExpansion 1 (ModularForm.discriminant : ℍ → ℂ))
       = ((Delta_qexpList N).getD n 0 : ℚ) := by
@@ -95,9 +94,9 @@ example :
 
 /-! ## The same result via the generic `evalEisPS` framework
 
-We re-derive Δ's q-expansion certificate using the generic `qexp_coeff_via_E4E6` theorem
-applied with the polynomial encoding `[(3, 0, 1/1728), (0, 2, -1/1728)]`. This is the
-shape of certificate the upcoming tactic will generate. -/
+We re-derive Δ's q-expansion certificate using the generic `qexp_coeff_via_E4E6` theorem applied
+with the polynomial encoding `[(3, 0, 1/1728), (0, 2, -1/1728)]`. This is the shape of certificate
+the upcoming tactic will generate. -/
 
 /-- The polynomial encoding of `Δ = (1/1728) · E₄³ - (1/1728) · E₆²`. -/
 def Delta_polyData : List (ℕ × ℕ × ℚ) := [(3, 0, 1 / 1728), (0, 2, -(1 / 1728))]
@@ -111,8 +110,8 @@ lemma discriminant_qExpansion_eq_evalEisPS :
   push_cast
   module
 
-/-- Δ's q-expansion coefficients via the generic theorem. Same shape as the per-form version
-above, but built from the reusable `qexp_coeff_via_E4E6`. -/
+/-- Δ's q-expansion coefficients via the generic theorem. Same shape as the per-form version above,
+but built from the reusable `qexp_coeff_via_E4E6`. -/
 lemma discriminant_qExpansion_coeff_via_generic (N n : ℕ) (hn : n < N) :
     (PowerSeries.coeff (R := ℂ) n) (qExpansion 1 (ModularForm.discriminant : ℍ → ℂ))
       = ((evalEisList Delta_polyData N).getD n 0 : ℚ) :=

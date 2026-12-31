@@ -253,16 +253,16 @@ lemma maassOddPart_eq_smul_add_smul :
   funext τ
   simp [maassOddPart, div_eq_inv_mul, mul_add, sub_eq_add_neg]
 
-/-- **The even and odd parts of a newform have the same Hecke eigenvalues** at the primes
-`p ∤ N`. -/
+/-- **The even and odd parts of a newform have the same Hecke eigenvalues** at the primes `p ∤ N`.
+-/
 lemma IsMaassNewform.isMaassHeckeEquivalent_evenPart_oddPart
     (hF : IsMaassNewform N 1 eigenvalue F) :
     IsMaassHeckeEquivalent N (maassEvenPart F) (maassOddPart F) := by
   rw [maassEvenPart_eq_smul_add_smul, maassOddPart_eq_smul_add_smul]
   exact hF.isMaassHeckeEquivalent_comp_maassReflection_smul.smul_add_smul _ _ _ _
 
-/-- **The even part of a newform has the Hecke eigenvalues of the newform** at the primes
-`p ∤ N`. -/
+/-- **The even part of a newform has the Hecke eigenvalues of the newform** at the primes `p ∤ N`.
+-/
 lemma IsMaassNewform.isMaassHeckeEquivalent_evenPart (hF : IsMaassNewform N 1 eigenvalue F) :
     IsMaassHeckeEquivalent N F (maassEvenPart F) := by
   simpa [maassEvenPart_eq_smul_add_smul] using
@@ -309,8 +309,8 @@ lemma IsMaassNewform.isMaassCuspNewform_ofReal (hF : IsMaassNewform N 1 (maassEi
   ⟨hF, fun γ _ hy ↦ integral_sl_smul_eq_zero_of_mem_maassSpace γ hF.1.1 hy⟩
 
 /-- **The reflection of a cusp newform is a cusp newform**: `z ↦ F(-z̄)` is a Maass cusp newform of
-weight `0` on `Γ₀(N)` with trivial character, `N ≠ 0`, if `F` is, with the same spectral
-parameter. -/
+weight `0` on `Γ₀(N)` with trivial character, `N ≠ 0`, if `F` is, with the same spectral parameter.
+-/
 lemma IsMaassCuspNewform.comp_maassReflection_smul (hF : IsMaassCuspNewform N R F) :
     IsMaassCuspNewform N R fun τ ↦ F (maassReflection • τ) := by
   refine ⟨hF.1.isMaassHeckeEquivalent_comp_maassReflection_smul.isMaassNewform

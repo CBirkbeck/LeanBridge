@@ -9,22 +9,22 @@ import TauCeti.NumberTheory.ModularForms.Fricke.Matrix
 /-!
 # The group-theoretic core of Weil's converse theorem
 
-Let `f` be holomorphic on `ℍ`, with `f` and `g = f ∣[k] W_N` both `1`-periodic, `k > 0`, and let
-`χ` be a Dirichlet character modulo `N`. For a prime `r ∤ N` and `γ = (a, b; N c, r) ∈ Γ₀(N)`, the
+Let `f` be holomorphic on `ℍ`, with `f` and `g = f ∣[k] W_N` both `1`-periodic, `k > 0`, and let `χ`
+be a Dirichlet character modulo `N`. For a prime `r ∤ N` and `γ = (a, b; N c, r) ∈ Γ₀(N)`, the
 matrix identity `T(b / r) W_{N r²} = r γ W_N T(c / r)` shows that the difference
 `f ∣ T(b / r) W_{N r²} - r ^ (k - 2) χ(r) g ∣ T(c / r)` is `r ^ (k - 2)` times
-`(f ∣ γ - χ(r) f) ∣ W_N T(c / r)`, where `c ≡ -(b N)⁻¹` modulo `r`. The twisted functional
-equation, in the form `HasTwistedTransformation`, says that this difference is orthogonal to every
-nontrivial character of `b` modulo `r`, so it does not depend on `b`.
+`(f ∣ γ - χ(r) f) ∣ W_N T(c / r)`, where `c ≡ -(b N)⁻¹` modulo `r`. The twisted functional equation,
+in the form `HasTwistedTransformation`, says that this difference is orthogonal to every nontrivial
+character of `b` modulo `r`, so it does not depend on `b`.
 
 Take a second prime `r'` with `r r' = 1 + N v`, and `γ = (r', 1; N v, r)`, `γ₋ = (r', -1; -N v, r)`.
-Comparing the differences of `γ` and `γ₋` at `r` with those of `γ⁻¹` and `γ₋⁻¹` at `r'`, through
-the cocycle relation of the defect `f ∣ γ - χ(d) f`, shows that the slashed defect is invariant
-under the matrix `M = ((1 - N v) / (r r'), -2 v / (r² r'); 2 N / r', (1 - N v) / (r r'))`. This
-matrix has determinant `1` and trace `4 / (r r') - 2`, so for `r r' ≥ 5` it is elliptic of infinite
-order, and the slashed defect vanishes. Thus `f ∣ γ = χ(d) f` when `d` is a large prime. By
-Dirichlet's theorem on primes in arithmetic progressions every `γ ∈ Γ₀(N)` with `c ≠ 0` is such a
-matrix times a power of `T = (1, 1; 0, 1)`, and `c = 0` follows from a product.
+Comparing the differences of `γ` and `γ₋` at `r` with those of `γ⁻¹` and `γ₋⁻¹` at `r'`, through the
+cocycle relation of the defect `f ∣ γ - χ(d) f`, shows that the slashed defect is invariant under
+the matrix `M = ((1 - N v) / (r r'), -2 v / (r² r'); 2 N / r', (1 - N v) / (r r'))`. This matrix has
+determinant `1` and trace `4 / (r r') - 2`, so for `r r' ≥ 5` it is elliptic of infinite order, and
+the slashed defect vanishes. Thus `f ∣ γ = χ(d) f` when `d` is a large prime. By Dirichlet's theorem
+on primes in arithmetic progressions every `γ ∈ Γ₀(N)` with `c ≠ 0` is such a matrix times a power
+of `T = (1, 1; 0, 1)`, and `c = 0` follows from a product.
 
 ## Main definitions
 
@@ -99,8 +99,8 @@ private noncomputable def pairedResidue (x : ZMod r) : ZMod r :=
 variable (χ : DirichletCharacter ℂ N) (k : ℤ) (f : ℍ → ℂ)
 
 /-- The **defect** `f ∣[k] γ - χ(d) f` of `f` from the nebentypus law of `χ` at `γ = (a, b; c, d)`:
-`f` transforms under `γ` with `χ(d)` exactly when the defect vanishes. It is a cocycle on
-`Γ₀(N)`. -/
+`f` transforms under `γ` with `χ(d)` exactly when the defect vanishes. It is a cocycle on `Γ₀(N)`.
+-/
 noncomputable def nebentypusDefect (γ : SL(2, ℤ)) : ℍ → ℂ :=
   f ∣[k] γ - χ (γ 1 1 : ℤ) • f
 
@@ -691,9 +691,9 @@ private lemma nebentypusDefect_eq_zero_of_ne_zero (hf : MDiff f) (hk : 0 < k)
 
 /-- **The transformation law in Weil's converse theorem.** Let `f` be holomorphic on the upper half
 plane, with `f` and `g = f ∣[k] W_N` both `1`-periodic, `k > 0`, and let `χ` be a Dirichlet
-character modulo `N`. If the twisted transformation law `HasTwistedTransformation χ k f ψ` holds
-for every nontrivial character `ψ` modulo every prime `r > R` not dividing `N`, then
-`f ∣[k] γ = χ(d) f` for every `γ = (a, b; c, d) ∈ Γ₀(N)`. -/
+character modulo `N`. If the twisted transformation law `HasTwistedTransformation χ k f ψ` holds for
+every nontrivial character `ψ` modulo every prime `r > R` not dividing `N`, then `f ∣[k] γ = χ(d) f`
+for every `γ = (a, b; c, d) ∈ Γ₀(N)`. -/
 lemma slash_eq_smul_of_hasTwistedTransformation (hf : MDiff f) (hk : 0 < k)
     (hf₁ : f ∣[k] upperRightHom (1 : ℝ) = f)
     (hg₁ : (f ∣[k] frickeGL ℝ N) ∣[k] upperRightHom (1 : ℝ) = f ∣[k] frickeGL ℝ N)

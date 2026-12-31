@@ -7,26 +7,25 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 
 A function with the modular transformation property of modular forms of weight `k ∈ ℤ` is obtained
 by averaging over the group action (LMFDB `mf.gl2.history.poincare`): for a `1`-periodic function
-`h` on the upper half-plane,
-`f(z) = ∑_{γ ∈ ⟨T⟩ \ Γ} h(γz) (cz + d)^{-k}`, where `Γ = SL(2, ℤ)`, `T = !![1, 1; 0, 1]`, and the
-sum runs over the right cosets `⟨T⟩γ`. The term `h(γz) (cz + d)^{-k}` depends only on the coset,
-since `T` translates by `1` and has denominator `1`. This file defines the average, as an
-unconditional sum (`tsum`, `0` when the series does not converge) over the cosets, and proves the
-following.
+`h` on the upper half-plane, `f(z) = ∑_{γ ∈ ⟨T⟩ \ Γ} h(γz) (cz + d)^{-k}`, where `Γ = SL(2, ℤ)`,
+`T = !![1, 1; 0, 1]`, and the sum runs over the right cosets `⟨T⟩γ`. The term `h(γz) (cz + d)^{-k}`
+depends only on the coset, since `T` translates by `1` and has denominator `1`. This file defines
+the average, as an unconditional sum (`tsum`, `0` when the series does not converge) over the
+cosets, and proves the following.
 
 * The average has the transformation property `f(γz) = (cz + d)^k f(z)` for every `γ ∈ Γ`. The
-  series converges absolutely in weight `k ≥ 3` when `h` is bounded on the orbit of `z`, and its
-  sum is `0` in odd weight, where the terms at `γ` and `-γ` cancel.
+  series converges absolutely in weight `k ≥ 3` when `h` is bounded on the orbit of `z`, and its sum
+  is `0` in odd weight, where the terms at `γ` and `-γ` cancel.
 * For `h = 1` it is the Eisenstein series `∑_{(c, d) = 1} (cz + d)^{-k}`, which is Mathlib's
   `eisensteinSeries` of level `1` and equals `2 E_k`. The subgroup `⟨T⟩` does not contain `-I`,
   while the knowl `cmf.eisenstein` sums over the cosets of `Γ_∞ = ±⟨T⟩`.
 * For `h(z) = e^{2πinz}`, `n ∈ ℤ`, which is `1`-periodic, it is twice the Poincaré series
   `P_k^n(Γ, 1; z; ∞)` of `specialfunction.poincare` (LeanBridge's `ModularForm.poincareSeries`), in
   even weight `k ≥ 3`, for the same reason.
-* For `2 ≤ n ≤ k - 2`, the series `∑_{γ ∈ Γ} (γz)^{-n} (cz + d)^{-k}` over the whole group
-  converges absolutely and has the transformation property. It is the average of the `1`-periodic
-  function `w ↦ ∑_{m ∈ ℤ} (w + m)^{-n}`, so for it dividing by the action of `T` is not necessary.
-  It is necessary for `h = 1`, where the terms at the powers of `T` are all `1`.
+* For `2 ≤ n ≤ k - 2`, the series `∑_{γ ∈ Γ} (γz)^{-n} (cz + d)^{-k}` over the whole group converges
+  absolutely and has the transformation property. It is the average of the `1`-periodic function
+  `w ↦ ∑_{m ∈ ℤ} (w + m)^{-n}`, so for it dividing by the action of `T` is not necessary. It is
+  necessary for `h = 1`, where the terms at the powers of `T` are all `1`.
 
 ## Main definitions
 
@@ -56,12 +55,12 @@ following.
 
 ## References
 
-* H. Cohen and F. Strömberg, *Modular forms: a classical approach*, Graduate Studies in
-  Mathematics 179, AMS, 2017.
+* H. Cohen and F. Strömberg, *Modular forms: a classical approach*, Graduate Studies in Mathematics
+  179, AMS, 2017.
 * H. Cohen, *An introduction to modular forms*, arXiv:1809.10907: the series over `Γ` for
   `2 ≤ n ≤ k - 2`.
-* W. Kohnen and D. Zagier, *Modular forms with rational periods*, in *Modular forms (Durham,
-  1983)*, Ellis Horwood, 1984, 197–249: the series over `Γ` and the periods of cusp forms.
+* W. Kohnen and D. Zagier, *Modular forms with rational periods*, in *Modular forms (Durham, 1983)*,
+  Ellis Horwood, 1984, 197–249: the series over `Γ` and the periods of cusp forms.
 -/
 
 open Matrix SpecialLinearGroup ModularGroup EisensteinSeries QuotientGroup Complex
@@ -84,18 +83,18 @@ lemma exists_bottomRow_eq {v : Fin 2 → ℤ} (hv : IsCoprime (v 0) (v 1)) : ∃
 variable (h : ℍ → ℂ) (k : ℤ) (z : ℍ)
 
 /-- The term `h(γz) (cz + d)^{-k}` at `γ = !![a, b; c, d] ∈ SL(2, ℤ)` of the average of a function
-`h` on the upper half-plane over `⟨T⟩ \ SL(2, ℤ)` in weight `k` (LMFDB
-`mf.gl2.history.poincare`). -/
+`h` on the upper half-plane over `⟨T⟩ \ SL(2, ℤ)` in weight `k` (LMFDB `mf.gl2.history.poincare`).
+-/
 noncomputable def averageTerm (γ : SL(2, ℤ)) : ℂ :=
   h (γ • z) * denom γ z ^ (-k)
 
-/-- The **average** `∑_{γ ∈ ⟨T⟩ \ Γ} h(γz) (cz + d)^{-k}` of a function `h` on the upper
-half-plane over the right cosets of `⟨T⟩` in `Γ = SL(2, ℤ)`, in weight `k` (LMFDB
-`mf.gl2.history.poincare`). It is an unconditional sum (`tsum`, `0` when not summable) over the
-cosets, each represented by a chosen element. For `1`-periodic `h` the terms do not depend on the
-representatives, and the average has the transformation property of modular forms of weight `k`
-(`ModularForm.averageSeries_smul`). The series converges absolutely in weight `k ≥ 3` when `h` is
-bounded on the orbit of `z` (`ModularForm.summable_norm_averageTerm`). -/
+/-- The **average** `∑_{γ ∈ ⟨T⟩ \ Γ} h(γz) (cz + d)^{-k}` of a function `h` on the upper half-plane
+over the right cosets of `⟨T⟩` in `Γ = SL(2, ℤ)`, in weight `k` (LMFDB `mf.gl2.history.poincare`).
+It is an unconditional sum (`tsum`, `0` when not summable) over the cosets, each represented by a
+chosen element. For `1`-periodic `h` the terms do not depend on the representatives, and the average
+has the transformation property of modular forms of weight `k` (`ModularForm.averageSeries_smul`).
+The series converges absolutely in weight `k ≥ 3` when `h` is bounded on the orbit of `z`
+(`ModularForm.summable_norm_averageTerm`). -/
 noncomputable def averageSeries : ℂ :=
   ∑' q : 𝒬, averageTerm h k z q.out
 
@@ -143,9 +142,9 @@ lemma tsum_averageTerm_equiv (hh : ∀ w : ℍ, h (T • w) = h w) (φ : SL(2, �
   rw [tsum_congr hterm, (Quotient.congr φ hφ).tsum_eq fun q ↦ averageTerm h k z q.out,
     averageSeries]
 
-/-- **The average has the modular transformation property** (LMFDB `mf.gl2.history.poincare`):
-for a `1`-periodic `h`, `f(γz) = (cz + d)^k f(z)` for every `γ = !![a, b; c, d] ∈ SL(2, ℤ)`. The
-average is a `tsum`, so this holds also where the series diverges, both sides being `0`. -/
+/-- **The average has the modular transformation property** (LMFDB `mf.gl2.history.poincare`): for a
+`1`-periodic `h`, `f(γz) = (cz + d)^k f(z)` for every `γ = !![a, b; c, d] ∈ SL(2, ℤ)`. The average
+is a `tsum`, so this holds also where the series diverges, both sides being `0`. -/
 lemma averageSeries_smul (hh : ∀ w : ℍ, h (T • w) = h w) (γ : SL(2, ℤ)) :
     averageSeries h k (γ • z) = denom γ z ^ k * averageSeries h k z := by
   have hγ : ∑' q : 𝒬, averageTerm h k z (q.out * γ) = averageSeries h k z := by
@@ -159,8 +158,8 @@ lemma averageSeries_smul (hh : ∀ w : ℍ, h (T • w) = h w) (γ : SL(2, ℤ))
 variable {k} in
 /-- **The average converges absolutely in weight `k ≥ 3` when `h` is bounded on the orbit of `z`**
 (LMFDB `mf.gl2.history.poincare`), in particular when `h` is bounded: the bottom rows `(c, d)` of
-the cosets `⟨T⟩γ` are distinct, so the series is dominated by the Eisenstein series of weight
-`k`. -/
+the cosets `⟨T⟩γ` are distinct, so the series is dominated by the Eisenstein series of weight `k`.
+-/
 lemma summable_norm_averageTerm (hk : 3 ≤ k) {C : ℝ} (hC : ∀ γ : SL(2, ℤ), ‖h (γ • z)‖ ≤ C) :
     Summable fun q : 𝒬 ↦ ‖averageTerm h k z q.out‖ := by
   refine ((summable_norm_eisSummand hk z).comp_injective injective_bottomRow).mul_left C
@@ -169,10 +168,9 @@ lemma summable_norm_averageTerm (hk : 3 ≤ k) {C : ℝ} (hC : ∀ γ : SL(2, �
   exact mul_le_mul_of_nonneg_right (hC q.out) (norm_nonneg _)
 
 variable {k} in
-/-- **In odd weight the average vanishes** (LMFDB `mf.gl2.history.poincare`): for a `1`-periodic
-`h` and odd `k`, the terms at the cosets `⟨T⟩γ` and `⟨T⟩(-γ)`, which are distinct, are opposite,
-so the sum is `0`. The Eisenstein series and the Poincaré series of the linked knowls have even
-weight. -/
+/-- **In odd weight the average vanishes** (LMFDB `mf.gl2.history.poincare`): for a `1`-periodic `h`
+and odd `k`, the terms at the cosets `⟨T⟩γ` and `⟨T⟩(-γ)`, which are distinct, are opposite, so the
+sum is `0`. The Eisenstein series and the Poincaré series of the linked knowls have even weight. -/
 lemma averageSeries_eq_zero_of_odd (hh : ∀ w : ℍ, h (T • w) = h w) (hk : Odd k) :
     averageSeries h k z = 0 := by
   have hneg : ∑' q : 𝒬, averageTerm h k z (-q.out) = averageSeries h k z := by
@@ -241,8 +239,8 @@ lemma mem_cuspStabilizer_top_one_iff {g : (⊤ : Subgroup SL(2, ℤ))} :
 
 variable {k} in
 /-- **For `h(z) = e^{2πinz}` the average is twice the Poincaré series** (LMFDB
-`mf.gl2.history.poincare`): in even weight `k ≥ 3` and for every `n ∈ ℤ`, the average of
-`e^{2πinz}` over `⟨T⟩ \ SL(2, ℤ)` is twice the `n`-th Poincaré series `P_k^n(Γ, 1; z; ∞)` of
+`mf.gl2.history.poincare`): in even weight `k ≥ 3` and for every `n ∈ ℤ`, the average of `e^{2πinz}`
+over `⟨T⟩ \ SL(2, ℤ)` is twice the `n`-th Poincaré series `P_k^n(Γ, 1; z; ∞)` of
 `specialfunction.poincare` (LeanBridge's `ModularForm.poincareSeries`), which sums over the cosets
 of the stabiliser `Γ_∞ = ±⟨T⟩` of `∞`: each coset `±⟨T⟩γ` is the union of `⟨T⟩γ` and `⟨T⟩(-γ)`,
 whose terms agree in even weight. -/
@@ -415,11 +413,11 @@ private lemma summable_zpowBound {p q : ℤ} (hpq : 3 ≤ p + q) (hq : 2 ≤ q) 
 variable {k} in
 /-- **The series over the whole group converges absolutely for `2 ≤ n ≤ k - 2`** (LMFDB
 `mf.gl2.history.poincare`). Its terms are `(az + b)^{-n} (cz + d)^{-(k - n)}`. Where
-`|az + b| ≤ |cz + d|`, the matrix `γ = !![a, b; c, d]` is determined by its top row `(a, b)` and
-the integer `m` nearest to the real part of `(cz + d) / (az + b)`, and
+`|az + b| ≤ |cz + d|`, the matrix `γ = !![a, b; c, d]` is determined by its top row `(a, b)` and the
+integer `m` nearest to the real part of `(cz + d) / (az + b)`, and
 `|cz + d| ≥ |az + b| |m + i| / 3`, so that the term is at most
-`3^{k - n} |az + b|^{-k} |m + i|^{-(k - n)}`, which is summable over `(a, b)` and `m`. Elsewhere
-the same holds with the rows exchanged. -/
+`3^{k - n} |az + b|^{-k} |m + i|^{-(k - n)}`, which is summable over `(a, b)` and `m`. Elsewhere the
+same holds with the rows exchanged. -/
 lemma summable_norm_averageTerm_zpow {n : ℤ} (hn : 2 ≤ n) (hkn : 2 ≤ k - n) :
     Summable fun γ : SL(2, ℤ) ↦ ‖averageTerm (fun w ↦ (w : ℂ) ^ (-n)) k z γ‖ := by
   have hS : Summable fun γ : SL(2, ℤ) ↦ zpowBound z (k - n) n (S * γ) :=
@@ -440,8 +438,8 @@ lemma summable_norm_averageTerm_zpow {n : ℤ} (hn : 2 ≤ n) (hkn : 2 ≤ k - n
       hγ).trans (le_add_of_nonneg_left (zpowBound_nonneg ..))
 
 /-- **The series over the whole group has the modular transformation property** (LMFDB
-`mf.gl2.history.poincare`): `F(γz) = (cz + d)^k F(z)` for every `γ = !![a, b; c, d] ∈ SL(2, ℤ)`,
-the sum over `Γ` being invariant under right multiplication by `γ`. -/
+`mf.gl2.history.poincare`): `F(γz) = (cz + d)^k F(z)` for every `γ = !![a, b; c, d] ∈ SL(2, ℤ)`, the
+sum over `Γ` being invariant under right multiplication by `γ`. -/
 lemma fullAverageSeries_smul (n : ℤ) (γ : SL(2, ℤ)) :
     fullAverageSeries k (γ • z) n = denom γ z ^ k * fullAverageSeries k z n := by
   have he : ∑' δ : SL(2, ℤ), averageTerm (fun w ↦ (w : ℂ) ^ (-n)) k z (δ * γ) =
@@ -494,9 +492,9 @@ lemma fullAverageSeries_eq_averageSeries {n : ℤ} (hn : 2 ≤ n) (hkn : 2 ≤ k
     rw [he, averageTerm, mul_smul, coe_T_zpow_smul_eq, denom_T_zpow_mul]
   rw [tsum_congr hterm, tsum_mul_right, averageTerm]
 
-/-- **Over the whole group, the series for `h = 1` diverges** (LMFDB `mf.gl2.history.poincare`):
-the terms `(cz + d)^{-k}` at the powers `T^m` of `T` are all `1`, so dividing by the action of `T`
-is necessary for the Eisenstein series. -/
+/-- **Over the whole group, the series for `h = 1` diverges** (LMFDB `mf.gl2.history.poincare`): the
+terms `(cz + d)^{-k}` at the powers `T^m` of `T` are all `1`, so dividing by the action of `T` is
+necessary for the Eisenstein series. -/
 lemma not_summable_averageTerm_one :
     ¬Summable fun γ : SL(2, ℤ) ↦ averageTerm (fun _ ↦ 1) k z γ := by
   intro hS

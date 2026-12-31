@@ -12,16 +12,16 @@ import TauCeti.Topology.Algebra.ValuativeRel.ContinuousRingHom
 
 Let `L` be a number field and `ℓ` a prime, and let `v` be the place of `ℚ` at `ℓ`. The local algebra
 `ℚ_ℓ ⊗ L` (LMFDB `nf.local_algebra`) is the product of the completions `L_w` of `L` at the places
-`w` above `v` (Tau Ceti's semi-local decomposition, with `ℚ_ℓ ≅ ℚ_v`): the map
-`ℚ_ℓ ⊗ L → L_w`, `a ⊗ x ↦ a x`, is onto, and its kernels are the maximal ideals of `ℚ_ℓ ⊗ L`. So
-the factors `(ℚ_ℓ ⊗ L) / 𝔪` of the local algebra are the completions `L_w`, and the ramification
-index of `L_w / ℚ_ℓ` is the ramification index `e(w | ℓ)` (Tau Ceti). With the top Artin slope of
-an extension of local fields being `0` exactly for unramified and at most `1` exactly for tamely
-ramified extensions, this gives the statements of LMFDB `modlgal.top_slope`: the top Artin slope
-of `L` at `ℓ` (`NumberField.topArtinSlopeAt`) is `0` exactly when `L` is unramified at `ℓ`, at most
-`1` exactly when `L` is tamely ramified at `ℓ` (`ℓ ∤ e(w | ℓ)` for every `w`), and `1` exactly when
-`L` is tamely ramified but not unramified at `ℓ`. These hold for every number field `L`, Galois
-over `ℚ` or not.
+`w` above `v` (Tau Ceti's semi-local decomposition, with `ℚ_ℓ ≅ ℚ_v`): the map `ℚ_ℓ ⊗ L → L_w`,
+`a ⊗ x ↦ a x`, is onto, and its kernels are the maximal ideals of `ℚ_ℓ ⊗ L`. So the factors
+`(ℚ_ℓ ⊗ L) / 𝔪` of the local algebra are the completions `L_w`, and the ramification index of
+`L_w / ℚ_ℓ` is the ramification index `e(w | ℓ)` (Tau Ceti). With the top Artin slope of an
+extension of local fields being `0` exactly for unramified and at most `1` exactly for tamely
+ramified extensions, this gives the statements of LMFDB `modlgal.top_slope`: the top Artin slope of
+`L` at `ℓ` (`NumberField.topArtinSlopeAt`) is `0` exactly when `L` is unramified at `ℓ`, at most `1`
+exactly when `L` is tamely ramified at `ℓ` (`ℓ ∤ e(w | ℓ)` for every `w`), and `1` exactly when `L`
+is tamely ramified but not unramified at `ℓ`. These hold for every number field `L`, Galois over `ℚ`
+or not.
 
 ## Main definitions
 
@@ -34,15 +34,15 @@ over `ℚ` or not.
   has ramification index over `ℚ_ℓ` the ramification index of `w`.
 * `NumberField.exists_eq_ker_localAlgebraToCompletion`: every maximal ideal of `ℚ_ℓ ⊗ L` is the
   kernel of the map to some completion `L_w`.
-* `NumberField.topArtinSlopeAt_eq_zero_iff` (LMFDB `modlgal.top_slope`): the top Artin slope of
-  `L` at `ℓ` is `0` exactly when `L` is unramified at `ℓ`.
+* `NumberField.topArtinSlopeAt_eq_zero_iff` (LMFDB `modlgal.top_slope`): the top Artin slope of `L`
+  at `ℓ` is `0` exactly when `L` is unramified at `ℓ`.
 * `NumberField.topArtinSlopeAt_le_one_iff` (LMFDB `modlgal.top_slope`): it is at most `1` exactly
   when `L` is tamely ramified at `ℓ`.
 * `NumberField.topArtinSlopeAt_eq_one_iff` (LMFDB `modlgal.top_slope`): it is `1` exactly when `L`
   is tamely ramified but not unramified at `ℓ`.
 * `MonoidHom.topArtinSlope_eq_zero_iff`, `MonoidHom.topArtinSlope_eq_one_iff` (LMFDB
-  `modlgal.top_slope`): the same for the top Artin slope of a mod-`ℓ` Galois representation and
-  its splitting field.
+  `modlgal.top_slope`): the same for the top Artin slope of a mod-`ℓ` Galois representation and its
+  splitting field.
 -/
 
 open IsDedekindDomain NumberField ValuativeRel TauCeti IsNonarchimedeanLocalField Ideal Algebra
@@ -193,9 +193,9 @@ lemma topArtinSlope_quotient_le_one_iff (he : Continuous e) (𝔪 : MaximalSpect
     ramificationIndex_quotient_eq L ℓ e w he 𝔪 h, Padic.ringChar_residueField]
 
 /-- **The maximal ideals of the local algebra are the kernels of the maps to the completions**:
-every maximal ideal of `ℚ_ℓ ⊗ L` is the kernel of `ℚ_ℓ ⊗ L → L_w` for a place `w` above `ℓ`. The
-map `ℚ_ℓ ⊗ L → ∏_{w ∣ ℓ} L_w` is onto (Tau Ceti's semi-local decomposition) between spaces of the
-same dimension `[L : ℚ]` over `ℚ_ℓ`, hence injective, so the intersection of the kernels is `0`. -/
+every maximal ideal of `ℚ_ℓ ⊗ L` is the kernel of `ℚ_ℓ ⊗ L → L_w` for a place `w` above `ℓ`. The map
+`ℚ_ℓ ⊗ L → ∏_{w ∣ ℓ} L_w` is onto (Tau Ceti's semi-local decomposition) between spaces of the same
+dimension `[L : ℚ]` over `ℚ_ℓ`, hence injective, so the intersection of the kernels is `0`. -/
 lemma exists_eq_ker_localAlgebraToCompletion (𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L)) :
     ∃ w : {w : HeightOneSpectrum (𝓞 L) // w.asIdeal.LiesOver v.asIdeal}, 𝔪.asIdeal =
       RingHom.ker (localAlgebraToCompletion L ℓ e w.1 : _ →+* w.1.adicCompletion L) := by
@@ -320,10 +320,10 @@ lemma topArtinSlopeAt_eq_zero_iff : topArtinSlopeAt L ℓ = 0 ↔ ∀ P : Height
   rw [ramificationIdx_ringOfIntegers_rat]
   exact h P ((liesOver_primesEquiv_symm_iff L ℓ P).mp hP)
 
-/-- **Top Artin slope at most `1` at `ℓ` means tamely ramified at `ℓ`** (LMFDB
-`modlgal.top_slope`): the top Artin slope of a number field `L` at a prime `ℓ` is at most `1`
-exactly when `L` is tamely ramified at `ℓ`, that is when `ℓ` divides the ramification index over
-`ℤ` of no prime of `𝓞 L` above `ℓ`. -/
+/-- **Top Artin slope at most `1` at `ℓ` means tamely ramified at `ℓ`** (LMFDB `modlgal.top_slope`):
+the top Artin slope of a number field `L` at a prime `ℓ` is at most `1` exactly when `L` is tamely
+ramified at `ℓ`, that is when `ℓ` divides the ramification index over `ℤ` of no prime of `𝓞 L` above
+`ℓ`. -/
 lemma topArtinSlopeAt_le_one_iff : topArtinSlopeAt L ℓ ≤ 1 ↔ ∀ P : HeightOneSpectrum (𝓞 L),
     (ℓ : 𝓞 L) ∈ P.asIdeal → ¬ℓ ∣ P.asIdeal.ramificationIdx ℤ := by
   rw [topArtinSlopeAt_le_one_iff_forall]
@@ -367,17 +367,17 @@ variable {K : Type*} [Field K] [NumberField K] {n ℓ : ℕ} [Fact ℓ.Prime]
   {ρ : Gal(AlgebraicClosure K/K) →* GL (Fin n) (ZMod ℓ)}
   (hρ : IsOpen (ρ.ker : Set Gal(AlgebraicClosure K/K)))
 
-/-- **Top slope `0` means an unramified splitting field** (LMFDB `modlgal.top_slope`): the top
-Artin slope of a mod-`ℓ` Galois representation `ρ` is `0` exactly when its splitting field `L` is
+/-- **Top slope `0` means an unramified splitting field** (LMFDB `modlgal.top_slope`): the top Artin
+slope of a mod-`ℓ` Galois representation `ρ` is `0` exactly when its splitting field `L` is
 unramified at `ℓ`: every prime of `𝓞 L` above `ℓ` has ramification index `1` over `ℤ`. -/
 lemma topArtinSlope_eq_zero_iff : ρ.topArtinSlope hρ = 0 ↔
     ∀ P : HeightOneSpectrum (𝓞 (splittingField ρ hρ)), (ℓ : 𝓞 (splittingField ρ hρ)) ∈ P.asIdeal →
       P.asIdeal.ramificationIdx ℤ = 1 :=
   NumberField.topArtinSlopeAt_eq_zero_iff _ ℓ
 
-/-- **Top slope `1` means a tamely ramified, ramified splitting field** (LMFDB
-`modlgal.top_slope`): the top Artin slope of a mod-`ℓ` Galois representation `ρ` is `1` exactly
-when its splitting field `L` is tamely ramified but not unramified at `ℓ`. -/
+/-- **Top slope `1` means a tamely ramified, ramified splitting field** (LMFDB `modlgal.top_slope`):
+the top Artin slope of a mod-`ℓ` Galois representation `ρ` is `1` exactly when its splitting field
+`L` is tamely ramified but not unramified at `ℓ`. -/
 lemma topArtinSlope_eq_one_iff : ρ.topArtinSlope hρ = 1 ↔
     (∀ P : HeightOneSpectrum (𝓞 (splittingField ρ hρ)), (ℓ : 𝓞 (splittingField ρ hρ)) ∈ P.asIdeal →
       ¬ℓ ∣ P.asIdeal.ramificationIdx ℤ) ∧ ¬∀ P : HeightOneSpectrum (𝓞 (splittingField ρ hρ)),

@@ -4,26 +4,26 @@ import LeanBridge.ForMathlib.Analysis.SpecialFunctions.BesselKUniqueComplex
 # The solutions of the modified Bessel equation of complex order integrable against a power
 
 For every order `ν ∈ ℂ`, a solution `v` of the modified Bessel equation
-`x² v'' + x v' - (x² + ν²) v = 0` on `(0, ∞)` such that `|v(x)| / x^k` is integrable on `(a, ∞)`
-for some `a` and `k` is a multiple of the `K`-Bessel function `K_ν` (`Complex.besselK`, LMFDB
+`x² v'' + x v' - (x² + ν²) v = 0` on `(0, ∞)` such that `|v(x)| / x^k` is integrable on `(a, ∞)` for
+some `a` and `k` is a multiple of the `K`-Bessel function `K_ν` (`Complex.besselK`, LMFDB
 `specialfunction.k_bessel`). This weakens the polynomial growth of `v` and `v'` asked by
-`Complex.eq_div_mul_besselK_of_ode_of_ne_zero` to a growth condition on average on `v` alone,
-which is what square-integrability gives for the Fourier coefficients of a Maass form. The
-Wronskian `W = x (v K_ν' - v' K_ν)` is constant (Abel); integrating `W φ` against the bump
+`Complex.eq_div_mul_besselK_of_ode_of_ne_zero` to a growth condition on average on `v` alone, which
+is what square-integrability gives for the Fourier coefficients of a Maass form. The Wronskian
+`W = x (v K_ν' - v' K_ν)` is constant (Abel); integrating `W φ` against the bump
 `φ(x) = (x - A)(A + 1 - x)` over `[A, A + 1]` and moving the derivative of `v` onto `x K_ν φ` gives
 `W / 6 = ∫_A^{A+1} v (2x K_ν' φ + K_ν φ + x K_ν φ')`, which is at most a constant times
 `(A + 1)^{k+1} e^{-A} ∫_a^∞ |v(x)| / x^k dx` by the exponential decay of `K_ν` and `K_ν'`
 (`Complex.norm_besselK_le`), so `W = 0`, and `v` is a multiple of `K_ν` by the uniqueness of the
-solutions with given initial values (`Complex.eq_zero_of_besselODE`). The other solutions grow
-like `eˣ / √x`, the `I`-Bessel part.
+solutions with given initial values (`Complex.eq_zero_of_besselODE`). The other solutions grow like
+`eˣ / √x`, the `I`-Bessel part.
 
 In the normalisation of Maass forms: a solution of `y² v'' + (1/4 + R² - κ² y²) v = 0` with
 `|v(y)| / y^k` integrable on `(a, ∞)` is a multiple of `√y K_{iR}(κy)`.
 
 ## Main results
 
-* `Complex.eq_div_mul_besselK_of_ode_of_integrableOn`: a solution with `|v(x)| / x^k` integrable
-  at `∞` is `v(x₀) / K_ν(x₀) · K_ν` for every `x₀ > 0` with `K_ν(x₀) ≠ 0`.
+* `Complex.eq_div_mul_besselK_of_ode_of_integrableOn`: a solution with `|v(x)| / x^k` integrable at
+  `∞` is `v(x₀) / K_ν(x₀) · K_ν` for every `x₀ > 0` with `K_ν(x₀) ≠ 0`.
 * `Complex.eq_div_mul_sqrt_mul_besselK_of_ode_of_integrableOn`: a solution of the Maass equation
   with `|v(y)| / y^k` integrable at `∞` is `v(y₀) / (√y₀ K_{iR}(κy₀)) · √y K_{iR}(κy)` for every
   `y₀ > 0` with `K_{iR}(κy₀) ≠ 0`.
@@ -35,10 +35,10 @@ namespace Complex
 
 variable {ν R : ℂ} {κ a : ℝ} {v v' v'' : ℝ → ℂ} {x₀ x : ℝ} {k : ℕ}
 
-/-- **The solutions of the modified Bessel equation integrable against a power are the multiples
-of `K_ν`**, for every order `ν ∈ ℂ`: a solution `v` of `x² v'' + x v' - (x² + ν²) v = 0` on
-`(0, ∞)` such that `|v(x)| / x^k` is integrable on `(a, ∞)` is `v(x₀) / K_ν(x₀) · K_ν` for every
-`x₀ > 0` with `K_ν(x₀) ≠ 0` (such an `x₀` exists, `exists_besselK_ne_zero`). The Wronskian
+/-- **The solutions of the modified Bessel equation integrable against a power are the multiples of
+`K_ν`**, for every order `ν ∈ ℂ`: a solution `v` of `x² v'' + x v' - (x² + ν²) v = 0` on `(0, ∞)`
+such that `|v(x)| / x^k` is integrable on `(a, ∞)` is `v(x₀) / K_ν(x₀) · K_ν` for every `x₀ > 0`
+with `K_ν(x₀) ≠ 0` (such an `x₀` exists, `exists_besselK_ne_zero`). The Wronskian
 `W = x (v K_ν' - v' K_ν)` is constant, and `W / 6 = ∫_A^{A+1} W φ` for `φ(x) = (x - A)(A + 1 - x)`
 is, after an integration by parts, at most a constant times `(A + 1)^{k+1} e^{-A}`, so `W = 0`. -/
 lemma eq_div_mul_besselK_of_ode_of_integrableOn (hv : ∀ x, 0 < x → HasDerivAt v (v' x) x)
@@ -183,12 +183,12 @@ lemma eq_div_mul_besselK_of_ode_of_integrableOn (hv : ∀ x, 0 < x → HasDerivA
   exact eq_div_mul_besselK_of_ode_of_wronskian_eq_zero hv hv' hode hW₁ one_pos hx₀ hK₀ hx
 
 /-- **The solutions of the Maass equation integrable against a power are the multiples of
-`√y K_{iR}(κy)`**: for `κ > 0` and `R ∈ ℂ`, a solution `v` of
-`y² v'' + (1/4 + R² - κ² y²) v = 0` on `(0, ∞)` (the equation of the `n`-th Fourier coefficient of
-a Maass form with Laplace eigenvalue `1/4 + R²`, for `κ = 2π|n|`) such that `|v(y)| / y^k` is
-integrable on `(a, ∞)` is `v(y₀) / (√y₀ K_{iR}(κy₀)) · √y K_{iR}(κy)` for every `y₀ > 0` with
-`K_{iR}(κy₀) ≠ 0`. The function `t ↦ v(t/κ) / √(t/κ)` solves the modified Bessel equation of order
-`iR` and inherits the integrability (`eq_div_mul_besselK_of_ode_of_integrableOn`). -/
+`√y K_{iR}(κy)`**: for `κ > 0` and `R ∈ ℂ`, a solution `v` of `y² v'' + (1/4 + R² - κ² y²) v = 0` on
+`(0, ∞)` (the equation of the `n`-th Fourier coefficient of a Maass form with Laplace eigenvalue
+`1/4 + R²`, for `κ = 2π|n|`) such that `|v(y)| / y^k` is integrable on `(a, ∞)` is
+`v(y₀) / (√y₀ K_{iR}(κy₀)) · √y K_{iR}(κy)` for every `y₀ > 0` with `K_{iR}(κy₀) ≠ 0`. The function
+`t ↦ v(t/κ) / √(t/κ)` solves the modified Bessel equation of order `iR` and inherits the
+integrability (`eq_div_mul_besselK_of_ode_of_integrableOn`). -/
 lemma eq_div_mul_sqrt_mul_besselK_of_ode_of_integrableOn (hκ : 0 < κ)
     (hv : ∀ x, 0 < x → HasDerivAt v (v' x) x) (hv' : ∀ x, 0 < x → HasDerivAt v' (v'' x) x)
     (hode : ∀ x : ℝ, 0 < x → (x : ℂ) ^ 2 * v'' x +

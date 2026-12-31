@@ -20,8 +20,8 @@ the rank of `E(K)`, and the strong form also that
 The invariants are in the LMFDB's normalisation: `Ω(E / K)` is Tau Ceti's global period
 `WeierstrassCurve.globalPeriod`, which on a global minimal model is the product over the infinite
 places of the real periods and of the complex periods `|∫ ω ∧ ω̄|`; `Reg_NT(E / K)` is the
-Néron-Tate regulator `WeierstrassCurve.Affine.regulator`, for the canonical height relative to
-`K`, which is `[K : ℚ] ^ r` times the base-change invariant regulator
+Néron-Tate regulator `WeierstrassCurve.Affine.regulator`, for the canonical height relative to `K`,
+which is `[K : ℚ] ^ r` times the base-change invariant regulator
 `WeierstrassCurve.Affine.normalizedRegulator`; the `c_𝔭` are the Tamagawa numbers
 `WeierstrassCurve.numberFieldTamagawaNumber`, with product
 `WeierstrassCurve.numberFieldTamagawaProduct`; and Ш is the Tate–Shafarevich group
@@ -39,8 +39,8 @@ is the LMFDB's statement for curves over `ℚ`.
   the analytic order of Ш.
 * `WeierstrassCurve.NumberFieldWeakBirchSwinnertonDyer` (LMFDB `ec.bsdconjecture`): the weak form of
   the conjecture.
-* `WeierstrassCurve.StrongBirchSwinnertonDyer` (LMFDB `ec.bsdconjecture`, `ec.q.bsdconjecture`):
-  the conjecture.
+* `WeierstrassCurve.StrongBirchSwinnertonDyer` (LMFDB `ec.bsdconjecture`, `ec.q.bsdconjecture`): the
+  conjecture.
 
 ## Main results
 
@@ -48,12 +48,12 @@ is the LMFDB's statement for curves over `ℚ`.
   the curve.
 * `WeierstrassCurve.StrongBirchSwinnertonDyer.numberFieldWeakBirchSwinnertonDyer`: the strong form
   implies the weak form.
-* `WeierstrassCurve.StrongBirchSwinnertonDyer.analyticShaOrder_eq`: the conjecture predicts that
-  the analytic order of Ш is the order of Ш.
+* `WeierstrassCurve.StrongBirchSwinnertonDyer.analyticShaOrder_eq`: the conjecture predicts that the
+  analytic order of Ш is the order of Ш.
 * `WeierstrassCurve.exists_isGlobalMinimal_smul_rat`: every elliptic curve over `ℚ` has a globally
   minimal equation.
-* `WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal`: over `ℚ`, the global period of
-  a globally minimal equation is its real period.
+* `WeierstrassCurve.globalPeriod_eq_realPeriod_of_isGlobalMinimal`: over `ℚ`, the global period of a
+  globally minimal equation is its real period.
 * `WeierstrassCurve.strongBirchSwinnertonDyer_iff_of_isGlobalMinimal` and
   `WeierstrassCurve.analyticShaOrder_eq_of_isGlobalMinimal`: the conjecture and the analytic order
   of Ш over `ℚ`, in the LMFDB's form for curves over `ℚ`.
@@ -67,8 +67,7 @@ variable {K : Type*} [Field K] [NumberField K] [DecidableEq K] (W : WeierstrassC
 
 /-- The **weak Birch and Swinnerton-Dyer conjecture** (LMFDB `ec.bsdconjecture`) for a Weierstrass
 curve `E` over a number field `K`: its L-function `L(E / K, s)` is an analytic L-function, whose
-analytic rank, its order of vanishing at `s = 1`, is the rank of the Mordell-Weil group
-`E(K)`. -/
+analytic rank, its order of vanishing at `s = 1`, is the rank of the Mordell-Weil group `E(K)`. -/
 def NumberFieldWeakBirchSwinnertonDyer : Prop :=
   (∃ L, W.IsAnalyticLFunction L) ∧ W.analyticRank = Module.finrank ℤ W.toAffine.Point
 
@@ -96,9 +95,8 @@ Mordell-Weil group `E(K)`; the Tate–Shafarevich group `Ш(E / K)` is finite; a
 `L⁽ʳ⁾(E, 1) / r! = #Ш(E / K) Ω(E / K) Reg_NT(E / K) ∏_𝔭 c_𝔭 / (|d_K| ^ (1 / 2) #E(K)_tors ^ 2)`,
 
 where `Ω(E / K)` is the global period, `Reg_NT(E / K)` is the Néron-Tate regulator, the `c_𝔭` are
-the Tamagawa numbers and `d_K` is the discriminant of `K`. The existence of the analytic
-L-function, a theorem over `ℚ` by modularity, and the finiteness of Ш are implicit in the LMFDB's
-statement. -/
+the Tamagawa numbers and `d_K` is the discriminant of `K`. The existence of the analytic L-function,
+a theorem over `ℚ` by modularity, and the finiteness of Ш are implicit in the LMFDB's statement. -/
 def StrongBirchSwinnertonDyer : Prop :=
   (∃ L, W.IsAnalyticLFunction L) ∧ W.analyticRank = Module.finrank ℤ W.toAffine.Point ∧
     Finite W.numberFieldSha ∧ W.specialValue = ↑(Nat.card W.numberFieldSha * W.globalPeriod *

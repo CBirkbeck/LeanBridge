@@ -53,8 +53,8 @@ lemma GeneralLinearGroup.toAdd_mulVecMulAut_apply (A : GL ι R) (v : Multiplicat
   rfl
 
 /-- The **affine general linear group** `AGL(ι, R) = R^ι ⋊ GL(ι, R)` (LMFDB
-`group.affine_general_linear`), for the action of `GL(ι, R)` on `R^ι` by matrix multiplication;
-for `R = GaloisField p r` with `r ≠ 0` and `ι = Fin n` it is `AGL(n, q)` with `q = p ^ r`. -/
+`group.affine_general_linear`), for the action of `GL(ι, R)` on `R^ι` by matrix multiplication; for
+`R = GaloisField p r` with `r ≠ 0` and `ι = Fin n` it is `AGL(n, q)` with `q = p ^ r`. -/
 abbrev AffineGeneralLinearGroup : Type _ :=
   Multiplicative (ι → R) ⋊[GeneralLinearGroup.mulVecMulAut ι R] GL ι R
 

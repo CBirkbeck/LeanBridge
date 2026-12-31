@@ -34,8 +34,8 @@ lemma HasLPolynomial.coeff_zero_eq_one (hL : A.HasLPolynomial L) : L.coeff 0 = 1
         Matrix.eval_charpolyRev]
     exact_mod_cast h₀
 
-/-- **The reverse of the Weil polynomial of an abelian variety over a finite field has constant
-term `1`**: it is the L-polynomial. -/
+/-- **The reverse of the Weil polynomial of an abelian variety over a finite field has constant term
+`1`**: it is the L-polynomial. -/
 lemma HasWeilPolynomial.coeff_zero_reverse (hh : A.HasWeilPolynomial h) : h.reverse.coeff 0 = 1 :=
   hh.hasLPolynomial_reverse.coeff_zero_eq_one
 

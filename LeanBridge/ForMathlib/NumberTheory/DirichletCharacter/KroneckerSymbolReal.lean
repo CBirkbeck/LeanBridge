@@ -7,26 +7,26 @@ import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
 /-!
 # Real Dirichlet characters are Kronecker symbols
 
-The LMFDB defines the Kronecker symbol `(a / n)` of two integers by its values at `n = -1`, `2`
-and `0`, by the Legendre symbol at the odd primes, and by the product
+The LMFDB defines the Kronecker symbol `(a / n)` of two integers by its values at `n = -1`, `2` and
+`0`, by the Legendre symbol at the odd primes, and by the product
 `(a / n) = (a / sgn(n)) (a / p₁) ^ e₁ ⋯ (a / p_r) ^ e_r` over the factorization
 `n = sgn(n) p₁ ^ e₁ ⋯ p_r ^ e_r` of a nonzero `n`. Tau Ceti's `TauCeti.kroneckerSym` is defined
-through the Jacobi symbol of the odd part of `n`. It has the LMFDB's values at `-1`, `2` and `0`
-and the Legendre symbol at the odd primes, and `LeanBridge.kroneckerSym_eq_sign_mul_prod` shows
-that it is the product over the factorization, so it is the LMFDB's symbol. It is multiplicative in
-`n` over nonzero factors, but not on all of `ℤ`: `(-1 / 0 · 3) = 1` while
-`(-1 / 0) (-1 / 3) = -1`, which a lemma below records.
+through the Jacobi symbol of the odd part of `n`. It has the LMFDB's values at `-1`, `2` and `0` and
+the Legendre symbol at the odd primes, and `LeanBridge.kroneckerSym_eq_sign_mul_prod` shows that it
+is the product over the factorization, so it is the LMFDB's symbol. It is multiplicative in `n` over
+nonzero factors, but not on all of `ℤ`: `(-1 / 0 · 3) = 1` while `(-1 / 0) (-1 / 3) = -1`, which a
+lemma below records.
 
 A Dirichlet character `χ` modulo `N ≥ 1` can be written as a Kronecker symbol, that is
 `χ n = (a / n)` for some integer `a` and every integer `n`, exactly when it is real
 (`DirichletCharacter.exists_kroneckerSym_iff_range_subset`). A Kronecker symbol takes only the
 values `0`, `1` and `-1`. Conversely a real character is quadratic
-(`DirichletCharacter.isQuadratic_iff_range_subset`), so by Tau Ceti it agrees at the
-integers prime to `N` with the Kronecker character of its primitive discriminant `D`, the
-conductor of `χ` with the sign of `χ (-1)`. Multiplying `D` by `N²` changes no value at the
-integers prime to `N` and makes the symbol vanish at all the others, so `χ n = (D N² / n)` for
-every integer `n` (`DirichletCharacter.apply_eq_kroneckerSym_signedConductor_mul_sq`). This holds
-for a quadratic character with values in any commutative ring
+(`DirichletCharacter.isQuadratic_iff_range_subset`), so by Tau Ceti it agrees at the integers prime
+to `N` with the Kronecker character of its primitive discriminant `D`, the conductor of `χ` with the
+sign of `χ (-1)`. Multiplying `D` by `N²` changes no value at the integers prime to `N` and makes
+the symbol vanish at all the others, so `χ n = (D N² / n)` for every integer `n`
+(`DirichletCharacter.apply_eq_kroneckerSym_signedConductor_mul_sq`). This holds for a quadratic
+character with values in any commutative ring
 (`DirichletCharacter.isQuadratic_iff_exists_kroneckerSym`). For a primitive `χ`, `a = D` already
 works (Tau Ceti's `DirichletCharacter.IsPrimitive.exists_isFundamentalDiscr_apply_eq`): it is the
 symbol the LMFDB shows on the page of a primitive character of order `2`, and on the page of an
@@ -38,9 +38,8 @@ imprimitive one beside the primitive character that induces it.
   Kronecker symbol at a nonzero `n` is the product over the factorization of `n`.
 * `DirichletCharacter.isQuadratic_iff_range_subset`: a complex Dirichlet character is quadratic
   exactly when it is real.
-* `DirichletCharacter.apply_eq_kroneckerSym_signedConductor_mul_sq`: a quadratic Dirichlet
-  character modulo `N ≠ 0` with signed conductor `D` is the Kronecker symbol `(D N² / ·)` on all
-  of `ℤ`.
+* `DirichletCharacter.apply_eq_kroneckerSym_signedConductor_mul_sq`: a quadratic Dirichlet character
+  modulo `N ≠ 0` with signed conductor `D` is the Kronecker symbol `(D N² / ·)` on all of `ℤ`.
 * `DirichletCharacter.isQuadratic_iff_exists_kroneckerSym`: a Dirichlet character modulo `N ≠ 0` is
   quadratic exactly when it is a Kronecker symbol `(a / ·)` on all of `ℤ`.
 * `DirichletCharacter.exists_kroneckerSym_iff_range_subset` (LMFDB
@@ -70,9 +69,9 @@ lemma kroneckerSym_prod {ι : Type*} (s : Finset ι) {f : ι → ℤ} (hf : ∀ 
     rw [Finset.prod_cons, Finset.prod_cons, kroneckerSym_mul_right a hf.1
       (Finset.prod_ne_zero_iff.mpr hf.2), ih hf.2]
 
-/-- **The Kronecker symbol over a factorization** (LMFDB `character.dirichlet.kronecker_symbol`):
-at a nonzero integer `b = sgn(b) p₁ ^ e₁ ⋯ p_r ^ e_r`, the Kronecker symbol `(a / b)` is the
-product of `(a / sgn(b))` and the powers `(a / p_i) ^ e_i`. -/
+/-- **The Kronecker symbol over a factorization** (LMFDB `character.dirichlet.kronecker_symbol`): at
+a nonzero integer `b = sgn(b) p₁ ^ e₁ ⋯ p_r ^ e_r`, the Kronecker symbol `(a / b)` is the product of
+`(a / sgn(b))` and the powers `(a / p_i) ^ e_i`. -/
 lemma kroneckerSym_eq_sign_mul_prod {b : ℤ} (hb : b ≠ 0) : kroneckerSym a b =
     kroneckerSym a b.sign * b.natAbs.factorization.prod fun p e ↦ kroneckerSym a p ^ e := by
   have hp (p : ℕ) (h : p ∈ b.natAbs.primeFactors) : ((p ^ b.natAbs.factorization p : ℕ) : ℤ) ≠ 0 :=
@@ -141,10 +140,10 @@ end CommRing
 
 variable (χ : DirichletCharacter ℂ N)
 
-/-- **Real Dirichlet characters are Kronecker symbols**
-(LMFDB `character.dirichlet.kronecker_symbol`): a Dirichlet character modulo `N ≥ 1` can be
-written as a Kronecker symbol `(a / ·)`, that is `χ n = (a / n)` at every integer `n`, if and only
-if it is real, its image lying in `ℝ`. -/
+/-- **Real Dirichlet characters are Kronecker symbols** (LMFDB
+`character.dirichlet.kronecker_symbol`): a Dirichlet character modulo `N ≥ 1` can be written as a
+Kronecker symbol `(a / ·)`, that is `χ n = (a / n)` at every integer `n`, if and only if it is real,
+its image lying in `ℝ`. -/
 lemma exists_kroneckerSym_iff_range_subset :
     (∃ a : ℤ, ∀ n : ℤ, χ n = kroneckerSym a n) ↔ Set.range χ ⊆ Set.range ((↑) : ℝ → ℂ) :=
   χ.isQuadratic_iff_exists_kroneckerSym.symm.trans isQuadratic_iff_range_subset

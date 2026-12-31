@@ -11,10 +11,10 @@ Two number fields are arithmetically equivalent (LMFDB `nf.arithmetically_equiva
 have the same Dedekind zeta function. Perlis's theorem describes them through a Galois closure. Let
 `L / ℚ` be a finite Galois extension with Galois group `G`. The fixed fields of two subgroups `H₁`
 and `H₂` of `G` have the same Dedekind zeta function exactly when `H₁` and `H₂` are Gassmann
-equivalent: `|H₁ ∩ C| = |H₂ ∩ C|` for every conjugacy class `C` of `G`. Moreover a number field
-`F` arithmetically equivalent to a number field `K` embeds in every finite Galois extension of `ℚ`
-into which `K` embeds. So for an embedding `φ : K → L`, whose stabiliser in `G` is `Gal(L / φ K)`,
-the number fields arithmetically equivalent to `K` are, up to isomorphism, the fixed fields of the
+equivalent: `|H₁ ∩ C| = |H₂ ∩ C|` for every conjugacy class `C` of `G`. Moreover a number field `F`
+arithmetically equivalent to a number field `K` embeds in every finite Galois extension of `ℚ` into
+which `K` embeds. So for an embedding `φ : K → L`, whose stabiliser in `G` is `Gal(L / φ K)`, the
+number fields arithmetically equivalent to `K` are, up to isomorphism, the fixed fields of the
 subgroups Gassmann equivalent to that stabiliser (LMFDB `gg.arithmetically_equivalent`).
 
 If `H₁` and `H₂` are Gassmann equivalent, their fixed fields have the same residue degrees above
@@ -39,8 +39,8 @@ such as the one fixing `L`.
 
 ## Main results
 
-* `NumberField.dedekindZeta_eq_of_forall_frobeniusCycleType_eq`: number fields with the same
-  residue degrees above every rational prime have the same Dedekind zeta function.
+* `NumberField.dedekindZeta_eq_of_forall_frobeniusCycleType_eq`: number fields with the same residue
+  degrees above every rational prime have the same Dedekind zeta function.
 * `NumberField.dedekindZeta_fixedField_eq_of_isGassmannEquivalent`: the fixed fields of Gassmann
   equivalent subgroups are arithmetically equivalent.
 * `NumberField.isGassmannEquivalent_of_dedekindZeta_fixedField_eq`: subgroups with arithmetically
@@ -85,8 +85,8 @@ end Subgroup
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- The height-one primes of `B` above a height-one prime `v` of `A` are the primes of `B` over
-`v`. -/
+/-- The height-one primes of `B` above a height-one prime `v` of `A` are the primes of `B` over `v`.
+-/
 def underEquivPrimesOver {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
     [Algebra A B] [Algebra.IsIntegral A B] [FaithfulSMul A B] (v : HeightOneSpectrum A) :
     {w : HeightOneSpectrum B // w.under A = v} ≃ v.asIdeal.primesOver B :=
@@ -127,10 +127,10 @@ lemma dedekindZeta_eq_iff : dedekindZeta E₁ = dedekindZeta E₂ ↔
     abscissaOfAbsConv_dedekindZetaCoeff_lt_top]
   exact forall₂_congr fun n _ ↦ Nat.cast_inj
 
-/-- **Number fields with the same residue degrees above every prime are arithmetically
-equivalent.** If two number fields have the same multiset of residue degrees above every prime of
-`ℚ`, then their primes correspond bijectively with the same absolute norms, so their Euler products,
-and hence their Dedekind zeta functions, agree. -/
+/-- **Number fields with the same residue degrees above every prime are arithmetically equivalent.**
+If two number fields have the same multiset of residue degrees above every prime of `ℚ`, then their
+primes correspond bijectively with the same absolute norms, so their Euler products, and hence their
+Dedekind zeta functions, agree. -/
 lemma dedekindZeta_eq_of_forall_frobeniusCycleType_eq
     (h : ∀ (p : Ideal (𝓞 ℚ)) [p.IsMaximal], frobeniusCycleType E₁ p = frobeniusCycleType E₂ p) :
     dedekindZeta E₁ = dedekindZeta E₂ := by
@@ -238,10 +238,10 @@ lemma isGassmannEquivalent_of_dedekindZeta_fixedField_eq
   exact dedekindZeta_eq_iff.mp h _ fun h0 ↦ v.ne_bot (Ideal.absNorm_eq_zero_iff.mp h0)
 
 variable [IsGalois ℚ L] in
-/-- **An arithmetically equivalent field embeds in every Galois extension containing the field.**
-If `F` and `K` have the same Dedekind zeta function and `K` embeds in a finite Galois extension
-`L` of `ℚ`, then so does `F`. In particular `F` lies in the Galois closure of `K`, and the two
-fields have the same Galois closure. -/
+/-- **An arithmetically equivalent field embeds in every Galois extension containing the field.** If
+`F` and `K` have the same Dedekind zeta function and `K` embeds in a finite Galois extension `L` of
+`ℚ`, then so does `F`. In particular `F` lies in the Galois closure of `K`, and the two fields have
+the same Galois closure. -/
 lemma nonempty_algHom_of_dedekindZeta_eq (φ : K →ₐ[ℚ] L) (h : dedekindZeta F = dedekindZeta K) :
     Nonempty (F →ₐ[ℚ] L) := by
   let ιL : L →ₐ[ℚ] AlgebraicClosure ℚ := IsAlgClosed.lift

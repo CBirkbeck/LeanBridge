@@ -165,8 +165,8 @@ private lemma deriv_theta_ne_zero (hw : w ∈ τ.periodPair.lattice) : deriv (th
     (theta_eq_zero_iff w).mpr hw]
   simpa using analyticOrderAt_theta hw
 
-/-- A theta function `s` of level `n` with `s(x) = 0` is `ϑ(z - x) g(z)` for an entire function
-`g`. -/
+/-- A theta function `s` of level `n` with `s(x) = 0` is `ϑ(z - x) g(z)` for an entire function `g`.
+-/
 private lemma IsTheta.exists_eq_mul (h : IsTheta τ n a b s) (hs : s ≠ 0) (hx : s x = 0) :
     ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ z, s z = theta τ (z - x) * g z := by
   classical

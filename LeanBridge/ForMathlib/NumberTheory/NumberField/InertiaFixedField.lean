@@ -10,9 +10,9 @@ import TauCeti.RingTheory.Invariant.Profinite.Inertia
 
 Let `K` be a field of characteristic zero, `K̄` its algebraic closure and `G = Gal(K̄/K)`, acting on
 the ring `𝓞 K̄` of algebraic integers of `K̄`. For a finite Galois extension `L` of `K` inside `K̄`,
-restriction `G → Gal(L/K)` maps the inertia group of a prime `P` of `𝓞 K̄` onto the inertia group
-of the prime `P ∩ 𝓞 L` of `𝓞 L`. The group `G` acts continuously on the discrete ring `𝓞 K̄`, and
-the kernel `Gal(K̄/L)` of restriction is a profinite group with invariants `𝓞 L`, so Tau Ceti's
+restriction `G → Gal(L/K)` maps the inertia group of a prime `P` of `𝓞 K̄` onto the inertia group of
+the prime `P ∩ 𝓞 L` of `𝓞 L`. The group `G` acts continuously on the discrete ring `𝓞 K̄`, and the
+kernel `Gal(K̄/L)` of restriction is a profinite group with invariants `𝓞 L`, so Tau Ceti's
 `Ideal.map_inertia_of_surjective_of_profinite` applies. Hence the inertia group of `P` lies in
 `Gal(K̄/L)` exactly when the inertia group of `P ∩ 𝓞 L` in `Gal(L/K)` is trivial, and a prime of a
 base below `𝓞 L` is unramified in `L` exactly when the inertia groups of all, equivalently of some,
@@ -91,8 +91,8 @@ variable [CharZero K] [FiniteDimensional K L] [IsGalois K L] {R : Type*} [CommRi
   [IsGaloisGroup Gal(L/K) R (𝓞 L)] (𝔭 : Ideal R) [𝔭.IsMaximal]
 
 /-- **A prime is unramified in `L` exactly when the inertia groups of the primes of `K̄` above it
-lie in `Gal(K̄/L)`**, for a finite Galois extension `L` of `K` inside `K̄` whose ring of integers
-is finite, flat and Galois over a base `R`. -/
+lie in `Gal(K̄/L)`**, for a finite Galois extension `L` of `K` inside `K̄` whose ring of integers is
+finite, flat and Galois over a base `R`. -/
 lemma isUnramifiedIn_iff_forall_inertia_le : Algebra.IsUnramifiedIn (𝓞 L) 𝔭 ↔
     ∀ P : Ideal (𝓞 (AlgebraicClosure K)), P.IsPrime → P.LiesOver 𝔭 →
       P.inertia Gal(AlgebraicClosure K/K) ≤ L.fixingSubgroup := by

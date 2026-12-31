@@ -5,18 +5,17 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.Hecke
 /-!
 # Hecke operators and Fourier coefficients of Maass forms
 
-If `f` has the Fourier expansion `f(z) = ∑_{n ∈ ℤ} a(n) √y K_{ir}(2π|n|y) e^{2πinx}`, then
-`T_p f` has the expansion with coefficients `a(pn) + a(n/p)` (the second term only for `p ∣ n`).
-The coefficients of such an expansion are determined by `f` wherever the Bessel factor does not
-vanish, so for a `T_p`-eigenfunction with eigenvalue `λ_p`, `a(p) = λ_p a(1)`: this is the LMFDB's
-statement that `c(p)` is the Hecke eigenvalue (`mf.maass.mwf.fourierexpansion`,
-`mf.maass.mwf.coefficients`), for the normalisation `c(1) = 1`. The cosine and sine expansions of
-even and odd forms are Fourier expansions with `a(±n) = c(n)/2`, resp. `a(±n) = ±c(n)/(2i)`.
+If `f` has the Fourier expansion `f(z) = ∑_{n ∈ ℤ} a(n) √y K_{ir}(2π|n|y) e^{2πinx}`, then `T_p f`
+has the expansion with coefficients `a(pn) + a(n/p)` (the second term only for `p ∣ n`). The
+coefficients of such an expansion are determined by `f` wherever the Bessel factor does not vanish,
+so for a `T_p`-eigenfunction with eigenvalue `λ_p`, `a(p) = λ_p a(1)`: this is the LMFDB's statement
+that `c(p)` is the Hecke eigenvalue (`mf.maass.mwf.fourierexpansion`, `mf.maass.mwf.coefficients`),
+for the normalisation `c(1) = 1`. The cosine and sine expansions of even and odd forms are Fourier
+expansions with `a(±n) = c(n)/2`, resp. `a(±n) = ±c(n)/(2i)`.
 
 ## Main results
 
-* `UpperHalfPlane.hasMaassFourierExpansion_maassHeckeOperator`: the Fourier coefficients of
-  `T_p f`.
+* `UpperHalfPlane.hasMaassFourierExpansion_maassHeckeOperator`: the Fourier coefficients of `T_p f`.
 * `UpperHalfPlane.HasMaassFourierExpansion.mul_besselK_eq`: uniqueness of the Fourier coefficients.
 * `UpperHalfPlane.HasMaassFourierExpansion.coeff_prime_eq`,
   `UpperHalfPlane.IsMaassHeckeEigenform.coeff_prime_eq`: `a(p) = λ_p a(1)`.
@@ -65,8 +64,8 @@ lemma sum_range_exp_two_pi_I_mul_div (hp : p ≠ 0) (n : ℤ) :
     exact ⟨n, by field_simp⟩
 
 /-- **The Fourier coefficients of `T_p f`**: if `f` has the Fourier expansion with coefficients
-`a(n)`, then `T_p f` has the Fourier expansion with coefficients `a(pn) + a(n/p)`, where the
-second term is present only when `p ∣ n`. -/
+`a(n)`, then `T_p f` has the Fourier expansion with coefficients `a(pn) + a(n/p)`, where the second
+term is present only when `p ∣ n`. -/
 lemma hasMaassFourierExpansion_maassHeckeOperator (hp : p ≠ 0)
     (h : HasMaassFourierExpansion f r a) :
     HasMaassFourierExpansion (maassHeckeOperator p f) r
@@ -315,8 +314,8 @@ lemma HasMaassCosineExpansion.hasMaassFourierExpansion (h : HasMaassCosineExpans
     rw [e1, e2, Complex.ofReal_cos, Complex.cos]
     ring1
 
-/-- **An absolutely convergent sine expansion is a Fourier expansion** with `a(n) = c(n)/(2i)`
-and `a(-n) = -c(n)/(2i)` for `n ≥ 1` and `a(0) = 0`. -/
+/-- **An absolutely convergent sine expansion is a Fourier expansion** with `a(n) = c(n)/(2i)` and
+`a(-n) = -c(n)/(2i)` for `n ≥ 1` and `a(0) = 0`. -/
 lemma HasMaassSineExpansion.hasMaassFourierExpansion (h : HasMaassSineExpansion f r c)
     (hs : ∀ z : ℍ,
       Summable fun k : ℕ+ ↦ ‖c k * √z.im * (Complex.I * r).besselK (2 * π * k * z.im)‖) :
@@ -357,8 +356,8 @@ lemma HasMaassCosineExpansion.coeff_prime_eq (hp : p.Prime) (h : HasMaassCosineE
   linear_combination 2 * h'
 
 /-- **The sine coefficients of an odd `T_p`-eigenfunction**: if `f` has an absolutely convergent
-sine expansion `∑ c(n) √y K_{ir}(2πny) sin(2πnx)` and `T_p f = λ_p f` on `ℍ` for a prime `p`,
-then `c(p) = λ_p c(1)`, provided `K_{ir}(2πy) ≠ 0` for some `y > 0`. -/
+sine expansion `∑ c(n) √y K_{ir}(2πny) sin(2πnx)` and `T_p f = λ_p f` on `ℍ` for a prime `p`, then
+`c(p) = λ_p c(1)`, provided `K_{ir}(2πy) ≠ 0` for some `y > 0`. -/
 lemma HasMaassSineExpansion.coeff_prime_eq (hp : p.Prime) (h : HasMaassSineExpansion f r c)
     (hs : ∀ z : ℍ, Summable fun k : ℕ+ ↦ ‖c k * √z.im * (Complex.I * r).besselK (2 * π * k * z.im)‖)
     (hT : ∀ z : ℂ, 0 < z.im → maassHeckeOperator p f z = heckeEigenvalue * f z) (hy : 0 < y)

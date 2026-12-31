@@ -13,22 +13,20 @@ newform `f` of nebentypus `χ` (LMFDB `cmf.newform_subspace`) is spanned by its 
 that the knowl decomposes into newform subspaces is therefore `S_k^{new}(N, [χ])`.
 
 This file proves that decomposition. The newforms of nebentypus `ψ` span `S_k^{new}(N, ψ)` (Tau
-Ceti's `HeckeRing.GL2.Newform.span_image_toCuspForm_eq_cuspFormsNew_inf_cuspFormCharSpace`), so
-the newforms with nebentypus in `[χ]` span `S_k^{new}(N, [χ])`. They are the newforms of the newform
-orbits whose nebentypus orbit (`HeckeRing.GL2.NewformOrbit.characterOrbit`) is `[χ]`, so the
-newform subspaces of these orbits span `S_k^{new}(N, [χ])`; and they are independent, as the
-newform subspaces of all the newform orbits are
-(`HeckeRing.GL2.NewformOrbit.iSupIndep_newformSubspace`).
+Ceti's `HeckeRing.GL2.Newform.span_image_toCuspForm_eq_cuspFormsNew_inf_cuspFormCharSpace`), so the
+newforms with nebentypus in `[χ]` span `S_k^{new}(N, [χ])`. They are the newforms of the newform
+orbits whose nebentypus orbit (`HeckeRing.GL2.NewformOrbit.characterOrbit`) is `[χ]`, so the newform
+subspaces of these orbits span `S_k^{new}(N, [χ])`; and they are independent, as the newform
+subspaces of all the newform orbits are (`HeckeRing.GL2.NewformOrbit.iSupIndep_newformSubspace`).
 
 ## Main definitions
 
-* `HeckeRing.GL2.cuspFormsNewGaloisOrbit` (LMFDB `cmf.newspace`): the newspace
-  `S_k^{new}(N, [χ])`.
+* `HeckeRing.GL2.cuspFormsNewGaloisOrbit` (LMFDB `cmf.newspace`): the newspace `S_k^{new}(N, [χ])`.
 
 ## Main results
 
-* `HeckeRing.GL2.span_image_toCuspForm_eq_cuspFormsNewGaloisOrbit`: the newforms with nebentypus
-  in `[χ]` span `S_k^{new}(N, [χ])`.
+* `HeckeRing.GL2.span_image_toCuspForm_eq_cuspFormsNewGaloisOrbit`: the newforms with nebentypus in
+  `[χ]` span `S_k^{new}(N, [χ])`.
 * `HeckeRing.GL2.Newform.newformSubspace_le_cuspFormsNewGaloisOrbit`: the newform subspace of a
   newform of nebentypus `χ` lies in `S_k^{new}(N, [χ])`.
 * `HeckeRing.GL2.NewformOrbit.iSupIndep_newformSubspace_characterOrbit`,
@@ -78,8 +76,8 @@ lemma Newform.newformSubspace_le_cuspFormsNewGaloisOrbit (f : Newform N k) :
 
 namespace NewformOrbit
 
-/-- **The newform subspaces of the newform orbits whose nebentypus lies in `[χ]` are
-independent.** -/
+/-- **The newform subspaces of the newform orbits whose nebentypus lies in `[χ]` are independent.**
+-/
 lemma iSupIndep_newformSubspace_characterOrbit :
     iSupIndep fun O : {O : NewformOrbit N k // O.characterOrbit = χ.galoisOrbit} ↦
       O.1.newformSubspace :=

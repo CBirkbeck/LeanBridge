@@ -6,23 +6,22 @@ import TauCeti.Analysis.Convex.Gauge.Basic
 /-!
 # Jarník's inequalities for the covering radius
 
-Let `L` be a full lattice in a finite-dimensional real normed space `E` of dimension `n ≥ 1` and
-`K` a `0`-symmetric convex body, with `0` in its interior. The covering radius, or inhomogeneous
+Let `L` be a full lattice in a finite-dimensional real normed space `E` of dimension `n ≥ 1` and `K`
+a `0`-symmetric convex body, with `0` in its interior. The covering radius, or inhomogeneous
 minimum, `μ` of `K` with respect to `L` (LMFDB `lattice.covering_radius`,
 `ZLattice.inhomogeneousMinimum`) is the infimum of the `t > 0` such that the translates `x + t K`,
 `x ∈ L`, cover `E`. This file proves that the infimum is a minimum, and Jarník's inequalities
 `λₙ / 2 ≤ μ ≤ (λ₁ + ⋯ + λₙ) / 2 ≤ (n / 2) λₙ` for the successive minima `λ₁ ≤ ⋯ ≤ λₙ` of `K` with
-respect to `L` (LMFDB `lattice.successive_minima`, Tau Ceti's `ZLattice.successiveMin`, indexed
-from `0`).
+respect to `L` (LMFDB `lattice.successive_minima`, Tau Ceti's `ZLattice.successiveMin`, indexed from
+`0`).
 
-* Upper bound: Tau Ceti gives independent vectors `a_i ∈ L` with `gauge K (a_i) = λ_i`; rounding
-  the coordinates of `y` in this basis gives `x ∈ L` with `y - x = ∑ r_i a_i`, `|r_i| ≤ 1/2`, so
+* Upper bound: Tau Ceti gives independent vectors `a_i ∈ L` with `gauge K (a_i) = λ_i`; rounding the
+  coordinates of `y` in this basis gives `x ∈ L` with `y - x = ∑ r_i a_i`, `|r_i| ≤ 1/2`, so
   `gauge K (y - x) ≤ (λ₁ + ⋯ + λₙ) / 2`.
 * Lower bound: if `L + t K = E` with `2 t < λₙ`, the lattice vectors in `2 t K` span a proper
-  subspace `W`, and every `z ∈ L` lies in `W + 2 L` (write `z / 2 = x + k` with `x ∈ L`,
-  `k ∈ t K`). So the image of `L` in `E / W`, a finitely generated `ℤ`-module, is twice itself; by
-  Nakayama's lemma an odd integer kills it, so it vanishes and `L ⊆ W`, which is impossible as `L`
-  spans `E`.
+  subspace `W`, and every `z ∈ L` lies in `W + 2 L` (write `z / 2 = x + k` with `x ∈ L`, `k ∈ t K`).
+  So the image of `L` in `E / W`, a finitely generated `ℤ`-module, is twice itself; by Nakayama's
+  lemma an odd integer kills it, so it vanishes and `L ⊆ W`, which is impossible as `L` spans `E`.
 * Attainment: for each `y`, the least gauge of `y - x`, `x ∈ L`, is attained among the finitely many
   `x` with `gauge K (y - x)` at most a covering radius, so it is at most every covering radius.
 
@@ -30,10 +29,10 @@ from `0`).
 
 * `ZLattice.inhomogeneousMinimum_le_half_sum_successiveMin`,
   `ZLattice.half_sum_successiveMin_le_mul_successiveMin` and
-  `ZLattice.half_successiveMin_le_inhomogeneousMinimum` (LMFDB `lattice.covering_radius`):
-  Jarník's inequalities.
-* `ZLattice.isLeast_inhomogeneousMinimum` (LMFDB `lattice.covering_radius`): the covering radius
-  is the least `t > 0` such that the translates of `t K` by `L` cover `E`.
+  `ZLattice.half_successiveMin_le_inhomogeneousMinimum` (LMFDB `lattice.covering_radius`): Jarník's
+  inequalities.
+* `ZLattice.isLeast_inhomogeneousMinimum` (LMFDB `lattice.covering_radius`): the covering radius is
+  the least `t > 0` such that the translates of `t K` by `L` cover `E`.
 
 ## References
 
@@ -103,8 +102,8 @@ lemma half_sum_successiveMin_le_mul_successiveMin (hK : 0 ∈ interior (K : Set 
   linarith
 
 /-- **Jarník's lower bound** (LMFDB `lattice.covering_radius`): the covering radius of a
-`0`-symmetric convex body `K` with respect to `L` is at least half the last successive minimum
-`λₙ` of `K` with respect to `L`. -/
+`0`-symmetric convex body `K` with respect to `L` is at least half the last successive minimum `λₙ`
+of `K` with respect to `L`. -/
 lemma half_successiveMin_le_inhomogeneousMinimum (hK : 0 ∈ interior (K : Set E))
     (hsymm : ∀ x ∈ (K : Set E), -x ∈ (K : Set E)) :
     successiveMin L K ⟨finrank ℝ E - 1, Nat.sub_lt finrank_pos one_pos⟩ / 2 ≤

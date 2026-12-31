@@ -66,8 +66,8 @@ lemma spEpsilon_spDelta_eq_ite (i j : Fin g) :
     spEpsilon i (spDelta j) = if i = j then 1 else 0 := by
   rw [spEpsilon_spDelta, Pi.single_apply]
 
-/-- The signed permutation of the coordinates of a weight: the coordinate `φ(δᵢ)` of `φ` becomes
-the coordinate `sᵢ φ(δᵢ)` at the index `π i`. -/
+/-- The signed permutation of the coordinates of a weight: the coordinate `φ(δᵢ)` of `φ` becomes the
+coordinate `sᵢ φ(δᵢ)` at the index `π i`. -/
 noncomputable def spAct (π : Equiv.Perm (Fin g)) (s : Fin g → ℤˣ) (φ : Dual ℂ (spCartan (g := g))) :
     Dual ℂ (spCartan (g := g)) :=
   ∑ i, (((s i : ℤ) : ℂ) * φ (spDelta i)) • spEpsilon (π i)

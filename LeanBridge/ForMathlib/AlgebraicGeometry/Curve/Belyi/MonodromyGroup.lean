@@ -6,12 +6,12 @@ import TauCeti.Analysis.Complex.RiemannSurface.BelyiPair.Hom
 
 Let `Q` be a regular analytic Belyi pair, `P` an analytic Belyi pair, and `q` a point of the fibre
 of `Q` over a point `b` of `ℂ ∖ {0, 1}`. A morphism `f : Q → P` is determined by its value at `q`,
-and the automorphisms of `Q` act on these morphisms by precomposition. When every point of the
-fibre of `P` over `b` is such a value, the permutations of that fibre induced by the automorphisms
-of `Q` are exactly the monodromy permutations of `P`. An automorphism `a` moves `q` along a loop
-`γ`, since the cover of `Q` is path connected, and `f (a q) = f (γ · q) = γ · f q` because morphisms
-commute with monodromy. Conversely a loop `γ` moves `q` to another point of the fibre, which is
-`a q` for some automorphism `a` because `Q` is regular.
+and the automorphisms of `Q` act on these morphisms by precomposition. When every point of the fibre
+of `P` over `b` is such a value, the permutations of that fibre induced by the automorphisms of `Q`
+are exactly the monodromy permutations of `P`. An automorphism `a` moves `q` along a loop `γ`, since
+the cover of `Q` is path connected, and `f (a q) = f (γ · q) = γ · f q` because morphisms commute
+with monodromy. Conversely a loop `γ` moves `q` to another point of the fibre, which is `a q` for
+some automorphism `a` because `Q` is regular.
 
 This is the topological half of the comparison between the monodromy group of a Belyi map and the
 Galois group of the Galois closure of its function field
@@ -24,18 +24,18 @@ Galois group of the Galois closure of its function field
 
 ## Main results
 
-* `TauCeti.AnalyticBelyiPair.Hom.fiberApply_injective`: a morphism is determined by its value at
-  one point of a fibre.
+* `TauCeti.AnalyticBelyiPair.Hom.fiberApply_injective`: a morphism is determined by its value at one
+  point of a fibre.
 * `TauCeti.AnalyticBelyiPair.Hom.fiberApply_monodromyPerm`: morphisms commute with monodromy.
 * `TauCeti.AnalyticBelyiPair.Iso.exists_smul_eq_of_isRegular`: the automorphisms of a regular pair
   act transitively on its fibres over `ℂ ∖ {0, 1}`.
-* `TauCeti.AnalyticBelyiPair.mem_range_monodromyPerm_iff`: the monodromy permutations of `P` are
-  the permutations induced by the automorphisms of a regular pair `Q` above it.
+* `TauCeti.AnalyticBelyiPair.mem_range_monodromyPerm_iff`: the monodromy permutations of `P` are the
+  permutations induced by the automorphisms of a regular pair `Q` above it.
 
 ## References
 
-* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
-  d'Enfants*, LMS Student Texts 79, Cambridge University Press, 2012, §2.8 and §4.3.
+* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+  LMS Student Texts 79, Cambridge University Press, 2012, §2.8 and §4.3.
 -/
 
 open Function TauCeti RiemannSurface ThricePuncturedSphere
@@ -61,9 +61,8 @@ lemma Hom.fiberApply_injective : Injective fun f : Q.Hom P ↦ f.fiberApply q :=
   eq_of_apply_eq (q : Q.β ⁻¹' Set.range toOnePoint) <| by
     simpa using congrArg (fun x : P.restrict ⁻¹' {b} ↦ ((x : P.β ⁻¹' Set.range toOnePoint) : P.X)) h
 
-/-- If there are at least as many morphisms `Q → P` as the degree of `P`, every point of a fibre
-of `P` over `ℂ ∖ {0, 1}` is the value of exactly one of them at a given point of the fibre of
-`Q`. -/
+/-- If there are at least as many morphisms `Q → P` as the degree of `P`, every point of a fibre of
+`P` over `ℂ ∖ {0, 1}` is the value of exactly one of them at a given point of the fibre of `Q`. -/
 lemma Hom.bijective_fiberApply (h : degree P.β ≤ Nat.card (Q.Hom P)) :
     Bijective fun f : Q.Hom P ↦ f.fiberApply q := by
   have : Finite (P.restrict ⁻¹' {b}) := (P.finite_restrict_preimage_singleton b).to_subtype
@@ -78,8 +77,8 @@ lemma Hom.fiberApply_monodromyPerm (γ : FundamentalGroup ThricePuncturedSphere 
     Q.isCoveringMap_restrict.fiberMap_monodromy P.isCoveringMap_restrict f.restrict
       f.restrict_comp_restrict γ.asHom q
 
-/-- Precomposing a morphism with an automorphism `a` amounts to evaluating it at the image under
-`a` of the point. -/
+/-- Precomposing a morphism with an automorphism `a` amounts to evaluating it at the image under `a`
+of the point. -/
 lemma Hom.fiberApply_smul (a : Q.Iso Q) : f.fiberApply (a • q) = (f.comp a.toHom).fiberApply q :=
   Subtype.ext <| Subtype.ext <| by simp
 

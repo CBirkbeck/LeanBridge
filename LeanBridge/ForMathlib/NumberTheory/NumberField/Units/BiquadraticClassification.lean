@@ -5,13 +5,13 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.Units.BiquadraticUnitIndex
 
 Kubota's list, as Mazur and Ullom quote it, sorts the units `U` of a real biquadratic field `K`
 modulo `±1` into the subtypes I (i), I (ii), I (iii), II (i), II (ii), III and IV (LMFDB
-`nf.galois_group.gmodule_v4_type_i_i` to `nf.galois_group.gmodule_v4_type_iv`; Mazur and Ullom
-split type IV further by the norms of the fundamental units), defined by which square roots of
-products of fundamental units `e₁, e₂, e₃` of the three quadratic subfields generate `U/{±1}`:
-the predicates `IsMazurUllomTypeI₁` to `IsMazurUllomTypeIV`. Every real biquadratic field has
-exactly one of the seven subtypes (`existsUnique_isMazurUllomType`). Mazur and Ullom's description
-of the four basic types I–IV as the isomorphism classes of the `ℤ[V₄]`-module `U/{±1}` (their
-Theorem 1 and Remark 1) is proved in `Units/BiquadraticGaloisModule.lean`.
+`nf.galois_group.gmodule_v4_type_i_i` to `nf.galois_group.gmodule_v4_type_iv`; Mazur and Ullom split
+type IV further by the norms of the fundamental units), defined by which square roots of products of
+fundamental units `e₁, e₂, e₃` of the three quadratic subfields generate `U/{±1}`: the predicates
+`IsMazurUllomTypeI₁` to `IsMazurUllomTypeIV`. Every real biquadratic field has exactly one of the
+seven subtypes (`existsUnique_isMazurUllomType`). Mazur and Ullom's description of the four basic
+types I–IV as the isomorphism classes of the `ℤ[V₄]`-module `U/{±1}` (their Theorem 1 and Remark 1)
+is proved in `Units/BiquadraticGaloisModule.lean`.
 
 The predicates say "for some fundamental units `e₁, e₂, e₃` of the three quadratic subfields", that
 is for some frame of quadratic units: some labelling of the subfields and some choice of their
@@ -84,8 +84,8 @@ lemma exists_isMazurUllomType : ∃ t, IsMazurUllomType K t := by
   exact ⟨t, (isMazurUllomType_iff t).mpr ⟨f.relabel π, h⟩⟩
 
 variable {t} in
-/-- **The subtypes are exclusive**: a real biquadratic field has at most one of the seven
-subtypes. -/
+/-- **The subtypes are exclusive**: a real biquadratic field has at most one of the seven subtypes.
+-/
 lemma eq_of_isMazurUllomType {t' : MazurUllomType} (h : IsMazurUllomType K t)
     (h' : IsMazurUllomType K t') : t = t' := by
   rcases (isMazurUllomType_iff t).mp h with ⟨f, hf⟩
@@ -94,9 +94,9 @@ lemma eq_of_isMazurUllomType {t' : MazurUllomType} (h : IsMazurUllomType K t)
     (π := f'.subfield.trans f.subfield.symm) (fun i ↦ f.unitClass_eq_or_eq_inv i f') hf hf'
 
 /-- **The classification of Kubota and of Mazur and Ullom**: every real biquadratic field has
-exactly one of the seven subtypes I (i), I (ii), I (iii), II (i), II (ii), III and IV, which say
-how square roots of products of fundamental units of its quadratic subfields generate its units
-modulo `±1`. -/
+exactly one of the seven subtypes I (i), I (ii), I (iii), II (i), II (ii), III and IV, which say how
+square roots of products of fundamental units of its quadratic subfields generate its units modulo
+`±1`. -/
 lemma existsUnique_isMazurUllomType : ∃! t, IsMazurUllomType K t := by
   rcases exists_isMazurUllomType (K := K) with ⟨t, ht⟩
   exact ⟨t, ht, fun _ h ↦ eq_of_isMazurUllomType h ht⟩

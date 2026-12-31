@@ -88,8 +88,8 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [F
 
 namespace WeierstrassCurve
 
-/-- **The function field of the projective model of an elliptic curve over a field has genus
-one.** -/
+/-- **The function field of the projective model of an elliptic curve over a field has genus one.**
+-/
 lemma genus_functionField_projModel {k : Type u} [Field k] (W : WeierstrassCurve k) [W.IsElliptic] :
     genus k W.projModel.functionField = 1 :=
   (genus_eq_of_ringEquiv (RingEquiv.refl k) W.projModelFunctionFieldBaseAlgEquiv.toRingEquiv

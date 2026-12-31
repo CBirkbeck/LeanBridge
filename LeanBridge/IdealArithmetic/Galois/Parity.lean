@@ -9,8 +9,8 @@ import LeanBridge.IdealArithmetic.DedekindProject.Discriminant.Discriminant
 /-!
 # Core Theorem 2 — discriminant square test (`disc` square ⟺ `Aₙ`)
 
-Decomposition: `.mathlib-quality/decomposition.md`, Result R2. Source: K. Conrad,
-*Galois groups as permutation groups*, Theorem 4.7 (p. 6).
+Decomposition: `.mathlib-quality/decomposition.md`, Result R2. Source: K. Conrad, *Galois groups as
+permutation groups*, Theorem 4.7 (p. 6).
 -/
 
 namespace IdealArithmetic.Galois
@@ -93,10 +93,10 @@ theorem discr_eq_prod_roots_sub_sq [CharZero F] (p : F[X]) (hmonic : p.Monic)
       ← mul_assoc, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow, one_mul]
 
 open scoped Classical in
-/-- **T003 / L2.2.** A Galois automorphism scales the Vandermonde product `δ = ∏_{i<j}(eᵢ − eⱼ)`
-of root differences by the sign of the permutation it induces on the roots. This is the heart of
-the discriminant test: it turns "`σ` induces an even permutation" into "`σ` fixes `δ`". Source:
-Conrad, *Galois groups as permutation groups*, Thm 4.7 proof (p. 6). -/
+/-- **T003 / L2.2.** A Galois automorphism scales the Vandermonde product `δ = ∏_{i<j}(eᵢ − eⱼ)` of
+root differences by the sign of the permutation it induces on the roots. This is the heart of the
+discriminant test: it turns "`σ` induces an even permutation" into "`σ` fixes `δ`". Source: Conrad,
+*Galois groups as permutation groups*, Thm 4.7 proof (p. 6). -/
 theorem galAction_apply_prod_roots_sub (p : F[X]) (σ : p.Gal)
     (e : Fin p.natDegree ≃ {x // x ∈ p.rootSet p.SplittingField}) :
     σ (∏ i, ∏ j ∈ Ioi i, ((e i : p.SplittingField) - (e j : p.SplittingField))) =
@@ -137,8 +137,8 @@ theorem galAction_apply_prod_roots_sub (p : F[X]) (σ : p.Gal)
 open scoped Classical in
 /-- **T004 / L2.3.** In characteristic ≠ 2, a Galois automorphism fixes the Vandermonde product `δ`
 iff the permutation it induces on the roots is even. The Vandermonde product is nonzero because the
-enumeration `e` lists *distinct* roots. Source: Conrad, *Galois groups as permutation groups*,
-Thm 4.7 proof (p. 6); the char-2 obstruction is Rmk 4.8. -/
+enumeration `e` lists *distinct* roots. Source: Conrad, *Galois groups as permutation groups*, Thm
+4.7 proof (p. 6); the char-2 obstruction is Rmk 4.8. -/
 theorem fixed_prod_roots_iff_mem_alternating (p : F[X]) (h2 : (2 : F) ≠ 0) (σ : p.Gal)
     (e : Fin p.natDegree ≃ {x // x ∈ p.rootSet p.SplittingField}) :
     σ (∏ i, ∏ j ∈ Ioi i, ((e i : p.SplittingField) - (e j : p.SplittingField))) =
@@ -198,8 +198,8 @@ open scoped Classical in
 /-- **T006 / Core Theorem 2 — the discriminant square test** (Conrad, *Galois groups as permutation
 groups*, Thm 4.7). For a monic separable polynomial over a characteristic-zero field, the image of
 the Galois group in the symmetric group on the roots lies in the alternating group iff the
-discriminant is a square. This determines whether `Gal f ⊆ Aₙ` from the base-field datum
-`disc f`. -/
+discriminant is a square. This determines whether `Gal f ⊆ Aₙ` from the base-field datum `disc f`.
+-/
 theorem range_galActionHom_le_alternatingGroup_iff [CharZero F] (p : F[X]) (hmonic : p.Monic)
     (hp : p.Separable) :
     MonoidHom.range (galActionHom p p.SplittingField) ≤ alternatingGroup _ ↔ IsSquare p.discr := by

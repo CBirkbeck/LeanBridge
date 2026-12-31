@@ -13,17 +13,17 @@ weight `k` and multiplier `v` on `G`.
 
 * The transformation law `P ∣[k] g = v(g) P` for `g ∈ G` holds as soon as the terms are constant on
   the cosets `G_s g'` (`w` divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`, and
-  `v(h) = (±1)^k` there): `P(gz) j(g, z)^{-k}` is `v(g)` times the sum of the terms at the
-  `g' g`, and right multiplication by `g` permutes the cosets.
+  `v(h) = (±1)^k` there): `P(gz) j(g, z)^{-k}` is `v(g)` times the sum of the terms at the `g' g`,
+  and right multiplication by `g` permutes the cosets.
 * Vanishing at the cusps: for every `δ ∈ SL(2, ℤ)`, `P ∣[k] δ` is the sum over the cosets of
   `conj(v(g)) e^{2πi (n/w) M z} j(M, z)^{-k}` with `M = γ_s⁻¹ g δ`, whose bottom rows `(c, d)` are
   distinct. On the strip `|Re z| ≤ 1/2`, `Im z ≥ 1`, a term with `c = 0` (so `d = ±1`) has modulus
-  `e^{-2π n y / w}`, and one with `c ≠ 0` at most `|cz + d|^{-k} ≤ y^{-1/2} r^{-(k - 1/2)}
-  ‖(c, d)‖^{-(k - 1/2)}`, where `|cz + d| ≥ |c| y ≥ y` and `|cz + d| ≥ r ‖(c, d)‖` (Mathlib's bound
-  for Eisenstein series). Summing over the distinct rows gives
-  `|P ∣[k] δ (z)| ≤ (e^{-2π n y / w} + C y^{-1/2}) Σ_{x ∈ ℤ²} ‖x‖^{-(k - 1/2)}` there, and since
-  `(P ∣[k] δ)(z + m) = (P ∣[k] δ T^m)(z)`, the same bound holds wherever `Im z ≥ 1`. It tends to
-  `0` as `Im z → ∞`. So `P` vanishes at every cusp `δ ∞ ∈ ℙ¹(ℚ)`, whatever the index of `G`.
+  `e^{-2π n y / w}`, and one with `c ≠ 0` at most
+  `|cz + d|^{-k} ≤ y^{-1/2} r^{-(k - 1/2)} ‖(c, d)‖^{-(k - 1/2)}`, where `|cz + d| ≥ |c| y ≥ y` and
+  `|cz + d| ≥ r ‖(c, d)‖` (Mathlib's bound for Eisenstein series). Summing over the distinct rows
+  gives `|P ∣[k] δ (z)| ≤ (e^{-2π n y / w} + C y^{-1/2}) Σ_{x ∈ ℤ²} ‖x‖^{-(k - 1/2)}` there, and
+  since `(P ∣[k] δ)(z + m) = (P ∣[k] δ T^m)(z)`, the same bound holds wherever `Im z ≥ 1`. It tends
+  to `0` as `Im z → ∞`. So `P` vanishes at every cusp `δ ∞ ∈ ℙ¹(ℚ)`, whatever the index of `G`.
 
 For the trivial multiplier this makes `P` a cusp form in Mathlib's sense.
 
@@ -34,8 +34,8 @@ For the trivial multiplier this makes `P` a cusp form in Mathlib's sense.
 ## Main results
 
 * `ModularForm.poincareSeries_slash`: the transformation law `P ∣[k] g = v(g) P`, `g ∈ G`.
-* `ModularForm.isZeroAtImInfty_poincareSeries_slash`: for `k ≥ 3`, `n ≥ 1` and `w ≥ 1`,
-  `P ∣[k] δ` tends to `0` at `i∞` for every `δ ∈ SL(2, ℤ)`.
+* `ModularForm.isZeroAtImInfty_poincareSeries_slash`: for `k ≥ 3`, `n ≥ 1` and `w ≥ 1`, `P ∣[k] δ`
+  tends to `0` at `i∞` for every `δ ∈ SL(2, ℤ)`.
 * `ModularForm.isZeroAt_poincareSeries`: `P` vanishes at every cusp of `G`.
 * `ModularForm.poincareSeries_mem_multiplierCuspSpace`: `P` is a cusp form of weight `k` and
   multiplier `v` on `G`.
@@ -80,10 +80,10 @@ lemma tsum_poincareTerm_mul
   exact tsum_congr fun q ↦ (poincareTerm_eq_of_rightRel γ v k n w z hw hv <|
     Quotient.exact ((congrArg e q.out_eq).trans (Quotient.out_eq (e q)).symm)).symm
 
-/-- **The transformation law of Poincaré series** (LMFDB `specialfunction.poincare`): when the
-terms are constant on the cosets `G_s g'` (`w` divides the translations of the
-`γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`, and `v(h) = (±1)^k` there), `P ∣[k] g = v(g) P` for every
-`g ∈ G`, since right multiplication by `g` permutes the cosets. -/
+/-- **The transformation law of Poincaré series** (LMFDB `specialfunction.poincare`): when the terms
+are constant on the cosets `G_s g'` (`w` divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`,
+`h ∈ G_s`, and `v(h) = (±1)^k` there), `P ∣[k] g = v(g) P` for every `g ∈ G`, since right
+multiplication by `g` permutes the cosets. -/
 lemma poincareSeries_slash (hw : ∀ h ∈ cuspStabilizer G γ, (w : ℤ) ∣ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 0 1)
     (hv : ∀ h ∈ cuspStabilizer G γ, (v h : ℂ) = ((γ⁻¹ * (h : SL(2, ℤ)) * γ) 1 1 : ℂ) ^ k) :
     poincareSeries γ v k n w ∣[k] (g : SL(2, ℤ)) = (v g : ℂ) • poincareSeries γ v k n w := by
@@ -203,8 +203,8 @@ lemma norm_poincareSeries_slash_le (hk : 3 ≤ k) (hn : 0 ≤ n) (hz : z ∈ ver
 
 variable {k n w} in
 /-- **Poincaré series of weight `k ≥ 3` and index `n ≥ 1` vanish at every cusp of `SL(2, ℤ)`**
-(LMFDB `specialfunction.poincare`): `P ∣[k] δ` tends to `0` at `i∞` for every `δ ∈ SL(2, ℤ)`,
-being bounded by `(e^{-2π n y / w} + C y^{-1/2}) Σ_{x ∈ ℤ²} ‖x‖^{-(k - 1/2)}` for `y = Im z ≥ 1`. -/
+(LMFDB `specialfunction.poincare`): `P ∣[k] δ` tends to `0` at `i∞` for every `δ ∈ SL(2, ℤ)`, being
+bounded by `(e^{-2π n y / w} + C y^{-1/2}) Σ_{x ∈ ℤ²} ‖x‖^{-(k - 1/2)}` for `y = Im z ≥ 1`. -/
 lemma isZeroAtImInfty_poincareSeries_slash (hk : 3 ≤ k) (hn : 0 < n) (hw : 0 < w) :
     IsZeroAtImInfty (poincareSeries γ v k n w ∣[k] δ) := by
   have hbound (z : ℍ) (hz : 1 ≤ z.im) : ‖(poincareSeries γ v k n w ∣[k] δ) z‖ ≤
@@ -264,9 +264,9 @@ lemma poincareSeries_mem_multiplierCuspSpace (hk : 3 ≤ k) (hn : 0 < n) (hw₀ 
 
 variable {k n w} in
 /-- The `n`-th **Poincaré series** (LMFDB `specialfunction.poincare`) of weight `k ≥ 3` and trivial
-multiplier on `G` at the cusp `γ_s ∞` of width `w`, for `n ≥ 1`, as a cusp form for the image of
-`G` in `GL(2, ℝ)` (Mathlib's `CuspForm`), when `w` divides the translations of the
-`γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`, and `(±1)^k = 1` there (`k` even at an irregular cusp). -/
+multiplier on `G` at the cusp `γ_s ∞` of width `w`, for `n ≥ 1`, as a cusp form for the image of `G`
+in `GL(2, ℝ)` (Mathlib's `CuspForm`), when `w` divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`,
+`h ∈ G_s`, and `(±1)^k = 1` there (`k` even at an irregular cusp). -/
 noncomputable def poincareCuspForm (hk : 3 ≤ k) (hn : 0 < n) (hw₀ : 0 < w)
     (hw : ∀ h ∈ cuspStabilizer G γ, (w : ℤ) ∣ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 0 1)
     (hv : ∀ h ∈ cuspStabilizer G γ, ((γ⁻¹ * (h : SL(2, ℤ)) * γ) 1 1 : ℂ) ^ k = 1) :

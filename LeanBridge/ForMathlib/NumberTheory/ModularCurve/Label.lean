@@ -5,8 +5,8 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GenusOfOpenSubgroup
 
 The LMFDB labels the modular curve `X_H` of an open subgroup `H ≤ GL₂(ℤ̂)` with `det(H) = ℤ̂ˣ` by
 the label of `H`. When `-I ∈ H` it is `N.i.g.c.n`, where `N`, `i` and `g` are the level, the index
-and the genus of `H`; when `-I ∉ H` it is `N.i.g-M.c.m.n`, where `M` is the level of
-`H' = ⟨H, -I⟩` and `i = 2j` for the index `j` of `H'`, whose label is `M.j.g.c.m`.
+and the genus of `H`; when `-I ∉ H` it is `N.i.g-M.c.m.n`, where `M` is the level of `H' = ⟨H, -I⟩`
+and `i = 2j` for the index `j` of `H'`, whose label is `M.j.g.c.m`.
 
 The base-`26` ordinal `c` of the Gassmann class among the groups of the same level, index and genus,
 the integer `n` distinguishing nonconjugate groups and the integer `m` of the label of `H'` follow
@@ -28,8 +28,8 @@ genus, as the label `M.j.g.c.m` of `H'` says, is not formalised.
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.ModularCurveLabel` (LMFDB `modcurve.label`): the mathematically
-  defined part of the label of a modular curve.
+* `Matrix.GeneralLinearGroup.ModularCurveLabel` (LMFDB `modcurve.label`): the mathematically defined
+  part of the label of a modular curve.
 * `Matrix.GeneralLinearGroup.modularCurveLabel` (LMFDB `modcurve.label`): that of `X_H`.
 
 ## Main results
@@ -37,8 +37,8 @@ genus, as the label `M.j.g.c.m` of `H'` says, is not formalised.
 * `Matrix.GeneralLinearGroup.index_eq_two_mul_index_adjoinNegOne`: when `-I ∉ H`, the index of `H`
   is twice the index of `⟨H, -I⟩`.
 * `Matrix.GeneralLinearGroup.adelicLevel_conj`, `Matrix.GeneralLinearGroup.index_conj` and
-  `Matrix.GeneralLinearGroup.adjoinNegOneLevel_modularCurveLabel_conj`: conjugate subgroups have
-  the same level, index, and level of `⟨H, -I⟩`.
+  `Matrix.GeneralLinearGroup.adjoinNegOneLevel_modularCurveLabel_conj`: conjugate subgroups have the
+  same level, index, and level of `⟨H, -I⟩`.
 -/
 
 open scoped Pointwise

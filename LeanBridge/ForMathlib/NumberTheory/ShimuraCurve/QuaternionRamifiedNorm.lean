@@ -9,13 +9,13 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionTraceNorm
 /-!
 # The reduced norm of a quaternion algebra at a ramified prime
 
-Let `B` be a quaternion algebra over `ℚ`, a central simple `ℚ`-algebra of dimension `4`, ramified
-at a prime `p`: `B ⊗ ℚ_p` is a division algebra (LMFDB `shimcurve.discb`). Then the `p`-adic
-absolute value of the reduced norm behaves like the square of an absolute value on `B`:
-`|trd(z)|_p² ≤ |nrd(z)|_p` for every `z ∈ B`, and `|nrd(x + y)|_p ≤ max(|nrd(x)|_p, |nrd(y)|_p)`.
-So the elements of `B` whose reduced norm is a `p`-adic integer form a subring; in the local
-theory, which is not needed here, they are the elements of `B` in the unique maximal `ℤ_p`-order
-of `B ⊗ ℚ_p`.
+Let `B` be a quaternion algebra over `ℚ`, a central simple `ℚ`-algebra of dimension `4`, ramified at
+a prime `p`: `B ⊗ ℚ_p` is a division algebra (LMFDB `shimcurve.discb`). Then the `p`-adic absolute
+value of the reduced norm behaves like the square of an absolute value on `B`:
+`|trd(z)|_p² ≤ |nrd(z)|_p` for every `z ∈ B`, and `|nrd(x + y)|_p ≤ max(|nrd(x)|_p, |nrd(y)|_p)`. So
+the elements of `B` whose reduced norm is a `p`-adic integer form a subring; in the local theory,
+which is not needed here, they are the elements of `B` in the unique maximal `ℤ_p`-order of
+`B ⊗ ℚ_p`.
 
 The first inequality comes from Hensel's lemma. If `|trd(z)|_p² > |nrd(z)|_p`, then
 `1 - 4 nrd(z) / trd(z)²` is a square in `ℤ_p` (Tau Ceti's
@@ -288,9 +288,9 @@ end Subalgebra
 
 namespace QuaternionAlgebra
 
-/-- **`(-1, 3 / ℚ)` is ramified at `3`**: `ℚ_3 ⊗ (-1, 3 / ℚ) ≅ (-1, 3 / ℚ_3)` is a division
-algebra by Tau Ceti's splitting criterion, as `3` is not a sum of two squares in `ℚ_3`: the
-Hilbert symbol `(-1, 3)_3` is `-1` (Tau Ceti's
+/-- **`(-1, 3 / ℚ)` is ramified at `3`**: `ℚ_3 ⊗ (-1, 3 / ℚ) ≅ (-1, 3 / ℚ_3)` is a division algebra
+by Tau Ceti's splitting criterion, as `3` is not a sum of two squares in `ℚ_3`: the Hilbert symbol
+`(-1, 3)_3` is `-1` (Tau Ceti's
 `TauCeti.Padic.hilbertSymbol_neg_one_eq_neg_one_of_mod_four_eq_three`). -/
 lemma isRamifiedAt_negOne_three : IsRamifiedAt ℍ[ℚ,-1,3] ⟨3, Nat.prime_three⟩ := by
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩

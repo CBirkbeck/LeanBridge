@@ -8,8 +8,8 @@ import TauCeti.GroupTheory.Automorphism.Outer.Basic
 # Complete groups
 
 A group `G` is complete if the conjugation map `G →* Aut(G)` is an isomorphism: `G` has trivial
-centre and every automorphism of `G` is inner. A complete group is a direct factor of every group
-in which it is a normal subgroup, its complement being its centralizer.
+centre and every automorphism of `G` is inner. A complete group is a direct factor of every group in
+which it is a normal subgroup, its complement being its centralizer.
 
 ## Main definitions
 
@@ -35,9 +35,9 @@ variable (G : Type*) [Group G] {H : Type*} [Group H]
 `MulAut.conj : G →* MulAut G` is bijective, that is, if `G` has trivial centre and every
 automorphism of `G` is inner (`Group.isComplete_iff`).
 
-The knowl also lists the condition that "the natural map from `G` to its inner automorphism group
-is an isomorphism", which only says that the centre is trivial: the intended map is the one to the
-full automorphism group, as here. Its third condition, that `G` is a direct factor of every group
+The knowl also lists the condition that "the natural map from `G` to its inner automorphism group is
+an isomorphism", which only says that the centre is trivial: the intended map is the one to the full
+automorphism group, as here. Its third condition, that `G` is a direct factor of every group
 containing it as a normal subgroup, follows from completeness
 (`Subgroup.isComplement'_centralizer`), and conversely implies it, a theorem of Baer
 (`Group.isComplete_iff_forall_exists_isComplement'`). -/

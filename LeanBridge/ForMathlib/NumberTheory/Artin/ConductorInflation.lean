@@ -5,12 +5,12 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.ArtinConductorInflation
 /-!
 # Independence of the Artin conductor from the Galois field
 
-The knowl `artin.conductor` defines the conductor of an Artin representation through a finite
-Galois extension `K/ℚ` through whose Galois group it factors. We prove that the conductor does not
-depend on that choice. For number fields `K₁ ⊆ K₂` Galois over `ℚ` and a representation `ρ` of
-`Gal(K₁/ℚ)`, the inflation `ρ ∘ (σ ↦ σ|_{K₁})` to `Gal(K₂/ℚ)` has the same exponents `f(ρ, p)`,
-hence the same conductor. At primes `w₂ ∣ w₁ ∣ p` of `K₂ ⊇ K₁ ⊇ ℚ`, restriction carries the
-decomposition group of `w₂` to that of `w₁`, and on the completions it is the restriction
+The knowl `artin.conductor` defines the conductor of an Artin representation through a finite Galois
+extension `K/ℚ` through whose Galois group it factors. We prove that the conductor does not depend
+on that choice. For number fields `K₁ ⊆ K₂` Galois over `ℚ` and a representation `ρ` of `Gal(K₁/ℚ)`,
+the inflation `ρ ∘ (σ ↦ σ|_{K₁})` to `Gal(K₂/ℚ)` has the same exponents `f(ρ, p)`, hence the same
+conductor. At primes `w₂ ∣ w₁ ∣ p` of `K₂ ⊇ K₁ ⊇ ℚ`, restriction carries the decomposition group of
+`w₂` to that of `w₁`, and on the completions it is the restriction
 `Gal(K₂_{w₂}/ℚ_p) → Gal(K₁_{w₁}/ℚ_p)`, both being the unique continuous extensions of the same
 automorphisms of `K₁`. So the local representation at `w₂` is the inflation of the one at `w₁`, and
 the local Artin conductor exponent is invariant under inflation
@@ -27,9 +27,9 @@ field.
   `Representation.artinConductor_comp_restrictNormalHom` (LMFDB `artin.conductor`): the exponents
   and the conductor are invariant under inflation along a tower of Galois number fields.
 * `Representation.IsArtin.artinConductorExponent_eq_artinConductorExponent_galoisFactor` and
-  `Representation.IsArtin.artinConductor_eq_artinConductor_galoisFactor` (LMFDB
-  `artin.conductor`): the exponents and the conductor of an Artin representation, computed in any
-  finite Galois `K ⊆ ℚ̄` through which it factors, are those computed in its Artin field.
+  `Representation.IsArtin.artinConductor_eq_artinConductor_galoisFactor` (LMFDB `artin.conductor`):
+  the exponents and the conductor of an Artin representation, computed in any finite Galois `K ⊆ ℚ̄`
+  through which it factors, are those computed in its Artin field.
 
 ## References
 
@@ -147,8 +147,8 @@ lemma artinConductorExponent_comp_restrictNormalHom (p : Nat.Primes) :
 
 /-- **The Artin conductor does not depend on the Galois field** (LMFDB `artin.conductor`): for
 number fields `K₁ ⊆ K₂` Galois over `ℚ` and a representation `ρ` of `Gal(K₁/ℚ)` on a
-finite-dimensional complex vector space, the inflation of `ρ` to `Gal(K₂/ℚ)` has the same
-conductor. -/
+finite-dimensional complex vector space, the inflation of `ρ` to `Gal(K₂/ℚ)` has the same conductor.
+-/
 lemma artinConductor_comp_restrictNormalHom :
     artinConductor (ρ.comp (AlgEquiv.restrictNormalHom (K₁ := K₂) K₁)) = ρ.artinConductor := by
   simp only [artinConductor, artinConductorExponent_comp_restrictNormalHom]
@@ -162,9 +162,9 @@ variable {ρ : Representation ℂ Gal(AlgebraicClosure ℚ/ℚ) V} (h : ρ.IsArt
   {ρ' : Representation ℂ Gal(K/ℚ) V}
 
 /-- **The exponents of the Artin conductor of an Artin representation are well defined** (LMFDB
-`artin.conductor`): for every finite Galois extension `K ⊆ ℚ̄` of `ℚ` and every representation
-`ρ'` of `Gal(K/ℚ)` through which the Artin representation `ρ` factors, the exponent `f(ρ', p)` is
-the exponent computed in the Artin field of `ρ`, whatever `K`. -/
+`artin.conductor`): for every finite Galois extension `K ⊆ ℚ̄` of `ℚ` and every representation `ρ'`
+of `Gal(K/ℚ)` through which the Artin representation `ρ` factors, the exponent `f(ρ', p)` is the
+exponent computed in the Artin field of `ρ`, whatever `K`. -/
 lemma artinConductorExponent_eq_artinConductorExponent_galoisFactor
     (hρ' : ∀ σ, ρ' (AlgEquiv.restrictNormalHom K σ) = ρ σ) (p : Nat.Primes) :
     haveI : FiniteDimensional ℚ ρ.artinField := h.finiteDimensional

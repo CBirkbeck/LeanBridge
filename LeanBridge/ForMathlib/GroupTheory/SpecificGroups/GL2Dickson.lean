@@ -170,8 +170,8 @@ lemma conj_upperRightHom_mem_of_mem (hs : s ≠ 0) {P : GL (Fin 2) (ZMod p)}
 /-- **A subgroup of `GL₂(𝔽_p)` containing an element of order `p` contains `SL₂(𝔽_p)` or lies in a
 Borel subgroup**, up to conjugacy (Proposition 3.1 of Sutherland, arXiv:1504.07618v7): an element
 `x` of order `p` has a fixed vector `v`. If `H` preserves the line of `v`, it lies in a Borel
-subgroup. Otherwise, for `h ∈ H` moving this line, `x` and `h x h⁻¹` are, in the basis
-`(v, h v)`, an upper and a lower triangular transvection, whose powers generate `SL₂(𝔽_p)`. -/
+subgroup. Otherwise, for `h ∈ H` moving this line, `x` and `h x h⁻¹` are, in the basis `(v, h v)`,
+an upper and a lower triangular transvection, whose powers generate `SL₂(𝔽_p)`. -/
 lemma holds_G_or_holds_B_of_orderOf_eq (hxH : x ∈ H) (hx : orderOf x = p) :
     SutherlandClass.Holds p H .G ∨ SutherlandClass.Holds p H .B := by
   have hN : x.val - 1 ≠ 0 := fun hN ↦ by
@@ -698,10 +698,9 @@ lemma HasDihedralImage.of_mem_subgroupConjClass (hK : K ∈ subgroupConjClass p 
     ((projectiveImageMapConjEquiv H _).trans e)
 
 variable (H) in
-/-- **Dickson's classification of the subgroups of `GL₂(𝔽_p)`** (LMFDB
-`ec.galois_rep_modell_image`; Proposition 3.1 of Sutherland, arXiv:1504.07618v7): every subgroup of
-`GL₂(𝔽_p)` satisfies the condition of one of Sutherland's classes `G`, `B`, `Cs`, `Cn`, `Ns`, `Nn`,
-`A4`, `S4`, `A5`. -/
+/-- **Dickson's classification of the subgroups of `GL₂(𝔽_p)`** (LMFDB `ec.galois_rep_modell_image`;
+Proposition 3.1 of Sutherland, arXiv:1504.07618v7): every subgroup of `GL₂(𝔽_p)` satisfies the
+condition of one of Sutherland's classes `G`, `B`, `Cs`, `Cn`, `Ns`, `Nn`, `A4`, `S4`, `A5`. -/
 lemma exists_holds : ∃ S : SutherlandClass, S.Holds p H := by
   by_cases hpH : p ∣ Nat.card H
   · rcases exists_prime_orderOf_dvd_card' p hpH with ⟨x, hx⟩

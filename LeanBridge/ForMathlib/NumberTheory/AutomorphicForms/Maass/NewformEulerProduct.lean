@@ -203,8 +203,8 @@ lemma IsMaassNewform.coeff_prime_pow_add_two (hF : IsMaassNewform N 1 eigenvalue
 /-- **The Euler factor at a prime is the inverse of the series of the coefficients at its powers**:
 for a Maass newform `F` of weight `0` on `Γ₀(N)` with trivial character, `N ≠ 0`, with a cosine or a
 sine expansion with coefficients `c(n)`, `c(1) = 1`, and a prime `p`, the polynomial
-`1 - c(p) X + X²` (`p ∤ N`) or `1 - c(p) X` (`p ∣ N`) times the power series `∑ c(p^k) X^k` is
-`1`. -/
+`1 - c(p) X + X²` (`p ∤ N`) or `1 - c(p) X` (`p ∣ N`) times the power series `∑ c(p^k) X^k` is `1`.
+-/
 lemma IsMaassNewform.maassEulerPolynomial_mul_mk (hF : IsMaassNewform N 1 eigenvalue F)
     (hc : HasMaassCosineExpansion (F ∘ ofComplex) R c ∨ HasMaassSineExpansion (F ∘ ofComplex) R c)
     (hc1 : c 1 = 1) (hp : p.Prime) :

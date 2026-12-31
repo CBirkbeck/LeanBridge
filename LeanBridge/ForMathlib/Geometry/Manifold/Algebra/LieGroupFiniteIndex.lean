@@ -16,8 +16,8 @@ finite index.
 
 A closed subgroup `K` of `G` is a Lie group, modelled on its Lie algebra, by Cartan's
 closed-subgroup theorem (Tau Ceti's
-`TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`). So the
-identity component of `K` lies in each of its subgroups of finite index.
+`TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`). So the identity
+component of `K` lies in each of its subgroups of finite index.
 
 ## Main results
 

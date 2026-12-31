@@ -22,13 +22,13 @@ character `χ` modulo `N`, `E_χ(ix/√N) = √(x/√N) F_χ(x)` on the imaginar
 `F_χ(x) = Λ(0, χ)/4 + θ_χ(x)`, where `θ_χ` is the theta series of the coefficients
 (`UpperHalfPlane.maassTheta`). If `χ` is primitive, even and nontrivial, the transformation law
 `E_χ(-1/(Nz)) = ε E_{χ⁻¹}(z)` under the Fricke involution, with `ε = √N / τ(χ⁻¹)`
-(`UpperHalfPlane.eisensteinHalf_frickeGL_smul`), becomes `F_χ(1/x) = ε x F_{χ⁻¹}(x)`. So the
-Mellin transform `Λ_χ(s) = 4 ∫_0^∞ θ_χ(x) x^s dx/x`, which is `N^{s/2} Γ_ℝ(s)² ζ(s) L(s, χ)` for
+(`UpperHalfPlane.eisensteinHalf_frickeGL_smul`), becomes `F_χ(1/x) = ε x F_{χ⁻¹}(x)`. So the Mellin
+transform `Λ_χ(s) = 4 ∫_0^∞ θ_χ(x) x^s dx/x`, which is `N^{s/2} Γ_ℝ(s)² ζ(s) L(s, χ)` for
 `Re s > 1`, continues to a holomorphic function on `ℂ ∖ {0, 1}` with `Λ_χ(1 - s) = ε Λ_{χ⁻¹}(s)`
-(Mathlib's `WeakFEPair`). For `K` real quadratic, `χ_D⁻¹ = χ_D`, and this is the functional
-equation of `D^{s/2} Γ_ℝ(s)² ζ_K(s)`, with root number `√D / τ(χ_D)`. Comparing it with Hecke's
-functional equation `Λ_K(1 - s) = Λ_K(s)` (`LeanBridge.completedDedekindZeta_one_sub`) gives
-`τ(χ_D) = √D`, which is Gauss's theorem for positive fundamental discriminants.
+(Mathlib's `WeakFEPair`). For `K` real quadratic, `χ_D⁻¹ = χ_D`, and this is the functional equation
+of `D^{s/2} Γ_ℝ(s)² ζ_K(s)`, with root number `√D / τ(χ_D)`. Comparing it with Hecke's functional
+equation `Λ_K(1 - s) = Λ_K(s)` (`LeanBridge.completedDedekindZeta_one_sub`) gives `τ(χ_D) = √D`,
+which is Gauss's theorem for positive fundamental discriminants.
 
 ## Main definitions
 
@@ -40,13 +40,13 @@ functional equation `Λ_K(1 - s) = Λ_K(s)` (`LeanBridge.completedDedekindZeta_o
   `L`-function of `E_χ` is `ζ(s) L(s, χ)` for `Re s > 1`.
 * `UpperHalfPlane.completedEisensteinHalfLFunction_eq_mul`,
   `UpperHalfPlane.differentiableOn_completedEisensteinHalfLFunction`,
-  `UpperHalfPlane.completedEisensteinHalfLFunction_one_sub`: for `χ` primitive, even and
-  nontrivial, `Λ_χ(s) = N^{s/2} Γ_ℝ(s)² ζ(s) L(s, χ)` for `Re s > 1`, `Λ_χ` is holomorphic on
-  `ℂ ∖ {0, 1}`, and `Λ_χ(1 - s) = (√N / τ(χ⁻¹)) Λ_{χ⁻¹}(s)`.
+  `UpperHalfPlane.completedEisensteinHalfLFunction_one_sub`: for `χ` primitive, even and nontrivial,
+  `Λ_χ(s) = N^{s/2} Γ_ℝ(s)² ζ(s) L(s, χ)` for `Re s > 1`, `Λ_χ` is holomorphic on `ℂ ∖ {0, 1}`, and
+  `Λ_χ(1 - s) = (√N / τ(χ⁻¹)) Λ_{χ⁻¹}(s)`.
 * `NumberField.isMaassWaveFunction_eisensteinHalf`: for `K` real quadratic, `E_{χ_D}` is a Maass
   wave function on `Γ₀(D)` with character `χ_D` and eigenvalue `1/4`.
-* `NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta`: the zeta function of a
-  quadratic field is the `L`-function of `E_{χ_D}`, a Maass wave function if the field is real.
+* `NumberField.maassLFunction_eisensteinHalf_sub_eq_dedekindZeta`: the zeta function of a quadratic
+  field is the `L`-function of `E_{χ_D}`, a Maass wave function if the field is real.
 * `NumberField.completedEisensteinHalfLFunction_eq_mul_dedekindZeta`,
   `NumberField.differentiableOn_completedEisensteinHalfLFunction`,
   `NumberField.completedEisensteinHalfLFunction_one_sub`: the functional equation of the zeta
@@ -80,8 +80,8 @@ private lemma norm_sum_divisors_le (n : ℕ+) : ‖∑ d ∈ (n : ℕ).divisors,
 
 variable [NeZero N]
 
-/-- **The L-function of `E_χ` is `ζ(s) L(s, χ)`** (LMFDB `lfunction.history.maass`): for a
-Dirichlet character `χ`, the Dirichlet series `∑ a(n) n^{-s}`, where `a(n) = ∑_{d ∣ n} χ(d)` are the
+/-- **The L-function of `E_χ` is `ζ(s) L(s, χ)`** (LMFDB `lfunction.history.maass`): for a Dirichlet
+character `χ`, the Dirichlet series `∑ a(n) n^{-s}`, where `a(n) = ∑_{d ∣ n} χ(d)` are the
 coefficients of the cosine expansion of `E_χ(z) - (Λ(0, χ) / 4) √y`, is `ζ(s) L(s, χ)` for
 `Re s > 1`. -/
 lemma maassLFunction_eisensteinHalf_sub (hs : 1 < s.re) :
@@ -143,8 +143,8 @@ the coefficients `∑_{d ∣ n} χ(d)` of `E_χ` (`maassTheta`), so that
 for the Gauss sum `τ(χ⁻¹)`, `Λ_χ(s) = 4 M(s) - Λ(0, χ)/s - ε Λ(0, χ⁻¹)/(1 - s)`, where `M` is the
 Mellin transform of the function equal to `θ(x)` for `x > 1` and to
 `Λ(0, χ)/4 + θ(x) - ε Λ(0, χ⁻¹)/(4x)` for `0 < x < 1`: this is `4` times the `Λ` of Mathlib's
-`WeakFEPair`. For `χ` primitive, even and nontrivial, `Λ_χ(s)` is `N^{s/2} Γ_ℝ(s)² ζ(s) L(s, χ)`
-for `Re s > 1` (`completedEisensteinHalfLFunction_eq_mul`), it is holomorphic on `ℂ ∖ {0, 1}`
+`WeakFEPair`. For `χ` primitive, even and nontrivial, `Λ_χ(s)` is `N^{s/2} Γ_ℝ(s)² ζ(s) L(s, χ)` for
+`Re s > 1` (`completedEisensteinHalfLFunction_eq_mul`), it is holomorphic on `ℂ ∖ {0, 1}`
 (`differentiableOn_completedEisensteinHalfLFunction`), and `Λ_χ(1 - s) = ε Λ_{χ⁻¹}(s)`
 (`completedEisensteinHalfLFunction_one_sub`) (LMFDB `lfunction.history.maass`). -/
 noncomputable def completedEisensteinHalfLFunction : ℂ → ℂ :=
@@ -248,8 +248,8 @@ variable (s) in
 `τ(χ⁻¹)`, the completed `L`-function of Maass's wave function satisfies
 `Λ_χ(1 - s) = (√N / τ(χ⁻¹)) Λ_{χ⁻¹}(s)`. This is Hecke's method with `E_χ` in place of an analytic
 automorphic function: the transformation law `E_χ(-1/(Nz)) = (√N / τ(χ⁻¹)) E_{χ⁻¹}(z)` under the
-Fricke involution (`eisensteinHalf_frickeGL_smul`) becomes
-`F_χ(1/x) = (√N / τ(χ⁻¹)) x F_{χ⁻¹}(x)` for `F_χ(x) = E_χ(ix/√N) / √(x/√N)`. -/
+Fricke involution (`eisensteinHalf_frickeGL_smul`) becomes `F_χ(1/x) = (√N / τ(χ⁻¹)) x F_{χ⁻¹}(x)`
+for `F_χ(x) = E_χ(ix/√N) / √(x/√N)`. -/
 lemma completedEisensteinHalfLFunction_one_sub (hχ : χ.IsPrimitive) (hχ₀ : χ.Even) (hχ₁ : χ ≠ 1) :
     completedEisensteinHalfLFunction χ (1 - s) =
       √N / gaussSum χ⁻¹ ZMod.stdAddChar * completedEisensteinHalfLFunction χ⁻¹ s := by
@@ -350,9 +350,9 @@ lemma completedEisensteinHalfLFunction_eq_mul_dedekindZeta [IsTotallyReal K] (hs
     (ringHomComp_fundamentalDiscriminantChar_discr_ne_one hK) hs,
     dedekindZeta_eq_riemannZeta_mul_LFunction hK hs]
 
-/-- **Maass's completed L-function of a real quadratic field is holomorphic on `ℂ ∖ {0, 1}`**
-(LMFDB `lfunction.history.maass`): for `K` real quadratic of discriminant `D`, with quadratic
-character `χ_D`, the completed `L`-function of Maass's wave function `E_{χ_D}`, which is
+/-- **Maass's completed L-function of a real quadratic field is holomorphic on `ℂ ∖ {0, 1}`** (LMFDB
+`lfunction.history.maass`): for `K` real quadratic of discriminant `D`, with quadratic character
+`χ_D`, the completed `L`-function of Maass's wave function `E_{χ_D}`, which is
 `D^{s/2} Γ_ℝ(s)² ζ_K(s)` for `Re s > 1`
 (`NumberField.completedEisensteinHalfLFunction_eq_mul_dedekindZeta`), is holomorphic away from `0`
 and `1`. -/
@@ -375,8 +375,8 @@ variable (s) in
 function** (LMFDB `lfunction.history.maass`): for `K` real quadratic of discriminant `D`, with
 quadratic character `χ_D` and its Gauss sum `τ(χ_D)`, the completed `L`-function `Λ` of Maass's wave
 function `E_{χ_D}`, which is `D^{s/2} Γ_ℝ(s)² ζ_K(s)` for `Re s > 1`
-(`NumberField.completedEisensteinHalfLFunction_eq_mul_dedekindZeta`) and holomorphic on
-`ℂ ∖ {0, 1}` (`NumberField.differentiableOn_completedEisensteinHalfLFunction`), satisfies
+(`NumberField.completedEisensteinHalfLFunction_eq_mul_dedekindZeta`) and holomorphic on `ℂ ∖ {0, 1}`
+(`NumberField.differentiableOn_completedEisensteinHalfLFunction`), satisfies
 `Λ(1 - s) = (√D / τ(χ_D)) Λ(s)`. This is Hecke's method with `E_{χ_D}` in place of an analytic
 automorphic function: the equation comes from the transformation law of `E_{χ_D}` under the Fricke
 involution (`UpperHalfPlane.eisensteinHalf_frickeGL_smul`). By Gauss's theorem, `τ(χ_D) = √D`, so
@@ -398,11 +398,11 @@ lemma completedEisensteinHalfLFunction_one_sub [IsTotallyReal K] :
     (ringHomComp_fundamentalDiscriminantChar_discr_ne_one hK),
     ((fundamentalDiscriminantChar_isQuadratic _).comp _).inv]
 
-/-- **The sign of the Gauss sum of a real quadratic field**: for `K` real quadratic of
-discriminant `D`, the Gauss sum of its quadratic character `χ_D` is `τ(χ_D) = √D`. This is Gauss's
-theorem for positive fundamental discriminants, proved here by comparing the functional equation
-from Maass's wave function (`NumberField.completedEisensteinHalfLFunction_one_sub`), whose root
-number is `√D / τ(χ_D)`, with Hecke's functional equation `Λ_K(1 - s) = Λ_K(s)`
+/-- **The sign of the Gauss sum of a real quadratic field**: for `K` real quadratic of discriminant
+`D`, the Gauss sum of its quadratic character `χ_D` is `τ(χ_D) = √D`. This is Gauss's theorem for
+positive fundamental discriminants, proved here by comparing the functional equation from Maass's
+wave function (`NumberField.completedEisensteinHalfLFunction_one_sub`), whose root number is
+`√D / τ(χ_D)`, with Hecke's functional equation `Λ_K(1 - s) = Λ_K(s)`
 (`LeanBridge.completedDedekindZeta_one_sub`). -/
 lemma gaussSum_eq_sqrt_natAbs_discr [IsTotallyReal K] :
     haveI : NeZero (discr K).natAbs := ⟨Int.natAbs_ne_zero.mpr <| discr_ne_zero K⟩

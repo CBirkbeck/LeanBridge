@@ -33,8 +33,7 @@ translates of `𝒰` by `GL₂(F_v)`. On `𝒜(𝒰)` one averages over `K = GL�
 * `AdelicGL2.generatedRep_le_localSpan`: `π_φ ≤ 𝒜(𝒰)`.
 * `AdelicGL2.heckeOp_eq_smul_of_mem_generatedRep`: `T_v` acts on the spherical vectors of `π_φ` by
   the eigenvalue of `φ`.
-* `AdelicGL2.IsSelfTwist.conductorExponent_eq_zero`: a self twist is unramified at the good
-  primes.
+* `AdelicGL2.IsSelfTwist.conductorExponent_eq_zero`: a self twist is unramified at the good primes.
 * `AdelicGL2.IsSelfTwist.heckeEigenvalue_eq` (LMFDB `mf.cm`): `a_v = χ(v) a_v`.
 * `AdelicGL2.IsSelfTwist.heckeEigenvalue_eq_zero` (LMFDB `mf.cm`): `a_v = 0` where `χ(v) ≠ 1`.
 * `AdelicGL2.HasCMBy.hasCMEigenvalues` (LMFDB `mf.cm`): complex multiplication by `χ` implies the
@@ -123,8 +122,8 @@ lemma heckeOp_smul (c : ℂ) : heckeOp v (c • φ) = c • heckeOp v φ :=
     simp only [heckeOp, heckeSum, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
 
 variable (v) in
-/-- The span **`𝒜(𝒰)`** of the right translates `g ↦ u(g m)` of a set `𝒰` of functions on
-`GL₂(𝔸_F)` by the matrices `m` of `GL₂(F_v)`. -/
+/-- The span **`𝒜(𝒰)`** of the right translates `g ↦ u(g m)` of a set `𝒰` of functions on `GL₂(𝔸_F)`
+by the matrices `m` of `GL₂(F_v)`. -/
 noncomputable def localSpan (𝒰 : Set (AdelicGL2 F → ℂ)) : Submodule ℂ (AdelicGL2 F → ℂ) :=
   Submodule.span ℂ {w | ∃ u ∈ 𝒰, ∃ m : GL (Fin 2) (v.adicCompletion F),
     w = rightTranslate (ofFin F (localGL v m)) u}

@@ -11,8 +11,8 @@ of `SL(2, ℂ)`. By the Bruhat decomposition it suffices to treat the translatio
 `(x, y) ↦ (x + t, y)`, the diagonal matrices, which act by `(x, y) ↦ (a²x, |a|²y)`, and
 `(0, -1; 1, 0)`, which acts by `(x, y) ↦ (-x̄, y) / (|x|² + y²)`, the composition of an isometry of
 `ℝ³` and of the inversion in the unit sphere, whose derivative at `v` is `|v|⁻²` times a reflection
-(`EuclideanGeometry.hasFDerivAt_inversion`). In each case the Jacobian of `g` at `(x, y)` is
-`N⁻³`, where `N = |cx + d|² + |c|²y²` and the height of `g(x, y)` is `y / N`.
+(`EuclideanGeometry.hasFDerivAt_inversion`). In each case the Jacobian of `g` at `(x, y)` is `N⁻³`,
+where `N = |cx + d|² + |c|²y²` and the height of `g(x, y)` is `y / N`.
 
 ## Main definitions
 

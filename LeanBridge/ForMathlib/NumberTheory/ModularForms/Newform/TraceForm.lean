@@ -13,22 +13,22 @@ field `ℚ(f)` into `ℂ`, so that `aₙ(Tr(f)) = Tr_{ℚ(f)/ℚ}(aₙ(f))` is a
 needs every Galois conjugate of `f` to be a newform, which holds by
 `HeckeRing.GL2.Newform.exists_isGaloisConjugateBy`, in `Newform/GaloisConjugateExists.lean`.
 
-The trace form of a space of newforms `S_k^{new}(N, χ)` is the sum of the trace forms of its
-newform orbits, i.e. of the newforms in the Galois orbits of the newforms of nebentypus `χ`.
+The trace form of a space of newforms `S_k^{new}(N, χ)` is the sum of the trace forms of its newform
+orbits, i.e. of the newforms in the Galois orbits of the newforms of nebentypus `χ`.
 
 ## Main definitions
 
 * `HeckeRing.GL2.Newform.traceForm`: the trace form of a newform (LMFDB `cmf.trace_form`).
-* `HeckeRing.GL2.Newform.newspaceTraceForm`: the trace form of a space of newforms
-  `S_k^{new}(N, χ)` (LMFDB `cmf.trace_form`).
+* `HeckeRing.GL2.Newform.newspaceTraceForm`: the trace form of a space of newforms `S_k^{new}(N, χ)`
+  (LMFDB `cmf.trace_form`).
 
 ## Main results
 
 * `HeckeRing.GL2.Newform.traceForm_mem_cuspFormsNew`,
   `HeckeRing.GL2.Newform.newspaceTraceForm_mem_cuspFormsNew`: the trace forms of a newform and of a
   space of newforms are new.
-* `HeckeRing.GL2.Newform.qExpansion_coeff_one_traceForm`: its first coefficient is the dimension
-  of `f`.
+* `HeckeRing.GL2.Newform.qExpansion_coeff_one_traceForm`: its first coefficient is the dimension of
+  `f`.
 * `HeckeRing.GL2.Newform.qExpansion_coeff_traceForm_eq_trace`,
   `HeckeRing.GL2.Newform.exists_int_qExpansion_coeff_traceForm`: `aₙ(Tr(f)) = Tr_{ℚ(f)/ℚ}(aₙ(f))`,
   an integer, in every weight.

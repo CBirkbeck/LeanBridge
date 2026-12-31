@@ -13,8 +13,8 @@ import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 Let `f` be a cusp form of weight `k` on `Γ₁(N)` with nebentypus `χ : (ℤ / N ℤ)ˣ → ℂˣ`, so that
 `f ∣[k] γ = χ(d) f` for `γ = (a, b; c, d) ∈ Γ₀(N)`. This file proves that the adelic lift `φ_f`
 (`AdelicGL2.adelicLift`) has central character `ω`, the Hecke character of `ℚ` attached to `χ` by
-Tau Ceti's `HeckeCharacter.ofDirichletCharacter`, so that `φ_f` is an automorphic form on
-`GL₂(𝔸_ℚ)` of central character `ω`.
+Tau Ceti's `HeckeCharacter.ofDirichletCharacter`, so that `φ_f` is an automorphic form on `GL₂(𝔸_ℚ)`
+of central character `ω`.
 
 The convention is the one of Tau Ceti's diamond operators and of `ofDirichletCharacter`: `ω` is
 trivial on `ℚˣ` and on the positive reals, `ω(ϖ_p) = χ(p)` for a uniformizer `ϖ_p` of `ℚ_p` with
@@ -156,8 +156,8 @@ lemma ofDirichletCharacter_ofAdicCompletion (hv : ¬Ideal.span {(N : 𝓞 ℚ)} 
       FractionalIdeal.coeIdeal_pow]
   exact ofDirichletCharacter_apply_of_mem ψ hx ha
 
-/-- **The value of the Hecke character of a Dirichlet character `ψ` modulo `N` at a uniformizer**
-of `ℚ_p`, for `p ∤ N`, is `ψ(p)`. -/
+/-- **The value of the Hecke character of a Dirichlet character `ψ` modulo `N` at a uniformizer** of
+`ℚ_p`, for `p ∤ N`, is `ψ(p)`. -/
 lemma characterAt_ofDirichletCharacter (hv : ¬Ideal.span {(N : 𝓞 ℚ)} ≤ v.asIdeal) :
     (characterAt v (HeckeCharacter.ofDirichletCharacter N (NeZero.ne N) ψ) : ℂ) =
       ψ (Ideal.absNorm v.asIdeal) := by

@@ -34,8 +34,8 @@ structure IsWeightFunction (w : G → ℝ≥0) : Prop where
   apply_conj (g h : G) : w (h * g * h⁻¹) = w g
   apply_pow (g : G) {n : ℕ} : n.Coprime (Nat.card G) → w (g ^ n) = w g
 
-/-- **A weight function is constant on rational conjugacy classes**: `w` takes the same value at
-`g` and at every conjugate of every power `g ^ n` with `n` coprime to `#G`. -/
+/-- **A weight function is constant on rational conjugacy classes**: `w` takes the same value at `g`
+and at every conjugate of every power `g ^ n` with `n` coprime to `#G`. -/
 lemma IsWeightFunction.apply_conj_pow {w : G → ℝ≥0} (hw : IsWeightFunction w) (g h : G) {n : ℕ}
     (hn : n.Coprime (Nat.card G)) : w (h * g ^ n * h⁻¹) = w g :=
   (hw.apply_conj _ h).trans <| hw.apply_pow g hn

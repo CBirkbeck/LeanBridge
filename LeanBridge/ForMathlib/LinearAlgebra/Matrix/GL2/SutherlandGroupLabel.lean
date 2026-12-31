@@ -14,12 +14,12 @@ subgroups `G` of `GL₂(𝔽_ℓ)` by labels `ℓS.a.b.c[d]`, which the LMFDB us
   conjugacy class of `G` (`SutherlandClass.Holds`);
 * `d` is the index of `det G` in `𝔽_ℓˣ`; the suffix `[d]` is omitted when `d = 1`;
 * `a`, `b`, `c` are optional nonnegative integers. For `G`, `B`, `Cs`, `Cn`, `Ns`, `Nn` the label
-  names a subgroup of `GL₂(𝔽_ℓ)` by generators built from `r`, the least positive integer
-  generating the subgroup of index `d` of `𝔽_ℓˣ`, and `ε`, the least primitive root modulo `ℓ`;
-  the label of `G` is the one naming a group conjugate to `G` with the form and the integers that
-  Sutherland's script chooses, lexicographically least only among the integers satisfying its
-  conditions (`Matrix.GeneralLinearGroup.SutherlandGroupLabel.CanonicalParamsOf`). For `A4`, `S4`,
-  `A5` they record the index `[det G : det Z(G)]`, `Z(G) = G ∩ Z(ℓ)` the scalars.
+  names a subgroup of `GL₂(𝔽_ℓ)` by generators built from `r`, the least positive integer generating
+  the subgroup of index `d` of `𝔽_ℓˣ`, and `ε`, the least primitive root modulo `ℓ`; the label of
+  `G` is the one naming a group conjugate to `G` with the form and the integers that Sutherland's
+  script chooses, lexicographically least only among the integers satisfying its conditions
+  (`Matrix.GeneralLinearGroup.SutherlandGroupLabel.CanonicalParamsOf`). For `A4`, `S4`, `A5` they
+  record the index `[det G : det Z(G)]`, `Z(G) = G ∩ Z(ℓ)` the scalars.
 
 The groups of the labels with `d = 1` are the LMFDB's groups of `SutherlandLabel.subgroup`. Where
 the paper's text is ambiguous or slips, the definitions follow its tables and its Magma script
@@ -36,8 +36,8 @@ label of a subgroup means one for `IsSutherlandLabel`.
 ## Main definitions
 
 * `ZMod.leastGenOfIndex`: the least positive integer `r` generating the subgroup of index `d`.
-* `Matrix.GeneralLinearGroup.SutherlandClass` (LMFDB `ec.galois_rep_modell_image`): the nine
-  classes `S`; `SutherlandClass.Holds` is Sutherland's condition for each, and
+* `Matrix.GeneralLinearGroup.SutherlandClass` (LMFDB `ec.galois_rep_modell_image`): the nine classes
+  `S`; `SutherlandClass.Holds` is Sutherland's condition for each, and
   `Matrix.GeneralLinearGroup.HasSutherlandClass` the class of a subgroup.
 * `Matrix.GeneralLinearGroup.labelGD` (LMFDB `ec.galois_rep_modell_image`): the group `ℓG[d]`;
   `labelBD`, `labelCsD`, `labelCnD`, `labelNsD`, `labelNnD`, `labelBABD`, `labelCsABD`,
@@ -63,9 +63,9 @@ label of a subgroup means one for `IsSutherlandLabel`.
   `Matrix.GeneralLinearGroup.IsSutherlandLabel.exists_mem_namedSubgroup`: every label of class `G`,
   `B`, `Cs`, `Cn`, `Ns`, `Nn` names a subgroup.
 * `Matrix.GeneralLinearGroup.IsSutherlandLabel.cls_eq`: the class of the label is unique;
-  `Matrix.GeneralLinearGroup.IsSutherlandLabel.eq`: so is the label, for classes other than `Ns`
-  and `Nn`, and `Matrix.GeneralLinearGroup.IsSutherlandLabel.eq_of_length_eq`: for all classes,
-  given its number of integers.
+  `Matrix.GeneralLinearGroup.IsSutherlandLabel.eq`: so is the label, for classes other than `Ns` and
+  `Nn`, and `Matrix.GeneralLinearGroup.IsSutherlandLabel.eq_of_length_eq`: for all classes, given
+  its number of integers.
 * `Matrix.GeneralLinearGroup.IsSutherlandLabel.cls_eq_G_iff`: the class is `G` exactly for the
   subgroups containing `SL₂(𝔽_p)`, and `Matrix.GeneralLinearGroup.isSutherlandLabel_G`: these have
   the label `ℓG[d]`.
@@ -88,8 +88,8 @@ variable (p d : ℕ) [Fact p.Prime]
 
 /-- The least positive integer `r` that generates the subgroup of index `d` of `(ℤ/pℤ)ˣ`, that is,
 whose order modulo `p` is `(p - 1) / d` (Sutherland, arXiv:1504.07618, §6.4; LMFDB
-`ec.galois_rep_modell_image`). It is the least primitive root for `d = 1`
-(`leastGenOfIndex_one`); its value when `d` does not divide `p - 1` is junk. -/
+`ec.galois_rep_modell_image`). It is the least primitive root for `d = 1` (`leastGenOfIndex_one`);
+its value when `d` does not divide `p - 1` is junk. -/
 noncomputable def leastGenOfIndex : ℕ :=
   sInf {r : ℕ | 0 < r ∧ orderOf (r : ZMod p) = (p - 1) / d}
 
@@ -164,8 +164,8 @@ inductive SutherlandClass
   | Cs
   /-- `Cn`: a subgroup of a non-split Cartan subgroup, not of a split one. -/
   | Cn
-  /-- `Ns`: a subgroup of the normalizer of a split Cartan subgroup, with dihedral projective
-  image. -/
+  /-- `Ns`: a subgroup of the normalizer of a split Cartan subgroup, with dihedral projective image.
+  -/
   | Ns
   /-- `Nn`: a subgroup of the normalizer of a non-split Cartan subgroup, with dihedral projective
   image, and not of the normalizer of a split one. -/
@@ -230,8 +230,8 @@ def SutherlandClass.Holds : SutherlandClass → Prop
 /-- A subgroup `H` of `GL₂(𝔽_p)` **has Sutherland class** `S` (LMFDB `ec.galois_rep_modell_image`)
 if it satisfies Sutherland's condition for `S` and none of the conditions of the classes before `S`
 in his list. His conditions are meant to be mutually exclusive (Proposition 3.1 of the paper); the
-order only resolves the case `p = 2`, where the LMFDB's `Nn = GL₂(𝔽₂)` (`labelNn_two`) has
-dihedral projective image `S₃` and Sutherland's class of `GL₂(𝔽₂)` is `G`. -/
+order only resolves the case `p = 2`, where the LMFDB's `Nn = GL₂(𝔽₂)` (`labelNn_two`) has dihedral
+projective image `S₃` and Sutherland's class of `GL₂(𝔽₂)` is `G`. -/
 def HasSutherlandClass (S : SutherlandClass) : Prop :=
   S.Holds p H ∧ ∀ T : SutherlandClass, T.toNat < S.toNat → ¬T.Holds p H
 
@@ -263,8 +263,8 @@ noncomputable def labelNnD : Subgroup (GL (Fin 2) (ZMod p)) :=
   labelNn p ⊓ labelGD p d
 
 /-- The group `ℓB.a.b[d]` (arXiv:1504.07618, §6.4): the subgroup of `GL₂(𝔽_p)` generated by
-`!![a, 0; 0, 1/a]`, `!![b, 0; 0, r/b]` and `!![1, 1; 0, 1]`, where `r = ZMod.leastGenOfIndex p d`
-is the least positive integer generating the subgroup of index `d` of `𝔽_pˣ`. -/
+`!![a, 0; 0, 1/a]`, `!![b, 0; 0, r/b]` and `!![1, 1; 0, 1]`, where `r = ZMod.leastGenOfIndex p d` is
+the least positive integer generating the subgroup of index `d` of `𝔽_pˣ`. -/
 noncomputable def labelBABD : Subgroup (GL (Fin 2) (ZMod p)) :=
   Subgroup.closure (Units.val ⁻¹' {!![(a : ZMod p), 0; 0, (a : ZMod p)⁻¹],
     !![(b : ZMod p), 0; 0, (ZMod.leastGenOfIndex p d : ZMod p) / b], !![1, 1; 0, 1]})
@@ -322,8 +322,8 @@ noncomputable def detCenterIndex : ℕ :=
 
 /-- `diag(a, 1/a)` generates the determinant-one part of the diagonal subgroup of `K`: the order of
 `a` modulo `p` is the order of `K ∩ C_s ∩ SL₂(𝔽_p)`. This is how Sutherland's tables and script
-choose the integer `a` of `B.a.b[d]`, `Cs.a.b[d]`, `Ns.a.b[d]`, `Ns.a.b.c[d]`
-(arXiv:1504.07618, §6.4 and [68]). -/
+choose the integer `a` of `B.a.b[d]`, `Cs.a.b[d]`, `Ns.a.b[d]`, `Ns.a.b.c[d]` (arXiv:1504.07618,
+§6.4 and [68]). -/
 def IsDetOneDiagGen (K : Subgroup (GL (Fin 2) (ZMod p))) : Prop :=
   orderOf (a : ZMod p) = Nat.card ↥(K ⊓ diagonalTorus (ZMod p) 2 ⊓ GeneralLinearGroup.det.ker)
 
@@ -385,11 +385,11 @@ noncomputable def SutherlandGroupLabel.namedSubgroup : Option (Subgroup (GL (Fin
 `ℓS.a.b[d]` or `ℓS.a.b.c[d]` is used when `H` is not conjugate to `ℓS[d]`, with `a, b, c > 0`
 minimal for `B`, `Cs`, `Ns` (lexicographically, `a` making `diag(a, 1/a)` generate the
 determinant-one diagonal part, as in Sutherland's tables), with `b > 0`, `a ≥ 0` and `(a, b)`
-lexicographically minimal for `Cn` and `Nn`, and with `c = [Z(ℓ) : H ∩ Z(ℓ)]`, `δ` any generator
-of `C_ns` and `!![a, ε * b; b, a]` generating the part in `C_ns`, which contains `H ∩ Z(ℓ)`, for
-`Nn.a.b.c` (as in Corollary 3.17 and Sutherland's script). The text leaves implicit which of the
-two forms of `Ns` and `Nn` labels applies when both name a conjugate of `H`; as in Sutherland's
-script, `ℓNs.a.b[d]` is used when the determinant-one part of the group it names lies in `C_s` and
+lexicographically minimal for `Cn` and `Nn`, and with `c = [Z(ℓ) : H ∩ Z(ℓ)]`, `δ` any generator of
+`C_ns` and `!![a, ε * b; b, a]` generating the part in `C_ns`, which contains `H ∩ Z(ℓ)`, for
+`Nn.a.b.c` (as in Corollary 3.17 and Sutherland's script). The text leaves implicit which of the two
+forms of `Ns` and `Nn` labels applies when both name a conjugate of `H`; as in Sutherland's script,
+`ℓNs.a.b[d]` is used when the determinant-one part of the group it names lies in `C_s` and
 `ℓNs.a.b.c[d]` otherwise (which also excludes `b ≡ 0 mod ℓ`, where the second generator is not
 invertible), and `ℓNn.a.b.c[d]` exactly in the case `IsNnDetDisjoint` of Corollary 3.17. For `A4`,
 `ℓA4.a[d]` records `a = [det H : det Z(H)]`; `ℓS4` is used when `Z(H) = Z(ℓ)` and `d = 1`, `ℓS4[d]`
@@ -885,9 +885,9 @@ lemma isSutherlandLabel_three_Cs_one_one : IsSutherlandLabel 3
 
 /-- **Sutherland's tables do not take `(a, b)` lexicographically least among all pairs naming a
 conjugate group**: the group `7B.6.3[2]` of his tables over quadratic fields (§6.5) is the group
-`7B.1.3[2]`, as `diag(6, 6) = diag(3, 3) ^ 3`. The text's "a, b > 0 both as small as possible"
-would label it `7B.1.3[2]`; his tables and script fix `a` by the determinant-one diagonal part
-`{±1}` (`IsDetOneDiagGen`), which `diag(6, 1/6)` generates and `diag(1, 1)` does not. -/
+`7B.1.3[2]`, as `diag(6, 6) = diag(3, 3) ^ 3`. The text's "a, b > 0 both as small as possible" would
+label it `7B.1.3[2]`; his tables and script fix `a` by the determinant-one diagonal part `{±1}`
+(`IsDetOneDiagGen`), which `diag(6, 1/6)` generates and `diag(1, 1)` does not. -/
 lemma labelBABD_seven_two_six_three :
     haveI : Fact (Nat.Prime 7) := ⟨Nat.prime_seven⟩
     labelBABD 7 2 6 3 = labelBABD 7 2 1 3 := by

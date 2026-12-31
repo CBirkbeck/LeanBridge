@@ -5,11 +5,11 @@ import TauCeti.RingTheory.Polynomial.Resultant.Discriminant
 # Weierstrass equations of hyperelliptic curves and their discriminants
 
 A Weierstrass equation `y² + h(x)y = f(x)` of genus `g` has `deg h ≤ g + 1` and `deg f ≤ 2g + 2`.
-Completing the square turns it into `(y + h/2)² = f + h²/4`, and its discriminant is `2^(4g)`
-times the discriminant of `f + h²/4` as a binary form of degree `2g + 2`. For genus two this is
-the LMFDB's `2⁸ lc(f + h²/4)² disc(f + h²/4)` or `2⁸ disc(f + h²/4)`, according as `f + h²/4` has
-degree five or six, and it vanishes when `f + h²/4` has smaller degree, as then the binary form
-has a multiple root at infinity.
+Completing the square turns it into `(y + h/2)² = f + h²/4`, and its discriminant is `2^(4g)` times
+the discriminant of `f + h²/4` as a binary form of degree `2g + 2`. For genus two this is the
+LMFDB's `2⁸ lc(f + h²/4)² disc(f + h²/4)` or `2⁸ disc(f + h²/4)`, according as `f + h²/4` has degree
+five or six, and it vanishes when `f + h²/4` has smaller degree, as then the binary form has a
+multiple root at infinity.
 
 The discriminant is only defined when `2` is invertible: in general it is the polynomial with
 integer coefficients `2^(-4(g + 1)) disc(4f + h²)`, Tau Ceti's discriminant
@@ -28,10 +28,9 @@ projective plane is the smooth projective model of the curve, and the simplified
 * `HyperellipticEquation` (LMFDB `g2c.g2curve`, `g2c.minimal_equation`): Weierstrass equations
   `y² + h(x)y = f(x)` of genus `g`.
 * `HyperellipticEquation.map`: base change of a Weierstrass equation.
-* `HyperellipticEquation.weightedEquation` (LMFDB `g2c.minimal_equation`): the weighted
-  homogeneous equation.
-* `HyperellipticEquation.simplifiedPolynomial`: the polynomial `4f + h²` of the simplified
+* `HyperellipticEquation.weightedEquation` (LMFDB `g2c.minimal_equation`): the weighted homogeneous
   equation.
+* `HyperellipticEquation.simplifiedPolynomial`: the polynomial `4f + h²` of the simplified equation.
 * `HyperellipticEquation.rhs`: the polynomial `f + h²/4`.
 * `HyperellipticEquation.discriminant` (LMFDB `g2c.discriminant`): the discriminant.
 
@@ -47,8 +46,8 @@ projective plane is the smooth projective model of the curve, and the simplified
 * `HyperellipticEquation.le_natDegree_rhs` and
   `HyperellipticEquation.natDegree_simplifiedPolynomial_eq`: an equation with nonzero discriminant
   has `f + h²/4` and `4f + h²` of degree `2g + 1` or `2g + 2`.
-* `HyperellipticEquation.natDegree_h_eq_or_le_natDegree_f`: an equation with nonzero
-  discriminant has `deg h = g + 1` or `deg f ≥ 2g + 1`.
+* `HyperellipticEquation.natDegree_h_eq_or_le_natDegree_f`: an equation with nonzero discriminant
+  has `deg h = g + 1` or `deg f ≥ 2g + 1`.
 -/
 
 open Polynomial
@@ -63,9 +62,9 @@ variable {p : R[X]} {n d : ℕ}
 
 variable (p n) in
 /-- The **discriminant of a polynomial `p` as a binary form of degree `n`**, for `n ≥ 2`: the
-discriminant of the homogenisation of `p` to degree `n`. It is `disc p` when `p` has degree `n`,
-it is `lc(p)² disc p` when `p` has degree `n - 1`, and it is `0` when `p` has smaller degree, as
-the binary form then has a multiple root at infinity. -/
+discriminant of the homogenisation of `p` to degree `n`. It is `disc p` when `p` has degree `n`, it
+is `lc(p)² disc p` when `p` has degree `n - 1`, and it is `0` when `p` has smaller degree, as the
+binary form then has a multiple root at infinity. -/
 noncomputable def binaryDiscr : R :=
   if p.natDegree = n then p.discr else
     if p.natDegree + 1 = n then p.leadingCoeff ^ 2 * p.discr else 0
@@ -107,9 +106,9 @@ end Polynomial
 variable (g R) in
 /-- A **Weierstrass equation** `y² + h(x)y = f(x)` of genus `g` over a commutative ring `R` (LMFDB
 `g2c.g2curve` for `g = 2`, and `g2c.minimal_equation`): polynomials `h` and `f` of degrees at most
-`g + 1` and `2g + 2`. Over a field of characteristic not two with nonzero discriminant, it defines
-a curve of genus `g` (`HyperellipticEquation.genus_functionField`), whose smooth projective model
-is the weighted homogeneous equation `y² + h(x, z)y = f(x, z)` of degree `2g + 2`
+`g + 1` and `2g + 2`. Over a field of characteristic not two with nonzero discriminant, it defines a
+curve of genus `g` (`HyperellipticEquation.genus_functionField`), whose smooth projective model is
+the weighted homogeneous equation `y² + h(x, z)y = f(x, z)` of degree `2g + 2`
 (`HyperellipticEquation.weightedEquation`). -/
 @[ext]
 structure HyperellipticEquation where

@@ -15,8 +15,8 @@ determinant `1`, `Im(γz) = y / |cz + d|²` and `(cz + d)^k = |cz + d|^k e^{ik A
 principal power) give `f|[γ, k](z) = y^{k/2} (cz + d)^{-k} F(γz)`: the unitary slash action of `f`
 is `y^{k/2}` times the holomorphic slash action `F|_k γ (z) = (cz + d)^{-k} F(γz)` of `F`. For `F`
 of class `C²`, `Δ_k (y^{k/2} F) = y^{k/2} (Δ^hol_k F + (k/2)(k/2 - 1) F)`, where `Δ^hol_k` is the
-Laplacian of the remark. So `f` transforms with a multiplier `v` under the unitary action
-exactly when `F` transforms with `v` under the holomorphic one, and `(Δ_k + λ) f = 0` exactly when
+Laplacian of the remark. So `f` transforms with a multiplier `v` under the unitary action exactly
+when `F` transforms with `v` under the holomorphic one, and `(Δ_k + λ) f = 0` exactly when
 `(Δ^hol_k + λ + (k/2)(k/2 - 1)) F = 0`: in the holomorphic convention the Maass forms are the
 eigenfunctions of `Δ^hol_k`, the eigenvalue shifted by `(k/2)(k/2 - 1)`.
 
@@ -36,8 +36,7 @@ eigenfunctions of `Δ^hol_k`, the eigenvalue shifted by `(k/2)(k/2 - 1)`.
 * `UpperHalfPlane.maassLaplacian_im_rpow_mul_eq` (LMFDB `mf.maass.mwf`):
   `Δ_k (y^{k/2} F) = y^{k/2} (Δ^hol_k F + (k/2)(k/2 - 1) F)`.
 * `UpperHalfPlane.maassSlash_im_rpow_mul_eq_mul_iff`: the transformation laws correspond.
-* `UpperHalfPlane.maassLaplacian_im_rpow_mul_add_mul_eq_zero_iff`: the Laplace equations
-  correspond.
+* `UpperHalfPlane.maassLaplacian_im_rpow_mul_add_mul_eq_zero_iff`: the Laplace equations correspond.
 
 ## References
 
@@ -63,8 +62,8 @@ noncomputable def holomorphicSlash : ℂ :=
 
 variable (z : ℂ) in
 /-- The **weight `k` Laplacian of the holomorphic slash action** (LMFDB `mf.maass.mwf`, remark)
-`Δ_k = y² (∂²/∂x² + ∂²/∂y²) - iky (∂/∂x + i ∂/∂y)` at `z = x + iy`. Up to the sign convention of
-the LMFDB's Laplacians, this is the weight `k` Laplacian of harmonic weak Maass forms (Bruinier and
+`Δ_k = y² (∂²/∂x² + ∂²/∂y²) - iky (∂/∂x + i ∂/∂y)` at `z = x + iy`. Up to the sign convention of the
+LMFDB's Laplacians, this is the weight `k` Laplacian of harmonic weak Maass forms (Bruinier and
 Funke). It corresponds to the weight `k` Laplacian `maassLaplacian` of the unitary slash action
 under `f = y^{k/2} F` (`maassLaplacian_im_rpow_mul_eq`). -/
 noncomputable def holomorphicMaassLaplacian : ℂ :=
@@ -162,10 +161,10 @@ lemma maassLaplacian_im_rpow_mul_eq (hF : ContDiffOn ℝ 2 F {u | 0 < u.im}) (hw
   linear_combination (4 * k * w.im * fderiv ℝ F w Complex.I) * I_sq
 
 variable {k F} [Γ.HasDetOne] in
-/-- **The transformation laws of the two conventions correspond** (LMFDB `mf.maass.mwf`, remark):
-on a subgroup `Γ` of `SL(2, ℝ)`, `f = y^{k/2} F` transforms with a multiplier `v` under the
-unitary slash action of weight `k` exactly when `F` transforms with `v` under the holomorphic
-slash action of weight `k`. -/
+/-- **The transformation laws of the two conventions correspond** (LMFDB `mf.maass.mwf`, remark): on
+a subgroup `Γ` of `SL(2, ℝ)`, `f = y^{k/2} F` transforms with a multiplier `v` under the unitary
+slash action of weight `k` exactly when `F` transforms with `v` under the holomorphic slash action
+of weight `k`. -/
 lemma maassSlash_im_rpow_mul_eq_mul_iff : (∀ (γ : Γ) (z : ℍ),
     maassSlash k (fun u ↦ ((u.im ^ (k / 2) : ℝ) : ℂ) * F u) γ z =
       v γ * (((z : ℂ).im ^ (k / 2) : ℝ) * F z)) ↔
@@ -175,9 +174,9 @@ lemma maassSlash_im_rpow_mul_eq_mul_iff : (∀ (γ : Γ) (z : ℍ),
     mul_left_comm, mul_right_inj' (ofReal_ne_zero.mpr (Real.rpow_pos_of_pos z.im_pos _).ne')]
 
 variable {F} in
-/-- **The Laplace equations of the two conventions correspond** (LMFDB `mf.maass.mwf`, remark):
-for `F` of class `C²` on the upper half-plane, `(Δ_k + λ) (y^{k/2} F) = 0` at a point exactly
-when `(Δ^hol_k + λ + (k/2)(k/2 - 1)) F = 0` there. -/
+/-- **The Laplace equations of the two conventions correspond** (LMFDB `mf.maass.mwf`, remark): for
+`F` of class `C²` on the upper half-plane, `(Δ_k + λ) (y^{k/2} F) = 0` at a point exactly when
+`(Δ^hol_k + λ + (k/2)(k/2 - 1)) F = 0` there. -/
 lemma maassLaplacian_im_rpow_mul_add_mul_eq_zero_iff (hF : ContDiffOn ℝ 2 F {u | 0 < u.im})
     (hw : 0 < w.im) : maassLaplacian k (fun u ↦ ((u.im ^ (k / 2) : ℝ) : ℂ) * F u) w +
       eigenvalue * (((w.im ^ (k / 2) : ℝ) : ℂ) * F w) = 0 ↔

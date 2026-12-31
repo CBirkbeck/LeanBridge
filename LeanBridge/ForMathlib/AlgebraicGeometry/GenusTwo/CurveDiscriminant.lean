@@ -11,9 +11,9 @@ every genus 2 curve over `ℚ` has a minimal equation, and two minimal equations
 have the same discriminant (`HyperellipticEquation.IsMinimal.discriminant_eq`).
 
 Every Weierstrass equation over `ℚ` becomes integral after the change of variables `y = Y / μ`,
-which multiplies `h` by `μ` and `f` by `μ²`, for a common denominator `μ` of their coefficients.
-The discriminant of an integral equation of genus `g` is `2^(-(4g + 4))` times the discriminant of
-the integral polynomial `4f + h²` as a binary form of degree `2g + 2`, so the absolute values of the
+which multiplies `h` by `μ` and `f` by `μ²`, for a common denominator `μ` of their coefficients. The
+discriminant of an integral equation of genus `g` is `2^(-(4g + 4))` times the discriminant of the
+integral polynomial `4f + h²` as a binary form of degree `2g + 2`, so the absolute values of the
 discriminants of the integral equations of a curve lie in `2^(-(4g + 4)) ℕ`, and one of them is the
 least. The discriminant of an integral equation is in fact an integer
 (`HyperellipticEquation.discriminant_toRat`, in
@@ -26,18 +26,18 @@ least. The discriminant of an integral equation is in fact an integer
 
 ## Main results
 
-* `HyperellipticEquation.exists_toRat_eq_changeOfVariables`: every equation over `ℚ` is related
-  by a change of variables to an integral equation.
+* `HyperellipticEquation.exists_toRat_eq_changeOfVariables`: every equation over `ℚ` is related by a
+  change of variables to an integral equation.
 * `HyperellipticEquation.two_pow_mul_discriminant_toRat`: the discriminant of an integral equation
   is `2^(-(4g + 4))` times the discriminant of `4f + h²` as a binary form of degree `2g + 2`.
-* `HyperellipticEquation.exists_isMinimal_algEquiv`: an integral equation with nonzero
-  discriminant has a minimal equation defining the same curve.
-* `GenusTwoCurve.exists_isMinimalEquation` (LMFDB `g2c.minimal_equation`): every genus 2 curve
-  over `ℚ` has a minimal equation.
+* `HyperellipticEquation.exists_isMinimal_algEquiv`: an integral equation with nonzero discriminant
+  has a minimal equation defining the same curve.
+* `GenusTwoCurve.exists_isMinimalEquation` (LMFDB `g2c.minimal_equation`): every genus 2 curve over
+  `ℚ` has a minimal equation.
 * `GenusTwoCurve.minimalDiscriminant_eq` (LMFDB `g2c.discriminant`): the discriminant of a genus 2
   curve is the discriminant of any of its minimal equations.
-* `GenusTwoCurve.minimalDiscriminant_eq_of_algEquiv` (LMFDB `g2c.discriminant`): genus 2 curves
-  with isomorphic function fields have the same discriminant.
+* `GenusTwoCurve.minimalDiscriminant_eq_of_algEquiv` (LMFDB `g2c.discriminant`): genus 2 curves with
+  isomorphic function fields have the same discriminant.
 * `GenusTwoCurve.minimalDiscriminant_ne_zero`: the discriminant of a genus 2 curve is nonzero.
 * `GenusTwoCurve.abs_minimalDiscriminant` and `GenusTwoCurve.absDiscriminant_pos` (LMFDB
   `g2c.abs_discriminant`): its absolute value is the absolute discriminant, which is positive.
@@ -66,8 +66,8 @@ namespace HyperellipticEquation
 variable {g : ℕ}
 
 /-- **Every Weierstrass equation over `ℚ` has an integral model**: an equation `y² + h(x)y = f(x)`
-over `ℚ` becomes the integral equation `Y² + μh(X)Y = μ²f(X)` under the change of variables
-`x = X`, `y = Y / μ`, for a suitable `μ ≠ 0`. -/
+over `ℚ` becomes the integral equation `Y² + μh(X)Y = μ²f(X)` under the change of variables `x = X`,
+`y = Y / μ`, for a suitable `μ ≠ 0`. -/
 lemma exists_toRat_eq_changeOfVariables (E : HyperellipticEquation g ℚ) :
     ∃ (E₀ : HyperellipticEquation g ℤ) (μ : ℚ), μ ≠ 0 ∧
       E₀.toRat = E.changeOfVariables 1 0 0 1 μ⁻¹ 0 (natDegree_zero.trans_le (Nat.zero_le _)) := by
@@ -96,9 +96,9 @@ lemma exists_toRat_eq_changeOfVariables (E : HyperellipticEquation g ℚ) :
 
 variable (E : HyperellipticEquation g ℤ)
 
-/-- **The discriminant of an integral equation** `y² + h(x)y = f(x)` of genus `g` is
-`2^(-(4g + 4))` times the discriminant of the integral polynomial `4f + h²` as a binary form of
-degree `2g + 2`, so that `2^(4g + 4) Δ` is an integer. -/
+/-- **The discriminant of an integral equation** `y² + h(x)y = f(x)` of genus `g` is `2^(-(4g + 4))`
+times the discriminant of the integral polynomial `4f + h²` as a binary form of degree `2g + 2`, so
+that `2^(4g + 4) Δ` is an integer. -/
 lemma two_pow_mul_discriminant_toRat : 2 ^ (4 * g + 4) * E.toRat.discriminant =
     (E.simplifiedPolynomial.binaryDiscr (2 * g + 2) : ℚ) := by
   have hs : E.toRat.simplifiedPolynomial = E.simplifiedPolynomial.map (Int.castRingHom ℚ) :=
@@ -120,10 +120,9 @@ lemma abs_discriminant_toRat_mul : |E.toRat.discriminant| * 2 ^ (4 * g + 4) =
     mul_comm]
 
 /-- **Minimal equations exist**: an integral Weierstrass equation with nonzero discriminant has a
-minimal equation (`HyperellipticEquation.IsMinimal`) with an isomorphic function field over `ℚ`.
-The absolute values of the discriminants of the integral equations of a curve lie in
-`2^(-(4g + 4)) ℕ` (`HyperellipticEquation.two_pow_mul_discriminant_toRat`), so one of them is the
-least. -/
+minimal equation (`HyperellipticEquation.IsMinimal`) with an isomorphic function field over `ℚ`. The
+absolute values of the discriminants of the integral equations of a curve lie in `2^(-(4g + 4)) ℕ`
+(`HyperellipticEquation.two_pow_mul_discriminant_toRat`), so one of them is the least. -/
 lemma exists_isMinimal_algEquiv (hE : E.toRat.discriminant ≠ 0) : ∃ E' : HyperellipticEquation g ℤ,
     E'.IsMinimal ∧ Nonempty (E'.toRat.FunctionField ≃ₐ[ℚ] E.toRat.FunctionField) := by
   classical
@@ -195,8 +194,8 @@ lemma minimalDiscriminant_ne_zero : C.minimalDiscriminant ≠ 0 :=
 lemma abs_minimalDiscriminant : |C.minimalDiscriminant| = C.absDiscriminant :=
   (C.absDiscriminant_eq C.exists_isMinimalEquation.choose_spec).symm
 
-/-- **The absolute discriminant of a genus 2 curve is positive** (LMFDB `g2c.abs_discriminant`):
-it is not the junk value `0` of a curve without minimal equation. -/
+/-- **The absolute discriminant of a genus 2 curve is positive** (LMFDB `g2c.abs_discriminant`): it
+is not the junk value `0` of a curve without minimal equation. -/
 lemma absDiscriminant_pos : 0 < C.absDiscriminant :=
   C.abs_minimalDiscriminant ▸ abs_pos.mpr C.minimalDiscriminant_ne_zero
 

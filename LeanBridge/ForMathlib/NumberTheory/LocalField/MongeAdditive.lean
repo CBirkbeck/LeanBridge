@@ -22,13 +22,13 @@ in `g(π + T)` have distinct valuations modulo `n`, and the coefficients at `r` 
 power of `p` dividing `r` are compared by the identity
 `binom(i, r) binom(r, s) = binom(i, s) binom(i - s, r - s)`, for `s = p ^ v_p(r)`, with
 `binom(p ^ l u, p ^ l)` prime to `p` for `u` prime to `p`, by Lucas' theorem. So the image of
-`θ ↦ (-d̄_0) ^ (j + 1) S_m(θ)` is an additive subgroup, Monge's subgroup `W_σ`, and it comes from
-a single `m`, as the level is strictly increasing in `m`. By Monge's Lemma 3 and the discussion
-after it, if `π + π ^ (m + 1) θ` is a root of a monic polynomial `g'` of degree `n`, then the digits
-of `g` and `g'` below the level `N = σ + n` are the same, and their digits at `σ` differ by an
-element of Monge's image. The second statement of Proposition 2 is that `S_m` has more than one
-monomial exactly at the ramification breaks. Away from the breaks, `S_m` has only one monomial when
-the ramification polygon of `g` at `π` is that of a Herbrand invariant
+`θ ↦ (-d̄_0) ^ (j + 1) S_m(θ)` is an additive subgroup, Monge's subgroup `W_σ`, and it comes from a
+single `m`, as the level is strictly increasing in `m`. By Monge's Lemma 3 and the discussion after
+it, if `π + π ^ (m + 1) θ` is a root of a monic polynomial `g'` of degree `n`, then the digits of
+`g` and `g'` below the level `N = σ + n` are the same, and their digits at `σ` differ by an element
+of Monge's image. The second statement of Proposition 2 is that `S_m` has more than one monomial
+exactly at the ramification breaks. Away from the breaks, `S_m` has only one monomial when the
+ramification polygon of `g` at `π` is that of a Herbrand invariant
 (`IsNonarchimedeanLocalField.HerbrandInvariant.pow_succ_dvd_coeff_mongeShift_of_ne`, in
 `LeanBridge.ForMathlib.NumberTheory.LocalField.MongeLevels`). That `S_m` has more than one monomial
 at a break, and the statement of Proposition 2 for `m = 0`, are not formalised.

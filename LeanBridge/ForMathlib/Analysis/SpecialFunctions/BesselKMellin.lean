@@ -6,13 +6,12 @@ import TauCeti.Analysis.SpecialFunctions.MacdonaldIntegral
 /-!
 # The Mellin transform of the `K`-Bessel function
 
-For `ν, u ∈ ℂ` with `Re u > |Re ν|`,
-`∫₀^∞ t^(u-1) K_ν(t) dt = 2^(u-2) Γ((u+ν)/2) Γ((u-ν)/2)`. Indeed `K_ν(x) = ½ (x/2)^(-ν) Q(x²/4)` for
-the Macdonald integral `Q(y) = ∫₀^∞ w^(ν-1) e^{-(w + y/w)} dw`, and Tau Ceti computes the Mellin
-transform `Γ(t) Γ(t+ν)` of `Q` (`Complex.hasMellin_integral_cpow_mul_exp_neg_add_div_Ioi`). In terms
-of Deligne's Gamma factor `Γ_ℝ(s) = π^(-s/2) Γ(s/2)`, the Mellin transform of `t ↦ K_ν(2πt)` is
-`¼ Γ_ℝ(u+ν) Γ_ℝ(u-ν)`: with `ν = iR` these are the Gamma factors of the L-function of a Maass form
-of eigenvalue `1/4 + R²`.
+For `ν, u ∈ ℂ` with `Re u > |Re ν|`, `∫₀^∞ t^(u-1) K_ν(t) dt = 2^(u-2) Γ((u+ν)/2) Γ((u-ν)/2)`.
+Indeed `K_ν(x) = ½ (x/2)^(-ν) Q(x²/4)` for the Macdonald integral
+`Q(y) = ∫₀^∞ w^(ν-1) e^{-(w + y/w)} dw`, and Tau Ceti computes the Mellin transform `Γ(t) Γ(t+ν)` of
+`Q` (`Complex.hasMellin_integral_cpow_mul_exp_neg_add_div_Ioi`). In terms of Deligne's Gamma factor
+`Γ_ℝ(s) = π^(-s/2) Γ(s/2)`, the Mellin transform of `t ↦ K_ν(2πt)` is `¼ Γ_ℝ(u+ν) Γ_ℝ(u-ν)`: with
+`ν = iR` these are the Gamma factors of the L-function of a Maass form of eigenvalue `1/4 + R²`.
 
 ## Main results
 
@@ -54,8 +53,8 @@ lemma besselK_eq_mul_integral (hx : 0 < x) : besselK ν x = 2⁻¹ * ((x / 2 : �
   rfl
 
 /-- **The Mellin transform of `K_ν`** (LMFDB `lfunction.history.maass`): the integral
-`∫₀^∞ t^(u-1) K_ν(t) dt` converges for `Re u > |Re ν|`, with value
-`2^(u-2) Γ((u+ν)/2) Γ((u-ν)/2)`. -/
+`∫₀^∞ t^(u-1) K_ν(t) dt` converges for `Re u > |Re ν|`, with value `2^(u-2) Γ((u+ν)/2) Γ((u-ν)/2)`.
+-/
 lemma hasMellin_besselK (h : |ν.re| < u.re) :
     HasMellin (besselK ν) u (2 ^ (u - 2) * Gamma ((u + ν) / 2) * Gamma ((u - ν) / 2)) := by
   have h₁ : 0 < ((u + -ν) / (2 : ℝ)).re := by

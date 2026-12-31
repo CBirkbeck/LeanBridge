@@ -38,8 +38,8 @@ lemma rootAngle_mem_Ioc : L.rootAngle ∈ Ioc (-1 / 2) (1 / 2) := by
   rw [rootAngle, mem_Ioc, lt_div_iff₀ Real.two_pi_pos, div_le_iff₀ Real.two_pi_pos]
   constructor <;> linarith [L.sign.neg_pi_lt_arg, L.sign.arg_le_pi]
 
-/-- **The root number is `ε = e ^ (2πiα)` for the root angle `α`** (LMFDB
-`lfunction.root_angle`). -/
+/-- **The root number is `ε = e ^ (2πiα)` for the root angle `α`** (LMFDB `lfunction.root_angle`).
+-/
 lemma exp_rootAngle : exp (2 * π * I * L.rootAngle) = L.sign := by
   have h : exp (L.sign.arg * I) = L.sign := by
     simpa [L.norm_sign] using L.sign.norm_mul_exp_arg_mul_I

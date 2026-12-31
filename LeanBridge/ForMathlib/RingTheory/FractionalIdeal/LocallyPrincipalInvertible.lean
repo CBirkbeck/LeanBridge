@@ -14,10 +14,10 @@ import LeanBridge.ForMathlib.RingTheory.FractionalIdeal.LocallyPrincipal
 Let `I` be a fractional ideal of a commutative ring `R` with total ring of fractions `K`, and `𝔓` a
 prime ideal of `R`. This file compares three ways of saying that `I` is locally principal at `𝔓`
 (LMFDB `av.fq.singular_dimensions`): the localisation `I_𝔓` is a principal `R_𝔓`-submodule of the
-localisation `K_𝔓`; there is `x ∈ I` such that every `y ∈ I` has a multiple `s y ∈ R x` with
-`s ∉ 𝔓` (`Submodule.IsLocallyPrincipalAt`); and, when `𝔓` is maximal and `I` is finitely
-generated, the quotient `I / 𝔓I` has dimension at most one over the residue field `R / 𝔓`, which
-by Nakayama's lemma is exactly one when `I` contains a unit of `K`.
+localisation `K_𝔓`; there is `x ∈ I` such that every `y ∈ I` has a multiple `s y ∈ R x` with `s ∉ 𝔓`
+(`Submodule.IsLocallyPrincipalAt`); and, when `𝔓` is maximal and `I` is finitely generated, the
+quotient `I / 𝔓I` has dimension at most one over the residue field `R / 𝔓`, which by Nakayama's
+lemma is exactly one when `I` contains a unit of `K`.
 
 It then proves that a finitely generated fractional ideal containing a unit of `K` is invertible
 exactly when it is locally principal at every maximal ideal: if `I` is locally principal at `𝔓`,
@@ -51,9 +51,9 @@ namespace Submodule
 variable {R K : Type*} [CommRing R] [CommRing K] [Algebra R K] {I N : Submodule R K} {𝔓 : Ideal R}
   {u : K}
 
-/-- **A submodule `I` of `K` is locally principal at a prime `𝔓` exactly when its localisation
-`I_𝔓` is a principal `R_𝔓`-submodule of the localisation `K_𝔓`**, for any localisations `R_𝔓` of
-`R` and `f : K → K_𝔓` of `K` at `𝔓` (LMFDB `av.fq.singular_dimensions`). -/
+/-- **A submodule `I` of `K` is locally principal at a prime `𝔓` exactly when its localisation `I_𝔓`
+is a principal `R_𝔓`-submodule of the localisation `K_𝔓`**, for any localisations `R_𝔓` of `R` and
+`f : K → K_𝔓` of `K` at `𝔓` (LMFDB `av.fq.singular_dimensions`). -/
 lemma isLocallyPrincipalAt_iff_isPrincipal_localized' [𝔓.IsPrime] (S : Type*) [CommRing S]
     [Algebra R S] [IsLocalization.AtPrime S 𝔓] {M : Type*} [AddCommGroup M] [Module R M]
     [Module S M] [IsScalarTower R S M] (f : K →ₗ[R] M) [IsLocalizedModule 𝔓.primeCompl f] :
@@ -232,8 +232,8 @@ lemma isFractional_one_div {N : Submodule R K} (hu : u ∈ N) (hu' : IsUnit u) :
   rw [map_mul, Algebra.smul_def, hc]
   linear_combination (y * u) * hab.symm + (y * algebraMap R K b) * hU
 
-/-- **A finitely generated fractional ideal containing a unit of `K` is invertible if and only if
-it is locally principal at every maximal ideal** (LMFDB `av.fq.singular_dimensions`). -/
+/-- **A finitely generated fractional ideal containing a unit of `K` is invertible if and only if it
+is locally principal at every maximal ideal** (LMFDB `av.fq.singular_dimensions`). -/
 lemma isUnit_iff_forall_isLocallyPrincipalAt (hI : (I : Submodule R K).FG) (hu : u ∈ I)
     (hu' : IsUnit u) :
     IsUnit I ↔ ∀ 𝔓 : Ideal R, 𝔓.IsMaximal → (I : Submodule R K).IsLocallyPrincipalAt 𝔓 := by
@@ -273,9 +273,9 @@ lemma fg_coe_of_isNoetherianRing : (I : Submodule R K).FG := by
   exact (IsNoetherian.noetherian _).map _
 
 /-- **Over a Noetherian ring, a fractional ideal containing a unit of `K` is locally principal at
-every invertible maximal ideal `𝔓`** (LMFDB `av.fq.singular_dimensions`): otherwise
-`I (R : I) ⊆ 𝔓`, so `(R : I) ⊆ 𝔓 (R : I)`, and Nakayama's lemma gives `r ∉ 𝔓` killing the
-non-zero-divisors of `(R : I)`. -/
+every invertible maximal ideal `𝔓`** (LMFDB `av.fq.singular_dimensions`): otherwise `I (R : I) ⊆ 𝔓`,
+so `(R : I) ⊆ 𝔓 (R : I)`, and Nakayama's lemma gives `r ∉ 𝔓` killing the non-zero-divisors of
+`(R : I)`. -/
 lemma isLocallyPrincipalAt_of_isUnit_coeIdeal {𝔓 : Ideal R} [𝔓.IsMaximal]
     (h𝔓 : IsUnit (𝔓 : FractionalIdeal R⁰ K)) (hu : u ∈ I) (hu' : IsUnit u) :
     (I : Submodule R K).IsLocallyPrincipalAt 𝔓 := by

@@ -161,8 +161,8 @@ lemma le_of_lifts_mem {M : Subgroup (GL (Fin 2) (ZMod p))}
   rw [← hu]
   exact mul_mem hh₁K' (hZ huK)
 
-/-- **If the projective image of `K` contains a Klein group, then `-1 ∈ K`**, for odd `p`: lifts
-of two commuting involutions have trace `0`, and commute only up to a sign; if they commuted, their
+/-- **If the projective image of `K` contains a Klein group, then `-1 ∈ K`**, for odd `p`: lifts of
+two commuting involutions have trace `0`, and commute only up to a sign; if they commuted, their
 product would be scalar, and the involutions would be equal. -/
 lemma neg_one_mem_of_lifts (f : projectiveImage K ≃* T) (hp : p ≠ 2) {s₁ s₂ : T} (hs₂ : s₂ ^ 2 = 1)
     (hs₁ : s₁ ^ 2 = 1) (hc : s₁ * s₂ = s₂ * s₁) (hne₁ : s₁ ≠ 1) (hne₂ : s₂ ≠ 1) (hne : s₁ ≠ s₂) :

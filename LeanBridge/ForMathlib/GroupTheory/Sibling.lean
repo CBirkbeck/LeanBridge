@@ -5,8 +5,8 @@ import TauCeti.FieldTheory.Galois.GaloisClosure
 /-!
 # Siblings of a transitive permutation group
 
-A finite group `G` may act faithfully and transitively on several sets. Such an action is the
-action on the cosets `G ⧸ H` of a subgroup `H` with trivial normal core, and it is determined up to
+A finite group `G` may act faithfully and transitively on several sets. Such an action is the action
+on the cosets `G ⧸ H` of a subgroup `H` with trivial normal core, and it is determined up to
 equivalence by the conjugacy class of `H`. When `G` is the Galois group of a finite Galois extension
 `L / K`, the subgroup `H` corresponds to the field `L ^ H`, of degree `[G : H]` over `K`, whose
 Galois closure is `L` exactly when the normal core of `H` is trivial. The other faithful transitive
@@ -37,13 +37,13 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- Two subgroups `H` and `H'` of a group `G` are **siblings** (LMFDB `gg.other_representations`)
-if `G` acts faithfully on `G ⧸ H` and on `G ⧸ H'`, that is, `H` and `H'` have trivial normal
-cores, and the two actions are not equivalent, that is, `H` and `H'` are not conjugate.
+/-- Two subgroups `H` and `H'` of a group `G` are **siblings** (LMFDB `gg.other_representations`) if
+`G` acts faithfully on `G ⧸ H` and on `G ⧸ H'`, that is, `H` and `H'` have trivial normal cores, and
+the two actions are not equivalent, that is, `H` and `H'` are not conjugate.
 
 For a transitive permutation group `G ≤ Sym(n)` with point stabilizer `H`, the siblings of `H` are
-the other faithful transitive permutation representations of the abstract group `G`; for the
-Galois group of a finite Galois extension they correspond to the sibling fields
+the other faithful transitive permutation representations of the abstract group `G`; for the Galois
+group of a finite Galois extension they correspond to the sibling fields
 (`IntermediateField.isSibling_fixedField_iff_isSibling`). The LMFDB names each of them by the label
 `nTt` of its image in the symmetric group, of degree `n = [G : H']`, and writes `nTt x k` when `k`
 pairwise non-conjugate siblings have the same label; these labels, a database classification of
@@ -86,8 +86,8 @@ lemma nonempty_algEquiv_normalClosure_fixedField_iff :
   rw [← hσ, Normal.conj_smul_eq_self]
 
 /-- **The fixed fields of two subgroups of a Galois group are siblings if and only if the subgroups
-are not conjugate and have the same normal core**, the fixing subgroup of the common Galois
-closure. -/
+are not conjugate and have the same normal core**, the fixing subgroup of the common Galois closure.
+-/
 lemma isSibling_fixedField_iff : Algebra.IsSibling K (fixedField H) (fixedField H') ↔
     (∀ σ : Gal(L/K), MulAut.conj σ • H ≠ H') ∧ H.normalCore = H'.normalCore := by
   have : Nonempty (fixedField H →ₐ[K] L) := ⟨val _⟩
@@ -96,9 +96,9 @@ lemma isSibling_fixedField_iff : Algebra.IsSibling K (fixedField H) (fixedField 
     (L₂ := normalClosure K (fixedField H') L), ← not_nonempty_iff,
     nonempty_algEquiv_fixedField_iff, not_exists, nonempty_algEquiv_normalClosure_fixedField_iff]
 
-/-- **For a transitive permutation group, sibling subgroups are sibling fields**: if `H` has
-trivial normal core, so that `L` is the Galois closure of `L ^ H` and `Gal(L/K)` acts faithfully
-on `Gal(L/K) ⧸ H`, then the fixed fields of `H` and `H'` are sibling fields exactly when `H'` is a
+/-- **For a transitive permutation group, sibling subgroups are sibling fields**: if `H` has trivial
+normal core, so that `L` is the Galois closure of `L ^ H` and `Gal(L/K)` acts faithfully on
+`Gal(L/K) ⧸ H`, then the fixed fields of `H` and `H'` are sibling fields exactly when `H'` is a
 sibling of `H`. -/
 lemma isSibling_fixedField_iff_isSibling (hH : H.normalCore = ⊥) :
     Algebra.IsSibling K (fixedField H) (fixedField H') ↔ H.IsSibling H' := by

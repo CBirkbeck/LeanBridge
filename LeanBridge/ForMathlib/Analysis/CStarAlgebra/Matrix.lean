@@ -21,9 +21,9 @@ namespace Matrix
 
 variable {ι : Type*} [DecidableEq ι] (f : Matrix ι ι ℝ →ₗ[ℝ] ℝ) {A : Matrix ι ι ℝ}
 
-/-- The **symmetric matrix of a linear form** `f` on the real `n × n` matrices: the matrix `Y`
-with entries `Yᵢⱼ = (f(Eᵢⱼ) + f(Eⱼᵢ)) / 2`, `Eᵢⱼ` the matrix units, so that `f A = ∑ᵢⱼ Aᵢⱼ Yᵢⱼ` for
-every symmetric matrix `A`. -/
+/-- The **symmetric matrix of a linear form** `f` on the real `n × n` matrices: the matrix `Y` with
+entries `Yᵢⱼ = (f(Eᵢⱼ) + f(Eⱼᵢ)) / 2`, `Eᵢⱼ` the matrix units, so that `f A = ∑ᵢⱼ Aᵢⱼ Yᵢⱼ` for every
+symmetric matrix `A`. -/
 noncomputable def dualSymmMatrix : Matrix ι ι ℝ :=
   .of fun i j ↦ (f (single i j 1) + f (single j i 1)) / 2
 

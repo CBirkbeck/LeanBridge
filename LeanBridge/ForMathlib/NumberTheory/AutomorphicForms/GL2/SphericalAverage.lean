@@ -315,8 +315,8 @@ lemma heckeSum_eq_card_mul_sphericalAverage (hO : IsOpen (O : Set L)) (hϖ : O.I
   simp only [h₃, haarMean_const, ← h₁] at h₂
   rw [h₂, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
-/-- **The Hecke sum commutes with the spherical averages**, for `ψ` right invariant under
-`GL₂(O)`. -/
+/-- **The Hecke sum commutes with the spherical averages**, for `ψ` right invariant under `GL₂(O)`.
+-/
 lemma heckeSum_sphericalAverage (hO : IsOpen (O : Set L)) (hϖ : O.IsUniformizer ϖ)
     (hr : O.IsResidueSystem ϖ r) (hψ : ∀ x, ∀ k ∈ O.gl2, ψ (x * k) = ψ x) :
     heckeSum ϖ r (O.gl2.sphericalAverage m ψ) h = O.gl2.sphericalAverage m (heckeSum ϖ r ψ) h := by

@@ -13,8 +13,8 @@ The LMFDB draws a Maass newform `f` on the unit disc through the Möbius transfo
 two facts about the pictures: the forms all vanish near the top of the disc, and they take only real
 values when the level is squarefree. The LMFDB's Maass forms are cusp newforms of weight `0` on
 `Γ₀(N)` with trivial character and squarefree level `N` (LMFDB `rcs.cande.maass_rigor`), each stored
-with its symmetry, even or odd, and normalised by `a(1) = 1` in the cosine or sine expansion of
-that symmetry (`UpperHalfPlane.IsMaassCuspNewform`, `UpperHalfPlane.maassNormalisedNewform`).
+with its symmetry, even or odd, and normalised by `a(1) = 1` in the cosine or sine expansion of that
+symmetry (`UpperHalfPlane.IsMaassCuspNewform`, `UpperHalfPlane.maassNormalisedNewform`).
 
 * **Decay.** A Maass form in `M(N, χ, λ)` whose constant term at `∞` vanishes tends to `0` at the
   cusp `i∞`, uniformly in `x`. Its Fourier coefficients are `a_n(y) = c(n) √y K_{iR}(2π|n|y)`, and
@@ -22,9 +22,9 @@ that symmetry (`UpperHalfPlane.IsMaassCuspNewform`, `UpperHalfPlane.maassNormali
   `|K_{iR}(x)| ≥ e^{-2x}` at large `x` (`Complex.eventually_exp_le_norm_besselK`), the coefficients
   `c(n)` grow at most like `e^{4π|n|y₀}`. As `|K_{iR}(x)| ≤ C e^{-x}`, the series `∑ |a_n(y)|` is
   then at most a constant times `√y e^{-2πy}` for `y ≥ 2y₀ + 1`. As `μ` maps the horodiscs
-  `B(i(1 - r), r)` at the top `i` of the disc onto the neighbourhoods `{Im w > (1 - r) / r}` of
-  `i∞` (`UpperHalfPlane.bijOn_portraitMoebius_ball`), a function on `ℍ` tends to `0` at `i∞` exactly
-  when its composition with `μ` is small on the horodiscs at `i`, and in this sense a cusp newform
+  `B(i(1 - r), r)` at the top `i` of the disc onto the neighbourhoods `{Im w > (1 - r) / r}` of `i∞`
+  (`UpperHalfPlane.bijOn_portraitMoebius_ball`), a function on `ℍ` tends to `0` at `i∞` exactly when
+  its composition with `μ` is small on the horodiscs at `i`, and in this sense a cusp newform
   vanishes near the top of the disc. It is not small on the Euclidean neighbourhoods of `i` in the
   disc: being invariant under `z ↦ z + 1`, a form takes each of its values in every one of them.
 * **Real values.** The normalised newform of a cusp newform is real-valued, at every level, not only
@@ -242,9 +242,8 @@ term at `∞` vanishes. -/
 lemma IsMaassCuspNewform.isZeroAtImInfty (hF : IsMaassCuspNewform N R F) : IsZeroAtImInfty F :=
   isZeroAtImInfty_of_mem_maassSpace hF.1.1.1 fun _ hy ↦ hF.integral_eq_zero hy
 
-/-- **The LMFDB's normalised Maass newform tends to `0` at the cusp `i∞`** (LMFDB
-`portrait.maass`): the normalised newform `f = F / a(1)` of a Maass cusp newform `F` is a multiple
-of `F`. -/
+/-- **The LMFDB's normalised Maass newform tends to `0` at the cusp `i∞`** (LMFDB `portrait.maass`):
+the normalised newform `f = F / a(1)` of a Maass cusp newform `F` is a multiple of `F`. -/
 lemma IsMaassCuspNewform.isZeroAtImInfty_maassNormalisedNewform (hF : IsMaassCuspNewform N R F) :
     IsZeroAtImInfty (maassNormalisedNewform R F) :=
   hF.isZeroAtImInfty.smul _

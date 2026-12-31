@@ -44,8 +44,7 @@ it needs the hard half of the class number one theorem.
 
 ## Main results
 
-* `WeierstrassCurve.pointMap_intRingEquivOfNotHasCM`: the integer `m` acts on points as
-  `P ↦ m • P`.
+* `WeierstrassCurve.pointMap_intRingEquivOfNotHasCM`: the integer `m` acts on points as `P ↦ m • P`.
 * `WeierstrassCurve.HasCM.isEmpty_ringHom_real`: with complex multiplication, there is no ring
   homomorphism from `End(E)` to `ℝ`.
 * `WeierstrassCurve.finrank_endFractionField_eq_two` (LMFDB `ec.endomorphism_ring`): with complex

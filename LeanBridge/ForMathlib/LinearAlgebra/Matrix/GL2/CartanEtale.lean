@@ -27,11 +27,11 @@ normalizer of the Cartan subgroup except for the split algebra over `𝔽₂`, w
 is trivial. In the standard basis of `Fin 2 → R` the extended Cartan subgroup consists of the
 diagonal and the antidiagonal matrices.
 
-The Cartan and extended Cartan subgroups of an algebra in a basis do not change when the algebra
-and its basis are moved along an algebra isomorphism, as the canonical involution `x ↦ Tr(x) - x`
-commutes with it. So in the standard basis `(1, 0), (0, 1)` of the split algebra `R × R`, the
-Cartan subgroup is the group of invertible diagonal matrices and the extended Cartan subgroup
-consists of the invertible diagonal and antidiagonal matrices, as for the algebra `Fin 2 → R`.
+The Cartan and extended Cartan subgroups of an algebra in a basis do not change when the algebra and
+its basis are moved along an algebra isomorphism, as the canonical involution `x ↦ Tr(x) - x`
+commutes with it. So in the standard basis `(1, 0), (0, 1)` of the split algebra `R × R`, the Cartan
+subgroup is the group of invertible diagonal matrices and the extended Cartan subgroup consists of
+the invertible diagonal and antidiagonal matrices, as for the algebra `Fin 2 → R`.
 
 ## Main definitions
 
@@ -250,8 +250,8 @@ lemma finTwoProd_eq_map : Basis.finTwoProd R =
   fin_cases i <;> rfl
 
 variable (R) in
-/-- **The Cartan subgroup of the split algebra `R × R`** (LMFDB `gl2.cartan`): in the standard
-basis `(1, 0), (0, 1)` it is the group of invertible diagonal matrices. -/
+/-- **The Cartan subgroup of the split algebra `R × R`** (LMFDB `gl2.cartan`): in the standard basis
+`(1, 0), (0, 1)` it is the group of invertible diagonal matrices. -/
 lemma cartanSubgroup_finTwoProd : cartanSubgroup (Basis.finTwoProd R) = diagonalTorus R 2 := by
   rw [finTwoProd_eq_map, cartanSubgroup_basis_map, cartanSubgroup_piBasisFun]
 
@@ -301,9 +301,9 @@ lemma isSplitCartanSubgroup_cartanSubgroup_iff :
     exact ⟨g, ((hg.trans (cartanSubgroup_basis_map _ _)).trans (cartanSubgroup_piBasisFun F)).le⟩
 
 variable [Algebra.Etale F A] in
-/-- **The Cartan subgroup of a field is non-split** (LMFDB `gl2.cartan`, `gl2.nonsplit_cartan`):
-for an étale algebra `A` of rank `2` over a field `F`, the Cartan subgroup has no conjugate
-consisting of diagonal matrices exactly when `A` is a field. -/
+/-- **The Cartan subgroup of a field is non-split** (LMFDB `gl2.cartan`, `gl2.nonsplit_cartan`): for
+an étale algebra `A` of rank `2` over a field `F`, the Cartan subgroup has no conjugate consisting
+of diagonal matrices exactly when `A` is a field. -/
 lemma isNonsplitCartanSubgroup_cartanSubgroup_iff :
     IsNonsplitCartanSubgroup (cartanSubgroup b) ↔ IsField A := by
   have hA : finrank F A = 2 := finrank_eq_card_basis b |>.trans (Fintype.card_fin 2)
@@ -322,8 +322,8 @@ variable {p : ℕ} [Fact p.Prime] {A : Type} [CommRing A] [Algebra (ZMod p) A]
 
 variable [Algebra.Etale (ZMod p) A] in
 /-- **The two étale algebras of rank `2` over `𝔽_p`** (LMFDB `gl2.cartan`): a free étale
-`𝔽_p`-algebra of rank `2` is isomorphic to the split algebra `𝔽_p × 𝔽_p` or to the field
-`𝔽_{p²}`. -/
+`𝔽_p`-algebra of rank `2` is isomorphic to the split algebra `𝔽_p × 𝔽_p` or to the field `𝔽_{p²}`.
+-/
 lemma nonempty_algEquiv_prod_or_nonempty_algEquiv_galoisField (b : Basis (Fin 2) (ZMod p) A) :
     Nonempty (A ≃ₐ[ZMod p] ZMod p × ZMod p) ∨ Nonempty (A ≃ₐ[ZMod p] GaloisField p 2) := by
   rcases isField_or_nonempty_algEquiv_prod (finrank_eq_card_basis b |>.trans (Fintype.card_fin 2))

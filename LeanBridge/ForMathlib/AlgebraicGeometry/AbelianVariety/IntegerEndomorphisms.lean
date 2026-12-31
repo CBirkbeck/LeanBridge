@@ -11,12 +11,12 @@ multiplications `[n]` by the integers `n`, and these are distinct: the canonical
 uses this condition over `K` and over an algebraic closure `K̄` of `K`:
 
 * an abelian surface `A` over `ℚ` is of paramodular type if `End(A) = ℤ` (LMFDB
-  `g2c.paramodular_conjecture`). The paramodular conjecture of Brumer and Kramer predicts, for
-  each of them, a paramodular newform whose level is the conductor of `A`; it is not formalised, as
+  `g2c.paramodular_conjecture`). The paramodular conjecture of Brumer and Kramer predicts, for each
+  of them, a paramodular newform whose level is the conductor of `A`; it is not formalised, as
   neither paramodular newforms nor the conductors of abelian varieties are available;
 * a genus `2` curve is generic if the geometric endomorphism ring `End(J_K̄)` of its Jacobian `J` is
-  `ℤ` (LMFDB `g2c.maximal_galois_rep`); its mod-`ℓ` Galois images can then be all of
-  `GSp(4, 𝔽_ℓ)` (`TauCeti.AlgebraicGeometry.AbelianVariety.HasMaximalTorsionImage`).
+  `ℤ` (LMFDB `g2c.maximal_galois_rep`); its mod-`ℓ` Galois images can then be all of `GSp(4, 𝔽_ℓ)`
+  (`TauCeti.AlgebraicGeometry.AbelianVariety.HasMaximalTorsionImage`).
 
 ## Main definitions
 
@@ -43,9 +43,9 @@ namespace TauCeti.AlgebraicGeometry.AbelianVariety
 variable {K : Type u} [Field K] {A B : AbelianVariety K}
 
 variable (A) in
-/-- An abelian variety `A` over `K` has **endomorphism ring `ℤ`** if the canonical ring
-homomorphism `ℤ → End(A)`, `n ↦ [n]`, is bijective: the endomorphisms of `A` defined over `K` are
-the multiplications by integers, and these are distinct (so `A` is nonzero). -/
+/-- An abelian variety `A` over `K` has **endomorphism ring `ℤ`** if the canonical ring homomorphism
+`ℤ → End(A)`, `n ↦ [n]`, is bijective: the endomorphisms of `A` defined over `K` are the
+multiplications by integers, and these are distinct (so `A` is nonzero). -/
 def HasIntEndomorphismRing : Prop :=
   Function.Bijective (Int.castRingHom (End A))
 
@@ -60,15 +60,15 @@ def HasIntGeometricEndomorphismRing : Prop :=
 
 variable (A) in
 /-- An abelian variety `A` is of **paramodular type** (LMFDB `g2c.paramodular_conjecture`) if it is
-an abelian surface, of dimension `2`, with endomorphism ring `ℤ` over its base field: these are
-the abelian surfaces over `ℚ` to which the paramodular conjecture of Brumer and Kramer attaches a
+an abelian surface, of dimension `2`, with endomorphism ring `ℤ` over its base field: these are the
+abelian surfaces over `ℚ` to which the paramodular conjecture of Brumer and Kramer attaches a
 paramodular newform, of level the conductor of `A` (not formalised). -/
 def IsParamodularType : Prop :=
   A.dim = 2 ∧ A.HasIntEndomorphismRing
 
 /-- **Having endomorphism ring `ℤ` only depends on the isomorphism class**: an isomorphism `A ≅ B`
-conjugates `End(A)` isomorphically onto `End(B)`, compatibly with the multiplications by
-integers. -/
+conjugates `End(A)` isomorphically onto `End(B)`, compatibly with the multiplications by integers.
+-/
 lemma hasIntEndomorphismRing_congr (e : A ≅ B) :
     A.HasIntEndomorphismRing ↔ B.HasIntEndomorphismRing := by
   have h :

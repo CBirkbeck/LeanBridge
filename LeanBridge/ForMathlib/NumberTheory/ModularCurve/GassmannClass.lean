@@ -10,8 +10,8 @@ applies to it: for instance Gassmann equivalence is an equivalence relation
 (`Subgroup.AlmostConjugate.equivalence`). Two open subgroups of `GL₂(ℤ̂)` are Gassmann equivalent if
 their reductions modulo `N` are Gassmann equivalent in `GL₂(ℤ/Nℤ)`, where `N` is the least common
 multiple of their levels: both are then inverse images of their reductions modulo `N`, so this is
-Gassmann equivalence in the finite quotient `GL₂(ℤ/Nℤ)` of `GL₂(ℤ̂)` through which they both
-factor. As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ̂)` is the product
+Gassmann equivalence in the finite quotient `GL₂(ℤ/Nℤ)` of `GL₂(ℤ̂)` through which they both factor.
+As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ̂)` is the product
 `∏_ℓ GL₂(ℤ_ℓ)` and `GL₂(ℤ/Nℤ)` the product `∏_ℓ GL₂(ℤ / ℓ ^ v_ℓ(N) ℤ)`.
 
 That Gassmann equivalence does not depend on the choice of the multiple `N` of the levels, and that
@@ -31,8 +31,8 @@ isogeny of the Jacobians of their modular curves (Prasad–Rajan) is not formali
 ## Main results
 
 * `Subgroup.isGassmannEquivalent_of_equiv` and `Subgroup.isGassmannEquivalent_range`: subgroups
-  matched by a conjugacy-preserving bijection, for instance the images of two embeddings that
-  agree up to conjugacy, are Gassmann equivalent.
+  matched by a conjugacy-preserving bijection, for instance the images of two embeddings that agree
+  up to conjugacy, are Gassmann equivalent.
 * `Subgroup.natCard_inter_eq_sum` (LMFDB `group.computing_subgroup_labels`): the LMFDB's running
   tally computes the Gassmann vector, `|C ∩ H|` being the sum of the sizes of the conjugacy classes
   of `H` that lie in `C`.
@@ -107,8 +107,8 @@ namespace Matrix.GeneralLinearGroup
 variable (H H' : Subgroup (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))
 
 /-- Two open subgroups `H` and `H'` of `GL₂(ℤ̂)` are **Gassmann equivalent** if their reductions
-modulo the least common multiple `N` of their levels are Gassmann equivalent subgroups of the
-finite group `GL₂(ℤ/Nℤ)`. -/
+modulo the least common multiple `N` of their levels are Gassmann equivalent subgroups of the finite
+group `GL₂(ℤ/Nℤ)`. -/
 def IsAdelicGassmannEquivalent : Prop :=
   (H.map (adelicReduction ((adelicLevel ⊤ H).lcm (adelicLevel ⊤ H')))).IsGassmannEquivalent
     (H'.map (adelicReduction ((adelicLevel ⊤ H).lcm (adelicLevel ⊤ H'))))

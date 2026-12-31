@@ -27,8 +27,8 @@ absolute value.
   metric of `adicAbv` to `K` with the `𝔓`-adic valuation.
 * `IsDedekindDomain.HeightOneSpectrum.adicAbvUniformEquiv` (LMFDB `nf.padic_completion`): it is a
   uniform equivalence.
-* `IsDedekindDomain.HeightOneSpectrum.adicAbvCompletionRingEquiv` (LMFDB `nf.padic_completion`):
-  the isomorphism between the completion of `K` for the metric of `adicAbv` and `K_𝔓`.
+* `IsDedekindDomain.HeightOneSpectrum.adicAbvCompletionRingEquiv` (LMFDB `nf.padic_completion`): the
+  isomorphism between the completion of `K` for the metric of `adicAbv` and `K_𝔓`.
 
 ## Main results
 
@@ -80,9 +80,9 @@ lemma dist_toAbs_adicAbv {x y : K} (hxy : x ≠ y) : dist (toAbs (v.adicAbv hb) 
     h, neg_neg]
 
 variable {b' : ℝ≥0} (hb' : 1 < b') in
-/-- **The absolute values `adicAbv` for two bases are equivalent**: for a number field, the
-absolute value `p ^ (-v_𝔓(x))` of the knowl `nf.padic_completion` and the absolute value
-`N𝔓 ^ (-v_𝔓(x))` of Mathlib's finite place are equivalent. -/
+/-- **The absolute values `adicAbv` for two bases are equivalent**: for a number field, the absolute
+value `p ^ (-v_𝔓(x))` of the knowl `nf.padic_completion` and the absolute value `N𝔓 ^ (-v_𝔓(x))` of
+Mathlib's finite place are equivalent. -/
 lemma isEquiv_adicAbv : (v.adicAbv (K := K) hb).IsEquiv (v.adicAbv hb') := fun x y ↦ by
   rw [adicAbv_le_adicAbv_iff, adicAbv_le_adicAbv_iff]
 

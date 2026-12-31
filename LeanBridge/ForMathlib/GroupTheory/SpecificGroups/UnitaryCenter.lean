@@ -8,12 +8,12 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 The centre of `GU(n, q)`, and that of `SU(n, q)`, is the subgroup of scalar matrices it contains
 (LMFDB `group.unitary`), so that `PGU(n, q)` and `PSU(n, q)` are the quotients of `GU(n, q)` and
 `SU(n, q)` by their centres. A matrix `A` commuting with every element of `SU(n, q)` is scalar: it
-commutes with the diagonal matrices with entries `c` and `c⁻¹` in places `i ≠ j` and `1`
-elsewhere, for an element `c` of `𝔽_{q²}` with `c ^ (q + 1) = 1` and `c² ≠ 1`, so it is diagonal;
-and it commutes with the signed transpositions `eᵢ ↦ eⱼ ↦ -eᵢ`, so its diagonal entries agree.
-Both kinds of matrices are unitary of determinant `1`, the first because `c x ^ q = c ^ (q + 1)`
-for `x = c`. Such a `c` exists because `𝔽_{q²}ˣ` is cyclic of order `q² - 1`: `c = ζ ^ (q - 1)`
-for a generator `ζ` has order `q + 1 > 2`.
+commutes with the diagonal matrices with entries `c` and `c⁻¹` in places `i ≠ j` and `1` elsewhere,
+for an element `c` of `𝔽_{q²}` with `c ^ (q + 1) = 1` and `c² ≠ 1`, so it is diagonal; and it
+commutes with the signed transpositions `eᵢ ↦ eⱼ ↦ -eᵢ`, so its diagonal entries agree. Both kinds
+of matrices are unitary of determinant `1`, the first because `c x ^ q = c ^ (q + 1)` for `x = c`.
+Such a `c` exists because `𝔽_{q²}ˣ` is cyclic of order `q² - 1`: `c = ζ ^ (q - 1)` for a generator
+`ζ` has order `q + 1 > 2`.
 
 ## Main results
 
@@ -162,8 +162,8 @@ lemma center_specialUnitaryGroupFq (hr : r ≠ 0) : center (specialUnitaryGroupF
   center_eq_subgroupOf_of_specialUnitaryGroupFq_le n hr le_rfl
 
 /-- **The centre of `GU(n, q)` is its subgroup of scalar matrices** (LMFDB `group.unitary`), for
-`q = p ^ r` with `r ≠ 0`: a central element of `GU(n, q)` commutes with `SU(n, q)`, so it is
-scalar. -/
+`q = p ^ r` with `r ≠ 0`: a central element of `GU(n, q)` commutes with `SU(n, q)`, so it is scalar.
+-/
 lemma center_generalUnitaryGroup (hr : r ≠ 0) : center (generalUnitaryGroup n p r) =
     (center (GL (Fin n) (GaloisField p (2 * r)))).subgroupOf (generalUnitaryGroup n p r) :=
   center_eq_subgroupOf_of_specialUnitaryGroupFq_le n hr inf_le_left

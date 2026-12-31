@@ -41,8 +41,8 @@ projective model of a Weierstrass equation with `deg h ≤ 3`, `deg f ≤ 6` and
 ## References
 
 * P. Lockhart, *On the discriminant of a hyperelliptic curve*, Trans. Amer. Math. Soc. 342 (1994).
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford Graduate Texts in Mathematics 6,
-  Oxford University Press, 2002, Section 7.4.3.
+* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford Graduate Texts in Mathematics 6, Oxford
+  University Press, 2002, Section 7.4.3.
 -/
 
 open TauCeti AlgebraicGeometry Scheme

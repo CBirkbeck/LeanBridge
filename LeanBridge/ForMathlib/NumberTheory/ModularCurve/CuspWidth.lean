@@ -27,15 +27,15 @@ namespace Matrix.GeneralLinearGroup
 variable (H : Subgroup (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))
 
 /-- The **cusps** (LMFDB `modcurve.cusp_widths`) of a subgroup `H` of `GL₂(ℤ̂)`: the double cosets
-`±H \ GL₂(ℤ̂) / ⟨δ⟩` for `δ = [[1, 1], [0, 1]]`. For open `H` with `det(H) = ℤ̂ˣ` they correspond
-to the cusps of the modular curve `X_H`. -/
+`±H \ GL₂(ℤ̂) / ⟨δ⟩` for `δ = [[1, 1], [0, 1]]`. For open `H` with `det(H) = ℤ̂ˣ` they correspond to
+the cusps of the modular curve `X_H`. -/
 abbrev adelicCusps : Type :=
   DoubleCoset.Quotient (H.adjoinNegOne : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))
     (Subgroup.zpowers (sl2zToAdelic ModularGroup.T))
 
 /-- The **width** (LMFDB `modcurve.cusp_widths`) of a cusp `c ∈ ±H \ GL₂(ℤ̂) / ⟨δ⟩` of a subgroup
-`H` of `GL₂(ℤ̂)`: the number of right cosets `±Hg` contained in `c`, the size of the orbit of any
-of them under the right action of `δ = [[1, 1], [0, 1]]`. -/
+`H` of `GL₂(ℤ̂)`: the number of right cosets `±Hg` contained in `c`, the size of the orbit of any of
+them under the right action of `δ = [[1, 1], [0, 1]]`. -/
 noncomputable def adelicCuspWidth (c : adelicCusps H) : ℕ :=
   Nat.card <| Quotient.mk (QuotientGroup.rightRel H.adjoinNegOne) '' {g | Quotient.mk _ g = c}
 

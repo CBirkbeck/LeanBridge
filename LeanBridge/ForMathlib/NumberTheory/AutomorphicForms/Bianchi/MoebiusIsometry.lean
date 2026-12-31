@@ -35,10 +35,10 @@ In the quaternions, with `z = x + yj`, the action is the linear fractional trans
 
 * `HyperbolicThreeSpace.pslToIsom_apply` (LMFDB `mf.maass.picard`): `pslToIsom γ` is the map
   `z ↦ γ z`.
-* `HyperbolicThreeSpace.pslToIsom_injective` (LMFDB `mf.maass.picard`): the action of `PSL(2, ℂ)`
-  is faithful.
-* `HyperbolicThreeSpace.toQuaternion_smul` (LMFDB `mf.maass.picard`,
-  `mf.bianchi.hyperbolic3space`): `γ z = (az + b)(cz + d)⁻¹` in the quaternions.
+* `HyperbolicThreeSpace.pslToIsom_injective` (LMFDB `mf.maass.picard`): the action of `PSL(2, ℂ)` is
+  faithful.
+* `HyperbolicThreeSpace.toQuaternion_smul` (LMFDB `mf.maass.picard`, `mf.bianchi.hyperbolic3space`):
+  `γ z = (az + b)(cz + d)⁻¹` in the quaternions.
 -/
 
 open Complex Matrix MeasureTheory Quaternion TauCeti UpperHalfSpace
@@ -144,8 +144,8 @@ noncomputable def pslToIsom : PSL(2, ℂ) →* Isom 𝓘(ℝ, WithLp 2 (ℂ × �
       congrFun (exists_coe_eq_smul_psl δ).choose_spec z,
       congrFun (exists_coe_eq_smul_psl γ).choose_spec, mul_smul]
 
-/-- **`PSL(2, ℂ)` acts on `ℋ₃` by isometries** (LMFDB `mf.maass.picard`): the isometry
-`pslToIsom γ` of the hyperbolic metric is the map `z ↦ γ z`. -/
+/-- **`PSL(2, ℂ)` acts on `ℋ₃` by isometries** (LMFDB `mf.maass.picard`): the isometry `pslToIsom γ`
+of the hyperbolic metric is the map `z ↦ γ z`. -/
 lemma pslToIsom_apply : pslToIsom γ z = γ • z :=
   congrFun (exists_coe_eq_smul_psl γ).choose_spec z
 

@@ -21,12 +21,12 @@ The headline degree-6 example. `f = X⁶−5X⁴−50X²+125 = g(X²)` where `g 
 irreducible cyclic cubic (`disc g = 875²`). Its splitting field `L = M(√θ₁, √θ₂, √θ₃)` over
 `M = SplittingField g = ℚ(ζ₇)⁺` has degree `24`, and `Gal(f) ≅ A₄×C₂ = 6T6`.
 
-Method (Awtrey–Jakes, *Galois groups of even sextic polynomials*, Canad. Math. Bull. 63 (2020)):
-the ±-pairing on the roots is a `Gal`-invariant block system giving `Gal f ↪ C₂≀S₃ = C₂³⋊S₃`; the
-block action is `Gal g = C₃` (`galoisGroup_cubic`), so `Gal f ↪ C₂³⋊C₃` (order 24) — the upper
-bound. The lower bound *generates* the kernel `Gal(L/M) = C₂³` from a single `p=13` Frobenius
-involution (via `Certificate.lean` / Dedekind) together with the cubic's `C₃` symmetry — avoiding
-multiquadratic Kummer theory entirely (Route G). See `.mathlib-quality/decomposition.md`, Result R4.
+Method (Awtrey–Jakes, *Galois groups of even sextic polynomials*, Canad. Math. Bull. 63 (2020)): the
+±-pairing on the roots is a `Gal`-invariant block system giving `Gal f ↪ C₂≀S₃ = C₂³⋊S₃`; the block
+action is `Gal g = C₃` (`galoisGroup_cubic`), so `Gal f ↪ C₂³⋊C₃` (order 24) — the upper bound. The
+lower bound *generates* the kernel `Gal(L/M) = C₂³` from a single `p=13` Frobenius involution (via
+`Certificate.lean` / Dedekind) together with the cubic's `C₃` symmetry — avoiding multiquadratic
+Kummer theory entirely (Route G). See `.mathlib-quality/decomposition.md`, Result R4.
 
 See `.mathlib-quality/tickets.md`, tickets T014–T024.
 -/
@@ -129,8 +129,8 @@ theorem aeval_zero_gq_comp {L : Type*} [Field L] [Algebra ℚ L] :
     map_ofNat, mul_zero, zero_pow, sub_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
     zero_add]
 
-/-- **Nondegenerate blocks.** No root of `f = g(X²)` equals its own negative: `x = -x ⟹ 2x = 0 ⟹
-x = 0` (char 0), but `0` is not a root since `g(0) = 125 ≠ 0`. -/
+/-- **Nondegenerate blocks.** No root of `f = g(X²)` equals its own negative:
+`x = -x ⟹ 2x = 0 ⟹ x = 0` (char 0), but `0` is not a root since `g(0) = 125 ≠ 0`. -/
 theorem root_ne_neg (x : ((g.map (Int.castRingHom ℚ)).comp (X ^ 2)).rootSet
       ((g.map (Int.castRingHom ℚ)).comp (X ^ 2)).SplittingField) :
     (x : ((g.map (Int.castRingHom ℚ)).comp (X ^ 2)).SplittingField)

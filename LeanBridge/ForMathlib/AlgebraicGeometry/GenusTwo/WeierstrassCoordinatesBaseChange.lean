@@ -21,8 +21,8 @@ otherwise this degree would be one.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Section 3.6.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Section
+  3.6.
 -/
 
 open CategoryTheory Polynomial AlgebraicGeometry Scheme

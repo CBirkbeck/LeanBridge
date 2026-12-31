@@ -21,22 +21,22 @@ it is that subgroup. The modular curve itself is not formalised.
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.IsS4Preimage` (LMFDB `modcurve.xs4`): the inverse image in
-  `GL₂(𝔽_ℓ)` of a subgroup of `PGL₂(𝔽_ℓ)` isomorphic to `S₄`.
-* `Matrix.GeneralLinearGroup.IsAdelicS4` (LMFDB `modcurve.xs4`): its inverse image in `GL₂(ℤ̂)`,
-  the group of `X_{S₄}(ℓ)`.
+* `Matrix.GeneralLinearGroup.IsS4Preimage` (LMFDB `modcurve.xs4`): the inverse image in `GL₂(𝔽_ℓ)`
+  of a subgroup of `PGL₂(𝔽_ℓ)` isomorphic to `S₄`.
+* `Matrix.GeneralLinearGroup.IsAdelicS4` (LMFDB `modcurve.xs4`): its inverse image in `GL₂(ℤ̂)`, the
+  group of `X_{S₄}(ℓ)`.
 * `WeierstrassCurve.HasProjectiveModGaloisImageInS4` (LMFDB `modcurve.xs4`): the projective mod-`ℓ`
   image of an elliptic curve lies in a subgroup of `PGL₂(𝔽_ℓ)` isomorphic to `S₄`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.isS4Preimage_iff`: the inverse images in `GL₂(𝔽_ℓ)` of the subgroups
-  of `PGL₂(𝔽_ℓ)` isomorphic to `S₄` are the subgroups with projective image isomorphic to `S₄` that
+* `Matrix.GeneralLinearGroup.isS4Preimage_iff`: the inverse images in `GL₂(𝔽_ℓ)` of the subgroups of
+  `PGL₂(𝔽_ℓ)` isomorphic to `S₄` are the subgroups with projective image isomorphic to `S₄` that
   contain the scalar matrices.
 * `Matrix.GeneralLinearGroup.IsS4Preimage.neg_one_mem`: they contain `-I`.
 * `Matrix.GeneralLinearGroup.IsS4Preimage.twenty_four_mul_index` and
-  `Matrix.GeneralLinearGroup.IsAdelicS4.twenty_four_mul_index`: they, and the group of
-  `X_{S₄}(ℓ)` in `GL₂(ℤ̂)`, have index `(ℓ³ - ℓ) / 24`.
+  `Matrix.GeneralLinearGroup.IsAdelicS4.twenty_four_mul_index`: they, and the group of `X_{S₄}(ℓ)`
+  in `GL₂(ℤ̂)`, have index `(ℓ³ - ℓ) / 24`.
 * `WeierstrassCurve.hasProjectiveModGaloisImageInS4_iff`: the projective mod-`ℓ` image of `E` lies
   in a subgroup isomorphic to `S₄` if and only if, in some basis, the mod-`ℓ` image of `E` lies in
   the inverse image of such a subgroup.

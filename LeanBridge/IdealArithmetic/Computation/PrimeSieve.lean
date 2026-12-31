@@ -24,10 +24,9 @@ def PrimeSieve_loop (P : List ℕ) (cont : ℕ) (accum : List ℕ) : List ℕ :=
     PrimeSieve_loop P cont (List.filter
       (fun x => x ≠ P[cont + 1] → x.mod P[cont + 1] ≠ 0 ) accum) else []
 
-/-- The Segmented Prime Sieve:
-  Computes a list of all the primes `p` such that `A < p ≤ B`. For correctness, `L` must be
-  a list with `¬ 1 ∈ L` and containing all the primes up to the square root of `B`.
-  Tail recursive implementation. -/
+/-- The Segmented Prime Sieve: Computes a list of all the primes `p` such that `A < p ≤ B`. For
+  correctness, `L` must be a list with `¬ 1 ∈ L` and containing all the primes up to the square root
+  of `B`. Tail recursive implementation. -/
 def PrimeSieve (A : ℕ) (B : ℕ) (L : List ℕ) : List ℕ :=
   letI P : List ℕ := (0 :: L)
   letI m : ℕ := List.length L

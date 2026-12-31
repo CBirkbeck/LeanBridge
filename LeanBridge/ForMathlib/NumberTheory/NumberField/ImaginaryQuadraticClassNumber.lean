@@ -5,27 +5,27 @@ import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
 
 The LMFDB's elliptic curves and Bianchi modular forms over imaginary quadratic fields come, beyond
 the nine fields of class number one, from the fields `ℚ(√-23)` and `ℚ(√-31)` of discriminants `-23`
-and `-31`, "of class number `3`" (LMFDB `rcs.source.ec`, `rcs.source.mf.bianchi`), and the code
-for Bianchi modular forms covers the fields of absolute discriminant less than `100`, "a number of
+and `-31`, "of class number `3`" (LMFDB `rcs.source.ec`, `rcs.source.mf.bianchi`), and the code for
+Bianchi modular forms covers the fields of absolute discriminant less than `100`, "a number of
 fields of class number up to `8`" (LMFDB `rcs.source.mf.bianchi`). We prove these class numbers for
-every quadratic number field `K` of the given discriminant, for the class number of the field
-(LMFDB `nf.class_number`): `3` for the discriminants `-23` and `-31`, at most `8` for every
-negative discriminant greater than `-100`, and `8` for the field `ℚ(√-95)`, so that `8` is the
-largest class number in this range. For the field `ℚ(√-31)` itself, Tau Ceti has
+every quadratic number field `K` of the given discriminant, for the class number of the field (LMFDB
+`nf.class_number`): `3` for the discriminants `-23` and `-31`, at most `8` for every negative
+discriminant greater than `-100`, and `8` for the field `ℚ(√-95)`, so that `8` is the largest class
+number in this range. For the field `ℚ(√-31)` itself, Tau Ceti has
 `TauCeti.BinaryQuadraticForm.classNumber_neg_thirty_one_eq_three`.
 
 By Tau Ceti's `TauCeti.BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms_of_discr_eq`,
-the class number of a quadratic field of discriminant `-n` is the number of primitive reduced
-binary quadratic forms of discriminant `-n`, a finite set that the kernel enumerates. For `-23`
-these are `x² + xy + 6y²` and `2x² ± xy + 3y²`. The bound is checked for the fundamental
-discriminants `-n` with `n < 100`, as the discriminant of a quadratic field is fundamental.
+the class number of a quadratic field of discriminant `-n` is the number of primitive reduced binary
+quadratic forms of discriminant `-n`, a finite set that the kernel enumerates. For `-23` these are
+`x² + xy + 6y²` and `2x² ± xy + 3y²`. The bound is checked for the fundamental discriminants `-n`
+with `n < 100`, as the discriminant of a quadratic field is fundamental.
 
 ## Main results
 
 * `NumberField.classNumber_eq_three_of_discr_eq_neg_twenty_three` and
   `NumberField.classNumber_eq_three_of_discr_eq_neg_thirty_one` (LMFDB `rcs.source.ec`,
-  `rcs.source.mf.bianchi`): the quadratic fields of discriminants `-23` and `-31` have class
-  number `3`.
+  `rcs.source.mf.bianchi`): the quadratic fields of discriminants `-23` and `-31` have class number
+  `3`.
 * `NumberField.classNumber_neg_twenty_three_eq_three` (LMFDB `rcs.source.ec`,
   `rcs.source.mf.bianchi`): so does the field `ℚ(√-23)`, as Mathlib's `QuadraticAlgebra ℚ (-23) 0`.
 * `NumberField.classNumber_le_eight_of_neg_hundred_lt_discr` (LMFDB `rcs.source.mf.bianchi`): an
@@ -68,8 +68,8 @@ lemma classNumber_neg_twenty_three_eq_three :
 
 /-- **Imaginary quadratic fields of absolute discriminant less than `100` have class number at most
 `8`** (LMFDB `rcs.source.mf.bianchi`): the discriminant `-n` of such a field is fundamental, and
-there are at most `8` primitive reduced forms of discriminant `-n` for each fundamental
-discriminant `-n` with `n < 100`. -/
+there are at most `8` primitive reduced forms of discriminant `-n` for each fundamental discriminant
+`-n` with `n < 100`. -/
 lemma classNumber_le_eight_of_neg_hundred_lt_discr (hK : finrank ℚ K = 2) (h₀ : discr K < 0)
     (h₁ : -100 < discr K) : classNumber K ≤ 8 := by
   have h : ∀ n < 100, Int.IsFundamentalDiscr (-(n : ℕ)) → #(primitiveReducedForms n) ≤ 8 := by
@@ -79,8 +79,8 @@ lemma classNumber_le_eight_of_neg_hundred_lt_discr (hK : finrank ℚ K = 2) (h�
   have : Algebra.IsQuadraticExtension ℚ K := ⟨hK⟩
   exact h n (by omega) (hn ▸ QuadraticField.isFundamentalDiscr_discr K)
 
-/-- **The field `ℚ(√-95)` has class number `8`** (LMFDB `rcs.source.mf.bianchi`), the largest
-class number of an imaginary quadratic field of absolute discriminant less than `100`. -/
+/-- **The field `ℚ(√-95)` has class number `8`** (LMFDB `rcs.source.mf.bianchi`), the largest class
+number of an imaginary quadratic field of absolute discriminant less than `100`. -/
 lemma classNumber_neg_ninety_five_eq_eight :
     classNumber (QuadraticAlgebra ℚ ((-(95 : ℕ) : ℤ) : ℚ) 0) = 8 :=
   (BinaryQuadraticForm.classNumber_eq_card_primitiveReducedForms 95 (by decide +kernel)).trans

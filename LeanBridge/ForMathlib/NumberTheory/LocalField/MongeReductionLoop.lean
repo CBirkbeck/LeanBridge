@@ -31,8 +31,8 @@ for the polynomial `π ^ (-N) q(π + π ^ (m₀ + 1) T)`, with a simple root mod
 * `IsNonarchimedeanLocalField.HerbrandInvariant.exists_isValidDigit` (Monge's Proposition 3): the
   choice of the digit.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.exists_isMongeStage_hasDigits`: the reduction loop.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.exists_isMongeStage_coeff_zero` (Monge's
-  Algorithm 1): the first step.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.exists_isMongeStage_coeff_zero` (Monge's Algorithm
+  1): the first step.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.exists_root_of_pow_dvd` (Monge's Remark 1): the
   truncation above the top break.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.exists_mem_mongeSemicanonicalPolynomials` (LMFDB

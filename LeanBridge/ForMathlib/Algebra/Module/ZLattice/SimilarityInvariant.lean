@@ -6,12 +6,12 @@ import TauCeti.LinearAlgebra.BilinearForm.Ideals
 /-!
 # Similarity invariants of lattices
 
-Lattices `L` and `M` are similar (LMFDB `lattice.similarity`) if `L` is isometric to `αM` for a
-real constant `α ≠ 0` (`LinearMap.BilinForm.IsSimilarLattice`). Similarity is an equivalence
-relation. Well-roundedness, eutaxy, perfection and the packing density are similarity invariants
-of lattices of full rank in real inner product spaces, and a similarity class containing an
-integral lattice whose form is not zero contains a primitive integral lattice (scale ideal `ℤ`, so
-the entries of a Gram matrix have gcd `1`, LMFDB `lattice.primitive`), unique up to isometry.
+Lattices `L` and `M` are similar (LMFDB `lattice.similarity`) if `L` is isometric to `αM` for a real
+constant `α ≠ 0` (`LinearMap.BilinForm.IsSimilarLattice`). Similarity is an equivalence relation.
+Well-roundedness, eutaxy, perfection and the packing density are similarity invariants of lattices
+of full rank in real inner product spaces, and a similarity class containing an integral lattice
+whose form is not zero contains a primitive integral lattice (scale ideal `ℤ`, so the entries of a
+Gram matrix have gcd `1`, LMFDB `lattice.primitive`), unique up to isometry.
 
 An isometry `L ≅ αM` of lattices of full rank extends, through a `ℤ`-basis of `L`, which is a basis
 of the space, to a similitude `ψ` of the ambient spaces, `⟪ψ v, ψ w⟫ = α⁻² ⟪v, w⟫`, with `ψ L = M`.
@@ -20,9 +20,9 @@ multiplies the covolume by `|det ψ| = |α|⁻ⁿ` and the radius of the packing
 `P` being its matrix, it carries `x xᵀ` to `P x xᵀ Pᵀ`, which preserves perfection.
 
 Eutaxy and perfection depend on the ambient space, so they are invariants of lattices of full rank
-only: `ℤ ⊆ ℝ` is eutactic and perfect, while the isometric `ℤ e₁ ⊆ ℝ²` is neither. The existence
-of a primitive lattice in a similarity class needs a form that does not vanish on the lattice:
-every lattice similar to the zero lattice, or to `ℤ v` with `v` isotropic, has the zero form.
+only: `ℤ ⊆ ℝ` is eutactic and perfect, while the isometric `ℤ e₁ ⊆ ℝ²` is neither. The existence of
+a primitive lattice in a similarity class needs a form that does not vanish on the lattice: every
+lattice similar to the zero lattice, or to `ℤ v` with `v` isotropic, has the zero form.
 
 ## Main results
 
@@ -237,9 +237,9 @@ lemma IsSimilarLattice.exists_linearEquiv (h : IsSimilarLattice (innerₗ E) L (
     · rw [LinearEquiv.coe_toLinearMap, LinearEquiv.restrictScalars_apply, hψg,
         LinearEquiv.apply_symm_apply]
 
-/-- **The index of the sublattice spanned by the minimal vectors is a similarity invariant**
-(LMFDB `lattice.similarity`): similar lattices `L` and `M` of full rank in real inner product
-spaces have `[L : ⟨S(L)⟩] = [M : ⟨S(M)⟩]`, `S` the set of minimal vectors. So similarity preserves
+/-- **The index of the sublattice spanned by the minimal vectors is a similarity invariant** (LMFDB
+`lattice.similarity`): similar lattices `L` and `M` of full rank in real inner product spaces have
+`[L : ⟨S(L)⟩] = [M : ⟨S(M)⟩]`, `S` the set of minimal vectors. So similarity preserves
 well-roundedness (LMFDB `lattice.well_rounded`: finite index) and generation by minimal vectors
 (index `1`). -/
 lemma IsSimilarLattice.relIndex_span_minimalVectors_eq
@@ -378,8 +378,8 @@ namespace LinearMap.BilinForm
 variable {ι : Type*} [Fintype ι] {L M : Submodule ℤ (EuclideanSpace ℝ ι)} [DiscreteTopology L]
   [IsZLattice ℝ L] [DiscreteTopology M] [IsZLattice ℝ M]
 
-/-- **Perfection is a similarity invariant** (LMFDB `lattice.similarity`, `lattice.perfect`): of
-two similar lattices of full rank in `ℝⁿ`, one is perfect exactly when the other is. -/
+/-- **Perfection is a similarity invariant** (LMFDB `lattice.similarity`, `lattice.perfect`): of two
+similar lattices of full rank in `ℝⁿ`, one is perfect exactly when the other is. -/
 lemma IsSimilarLattice.isPerfect_iff
     (h : IsSimilarLattice (innerₗ (EuclideanSpace ℝ ι)) L (innerₗ (EuclideanSpace ℝ ι)) M) :
     ZLattice.IsPerfect L ↔ ZLattice.IsPerfect M := by
@@ -485,8 +485,8 @@ lemma exists_intCast_eq (hL : B.IsIntegralLattice L) (hM : B'.IsIntegralLattice 
   exact ⟨n, hn⟩
 
 /-- **A similarity class contains at most one primitive integral lattice, up to isometry** (LMFDB
-`lattice.similarity`, `lattice.primitive`): similar integral lattices whose scale ideals are `ℤ`
-are isometric. If `L ≅ αM`, then `B(L, L) = α² B'(M, M)`, so `α²` and `α⁻²` are integers, hence
+`lattice.similarity`, `lattice.primitive`): similar integral lattices whose scale ideals are `ℤ` are
+isometric. If `L ≅ αM`, then `B(L, L) = α² B'(M, M)`, so `α²` and `α⁻²` are integers, hence
 `α² = 1`. -/
 lemma IsSimilarLattice.exists_isometry (h : B.IsSimilarLattice L B' M) (hL : B.IsIntegralLattice L)
     (hM : B'.IsIntegralLattice M) (hLp : (B.integralForm L hL).scaleIdeal = ⊤)

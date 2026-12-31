@@ -13,25 +13,25 @@ closure `F̄` of `F`. For a Weierstrass curve `W` it is Tau Ceti's endomorphism 
 composition, here with `F̄` Mathlib's `AlgebraicClosure F`
 (`WeierstrassCurve.GeometricEndAlgClosure`).
 
-The ring does not depend on the choice of the algebraic closure. Base change of endomorphisms
-along a homomorphism `σ : K →ₐ[F] L` of extensions of `F` is an injective ring homomorphism
+The ring does not depend on the choice of the algebraic closure. Base change of endomorphisms along
+a homomorphism `σ : K →ₐ[F] L` of extensions of `F` is an injective ring homomorphism
 `End(W_K) → End(W_L)`, functorial in `σ`; so an isomorphism of extensions gives an isomorphism of
 endomorphism rings, and any two algebraic closures of `F` are isomorphic over `F`.
 
 Tau Ceti's `WeierstrassCurve.GeometricEnd` is the endomorphism ring over the separable closure
 `SeparableClosure F` instead. It embeds into the ring of this file, so geometric complex
-multiplication in Tau Ceti's sense gives elements of `End(W_F̄)` outside `ℤ`. The separable
-closure is an algebraic closure exactly when `F` is perfect, and then the two rings are
-isomorphic. Over an imperfect field, such as `𝔽_p(t)`, every endomorphism over `F̄` is in fact
-defined over the separable closure, so that the two rings still agree; this is not proved here,
-and is not needed: the ring of this file is defined over an algebraic closure for every field.
+multiplication in Tau Ceti's sense gives elements of `End(W_F̄)` outside `ℤ`. The separable closure
+is an algebraic closure exactly when `F` is perfect, and then the two rings are isomorphic. Over an
+imperfect field, such as `𝔽_p(t)`, every endomorphism over `F̄` is in fact defined over the
+separable closure, so that the two rings still agree; this is not proved here, and is not needed:
+the ring of this file is defined over an algebraic closure for every field.
 
 ## Main definitions
 
 * `WeierstrassCurve.baseChangeEndHom`: base change of endomorphisms along `K →ₐ[F] L`.
 * `WeierstrassCurve.baseChangeEndEquiv`: base change of endomorphisms along `K ≃ₐ[F] L`.
-* `WeierstrassCurve.GeometricEndAlgClosure` (LMFDB `ec.geom_endomorphism_ring`): the
-  endomorphism ring of `W` over `AlgebraicClosure F`.
+* `WeierstrassCurve.GeometricEndAlgClosure` (LMFDB `ec.geom_endomorphism_ring`): the endomorphism
+  ring of `W` over `AlgebraicClosure F`.
 * `WeierstrassCurve.geometricEndAlgClosureEquiv` (LMFDB `ec.geom_endomorphism_ring`): its
   isomorphism with the endomorphism ring of `W` over any algebraic closure of `F`.
 * `WeierstrassCurve.geometricEndEquivAlgClosure`: over a perfect field, its isomorphism with Tau
@@ -40,10 +40,10 @@ and is not needed: the ring of this file is defined over an algebraic closure fo
 ## Main results
 
 * `WeierstrassCurve.baseChangeEndHom_injective`: base change of endomorphisms is injective.
-* `WeierstrassCurve.HasGeometricCM.exists_notMem_range_intCast`: geometric complex multiplication
-  in Tau Ceti's sense gives an element of `W.GeometricEndAlgClosure` that is not an integer.
-* `WeierstrassCurve.exists_notMem_range_intCast_curveX3SubX`: so does the curve `y² = x³ - x`
-  over `ℚ`.
+* `WeierstrassCurve.HasGeometricCM.exists_notMem_range_intCast`: geometric complex multiplication in
+  Tau Ceti's sense gives an element of `W.GeometricEndAlgClosure` that is not an integer.
+* `WeierstrassCurve.exists_notMem_range_intCast_curveX3SubX`: so does the curve `y² = x³ - x` over
+  `ℚ`.
 -/
 
 open TauCeti Isogeny CurveX3SubX
@@ -91,9 +91,9 @@ lemma baseChangeEndHom_injective : Function.Injective (W.baseChangeEndHom σ) :=
   fun a b h ↦ Hom.map_injective (σ : K →+* L) <| eq_of_heq <|
     (W.heq_baseChangeEndHom σ a).symm.trans <| (heq_of_eq h).trans <| W.heq_baseChangeEndHom σ b
 
-/-- **Base change of endomorphisms along an isomorphism** `e : K ≃ₐ[F] L` of extensions of `F`:
-the ring isomorphism `End(W_K) ≃ End(W_L)` given by base change along `e`, with inverse the base
-change along `e⁻¹`. -/
+/-- **Base change of endomorphisms along an isomorphism** `e : K ≃ₐ[F] L` of extensions of `F`: the
+ring isomorphism `End(W_K) ≃ End(W_L)` given by base change along `e`, with inverse the base change
+along `e⁻¹`. -/
 noncomputable def baseChangeEndEquiv (e : K ≃ₐ[F] L) :
     Hom (W⁄K).toAffine (W⁄K).toAffine ≃+* Hom (W⁄L).toAffine (W⁄L).toAffine :=
   RingEquiv.ofRingHom (W.baseChangeEndHom e) (W.baseChangeEndHom e.symm)
@@ -104,17 +104,17 @@ noncomputable def baseChangeEndEquiv (e : K ≃ₐ[F] L) :
       rw [RingHom.comp_apply, baseChangeEndHom_baseChangeEndHom, e.symm_comp,
         baseChangeEndHom_id_apply, RingHom.id_apply])
 
-/-- The **geometric endomorphism ring** (LMFDB `ec.geom_endomorphism_ring`) of an elliptic curve
-`W` over `F`: the endomorphism ring `End(W_F̄)` of its base change to an algebraic closure `F̄` of
-`F`, here Mathlib's `AlgebraicClosure F`. Any other algebraic closure of `F` gives an isomorphic
-ring (`WeierstrassCurve.geometricEndAlgClosureEquiv`). -/
+/-- The **geometric endomorphism ring** (LMFDB `ec.geom_endomorphism_ring`) of an elliptic curve `W`
+over `F`: the endomorphism ring `End(W_F̄)` of its base change to an algebraic closure `F̄` of `F`,
+here Mathlib's `AlgebraicClosure F`. Any other algebraic closure of `F` gives an isomorphic ring
+(`WeierstrassCurve.geometricEndAlgClosureEquiv`). -/
 abbrev GeometricEndAlgClosure : Type _ :=
   Hom (W⁄(AlgebraicClosure F)).toAffine (W⁄(AlgebraicClosure F)).toAffine
 
 variable (K) in
 /-- **The geometric endomorphism ring does not depend on the algebraic closure** (LMFDB
-`ec.geom_endomorphism_ring`): for every algebraic closure `K` of `F`, the endomorphism ring of
-`W⁄K` is isomorphic to `W.GeometricEndAlgClosure`, by base change along an isomorphism
+`ec.geom_endomorphism_ring`): for every algebraic closure `K` of `F`, the endomorphism ring of `W⁄K`
+is isomorphic to `W.GeometricEndAlgClosure`, by base change along an isomorphism
 `AlgebraicClosure F ≃ₐ[F] K`. -/
 noncomputable def geometricEndAlgClosureEquiv [IsAlgClosure F K] :
     W.GeometricEndAlgClosure ≃+* Hom (W⁄K).toAffine (W⁄K).toAffine :=
@@ -122,15 +122,15 @@ noncomputable def geometricEndAlgClosureEquiv [IsAlgClosure F K] :
 
 /-- The **isomorphism of Tau Ceti's geometric endomorphism ring with that of this file** over a
 perfect field `F`: Tau Ceti's `W.GeometricEnd`, over the separable closure `SeparableClosure F`, is
-isomorphic to the geometric endomorphism ring `W.GeometricEndAlgClosure` over the algebraic
-closure, since the separable closure of a perfect field is an algebraic closure. -/
+isomorphic to the geometric endomorphism ring `W.GeometricEndAlgClosure` over the algebraic closure,
+since the separable closure of a perfect field is an algebraic closure. -/
 noncomputable def geometricEndEquivAlgClosure [PerfectField F] :
     W.GeometricEnd ≃+* W.GeometricEndAlgClosure :=
   W.baseChangeEndEquiv (IsAlgClosure.equiv F (SeparableClosure F) (AlgebraicClosure F))
 
 variable {W} in
-/-- **Geometric complex multiplication is seen over the algebraic closure**: if some endomorphism
-of `W` over the separable closure is not an integer (Tau Ceti's `WeierstrassCurve.HasGeometricCM`),
+/-- **Geometric complex multiplication is seen over the algebraic closure**: if some endomorphism of
+`W` over the separable closure is not an integer (Tau Ceti's `WeierstrassCurve.HasGeometricCM`),
 then some element of the geometric endomorphism ring `W.GeometricEndAlgClosure` is not an integer,
 over every field. -/
 lemma HasGeometricCM.exists_notMem_range_intCast (h : W.HasGeometricCM) :

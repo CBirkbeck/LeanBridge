@@ -313,8 +313,8 @@ lemma isZeroAtImInfty_shimuraLiftFun_slash (hf : f ∈ halfIntegralWeightCuspSpa
 
 variable (χ) in
 /-- The **Shimura lift** `Sh_t(g)` (LMFDB `cmf.shimura_correspondence`) of `g ∈ S_{k/2}(N, χ)`,
-`k = 2 l + 1 ≥ 5`, `4 ∣ N`, `t ≥ 1` square-free, as a cusp form of weight `k - 1` for
-`Γ₁(N / 2)`. -/
+`k = 2 l + 1 ≥ 5`, `4 ∣ N`, `t ≥ 1` square-free, as a cusp form of weight `k - 1` for `Γ₁(N / 2)`.
+-/
 noncomputable def shimuraLiftCuspForm (h4 : 4 ∣ N) (hl : 2 ≤ l) (ht : 0 < t) (hsq : Squarefree t) :
     CuspForm ((Gamma1 (N / 2)).map (mapGL ℝ)) (2 * (l : ℤ)) where
   toSlashInvariantForm := (shimuraLift χ h4 (by omega) ht hsq g).toSlashInvariantForm
@@ -328,8 +328,8 @@ noncomputable def shimuraLiftCuspForm (h4 : 4 ∣ N) (hl : 2 ≤ l) (ht : 0 < t)
 
 variable (χ) in
 /-- The **Shimura correspondence** `Sh_t : S_{k/2}(N, χ) → S_{k-1}(N / 2, χ²)` (LMFDB
-`cmf.shimura_correspondence`) for `k = 2 l + 1 ≥ 5`, `4 ∣ N` and `t ≥ 1` square-free, a linear
-map. -/
+`cmf.shimura_correspondence`) for `k = 2 l + 1 ≥ 5`, `4 ∣ N` and `t ≥ 1` square-free, a linear map.
+-/
 noncomputable def shimuraLiftCusp (h4 : 4 ∣ N) (hl : 2 ≤ l) (ht : 0 < t) (hsq : Squarefree t) :
     halfIntegralWeightCuspSpace χ (2 * l + 1) →ₗ[ℂ]
       CuspForm ((Gamma1 (N / 2)).map (mapGL ℝ)) (2 * (l : ℤ)) where

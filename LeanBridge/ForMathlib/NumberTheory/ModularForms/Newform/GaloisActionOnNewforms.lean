@@ -166,8 +166,8 @@ lemma conjCusp_mem_cuspFormCharSpace (hx : x ∈ cuspFormCharSpace k χ) :
   mem_cuspFormCharSpace_of_qExpansion_diamond_eq_map (σ : ℂ →+* ℂ) hx (qExpansion_conjCusp σ x)
     (qExpansion_diamondOpCusp_conjCusp σ x)
 
-/-- **The spaces of newforms of `χ` and `σ ∘ χ` are Galois conjugate**
-(LMFDB `cmf.decomposition.new.gamma1`): the conjugation by an automorphism `σ` of `ℂ` maps
+/-- **The spaces of newforms of `χ` and `σ ∘ χ` are Galois conjugate** (LMFDB
+`cmf.decomposition.new.gamma1`): the conjugation by an automorphism `σ` of `ℂ` maps
 `S_k^{new}(N, χ)` onto `S_k^{new}(N, σ ∘ χ)`. -/
 lemma conjCusp_mem_cuspFormsNew_inf_cuspFormCharSpace_iff : conjCusp σ x ∈
     cuspFormsNew N k ⊓ cuspFormCharSpace k ((Units.map (σ : ℂ →* ℂ)).comp χ) ↔
@@ -212,8 +212,8 @@ lemma exists_conjCusp_mem_iff_of_mem_galoisOrbit {ψ ψ' : DirichletCharacter �
   rw [hχ]
   exact conjCusp_mem_cuspFormsNew_inf_cuspFormCharSpace_iff σ
 
-/-- **The conjugation by `σ` maps the newforms of nebentypus `χ` onto those of nebentypus
-`σ ∘ χ`** (LMFDB `cmf.decomposition.new.gamma1`). -/
+/-- **The conjugation by `σ` maps the newforms of nebentypus `χ` onto those of nebentypus `σ ∘ χ`**
+(LMFDB `cmf.decomposition.new.gamma1`). -/
 lemma image_smul_setOfPred_χ_eq :
     (σ • ·) '' {f : Newform N k | f.χ = χ} = {g | g.χ = (Units.map (σ : ℂ →* ℂ)).comp χ} := by
   refine Set.ext fun g ↦ ⟨?_, fun hg ↦ ⟨σ⁻¹ • g, ?_, smul_inv_smul σ g⟩⟩
@@ -224,8 +224,8 @@ lemma image_smul_setOfPred_χ_eq :
     ext u
     simp
 
-/-- **Galois conjugate characters have spaces of newforms of the same dimension**
-(LMFDB `cmf.decomposition.new.gamma1`). -/
+/-- **Galois conjugate characters have spaces of newforms of the same dimension** (LMFDB
+`cmf.decomposition.new.gamma1`). -/
 lemma finrank_cuspFormsNew_inf_cuspFormCharSpace_comp : finrank ℂ
     ↥(cuspFormsNew N k ⊓ cuspFormCharSpace k ((Units.map (σ : ℂ →* ℂ)).comp χ)) =
       finrank ℂ ↥(cuspFormsNew N k ⊓ cuspFormCharSpace k χ) := by
@@ -274,8 +274,8 @@ lemma coeff_smul_algebraicClosure (τ : Gal(algebraicClosure ℚ ℂ/ℚ)) (n : 
   (coeff_smul f _ n).trans (extendAut_apply τ ⟨_, f.qExpansion_coeff_mem_algebraicClosure n⟩)
 
 variable (f) in
-/-- **The orbits of the absolute Galois group of `ℚ` on newforms are the Galois orbits**
-(LMFDB `cmf.newspaces`). -/
+/-- **The orbits of the absolute Galois group of `ℚ` on newforms are the Galois orbits** (LMFDB
+`cmf.newspaces`). -/
 lemma orbit_algebraicClosure_eq_galoisOrbit :
     MulAction.orbit Gal(algebraicClosure ℚ ℂ/ℚ) f = f.galoisOrbit := by
   refine Set.ext fun g ↦ ⟨?_, fun ⟨σ, hσ⟩ ↦ ⟨σ.restrictNormal (algebraicClosure ℚ ℂ), ?_⟩⟩

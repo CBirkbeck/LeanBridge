@@ -53,8 +53,8 @@ variable {G} in
 lemma le_solvableRadical {N : Subgroup G} [N.Normal] [Group.IsSolvable N] : N ≤ solvableRadical G :=
   le_sSup ⟨inferInstance, inferInstance⟩
 
-/-- **The radical of a finite group is solvable**, hence it is the largest normal solvable
-subgroup. -/
+/-- **The radical of a finite group is solvable**, hence it is the largest normal solvable subgroup.
+-/
 lemma isSolvable_solvableRadical [Finite G] : Group.IsSolvable (solvableRadical G) := by
   have : Finite (Subgroup G) := .of_injective _ SetLike.coe_injective
   rcases (Set.toFinite {N : Subgroup G | N.Normal ∧ Group.IsSolvable N}).exists_maximal

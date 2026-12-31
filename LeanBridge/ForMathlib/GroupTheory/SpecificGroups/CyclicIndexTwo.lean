@@ -26,14 +26,14 @@ then `|N|` is even and `E ≅ Dic_{|N|/2}` (LMFDB `group.dihedral`). Indeed for 
 ## Main results
 
 * `QuaternionGroup.not_isComplement'_quaternionRotations` (LMFDB `group.dicyclic`,
-  `group.generalized_quaternion`, `group.dihedral`): the cyclic subgroup of index `2` of `Dicₘ`
-  has no complement.
+  `group.generalized_quaternion`, `group.dihedral`): the cyclic subgroup of index `2` of `Dicₘ` has
+  no complement.
 * `even_nat_card_of_forall_not_isComplement'` and
   `nonempty_mulEquiv_quaternionGroup_of_forall_not_isComplement'` (LMFDB `group.dihedral`): a
   non-split extension of a cyclic group `Cₙ` by `C₂` acting by inversion has `n` even and is the
   dicyclic group `Dic_{n/2}`.
-* `SemidirectProduct.not_isMulCommutative_of_ne_one`: a semidirect product with a non-trivial
-  action is not abelian.
+* `SemidirectProduct.not_isMulCommutative_of_ne_one`: a semidirect product with a non-trivial action
+  is not abelian.
 * `SemiDihedralGroup.isCyclic_range_inl`, `SemiDihedralGroup.index_range_inl`,
   `SemiDihedralGroup.inl_mul_inr_ne_inr_mul_inl` (LMFDB `group.semi_dihedral`): the semi-dihedral
   group `SD_{2^k}` has a cyclic subgroup of index `2` and is non-abelian for `k ≥ 4`.
@@ -206,8 +206,8 @@ lemma sq_ne_one_of_forall_not_isComplement' (hN : N.index = 2)
     (hns : ∀ K : Subgroup E, ¬N.IsComplement' K) (hb : b ∉ N) : b ^ 2 ≠ 1 :=
   fun hb2 ↦ hns _ (isComplement'_zpowers_of_sq_eq_one hN hb hb2)
 
-/-- **A non-split extension of a cyclic group `Cₙ` by `C₂` acting by inversion has `n` even**
-(LMFDB `group.dihedral`): for `b ∉ N`, the square `b²` is an element of order `2` of `N`. -/
+/-- **A non-split extension of a cyclic group `Cₙ` by `C₂` acting by inversion has `n` even** (LMFDB
+`group.dihedral`): for `b ∉ N`, the square `b²` is an element of order `2` of `N`. -/
 lemma even_nat_card_of_forall_not_isComplement' (hN : N.index = 2)
     (hinv : ∀ g ∉ N, ∀ y ∈ N, g * y * g⁻¹ = y⁻¹) (hns : ∀ K : Subgroup E, ¬N.IsComplement' K) :
     Even (Nat.card N) := by
@@ -219,10 +219,10 @@ lemma even_nat_card_of_forall_not_isComplement' (hN : N.index = 2)
   exact even_iff_two_dvd.mpr (hord ▸ orderOf_dvd_natCard _)
 
 /-- **The non-split extension of `C₂ₘ` by `C₂` acting by inversion is the dicyclic group `Dicₘ`**
-(LMFDB `group.dihedral`, `group.dicyclic`): a finite group with a cyclic subgroup `N` of order
-`2m` and index `2` with no complement, on which the elements outside `N` act by inversion, is
-isomorphic to `QuaternionGroup m`. A generator `a` of `N` and any `b ∉ N` satisfy the relations
-`a²ᵐ = 1`, `aᵐ = b²`, `b a b⁻¹ = a⁻¹` of `Dicₘ`, since `b²` is the element of order `2` of `N`. -/
+(LMFDB `group.dihedral`, `group.dicyclic`): a finite group with a cyclic subgroup `N` of order `2m`
+and index `2` with no complement, on which the elements outside `N` act by inversion, is isomorphic
+to `QuaternionGroup m`. A generator `a` of `N` and any `b ∉ N` satisfy the relations `a²ᵐ = 1`,
+`aᵐ = b²`, `b a b⁻¹ = a⁻¹` of `Dicₘ`, since `b²` is the element of order `2` of `N`. -/
 lemma nonempty_mulEquiv_quaternionGroup_of_forall_not_isComplement' [IsCyclic N] (hN : N.index = 2)
     (hinv : ∀ g ∉ N, ∀ y ∈ N, g * y * g⁻¹ = y⁻¹) (hns : ∀ K : Subgroup E, ¬N.IsComplement' K)
     {m : ℕ} (hm : Nat.card N = 2 * m) : Nonempty (E ≃* QuaternionGroup m) := by

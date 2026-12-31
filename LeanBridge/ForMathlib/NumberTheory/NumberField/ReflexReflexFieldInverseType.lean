@@ -6,15 +6,15 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.ReflexReflexFieldGalois
 The LMFDB defines the reflex field of the reflex field of a CM type `Φ` of `K` as follows (LMFDB
 `nf.reflex_reflex_field`). Let `N` be a Galois closure of `K` and `Φ_N` the CM type of `N` induced
 by `Φ`. The complex embeddings of `N` are isomorphisms onto the image `F` of `N` in `ℂ`, and their
-inverses, for the embeddings in `Φ_N`, form a CM type on `F` with values in `N`. The reflex field
-of the reflex field of `Φ` is the reflex field of this CM type: the subfield of `N` fixed by the
+inverses, for the embeddings in `Φ_N`, form a CM type on `F` with values in `N`. The reflex field of
+the reflex field of `Φ` is the reflex field of this CM type: the subfield of `N` fixed by the
 automorphisms `g` of `N` whose composition with these inverses permutes them, as in the definition
 of the reflex field (LMFDB `nf.reflex_field`) with `N` in place of the algebraic closure of `ℚ`.
 
 This file formalises this description for a finite Galois extension `N` of `ℚ`. The inverse of
 `χ ∘ g⁻¹` is the composite of `g` with the inverse of `χ`, so the automorphisms stabilising the
-inverted CM type are those stabilising `Φ_N` under precomposition, whose fixed field is the image
-of `NumberField.CMType.reflexReflexField` by `NumberField.CMType.map_algebraMap_reflexReflexField`.
+inverted CM type are those stabilising `Φ_N` under precomposition, whose fixed field is the image of
+`NumberField.CMType.reflexReflexField` by `NumberField.CMType.map_algebraMap_reflexReflexField`.
 
 ## Main definitions
 
@@ -26,10 +26,10 @@ of `NumberField.CMType.reflexReflexField` by `NumberField.CMType.map_algebraMap_
 
 ## Main results
 
-* `NumberField.ComplexEmbedding.fieldRange_eq_imageField`: every complex embedding of `N` has
-  image `F`.
-* `NumberField.CMType.mem_inverseType_iff_comp_imageFieldConj_notMem`: the inverted CM type
-  contains exactly one of each pair of complex conjugate embeddings of `F` into `N`.
+* `NumberField.ComplexEmbedding.fieldRange_eq_imageField`: every complex embedding of `N` has image
+  `F`.
+* `NumberField.CMType.mem_inverseType_iff_comp_imageFieldConj_notMem`: the inverted CM type contains
+  exactly one of each pair of complex conjugate embeddings of `F` into `N`.
 * `NumberField.CMType.mem_inverseTypeStabilizer_iff_image_comp_eq`: the automorphisms `g` in
   `inverseTypeStabilizer` are those with `g ∘ Ψ = Ψ` for the inverted CM type `Ψ`.
 * `NumberField.CMType.inverseTypeStabilizer_eq`: the automorphisms stabilising the inverted CM type
@@ -130,10 +130,10 @@ namespace CMType
 
 variable {N} [NumberField N] [IsGalois ℚ N] (Θ : CMType N)
 
-/-- The **inverted CM type** of a CM type `Θ` of a finite Galois extension `N` of `ℚ`: the
-inverses of the embeddings in `Θ`, a set of embeddings into `N` of the image `F` of `N` in `ℂ`. For
-`Θ` induced by a CM type `Φ` of a subfield `K` of `N`, this is the "CM type on `F` with values in
-`N`" of the LMFDB knowl `nf.reflex_reflex_field`. It contains exactly one of each pair of complex
+/-- The **inverted CM type** of a CM type `Θ` of a finite Galois extension `N` of `ℚ`: the inverses
+of the embeddings in `Θ`, a set of embeddings into `N` of the image `F` of `N` in `ℂ`. For `Θ`
+induced by a CM type `Φ` of a subfield `K` of `N`, this is the "CM type on `F` with values in `N`"
+of the LMFDB knowl `nf.reflex_reflex_field`. It contains exactly one of each pair of complex
 conjugate embeddings of `F` into `N` (`mem_inverseType_iff_comp_imageFieldConj_notMem`). -/
 noncomputable def inverseType : Set (imageField N →+* N) :=
   inverse '' Θ.1
@@ -149,10 +149,10 @@ lemma mem_inverseType_iff_comp_imageFieldConj_notMem (ψ : imageField N →+* N)
   exact Θ.2 χ
 
 /-- The **stabiliser of the inverted CM type** of `Θ` in the automorphism group of `N` over `ℚ`,
-acting on the embeddings into `N` by composition: the `g` such that `g ∘ ψ` lies in the inverted
-CM type if and only if `ψ` does. As in the definition of the reflex field of a CM type (LMFDB
-`nf.reflex_field`), with `N` in place of the algebraic closure of `ℚ`, its fixed field in `N` is
-the reflex field of the inverted CM type. -/
+acting on the embeddings into `N` by composition: the `g` such that `g ∘ ψ` lies in the inverted CM
+type if and only if `ψ` does. As in the definition of the reflex field of a CM type (LMFDB
+`nf.reflex_field`), with `N` in place of the algebraic closure of `ℚ`, its fixed field in `N` is the
+reflex field of the inverted CM type. -/
 def inverseTypeStabilizer : Subgroup (N ≃ₐ[ℚ] N) where
   carrier := {g | ∀ ψ : imageField N →+* N,
     ψ ∈ Θ.inverseType ↔ (g : N →+* N).comp ψ ∈ Θ.inverseType}
@@ -190,10 +190,10 @@ lemma inverseTypeStabilizer_eq : Θ.inverseTypeStabilizer = Θ.precompStabilizer
     exact inv_mem hg χ
 
 /-- **The reflex field of the reflex field is the reflex field of the inverted CM type** (LMFDB
-`nf.reflex_reflex_field`): for a CM type `Φ` of `K`, a finite Galois extension `N` of `ℚ`
-containing `K`, such as a Galois closure of `K`, and the CM type `Φ_N` of `N` induced by `Φ`, the
-subfield of `N` fixed by the stabiliser of the inverses of the embeddings in `Φ_N` is the image of
-the reflex field of the reflex field of `Φ`. -/
+`nf.reflex_reflex_field`): for a CM type `Φ` of `K`, a finite Galois extension `N` of `ℚ` containing
+`K`, such as a Galois closure of `K`, and the CM type `Φ_N` of `N` induced by `Φ`, the subfield of
+`N` fixed by the stabiliser of the inverses of the embeddings in `Φ_N` is the image of the reflex
+field of the reflex field of `Φ`. -/
 lemma map_algebraMap_reflexReflexField_eq_fixedField_inverseTypeStabilizer {K : Type*} [Field K]
     [NumberField K] [Algebra K N] (Φ : CMType K) : Φ.reflexReflexField.map (algebraMap K N) =
       (fixedField (Φ.induce (algebraMap K N)).inverseTypeStabilizer).toSubfield := by

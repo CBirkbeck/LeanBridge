@@ -10,9 +10,9 @@ Let `Q ∥ N` and let `W = (Qx y; Nz Qt)` be an Atkin–Lehner matrix, of determ
 normalizes the image of `Γ₀(N)`, since `W γ = δ W` with `δ ∈ Γ₀(N)` for every `γ ∈ Γ₀(N)`, in both
 directions (Tau Ceti's `TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_left` and
 `TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_eq_mul_right`). So the Möbius map
-`z ↦ (Qxz + y) / (Nzz + Qt)` induces, by Tau Ceti's
-`Subgroup.CompactifiedQuotient.conjBiholomorph`, a biholomorphism `w_Q` of the compactified quotient
-`X₀(N)(ℂ) = Γ₀(N) \ ℍ*`, the compact Riemann surface of the modular curve `X₀(N)`
+`z ↦ (Qxz + y) / (Nzz + Qt)` induces, by Tau Ceti's `Subgroup.CompactifiedQuotient.conjBiholomorph`,
+a biholomorphism `w_Q` of the compactified quotient `X₀(N)(ℂ) = Γ₀(N) \ ℍ*`, the compact Riemann
+surface of the modular curve `X₀(N)`
 (`LeanBridge.ForMathlib.NumberTheory.ModularCurve.CompactRiemannSurface`): the automorphism of
 `X₀(N)` induced by `W` (LMFDB `cmf.atkin-lehner`). It is an involution, since `W² = Q γ` with
 `γ ∈ Γ₀(N)` (Tau Ceti's `TauCeti.IsAtkinLehnerMatrix.exists_mem_Gamma0_mul_self`) and `γ` acts
@@ -32,10 +32,10 @@ involution.
 
 * `TauCeti.IsAtkinLehnerMatrix.coe_toPSL2R_smul`: `W / √Q` acts on `ℍ` by the Möbius map of `W`.
 * `TauCeti.IsAtkinLehnerMatrix.conjAct_toPSL2R_smul`: it normalizes the image of `Γ₀(N)`.
-* `TauCeti.IsAtkinLehnerMatrix.atkinLehnerX0_ofQuotient` (LMFDB `cmf.atkin-lehner`): `w_Q` sends
-  the orbit of `z` to the orbit of `W z`.
-* `TauCeti.IsAtkinLehnerMatrix.atkinLehnerX0_apply_atkinLehnerX0` (LMFDB `cmf.atkin-lehner`):
-  `w_Q` is an involution.
+* `TauCeti.IsAtkinLehnerMatrix.atkinLehnerX0_ofQuotient` (LMFDB `cmf.atkin-lehner`): `w_Q` sends the
+  orbit of `z` to the orbit of `W z`.
+* `TauCeti.IsAtkinLehnerMatrix.atkinLehnerX0_apply_atkinLehnerX0` (LMFDB `cmf.atkin-lehner`): `w_Q`
+  is an involution.
 * `TauCeti.IsAtkinLehnerMatrix.atkinLehnerX0_eq` (LMFDB `cmf.atkin-lehner`): `w_Q` does not depend
   on the Atkin–Lehner matrix.
 
@@ -66,8 +66,7 @@ namespace TauCeti.IsAtkinLehnerMatrix
 variable {N Q : ℕ} {M M' : Matrix (Fin 2) (Fin 2) ℤ} (hM : IsAtkinLehnerMatrix N Q M) (hQ : Q ≠ 0)
     (hM' : IsAtkinLehnerMatrix N Q M') {γ δ : SL(2, ℤ)} (z : ℍ)
 
-/-- An Atkin–Lehner matrix `W` of determinant `Q ≠ 0`, divided by `√Q`: an element of
-`SL(2, ℝ)`. -/
+/-- An Atkin–Lehner matrix `W` of determinant `Q ≠ 0`, divided by `√Q`: an element of `SL(2, ℝ)`. -/
 noncomputable def toSL2R : SL(2, ℝ) :=
   ⟨(Real.sqrt Q)⁻¹ • (Int.castRingHom ℝ).mapMatrix M, by
     rw [det_smul, Fintype.card_fin, inv_pow, Real.sq_sqrt (Nat.cast_nonneg Q), ← RingHom.map_det,
@@ -101,8 +100,8 @@ lemma toSL2R_eq_map_mul (h : M' = (γ : Matrix (Fin 2) (Fin 2) ℤ) * M) :
   ext i j
   exact congrFun (congrFun hmat i) j
 
-/-- The class in `PSL(2, ℝ)` of an Atkin–Lehner matrix `W` of determinant `Q ≠ 0`, divided by
-`√Q`. It acts on `ℍ` by the Möbius map of `W` (`coe_toPSL2R_smul`). -/
+/-- The class in `PSL(2, ℝ)` of an Atkin–Lehner matrix `W` of determinant `Q ≠ 0`, divided by `√Q`.
+It acts on `ℍ` by the Möbius map of `W` (`coe_toPSL2R_smul`). -/
 noncomputable def toPSL2R : PSL(2, ℝ) :=
   hM.toSL2R hQ
 
@@ -152,10 +151,10 @@ lemma conjAct_toPSL2R_smul (hQN : Q ∣ N) :
 variable [NeZero N]
 
 /-- The **Atkin–Lehner involution `w_Q` of the modular curve `X₀(N)`** (LMFDB `cmf.atkin-lehner`):
-the biholomorphism of the compact Riemann surface `X₀(N)(ℂ) = Γ₀(N) \ ℍ*` induced by an
-Atkin–Lehner matrix `W` for `Q ∣ N`, sending the orbit of `z` to the orbit of `W z` and the cusp
-orbit of `c` to that of `W c`. It is an involution (`atkinLehnerX0_apply_atkinLehnerX0`) and does
-not depend on `W` (`atkinLehnerX0_eq`). -/
+the biholomorphism of the compact Riemann surface `X₀(N)(ℂ) = Γ₀(N) \ ℍ*` induced by an Atkin–Lehner
+matrix `W` for `Q ∣ N`, sending the orbit of `z` to the orbit of `W z` and the cusp orbit of `c` to
+that of `W c`. It is an involution (`atkinLehnerX0_apply_atkinLehnerX0`) and does not depend on `W`
+(`atkinLehnerX0_eq`). -/
 noncomputable def atkinLehnerX0 (hQN : Q ∣ N) :
     ((Gamma0 N).map sl2zToPSL2R).CompactifiedQuotient ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯
       ((Gamma0 N).map sl2zToPSL2R).CompactifiedQuotient :=
@@ -168,8 +167,8 @@ lemma atkinLehnerX0_ofQuotient (hQN : Q ∣ N) :
       .ofQuotient (Quotient.mk _ (hM.toPSL2R hQ • z)) :=
   rfl
 
-/-- **`w_Q` is an involution of `X₀(N)`** (LMFDB `cmf.atkin-lehner`): `W² = Q γ` with
-`γ ∈ Γ₀(N)`, and `γ` acts trivially on `Γ₀(N) \ ℍ*`. -/
+/-- **`w_Q` is an involution of `X₀(N)`** (LMFDB `cmf.atkin-lehner`): `W² = Q γ` with `γ ∈ Γ₀(N)`,
+and `γ` acts trivially on `Γ₀(N) \ ℍ*`. -/
 lemma atkinLehnerX0_apply_atkinLehnerX0 (hQN : Q ∣ N)
     (x : ((Gamma0 N).map sl2zToPSL2R).CompactifiedQuotient) :
     hM.atkinLehnerX0 hQ hQN (hM.atkinLehnerX0 hQ hQN x) = x := by

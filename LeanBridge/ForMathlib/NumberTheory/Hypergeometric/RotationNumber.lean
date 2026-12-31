@@ -43,8 +43,8 @@ lemma multiset_map_mul_map_mul (ζ η : ℂ) (S : Multiset ℂ) :
 
 /-- The **rotational symmetry group** `R` of a hypergeometric family with defining parameters
 `(A, B)` (LMFDB `hgm.rotation_number`): the subgroup of the `ζ ∈ ℂ^×` with `ζ S_A = S_A` and
-`ζ S_B = S_B`, as multisets. For positive degree its elements are roots of unity, as they map a
-root of unity to a root of unity. -/
+`ζ S_B = S_B`, as multisets. For positive degree its elements are roots of unity, as they map a root
+of unity to a root of unity. -/
 def Parameters.rotationGroup : Subgroup ℂˣ where
   carrier := {ζ | P.A.rootsOfUnity.map ((ζ : ℂ) * ·) = P.A.rootsOfUnity ∧
     P.B.rootsOfUnity.map ((ζ : ℂ) * ·) = P.B.rootsOfUnity}

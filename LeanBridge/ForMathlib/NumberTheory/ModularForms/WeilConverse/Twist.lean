@@ -9,8 +9,8 @@ import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 # Twists of exponential sums by Dirichlet characters modulo a prime
 
 For a nontrivial Dirichlet character `ψ` modulo a prime `r`, the Gauss sum identity
-`∑_u ψ⁻¹(u) e(n u / r) = ψ(n) τ(ψ⁻¹)`, valid for every `n`, expresses the twist
-`∑ ψ(n) c n e(n z)` of an exponential sum `F` by the translates `F(z + u / r)`.
+`∑_u ψ⁻¹(u) e(n u / r) = ψ(n) τ(ψ⁻¹)`, valid for every `n`, expresses the twist `∑ ψ(n) c n e(n z)`
+of an exponential sum `F` by the translates `F(z + u / r)`.
 
 ## Main definitions
 

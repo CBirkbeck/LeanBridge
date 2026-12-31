@@ -42,9 +42,8 @@ the root of unity of Magma is `z ^ ((p ^ 2 - 1) / n)`, for `z` a root of the Con
 * `Matrix.GeneralLinearGroup.IsNsNormalForm`: `K` contains the matrix of the script's conjugate.
 * `Matrix.GeneralLinearGroup.IsConwayGen`, `Matrix.GeneralLinearGroup.conwayGen`: a generator of
   `C_ns = 𝔽_{p²}ˣ` that is a root of the Conway polynomial of `𝔽_{p²}`.
-* `Matrix.GeneralLinearGroup.IsScriptCartanGen`,
-  `Matrix.GeneralLinearGroup.IsScriptCartanPair`: the condition of the script on a generator of the
-  cyclic part.
+* `Matrix.GeneralLinearGroup.IsScriptCartanGen`, `Matrix.GeneralLinearGroup.IsScriptCartanPair`: the
+  condition of the script on a generator of the cyclic part.
 * `Matrix.GeneralLinearGroup.SutherlandGroupLabel.CanonicalParamsOf`: the conditions on `a`, `b`,
   `c`.
 * `Matrix.GeneralLinearGroup.IsCanonicalSutherlandLabel` (LMFDB `ec.galois_rep_modell_image`): `L`
@@ -110,8 +109,8 @@ noncomputable def conwayGen : GL (Fin 2) (ZMod p) :=
 `RootOfUnity(n, GF(p^2))`, `n` the order of `g` in `PGL₂(𝔽_p)`. On the LMFDB's data `ζ` is
 `z ^ ((p ^ 2 - 1) / n)`, for `z` a root of the Conway polynomial (`conwayGen`), and the trace of
 this matrix is `Tr(ζ)`. The value `(tr g)² / det g - 2` is `ξ + ξ⁻¹` for `ξ = g ^ (p - 1)` a
-primitive `n`-th root of unity, so the condition holds for some of the generators of a subgroup
-of `C_ns`, and for all of them if `φ(n) ≤ 2`. -/
+primitive `n`-th root of unity, so the condition holds for some of the generators of a subgroup of
+`C_ns`, and for all of them if `φ(n) ≤ 2`. -/
 def IsScriptCartanGen (g : GL (Fin 2) (ZMod p)) : Prop :=
   g.val.trace ^ 2 = (2 + (conwayGen p ^ ((p ^ 2 - 1) /
     orderOf (ProjGenLinGroup.mk g))).val.trace) * g.val.det
@@ -124,14 +123,14 @@ def IsScriptCartanPair (a b : ℕ) : Prop :=
     (b : ZMod p), a] ∧ IsScriptCartanGen p g
 
 /-- Sutherland's conditions on the integers `a`, `b`, `c` of the label `L` of a subgroup `H` of
-`GL₂(𝔽_p)`, as computed by his script `subgroups.m` (arXiv:1504.07618v7, §6.4 and [68]). For
-classes other than `Ns`, `Cn`, `Nn` they are `SutherlandGroupLabel.ParamsOf`. For `Ns` the integers
-`a`, `b`, `c` are those of the group named by the label, conjugate to `H`, which has determinant-one
-part in `C_s` exactly for the form `Ns.a.b[d]`, with `IsDetOneDiagGen` fixing `a`, with diagonal
-part as the script prefers (`IsNsCyclicPreferred`), and in the script's normal form
-(`IsNsNormalForm`), `a`, `b`, `c` being lexicographically least with these properties. For `Cn` and
-`Nn` they are those of `SutherlandGroupLabel.ParamsOf`, with `(a, b)` lexicographically least among
-the pairs that also satisfy the condition of the script (`IsScriptCartanPair`). -/
+`GL₂(𝔽_p)`, as computed by his script `subgroups.m` (arXiv:1504.07618v7, §6.4 and [68]). For classes
+other than `Ns`, `Cn`, `Nn` they are `SutherlandGroupLabel.ParamsOf`. For `Ns` the integers `a`,
+`b`, `c` are those of the group named by the label, conjugate to `H`, which has determinant-one part
+in `C_s` exactly for the form `Ns.a.b[d]`, with `IsDetOneDiagGen` fixing `a`, with diagonal part as
+the script prefers (`IsNsCyclicPreferred`), and in the script's normal form (`IsNsNormalForm`), `a`,
+`b`, `c` being lexicographically least with these properties. For `Cn` and `Nn` they are those of
+`SutherlandGroupLabel.ParamsOf`, with `(a, b)` lexicographically least among the pairs that also
+satisfy the condition of the script (`IsScriptCartanPair`). -/
 def SutherlandGroupLabel.CanonicalParamsOf : Prop :=
   match L.cls, L.params with
   | .Cn, [a, b] => labelCnD p L.d ∉ subgroupConjClass p H ∧
@@ -159,12 +158,12 @@ def SutherlandGroupLabel.CanonicalParamsOf : Prop :=
             IsNnDetDisjoint p (labelNnABC p a b c δ) ∧ labelNnABC p a b c δ ∈ subgroupConjClass p H
   | _, _ => L.ParamsOf p H
 
-/-- `L` is **Sutherland's label** `ℓS.a.b.c[d]` of the subgroup `H` of `GL₂(𝔽_p)`
-(arXiv:1504.07618, §6.4; LMFDB `ec.galois_rep_modell_image`), as computed by his script
-`subgroups.m`: `H` has class `S`, `d` is the index of `det H` in `𝔽_pˣ`, `H` is conjugate to the
-group the label names (classes `G`, `B`, `Cs`, `Cn`, `Ns`, `Nn`), and the integers `a`, `b`, `c`
-satisfy Sutherland's conditions (`SutherlandGroupLabel.CanonicalParamsOf`). Every subgroup has
-exactly one such label, and two subgroups with the same label are conjugate. -/
+/-- `L` is **Sutherland's label** `ℓS.a.b.c[d]` of the subgroup `H` of `GL₂(𝔽_p)` (arXiv:1504.07618,
+§6.4; LMFDB `ec.galois_rep_modell_image`), as computed by his script `subgroups.m`: `H` has class
+`S`, `d` is the index of `det H` in `𝔽_pˣ`, `H` is conjugate to the group the label names (classes
+`G`, `B`, `Cs`, `Cn`, `Ns`, `Nn`), and the integers `a`, `b`, `c` satisfy Sutherland's conditions
+(`SutherlandGroupLabel.CanonicalParamsOf`). Every subgroup has exactly one such label, and two
+subgroups with the same label are conjugate. -/
 def IsCanonicalSutherlandLabel : Prop :=
   HasSutherlandClass p H L.cls ∧ L.d = (H.map det).index ∧
     (∀ K ∈ L.namedSubgroup p, K ∈ subgroupConjClass p H) ∧ L.CanonicalParamsOf p H

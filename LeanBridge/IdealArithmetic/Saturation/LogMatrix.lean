@@ -66,12 +66,12 @@ lemma unit_eq_primitive_root_pow {R : Type*} [CommRing R] [Fintype R]
   rw [← hpow, zpow_natCast]
   simp only [Units.val_pow_eq_pow_val, hz]
 
-/-- The discrete logarithm map. Given a finite ring `R` and a
-  generator `ζ` of its group of units, this maps an element `x : R` to `0` if it is not a unit,
-  and to the coercion of `n` in `ZMod p` (where `n` is such that `ζ ^ n = x`) if it is.
+/-- The discrete logarithm map. Given a finite ring `R` and a generator `ζ` of its group of units,
+  this maps an element `x : R` to `0` if it is not a unit, and to the coercion of `n` in `ZMod p`
+  (where `n` is such that `ζ ^ n = x`) if it is.
 
-  Note: We are using choice to pick `n`. This definition is independent of the choice if
-  `p` divides the order of the unit group.  -/
+  Note: We are using choice to pick `n`. This definition is independent of the choice if `p` divides
+  the order of the unit group. -/
 noncomputable def LogFiniteRing {R : Type*} [CommRing R] [Fintype R] {ζ : R}
     (hr : IsPrimitiveRoot ζ (Fintype.card Rˣ)) (p : ℕ) : R → ZMod p := by
   intro x
@@ -202,8 +202,8 @@ end LogMatrix
 
 open Matrix hiding zpow_add zpow_mul zpow_neg zpow_sub
 
-/-- For a collection of elements `x₁, …, xₘ` in `S`, if the  `MatrixLogProd` is of full rank,
-  then if `∏ i, xᵢ ^ eᵢ` is a `p`-th power, this implies that `p` divides `eᵢ`. -/
+/-- For a collection of elements `x₁, …, xₘ` in `S`, if the `MatrixLogProd` is of full rank, then if
+  `∏ i, xᵢ ^ eᵢ` is a `p`-th power, this implies that `p` divides `eᵢ`. -/
 lemma exponent_vec_eq_zero_of_full_rank_matrix {S ι τ : Type*} {p : ℕ} [Fact $ Nat.Prime p]
     [Fintype ι] [Fintype τ] (F : τ → Type*)
     [CommRing S] [∀ i, CommRing (F i)] [∀ i, Fintype (F i)] (φ : Π i : τ, S →+* (F i))
@@ -241,9 +241,9 @@ lemma exponent_vec_eq_zero_of_full_rank_matrix {S ι τ : Type*} {p : ℕ} [Fact
     exact hj
   exact congr_fun (congr_fun hEz 0) i
 
-/-- For a collection of elements `x₁, …, xₘ` in an integrally closed `S`.
-  If the  `MatrixLogProd` is of full rank, then if `(∏ i, xᵢ ^ eᵢ) * z ^ p` is a `p`-th power,
-  this implies that `p` divides `eᵢ`. -/
+/-- For a collection of elements `x₁, …, xₘ` in an integrally closed `S`. If the `MatrixLogProd` is
+  of full rank, then if `(∏ i, xᵢ ^ eᵢ) * z ^ p` is a `p`-th power, this implies that `p` divides
+  `eᵢ`. -/
 lemma exponent_vec_eq_zero_of_full_rank_matrix' {S ι τ : Type*} {p : ℕ} [hp : Fact $ Nat.Prime p]
     [Fintype ι] [Fintype τ] (F : τ → Type*)
     [CommRing S] [IsDomain S] [IsIntegrallyClosed S] [∀ i, CommRing (F i)]
@@ -261,8 +261,8 @@ lemma exponent_vec_eq_zero_of_full_rank_matrix' {S ι τ : Type*} {p : ℕ} [hp 
   simp [hznz] at hyz
   exact exponent_vec_eq_zero_of_full_rank_matrix F φ x e ζ hr hdvd hu hrank ⟨k, hyz⟩
 
-/-- If `uᵢ` are units and `w = ∏ uᵢ ^ e'ᵢ` modulo `p`-th powers, with `e'ᵢ : ℤ`, then
-  there are `eᵢ : ℕ` such that `w = ∏ uᵢ ^ eᵢ` modulo `p`-th powers. -/
+/-- If `uᵢ` are units and `w = ∏ uᵢ ^ e'ᵢ` modulo `p`-th powers, with `e'ᵢ : ℤ`, then there are
+  `eᵢ : ℕ` such that `w = ∏ uᵢ ^ eᵢ` modulo `p`-th powers. -/
 lemma nat_up_to_power_of_int_up_to_power {S ι : Type*} [CommRing S]
     [Fintype ι] {u : ι → S} (hu : ∀ i, IsUnit (u i)) {w : Sˣ} {p : ℕ} (hp : p ≠ 0)
     (e' : ι → ℤ) (t : Sˣ) (het : w = (∏ (i : ι), ((hu i).unit) ^ (e' i)) * t ^ p) :
@@ -344,9 +344,9 @@ lemma nat_up_to_p_power_iff_int_up_to_p_power {S ι : Type*} [CommRing S]
     obtain ⟨e, hmod, tt, h2⟩ := nat_up_to_power_of_int_up_to_power hu hp e' t het
     use e, tt
 
-/-- For a prime `p : R`, proving `R`-linear dependence of a collection `v`, is equivalent to
-  proving that there exists a linear combination of the elements in `v` where at least one
-  coefficient is not divisible by a prime `p`. -/
+/-- For a prime `p : R`, proving `R`-linear dependence of a collection `v`, is equivalent to proving
+  that there exists a linear combination of the elements in `v` where at least one coefficient is
+  not divisible by a prime `p`. -/
 lemma linearIndependent_int_iff_no_common_divisor {M ι R: Type*} [AddCommGroup M]
   [CommRing R] [IsDomain R] [WfDvdMonoid R] [Module R M] [Module.IsTorsionFree R M]
   {p : R} (hp : Prime p) (v : ι → M) : ¬ LinearIndependent R v ↔
@@ -437,11 +437,11 @@ lemma linearIndependent_int_iff_no_common_divisor {M ι R: Type*} [AddCommGroup 
 
 -- NOTE: We assume integrally closed
 
-/-- Proves `p` saturation of a tuple of ideals from a full rank discrete logarithm matrix.
-  Given a collection of ideals `Iᵢ` with `Iᵢ^ nᵢ = ⟨aᵢ⟩` and generators `uᵢ` of the unit group
-  modulo `p`-th powers, together with reduction maps `φᵢ : S → Fᵢ`, form the discrete logarithm
-  matrix using the elements `aᵢ` if `p ∣ nᵢ` and the elements `uᵢ`. If this matrix is of full
-  rank, then the tuple `([I₁], …, [Iₘ])` is `p`-maximal.  -/
+/-- Proves `p` saturation of a tuple of ideals from a full rank discrete logarithm matrix. Given a
+  collection of ideals `Iᵢ` with `Iᵢ^ nᵢ = ⟨aᵢ⟩` and generators `uᵢ` of the unit group modulo `p`-th
+  powers, together with reduction maps `φᵢ : S → Fᵢ`, form the discrete logarithm matrix using the
+  elements `aᵢ` if `p ∣ nᵢ` and the elements `uᵢ`. If this matrix is of full rank, then the tuple
+  `([I₁], …, [Iₘ])` is `p`-maximal. -/
 lemma not_principal_of_full_rank_matrix'' {S ι τ κ γ : Type*} {p : ℕ} [hp : Fact $ Nat.Prime p]
     [Fintype ι] [Fintype τ] [Fintype κ] [Fintype γ] (F : τ → Type*)
     [CommRing S] [IsDomain S] [IsIntegrallyClosed S] [∀ i, CommRing (F i)] [∀ i, Fintype (F i)]
@@ -560,9 +560,9 @@ lemma not_principal_of_full_rank_matrix'' {S ι τ κ γ : Type*} {p : ℕ} [hp 
     rw [← Nat.dvd_gcd_mul_iff_dvd_mul, hdvdc, one_mul] at hdvdp
     exact hdvdp
 
-/-- In the case that `p` does not divide the torsion order, if the discrete logarithm
-  matrix formed from a collection of units `uᵢ` is of full rank, then these units are independent
-  (linearly independent in the additive version of `Sˣ ⧸ (CommGroup.torsion Sˣ)` ). -/
+/-- In the case that `p` does not divide the torsion order, if the discrete logarithm matrix formed
+  from a collection of units `uᵢ` is of full rank, then these units are independent (linearly
+  independent in the additive version of `Sˣ ⧸ (CommGroup.torsion Sˣ)` ). -/
 lemma units_linear_independent_of_full_rank_matrix_of_p_not_dvd_torsion {S ι τ : Type*} {p : ℕ}
   [hp : Fact $ Nat.Prime p] [Fintype ι] [Fintype τ] (F : τ → Type*) [CommRing S] [IsDomain S]
   [∀ i, CommRing (F i)] [∀ i, Fintype (F i)]
@@ -616,9 +616,9 @@ lemma units_linear_independent_of_full_rank_matrix_of_p_not_dvd_torsion {S ι τ
 
 -- Note: some challenges are the switch between this as an additive subgroup vs multiplicative
 
-/-- In the case that `p` does not divide the torsion order, if the discrete logarithm
-  matrix formed from a collection of units `uᵢ` is of full rank, then these units generate `Sˣ`
-  modulo `p`-th powers. -/
+/-- In the case that `p` does not divide the torsion order, if the discrete logarithm matrix formed
+  from a collection of units `uᵢ` is of full rank, then these units generate `Sˣ` modulo `p`-th
+  powers. -/
 lemma units_up_to_p_power_of_full_rank_matrix_of_p_not_dvd_torsion {S ι τ : Type*} {p : ℕ}
     [hp : Fact $ Nat.Prime p] [Fintype ι] [Fintype τ] (F : τ → Type*) [CommRing S] [IsDomain S]
     [∀ i, CommRing (F i)] [∀ i, Fintype (F i)]
@@ -734,10 +734,10 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_not_dvd_torsion {S ι τ : Ty
   rw [← auxl, ← mul_pow, mul_comm, Eq.comm] at hl
   exact ⟨_ , hl⟩
 
-/-- In the case that `p` divides the torsion order, if the discrete logarithm
-  matrix formed from a collection of units `uᵢ` and a set of generators for the torsion subgroup
-  of `Sˣ` is of full rank, then the units `uᵢ` are independent
-  (linearly independent in the additive version of `Sˣ ⧸ (CommGroup.torsion Sˣ)` ). -/
+/-- In the case that `p` divides the torsion order, if the discrete logarithm matrix formed from a
+  collection of units `uᵢ` and a set of generators for the torsion subgroup of `Sˣ` is of full rank,
+  then the units `uᵢ` are independent (linearly independent in the additive version of
+  `Sˣ ⧸ (CommGroup.torsion Sˣ)` ). -/
 lemma units_linear_independent_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ: Type*} {p : ℕ}
     [hp : Fact $ Nat.Prime p] [Fintype ι] [Fintype τ] [Fintype κ] (F : τ → Type*)
     [CommRing S] [IsDomain S] [∀ i, CommRing (F i)] [∀ i, Fintype (F i)]
@@ -795,10 +795,9 @@ lemma units_linear_independent_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ:
       · simp only [Sum.elim_inl, hu]
       · simp only [Sum.elim_inr, hv]
 
-/-- In the case that `p` divides the torsion order, if the discrete logarithm
-  matrix formed from a collection of units `uᵢ` and a set of generators for the torsion subgroup
-  (modulo `p`-th powers) of `Sˣ`  is of full rank, then these units
-  generate `Sˣ` modulo `p`-th powers. -/
+/-- In the case that `p` divides the torsion order, if the discrete logarithm matrix formed from a
+  collection of units `uᵢ` and a set of generators for the torsion subgroup (modulo `p`-th powers)
+  of `Sˣ` is of full rank, then these units generate `Sˣ` modulo `p`-th powers. -/
 lemma units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ: Type*} {p : ℕ}
     [hp : Fact $ Nat.Prime p] [Fintype ι] [Fintype τ] [Fintype κ] (F : τ → Type*)
     [CommRing S] [IsDomain S]
@@ -918,8 +917,8 @@ lemma units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion {S ι τ κ: Type
   rw [mul_pow, mul_assoc _ _ (k ^ p * β'' ^ p), ← mul_assoc _ (k ^ p) ,
     ← ha', ← mul_assoc _ l, ← hl, mul_comm, mul_assoc]
 
-/-- Version of `units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion` assuming full knowledge
-of generators for the torsion subgroup. -/
+/-- Version of `units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion` assuming full knowledge of
+generators for the torsion subgroup. -/
 lemma units_up_to_p_power_of_full_rank_matrix_of_p_dvd_torsion' {S ι τ κ: Type*} {p : ℕ}
     [hp : Fact $ Nat.Prime p] [Fintype ι] [Fintype τ] [Fintype κ] (F : τ → Type*)
     [CommRing S] [IsDomain S]

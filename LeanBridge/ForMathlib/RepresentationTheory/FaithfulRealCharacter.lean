@@ -6,16 +6,16 @@ import LeanBridge.ForMathlib.RepresentationTheory.FaithfulRationalCharacter
 
 For a field `k` that is not algebraically closed, summing a complex character `χ` over its Galois
 orbit gives a character with values in `k` (LMFDB `group.min_faithful_linear`), and the sum is
-faithful exactly when each summand is. Besides `k = ℚ` (LeanBridge's `FDRep.rationalCharacter`),
-the LMFDB tabulates the degrees over `k = ℝ`. The Galois group `Gal(ℂ/ℝ)` consists of the identity
-and complex conjugation, so the orbit of `χ` is `{χ, χ̄}`, and its sum `FDRep.realCharacter` is `χ`
-when `χ` is real valued and `χ + χ̄` otherwise. It is the character of a representation, the direct
-sum of representations affording `χ` and `χ̄`, and it is real valued, being fixed by conjugation.
+faithful exactly when each summand is. Besides `k = ℚ` (LeanBridge's `FDRep.rationalCharacter`), the
+LMFDB tabulates the degrees over `k = ℝ`. The Galois group `Gal(ℂ/ℝ)` consists of the identity and
+complex conjugation, so the orbit of `χ` is `{χ, χ̄}`, and its sum `FDRep.realCharacter` is `χ` when
+`χ` is real valued and `χ + χ̄` otherwise. It is the character of a representation, the direct sum
+of representations affording `χ` and `χ̄`, and it is real valued, being fixed by conjugation.
 
 Faithfulness is the case `Gal(ℂ/ℝ)` of `FDRep.sum_faithful_iff` (`FaithfulRationalCharacter.lean`),
 for the sum over any set of Galois conjugates `σ ∘ χ` of an irreducible character `χ`, `σ` an
-automorphism of `ℂ`, containing `χ`. Each summand `σ ∘ χ` is faithful exactly when `χ` is, `σ`
-being injective and fixing `χ(1)`.
+automorphism of `ℂ`, containing `χ`. Each summand `σ ∘ χ` is faithful exactly when `χ` is, `σ` being
+injective and fixing `χ(1)`.
 
 ## Main definitions
 
@@ -30,8 +30,8 @@ being injective and fixing `χ(1)`.
   sum of an irreducible character is a real valued character.
 * `FDRep.realCharacter_faithful_iff` (LMFDB `group.min_faithful_linear`): it is faithful exactly
   when the character is.
-* `FDRep.faithful_iff_of_mem_realGaloisConjugates` (LMFDB `group.min_faithful_linear`): each
-  summand is faithful exactly when the character is.
+* `FDRep.faithful_iff_of_mem_realGaloisConjugates` (LMFDB `group.min_faithful_linear`): each summand
+  is faithful exactly when the character is.
 -/
 
 open TauCeti
@@ -40,8 +40,8 @@ namespace FDRep
 
 variable {G : Type} [Group G] (X : FDRep ℂ G)
 
-/-- The **conjugates over `ℝ`** of the character `χ` of `X` (LMFDB `group.min_faithful_linear`):
-the functions `σ ∘ χ` for `σ ∈ Gal(ℂ/ℝ)`, that is `χ` and its complex conjugate `χ̄`. -/
+/-- The **conjugates over `ℝ`** of the character `χ` of `X` (LMFDB `group.min_faithful_linear`): the
+functions `σ ∘ χ` for `σ ∈ Gal(ℂ/ℝ)`, that is `χ` and its complex conjugate `χ̄`. -/
 noncomputable def realGaloisConjugates : Set (G → ℂ) :=
   Set.range fun σ : ℂ ≃ₐ[ℝ] ℂ ↦ σ ∘ X.character
 
@@ -97,8 +97,8 @@ lemma faithful_iff_of_mem_realGaloisConjugates {ψ : G → ℂ} (hψ : ψ ∈ X.
 variable [Finite G] [CategoryTheory.Simple X]
 
 /-- **The real orbit sum of an irreducible character is a real valued character** (LMFDB
-`group.min_faithful_linear`): it is the character of the direct sum of representations affording
-`χ` and, when it differs, `χ̄`, and its values are real, being fixed by complex conjugation. -/
+`group.min_faithful_linear`): it is the character of the direct sum of representations affording `χ`
+and, when it differs, `χ̄`, and its values are real, being fixed by complex conjugation. -/
 lemma exists_real_character_eq_realCharacter :
     ∃ Y : FDRep ℂ G, (∀ g, ∃ r : ℝ, Y.character g = r) ∧ Y.character = X.realCharacter := by
   have hχ : X.character ∈ X.finite_realGaloisConjugates.toFinset :=
@@ -114,8 +114,8 @@ lemma exists_real_character_eq_realCharacter :
   rw [hY]
   exact X.conj_realCharacter_apply g
 
-/-- **The real orbit sum of an irreducible complex character is faithful exactly when the
-character is** (LMFDB `group.min_faithful_linear`). -/
+/-- **The real orbit sum of an irreducible complex character is faithful exactly when the character
+is** (LMFDB `group.min_faithful_linear`). -/
 lemma realCharacter_faithful_iff : (∀ g, X.realCharacter g = X.realCharacter 1 → g = 1) ↔
     ∀ g, X.character g = X.character 1 → g = 1 :=
   X.sum_faithful_iff X.realGaloisConjugates_subset_galoisConjugates ⟨1, rfl⟩

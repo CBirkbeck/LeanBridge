@@ -174,8 +174,8 @@ lemma continuous_zFunctionAux : Continuous L.zFunctionAux := by
     fun t ↦ ofReal_ne_zero.mpr <| norm_ne_zero_iff.mpr <| L.completingFactor_ne_zero <| by simp
 
 open scoped Classical in
-/-- The sign `±1` that makes the Z-function positive for small `t > 0`: `1` when
-`zFunctionAux t` has positive real part for all small enough `t > 0`, and `-1` otherwise. -/
+/-- The sign `±1` that makes the Z-function positive for small `t > 0`: `1` when `zFunctionAux t`
+has positive real part for all small enough `t > 0`, and `-1` otherwise. -/
 noncomputable def zFunctionSign : ℝ :=
   if ∀ᶠ t in 𝓝[>] 0, 0 < (L.zFunctionAux t).re then 1 else -1
 
@@ -184,8 +184,8 @@ function `Z(t) = conj ε ^ (1 / 2) γ(1 / 2 + i t) / |γ(1 / 2 + i t)| L(1 / 2 +
 `Λ(s) = γ(s) L(s)` with `γ(s) = N ^ (s / 2) L_∞(s)` and `ε` is the sign of the functional equation
 (`ofReal_zFunction`). It is real because of the functional equation, `|Z(t)| = |L(1 / 2 + i t)|`
 (`abs_zFunction`), and the square root of `conj ε` is chosen so that `Z(t) > 0` for small `t > 0`
-(`eventually_zFunction_pos`). For the Riemann zeta function, `ζ(1 / 2) < 0` makes this the
-negative of Mathlib's `hardyZ`. -/
+(`eventually_zFunction_pos`). For the Riemann zeta function, `ζ(1 / 2) < 0` makes this the negative
+of Mathlib's `hardyZ`. -/
 noncomputable def zFunction : ℝ :=
   L.zFunctionSign * (L.zFunctionAux t).re
 

@@ -15,23 +15,23 @@ if `t > 1` and `0` if `t = 1`, so that the trivial extension `K / K` has top slo
 For a Galois extension `L / K` with lower ramification groups `G_i` and largest lower jump `T`, the
 top Artin slope is `1 + φ(T)` and the wild Artin slopes are the `1 + φ(i)` for the lower jumps
 `1 ≤ i ≤ T`, counted with multiplicity `log_p [G_i : G_{i + 1}]`. Since `G_1` is a `p`-group
-(`#G_1 = p ^ v_p(e)`), the jump `T` has positive multiplicity when `T ≥ 1`, so there are wild
-slopes exactly when `G_1 ≠ 1`, and then the largest is `1 + φ(T) > 1`. When `G_1 = 1`, the tame
-degree is `e = #G_0`, so `t > 1` exactly when `G_0 ≠ 1`, that is `T = 0` and the top slope is
-`1 + φ(0) = 1`, and otherwise `T = -1` and the top slope is `1 + φ(-1) = 0`.
+(`#G_1 = p ^ v_p(e)`), the jump `T` has positive multiplicity when `T ≥ 1`, so there are wild slopes
+exactly when `G_1 ≠ 1`, and then the largest is `1 + φ(T) > 1`. When `G_1 = 1`, the tame degree is
+`e = #G_0`, so `t > 1` exactly when `G_0 ≠ 1`, that is `T = 0` and the top slope is `1 + φ(0) = 1`,
+and otherwise `T = -1` and the top slope is `1 + φ(-1) = 0`.
 
 ## Main results
 
-* `IsNonarchimedeanLocalField.wildArtinSlopesOfIsGalois_eq_zero_iff`: a Galois extension has no
-  wild Artin slopes exactly when its first lower ramification group `G_1` is trivial.
-* `IsNonarchimedeanLocalField.isGreatest_topArtinSlope` (LMFDB `lf.top_slope`): if `k > 0`, the
-  top Artin slope is the largest wild Artin slope `s_k`.
+* `IsNonarchimedeanLocalField.wildArtinSlopesOfIsGalois_eq_zero_iff`: a Galois extension has no wild
+  Artin slopes exactly when its first lower ramification group `G_1` is trivial.
+* `IsNonarchimedeanLocalField.isGreatest_topArtinSlope` (LMFDB `lf.top_slope`): if `k > 0`, the top
+  Artin slope is the largest wild Artin slope `s_k`.
 * `IsNonarchimedeanLocalField.one_lt_topArtinSlope` (LMFDB `lf.top_slope`): if `k > 0`, the top
   Artin slope is greater than `1`.
 * `IsNonarchimedeanLocalField.topArtinSlope_eq_one` (LMFDB `lf.top_slope`): if `k = 0` and `t > 1`,
   the top Artin slope is `1`.
-* `IsNonarchimedeanLocalField.topArtinSlope_eq_zero` (LMFDB `lf.top_slope`): if `k = 0` and
-  `t ≤ 1`, the top Artin slope is `0`.
+* `IsNonarchimedeanLocalField.topArtinSlope_eq_zero` (LMFDB `lf.top_slope`): if `k = 0` and `t ≤ 1`,
+  the top Artin slope is `0`.
 * `IsNonarchimedeanLocalField.topArtinSlope_self` (LMFDB `lf.top_slope`): the trivial extension
   `K / K` has top Artin slope `0`; its Galois closure has trivial Galois group (the instance
   `Subsingleton (Algebra.galoisClosure K K ≃ₐ[K] Algebra.galoisClosure K K)`).
@@ -167,8 +167,8 @@ lemma topArtinSlopeOfIsGalois_eq_zero (h : wildArtinSlopesOfIsGalois K L = 0)
     omega
   simp [topArtinSlopeOfIsGalois, hT]
 
-/-- **If `k > 0`, the top Artin slope is the largest wild Artin slope `s_k`**
-(LMFDB `lf.top_slope`): for a finite separable extension `E / K` with Artin slope content
+/-- **If `k > 0`, the top Artin slope is the largest wild Artin slope `s_k`** (LMFDB
+`lf.top_slope`): for a finite separable extension `E / K` with Artin slope content
 `[s_1, …, s_k]_t^u`, if there are wild Artin slopes, then the top Artin slope is the greatest of
 them. -/
 lemma isGreatest_topArtinSlope (hk : 0 < Multiset.card (wildArtinSlopes K E)) :

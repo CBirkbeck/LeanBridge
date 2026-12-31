@@ -8,16 +8,16 @@ convex envelope `TauCeti.lowerConvexEnvelope a`, the greatest convex sequence be
 polygon is the lower convex hull of the points `(n, a_n)` with `a_n` finite
 (`LeanBridge.lowerConvexHull_heightPoints`). For the slope `s` of a unit edge of `h`, the segment
 `LeanBridge.edgeOfSlope h s` of the polygon runs from the first index `k` of the unit edges of slope
-`s` to the last one plus one, `u`. This file proves that both ends of the segment are points of
-`a`, `a_k = h_k` and `a_u = h_u`, that the points of `a` lie on or above the line of the segment,
-and that the segments of two consecutive slopes share an end. So the segments of the lower convex
-hull of finitely many points with natural abscissas join two of the points, as the segments of a
-Newton polygon do.
+`s` to the last one plus one, `u`. This file proves that both ends of the segment are points of `a`,
+`a_k = h_k` and `a_u = h_u`, that the points of `a` lie on or above the line of the segment, and
+that the segments of two consecutive slopes share an end. So the segments of the lower convex hull
+of finitely many points with natural abscissas join two of the points, as the segments of a Newton
+polygon do.
 
 The ends are points of `a` because a line through `(k, h_k)` lies strictly below `h` at all the
-other finite heights of `h` when its slope lies strictly between the slopes of the unit edges of
-`h` on either side of `k`: if `a_k > h_k`, a slightly higher parallel line would be a convex
-minorant of `a` above `h` at `k`.
+other finite heights of `h` when its slope lies strictly between the slopes of the unit edges of `h`
+on either side of `k`: if `a_k > h_k`, a slightly higher parallel line would be a convex minorant of
+`a` above `h` at `k`.
 
 ## Main results
 
@@ -171,8 +171,8 @@ lemma exists_lt_of_sSup_slopeIndices_add_one (hh : IsConvexSeq h) (hfin : {n | h
 
 /-- **The first end of a segment of the polygon is a point**: for a height sequence `a` with
 finitely many finite heights and the slope `s` of a unit edge of its lower convex envelope `h`, the
-envelope agrees with `a` at the first index `k` of the unit edges of slope `s`, the first end of
-the segment `LeanBridge.edgeOfSlope h s` of the polygon. -/
+envelope agrees with `a` at the first index `k` of the unit edges of slope `s`, the first end of the
+segment `LeanBridge.edgeOfSlope h s` of the polygon. -/
 lemma lowerConvexEnvelope_sInf_slopeIndices (hfin : {n | a n ≠ ⊤}.Finite)
     (hs : s ∈ unitSlope (lowerConvexEnvelope a) '' finiteEdges (lowerConvexEnvelope a)) :
     lowerConvexEnvelope a (sInf (slopeIndices (lowerConvexEnvelope a) s)) =
@@ -180,10 +180,10 @@ lemma lowerConvexEnvelope_sInf_slopeIndices (hfin : {n | a n ≠ ⊤}.Finite)
   rcases exists_lt_of_sInf_slopeIndices (isConvexSeq_lowerConvexEnvelope a) hs with ⟨σ, hσ⟩
   exact lowerConvexEnvelope_eq_of_lt hfin (sInf_mem_slopeIndices hs).1.1 hσ
 
-/-- **The last end of a segment of the polygon is a point**: for a height sequence `a` with
-finitely many finite heights and the slope `s` of a unit edge of its lower convex envelope `h`, the
-envelope agrees with `a` at the last index `u - 1` of the unit edges of slope `s` plus one, the
-last end of the segment `LeanBridge.edgeOfSlope h s` of the polygon. -/
+/-- **The last end of a segment of the polygon is a point**: for a height sequence `a` with finitely
+many finite heights and the slope `s` of a unit edge of its lower convex envelope `h`, the envelope
+agrees with `a` at the last index `u - 1` of the unit edges of slope `s` plus one, the last end of
+the segment `LeanBridge.edgeOfSlope h s` of the polygon. -/
 lemma lowerConvexEnvelope_sSup_slopeIndices_add_one (hfin : {n | a n ≠ ⊤}.Finite)
     (hs : s ∈ unitSlope (lowerConvexEnvelope a) '' finiteEdges (lowerConvexEnvelope a)) :
     lowerConvexEnvelope a (sSup (slopeIndices (lowerConvexEnvelope a) s) + 1) =
@@ -196,8 +196,8 @@ lemma lowerConvexEnvelope_sSup_slopeIndices_add_one (hfin : {n | a n ≠ ⊤}.Fi
 variable (n) in
 /-- **The points lie above the line of a segment**: for a height sequence `a` with finitely many
 finite heights and the slope `s` of a unit edge of its lower convex envelope, the points `(n, a_n)`
-lie on or above the line of slope `s` through the first end `(k, a_k)` of the segment of slope
-`s` of the polygon. -/
+lie on or above the line of slope `s` through the first end `(k, a_k)` of the segment of slope `s`
+of the polygon. -/
 lemma add_mul_le_of_mem_image_unitSlope (hfin : {n | a n ≠ ⊤}.Finite)
     (hs : s ∈ unitSlope (lowerConvexEnvelope a) '' finiteEdges (lowerConvexEnvelope a)) :
     (((a (sInf (slopeIndices (lowerConvexEnvelope a) s))).untop₀ +

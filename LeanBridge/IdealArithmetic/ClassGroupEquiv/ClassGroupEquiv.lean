@@ -8,28 +8,28 @@ import Mathlib.NumberTheory.NumberField.ClassNumber
 /-!
 # Maps between class groups
 
-An injective morphism between domains induces a map between class groups. In particular,
-class groups of isomorphic domains are isomorphic.
+An injective morphism between domains induces a map between class groups. In particular, class
+groups of isomorphic domains are isomorphic.
 
 ## Main definition
-- `FractionalIdeal.mapOfInjective'`: given an injective `R →+* S`, maps
-  fractional ideals of `R` to fractional ideals of `S`.
-- `ClassGroup.mapOfInjective` : given an injective `R →+* S` between domains, maps
-  the class group of `R` to  the class group of `S`.
-- `ClassGroup.congr`: given an isomorphism `R ≃+* S`, this is the induced isomorphism
-  between class groups.
+- `FractionalIdeal.mapOfInjective'`: given an injective `R →+* S`, maps fractional ideals of `R` to
+  fractional ideals of `S`.
+- `ClassGroup.mapOfInjective` : given an injective `R →+* S` between domains, maps the class group
+  of `R` to the class group of `S`.
+- `ClassGroup.congr`: given an isomorphism `R ≃+* S`, this is the induced isomorphism between class
+  groups.
 
 ## Main results
 - `FractionalIdeal.mapOfInjective_apply_int'` : the application of the map
   `FractionalIdeal.mapOfInjective'` to integral ideals corresponds to `Ideal.map`.
-- `ClassGroup.mapOfInjective_apply'`: the map `ClassGroup.mapOfInjective` applied to integral
-  ideals of Dedekind domains.  -/
+- `ClassGroup.mapOfInjective_apply'`: the map `ClassGroup.mapOfInjective` applied to integral ideals
+  of Dedekind domains. -/
 
 open FractionalIdeal
 open Pointwise
 
-/-- Given a fractional ideal `I` in `P` with respect to a submonoid `S₁` of `R`, express `S ·I`
-  as a product of fractional ideals over a submonoid `S₂` of `S` consisting of units in `P`. -/
+/-- Given a fractional ideal `I` in `P` with respect to a submonoid `S₁` of `R`, express `S ·I` as a
+  product of fractional ideals over a submonoid `S₂` of `S` consisting of units in `P`. -/
 lemma FractionalIdeal.den_mul_self_eq_num'' {R S P : Type*} [CommRing R] [CommRing S] [CommRing P]
     [Algebra R S] [Algebra R P] [Algebra S P] [IsScalarTower R S P]
     (S₁ : Submonoid R) (S₂ : Submonoid S) [IsLocalization S₂ P] (I : FractionalIdeal S₁ P)
@@ -85,8 +85,8 @@ lemma FractionalIdeal.den_mul_self_eq_num'' {R S P : Type*} [CommRing R] [CommRi
     rw [← hb2]
     exact hb1
 
-/-- Maps fractional ideals with respect to submonoid of `R` to fractional ideals with respect
-  to a submonoid of `S`. -/
+/-- Maps fractional ideals with respect to submonoid of `R` to fractional ideals with respect to a
+  submonoid of `S`. -/
 noncomputable def FractionalIdeal.map_map {R S P : Type*} [CommRing R] [CommRing S] [CommRing P]
     [Algebra R S] [Algebra R P] [Algebra S P] [IsScalarTower R S P]
     {S₁ : Submonoid R} {S₂ : Submonoid S} [IsLocalization S₂ P]
@@ -153,8 +153,8 @@ lemma FractionalIdeal.image_nonZeroDivisors_le {R S : Type*} [CommRing R] [Nontr
   rintro _ ⟨a, ha, rfl⟩
   exact mem_nonZeroDivisors_of_ne_zero <| (map_ne_zero_iff _ hinj).2 <| nonZeroDivisors.ne_zero ha
 
-/-- Given an injective `R →+* S` and `P` a fraction field of `S`, map fractional ideals of `R`
-  to fractional ideals of `S` (both living in `P`).  -/
+/-- Given an injective `R →+* S` and `P` a fraction field of `S`, map fractional ideals of `R` to
+  fractional ideals of `S` (both living in `P`). -/
 noncomputable def FractionalIdeal.mapOfInjective {R S P : Type*} [CommRing R] [Nontrivial R]
     [CommRing S] [IsDomain S] [CommRing P] [Algebra R S] [Algebra R P] [Algebra S P]
     [IsScalarTower R S P] (hinj : Function.Injective (algebraMap R S)) [IsFractionRing S P] :
@@ -264,8 +264,8 @@ lemma ClassGroup.mapOfInjective_apply {R S : Type*} [CommRing R] [CommRing S] [I
   simp only [canonicalEquiv_self]
   rfl
 
-/-- In the case of Dedekind domains, the map `ClassGroup.mapOfInjective` applied to integral
-  ideals. -/
+/-- In the case of Dedekind domains, the map `ClassGroup.mapOfInjective` applied to integral ideals.
+  -/
 lemma ClassGroup.mapOfInjective_apply' {R S : Type*} [CommRing R]
     [IsDedekindDomain R] [CommRing S] [IsDedekindDomain S]
     (φ : R →+* S) (hinj : Function.Injective φ)

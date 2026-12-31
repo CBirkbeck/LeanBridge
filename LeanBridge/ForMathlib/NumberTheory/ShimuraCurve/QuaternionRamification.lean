@@ -10,12 +10,12 @@ A quaternion algebra `B` over `ℚ`, a central simple `ℚ`-algebra of dimension
 prime `p` if `B ⊗ ℚ_p` is a division algebra, and its discriminant is the product of the ramified
 primes (LMFDB `shimcurve.discb`, `QuaternionAlgebra.discriminant`). That product is finite: `B` is
 isomorphic to some `(a, b / ℚ) = ℍ[ℚ,a,b]`
-(`QuaternionAlgebra.exists_nonempty_algEquiv_of_finrank_eq_four`), so `B ⊗ ℚ_p ≅ ℍ[ℚ_p,a,b]`
-(Tau Ceti's `TauCeti.QuaternionAlgebra.baseChangeTwoParams`), which is split, isomorphic to
-`M₂(ℚ_p)`, when the norm equation `b = x² - a y²` has a solution in `ℚ_p` (Tau Ceti's splitting
-criterion `TauCeti.QuaternionAlgebra.nonempty_algEquiv_matrix_tfae`), that is, when the Hilbert
-symbol `(a, b)_p` is `1`. By Hensel's lemma it is `1` at every odd prime at which `a` and `b` are
-`p`-adic units, so at all but finitely many primes (Tau Ceti's
+(`QuaternionAlgebra.exists_nonempty_algEquiv_of_finrank_eq_four`), so `B ⊗ ℚ_p ≅ ℍ[ℚ_p,a,b]` (Tau
+Ceti's `TauCeti.QuaternionAlgebra.baseChangeTwoParams`), which is split, isomorphic to `M₂(ℚ_p)`,
+when the norm equation `b = x² - a y²` has a solution in `ℚ_p` (Tau Ceti's splitting criterion
+`TauCeti.QuaternionAlgebra.nonempty_algEquiv_matrix_tfae`), that is, when the Hilbert symbol
+`(a, b)_p` is `1`. By Hensel's lemma it is `1` at every odd prime at which `a` and `b` are `p`-adic
+units, so at all but finitely many primes (Tau Ceti's
 `TauCeti.hasFiniteMulSupport_hilbertSymbol_unitAtFinitePlace`, read over `ℚ_p` through
 `TauCeti.hilbertSymbol_unitAtFinitePlace_rat`).
 
@@ -58,9 +58,9 @@ lemma not_isRamifiedAt_of_exists_eq_sq_sub_mul_sq {p : ℕ} [Fact p.Prime] {a b 
 variable (B) [Algebra.IsCentral ℚ B] [IsSimpleRing B]
 
 open Rat HeightOneSpectrum in
-/-- **A quaternion algebra over `ℚ` is ramified at finitely many primes** (LMFDB
-`shimcurve.discb`): for `B ≅ (a, b / ℚ)`, it is split at every prime `p` at which the Hilbert symbol
-`(a, b)_p` is `1`, that is, at all but finitely many primes. -/
+/-- **A quaternion algebra over `ℚ` is ramified at finitely many primes** (LMFDB `shimcurve.discb`):
+for `B ≅ (a, b / ℚ)`, it is split at every prime `p` at which the Hilbert symbol `(a, b)_p` is `1`,
+that is, at all but finitely many primes. -/
 lemma finite_setOfPred_isRamifiedAt (h4 : finrank ℚ B = 4) :
     {p : Nat.Primes | IsRamifiedAt B p}.Finite := by
   rcases exists_nonempty_algEquiv_of_finrank_eq_four (by simp) h4 with ⟨a, b, ⟨e⟩⟩

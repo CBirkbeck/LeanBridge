@@ -307,9 +307,9 @@ lemma innerTwistGroup_mul_fst {σ : Gal(ℂ/ℚ)} (hσ : ∀ a : CoefficientFiel
   rw [← h]
   rfl
 
-/-- **On the self twists, the projection to `χ` is multiplicative** (LMFDB
-`cmf.inner_twist_group`): if `τ = 1`, then `(χ, τ) (χ', τ') = (χ χ', τ')`, where `χ χ'` is the
-primitive character inducing the product of `χ` and `χ'`. -/
+/-- **On the self twists, the projection to `χ` is multiplicative** (LMFDB `cmf.inner_twist_group`):
+if `τ = 1`, then `(χ, τ) (χ', τ') = (χ χ', τ')`, where `χ χ'` is the primitive character inducing
+the product of `χ` and `χ'`. -/
 lemma innerTwistGroup_mul_fst_of_snd_eq_one (hs : s.1.2 = 1) :
     haveI : NeZero (Nat.lcm s.1.1.1 t.1.1.1) := ⟨Nat.lcm_ne_zero s.1.1.1.ne_zero t.1.1.1.ne_zero⟩
     (s * t).1.1 = ⟨⟨_, Nat.pos_of_ne_zero (conductor_ne_zero (s.1.1.2.mul t.1.1.2))⟩,

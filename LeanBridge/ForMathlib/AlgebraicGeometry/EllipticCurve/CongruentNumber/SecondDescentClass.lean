@@ -204,8 +204,8 @@ variable [Fact q.Prime] in
 /-- **The class `(1, q)` of `E_q`** (LMFDB `ec.congruent_number`): if `q ≡ 1 (mod 8)` and
 `2 (1 + v)` is not a square modulo `q` for `v² = -1`, there are no coprime `q U` and `D` with `U`
 odd, `D` even, `q U² - D² = V²` and `q U² + D² = W²`. The cones `(W - D)(W + D) = q U²` and
-`(W - V)(W + V) = 2 D²` make `W ± D` and `W + V` squares modulo `q`, where `W = ±D` and
-`V = v D`. -/
+`(W - V)(W + V) = 2 D²` make `W ± D` and `W + V` squares modulo `q`, where `W = ±D` and `V = v D`.
+-/
 lemma not_exists_congruentCovering_one_prime (h8 : q % 8 = 1)
     (hc : ∀ v : ZMod q, v ^ 2 = -1 → ¬IsSquare (2 * (1 + v))) : ¬∃ U D V W : ℤ,
       IsCoprime (q * U) D ∧ Odd U ∧ Even D ∧ q * U ^ 2 - D ^ 2 = V ^ 2 ∧

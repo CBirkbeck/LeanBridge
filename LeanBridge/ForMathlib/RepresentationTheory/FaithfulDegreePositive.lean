@@ -5,21 +5,19 @@ import TauCeti.Algebra.GroupAction.PermutationRepresentation
 /-!
 # The least positive degree of a faithful matrix representation
 
-The LMFDB's minimal degree of a faithful complex, or rational, representation of a group `G`
-(LMFDB `group.min_complex_rep_deg`, `group.min_rational_rep_deg`) is the smallest positive integer
-`d` such that `G` admits a faithful representation `G ↪ GL_d(ℂ)`, or `G ↪ GL_d(ℚ)`. LeanBridge's
+The LMFDB's minimal degree of a faithful complex, or rational, representation of a group `G` (LMFDB
+`group.min_complex_rep_deg`, `group.min_rational_rep_deg`) is the smallest positive integer `d` such
+that `G` admits a faithful representation `G ↪ GL_d(ℂ)`, or `G ↪ GL_d(ℚ)`. LeanBridge's
 `linearDegree R G` takes the least `n`, positive or not, with a faithful `G ↪ GL_n(R)`; for the
 trivial group it is `0`, the map to the trivial group `GL_0(R)` being injective, where the knowls
-give `1`. Here `minFaithfulDegree R G` is the least positive such `n`.
-It agrees with `linearDegree R G` for a nontrivial group and is `1` for the trivial group, and for
-a finite group and a nontrivial ring it is attained, by the regular representation through
-permutation matrices.
+give `1`. Here `minFaithfulDegree R G` is the least positive such `n`. It agrees with
+`linearDegree R G` for a nontrivial group and is `1` for the trivial group, and for a finite group
+and a nontrivial ring it is attained, by the regular representation through permutation matrices.
 
 ## Main definitions
 
-* `minFaithfulDegree` (LMFDB `group.min_complex_rep_deg` for `R = ℂ`,
-  `group.min_rational_rep_deg` for `R = ℚ`): the least positive degree of a faithful matrix
-  representation.
+* `minFaithfulDegree` (LMFDB `group.min_complex_rep_deg` for `R = ℂ`, `group.min_rational_rep_deg`
+  for `R = ℚ`): the least positive degree of a faithful matrix representation.
 
 ## Main results
 
@@ -40,12 +38,12 @@ lemma Matrix.permMatrix_injective {ι : Type*} [DecidableEq ι] [Nontrivial R] :
   fun _ _ h ↦ Equiv.ext fun a ↦ by simpa using congrArg (· a) (PEquiv.toMatrix_injective h)
 
 variable (R G) in
-/-- The **least positive degree of a faithful matrix representation** of a group `G` over a ring
-`R` (LMFDB `group.min_complex_rep_deg` for `R = ℂ`, `group.min_rational_rep_deg` for `R = ℚ`): the
+/-- The **least positive degree of a faithful matrix representation** of a group `G` over a ring `R`
+(LMFDB `group.min_complex_rep_deg` for `R = ℂ`, `group.min_rational_rep_deg` for `R = ℚ`): the
 smallest positive integer `d` such that `G` has a faithful representation `G ↪ GL_d(R)`. For a
 finite group and a nontrivial ring it is attained (`isLeast_minFaithfulDegree`), by the regular
-representation; when `G` has no faithful representation of positive degree it is `0` by
-convention. Unlike `linearDegree R G`, it is `1`, not `0`, for the trivial group. -/
+representation; when `G` has no faithful representation of positive degree it is `0` by convention.
+Unlike `linearDegree R G`, it is `1`, not `0`, for the trivial group. -/
 noncomputable def minFaithfulDegree : ℕ :=
   sInf {n | 0 < n ∧ ∃ ρ : G →* GL (Fin n) R, Injective ρ}
 
@@ -84,10 +82,10 @@ lemma toHomUnits_permMatrixHom_comp_injective :
   fun _ _ h ↦ permutationRepresentation_injective (Finite.equivFin G) <| inv_injective <|
     permMatrix_injective (R := R) <| by simpa using congrArg Units.val h
 
-/-- **The least positive degree of a faithful representation is attained** for a finite group
-`G` and a nontrivial ring `R`: it is the least positive `d` such that `G` has a faithful
-representation `G ↪ GL_d(R)` (LMFDB `group.min_complex_rep_deg`, `group.min_rational_rep_deg`).
-The regular representation, through permutation matrices, is faithful of degree `|G|`. -/
+/-- **The least positive degree of a faithful representation is attained** for a finite group `G`
+and a nontrivial ring `R`: it is the least positive `d` such that `G` has a faithful representation
+`G ↪ GL_d(R)` (LMFDB `group.min_complex_rep_deg`, `group.min_rational_rep_deg`). The regular
+representation, through permutation matrices, is faithful of degree `|G|`. -/
 lemma isLeast_minFaithfulDegree :
     IsLeast {n | 0 < n ∧ ∃ ρ : G →* GL (Fin n) R, Injective ρ} (minFaithfulDegree R G) :=
   ⟨Nat.sInf_mem ⟨_, Nat.card_pos, _, toHomUnits_permMatrixHom_comp_injective R G⟩,

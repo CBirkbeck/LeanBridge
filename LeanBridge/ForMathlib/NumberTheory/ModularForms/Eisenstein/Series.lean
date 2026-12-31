@@ -7,22 +7,21 @@ import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Normalized
 /-!
 # The holomorphic Eisenstein series `E_k^{χ₁, χ₂}`
 
-For a weight `k ≥ 1` and primitive Dirichlet characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂`,
-the LMFDB's Eisenstein series is the function on the upper half-plane
+For a weight `k ≥ 1` and primitive Dirichlet characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂`, the
+LMFDB's Eisenstein series is the function on the upper half-plane
 `E_k^{χ₁, χ₂}(τ) = a₀ + ∑_{n ≥ 1} σ_{k-1}^{χ₁, χ₂}(n) qⁿ`, with constant term
-`a₀ = ½ (δ_{χ₁ = 1} L(1 - k, χ₂) + δ_{k = 1} δ_{χ₂ = 1} L(0, χ₁))`,
-where `q = e^{2πiτ}` and `σ_{k-1}^{χ₁, χ₂}(n) = ∑_{m ∣ n} χ₁(n/m) χ₂(m) m^{k-1}` (Tau Ceti's
+`a₀ = ½ (δ_{χ₁ = 1} L(1 - k, χ₂) + δ_{k = 1} δ_{χ₂ = 1} L(0, χ₁))`, where `q = e^{2πiτ}` and
+`σ_{k-1}^{χ₁, χ₂}(n) = ∑_{m ∣ n} χ₁(n/m) χ₂(m) m^{k-1}` (Tau Ceti's
 `DirichletCharacter.twistedDivisorSum`). The series converges on all of `ℍ`
 (`hasSum_charEisensteinSeries`).
 
-In weight `k ≥ 3`, with the parity `χ₁(-1) χ₂(-1) = (-1)^k`, it is Tau Ceti's normalised
-Eisenstein series `TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF`, a modular form of
-level `N₁ N₂` and character `χ₁ χ₂`
-(`charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF`). Tau Ceti identifies the nonconstant
-Fourier coefficients of its series; the constant term, which Tau Ceti leaves as a lattice sum, is
-identified here with `½ δ_{χ₁ = 1} L(1 - k, χ₂)` through the functional equation of Dirichlet
-`L`-functions and the product of the Gauss sums of `χ₂` and `χ₂⁻¹`. In weights `1` and `2` the
-series is Tau Ceti's `TauCeti.EisensteinSeries.normalizedCharE1MF` and, apart from
+In weight `k ≥ 3`, with the parity `χ₁(-1) χ₂(-1) = (-1)^k`, it is Tau Ceti's normalised Eisenstein
+series `TauCeti.EisensteinSeries.normalizedCharEisensteinSeriesMF`, a modular form of level `N₁ N₂`
+and character `χ₁ χ₂` (`charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF`). Tau Ceti
+identifies the nonconstant Fourier coefficients of its series; the constant term, which Tau Ceti
+leaves as a lattice sum, is identified here with `½ δ_{χ₁ = 1} L(1 - k, χ₂)` through the functional
+equation of Dirichlet `L`-functions and the product of the Gauss sums of `χ₂` and `χ₂⁻¹`. In weights
+`1` and `2` the series is Tau Ceti's `TauCeti.EisensteinSeries.normalizedCharE1MF` and, apart from
 `E₂^{1, 1} = -E₂ / 24`, `TauCeti.EisensteinSeries.normalizedCharG2MF`
 (`LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SeriesWeightOneTwo`).
 
@@ -34,8 +33,7 @@ series is Tau Ceti's `TauCeti.EisensteinSeries.normalizedCharE1MF` and, apart fr
 
 ## Main results
 
-* `EisensteinSeries.hasSum_charEisensteinSeries`: the `q`-series of `E_k^{χ₁, χ₂}` converges on
-  `ℍ`.
+* `EisensteinSeries.hasSum_charEisensteinSeries`: the `q`-series of `E_k^{χ₁, χ₂}` converges on `ℍ`.
 * `EisensteinSeries.qExpansion_normalizedCharEisensteinSeriesMF`: in weight `k ≥ 3` the
   `q`-expansion of Tau Ceti's normalised series is that of `E_k^{χ₁, χ₂}`.
 * `EisensteinSeries.charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF`: in weight `k ≥ 3`,
@@ -66,15 +64,14 @@ noncomputable def charEisensteinCoeff : ℂ :=
       if k = 1 ∧ χ₂ = 1 then χ₁.LFunction 0 else 0) / 2
   else χ₁.twistedDivisorSum (k - 1) χ₂ n
 
-/-- The **Eisenstein series** `E_k^{χ₁, χ₂}` (LMFDB `cmf.eisenstein_series`) of weight `k`
-attached to Dirichlet characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂`, primitive in the LMFDB:
-the function `τ ↦ ∑_{n ≥ 0} aₙ qⁿ` on the upper half-plane, `q = e^{2πiτ}`, with the Fourier
-coefficients `aₙ = charEisensteinCoeff k χ₁ χ₂ n`: the constant term
+/-- The **Eisenstein series** `E_k^{χ₁, χ₂}` (LMFDB `cmf.eisenstein_series`) of weight `k` attached
+to Dirichlet characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂`, primitive in the LMFDB: the function
+`τ ↦ ∑_{n ≥ 0} aₙ qⁿ` on the upper half-plane, `q = e^{2πiτ}`, with the Fourier coefficients
+`aₙ = charEisensteinCoeff k χ₁ χ₂ n`: the constant term
 `a₀ = ½ (δ_{χ₁ = 1} L(1 - k, χ₂) + δ_{k = 1} δ_{χ₂ = 1} L(0, χ₁))` and the twisted divisor sums
-`aₙ = σ_{k-1}^{χ₁, χ₂}(n)` for `n ≥ 1`.
-The series converges on `ℍ` (`hasSum_charEisensteinSeries`). In weight `k ≥ 3`, for primitive
-characters of the parity of `k`, it is Tau Ceti's normalised Eisenstein series, a modular form
-(`charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF`). -/
+`aₙ = σ_{k-1}^{χ₁, χ₂}(n)` for `n ≥ 1`. The series converges on `ℍ` (`hasSum_charEisensteinSeries`).
+In weight `k ≥ 3`, for primitive characters of the parity of `k`, it is Tau Ceti's normalised
+Eisenstein series, a modular form (`charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF`). -/
 noncomputable def charEisensteinSeries : ℂ :=
   ∑' n : ℕ, charEisensteinCoeff k χ₁ χ₂ n * Periodic.qParam 1 τ ^ n
 
@@ -251,9 +248,9 @@ lemma qExpansion_normalizedCharEisensteinSeriesMF (hpar : χ₁ (-1) * χ₂ (-1
   · rw [qExpansion_normalizedCharEisensteinSeriesMF_coeff χ₁ χ₂ hk huv hpar hχ₂ hn,
       charEisensteinCoeff, ite_eq_right hn]
 
-/-- **`E_k^{χ₁, χ₂}` is a modular form in weight `k ≥ 3`**: for primitive characters `χ₁` and
-`χ₂` with the parity of `k`, it is Tau Ceti's normalised Eisenstein series, a modular form of
-weight `k`, character `χ₁ χ₂` and level any multiple `N` of `N₁ N₂`. -/
+/-- **`E_k^{χ₁, χ₂}` is a modular form in weight `k ≥ 3`**: for primitive characters `χ₁` and `χ₂`
+with the parity of `k`, it is Tau Ceti's normalised Eisenstein series, a modular form of weight `k`,
+character `χ₁ χ₂` and level any multiple `N` of `N₁ N₂`. -/
 lemma charEisensteinSeries_eq_normalizedCharEisensteinSeriesMF
     (hpar : χ₁ (-1) * χ₂ (-1) = (-1) ^ (k : ℤ)) (hχ₁ : χ₁.IsPrimitive) (hχ₂ : χ₂.IsPrimitive) :
     charEisensteinSeries k χ₁ χ₂ = normalizedCharEisensteinSeriesMF χ₁ χ₂ hk huv := by

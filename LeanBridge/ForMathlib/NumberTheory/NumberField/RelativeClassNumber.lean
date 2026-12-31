@@ -8,18 +8,18 @@ import TauCeti.NumberTheory.RamificationInertia.Unramified
 # The relative class number of a CM field
 
 Let `K` be a CM field, with maximal totally real subfield `K⁺`. The class number `h⁺` of `K⁺`
-divides the class number `h` of `K` (LMFDB `nf.relative_class_number`), so the relative class
-number `h / h⁺` is an integer. The proof is the classical one through Hilbert class fields
-(Washington, Theorem 4.10), with Tau Ceti's Hilbert class field.
+divides the class number `h` of `K` (LMFDB `nf.relative_class_number`), so the relative class number
+`h / h⁺` is an integer. The proof is the classical one through Hilbert class fields (Washington,
+Theorem 4.10), with Tau Ceti's Hilbert class field.
 
-The Hilbert class field `H⁺` of `K⁺` is abelian over `K⁺`, of degree `h⁺`, and unramified at
-every finite and infinite place. Since `K / K⁺` ramifies at every infinite place, `K` does not
-embed in `H⁺` over `K⁺`, and as `[K : K⁺] = 2` the two fields meet in `K⁺` inside any compositum.
-Let `M` be the splitting field over `K` of a polynomial whose splitting field over `K⁺` is `H⁺`:
-it is the compositum of `K` and `H⁺`, Galois over `K` by construction. Then:
+The Hilbert class field `H⁺` of `K⁺` is abelian over `K⁺`, of degree `h⁺`, and unramified at every
+finite and infinite place. Since `K / K⁺` ramifies at every infinite place, `K` does not embed in
+`H⁺` over `K⁺`, and as `[K : K⁺] = 2` the two fields meet in `K⁺` inside any compositum. Let `M` be
+the splitting field over `K` of a polynomial whose splitting field over `K⁺` is `H⁺`: it is the
+compositum of `K` and `H⁺`, Galois over `K` by construction. Then:
 
-* restriction to `H⁺` embeds `Gal(M / K)` into the commutative group `Gal(H⁺ / K⁺)`, so `M / K`
-  is abelian;
+* restriction to `H⁺` embeds `Gal(M / K)` into the commutative group `Gal(H⁺ / K⁺)`, so `M / K` is
+  abelian;
 * `K` and `H⁺` are linearly disjoint over `K⁺`, so `[M : K] = [H⁺ : K⁺] = h⁺`;
 * an inertia group of `M / K` restricts into an inertia group of `H⁺ / K⁺`, which is trivial, so
   `M / K` is unramified at every prime; it is unramified at the infinite places because `K` is
@@ -28,11 +28,11 @@ it is the compositum of `K` and `H⁺`, Galois over `K` by construction. Then:
 So `M` embeds in the Hilbert class field of `K`, of degree `h`, and `h⁺ = [M : K]` divides `h`.
 
 The first three steps hold for the compositum of any finite Galois extension `H / F` with any
-extension `K / F` meeting it in `F`, and are proved in that generality. The argument works for
-every CM extension `K / F`, a totally complex quadratic extension of a totally real field, with
-fields in `Type`, where Tau Ceti's class field theory is stated. A CM field in any universe is
-isomorphic to its image in `ℚ̄`, which lies in `Type`, and class numbers are invariant under
-isomorphism (Tau Ceti's `RingEquiv.classNumber_eq`).
+extension `K / F` meeting it in `F`, and are proved in that generality. The argument works for every
+CM extension `K / F`, a totally complex quadratic extension of a totally real field, with fields in
+`Type`, where Tau Ceti's class field theory is stated. A CM field in any universe is isomorphic to
+its image in `ℚ̄`, which lies in `Type`, and class numbers are invariant under isomorphism (Tau
+Ceti's `RingEquiv.classNumber_eq`).
 
 ## Main definitions
 
@@ -126,8 +126,8 @@ lemma finrank_eq_finrank_of_sup_eq_top_of_inf_eq_bot [FiniteDimensional F H] [Fi
 variable [NumberField F] [NumberField K] [NumberField H] [NumberField M] [IsGalois K M]
 
 /-- **Base change of unramified extensions.** If `H / F` is a Galois extension of number fields
-unramified at every prime, and the images of `H` and of `K` generate the Galois extension `M`
-of `K`, then `M / K` is unramified at every prime: an inertia group of `M / K` restricts into an
+unramified at every prime, and the images of `H` and of `K` generate the Galois extension `M` of
+`K`, then `M / K` is unramified at every prime: an inertia group of `M / K` restricts into an
 inertia group of `H / F`, which is trivial, and the restriction is injective. -/
 lemma isUnramifiedAt_of_sup_eq_top
     (hsup : (toAlgHom F H M).fieldRange ⊔ (toAlgHom F K M).fieldRange = ⊤)
@@ -216,9 +216,9 @@ lemma classNumber_dvd_of_isQuadraticExtension (F K : Type) [Field F] [NumberFiel
 
 variable (K : Type*) [Field K] [NumberField K] [IsCMField K]
 
-/-- **The class number of the maximal real subfield divides the class number**
-(LMFDB `nf.relative_class_number`): for a CM field `K` with maximal totally real subfield `K⁺`,
-`h(K⁺)` divides `h(K)`, so the relative class number `h(K) / h(K⁺)` is an integer. -/
+/-- **The class number of the maximal real subfield divides the class number** (LMFDB
+`nf.relative_class_number`): for a CM field `K` with maximal totally real subfield `K⁺`, `h(K⁺)`
+divides `h(K)`, so the relative class number `h(K) / h(K⁺)` is an integer. -/
 lemma classNumber_maximalRealSubfield_dvd :
     classNumber (maximalRealSubfield K) ∣ classNumber K := by
   -- pass to the image `L` of `K` in `ℚ̄`, a field in `Type`, and to its maximal real subfield
@@ -239,9 +239,9 @@ lemma classNumber_maximalRealSubfield_dvd :
     e.toRingEquiv.classNumber_eq]
   exact classNumber_dvd_of_isQuadraticExtension (maximalRealSubfield L) L
 
-/-- The **relative class number** `h(K) / h(K⁺)` of a CM field `K`
-(LMFDB `nf.relative_class_number`): the class number of `K` divided by that of its maximal real
-subfield, an exact quotient by `LeanBridge.classNumber_maximalRealSubfield_dvd`. -/
+/-- The **relative class number** `h(K) / h(K⁺)` of a CM field `K` (LMFDB
+`nf.relative_class_number`): the class number of `K` divided by that of its maximal real subfield,
+an exact quotient by `LeanBridge.classNumber_maximalRealSubfield_dvd`. -/
 noncomputable def relativeClassNumber : ℕ :=
   classNumber K / classNumber (maximalRealSubfield K)
 

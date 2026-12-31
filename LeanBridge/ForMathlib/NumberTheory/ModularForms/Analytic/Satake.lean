@@ -24,36 +24,35 @@ lie on the unit circle, and `a_p = 2 p^{(k-1)/2} cos θ_p` when `χ(p) = 1`.
 * `HeckeRing.GL2.Newform.normalizedSatakeParameters` (LMFDB `cmf.satake_parameters`).
 * `HeckeRing.GL2.Newform.satakeAngles` (LMFDB `cmf.satake_angles`).
 * `HeckeRing.GL2.Newform.RamanujanBoundAt`: the Ramanujan bound `|a_p| ≤ 2 p^{(k-1)/2}` at `p`.
-* `HeckeRing.GL2.Newform.RamanujanDeligne`: Deligne's theorem, the Ramanujan bound for every
-  newform at every prime not dividing its level, which is not proved here.
+* `HeckeRing.GL2.Newform.RamanujanDeligne`: Deligne's theorem, the Ramanujan bound for every newform
+  at every prime not dividing its level, which is not proved here.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.normalizedSatakeParameters_eq_pair_iff`: `{α, β}` are the Satake
-  parameters exactly when `α + β = a_p p^{-(k-1)/2}` and `α β = χ(p)`.
-* `HeckeRing.GL2.Newform.prod_map_one_sub_mul_normalizedSatakeParameters`: they are the
-  reciprocal roots of `L_p(p^{-(k-1)/2} t)`.
+* `HeckeRing.GL2.Newform.normalizedSatakeParameters_eq_pair_iff`: `{α, β}` are the Satake parameters
+  exactly when `α + β = a_p p^{-(k-1)/2}` and `α β = χ(p)`.
+* `HeckeRing.GL2.Newform.prod_map_one_sub_mul_normalizedSatakeParameters`: they are the reciprocal
+  roots of `L_p(p^{-(k-1)/2} t)`.
 * `HeckeRing.GL2.Newform.normalizedSatakeParameters_eq_map_div`: they are Tau Ceti's Satake
   parameters divided by `p^{(k-1)/2}`.
-* `HeckeRing.GL2.Newform.normalizedSatakeParameters_eq_pair_inv_mul`: at a good prime they are
-  `α_p` and `α_p⁻¹ χ(p)`.
+* `HeckeRing.GL2.Newform.normalizedSatakeParameters_eq_pair_inv_mul`: at a good prime they are `α_p`
+  and `α_p⁻¹ χ(p)`.
 * `HeckeRing.GL2.Newform.satakeAngles_eq_map_arg_satakeParameters`: the Satake angles are also the
   arguments of Tau Ceti's Satake parameters.
 * `HeckeRing.GL2.Newform.normalizedSatakeParameters_eq_map_exp_satakeAngles`: when the Satake
   parameters lie on the unit circle, they are the `e^{i θ_p}`.
-* `HeckeRing.GL2.Newform.satakeAngles_eq_pair_satakeAngle`: at a prime with `χ(p) = 1` and under
-  the Ramanujan–Deligne bound, the Satake angles are `±θ_p`, for Tau Ceti's Satake angle
-  `θ_p ∈ [0, π)`.
+* `HeckeRing.GL2.Newform.satakeAngles_eq_pair_satakeAngle`: at a prime with `χ(p) = 1` and under the
+  Ramanujan–Deligne bound, the Satake angles are `±θ_p`, for Tau Ceti's Satake angle `θ_p ∈ [0, π)`.
 * `HeckeRing.GL2.Newform.RamanujanBoundAt.norm_eq_one_of_mem_normalizedSatakeParameters` and
-  `HeckeRing.GL2.Newform.RamanujanBoundAt.norm_eq_rpow_of_mem_satakeParameters`: under the
-  Ramanujan bound at a prime `p ∤ N`, the Satake parameters lie on the unit circle, that is, Tau
-  Ceti's have absolute value `p^{(k-1)/2}`.
+  `HeckeRing.GL2.Newform.RamanujanBoundAt.norm_eq_rpow_of_mem_satakeParameters`: under the Ramanujan
+  bound at a prime `p ∤ N`, the Satake parameters lie on the unit circle, that is, Tau Ceti's have
+  absolute value `p^{(k-1)/2}`.
 * `HeckeRing.GL2.Newform.RamanujanBoundAt.qExpansion_coeff_eq_two_mul_rpow_mul_cos`: under the
   Ramanujan bound at a prime with `χ(p) = 1`, `a_p = 2 p^{(k-1)/2} cos θ_p` for both Satake angles
   `θ_p`.
 * `HeckeRing.GL2.Newform.RamanujanDeligne.qExpansion_coeff_eq_two_mul_rpow_mul_cos_satakeAngle`:
-  given Deligne's theorem, `a_p = 2 p^{(k-1)/2} cos θ_p` at a prime `p ∤ N` where `a_p` is real,
-  for Tau Ceti's Satake angle `θ_p ∈ [0, π]`.
+  given Deligne's theorem, `a_p = 2 p^{(k-1)/2} cos θ_p` at a prime `p ∤ N` where `a_p` is real, for
+  Tau Ceti's Satake angle `θ_p ∈ [0, π]`.
 -/
 
 open Polynomial UpperHalfPlane
@@ -88,16 +87,16 @@ character `χ` is extended by zero to the integers not coprime to the level
 (`prod_map_one_sub_mul_normalizedSatakeParameters`).
 
 They are Tau Ceti's Satake parameters `satakeParameters`, which are taken in the arithmetic
-normalisation, divided by `p^{(k-1)/2}` (`normalizedSatakeParameters_eq_map_div`). The definition
-is stated for every natural number `p`, but the LMFDB defines the Satake parameters only at the
-good primes `p ∤ N`, where they are `α_p` and `α_p⁻¹ χ(p)`
+normalisation, divided by `p^{(k-1)/2}` (`normalizedSatakeParameters_eq_map_div`). The definition is
+stated for every natural number `p`, but the LMFDB defines the Satake parameters only at the good
+primes `p ∤ N`, where they are `α_p` and `α_p⁻¹ χ(p)`
 (`normalizedSatakeParameters_eq_pair_inv_mul`). -/
 noncomputable def normalizedSatakeParameters : Multiset ℂ :=
   (X ^ 2 - C ((qExpansion 1 f.toCuspForm).coeff p / ((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ)) * X + C
     (f.dirichletLift p)).roots
 
-/-- **The Satake parameters are characterised by their sum and product**: `{α, β}` are the
-Satake parameters of `f` at `p` exactly when `α + β = a_p p^{-(k-1)/2}` and `α β = χ(p)`. -/
+/-- **The Satake parameters are characterised by their sum and product**: `{α, β}` are the Satake
+parameters of `f` at `p` exactly when `α + β = a_p p^{-(k-1)/2}` and `α β = χ(p)`. -/
 lemma normalizedSatakeParameters_eq_pair_iff : f.normalizedSatakeParameters p = {α, β} ↔ α + β =
     (qExpansion 1 f.toCuspForm).coeff p / ((p : ℝ) ^ (((k : ℝ) - 1) / 2) : ℝ) ∧ α * β =
     f.dirichletLift p := by
@@ -155,8 +154,8 @@ lemma normalizedSatakeParameters_eq_map_div (hp : p ≠ 0) : f.normalizedSatakeP
     mul_div_cancel_right₀ _ (mul_ne_zero (ofReal_rpow_ne_zero p hp) (ofReal_rpow_ne_zero p hp))]
   exact ⟨rfl, rfl⟩
 
-/-- **The Satake parameters at a good prime are `α_p` and `α_p⁻¹ χ(p)`**, for either of them
-`α_p`: the factorisation `L_p(t) = (1 - α_p p^{(k-1)/2} t) (1 - α_p⁻¹ χ(p) p^{(k-1)/2} t)`. -/
+/-- **The Satake parameters at a good prime are `α_p` and `α_p⁻¹ χ(p)`**, for either of them `α_p`:
+the factorisation `L_p(t) = (1 - α_p p^{(k-1)/2} t) (1 - α_p⁻¹ χ(p) p^{(k-1)/2} t)`. -/
 lemma normalizedSatakeParameters_eq_pair_inv_mul (hpN : p.Coprime N)
     (hα : α ∈ f.normalizedSatakeParameters p) :
     f.normalizedSatakeParameters p = {α, α⁻¹ * f.dirichletLift p} := by
@@ -176,8 +175,8 @@ lemma normalizedSatakeParameters_eq_pair_inv_mul (hpN : p.Coprime N)
 `θ_p = arg α_p` of its Satake parameters `normalizedSatakeParameters`, a multiset of two real
 numbers. The newform `f` is complex-valued, so it is one complex embedding of the LMFDB's newform.
 The LMFDB writes the range of the angles as `[-π, π]`; Mathlib's `Complex.arg` takes values in
-`(-π, π]`. When the Satake parameters lie on the unit circle, as they do at the good primes by
-the Ramanujan–Deligne bound, they are the `e^{i θ_p}`
+`(-π, π]`. When the Satake parameters lie on the unit circle, as they do at the good primes by the
+Ramanujan–Deligne bound, they are the `e^{i θ_p}`
 (`normalizedSatakeParameters_eq_map_exp_satakeAngles`). -/
 noncomputable def satakeAngles : Multiset ℝ :=
   (f.normalizedSatakeParameters p).map Complex.arg
@@ -198,9 +197,9 @@ lemma satakeAngles_eq_map_arg_satakeParameters (hp : p ≠ 0) :
   refine Multiset.map_congr rfl fun α _ ↦ ?_
   rw [Function.comp_apply, div_eq_mul_inv, ← Complex.ofReal_inv, α.arg_mul_ofReal (by positivity)]
 
-/-- **The Satake parameters on the unit circle are the `e^{i θ_p}`**: when they have absolute
-value `1`, as the Ramanujan–Deligne bound gives at the good primes, the Satake parameters are
-determined by the Satake angles. -/
+/-- **The Satake parameters on the unit circle are the `e^{i θ_p}`**: when they have absolute value
+`1`, as the Ramanujan–Deligne bound gives at the good primes, the Satake parameters are determined
+by the Satake angles. -/
 lemma normalizedSatakeParameters_eq_map_exp_satakeAngles
     (h : ∀ α ∈ f.normalizedSatakeParameters p, ‖α‖ = 1) : f.normalizedSatakeParameters p =
     (f.satakeAngles p).map fun θ : ℝ ↦ Complex.exp (θ * Complex.I) := by
@@ -237,8 +236,8 @@ lemma satakeAngles_eq_pair_satakeAngle (hpp : p.Prime) (hχ : f.dirichletLift p 
 
 /-- The **Ramanujan bound** for a newform `f` at `p`: `|a_p| ≤ 2 p^{(k-1)/2}`, where `a_p` is the
 `p`-th Fourier coefficient of `f`. At the primes `p ∤ N` it is Deligne's theorem
-(`RamanujanDeligne`), which is not proved here. It is the hypothesis `hR` of Tau Ceti's Satake
-angle `satakeAngle`. -/
+(`RamanujanDeligne`), which is not proved here. It is the hypothesis `hR` of Tau Ceti's Satake angle
+`satakeAngle`. -/
 def RamanujanBoundAt : Prop :=
   ‖(qExpansion 1 f.toCuspForm).coeff p‖ ≤ 2 * (p : ℝ) ^ (((k : ℝ) - 1) / 2)
 

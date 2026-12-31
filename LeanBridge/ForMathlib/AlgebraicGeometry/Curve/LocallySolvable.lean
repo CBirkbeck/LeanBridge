@@ -17,8 +17,8 @@ places those of `NumberField.InfinitePlace`, with completion `NumberField.Infini
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.PointOver` (LMFDB `g2c.all_rational_points`): the `L`-points of a
-  scheme over `K`, the rational points for `L = K`.
+* `AlgebraicGeometry.Scheme.PointOver` (LMFDB `g2c.all_rational_points`): the `L`-points of a scheme
+  over `K`, the rational points for `L = K`.
 * `AlgebraicGeometry.Scheme.PointOver.map`: the map `X(L) → X(L')` induced by a `K`-algebra
   homomorphism `L → L'`.
 * `AlgebraicGeometry.Scheme.IsLocallySolvable` (LMFDB `g2c.locally_solvable`): locally solvable
@@ -62,9 +62,9 @@ variable [NumberField K]
 
 variable (K X) in
 /-- A scheme `X` over a number field `K`, typically a curve, is **locally solvable** (LMFDB
-`g2c.locally_solvable`) if it has a point over every completion of `K`: over the completion
-`K_v` at every finite place `v`, a height one prime of `𝓞 K` (`ℚ_p` for `K = ℚ`), and over the
-completion at every infinite place (`ℝ` for `K = ℚ`). -/
+`g2c.locally_solvable`) if it has a point over every completion of `K`: over the completion `K_v` at
+every finite place `v`, a height one prime of `𝓞 K` (`ℚ_p` for `K = ℚ`), and over the completion at
+every infinite place (`ℝ` for `K = ℚ`). -/
 def IsLocallySolvable : Prop :=
   (∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), X.HasPointIn K (v.adicCompletion K)) ∧
     ∀ w : InfinitePlace K, X.HasPointIn K w.Completion

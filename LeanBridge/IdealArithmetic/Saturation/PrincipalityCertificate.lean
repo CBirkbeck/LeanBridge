@@ -60,9 +60,8 @@ lemma is_primitive_root_finite_field {F : Type*} [Field F] [Fintype F] {n : ℕ}
 
 end PowCert
 
-/-- Given an ideal `I` of norm a prime integer `q`, this is the 'discrete logarithm' map that
-sends `x` in `O` to `n % p` in `ZMod p`, where `ζ ^ n = x mod I` and `ζ` is a generator of
-`(ZMod q)ˣ`. -/
+/-- Given an ideal `I` of norm a prime integer `q`, this is the 'discrete logarithm' map that sends
+`x` in `O` to `n % p` in `ZMod p`, where `ζ ^ n = x mod I` and `ζ` is a generator of `(ZMod q)ˣ`. -/
 noncomputable def LogFiniteZMod {O : Type*} [CommRing O] {q : ℕ}
   [hq : Fact $ Nat.Prime q] {I : Ideal O} (hcard : Nat.card (O ⧸ I) = q)
   {ζ : ℕ} (hr : IsPrimitiveRoot (ζ : ZMod q) (q - 1)) (p : ℕ) : O → ZMod p := by
@@ -295,9 +294,8 @@ end
 -- Note: we allow the inclusion of more than r prime ideals, so these can be reused
 -- when we want to certify the class group.
 
-/-- For the case where `p` does not divide torsion order.
-  Certify that a system of units is `p`-maximal. Every unit can be written as a product of these
-  units and a `p`-power. -/
+/-- For the case where `p` does not divide torsion order. Certify that a system of units is
+  `p`-maximal. Every unit can be written as a product of these units and a `p`-power. -/
 structure pMaximalUnitsCertificateNDvdT (O : Type*)  [CommRing O]
     (p : ℕ)  where
   hp : Nat.Prime p
@@ -375,9 +373,8 @@ lemma units_of_pMaximalUnitsCertificateNDvdT {O : Type*} [CommRing O]
   simp
   exact C.huc
 
-/-- For the case where `p` divide torsion order.
-  Certify that a system of units is `p`-maximal. Every unit can be written as a product of these
-  units and a `p`-power.-/
+/-- For the case where `p` divide torsion order. Certify that a system of units is `p`-maximal.
+  Every unit can be written as a product of these units and a `p`-power.-/
 structure pMaximalUnitsCertificateDvdT (O : Type*) [CommRing O] (p : ℕ) where
   hp : Nat.Prime p
   /-- Rank of the unit group-/
@@ -547,9 +544,8 @@ lemma units_of_pMaximalUnitsCertificateDvdT {O : Type*} [CommRing O]
     simp only [Fintype.card_fin, Matrix.rank_one]
   · simp [C.huc]
 
-/-- In the case where `p` does not divide the torsion order.
-  Certify that a tuple of ideals is `p`-saturated in the class group. This extends
-  a certificate for a `p`-maximal system of units. -/
+/-- In the case where `p` does not divide the torsion order. Certify that a tuple of ideals is
+  `p`-saturated in the class group. This extends a certificate for a `p`-maximal system of units. -/
 structure pSaturatedClassGroupCertificateNDvdT {O : Type*} [CommRing O] (p : ℕ) {c : ℕ}
     (J : Fin c → Ideal O) (n : Fin c → ℕ) extends pMaximalUnitsCertificateNDvdT O p where
   a : Fin c → O
@@ -622,9 +618,8 @@ lemma pSaturated_of_CertificateNDvdT {O : Type*} [CommRing O]
       rw [C.hN]
       simp only [Fintype.card_fin, Matrix.rank_one, C.hc]
 
-/-- In the case where `p` divides the torsion order.
-  Certify that a tuple of ideals is `p`-saturated in the class group. This extends
-  a certificate for a `p`-maximal system of units. -/
+/-- In the case where `p` divides the torsion order. Certify that a tuple of ideals is `p`-saturated
+  in the class group. This extends a certificate for a `p`-maximal system of units. -/
 structure pSaturatedClassGroupCertificateDvdT {O : Type*} [CommRing O] (p : ℕ) {c : ℕ}
     (J : Fin c → Ideal O) (n : Fin c → ℕ) extends pMaximalUnitsCertificateDvdT O p where
   a : Fin c → O
@@ -724,8 +719,8 @@ lemma pSaturated_of_CertificateDvdT {O : Type*} [CommRing O]
 -- Note that proofs of `I^n = ⟨a⟩` are already included in the certificates for `p`
 -- (but `n` might be `1`, so no `p`-certificate).
 
-/-- An isomorphism between the class group and an explicit finite group from
-  certificates of `p`-saturation at every prime.  -/
+/-- An isomorphism between the class group and an explicit finite group from certificates of
+  `p`-saturation at every prime. -/
 noncomputable def ClassGroup_equiv_of_pSaturatedCertificate  {O : Type*} [CommRing O]
     [IsDedekindDomain O] [Module.Finite ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))]
     [Module.Free ℤ (Additive (Oˣ ⧸ (CommGroup.torsion Oˣ)))] [IsCyclic (CommGroup.torsion Oˣ)]

@@ -15,9 +15,9 @@ area `X Y / 2` of a right triangle with rational legs `X`, `Y` and rational hypo
 congruent. Since `n` is congruent if and only if `n t²` is, for every rational `t ≠ 0`, and every
 positive rational is `n₀ t²` for a squarefree positive integer `n₀`, it suffices to decide it for
 squarefree positive integers. A positive rational `n` is congruent if and only if there is a
-rational number `a` such that `a`, `a - n` and `a + n` are all squares of rational numbers: given
-a triangle, `a = (Z / 2)²` and `a ± n = ((X ± Y) / 2)²`; conversely, given `a = A²`, `a + n = B²`
-and `a - n = C²`, the triangle is `(X, Y, Z) = (B + C, B - C, 2 A)`. The knowl states
+rational number `a` such that `a`, `a - n` and `a + n` are all squares of rational numbers: given a
+triangle, `a = (Z / 2)²` and `a ± n = ((X ± Y) / 2)²`; conversely, given `a = A²`, `a + n = B²` and
+`a - n = C²`, the triangle is `(X, Y, Z) = (B + C, B - C, 2 A)`. The knowl states
 `(X, Y, Z) = (2 A, B + C, B - C)`, which puts the hypotenuse first: for `n = 6` and `a = 25 / 4` it
 gives `(5, 4, 3)`, and `5² + 4² ≠ 3²`.
 
@@ -64,16 +64,15 @@ lemma IsCongruentNumber.mul_sq (h : n.IsCongruentNumber) (ht : t ≠ 0) :
   · rw [← sq_abs t]
     ring1
 
-/-- **Congruence is a property of square classes**: for `t ≠ 0`, `n t²` is a congruent number if
-and only if `n` is. -/
+/-- **Congruence is a property of square classes**: for `t ≠ 0`, `n t²` is a congruent number if and
+only if `n` is. -/
 lemma isCongruentNumber_mul_sq_iff (ht : t ≠ 0) :
     (n * t ^ 2).IsCongruentNumber ↔ n.IsCongruentNumber :=
   ⟨fun h ↦ by simpa [ht] using h.mul_sq (inv_ne_zero ht), (·.mul_sq ht)⟩
 
 /-- **Every positive rational is a squarefree positive integer times a square**: `n = n₀ t²` with
-`n₀` a squarefree positive integer and `t ≠ 0` rational. By
-`Rat.isCongruentNumber_mul_sq_iff`, the congruent number problem therefore reduces to squarefree
-positive integers. -/
+`n₀` a squarefree positive integer and `t ≠ 0` rational. By `Rat.isCongruentNumber_mul_sq_iff`, the
+congruent number problem therefore reduces to squarefree positive integers. -/
 lemma exists_squarefree_mul_sq (hn : 0 < n) :
     ∃ n₀ : ℕ, Squarefree n₀ ∧ ∃ t : ℚ, t ≠ 0 ∧ n = n₀ * t ^ 2 := by
   rcases exists_sq_mul_squarefree (n.num.natAbs * n.den) with ⟨b, a, hab, ha⟩

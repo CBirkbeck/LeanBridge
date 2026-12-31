@@ -14,9 +14,9 @@ A homeomorphism of a compact connected oriented surface preserves the orientatio
 acts as the identity on `H₂(X; ℤ) ≅ ℤ`, which it does by `±1`: we take this as the definition, with
 Mathlib's singular homology. The automorphisms of `X` are homeomorphisms, and the definition only
 uses this: the actions are homomorphisms `G → Homeo(X)` from a group to the homeomorphisms of a
-topological space; for a group of automorphisms of a Riemann surface they are injective and land
-in the biholomorphisms. The equivalent description by surjections `Γ → G` from a Fuchsian group is
-not formalised.
+topological space; for a group of automorphisms of a Riemann surface they are injective and land in
+the biholomorphisms. The equivalent description by surjections `Γ → G` from a Fuchsian group is not
+formalised.
 
 ## Main definitions
 
@@ -45,10 +45,10 @@ def IsOrientationPreserving (h : X ≃ₜ X) : Prop :=
 lemma isOrientationPreserving_refl : (Homeomorph.refl X).IsOrientationPreserving :=
   ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).map_id (TopCat.of X)
 
-/-- Two actions `φ₁, φ₂ : G → Homeo(X)` of a group `G` on a space `X`, such as two embeddings of
-`G` in the automorphism group of a compact Riemann surface, are **topologically equivalent** (LMFDB
-`curve.highergenus.aut.topological_equivalence`) if `φ₂(g) = h φ₁(ω(g)) h⁻¹` for all `g ∈ G`, for
-an automorphism `ω` of `G` and an orientation preserving homeomorphism `h : X → X`. -/
+/-- Two actions `φ₁, φ₂ : G → Homeo(X)` of a group `G` on a space `X`, such as two embeddings of `G`
+in the automorphism group of a compact Riemann surface, are **topologically equivalent** (LMFDB
+`curve.highergenus.aut.topological_equivalence`) if `φ₂(g) = h φ₁(ω(g)) h⁻¹` for all `g ∈ G`, for an
+automorphism `ω` of `G` and an orientation preserving homeomorphism `h : X → X`. -/
 def TopologicallyEquivalent (φ₁ φ₂ : G →* (X ≃ₜ X)) : Prop :=
   ∃ (ω : MulAut G) (h : X ≃ₜ X), h.IsOrientationPreserving ∧
     ∀ g, φ₂ g = (h.symm.trans (φ₁ (ω g))).trans h

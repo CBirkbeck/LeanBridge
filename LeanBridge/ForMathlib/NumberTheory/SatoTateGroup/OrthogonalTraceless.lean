@@ -416,8 +416,8 @@ lemma isotypicMatrix_mulVec_youngOp_mem_youngTraceless (hw : Even w) {t : ℂ}
 
 variable {χ} {t : (Fin m → Fin d) → ℂ}
 
-/-- **An irreducible character of `O(d)` occurs in Weyl's construction for at most one
-partition.** -/
+/-- **An irreducible character of `O(d)` occurs in Weyl's construction for at most one partition.**
+-/
 lemma ofPartition_eq_of_traceless (hw : Even w) {t' : (Fin m' → Fin d) → ℂ}
     (ht : t ∈ traceless (Fin m) (Fin d)) (ht' : t' ∈ traceless (Fin m') (Fin d))
     (hx : isotypicMatrix χ *ᵥ youngOp d μ t ≠ 0) (hy : isotypicMatrix χ *ᵥ youngOp d ν t' ≠ 0) :

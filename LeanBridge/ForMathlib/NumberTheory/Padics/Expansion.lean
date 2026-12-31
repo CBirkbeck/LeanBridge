@@ -171,8 +171,8 @@ lemma sum_mul_pow_eq_appr {a : ℕ → ℕ} (ha : ∀ n, a n < p)
     rwa [sub_sub_sub_cancel_left] at hsub
   exact (Nat.modEq_iff_dvd.2 hdvd).eq_of_lt_of_lt (sum_mul_pow_lt ha N) (x.appr_lt N)
 
-/-- **The `p`-adic expansion of a `p`-adic integer** (LMFDB `lf.qp`): `x = ∑_{n ≥ 0} a_n p ^ n`
-with digits `a_n ∈ {0, …, p - 1}` exactly when `a` is the sequence of digits of `x`. -/
+/-- **The `p`-adic expansion of a `p`-adic integer** (LMFDB `lf.qp`): `x = ∑_{n ≥ 0} a_n p ^ n` with
+digits `a_n ∈ {0, …, p - 1}` exactly when `a` is the sequence of digits of `x`. -/
 lemma hasSum_iff_eq_digit {a : ℕ → ℕ} (ha : ∀ n, a n < p) :
     HasSum (fun n ↦ (a n : ℤ_[p]) * p ^ n) x ↔ a = x.digit := by
   refine ⟨fun h ↦ funext fun n ↦ ?_, fun h ↦ h ▸ x.hasSum_digit⟩
@@ -187,9 +187,9 @@ lemma appr_one_ne_zero (hx : ‖x‖ = 1) : x.appr 1 ≠ 0 := by
   rw [h, Nat.cast_zero, sub_zero, hx, pow_one] at hle
   exact (inv_natCast_lt_one p).not_ge hle
 
-/-- **Truncations of a square root** (LMFDB `lf.qp`): a `p`-adic integer `x` satisfies
-`x ^ 2 = c` for an integer `c` exactly when, for every `n`, the truncation
-`x.appr n = ∑_{k < n} d_k p ^ k` of its expansion squares to `c` modulo `p ^ n`. -/
+/-- **Truncations of a square root** (LMFDB `lf.qp`): a `p`-adic integer `x` satisfies `x ^ 2 = c`
+for an integer `c` exactly when, for every `n`, the truncation `x.appr n = ∑_{k < n} d_k p ^ k` of
+its expansion squares to `c` modulo `p ^ n`. -/
 lemma sq_eq_intCast_iff (c : ℤ) : x ^ 2 = c ↔ ∀ n, (p : ℤ) ^ n ∣ (x.appr n : ℤ) ^ 2 - c := by
   have hmem (n : ℕ) : (x.appr n : ℤ_[p]) - x ∈ Ideal.span {(p : ℤ_[p]) ^ n} := by
     rw [← neg_sub]
@@ -282,17 +282,17 @@ lemma appr_sqrtTwo {k : ℕ} (hk : k ≤ 6) : sqrtTwo.appr k = 38181 % 7 ^ k := 
   rw [← appr_sqrtTwo_six, ← Nat.mod_eq_of_lt (sqrtTwo.appr_lt k)]
   exact (Nat.modEq_iff_dvd' (sqrtTwo.appr_mono hk)).2 (sqrtTwo.dvd_appr_sub_appr k 6 hk)
 
-/-- **The `7`-adic expansion of the square root of `2`** (LMFDB `lf.qp`): the digits of
-`sqrtTwo` begin `3, 1, 2, 6, 1, 2`, that is
-`sqrtTwo = 3 + 7 + 2 · 7 ^ 2 + 6 · 7 ^ 3 + 7 ^ 4 + 2 · 7 ^ 5 + ⋯`. -/
+/-- **The `7`-adic expansion of the square root of `2`** (LMFDB `lf.qp`): the digits of `sqrtTwo`
+begin `3, 1, 2, 6, 1, 2`, that is `sqrtTwo = 3 + 7 + 2 · 7 ^ 2 + 6 · 7 ^ 3 + 7 ^ 4 + 2 · 7 ^ 5 + ⋯`.
+-/
 lemma map_digit_sqrtTwo : (List.range 6).map sqrtTwo.digit = [3, 1, 2, 6, 1, 2] := by
   have h (k : ℕ) (hk : k < 6) : sqrtTwo.digit k = 38181 % 7 ^ (k + 1) / 7 ^ k := by
     rw [digit, appr_sqrtTwo hk]
   simp [List.range_succ, h]
 
 /-- **Truncations of the expansion of the square root of `2`** (LMFDB `lf.qp`): truncating the
-expansion of `sqrtTwo` after `n` terms and squaring gives a number congruent to `2` modulo
-`7 ^ n`. By `PadicInt.sq_eq_intCast_iff`, this property of all truncations is equivalent to
+expansion of `sqrtTwo` after `n` terms and squaring gives a number congruent to `2` modulo `7 ^ n`.
+By `PadicInt.sq_eq_intCast_iff`, this property of all truncations is equivalent to
 `sqrtTwo ^ 2 = 2`. -/
 lemma dvd_sq_sum_digit_sqrtTwo_sub_two (n : ℕ) :
     (7 : ℤ) ^ n ∣ ((∑ k ∈ range n, sqrtTwo.digit k * 7 ^ k : ℕ) : ℤ) ^ 2 - 2 := by
@@ -320,8 +320,8 @@ noncomputable def digit (k : ℕ) : ℕ :=
 
 /-- **The `p`-adic expansion** (LMFDB `lf.qp`): a nonzero `x ∈ ℚ_p` is the sum of the convergent
 series `∑_{k ≥ 0} a_k p ^ (n₀ + k)` with digits `a_k ∈ {0, …, p - 1}`, `|x|_p = p ^ (-n₀)` and
-`a_0 ≠ 0` exactly for `n₀ = v_p(x)` and `a = x.digit`. So the expansion
-`x = ∑_{n ≥ n₀} a_n p ^ n` exists and is unique. -/
+`a_0 ≠ 0` exactly for `n₀ = v_p(x)` and `a = x.digit`. So the expansion `x = ∑_{n ≥ n₀} a_n p ^ n`
+exists and is unique. -/
 lemma expansion_iff (hx : x ≠ 0) {n₀ : ℤ} {a : ℕ → ℕ} : (n₀, a) = (x.valuation, x.digit) ↔
     (∀ k, a k < p) ∧ a 0 ≠ 0 ∧ ‖x‖ = (p : ℝ) ^ (-n₀) ∧
     HasSum (fun k ↦ (a k : ℚ_[p]) * (p : ℚ_[p]) ^ (n₀ + k)) x := by

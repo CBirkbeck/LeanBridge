@@ -7,10 +7,10 @@ Lattices `L` and `M` are similar (LMFDB `lattice.similarity`) if `L` is isometri
 constant `α ≠ 0`. Scaling the vectors of `M` by `α` multiplies its bilinear form by `α²`, so for
 integral lattices, whose forms are rational, `L` and `M` are similar exactly when there is a
 rational linear equivalence of the ambient spaces carrying `L` onto `M` and multiplying the form by
-a positive rational constant `c`, namely `c = α⁻²`. This is the definition used here; it makes
-sense in rational spaces, where `αM` need not. Similarity is an equivalence relation. The
-preservation of well-roundedness, eutaxy, perfection and density, and the uniqueness of a
-primitive integral lattice in a similarity class, are not formalised.
+a positive rational constant `c`, namely `c = α⁻²`. This is the definition used here; it makes sense
+in rational spaces, where `αM` need not. Similarity is an equivalence relation. The preservation of
+well-roundedness, eutaxy, perfection and density, and the uniqueness of a primitive integral lattice
+in a similarity class, are not formalised.
 
 ## Main definitions
 
@@ -19,8 +19,8 @@ primitive integral lattice in a similarity class, are not formalised.
 ## Main results
 
 * `TauCeti.IntegralLattice.Isometry.isSimilar`: isometric lattices are similar.
-* `TauCeti.IntegralLattice.IsSimilar.symm` and `TauCeti.IntegralLattice.IsSimilar.trans`:
-  similarity is symmetric and transitive.
+* `TauCeti.IntegralLattice.IsSimilar.symm` and `TauCeti.IntegralLattice.IsSimilar.trans`: similarity
+  is symmetric and transitive.
 -/
 
 namespace TauCeti.IntegralLattice

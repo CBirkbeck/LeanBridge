@@ -46,10 +46,10 @@ def Parameters.gammaSupport : Finset ℕ :=
   (P.A.toList ++ P.B.toList).toFinset.biUnion Nat.divisors
 
 /-- The **gamma vector** `γ` of defining parameters `(A, B)` (LMFDB `hgm.defining_parameters`): the
-list of nonzero integers in ascending order in which `n > 0` occurs `e(n)` times when `e(n) > 0`
-and `-n` occurs `-e(n)` times when `e(n) < 0`, where `e(n)` is the exponent of `x^n - 1` in
-`Φ_A / Φ_B`; it is characterised by `∏_{g ∈ γ, g > 0} (x^g - 1) / ∏_{g ∈ γ, g < 0} (x^{-g} - 1) =
-Φ_A / Φ_B` (`Hypergeometric.Parameters.algebraMap_div_eq_prod_gammaExponent`). -/
+list of nonzero integers in ascending order in which `n > 0` occurs `e(n)` times when `e(n) > 0` and
+`-n` occurs `-e(n)` times when `e(n) < 0`, where `e(n)` is the exponent of `x^n - 1` in `Φ_A / Φ_B`;
+it is characterised by `∏_{g ∈ γ, g > 0} (x^g - 1) / ∏_{g ∈ γ, g < 0} (x^{-g} - 1) = Φ_A / Φ_B`
+(`Hypergeometric.Parameters.algebraMap_div_eq_prod_gammaExponent`). -/
 def Parameters.gammaVector : List ℤ :=
   (P.gammaSupport.val.bind fun n ↦
     .replicate (P.gammaExponent n).natAbs ((P.gammaExponent n).sign * n)).sort (· ≤ ·)

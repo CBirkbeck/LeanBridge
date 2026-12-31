@@ -11,27 +11,27 @@ For a bilinear form `C` over `ℤ_2` on a finite free module `K` of rank `n` and
 Gauss sum `Σ_(x ∈ K / 2 ^ k K) exp(2 π i C(x, x) / 2 ^ k)` is an isometry invariant that is
 multiplicative over orthogonal direct sums, and the Gauss sum of level `a + b` of `2 ^ b C` is
 `2 ^ (b n)` times the Gauss sum of level `a` of `C`. This file evaluates it for a unimodular
-symmetric form `f` with sign `ε = χ₈(det f)` and oddity `t` (the dyadic data of a Jordan
-constituent in the Conway genus symbol, LMFDB `lattice.conway_genus_symbol`): for every `k ≥ 2`
-it is `√2 ^ ((k + 1) n) ε ^ (k - 1) ζ₈ ^ t`, with `ζ₈ = exp(2 π i / 8)`. Equivalently, the Gauss
-sum `Σ_(x ∈ K / 2 ^ s K) exp(2 π i f(x, x) / 2 ^ (s + 1))` is `2 ^ (n s / 2) ε ^ s ζ₈ ^ t` for
-`s ≥ 1`; for `s = 1` this is the classical `Σ_(x mod 2) i ^ f(x) = 2 ^ (n / 2) ε ζ₈ ^ t`.
+symmetric form `f` with sign `ε = χ₈(det f)` and oddity `t` (the dyadic data of a Jordan constituent
+in the Conway genus symbol, LMFDB `lattice.conway_genus_symbol`): for every `k ≥ 2` it is
+`√2 ^ ((k + 1) n) ε ^ (k - 1) ζ₈ ^ t`, with `ζ₈ = exp(2 π i / 8)`. Equivalently, the Gauss sum
+`Σ_(x ∈ K / 2 ^ s K) exp(2 π i f(x, x) / 2 ^ (s + 1))` is `2 ^ (n s / 2) ε ^ s ζ₈ ^ t` for `s ≥ 1`;
+for `s = 1` this is the classical `Σ_(x mod 2) i ^ f(x) = 2 ^ (n / 2) ε ζ₈ ^ t`.
 
 The evaluation modulo `4` and `8` is an induction on the rank along the rank-`1`/rank-`2` normal
 form of unimodular dyadic forms: a vector of odd norm spans an orthogonal summand, and an even form
-splits off a perfect binary summand (Tau Ceti's binary splitting step). The Gauss sum, the sign
-and the oddity are multiplicative, multiplicative and additive over such a splitting, and the
-Gauss sums of the summands `⟨u⟩` and `[2a, b; b, 2c]` are computed directly. The higher levels
-follow from the recursion `Σ_(k + 2) = 2 ^ n Σ_k`, `k ≥ 2`: averaging over the translations by
-`2 ^ k K`, only the vectors of `2 K` survive, on which the form is `4 f`.
+splits off a perfect binary summand (Tau Ceti's binary splitting step). The Gauss sum, the sign and
+the oddity are multiplicative, multiplicative and additive over such a splitting, and the Gauss sums
+of the summands `⟨u⟩` and `[2a, b; b, 2c]` are computed directly. The higher levels follow from the
+recursion `Σ_(k + 2) = 2 ^ n Σ_k`, `k ≥ 2`: averaging over the translations by `2 ^ k K`, only the
+vectors of `2 K` survive, on which the form is `4 f`.
 
 These sums are the local ingredient of the genus invariance of the Gauss oddities `Θ_m` of
 `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddity`, the hypothesis under which the
 canonical `2`-adic symbol and the label (LMFDB `lattice.genus_label`) are proved to be genus
-invariants there: the Gauss sums of the dyadic localization of a lattice are genus invariants,
-they factor over a Jordan splitting, and the Gauss sum of level `m + 1` of a Jordan constituent
-`2 ^ j f_j` is a positive real times `ε_j ^ (m - j) ζ₈ ^ t_j` for `j < m`, and a positive real
-for `j > m` and for `j = m` when `f_m` is even. The invariance itself is
+invariants there: the Gauss sums of the dyadic localization of a lattice are genus invariants, they
+factor over a Jordan splitting, and the Gauss sum of level `m + 1` of a Jordan constituent
+`2 ^ j f_j` is a positive real times `ε_j ^ (m - j) ζ₈ ^ t_j` for `j < m`, and a positive real for
+`j > m` and for `j = m` when `f_m` is even. The invariance itself is
 `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolGaussSum`.
 
 ## Main definitions
@@ -51,8 +51,8 @@ for `j > m` and for `j = m` when `f_m` is even. The invariance itself is
 * `LinearMap.BilinForm.dyadicGaussSum_eq_mul_of_isCompl`: it is multiplicative over orthogonal
   direct sums.
 * `LinearMap.BilinForm.dyadicGaussSum_two_pow_smul`: the scaling by a power of `2`.
-* `LinearMap.BilinForm.dyadicGaussSum_eq_of_forall_dvd`: the Gauss sum of level `k` of a form
-  whose norms are divisible by `2 ^ k`.
+* `LinearMap.BilinForm.dyadicGaussSum_eq_of_forall_dvd`: the Gauss sum of level `k` of a form whose
+  norms are divisible by `2 ^ k`.
 * `LinearMap.BilinForm.dyadicGaussSum_eq_prod_of_isInternal`: it is multiplicative over finite
   orthogonal internal direct sums.
 * `Matrix.quadGaussSum_blockDiagonal'`: the quadratic Gauss sum of a block diagonal matrix.
@@ -63,8 +63,8 @@ for `j > m` and for `j = m` when `f_m` is even. The invariance itself is
   `k ≥ 2` of a unimodular symmetric form.
 * `LinearMap.BilinForm.IsJordanSplitting.dyadicGaussSum_unitForm`: those of the unit forms of the
   constituents of a dyadic Jordan splitting, in terms of their ranks, signs and oddities.
-* `LinearMap.BilinForm.IsJordanSplitting.dyadicGaussSum_restrict`: the Gauss sum of a constituent
-  in terms of that of its unit form.
+* `LinearMap.BilinForm.IsJordanSplitting.dyadicGaussSum_restrict`: the Gauss sum of a constituent in
+  terms of that of its unit form.
 * `LinearMap.BilinForm.IsJordanSplitting.dyadicGaussSum_eq_prod`: the Gauss sum factors over a
   Jordan splitting.
 * `TauCeti.IntegralLattice.SameGenus.dyadicGaussSum_eq`: the dyadic Gauss sums of a lattice are
@@ -282,8 +282,8 @@ over `ℤ / N`. -/
 noncomputable def quadGaussSum : ℂ :=
   ∑ c : ι → ZMod N, ZMod.stdAddChar (c ⬝ᵥ A *ᵥ c)
 
-/-- **The quadratic Gauss sum is a congruence invariant**: `Pᵀ A P` and `A` have the same Gauss
-sum for an invertible `P`. -/
+/-- **The quadratic Gauss sum is a congruence invariant**: `Pᵀ A P` and `A` have the same Gauss sum
+for an invertible `P`. -/
 lemma quadGaussSum_transpose_mul_mul {P : Matrix ι κ (ZMod N)} {Q : Matrix κ ι (ZMod N)}
     (hPQ : P * Q = 1) (hQP : Q * P = 1) : (Pᵀ * A * P).quadGaussSum = A.quadGaussSum := by
   refine Fintype.sum_equiv ⟨(P *ᵥ ·), (Q *ᵥ ·), fun c ↦ by simp [hQP], fun c ↦ by simp [hPQ]⟩
@@ -301,8 +301,8 @@ lemma quadGaussSum_fromBlocks (D : Matrix κ κ (ZMod N)) :
   rw [← AddChar.map_add_eq_mul, h]
   simp [fromBlocks_mulVec, dotProduct]
 
-/-- **The quadratic Gauss sum is multiplicative over block diagonal matrices** with blocks of
-any sizes. -/
+/-- **The quadratic Gauss sum is multiplicative over block diagonal matrices** with blocks of any
+sizes. -/
 lemma quadGaussSum_blockDiagonal' {o : Type*} [Fintype o] [DecidableEq o] {m' : o → Type*}
     [∀ i, Fintype (m' i)] [∀ i, DecidableEq (m' i)] (G : ∀ i, Matrix (m' i) (m' i) (ZMod N)) :
     (blockDiagonal' G).quadGaussSum = ∏ i, (G i).quadGaussSum := by
@@ -528,8 +528,8 @@ lemma dyadicGaussSum_eq_prod_of_isInternal {o : Type*} [Fintype o] [DecidableEq 
   rw [hG, quadGaussSum_blockDiagonal']
   rfl
 
-/-- **Scaling of the dyadic Gauss sum**: the Gauss sum of level `a + b` of `2 ^ b C` is
-`2 ^ (b n)` times the Gauss sum of level `a` of `C`, `n` being the rank. -/
+/-- **Scaling of the dyadic Gauss sum**: the Gauss sum of level `a + b` of `2 ^ b C` is `2 ^ (b n)`
+times the Gauss sum of level `a` of `C`, `n` being the rank. -/
 lemma dyadicGaussSum_two_pow_smul (a b : ℕ) : ((2 : ℤ_[2]) ^ b • C).dyadicGaussSum (a + b) =
     2 ^ (b * finrank ℤ_[2] K) * C.dyadicGaussSum a := by
   rw [dyadicGaussSum, dyadicGaussSum, quadGaussSum, quadGaussSum,
@@ -572,10 +572,10 @@ lemma dyadicGaussSum_eq_of_forall_dvd (hC : ∀ x, (2 : ℤ_[2]) ^ k ∣ C x x) 
   rw [dyadicGaussSum, quadGaussSum]
   simp [hq, ← pow_mul]
 
-/-- The **dyadic sign** (LMFDB `lattice.conway_genus_symbol`) of a bilinear form `C` over `ℤ_2`
-on a finite free module: the Jacobi symbol `(2 | d) = χ₈(d)` of the determinant `d` of `C` in a
-basis, on which it does not depend (`dyadicDetSign_eq`). For the unit form of a constituent of a
-dyadic Jordan splitting it is the sign `ε_q` of the constituent
+/-- The **dyadic sign** (LMFDB `lattice.conway_genus_symbol`) of a bilinear form `C` over `ℤ_2` on a
+finite free module: the Jacobi symbol `(2 | d) = χ₈(d)` of the determinant `d` of `C` in a basis, on
+which it does not depend (`dyadicDetSign_eq`). For the unit form of a constituent of a dyadic Jordan
+splitting it is the sign `ε_q` of the constituent
 (`LinearMap.BilinForm.IsJordanSplitting.dyadicSign`). -/
 noncomputable def dyadicDetSign : ℤ :=
   ZMod.χ₈ (PadicInt.toZModPow 3 (toMatrix₂ (finBasis ℤ_[2] K) (finBasis ℤ_[2] K) C).det)
@@ -770,9 +770,9 @@ lemma dyadicGaussSum_of_finrank_eq_two (hk : k = 2 ∨ k = 3) (hC : C.IsPerfPair
 
 /-- **The dyadic Gauss sums of a unimodular form modulo `4` and `8`.** For a unimodular symmetric
 form `C` over `ℤ_2` of rank `n`, with sign `ε = χ₈(det C)` and oddity `t`, and `k = 2, 3`, the sum
-`Σ_(x ∈ K / 2 ^ k K) exp(2 π i C(x, x) / 2 ^ k)` is `√2 ^ ((k + 1) n) ε ^ (k - 1) ζ₈ ^ t`. The
-proof splits off a vector of odd norm or an even perfect binary summand, the rank-`1`/rank-`2`
-normal form of unimodular dyadic forms. -/
+`Σ_(x ∈ K / 2 ^ k K) exp(2 π i C(x, x) / 2 ^ k)` is `√2 ^ ((k + 1) n) ε ^ (k - 1) ζ₈ ^ t`. The proof
+splits off a vector of odd norm or an even perfect binary summand, the rank-`1`/rank-`2` normal form
+of unimodular dyadic forms. -/
 lemma dyadicGaussSum_of_eq_two_or_eq_three (hk : k = 2 ∨ k = 3) (hC : C.IsPerfPair)
     (hCs : C.IsSymm) :
     C.dyadicGaussSum k = (√2 : ℂ) ^ ((k + 1) * finrank ℤ_[2] K) * C.dyadicDetSign ^ (k - 1) *
@@ -817,10 +817,10 @@ lemma dyadicGaussSum_of_eq_two_or_eq_three (hk : k = 2 ∨ k = 3) (hC : C.IsPerf
   · exact ih _ (by omega) (C.restrict _) (C.isPerfPair_restrict_orthogonal hC hCs hST)
       (hCs.restrict _) rfl
 
-/-- **The recursion of the dyadic Gauss sums of a unimodular form**: for a unimodular symmetric
-form of rank `n` and `k ≥ 2`, the Gauss sum of level `k + 2` is `2 ^ n` times that of level `k`.
-Only the vectors of `2 K` contribute to the sum of level `k + 2` (the others cancel in pairs of
-characters), and the form on `2 K` is `4` times the form on `K`. -/
+/-- **The recursion of the dyadic Gauss sums of a unimodular form**: for a unimodular symmetric form
+of rank `n` and `k ≥ 2`, the Gauss sum of level `k + 2` is `2 ^ n` times that of level `k`. Only the
+vectors of `2 K` contribute to the sum of level `k + 2` (the others cancel in pairs of characters),
+and the form on `2 K` is `4` times the form on `K`. -/
 lemma dyadicGaussSum_add_two (hk : 2 ≤ k) (hC : C.IsPerfPair) (hCs : C.IsSymm) :
     C.dyadicGaussSum (k + 2) = 2 ^ finrank ℤ_[2] K * C.dyadicGaussSum k := by
   have hsymm : ((toMatrix₂ (finBasis ℤ_[2] K) (finBasis ℤ_[2] K) C).map
@@ -851,8 +851,8 @@ lemma dyadicGaussSum_add_two (hk : 2 ≤ k) (hC : C.IsPerfPair) (hCs : C.IsSymm)
   rw [h]
   ring1
 
-/-- **The dyadic Gauss sums of a unimodular form.** For a unimodular symmetric form `C` over
-`ℤ_2` of rank `n`, with sign `ε = χ₈(det C)` and oddity `t`, and every `k ≥ 2`, the Gauss sum
+/-- **The dyadic Gauss sums of a unimodular form.** For a unimodular symmetric form `C` over `ℤ_2`
+of rank `n`, with sign `ε = χ₈(det C)` and oddity `t`, and every `k ≥ 2`, the Gauss sum
 `Σ_(x ∈ K / 2 ^ k K) exp(2 π i C(x, x) / 2 ^ k)` is `√2 ^ ((k + 1) n) ε ^ (k - 1) ζ₈ ^ t`; that is,
 `Σ_(x ∈ K / 2 ^ s K) exp(2 π i C(x, x) / 2 ^ (s + 1)) = 2 ^ (n s / 2) ε ^ s ζ₈ ^ t` for `s ≥ 1`. -/
 lemma dyadicGaussSum_eq_of_isPerfPair (hk : 2 ≤ k) (hC : C.IsPerfPair) (hCs : C.IsSymm) :
@@ -875,9 +875,9 @@ lemma dyadicGaussSum_eq_of_isPerfPair (hk : 2 ≤ k) (hC : C.IsPerfPair) (hCs : 
 variable {B : BilinForm ℤ_[2] K} {N : ℕ → Submodule ℤ_[2] K}
   (hN : B.IsJordanSplitting ((2 : ℕ) : ℤ_[2]) N)
 
-/-- **The dyadic Gauss sum factors over a Jordan splitting**: if the constituents `N j`,
-`j ≥ J`, vanish, the Gauss sum of `B` is the product of those of its restrictions to the
-constituents `N j`, `j < J`. -/
+/-- **The dyadic Gauss sum factors over a Jordan splitting**: if the constituents `N j`, `j ≥ J`,
+vanish, the Gauss sum of `B` is the product of those of its restrictions to the constituents `N j`,
+`j < J`. -/
 lemma IsJordanSplitting.dyadicGaussSum_eq_prod (h : B.IsJordanSplitting ((2 : ℕ) : ℤ_[2]) N) {J : ℕ}
     (hJ : ∀ j, J ≤ j → N j = ⊥) :
     B.dyadicGaussSum k = ∏ j : Fin J, (B.restrict (N j)).dyadicGaussSum k := by
@@ -892,8 +892,8 @@ lemma IsJordanSplitting.dyadicGaussSum_eq_prod (h : B.IsJordanSplitting ((2 : �
     exact bot_le
 
 /-- **The dyadic Gauss sums of the constituents of a dyadic Jordan splitting**: for the unit form
-`f` of the constituent of scale `2 ^ j`, of rank `n`, sign `ε_q` and oddity `t_q`, and `k ≥ 2`,
-the Gauss sum of level `k` is `√2 ^ ((k + 1) n) ε_q ^ (k - 1) ζ₈ ^ t_q`. -/
+`f` of the constituent of scale `2 ^ j`, of rank `n`, sign `ε_q` and oddity `t_q`, and `k ≥ 2`, the
+Gauss sum of level `k` is `√2 ^ ((k + 1) n) ε_q ^ (k - 1) ζ₈ ^ t_q`. -/
 lemma IsJordanSplitting.dyadicGaussSum_unitForm (hB : B.IsSymm) (j : ℕ) (hk : 2 ≤ k) :
     (hN.unitForm j).dyadicGaussSum k = (√2 : ℂ) ^ ((k + 1) * finrank ℤ_[2] (N j)) *
       hN.dyadicSign j ^ (k - 1) * ZMod.stdAddChar (hN.dyadicOddity j) :=
@@ -901,8 +901,8 @@ lemma IsJordanSplitting.dyadicGaussSum_unitForm (hB : B.IsSymm) (j : ℕ) (hk : 
     (hN.isSymm_unitForm hB)
 
 /-- **The dyadic Gauss sum of a Jordan constituent**: the restriction of `B` to the constituent
-`N j` of a dyadic Jordan splitting, of rank `n`, has Gauss sum of level `a + j` equal to
-`2 ^ (j n)` times the Gauss sum of level `a` of its unit form. -/
+`N j` of a dyadic Jordan splitting, of rank `n`, has Gauss sum of level `a + j` equal to `2 ^ (j n)`
+times the Gauss sum of level `a` of its unit form. -/
 lemma IsJordanSplitting.dyadicGaussSum_restrict (a j : ℕ) :
     (B.restrict (N j)).dyadicGaussSum (a + j) =
       2 ^ (j * finrank ℤ_[2] (N j)) * (hN.unitForm j).dyadicGaussSum a := by
@@ -915,8 +915,8 @@ namespace TauCeti.IntegralLattice
 variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W]
   {L : IntegralLattice V} {M : IntegralLattice W}
 
-/-- **The dyadic Gauss sums are genus invariants**: lattices in the same genus have the same
-Gauss sum `Σ_(x ∈ L ⊗ ℤ_2 / 2 ^ k) exp(2 π i B(x, x) / 2 ^ k)` for every `k`. -/
+/-- **The dyadic Gauss sums are genus invariants**: lattices in the same genus have the same Gauss
+sum `Σ_(x ∈ L ⊗ ℤ_2 / 2 ^ k) exp(2 π i B(x, x) / 2 ^ k)` for every `k`. -/
 lemma SameGenus.dyadicGaussSum_eq (h : L.SameGenus M) (k : ℕ) :
     (L.localIntegralForm 2).dyadicGaussSum k = (M.localIntegralForm 2).dyadicGaussSum k :=
   BilinForm.dyadicGaussSum_eq_of_equivalent _ k (h.localIntegralForm_equivalent 2)

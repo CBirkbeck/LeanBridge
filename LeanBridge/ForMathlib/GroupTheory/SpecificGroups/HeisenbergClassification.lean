@@ -18,11 +18,11 @@ Let `G` be a non-abelian group of order `p³`. Its centre has order `p` and `G /
 `p²`, so every commutator is central. If `g ^ p = 1` for every `g`, take `x`, `y` that do not
 commute and `z = ⁅x, y⁆`: then `x y = z y x`, and `(a, b, c) ↦ zᶜ yᵇ xᵃ` is an isomorphism
 `He_p ≃* G`. Otherwise `G` has an element `a` of order `p²`, whose cyclic subgroup has index `p`,
-and an element `b` outside it acts on it by `a ↦ a ^ e` with `e ^ p ≡ 1` and `e ≢ 1` modulo `p²`,
-so `e ≡ 1` modulo `p`.
+and an element `b` outside it acts on it by `a ↦ a ^ e` with `e ^ p ≡ 1` and `e ≢ 1` modulo `p²`, so
+`e ≡ 1` modulo `p`.
 
-* For `p = 2`, `e ≡ -1` modulo `4`, and `G` is the dihedral group `D₄` or the quaternion group
-  `Q₈`, according as some element outside `⟨a⟩` is an involution. `He₂` is dihedral.
+* For `p = 2`, `e ≡ -1` modulo `4`, and `G` is the dihedral group `D₄` or the quaternion group `Q₈`,
+  according as some element outside `⟨a⟩` is an involution. `He₂` is dihedral.
 * For odd `p`, a power `b ^ j` acts by `1 + p`, and since `(u v) ^ p = u ^ p v ^ p` in `G` (the
   commutators are central of order `p`, and `p` divides `p (p - 1) / 2`), an element `c` of the
   coset of `b ^ j` has `c ^ p = 1`. Then `G` is the modular group `M_{p³} = C_{p²} ⋊ C_p`, in which
@@ -38,8 +38,8 @@ so `e ≡ 1` modulo `p`.
 
 ## Main results
 
-* `TauCeti.HeisenbergGroup.natCard_zmod`, `TauCeti.HeisenbergGroup.not_isMulCommutative`
-  (LMFDB `group.heisenberg`): `He_p` is a non-abelian group of order `p³`.
+* `TauCeti.HeisenbergGroup.natCard_zmod`, `TauCeti.HeisenbergGroup.not_isMulCommutative` (LMFDB
+  `group.heisenberg`): `He_p` is a non-abelian group of order `p³`.
 * `TauCeti.HeisenbergGroup.exponent_zmod` (LMFDB `group.heisenberg`): for odd `p`, `He_p` has
   exponent `p`.
 * `TauCeti.HeisenbergGroup.nonempty_mulEquiv_of_exponent_eq` (LMFDB `group.heisenberg`): a
@@ -48,8 +48,8 @@ so `e ≡ 1` modulo `p`.
   `ModularPCubedGroup.orderOf_inl`: `M_{p³}` is a non-abelian group of order `p³` with an element of
   order `p²`.
 * `TauCeti.HeisenbergGroup.nonempty_mulEquiv_or_nonempty_mulEquiv_modularPCubedGroup`,
-  `TauCeti.HeisenbergGroup.isEmpty_mulEquiv_modularPCubedGroup` (LMFDB `group.heisenberg`): for
-  odd `p`, a non-abelian group of order `p³` is isomorphic to `He_p` or to `M_{p³}`, which are not
+  `TauCeti.HeisenbergGroup.isEmpty_mulEquiv_modularPCubedGroup` (LMFDB `group.heisenberg`): for odd
+  `p`, a non-abelian group of order `p³` is isomorphic to `He_p` or to `M_{p³}`, which are not
   isomorphic.
 * `nonempty_mulEquiv_dihedralGroup_or_nonempty_mulEquiv_quaternionGroup`: a non-abelian group of
   order `8` is isomorphic to `D₄` or to `Q₈`.
@@ -159,9 +159,9 @@ lemma onePlusUnit_pow : onePlusUnit p ^ p = 1 := by
 end ZMod
 
 variable (p) in
-/-- The **modular group `M_{p³} = C_{p²} ⋊ C_p`** (LMFDB `group.heisenberg`), in which the
-generator of `C_p` acts on `C_{p²}` by `v ↦ v ^ (1 + p)`. For odd `p` it is, with the Heisenberg
-group, one of the two non-abelian groups of order `p³`
+/-- The **modular group `M_{p³} = C_{p²} ⋊ C_p`** (LMFDB `group.heisenberg`), in which the generator
+of `C_p` acts on `C_{p²}` by `v ↦ v ^ (1 + p)`. For odd `p` it is, with the Heisenberg group, one of
+the two non-abelian groups of order `p³`
 (`TauCeti.HeisenbergGroup.nonempty_mulEquiv_or_nonempty_mulEquiv_modularPCubedGroup`). -/
 abbrev ModularPCubedGroup [NeZero p] : Type :=
   Multiplicative (ZMod (p ^ 2)) ⋊[ZMod.unitPowMulAut (ZMod.onePlusUnit p) (ZMod.onePlusUnit_pow p)]
@@ -221,8 +221,8 @@ lemma natCard : Nat.card (ModularPCubedGroup p) = p ^ 3 := by
     Nat.card_zmod]
   ring1
 
-/-- **`M_{p³}` has an element of order `p²`** (LMFDB `group.heisenberg`): the generator of
-`C_{p²}`. -/
+/-- **`M_{p³}` has an element of order `p²`** (LMFDB `group.heisenberg`): the generator of `C_{p²}`.
+-/
 lemma orderOf_inl : orderOf (inl (ofAdd 1) : ModularPCubedGroup p) = p ^ 2 := by
   rw [orderOf_injective _ inl_injective, orderOf_ofAdd_eq_addOrderOf, ZMod.addOrderOf_one]
 
@@ -518,9 +518,9 @@ private lemma nonempty_mulEquiv_modularPCubedGroup (hp2 : p ≠ 2) (hG : Nat.car
   exact ⟨(MulEquiv.ofBijective F (hsurj.bijective_of_nat_card_le
     (by rw [ModularPCubedGroup.natCard, hG]))).symm⟩
 
-/-- **A non-abelian group of order `8` is the dihedral group `D₄` or the quaternion group `Q₈`**:
-an element `a` of order `4` generates a subgroup of index `2` on which every element outside it acts
-by inversion, and the group is `C₄ ⋊ C₂` if some element outside `⟨a⟩` is an involution, and the
+/-- **A non-abelian group of order `8` is the dihedral group `D₄` or the quaternion group `Q₈`**: an
+element `a` of order `4` generates a subgroup of index `2` on which every element outside it acts by
+inversion, and the group is `C₄ ⋊ C₂` if some element outside `⟨a⟩` is an involution, and the
 non-split extension `Q₈` otherwise. -/
 lemma nonempty_mulEquiv_dihedralGroup_or_nonempty_mulEquiv_quaternionGroup (hG : Nat.card G = 2 ^ 3)
     (hnc : ¬IsMulCommutative G) :
@@ -578,15 +578,15 @@ lemma exponent_zmod (hp2 : p ≠ 2) : Monoid.exponent (HeisenbergGroup (ZMod p))
   simpa using congrArg z (Subsingleton.elim (⟨0, 0, 1⟩ : HeisenbergGroup (ZMod p)) 1)
 
 /-- **`He_p` is the unique non-abelian group of order `p³` and exponent `p`** (LMFDB
-`group.heisenberg`): for non-commuting `x`, `y` with commutator `z`, the map
-`(a, b, c) ↦ zᶜ yᵇ xᵃ` is an isomorphism. With `TauCeti.HeisenbergGroup.exponent_zmod`, this
-characterises `He_p` for odd `p`; for `p = 2` a group of exponent `2` is abelian. -/
+`group.heisenberg`): for non-commuting `x`, `y` with commutator `z`, the map `(a, b, c) ↦ zᶜ yᵇ xᵃ`
+is an isomorphism. With `TauCeti.HeisenbergGroup.exponent_zmod`, this characterises `He_p` for odd
+`p`; for `p = 2` a group of exponent `2` is abelian. -/
 lemma nonempty_mulEquiv_of_exponent_eq (hG : Nat.card G = p ^ 3) (hnc : ¬IsMulCommutative G)
     (hexp : Monoid.exponent G = p) : Nonempty (G ≃* HeisenbergGroup (ZMod p)) :=
   nonempty_mulEquiv_heisenbergGroup_of_pow_eq_one hG hnc fun g ↦ hexp ▸ Monoid.pow_exponent_eq_one g
 
-/-- **`He_p` and `M_{p³}` are not isomorphic for odd `p`** (LMFDB `group.heisenberg`): `M_{p³}`
-has an element of order `p²`, while `He_p` has exponent `p`. -/
+/-- **`He_p` and `M_{p³}` are not isomorphic for odd `p`** (LMFDB `group.heisenberg`): `M_{p³}` has
+an element of order `p²`, while `He_p` has exponent `p`. -/
 lemma isEmpty_mulEquiv_modularPCubedGroup (hp2 : p ≠ 2) :
     IsEmpty (HeisenbergGroup (ZMod p) ≃* ModularPCubedGroup p) := by
   refine ⟨fun f ↦ ?_⟩

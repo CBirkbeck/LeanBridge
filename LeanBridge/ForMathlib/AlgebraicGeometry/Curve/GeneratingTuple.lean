@@ -6,14 +6,14 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.SignatureRiemannSurface
 # Generating vectors as tuples of elements of the group
 
 Let a finite group `G` act faithfully by holomorphic maps on a connected Riemann surface `X`, let
-`φ : X → Y = X/G` be the projection, `B` the set of its branch points and `y₀ ∈ Y - B`. A
-generating vector (LMFDB `curve.highergenus.aut.generatingvector`, `MulAction.IsGeneratingVector`)
-is a family `(ρ(γ_b))_{b ∈ B}` of permutations of the fibre `φ⁻¹(y₀)`, the images of standard
-generators of `π₁(Y - B, y₀)` under the monodromy `ρ`. The group `G` acts simply transitively on
-the fibre, and the monodromy commutes with this action. So once a point `x₀` of the fibre is chosen,
-the permutation `ρ(γ_b)` is the element `s_b` of `G` with `ρ(γ_b)(x₀) = s_b • x₀`, which has the
-same order. These elements form the generating vector as the LMFDB lists it, a tuple `(s₁, …, sₙ)`
-of elements of `G` whose conjugacy classes make up a refined passport of the action (LMFDB
+`φ : X → Y = X/G` be the projection, `B` the set of its branch points and `y₀ ∈ Y - B`. A generating
+vector (LMFDB `curve.highergenus.aut.generatingvector`, `MulAction.IsGeneratingVector`) is a family
+`(ρ(γ_b))_{b ∈ B}` of permutations of the fibre `φ⁻¹(y₀)`, the images of standard generators of
+`π₁(Y - B, y₀)` under the monodromy `ρ`. The group `G` acts simply transitively on the fibre, and
+the monodromy commutes with this action. So once a point `x₀` of the fibre is chosen, the
+permutation `ρ(γ_b)` is the element `s_b` of `G` with `ρ(γ_b)(x₀) = s_b • x₀`, which has the same
+order. These elements form the generating vector as the LMFDB lists it, a tuple `(s₁, …, sₙ)` of
+elements of `G` whose conjugacy classes make up a refined passport of the action (LMFDB
 `curve.highergenus.aut.refinedpassport`, `RefinedPassport.ofGeneratingVector`). The branch points
 are numbered so that the orders of the `sᵢ` increase, and these orders are then the periods
 `m₁ ≤ ⋯ ≤ mₙ` of the signature of the action (LMFDB `curve.highergenus.aut.signature`). The product
@@ -21,16 +21,16 @@ of the `sᵢ` is `1` in some order of the branch points, not necessarily in this
 
 ## Main definitions
 
-* `MulAction.IsGeneratingTuple` (LMFDB `curve.highergenus.aut.generatingvector`): generating
-  vectors of `G` as tuples of elements of `G`.
+* `MulAction.IsGeneratingTuple` (LMFDB `curve.highergenus.aut.generatingvector`): generating vectors
+  of `G` as tuples of elements of `G`.
 * `MulAction.refinedPassports` (LMFDB `curve.highergenus.aut.refinedpassport`): the refined
   passports of the action, those of its generating vectors, with the genus of `X`.
 
 ## Main results
 
-* `IsQuotientCoveringMap.orderOf_monodromyPerm_eq_orderOf`: in the covering map of a quotient by
-  a group, the permutation of a fibre given by a loop has the order of the element of the group
-  that moves one point of the fibre as the loop does.
+* `IsQuotientCoveringMap.orderOf_monodromyPerm_eq_orderOf`: in the covering map of a quotient by a
+  group, the permutation of a fibre given by a loop has the order of the element of the group that
+  moves one point of the fibre as the loop does.
 * `MulAction.IsGeneratingTuple.ofFn_orderOf` (LMFDB `curve.highergenus.aut.signature`): the orders
   of the entries of a generating vector are the periods of the signature.
 * `MulAction.exists_isGeneratingTuple` (LMFDB `curve.highergenus.aut.generatingvector`): standard
@@ -79,11 +79,11 @@ variable {G X : Type*} [Group G] [Finite G] [MulAction G X] [FaithfulSMul G X] [
 
 variable (G X) in
 /-- A **generating vector** (LMFDB `curve.highergenus.aut.generatingvector`) of a finite group `G`
-acting faithfully by holomorphic maps on a connected Riemann surface `X`, as a tuple
-`(s₁, …, sₙ)` of elements of `G`, the form in which the refined passports of the LMFDB use it
+acting faithfully by holomorphic maps on a connected Riemann surface `X`, as a tuple `(s₁, …, sₙ)`
+of elements of `G`, the form in which the refined passports of the LMFDB use it
 (`RefinedPassport.ofGeneratingVector`). Let `φ : X → Y = X/G` be the projection, `B` the set of its
-branch points, `y₀` a point of `Y - B` and `(ρ(γ_b))_{b ∈ B}` a generating vector of permutations
-of the fibre `φ⁻¹(y₀)` (`MulAction.IsGeneratingVector`), and choose a point `x₀` of the fibre. Then
+branch points, `y₀` a point of `Y - B` and `(ρ(γ_b))_{b ∈ B}` a generating vector of permutations of
+the fibre `φ⁻¹(y₀)` (`MulAction.IsGeneratingVector`), and choose a point `x₀` of the fibre. Then
 `sᵢ` is the element of `G` that moves `x₀` as `ρ(γ_b)` does, for the `i`-th branch point `b`, with
 the branch points numbered so that the orders of the `sᵢ` increase. These orders are then the
 periods of the signature (`MulAction.IsGeneratingTuple.ofFn_orderOf`). -/
@@ -137,12 +137,12 @@ lemma exists_isGeneratingTuple {γ : branchPoints G X → FundamentalGroup ↥(b
 
 variable (G X) [CompactSpace X] in
 /-- The **refined passports of an action** (LMFDB `curve.highergenus.aut.refinedpassport`) of a
-finite group `G` acting faithfully by holomorphic maps on a compact connected Riemann surface `X`
-of genus `g`: the refined passports `(g, G, (C₁, …, Cₙ))` (`RefinedPassport.ofGeneratingVector`)
-of its generating vectors `(s₁, …, sₙ)` (`MulAction.IsGeneratingTuple`), where `Cᵢ` is the
-conjugacy class of `sᵢ`. Other choices of base point, of point of the fibre or of standard
-generators replace each `sᵢ` by a conjugate (not proved here), but other numberings of the branch
-points with equal periods may give other refined passports. -/
+finite group `G` acting faithfully by holomorphic maps on a compact connected Riemann surface `X` of
+genus `g`: the refined passports `(g, G, (C₁, …, Cₙ))` (`RefinedPassport.ofGeneratingVector`) of its
+generating vectors `(s₁, …, sₙ)` (`MulAction.IsGeneratingTuple`), where `Cᵢ` is the conjugacy class
+of `sᵢ`. Other choices of base point, of point of the fibre or of standard generators replace each
+`sᵢ` by a conjugate (not proved here), but other numberings of the branch points with equal periods
+may give other refined passports. -/
 noncomputable def refinedPassports (n : ℕ) : Set (RefinedPassport G n) :=
   RefinedPassport.ofGeneratingVector (RiemannSurface.genus X) ''
     {s : Fin n → G | IsGeneratingTuple G X s}

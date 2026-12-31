@@ -9,8 +9,8 @@ import Mathlib.Topology.Algebra.OpenSubgroup
 
 The automorphic forms with a given central character form a complex vector space, stable under the
 right translations by `GL₂(𝔸_F^f)` (which give the action of the Hecke operators), and an
-automorphic form is continuous, so that its constant term is an integral of a continuous function
-on a compact group. The cusp forms form a subspace.
+automorphic form is continuous, so that its constant term is an integral of a continuous function on
+a compact group. The cusp forms form a subspace.
 
 ## Main definitions
 
@@ -325,8 +325,8 @@ lemma ofGlobal_upperRightHom (ξ : F) :
   fin_cases i <;> fin_cases j <;> simp [ofGlobal, unipotent]
 
 /-- **A function left invariant under `GL₂(F)` does not see the representative chosen in the
-constant term**: `φ(n(x') g) = φ(n(x) g)` when `x' ∈ 𝔸_F` represents the class of `x` in
-`𝔸_F / F`. -/
+constant term**: `φ(n(x') g) = φ(n(x) g)` when `x' ∈ 𝔸_F` represents the class of `x` in `𝔸_F / F`.
+-/
 lemma unipotent_out_mul (hφ : ∀ (γ : GL (Fin 2) F) (g : AdelicGL2 F), φ (ofGlobal F γ * g) = φ g)
     (a : 𝔸[F]) (g : AdelicGL2 F) :
     φ (unipotent (Quotient.out (a : AdeleQuotient F)) * g) = φ (unipotent a * g) := by
@@ -349,8 +349,8 @@ private lemma continuous_constantTerm_integrand (h : IsAutomorphicForm ω φ) (g
   rw [he]
   exact h.continuous.comp ((continuous_unipotent F).mul continuous_const)
 
-/-- **The integrand of the constant term of an automorphic form is integrable**: it is a
-continuous function on the compact group `𝔸_F / F`, so the constant term is a genuine integral. -/
+/-- **The integrand of the constant term of an automorphic form is integrable**: it is a continuous
+function on the compact group `𝔸_F / F`, so the constant term is a genuine integral. -/
 lemma IsAutomorphicForm.integrable_constantTerm (h : IsAutomorphicForm ω φ) (g : AdelicGL2 F) :
     Integrable (fun x : AdeleQuotient F ↦ φ (unipotent (Quotient.out x) * g)) Measure.addHaar :=
   (continuous_constantTerm_integrand F h g).integrable_of_hasCompactSupport

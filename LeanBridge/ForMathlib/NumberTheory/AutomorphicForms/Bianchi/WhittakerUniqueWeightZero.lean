@@ -61,8 +61,8 @@ private lemma harmonicEigenvalue_zero : harmonicEigenvalue 0 = -2⁻¹ := by
 (`bianchiFourierMode`), with `f` of class `C²` on `(0, ∞)` and of moderate growth (`‖f(y)‖ ≤ C yⁿ`
 for `y ≥ 1`), is harmonic, then `f(y) = f(1) / K₀(4π|μ|) · y K₀(4π|μ|y)`. Its first Casimir equation
 is `y² f'' - y f' + (1 - 16π²|μ|²y²) f = 0`, whose solutions integrable against a power of `y` at
-`∞` are the multiples of `y K₀(4π|μ|y)`
-(`Complex.eq_div_mul_mul_besselK_of_ode_of_integrableOn`). -/
+`∞` are the multiples of `y K₀(4π|μ|y)` (`Complex.eq_div_mul_mul_besselK_of_ode_of_integrableOn`).
+-/
 lemma IsBianchiHarmonic.apply_zero_eq_div_mul_mul_besselK
     (h : IsBianchiHarmonic 0 (bianchiFourierMode μ f)) (hμ : μ ≠ 0) (hf : ContDiffOn ℝ 2 f (Ioi 0))
     (hgrowth : ∃ (C : ℝ) (n : ℕ), ∀ y, 1 ≤ y → ‖f y‖ ≤ C * y ^ n) (hy : 0 < y) :

@@ -10,17 +10,17 @@ is minimal among those of the twists `H'` of `H` with `det(H') = ℤ̂ˣ`.
 Twists with `det = ℤ̂ˣ` have the same index (`Matrix.GeneralLinearGroup.IsTwist.index_eq`), since
 for such a twist `H'` the index of `H'` in `GL₂(ℤ̂)` is that of `H' ∩ SL₂(ℤ̂)` in `SL₂(ℤ̂)`. The
 label `N.i.g.c.n` (or `N.i.g-M.c.m.n`, see `LeanBridge.ForMathlib.NumberTheory.ModularCurve.Label`)
-starts with the level `N`, and the knowl says that the minimal twist has the least level among
-these twists; it does not say how labels are compared beyond that. Among the twists of least level,
-which have the same index (and the same genus, which is not formalised), the minimal twist is
-singled out by the remaining entries of its label: the ordinals `c` and `n` when `-I ∈ H`, and when
-`-I ∉ H` (then `-I`, which lies in `SL₂(ℤ̂)`, lies in no twist of `H`) the level `M` of
-`⟨H', -I⟩`, which is mathematical, and the ordinals `c`, `m` and `n`. The ordinals are LMFDB
-database numberings that the knowl does not specify, and so is the order in which the entries are
-compared after the level: there is nothing more to formalise in this choice. The mathematically
-defined part of the notion is formalised: the twists of `H` with `det = ℤ̂ˣ` of least level, one of
-which is the minimal twist. That the modular curves of twists `H₁` and `H₂` become isomorphic over
-every cyclotomic field `ℚ(ζ_n)` with `n` divisible by the levels of `H₁` and `H₂` is not formalised.
+starts with the level `N`, and the knowl says that the minimal twist has the least level among these
+twists; it does not say how labels are compared beyond that. Among the twists of least level, which
+have the same index (and the same genus, which is not formalised), the minimal twist is singled out
+by the remaining entries of its label: the ordinals `c` and `n` when `-I ∈ H`, and when `-I ∉ H`
+(then `-I`, which lies in `SL₂(ℤ̂)`, lies in no twist of `H`) the level `M` of `⟨H', -I⟩`, which is
+mathematical, and the ordinals `c`, `m` and `n`. The ordinals are LMFDB database numberings that the
+knowl does not specify, and so is the order in which the entries are compared after the level: there
+is nothing more to formalise in this choice. The mathematically defined part of the notion is
+formalised: the twists of `H` with `det = ℤ̂ˣ` of least level, one of which is the minimal twist.
+That the modular curves of twists `H₁` and `H₂` become isomorphic over every cyclotomic field
+`ℚ(ζ_n)` with `n` divisible by the levels of `H₁` and `H₂` is not formalised.
 
 As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ̂)` is the product
 `∏_ℓ GL₂(ℤ_ℓ)`, and `det(H) = ℤ̂ˣ` is written `H.map adelicDet = ⊤`.
@@ -29,10 +29,10 @@ As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ̂)` is 
 
 * `Matrix.GeneralLinearGroup.IsTwist` (LMFDB `modcurve.minimal_twist`): twists.
 * `Matrix.GeneralLinearGroup.fullDetTwists`: the open twists `H'` of `H` with `det(H') = ℤ̂ˣ`.
-* `Matrix.GeneralLinearGroup.minimalTwistLevel` (LMFDB `modcurve.minimal_twist`): their least
-  level, the level of the minimal twist.
-* `Matrix.GeneralLinearGroup.IsMinimalLevelTwist` (LMFDB `modcurve.minimal_twist`): the twists
-  with `det = ℤ̂ˣ` of least level, among which the minimal twist is chosen.
+* `Matrix.GeneralLinearGroup.minimalTwistLevel` (LMFDB `modcurve.minimal_twist`): their least level,
+  the level of the minimal twist.
+* `Matrix.GeneralLinearGroup.IsMinimalLevelTwist` (LMFDB `modcurve.minimal_twist`): the twists with
+  `det = ℤ̂ˣ` of least level, among which the minimal twist is chosen.
 
 ## Main results
 
@@ -40,8 +40,8 @@ As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ̂)` is 
 * `Matrix.GeneralLinearGroup.index_eq_relIndex_adelicSL`: for `det(H) = ℤ̂ˣ`, the index of `H` in
   `GL₂(ℤ̂)` is that of `H ∩ SL₂(ℤ̂)` in `SL₂(ℤ̂)`.
 * `Matrix.GeneralLinearGroup.IsTwist.index_eq`: twists with `det = ℤ̂ˣ` have the same index.
-* `Matrix.GeneralLinearGroup.exists_isMinimalLevelTwist`: an open subgroup with `det(H) = ℤ̂ˣ` has
-  a twist with `det = ℤ̂ˣ` of least level.
+* `Matrix.GeneralLinearGroup.exists_isMinimalLevelTwist`: an open subgroup with `det(H) = ℤ̂ˣ` has a
+  twist with `det = ℤ̂ˣ` of least level.
 -/
 
 open MulAction
@@ -76,10 +76,10 @@ noncomputable def minimalTwistLevel : ℕ :=
   sInf (adelicLevel ⊤ '' fullDetTwists H)
 
 variable (H₂) in
-/-- `H₂` is a **twist of least level** of `H` (LMFDB `modcurve.minimal_twist`): an open twist of
-`H` with `det(H₂) = ℤ̂ˣ` whose level is the least level of such twists. The minimal twist of `X_H`
-is the modular curve of one of them, chosen by the remaining entries of the LMFDB labels (the level
-of `⟨H₂, -I⟩` when `-I ∉ H`, and database numberings), compared in an order that the knowl does not
+/-- `H₂` is a **twist of least level** of `H` (LMFDB `modcurve.minimal_twist`): an open twist of `H`
+with `det(H₂) = ℤ̂ˣ` whose level is the least level of such twists. The minimal twist of `X_H` is
+the modular curve of one of them, chosen by the remaining entries of the LMFDB labels (the level of
+`⟨H₂, -I⟩` when `-I ∉ H`, and database numberings), compared in an order that the knowl does not
 specify. -/
 def IsMinimalLevelTwist : Prop :=
   H₂ ∈ fullDetTwists H ∧ adelicLevel ⊤ H₂ = minimalTwistLevel H
@@ -115,8 +115,8 @@ lemma index_eq_relIndex_adelicSL (hdet : H.map adelicDet = ⊤) : H.index = H.re
     (QuotientGroup.mk 1 : _ ⧸ H), ← stabilizer_subgroupOf, stabilizer_quotient, Subgroup.relIndex]
 
 /-- **Twists with full determinant have the same index**: for twists `H₁` and `H₂` with
-`det(H₁) = det(H₂) = ℤ̂ˣ`, the index of each is that of `H₁ ∩ SL₂(ℤ̂) = H₂ ∩ SL₂(ℤ̂)` in
-`SL₂(ℤ̂)`. -/
+`det(H₁) = det(H₂) = ℤ̂ˣ`, the index of each is that of `H₁ ∩ SL₂(ℤ̂) = H₂ ∩ SL₂(ℤ̂)` in `SL₂(ℤ̂)`.
+-/
 lemma IsTwist.index_eq (h : IsTwist H₁ H₂) (h₁ : H₁.map adelicDet = ⊤) (h₂ : H₂.map adelicDet = ⊤) :
     H₁.index = H₂.index := by
   rw [index_eq_relIndex_adelicSL H₁ h₁, index_eq_relIndex_adelicSL H₂ h₂,

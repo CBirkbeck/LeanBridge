@@ -4,16 +4,14 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.FiniteDimensio
 # Poincaré series span the cusp forms of every multiplier
 
 Let `G` be a subgroup of finite index of `SL(2, ℤ)`, `v : G → S¹` a multiplier (LMFDB
-`mf.multipliersystem`), of finite or infinite order, `k ≥ 3`, and `s = γ_s ∞` a cusp of `G` of
-width `w` with `v(h) = (±1)^k` on its stabiliser `G_s` (the corrected form of the LMFDB's
-hypothesis on `v`). The general spanning theorem
-`ModularForm.span_poincareSeries_eq_multiplierCuspSpace` needs three facts about the space
-`S_k(G, v)` of cusp forms. They hold for every multiplier:
+`mf.multipliersystem`), of finite or infinite order, `k ≥ 3`, and `s = γ_s ∞` a cusp of `G` of width
+`w` with `v(h) = (±1)^k` on its stabiliser `G_s` (the corrected form of the LMFDB's hypothesis on
+`v`). The general spanning theorem `ModularForm.span_poincareSeries_eq_multiplierCuspSpace` needs
+three facts about the space `S_k(G, v)` of cusp forms. They hold for every multiplier:
 
 * `S_k(G, v)` is finite-dimensional (`ModularForm.finiteDimensional_multiplierCuspSpace`);
 * every `f ∈ S_k(G, v)` has a Fourier expansion `(f ∣[k] γ_s)(z) = Σ_{j ≥ 1} a_j e^{2πijz/w}`
-  without constant term, since `f ∣[k] γ_s` is holomorphic, tends to `0` at `i∞` and has
-  period `w`;
+  without constant term, since `f ∣[k] γ_s` is holomorphic, tends to `0` at `i∞` and has period `w`;
 * the Petersson integrands are integrable, since `y^k |f(z)|²` is bounded on `ℍ`
   (`ModularForm.exists_norm_petersson_le`).
 
@@ -40,8 +38,8 @@ variable {G : Subgroup SL(2, ℤ)} [G.FiniteIndex] (γ : SL(2, ℤ)) (v : G →*
 
 variable {v} in
 /-- **The Petersson integrand of two cusp forms with a multiplier is integrable on every set of
-finite measure**: it is continuous, and bounded by the bounds on `y^k |f(z)|²` and `y^k |g(z)|²`
-of `exists_norm_petersson_le`, through `2ab ≤ a² + b²`. -/
+finite measure**: it is continuous, and bounded by the bounds on `y^k |f(z)|²` and `y^k |g(z)|²` of
+`exists_norm_petersson_le`, through `2ab ≤ a² + b²`. -/
 lemma integrableOn_petersson_of_mem_multiplierCuspSpace
     (hf : f ∈ multiplierCuspSpace k (multiplierMapGL v))
     (hg : g ∈ multiplierCuspSpace k (multiplierMapGL v)) {S : Set ℍ} (hS : volume S < ⊤) :
@@ -58,12 +56,12 @@ lemma integrableOn_petersson_of_mem_multiplierCuspSpace
   rw [hnorm]
   nlinarith [mul_le_mul_of_nonneg_right (two_mul_le_add_sq ‖f τ‖ ‖g τ‖) him.le]
 
-/-- **Poincaré series span the cusp forms of every multiplier** (LMFDB
-`specialfunction.poincare`): for a subgroup `G` of finite index of `SL(2, ℤ)`, any multiplier
-`v : G → S¹` (of finite or infinite order), `k ≥ 3`, and `s = γ_s ∞` a cusp of width `w` (some
-`t ∈ G` has `γ_s⁻¹ t γ_s = ±T^w`, and `w` divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`,
-`h ∈ G_s`) with `v(h) = (±1)^k` on `G_s`, the Poincaré series `P_m`, `m ≥ 1`, at `s` span the space
-`S_k(G, v)` of cusp forms of weight `k` and multiplier `v`. -/
+/-- **Poincaré series span the cusp forms of every multiplier** (LMFDB `specialfunction.poincare`):
+for a subgroup `G` of finite index of `SL(2, ℤ)`, any multiplier `v : G → S¹` (of finite or infinite
+order), `k ≥ 3`, and `s = γ_s ∞` a cusp of width `w` (some `t ∈ G` has `γ_s⁻¹ t γ_s = ±T^w`, and `w`
+divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`) with `v(h) = (±1)^k` on `G_s`, the
+Poincaré series `P_m`, `m ≥ 1`, at `s` span the space `S_k(G, v)` of cusp forms of weight `k` and
+multiplier `v`. -/
 lemma span_poincareSeries_eq_multiplierCuspSpace_of_finiteIndex (hw₀ : 0 < w) (hk : 3 ≤ k)
     (ht : γ⁻¹ * (t : SL(2, ℤ)) * γ = T ^ (w : ℤ) ∨ γ⁻¹ * (t : SL(2, ℤ)) * γ = -T ^ (w : ℤ))
     (hw : ∀ h ∈ cuspStabilizer G γ, (w : ℤ) ∣ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 0 1)

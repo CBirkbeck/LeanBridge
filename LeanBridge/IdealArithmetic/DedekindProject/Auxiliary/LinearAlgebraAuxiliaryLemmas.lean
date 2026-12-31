@@ -60,8 +60,8 @@ lemma basisSpanOfBasis.spans {K L ι R: Type*} [CommRing R] [CommRing L]
   rw [← SetLike.mem_coe]
   exact h ▸ hx
 
-/-- If `B` is a `K`-basis for `L` and `O` is the `R`-span of `B`, then `B` is an `R`-basis for
-`O`. -/
+/-- If `B` is a `K`-basis for `L` and `O` is the `R`-span of `B`, then `B` is an `R`-basis for `O`.
+-/
 noncomputable def basisSpanOfBasis {K L ι R: Type*} [CommRing R] [CommRing L] [Field K]
     [Algebra R K] [IsFractionRing R K] [Module K L] [Algebra R L] [IsScalarTower R K L]
     (b : Basis ι K L) (O : Subalgebra R L) (h : O.carrier = Submodule.span R (Set.range b)) :

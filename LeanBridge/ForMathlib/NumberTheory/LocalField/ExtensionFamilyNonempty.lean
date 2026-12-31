@@ -14,8 +14,8 @@ with `e₀`, and deduces the description of the possible rams of LMFDB `lf.rams`
 `𝓡_k^z` (`IsNonarchimedeanLocalField.HerbrandInvariant.possibleRamSet`, with the arithmetic ram
 `p z / (p - 1)` in `𝓡_1^z`):
 
-* the possible rams `r_1 = ⋯ = r_w` of the totally ramified extensions of degree `p ^ w` of `K`
-  are the elements of `𝓡_w^{e₀}`;
+* the possible rams `r_1 = ⋯ = r_w` of the totally ramified extensions of degree `p ^ w` of `K` are
+  the elements of `𝓡_w^{e₀}`;
 * the possible rams `(r_1, …, r_w)` over `K`, with tame degree `ε` and residue degree `f`, are those
   whose blocks of equal rams `b`, of multiplicity `d` and with `c` smaller rams, lie in
   `𝓡_d^{e₀ ε p ^ c}`; the strictly increasing ones are those with `r_k` in `𝓡_1^{e₀ ε p ^ (k - 1)}`.
@@ -33,8 +33,8 @@ coefficients equal to `1` gives an extension in `I / K`.
   root of a specialisation of the generic polynomial of an admissible invariant with unit
   coefficients at the `D`- and `A`-points generates an extension with that invariant.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible.family_nonempty` and
-  `IsNonarchimedeanLocalField.HerbrandInvariant.IsCompatible.family_nonempty` (LMFDB `lf.rams`):
-  an admissible, or compatible, invariant is the Herbrand invariant of an extension of `K`.
+  `IsNonarchimedeanLocalField.HerbrandInvariant.IsCompatible.family_nonempty` (LMFDB `lf.rams`): an
+  admissible, or compatible, invariant is the Herbrand invariant of an extension of `K`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.family_nonempty_iff_isCompatible` and
   `IsNonarchimedeanLocalField.HerbrandInvariant.family_nonempty_iff_isCompatibleWith` (LMFDB
   `lf.rams`, `lf.herbrand_invariant`): the Herbrand invariants of the extensions of `K` are the
@@ -48,8 +48,8 @@ coefficients equal to `1` gives an extension in `I / K`.
   `lf.rams`): the possible rams `r_1 = ⋯ = r_w` of the totally ramified extensions of degree `p ^ w`
   of `K` are the elements of `𝓡_w^{e₀}`.
 * `IsNonarchimedeanLocalField.exists_visibleRams_eq_singleton_arithmetic` (LMFDB `lf.rams`): the
-  arithmetic ram `p e₀ / (p - 1)`, which the set `𝓡_1^{e₀}` of the knowl as written excludes, is
-  the ram of a totally ramified extension of degree `p` of `K`.
+  arithmetic ram `p e₀ / (p - 1)`, which the set `𝓡_1^{e₀}` of the knowl as written excludes, is the
+  ram of a totally ramified extension of degree `p` of `K`.
 * `IsNonarchimedeanLocalField.exists_visibleRams_eq_replicate_inv` (LMFDB `lf.rams`): the
   denominator `p ^ w - 1` of a ram of multiplicity `w` occurs.
 
@@ -170,9 +170,9 @@ lemma IsAdmissible.family_nonempty (hp : ringChar 𝓀[K] = p) (he₀ : addVal �
       (restrictScalars_adjoin_eq_sup K _ {α}).symm hα, rfl⟩
 
 /-- **A compatible Herbrand invariant is the invariant of an extension** (LMFDB `lf.rams`,
-`lf.herbrand_invariant`): if `K` is a `p`-adic field with `v_K(p) = e₀` and
-`I = (r_1, …, r_w)_ε^f` is compatible with `e₀`, each distinct ram being geometric or arithmetic,
-then there is an extension `L / K` with Herbrand invariant `I`: the family `I / K` is not empty. -/
+`lf.herbrand_invariant`): if `K` is a `p`-adic field with `v_K(p) = e₀` and `I = (r_1, …, r_w)_ε^f`
+is compatible with `e₀`, each distinct ram being geometric or arithmetic, then there is an extension
+`L / K` with Herbrand invariant `I`: the family `I / K` is not empty. -/
 lemma IsCompatible.family_nonempty (hp : ringChar 𝓀[K] = p) (he₀ : addVal 𝒪[K] (p : 𝒪[K]) = e₀)
     (h : I.IsCompatible e₀) : (I.family K).Nonempty := by
   have hfact : Fact p.Prime := ⟨hp ▸ CharP.prime_ringChar _⟩
@@ -201,8 +201,8 @@ lemma family_nonempty_iff_isCompatibleWith : (I.family K).Nonempty ↔ I.IsCompa
 the rams `(r_1, …, r_w)` with tame degree `ε` and residue degree `f` occur over `K` if and only if
 each distinct ram `b`, of multiplicity `d` and with `c` rams smaller than it, lies in
 `𝓡_d^{e₀ ε p ^ c}`: the rams are chosen block by block, the block of `b` from the set attached to
-the absolute ramification index `e₀ ε p ^ c` of the intermediate field cut out by the smaller
-rams. -/
+the absolute ramification index `e₀ ε p ^ c` of the intermediate field cut out by the smaller rams.
+-/
 lemma family_nonempty_iff_forall_mem_possibleRamSet (hp : ringChar 𝓀[K] = p)
     (he₀ : addVal 𝒪[K] (p : 𝒪[K]) = e₀) : (I.family K).Nonempty ↔
       ∀ b ∈ (Finset.Icc 1 I.w).image I.ram,
@@ -211,8 +211,8 @@ lemma family_nonempty_iff_forall_mem_possibleRamSet (hp : ringChar 𝓀[K] = p)
   rw [family_nonempty_iff_isCompatible hp he₀, isCompatible_iff_forall_mem_possibleRamSet]
 
 /-- **The strictly increasing possible rams over `K`** (LMFDB `lf.rams`): for a `p`-adic field `K`
-with `v_K(p) = e₀`, strictly increasing rams `r_1 < ⋯ < r_w` with tame degree `ε` and residue
-degree `f` occur over `K` if and only if `r_k` lies in `𝓡_1^{e₀ ε p ^ (k - 1)}` for `1 ≤ k ≤ w`. -/
+with `v_K(p) = e₀`, strictly increasing rams `r_1 < ⋯ < r_w` with tame degree `ε` and residue degree
+`f` occur over `K` if and only if `r_k` lies in `𝓡_1^{e₀ ε p ^ (k - 1)}` for `1 ≤ k ≤ w`. -/
 lemma family_nonempty_iff_of_ram_lt (hp : ringChar 𝓀[K] = p) (he₀ : addVal 𝒪[K] (p : 𝒪[K]) = e₀)
     (hI : ∀ j < I.w, I.ram j < I.ram (j + 1)) : (I.family K).Nonempty ↔
       ∀ k ∈ Finset.Icc 1 I.w, I.ram k ∈ possibleRamSet p 1 (e₀ * I.ε * p ^ (k - 1)) := by
@@ -252,10 +252,9 @@ variable {w : ℕ} {α : ℚ}
 
 /-- **The possible rams of the totally ramified extensions of degree `p ^ w`** (LMFDB `lf.rams`):
 for a `p`-adic field `K` with absolute ramification index `e₀ = v_K(p)` and `w ≥ 1`, a rational
-number `α` is the common value of the rams `r_1 = ⋯ = r_w` of a totally ramified extension of
-degree `p ^ w` of `K` if and only if `α` lies in `𝓡_w^{e₀}`: it is positive and either
-`(p ^ w - 1) α` is an integer prime to `p` and `α < p e₀ / (p - 1)`, or `w = 1` and
-`α = p e₀ / (p - 1)`. -/
+number `α` is the common value of the rams `r_1 = ⋯ = r_w` of a totally ramified extension of degree
+`p ^ w` of `K` if and only if `α` lies in `𝓡_w^{e₀}`: it is positive and either `(p ^ w - 1) α` is
+an integer prime to `p` and `α < p e₀ / (p - 1)`, or `w = 1` and `α = p e₀ / (p - 1)`. -/
 lemma mem_possibleRamSet_iff_exists_visibleRams_eq_replicate (hp : ringChar 𝓀[K] = p)
     (he₀ : addVal 𝒪[K] (p : 𝒪[K]) = e₀) (hw : w ≠ 0) : α ∈ HerbrandInvariant.possibleRamSet p w e₀ ↔
       ∃ (E : IntermediateField K (AlgebraicClosure K)) (_ : FiniteDimensional K E),
@@ -289,10 +288,10 @@ lemma mem_possibleRamSet_iff_exists_visibleRams_eq_replicate (hp : ringChar 𝓀
       ramificationIndex_pos.ne' inertiaDegree_pos hR he hw).mp <|
         (isInvariantOf_visibleHerbrandInvariant E).isCompatible rfl he₀
 
-/-- **The arithmetic ram occurs** (LMFDB `lf.rams`): a `p`-adic field `K` with absolute
-ramification index `e₀ = v_K(p)` has a totally ramified extension of degree `p` with the ram
-`p e₀ / (p - 1)`. This number is not in the set `𝓡_1^{e₀}` of LMFDB `lf.rams` as written, whose
-elements have a numerator prime to `p`
+/-- **The arithmetic ram occurs** (LMFDB `lf.rams`): a `p`-adic field `K` with absolute ramification
+index `e₀ = v_K(p)` has a totally ramified extension of degree `p` with the ram `p e₀ / (p - 1)`.
+This number is not in the set `𝓡_1^{e₀}` of LMFDB `lf.rams` as written, whose elements have a
+numerator prime to `p`
 (`IsNonarchimedeanLocalField.HerbrandInvariant.natCast_mul_div_notMem_ramSet`). -/
 lemma exists_visibleRams_eq_singleton_arithmetic (hp : ringChar 𝓀[K] = p)
     (he₀ : addVal 𝒪[K] (p : 𝒪[K]) = e₀) :

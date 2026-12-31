@@ -374,8 +374,8 @@ lemma padicValNat_gcd_pow {w : ℕ} (hi : i ≠ 0) :
 
 variable {I}
 
-/-- **The digits of `g` lie above the bottom edges of the bands** (Monge, arXiv:1109.4617, p. 8):
-if the ramification polygon of `g` at `π` is that of `I`, `1 ≤ i ≤ e` and `v_p(i) ≤ w`, then
+/-- **The digits of `g` lie above the bottom edges of the bands** (Monge, arXiv:1109.4617, p. 8): if
+the ramification polygon of `g` at `π` is that of `I`, `1 ≤ i ≤ e` and `v_p(i) ≤ w`, then
 `e (m_k + 1) ≤ e v_R(g_i) + i` for `k = w - v_p(i)`. -/
 lemma mean_le_of_addVal_coeff (he₀ : addVal R (p : R) = e₀) (h : IsMongeRoot g π p)
     (hP : I.IsRamificationPolygon g π) (hi : i ∈ Icc 1 g.natDegree) (hj : addVal R (g.coeff i) = j)
@@ -402,10 +402,10 @@ lemma mean_le_of_addVal_coeff (he₀ : addVal R (p : R) = e₀) (h : IsMongeRoot
   push_cast at hLB hvle' ⊢
   linarith
 
-/-- **The term of `g` at a vertex of the ramification polygon** (Monge, arXiv:1109.4617, p. 5 and
-p. 8): if the ramification polygon of `g` at `π` is that of `I`, then for a vertex `k`, the minimum
-of the valuations of the terms of the coefficient of `T ^ (p ^ (w - k))` in `g(π + T)` is attained
-at an `i` with `p ^ (w - k) ∣ i`, and `e v_R(g_i) + e (v_p(i) - (w - k)) e₀ + i = e (m_k + 1)`, for
+/-- **The term of `g` at a vertex of the ramification polygon** (Monge, arXiv:1109.4617, p. 5 and p.
+8): if the ramification polygon of `g` at `π` is that of `I`, then for a vertex `k`, the minimum of
+the valuations of the terms of the coefficient of `T ^ (p ^ (w - k))` in `g(π + T)` is attained at
+an `i` with `p ^ (w - k) ∣ i`, and `e v_R(g_i) + e (v_p(i) - (w - k)) e₀ + i = e (m_k + 1)`, for
 `e₀ = v_R(p)`. -/
 lemma exists_vertex_term (he₀ : addVal R (p : R) = e₀) (h : IsMongeRoot g π p)
     (hP : I.IsRamificationPolygon g π) (hk : k ≤ I.w) (hfin : I.IsVertex k) :

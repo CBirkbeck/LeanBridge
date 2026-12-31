@@ -49,8 +49,7 @@ which is why the span uses `E_2^{1, 1}(τ) - t E_2^{1, 1}(t τ)` instead.
 ## Main results
 
 * `ModularForm.heckeTNat_charIndexSeries_of_coprime`: every Eisenstein series `E_k^{ψ, φ}(t τ)` of
-  level `N` is an eigenform of `T_p` with eigenvalue `ψ(p) + φ(p) p^{k - 1}` at every prime
-  `p ∤ N`.
+  level `N` is an eigenform of `T_p` with eigenvalue `ψ(p) + φ(p) p^{k - 1}` at every prime `p ∤ N`.
 * `ModularForm.eq_zero_of_forall_heckeRingHomCuspCharSpace`: a cusp form of character `χ` with the
   eigenvalues of an Eisenstein series at all the primes `ℓ ∤ N` is zero.
 * `ModularForm.peterssonScalarProduct_charIndexSeries_eq_zero_of_mem`: every Eisenstein series is
@@ -58,8 +57,8 @@ which is why the span uses `E_2^{1, 1}(τ) - t E_2^{1, 1}(t τ)` instead.
 * `ModularForm.charIndexSeries_mem_eisensteinFormSubmodule_of_ne_zero`: every Eisenstein series of
   weight `k ≥ 1` is Petersson-orthogonal to the cusp forms on `Γ₁(N)`.
 * `ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero` (LMFDB
-  `cmf.eisenstein_form`): in every weight `k ≥ 1`, the span `E_k(N, χ)` of the Eisenstein series
-  is the Petersson complement of the cusp forms in `M_k(N, χ)`.
+  `cmf.eisenstein_form`): in every weight `k ≥ 1`, the span `E_k(N, χ)` of the Eisenstein series is
+  the Petersson complement of the cusp forms in `M_k(N, χ)`.
 * `ModularForm.eisensteinSpan_eq_eisensteinFormSubmodule_inf_of_ne_zero` (LMFDB
   `cmf.eisenstein_form`): the same, inside `M_k(Γ₁(N))`.
 * `ModularForm.coe_ne_charEisensteinSeries_two_one_one_comp_scaleGL_smul` (LMFDB
@@ -68,8 +67,8 @@ which is why the span uses `E_2^{1, 1}(τ) - t E_2^{1, 1}(t τ)` instead.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Sections 5.2, 5.5 and 5.11.
+* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Sections 5.2,
+  5.5 and 5.11.
 -/
 
 open Matrix SpecialLinearGroup UpperHalfPlane CongruenceSubgroup TauCeti EisensteinSeries HeckeRing
@@ -166,8 +165,8 @@ variable [NeZero N] [NeZero p] in
 /-- **The Eisenstein series are eigenforms of the Hecke operators away from the level**: in every
 weight `k ≥ 1`, the Eisenstein series `E_k^{ψ, φ}(t τ)` of an index `(ψ, φ, t)` of level `N`
 (`ModularForm.charIndexSeries`, LMFDB `cmf.eisenstein_series`), the series `E₂(τ) - t E₂(t τ)`
-included, is an eigenform of `T_p` with eigenvalue `ψ(p) + φ(p) p^{k - 1}` at every prime
-`p ∤ N`. -/
+included, is an eigenform of `T_p` with eigenvalue `ψ(p) + φ(p) p^{k - 1}` at every prime `p ∤ N`.
+-/
 lemma heckeTNat_charIndexSeries_of_coprime (hk : k ≠ 0) (hp : p.Prime) (hpN : p.Coprime N) :
     heckeTNat k p (charIndexSeries a) = (a.psi p + a.phi p * p ^ (k - 1)) • charIndexSeries a := by
   by_cases ha : k = 2 → a.psi ≠ 1 ∨ a.phi ≠ 1
@@ -305,8 +304,8 @@ lemma qExpansion_coeff_one_eq_zero_of_forall_heckeRingHomCuspCharSpace (hk : k �
   rw [h1, ← ModularFormClass.coe_modularForm C, hC0, FunLike.coe_zero, qExpansion_zero, map_zero]
 
 variable [NeZero N] in
-/-- **No cusp form has the eigenvalues of an Eisenstein series**: in every weight `k ≥ 1`, if a
-form of `E_k(N, χ)` (`ModularForm.eisensteinSpan`) has the coefficients `aₙ = σ_{k-1}^{ψ, φ}(n)`,
+/-- **No cusp form has the eigenvalues of an Eisenstein series**: in every weight `k ≥ 1`, if a form
+of `E_k(N, χ)` (`ModularForm.eisensteinSpan`) has the coefficients `aₙ = σ_{k-1}^{ψ, φ}(n)`,
 `n ≥ 1`, then a cusp form of character `χ` that is an eigenform of `T_ℓ` with eigenvalue
 `ψ(ℓ) + φ(ℓ) ℓ^{k - 1}` at every prime `ℓ ∤ N` is zero. -/
 lemma eq_zero_of_forall_heckeRingHomCuspCharSpace (hk : k ≠ 0)

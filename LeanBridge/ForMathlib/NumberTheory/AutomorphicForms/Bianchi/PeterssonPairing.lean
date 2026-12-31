@@ -6,13 +6,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Newform
 For `A = (a, -b; b̄, ā)`, the image of a quaternion, `Aᴴ A = (|a|² + |b|²) 1`. Hence the Hermitian
 form `⟨v, w⟩_k = ∑ᵢ C(k, i) vᵢ w̄ᵢ` (`symPowInner`) on `ℂ^{k+1} = Sym^k(ℂ²)`, which on the vectors
 `(x^{k-i} y^i)_i` of values of the monomials is `⟨u, u'⟩ = (x x̄' + y ȳ')^k`, satisfies
-`⟨Sym^k(A) v, Sym^k(A) w⟩_k = (|a|² + |b|²)^k ⟨v, w⟩_k`
-(`symPowInner_symPowMatrix_mulVec_mulVec`). The automorphy factor `J(g, z)` being such a matrix, of
-determinant `|cx + d|² + |c|² y² = y / y(gz)`, the function
-`(F, G) ↦ y^k ⟨F(z), G(z)⟩_k` (`bianchiPairing`) satisfies
-`y^k ⟨(F ∣_k g)(z), (G ∣_k g)(z)⟩_k = y(gz)^k ⟨F(gz), G(gz)⟩_k` (`bianchiPairing_bianchiSlash`). In
-particular the integrand of the Petersson-type inner product of LMFDB `mf.bianchi.spaces`
-(`IsBianchiPeterssonOrthogonal`) is invariant under the level, and the form is positive definite.
+`⟨Sym^k(A) v, Sym^k(A) w⟩_k = (|a|² + |b|²)^k ⟨v, w⟩_k` (`symPowInner_symPowMatrix_mulVec_mulVec`).
+The automorphy factor `J(g, z)` being such a matrix, of determinant
+`|cx + d|² + |c|² y² = y / y(gz)`, the function `(F, G) ↦ y^k ⟨F(z), G(z)⟩_k` (`bianchiPairing`)
+satisfies `y^k ⟨(F ∣_k g)(z), (G ∣_k g)(z)⟩_k = y(gz)^k ⟨F(gz), G(gz)⟩_k`
+(`bianchiPairing_bianchiSlash`). In particular the integrand of the Petersson-type inner product of
+LMFDB `mf.bianchi.spaces` (`IsBianchiPeterssonOrthogonal`) is invariant under the level, and the
+form is positive definite.
 
 ## Main definitions
 
@@ -137,9 +137,8 @@ lemma height_smul : (g • z).height = z.height / moebiusDenom g z.coords :=
   rfl
 
 /-- **The Petersson-type pairing is invariant under the slash operators**:
-`y^k ⟨(F ∣_k g)(z), (G ∣_k g)(z)⟩_k = y(gz)^k ⟨F(gz), G(gz)⟩_k` for `g ∈ SL(2, ℂ)`, as
-`J(g, z)⁻¹` is the image of a quaternion of squared norm `1 / det J(g, z)` and
-`det J(g, z) = y / y(gz)`. -/
+`y^k ⟨(F ∣_k g)(z), (G ∣_k g)(z)⟩_k = y(gz)^k ⟨F(gz), G(gz)⟩_k` for `g ∈ SL(2, ℂ)`, as `J(g, z)⁻¹`
+is the image of a quaternion of squared norm `1 / det J(g, z)` and `det J(g, z) = y / y(gz)`. -/
 lemma bianchiPairing_bianchiSlash :
     bianchiPairing (bianchiSlash k g F) (bianchiSlash k g G) z = bianchiPairing F G (g • z) := by
   simp only [bianchiPairing, bianchiSlash]

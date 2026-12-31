@@ -54,8 +54,8 @@ variable {K : Type u} [Field K] (A : AbelianVariety K) {L : Type u} [Field L] [A
 variety `A` over `K`: the representation of the absolute Galois group `G_K = Gal(Kˢ / K)` on the
 `ℓ`-adic Tate module `T_ℓ A = lim A(Kˢ)[ℓⁿ]` of `A` (Tau Ceti's `TauCeti.TateModule` of the group
 `A(Kˢ)`), by which `σ ∈ G_K` acts on every level `A(Kˢ)[ℓⁿ]` through its action on points. When `ℓ`
-is invertible in `K`, `T_ℓ A` is free of rank `2 dim A` over `ℤ_ℓ` (not formalised), so that this
-is a representation `G_K → GL_{2 dim A}(ℤ_ℓ)` up to conjugation. -/
+is invertible in `K`, `T_ℓ A` is free of rank `2 dim A` over `ℤ_ℓ` (not formalised), so that this is
+a representation `G_K → GL_{2 dim A}(ℤ_ℓ)` up to conjugation. -/
 noncomputable def tateModuleRep :
     Representation ℤ_[ℓ] (AbsoluteGaloisGroup K) (TateModule ℓ (A.PointCoeff K)) where
   toFun σ := TateModule.mapLinearMap (DistribSMul.toAddMonoidHom (A.PointCoeff K) σ)
@@ -65,8 +65,8 @@ noncomputable def tateModuleRep :
     mul_smul σ τ (TateModule.proj n x : A.PointCoeff K)
 
 variable {A ℓ} in
-/-- **The `ℓ`-adic representation on the level `A[ℓⁿ]`**: the `n`-th component of `σ x` is the
-image of the `n`-th component of `x` under the action of `σ` on points. -/
+/-- **The `ℓ`-adic representation on the level `A[ℓⁿ]`**: the `n`-th component of `σ x` is the image
+of the `n`-th component of `x` under the action of `σ` on points. -/
 lemma coe_proj_tateModuleRep (x : TateModule ℓ (A.PointCoeff K)) (n : ℕ) :
     (TateModule.proj n (A.tateModuleRep ℓ σ x) : A.PointCoeff K) =
       σ • (TateModule.proj n x : A.PointCoeff K) :=
@@ -77,8 +77,8 @@ noncomputable instance : Module (ZMod m) (A.TorsionCoeff L m) :=
 
 /-- The **mod-`m` Galois representation** (LMFDB `av.galois_rep`, `g2c.galois_rep`) of an abelian
 variety `A` over `K`: the representation of the absolute Galois group `G_K = Gal(Kˢ / K)` on the
-`m`-torsion `A[m] = A(Kˢ)[m]` of the points of `A`, a module over `ℤ / m`. When `m` is invertible
-in `K`, `A[m]` is free of rank `2 dim A` over `ℤ / m` (not formalised), so that this is a
+`m`-torsion `A[m] = A(Kˢ)[m]` of the points of `A`, a module over `ℤ / m`. When `m` is invertible in
+`K`, `A[m]` is free of rank `2 dim A` over `ℤ / m` (not formalised), so that this is a
 representation `G_K → GL_{2 dim A}(ℤ / m)` up to conjugation (`torsionRepMatrix`). -/
 noncomputable def torsionRep :
     Representation (ZMod m) (AbsoluteGaloisGroup K) (A.TorsionCoeff K m) where
@@ -92,10 +92,10 @@ lemma torsionRep_apply (x : A.TorsionCoeff K m) : A.torsionRep m σ x = σ • x
 
 variable {n : Type*} [Fintype n] [DecidableEq n] (b : Module.Basis n (ZMod m) (A.TorsionCoeff K m))
 
-/-- The **mod-`m` Galois representation in a basis** (LMFDB `av.galois_rep`, `g2c.galois_rep`) of
-an abelian variety `A` over `K`: the group homomorphism `G_K → GL_n(ℤ / m)` sending `σ` to the
-matrix of its action on `A[m] = A(Kˢ)[m]` (`torsionRep`) in a basis `b` of `A[m]` over `ℤ / m`.
-When `m` is invertible in `K`, `n = 2 dim A`. Another basis gives a conjugate homomorphism. -/
+/-- The **mod-`m` Galois representation in a basis** (LMFDB `av.galois_rep`, `g2c.galois_rep`) of an
+abelian variety `A` over `K`: the group homomorphism `G_K → GL_n(ℤ / m)` sending `σ` to the matrix
+of its action on `A[m] = A(Kˢ)[m]` (`torsionRep`) in a basis `b` of `A[m]` over `ℤ / m`. When `m` is
+invertible in `K`, `n = 2 dim A`. Another basis gives a conjugate homomorphism. -/
 noncomputable def torsionRepMatrix : AbsoluteGaloisGroup K →* GL n (ZMod m) :=
   (Units.map (LinearMap.toMatrixAlgEquiv b).toRingEquiv.toMonoidHom).comp
     (A.torsionRep m).asGroupHom

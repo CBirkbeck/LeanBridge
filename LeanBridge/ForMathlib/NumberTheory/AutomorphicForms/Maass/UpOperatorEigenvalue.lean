@@ -19,8 +19,8 @@ at `p`, so `T_p` is the operator `U_p F(z) = p^{-1/2} ∑_{j < p} F((z + j)/p)`,
 * the cosine (sine) coefficients of `U_p F` are `c(pn)`;
 * `c(pn) c(1) = c(p) c(n)` for every `n` prime to `N`: the sequence `n ↦ c(pn) c(1) - c(p) c(n)`
   satisfies the Hecke recursions of the `T_ℓ`, `ℓ ∤ N`, and vanishes at `1`;
-* so the coefficients of `U_p F - (c(p) / c(1)) F` vanish at every index prime to `N`, and it is
-  old by the Main Lemma of Atkin and Lehner
+* so the coefficients of `U_p F - (c(p) / c(1)) F` vanish at every index prime to `N`, and it is old
+  by the Main Lemma of Atkin and Lehner
   (`UpperHalfPlane.mem_maassOldSpace_of_hasMaassCosineExpansion`);
 * it is also new, as `U_p` preserves the new space
   (`UpperHalfPlane.maassUpOperator_mem_maassNewSpace`), hence it is `0`.
@@ -140,11 +140,11 @@ lemma maassHeckeOperatorChar_one_of_dvd (hp : p.Prime) (hpN : p ∣ N) (φ : ℂ
 variable [NeZero N]
 
 /-- **For `p ∣ N`, an even Maass newform is an eigenfunction of `U_p` with eigenvalue
-`c(p) / c(1)`**: for a Maass newform `F` on `Γ₀(N)`, `N ≠ 0`, with trivial character and the
-cosine expansion with coefficients `c(n)`, and a prime `p ∣ N`,
-`p^{-1/2} ∑_{j < p} F((z + j)/p) = (c(p) / c(1)) F(z)`. The difference is old by the Main Lemma,
-its coefficients `c(pn) - (c(p) / c(1)) c(n)` vanishing at every `n` prime to `N`, and new, as
-`U_p` preserves the new space. -/
+`c(p) / c(1)`**: for a Maass newform `F` on `Γ₀(N)`, `N ≠ 0`, with trivial character and the cosine
+expansion with coefficients `c(n)`, and a prime `p ∣ N`,
+`p^{-1/2} ∑_{j < p} F((z + j)/p) = (c(p) / c(1)) F(z)`. The difference is old by the Main Lemma, its
+coefficients `c(pn) - (c(p) / c(1)) c(n)` vanishing at every `n` prime to `N`, and new, as `U_p`
+preserves the new space. -/
 lemma IsMaassNewform.smul_maassUpOperator_eq_of_cosine (hF : IsMaassNewform N 1 eigenvalue F)
     (hc : HasMaassCosineExpansion (F ∘ ofComplex) r c) (hp : p.Prime) (hpN : p ∣ N) :
     (√p : ℂ)⁻¹ • maassUpOperator p F = (c p.toPNat' / c 1) • F := by
@@ -211,8 +211,8 @@ lemma IsMaassNewform.smul_maassUpOperator_eq_of_sine (hF : IsMaassNewform N 1 ei
 
 /-- **`c(p) / c(1)` is the `T_p`-eigenvalue of an even Maass newform at every prime `p`** (LMFDB
 `mf.maass.mwf.fourierexpansion`): for a Maass newform `F` on `Γ₀(N)`, `N ≠ 0`, with trivial
-character and the cosine expansion with coefficients `c(n)`, `T_p F = (c(p) / c(1)) F` for the
-Hecke operator `T_p` of `maassHeckeOperatorChar`, which is `U_p` for `p ∣ N`
+character and the cosine expansion with coefficients `c(n)`, `T_p F = (c(p) / c(1)) F` for the Hecke
+operator `T_p` of `maassHeckeOperatorChar`, which is `U_p` for `p ∣ N`
 (`maassHeckeOperatorChar_one_of_dvd`). -/
 lemma IsMaassNewform.maassHeckeOperatorChar_eq_of_cosine (hp : p.Prime)
     (hF : IsMaassNewform N 1 eigenvalue F) (hc : HasMaassCosineExpansion (F ∘ ofComplex) r c) :
@@ -259,8 +259,8 @@ lemma IsMaassCuspNewform.maassHeckeOperatorChar_eq_of_even (hF : IsMaassCuspNewf
       c ⟨p, hp.pos⟩ / c 1 * F z :=
   hF.1.maassHeckeOperatorChar_eq_of_cosine z hp (hF.hasMaassCosineExpansion hs)
 
-/-- **`c(p) / c(1)` is the `T_p`-eigenvalue of an odd Maass cusp newform at every prime `p`**
-(LMFDB `mf.maass.mwf.fourierexpansion`), for its coefficients `c = maassCoefficients R F`. -/
+/-- **`c(p) / c(1)` is the `T_p`-eigenvalue of an odd Maass cusp newform at every prime `p`** (LMFDB
+`mf.maass.mwf.fourierexpansion`), for its coefficients `c = maassCoefficients R F`. -/
 lemma IsMaassCuspNewform.maassHeckeOperatorChar_eq_of_odd (hF : IsMaassCuspNewform N R F)
     (hs : IsOddMaassForm (F ∘ ofComplex)) (hp : p.Prime) :
     letI c : ℕ+ → ℂ := maassCoefficients R (F ∘ ofComplex)
@@ -270,9 +270,9 @@ lemma IsMaassCuspNewform.maassHeckeOperatorChar_eq_of_odd (hF : IsMaassCuspNewfo
 
 /-- **The coefficient `c(p)` of an even Maass cusp newform is its Hecke eigenvalue** (LMFDB
 `mf.maass.mwf.fourierexpansion`): for an even Maass cusp newform `F` of weight `0` on `Γ₀(N)`,
-`N ≠ 0`, with trivial character, its normalisation `f` by `c(1) = 1` (`maassNormalisedNewform`)
-and every prime `p`, `T_p f = c(p) f` for the coefficient `c(p)` of the cosine expansion of `f` and
-the Hecke operator `T_p` of `maassHeckeOperatorChar`, which is `U_p` for `p ∣ N`. -/
+`N ≠ 0`, with trivial character, its normalisation `f` by `c(1) = 1` (`maassNormalisedNewform`) and
+every prime `p`, `T_p f = c(p) f` for the coefficient `c(p)` of the cosine expansion of `f` and the
+Hecke operator `T_p` of `maassHeckeOperatorChar`, which is `U_p` for `p ∣ N`. -/
 lemma IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_even
     (hF : IsMaassCuspNewform N R F) (hs : IsEvenMaassForm (F ∘ ofComplex)) (hp : p.Prime) :
     letI f : ℍ → ℂ := maassNormalisedNewform R F
@@ -286,9 +286,9 @@ lemma IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_even
 
 /-- **The coefficient `c(p)` of an odd Maass cusp newform is its Hecke eigenvalue** (LMFDB
 `mf.maass.mwf.fourierexpansion`): for an odd Maass cusp newform `F` of weight `0` on `Γ₀(N)`,
-`N ≠ 0`, with trivial character, its normalisation `f` by `c(1) = 1` (`maassNormalisedNewform`)
-and every prime `p`, `T_p f = c(p) f` for the coefficient `c(p)` of the sine expansion of `f` and
-the Hecke operator `T_p` of `maassHeckeOperatorChar`, which is `U_p` for `p ∣ N`. -/
+`N ≠ 0`, with trivial character, its normalisation `f` by `c(1) = 1` (`maassNormalisedNewform`) and
+every prime `p`, `T_p f = c(p) f` for the coefficient `c(p)` of the sine expansion of `f` and the
+Hecke operator `T_p` of `maassHeckeOperatorChar`, which is `U_p` for `p ∣ N`. -/
 lemma IsMaassCuspNewform.maassHeckeOperatorChar_maassNormalisedNewform_of_odd
     (hF : IsMaassCuspNewform N R F) (hs : IsOddMaassForm (F ∘ ofComplex)) (hp : p.Prime) :
     letI f : ℍ → ℂ := maassNormalisedNewform R F

@@ -14,16 +14,16 @@ Let `X` be a regular proper curve over a field `k`, such as a smooth projective 
 integral curve, with function field `F = k(X)`, of which `k` is the exact constant field, and genus
 `g`. For a divisor `D` of `F / k` with nonzero Riemann–Roch space `L(D) ⊆ F`, the complete linear
 system `|D|` defines a `k`-morphism `X → ℙ(L(D))` to `ℙ(L(D)) = Proj (Sym_k L(D))`, the projective
-space of hyperplanes of `L(D)`, `ℙ^{n - 1}` for `n = ℓ(D)`: in a basis `f_1, …, f_n` of `L(D)` it
-is `P ↦ [f_1(P) : ⋯ : f_n(P)]`. It is the unique `k`-morphism whose generic point has homogeneous
-coordinates the inclusion `L(D) ⊆ F`, the `F`-point `[f_1 : ⋯ : f_n]`, which on the chart
-`D₊(s)` of any nonzero `s ∈ L(D)` has affine coordinates the `f_i / s`; it exists because the local
-rings of `X` are valuation rings and `ℙ(L(D))` is proper (Tau Ceti's
+space of hyperplanes of `L(D)`, `ℙ^{n - 1}` for `n = ℓ(D)`: in a basis `f_1, …, f_n` of `L(D)` it is
+`P ↦ [f_1(P) : ⋯ : f_n(P)]`. It is the unique `k`-morphism whose generic point has homogeneous
+coordinates the inclusion `L(D) ⊆ F`, the `F`-point `[f_1 : ⋯ : f_n]`, which on the chart `D₊(s)` of
+any nonzero `s ∈ L(D)` has affine coordinates the `f_i / s`; it exists because the local rings of
+`X` are valuation rings and `ℙ(L(D))` is proper (Tau Ceti's
 `AlgebraicGeometry.Scheme.homOfFunctionField`).
 
 The canonical map is the morphism of the complete linear system of a canonical divisor `K`, a
-divisor in Tau Ceti's canonical class, here the divisor of a chosen nonzero Weil differential.
-Since `ℓ(K) = g`, it is a morphism `X → ℙ^{g - 1}`, defined for `g ≥ 1`; another canonical divisor
+divisor in Tau Ceti's canonical class, here the divisor of a chosen nonzero Weil differential. Since
+`ℓ(K) = g`, it is a morphism `X → ℙ^{g - 1}`, defined for `g ≥ 1`; another canonical divisor
 `K + div h` gives the same map up to the isomorphism `L(K + div h) ≅ L(K)`, `f ↦ h f`. The canonical
 model is its image, the scheme-theoretic image `Scheme.Hom.image`, a closed subscheme of
 `ℙ^{g - 1}`. The LMFDB uses this name for non-hyperelliptic curves of genus `g ≥ 2`, for which the
@@ -34,8 +34,8 @@ The local rings of a smooth curve at its points of codimension one are regular o
 hence discrete valuation rings, so the definitions apply to LeanBridge's smooth proper algebraic
 curves (`AlgebraicGeometry.Scheme.IsAlgebraicCurveOver`). That `k` is the exact constant field is a
 hypothesis, which Tau Ceti's
-`TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_functionField_of_geometricallyIntegral` supplies
-for geometrically integral curves, such as these; only `g ≥ 1` then remains to be assumed.
+`TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_functionField_of_geometricallyIntegral` supplies for
+geometrically integral curves, such as these; only `g ≥ 1` then remains to be assumed.
 
 ## Main definitions
 
@@ -55,8 +55,8 @@ for geometrically integral curves, such as these; only `g ≥ 1` then remains to
   `ℙ^{g - 1}`.
 * `AlgebraicGeometry.Scheme.fromSpecStalk_linearSystemMap`: the generic point of `X` is sent to the
   point with homogeneous coordinates `L(D) ⊆ F`, read on the chart of any nonzero `s ∈ L(D)`.
-* `AlgebraicGeometry.Scheme.eq_linearSystemMap_iff`: the morphism of `|D|` is the only
-  `k`-morphism doing so.
+* `AlgebraicGeometry.Scheme.eq_linearSystemMap_iff`: the morphism of `|D|` is the only `k`-morphism
+  doing so.
 -/
 
 open CategoryTheory TauCeti AlgebraicGeometry HomogeneousLocalization SetLike
@@ -196,8 +196,8 @@ as a smooth projective curve, whose function field `F` has exact constant field 
 `linearSystemMap` of the complete linear system of the canonical divisor `K` of
 `LeanBridge.canonicalDivisor`, to `Proj (Sym_k L(K))` with `ℓ(K) = g`
 (`LeanBridge.finrank_riemannRochSpace_canonicalDivisor`). In a basis `f_1, …, f_g` of `L(K)`, whose
-elements correspond to the regular differentials `f_i ω` for the differential `ω` of divisor `K`,
-it is `P ↦ [f_1(P) : ⋯ : f_g(P)]`. -/
+elements correspond to the regular differentials `f_i ω` for the differential `ω` of divisor `K`, it
+is `P ↦ [f_1(P) : ⋯ : f_g(P)]`. -/
 noncomputable def canonicalMap : X ⟶ Proj (SymmetricAlgebra.homogeneousSubmodule k
     (riemannRochSpace (LeanBridge.canonicalDivisor IsCurveOver.isFunctionField hex))) :=
   linearSystemMap _ (LeanBridge.riemannRochSpace_canonicalDivisor_ne_bot _ hex hg)
@@ -206,8 +206,8 @@ noncomputable def canonicalMap : X ⟶ Proj (SymmetricAlgebra.homogeneousSubmodu
 such as a smooth projective curve, whose function field has exact constant field `k` and genus
 `g ≥ 1`: the image of its canonical map `X → ℙ^{g - 1}`, the scheme-theoretic image
 `Scheme.Hom.image`, a closed subscheme of `ℙ^{g - 1}` by `Scheme.Hom.imageι`. The LMFDB uses this
-name when `X` is not hyperelliptic and `g ≥ 2`, the canonical map being then a closed immersion
-onto a projectively normal curve (not proved here). -/
+name when `X` is not hyperelliptic and `g ≥ 2`, the canonical map being then a closed immersion onto
+a projectively normal curve (not proved here). -/
 noncomputable abbrev canonicalModel : Scheme.{u} :=
   (canonicalMap hex hg).image
 

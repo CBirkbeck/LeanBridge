@@ -4,29 +4,29 @@ import LeanBridge.ForMathlib.LinearAlgebra.QuadraticForm.DicksonInvariant
 # The groups `Ω^±(2m, q)`, `PΩ^±(2m, q)` and `D(n, q)` for even `q`
 
 For a quadratic form `Q` with nondegenerate polar form on a finite-dimensional vector space over a
-field of characteristic `2` (necessarily of even dimension), the group `Ω(Q)` of LMFDB
-`group.omega` is the kernel of the knowl's *quasideterminant* `g ↦ (-1) ^ dim ker (g - 1)` on
-`SO(Q)`: the elements whose fixed space has even dimension. It is the kernel of the Dickson
-invariant (`QuadraticForm.dicksonInvariant`), which is a homomorphism, so `Ω(Q)` is a subgroup,
-of index `2` when `Q` is not the zero space. Over `𝔽_q` with `q` even:
+field of characteristic `2` (necessarily of even dimension), the group `Ω(Q)` of LMFDB `group.omega`
+is the kernel of the knowl's *quasideterminant* `g ↦ (-1) ^ dim ker (g - 1)` on `SO(Q)`: the
+elements whose fixed space has even dimension. It is the kernel of the Dickson invariant
+(`QuadraticForm.dicksonInvariant`), which is a homomorphism, so `Ω(Q)` is a subgroup, of index `2`
+when `Q` is not the zero space. Over `𝔽_q` with `q` even:
 
 * `Ω⁺(2m, q)` is `Ω` of the hyperbolic form `x₁ y₁ + ⋯ + x_m y_m`;
 * `Ω⁻(2m + 2, q)` is `Ω` of the elliptic form `x₁ y₁ + ⋯ + x_m y_m + (z² + z w + ζ w²)`;
-* `PΩ^±` is the quotient of `Ω^±` by its scalar automorphisms, a trivial subgroup in
-  characteristic `2`, so that `PΩ(Q) ≅ Ω(Q)`;
+* `PΩ^±` is the quotient of `Ω^±` by its scalar automorphisms, a trivial subgroup in characteristic
+  `2`, so that `PΩ(Q) ≅ Ω(Q)`;
 * the Chevalley group `D(n, q)` of LMFDB `group.chevalley` is `Ω⁺(2n, q)`.
 
 In odd dimension the LMFDB takes `Ω(2m + 1, q) = SO(2m + 1, q)` for even `q`: Tau Ceti's
 `TauCeti.QuadraticMap.specialOrthogonalGroup` of the parabolic form, which is nondegenerate
 (`QuadraticForm.nondegenerate_parabolicForm'`), and `PΩ(2m + 1, q)` is
-`QuadraticForm.projectiveSpecialOrthogonalGroup` of that form. For odd `q`, `Ω` is the kernel of
-the spinor norm (`QuadraticForm.omegaGroup`).
+`QuadraticForm.projectiveSpecialOrthogonalGroup` of that form. For odd `q`, `Ω` is the kernel of the
+spinor norm (`QuadraticForm.omegaGroup`).
 
 ## Main definitions
 
 * `QuadraticForm.dicksonOmegaGroup` (LMFDB `group.omega`): `Ω(Q)` in characteristic `2`.
-* `QuadraticForm.dicksonOmegaPlusGroup`, `QuadraticForm.dicksonOmegaMinusGroup`
-  (LMFDB `group.omega`): `Ω⁺(2m, q)` and `Ω⁻(2m + 2, q)` for even `q`.
+* `QuadraticForm.dicksonOmegaPlusGroup`, `QuadraticForm.dicksonOmegaMinusGroup` (LMFDB
+  `group.omega`): `Ω⁺(2m, q)` and `Ω⁻(2m + 2, q)` for even `q`.
 * `QuadraticForm.projectiveDicksonOmegaGroup` (LMFDB `group.omega`): `PΩ(Q)` in characteristic `2`.
 * `QuadraticForm.projectiveDicksonOmegaGroupEquiv`: `PΩ(Q) ≃* Ω(Q)`.
 * `QuadraticForm.chevalleyDOfCharTwo` (LMFDB `group.chevalley`): `D(n, q) = Ω⁺(2n, q)` for even `q`.
@@ -35,8 +35,8 @@ the spinor norm (`QuadraticForm.omegaGroup`).
 
 * `QuadraticForm.dicksonOmegaGroup_eq_comap_ker_quasideterminant`: `Ω(Q)` is the kernel of the
   quasideterminant on `SO(Q)`.
-* `QuadraticForm.mem_dicksonOmegaGroup_iff`: `g ∈ Ω(Q)` exactly when the fixed space of `g` has
-  even dimension.
+* `QuadraticForm.mem_dicksonOmegaGroup_iff`: `g ∈ Ω(Q)` exactly when the fixed space of `g` has even
+  dimension.
 * `QuadraticForm.index_dicksonOmegaGroup`: `Ω(Q)` has index `2` in `SO(Q)` on a nonzero space, and
   `QuadraticForm.index_dicksonOmegaPlusGroup`, `QuadraticForm.index_dicksonOmegaMinusGroup` for
   `Ω⁺(2m + 2, q)` and `Ω⁻(2m + 2, q)`.
@@ -51,10 +51,10 @@ namespace QuadraticForm
 variable {K V : Type*} [Field K] [CharP K 2] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
   (Q : QuadraticForm K V) (hQ : (polarBilin Q).ker = ⊥)
 
-/-- The group **`Ω(Q)`** (LMFDB `group.omega`) of a quadratic form `Q` with nondegenerate polar
-form on a finite-dimensional vector space over a field of characteristic `2`: the kernel on
-`SO(Q)` of the Dickson invariant, or equivalently of the knowl's quasideterminant
-`g ↦ (-1) ^ dim ker (g - 1)` (`QuadraticForm.dicksonOmegaGroup_eq_comap_ker_quasideterminant`,
+/-- The group **`Ω(Q)`** (LMFDB `group.omega`) of a quadratic form `Q` with nondegenerate polar form
+on a finite-dimensional vector space over a field of characteristic `2`: the kernel on `SO(Q)` of
+the Dickson invariant, or equivalently of the knowl's quasideterminant `g ↦ (-1) ^ dim ker (g - 1)`
+(`QuadraticForm.dicksonOmegaGroup_eq_comap_ker_quasideterminant`,
 `QuadraticForm.mem_dicksonOmegaGroup_iff`). Here `SO(Q) = O(Q)`
 (`QuadraticForm.specialOrthogonalGroup_eq_orthogonalGroup`). For odd `q`, `Ω` is the kernel of the
 spinor norm instead (`QuadraticForm.omegaGroup`): there the knowl's quasideterminant is the
@@ -121,16 +121,16 @@ noncomputable def projectiveDicksonOmegaGroupEquiv :
 
 variable (K) (m : ℕ)
 
-/-- The group **`Ω⁺(2m, q)`** (LMFDB `group.omega`), for `K = 𝔽_q` with `q` even: `Ω`, the kernel
-of the Dickson invariant on `SO`, of the hyperbolic form `x₁ y₁ + ⋯ + x_m y_m`, whose polar form is
+/-- The group **`Ω⁺(2m, q)`** (LMFDB `group.omega`), for `K = 𝔽_q` with `q` even: `Ω`, the kernel of
+the Dickson invariant on `SO`, of the hyperbolic form `x₁ y₁ + ⋯ + x_m y_m`, whose polar form is
 nondegenerate. -/
 noncomputable abbrev dicksonOmegaPlusGroup :
     Subgroup (specialOrthogonalGroup (hyperbolicForm K m)) :=
   dicksonOmegaGroup (hyperbolicForm K m) (ker_polarBilin_hyperbolicForm K m)
 
-/-- The Chevalley group **`D(m, q) = Ω⁺(2m, q)`** (LMFDB `group.chevalley`), for `K = 𝔽_q` with
-`q` even: the kernel of the Dickson invariant on the special orthogonal group of the hyperbolic
-form `x₁ y₁ + ⋯ + x_m y_m`. -/
+/-- The Chevalley group **`D(m, q) = Ω⁺(2m, q)`** (LMFDB `group.chevalley`), for `K = 𝔽_q` with `q`
+even: the kernel of the Dickson invariant on the special orthogonal group of the hyperbolic form
+`x₁ y₁ + ⋯ + x_m y_m`. -/
 noncomputable abbrev chevalleyDOfCharTwo : Subgroup (specialOrthogonalGroup (hyperbolicForm K m)) :=
   dicksonOmegaPlusGroup K m
 

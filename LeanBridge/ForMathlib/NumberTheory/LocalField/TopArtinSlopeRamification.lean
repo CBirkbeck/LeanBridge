@@ -18,8 +18,8 @@ with its canonical structure of nonarchimedean local field.
 
 ## Main results
 
-* `IsNonarchimedeanLocalField.topArtinSlopeOfIsGalois_eq_zero_iff`: the top Artin slope of a
-  finite Galois extension is `0` exactly when it is unramified.
+* `IsNonarchimedeanLocalField.topArtinSlopeOfIsGalois_eq_zero_iff`: the top Artin slope of a finite
+  Galois extension is `0` exactly when it is unramified.
 * `IsNonarchimedeanLocalField.topArtinSlopeOfIsGalois_le_one_iff`: it is at most `1` exactly when
   the extension is tamely ramified.
 * `IsNonarchimedeanLocalField.topArtinSlopeOfIsGalois_eq_one_iff`: it is `1` exactly when the
@@ -116,8 +116,8 @@ lemma topArtinSlope_eq_zero_iff :
 
 /-- **Top Artin slope at most `1` means a tamely ramified Galois closure** (LMFDB
 `modlgal.top_slope`): the top Artin slope of a finite separable extension `E / K` of a
-nonarchimedean local field is at most `1` exactly when the Galois closure of `E` is tamely
-ramified over `K`. -/
+nonarchimedean local field is at most `1` exactly when the Galois closure of `E` is tamely ramified
+over `K`. -/
 lemma topArtinSlope_le_one_iff :
     topArtinSlope K E ≤ 1 ↔ IsTamelyRamified K (Algebra.galoisClosure K E) :=
   topArtinSlopeOfIsGalois_le_one_iff K _

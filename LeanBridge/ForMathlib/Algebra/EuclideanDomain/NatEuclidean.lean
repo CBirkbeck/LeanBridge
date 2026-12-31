@@ -6,11 +6,11 @@ import Mathlib.RingTheory.PrincipalIdealDomain
 # Euclidean domains with a natural-number-valued Euclidean function
 
 The LMFDB calls an integral domain `R` Euclidean if there is a function `ν : R ∖ {0} → ℕ` such that
-every `a` can be divided by every `b ≠ 0` with a remainder `r` that is `0` or satisfies
-`ν r < ν b`. Mathlib's `EuclideanDomain` carries a quotient and a remainder as data and allows any
-well-founded relation in place of `ν`, together with the condition `¬ r (a * b) a`. This file shows
-that the LMFDB notion gives a Mathlib Euclidean domain, after replacing `ν` by
-`a ↦ 1 + min_{b ≠ 0} ν (a b)` on `R ∖ {0}`, and hence a principal ideal domain.
+every `a` can be divided by every `b ≠ 0` with a remainder `r` that is `0` or satisfies `ν r < ν b`.
+Mathlib's `EuclideanDomain` carries a quotient and a remainder as data and allows any well-founded
+relation in place of `ν`, together with the condition `¬ r (a * b) a`. This file shows that the
+LMFDB notion gives a Mathlib Euclidean domain, after replacing `ν` by `a ↦ 1 + min_{b ≠ 0} ν (a b)`
+on `R ∖ {0}`, and hence a principal ideal domain.
 
 ## Main definitions
 
@@ -65,8 +65,8 @@ lemma exists_minFun_lt (hν : ∀ a b : R, b ≠ 0 → ∃ q r : R, a = b * q + 
   exact (hr.resolve_left hr₀).trans_eq hc
 
 /-- The **Euclidean domain** structure (Mathlib's `EuclideanDomain`) of an integral domain that is
-Euclidean in the sense of the LMFDB (`IsNatEuclidean`), with the well-founded relation
-`ν' x < ν' y` for the modified Euclidean function `ν'` (`IsNatEuclidean.minFun`). -/
+Euclidean in the sense of the LMFDB (`IsNatEuclidean`), with the well-founded relation `ν' x < ν' y`
+for the modified Euclidean function `ν'` (`IsNatEuclidean.minFun`). -/
 @[instance_reducible]
 noncomputable def toEuclideanDomain (h : IsNatEuclidean R) : EuclideanDomain R :=
   open scoped Classical in

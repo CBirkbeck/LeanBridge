@@ -79,8 +79,8 @@ def IsWellFormed : LabelIndex → Prop
   | smallGroupId d => 0 < d
   | letterCode code => IsLetterCode code
 
-/-- The second part of a group label as a string: the small group id in decimal, or the letter
-code. -/
+/-- The second part of a group label as a string: the small group id in decimal, or the letter code.
+-/
 def toString : LabelIndex → String
   | smallGroupId d => d.repr
   | letterCode code => code
@@ -123,8 +123,8 @@ end Label
 variable {ℓ : ∀ (G : Type u) [Group G] [Finite G], Label}
 
 variable (ℓ) in
-/-- An assignment `ℓ` of labels to the finite groups is a **labelling** (LMFDB `group.label`) if
-the label of every group is consistent with it, and the second parts of the labels distinguish the
+/-- An assignment `ℓ` of labels to the finite groups is a **labelling** (LMFDB `group.label`) if the
+label of every group is consistent with it, and the second parts of the labels distinguish the
 groups of each order up to isomorphism. The LMFDB's labels, defined on the groups of its database by
 the SmallGroups library and the order in which groups were added to the LMFDB, extend to such an
 assignment; which labelling they give is a database numbering, not determined here. -/
@@ -169,10 +169,10 @@ lemma isConsistent_toLabel_iff : s.toLabel.IsConsistent G ↔ s.IsConsistent G :
 
 end SmallGroupId
 
-/-- An assignment `d` of integers to the finite groups is a **small group identification**
-(LMFDB `group.small_group_label`) of the groups whose orders lie in `S` if it is positive on these
-groups and distinguishes those of the same order up to isomorphism, as the second entries `d` of the
-small group ids `[n, d]` do for the orders `n` of the SmallGroups library. -/
+/-- An assignment `d` of integers to the finite groups is a **small group identification** (LMFDB
+`group.small_group_label`) of the groups whose orders lie in `S` if it is positive on these groups
+and distinguishes those of the same order up to isomorphism, as the second entries `d` of the small
+group ids `[n, d]` do for the orders `n` of the SmallGroups library. -/
 def IsSmallGroupIdentification (d : ∀ (G : Type u) [Group G] [Finite G], ℕ) : Prop :=
   (∀ (G : Type u) [Group G] [Finite G], Nat.card G ∈ S → 0 < d G) ∧ DistinguishesIsoClasses S d
 
@@ -220,8 +220,8 @@ lemma exists_isSmallGroupIdentification :
   · dsimp only
     rw [← h, mulTables_congr _ e]
 
-/-- **Labellings exist** (LMFDB `group.label`): for instance the labels `N.d` whose second parts
-are positive integers distinguishing the finite groups of each order up to isomorphism. -/
+/-- **Labellings exist** (LMFDB `group.label`): for instance the labels `N.d` whose second parts are
+positive integers distinguishing the finite groups of each order up to isomorphism. -/
 lemma exists_isLabelling : ∃ ℓ : ∀ (G : Type u) [Group G] [Finite G], Label, IsLabelling ℓ := by
   rcases exists_isSmallGroupIdentification.{u} with ⟨d, hd, hd'⟩
   exact ⟨fun G _ _ ↦ ⟨Nat.card G, .smallGroupId (d G)⟩, fun G _ _ ↦ ⟨rfl, hd G trivial⟩,

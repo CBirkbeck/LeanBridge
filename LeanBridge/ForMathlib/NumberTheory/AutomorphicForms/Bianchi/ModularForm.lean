@@ -7,8 +7,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Level
 Let `K` be an imaginary quadratic field, embedded in `ℂ` by `σ`, and `Γ` a subgroup of `GL₂(𝓞_K)`,
 such as the level `Γ₀(𝔑)` of an integral ideal `𝔑`. A Bianchi modular form of weight `k` and level
 `Γ` is a real analytic function `F : ℋ₃ → ℂ^{k+1}` such that `F ∣_k γ = F` for `γ ∈ Γ`, `F` is
-harmonic and `F` has at worst polynomial growth at the cusps. It is a cusp form if the constant
-term of `F ∣_k g` vanishes for every `g ∈ SL(2, K)`, that is at every cusp.
+harmonic and `F` has at worst polynomial growth at the cusps. It is a cusp form if the constant term
+of `F ∣_k g` vanishes for every `g ∈ SL(2, K)`, that is at every cusp.
 
 ## Main definitions
 
@@ -20,8 +20,8 @@ term of `F ∣_k g` vanishes for every `g ∈ SL(2, K)`, that is at every cusp.
 * `HyperbolicThreeSpace.IsBianchiCuspidal` (LMFDB `mf.bianchi`, `mf.bianchi.spaces`): cuspidality.
 * `HyperbolicThreeSpace.bianchiModularForms` (LMFDB `mf.bianchi.spaces`): the space `M_k(Γ)`.
 * `HyperbolicThreeSpace.bianchiCuspForms` (LMFDB `mf.bianchi.spaces`): the space `S_k(Γ)`.
-* `HyperbolicThreeSpace.HasBianchiSign` (LMFDB `mf.bianchi.sign`): the sign, minus the eigenvalue
-  of the Fricke involution.
+* `HyperbolicThreeSpace.HasBianchiSign` (LMFDB `mf.bianchi.sign`): the sign, minus the eigenvalue of
+  the Fricke involution.
 -/
 
 open Complex Matrix MeasureTheory NumberField
@@ -46,8 +46,8 @@ def IsBianchiSlashInvariant : Prop :=
     (g : Matrix (Fin 2) (Fin 2) ℂ) = s⁻¹ • (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)).map
       (σ.comp (algebraMap (𝓞 K) K)) → bianchiSlash k g F = F
 
-/-- `F : ℋ₃ → ℂ^{k+1}` has **at worst polynomial growth at the cusps** (LMFDB `mf.bianchi`) of
-`K`, embedded in `ℂ` by `σ`: for every `g ∈ SL(2, K)`, which moves `∞` to the cusp `g ∞ ∈ ℙ¹(K)`,
+/-- `F : ℋ₃ → ℂ^{k+1}` has **at worst polynomial growth at the cusps** (LMFDB `mf.bianchi`) of `K`,
+embedded in `ℂ` by `σ`: for every `g ∈ SL(2, K)`, which moves `∞` to the cusp `g ∞ ∈ ℙ¹(K)`,
 `‖(F ∣_k g)(x, y)‖ ≤ C yⁿ` for some `C` and `n` and all `x ∈ ℂ` and `y ≥ 1`. For a form, `F ∣_k g`
 is periodic in `x` under a lattice, so the bound need only hold on a compact set of `x`. -/
 def HasPolynomialGrowthAtCusps : Prop :=
@@ -56,8 +56,8 @@ def HasPolynomialGrowthAtCusps : Prop :=
 
 /-- A **Bianchi modular form** (LMFDB `mf.bianchi`) of **weight** `k` (LMFDB `mf.bianchi.weight`)
 and level `Γ ⊆ GL₂(𝓞_K)` (such as `Γ₀(𝔑)`, `Ideal.gamma0GL`), for `K` embedded in `ℂ` by `σ`: a
-function `F : ℋ₃ → ℂ^{k+1}` which is real analytic, invariant under the weight `k` slash operator
-of `Γ`, harmonic (the Casimir operators of `SL(2, ℂ)` act on its lift by the scalar of the weight,
+function `F : ℋ₃ → ℂ^{k+1}` which is real analytic, invariant under the weight `k` slash operator of
+`Γ`, harmonic (the Casimir operators of `SL(2, ℂ)` act on its lift by the scalar of the weight,
 which is `0` in weight `2`), and of at worst polynomial growth at every cusp.
 
 The LMFDB asks `K` to be imaginary quadratic of class number `1` and `Γ` to be a congruence
@@ -82,10 +82,10 @@ def cuspTranslations (g : SL(2, K)) : AddSubgroup ℂ :=
     (γ : Matrix (Fin 2) (Fin 2) (𝓞 K)).map (algebraMap (𝓞 K) K) =
       (g : Matrix (Fin 2) (Fin 2) K) * !![1, a; 0, 1] * (g⁻¹ : SL(2, K))}
 
-/-- `F : ℋ₃ → ℂ^{k+1}` is **cuspidal** (LMFDB `mf.bianchi`, `mf.bianchi.spaces`) for the level
-`Γ`: it vanishes at every cusp, that is the constant term of `F ∣_k g` vanishes for every
-`g ∈ SL(2, K)`: `∫_{ℂ / Λ} (F ∣_k g)(x, y) dx = 0` for every `y > 0`, where `Λ` is the lattice of
-translations fixing the cusp `g ∞`, the integral being over any fundamental domain of `Λ` (on which
+/-- `F : ℋ₃ → ℂ^{k+1}` is **cuspidal** (LMFDB `mf.bianchi`, `mf.bianchi.spaces`) for the level `Γ`:
+it vanishes at every cusp, that is the constant term of `F ∣_k g` vanishes for every `g ∈ SL(2, K)`:
+`∫_{ℂ / Λ} (F ∣_k g)(x, y) dx = 0` for every `y > 0`, where `Λ` is the lattice of translations
+fixing the cusp `g ∞`, the integral being over any fundamental domain of `Λ` (on which
 `x ↦ (F ∣_k g)(x, y)` is integrable, as it is continuous and periodic for a form). -/
 def IsBianchiCuspidal : Prop :=
   ∀ (g : SL(2, K)) (y : ℝ) (P : Set ℂ), 0 < y → IsAddFundamentalDomain (cuspTranslations σ Γ g) P →

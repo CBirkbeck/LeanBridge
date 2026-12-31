@@ -23,8 +23,8 @@ degree `d` of the family, and its Bézout module is `ℤ^d / B ℤ^d`.
 
 * `Hypergeometric.Parameters.degree_eq_sum_totient_B`: the degree is also `∑_{b ∈ B} φ(b)`.
 * `Hypergeometric.CuspIndex.natDegree_cyclotomicProd`: `Φ_C` has degree `d`.
-* `Hypergeometric.Parameters.bezoutDeterminant_eq`: the Bézout determinant is
-  `(-1)^(d(d-1)/2)` times the resultant of `Φ_A` and `Φ_B`.
+* `Hypergeometric.Parameters.bezoutDeterminant_eq`: the Bézout determinant is `(-1)^(d(d-1)/2)`
+  times the resultant of `Φ_A` and `Φ_B`.
 -/
 
 open Polynomial
@@ -86,8 +86,8 @@ lemma Parameters.bezoutDeterminant_eq :
   det_bezoutMatrix P.A.natDegree_cyclotomicProd.le P.B.natDegree_cyclotomicProd.le
 
 /-- The **Bézout module** of a hypergeometric family (LMFDB `hgm.bezout_module`): the `ℤ`-module
-`ℤ^d / B ℤ^d` with relations matrix the Bézout matrix `B`, where `d` is the degree. The knowl
-calls it finite: the Bézout determinant is nonzero, as `Φ_A` and `Φ_B` are coprime
+`ℤ^d / B ℤ^d` with relations matrix the Bézout matrix `B`, where `d` is the degree. The knowl calls
+it finite: the Bézout determinant is nonzero, as `Φ_A` and `Φ_B` are coprime
 (`Hypergeometric.Parameters.bezoutDeterminant_ne_zero`), and the module has order `|det B|`
 (`Hypergeometric.Parameters.card_bezoutModule`), both in
 `LeanBridge.ForMathlib.NumberTheory.Hypergeometric.BezoutModuleFinite`. -/

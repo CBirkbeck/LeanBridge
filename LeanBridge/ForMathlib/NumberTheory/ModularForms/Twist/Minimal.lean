@@ -8,9 +8,9 @@ A newform is *minimal* (LMFDB `cmf.minimal`) if it is not a twist of a newform o
 Since twist equivalence is symmetric, the two notions agree, and every twist class contains twist
 minimal newforms, which all have the same level.
 
-The level of Tau Ceti's newform `f : HeckeRing.GL2.Newform N k` is `N`, the level of `Γ₁(N)`, as
-for the newforms of `S_k^new(N, χ)` in the LMFDB. Twists are taken in the sense of twist
-equivalence, `HeckeRing.GL2.Newform.IsTwistEquivalent`.
+The level of Tau Ceti's newform `f : HeckeRing.GL2.Newform N k` is `N`, the level of `Γ₁(N)`, as for
+the newforms of `S_k^new(N, χ)` in the LMFDB. Twists are taken in the sense of twist equivalence,
+`HeckeRing.GL2.Newform.IsTwistEquivalent`.
 
 The LMFDB designates as the *minimal twist* of a twist class its twist minimal newform of minimal
 character with the lexicographically least label (LMFDB `cmf.minimal_twist`). That choice is a
@@ -18,8 +18,8 @@ database convention and is not formalised.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.IsMinimal`: `f` is not a twist of a newform of lower level
-  (LMFDB `cmf.minimal`).
+* `HeckeRing.GL2.Newform.IsMinimal`: `f` is not a twist of a newform of lower level (LMFDB
+  `cmf.minimal`).
 * `HeckeRing.GL2.Newform.IsTwistMinimal`: the level of `f` is the least level in its twist class
   (LMFDB `cmf.twist_minimal`).
 
@@ -27,8 +27,7 @@ database convention and is not formalised.
 
 * `HeckeRing.GL2.Newform.isMinimal_iff_isTwistMinimal`: minimal and twist minimal newforms are the
   same.
-* `HeckeRing.GL2.Newform.exists_isTwistMinimal`: every twist class contains a twist minimal
-  newform.
+* `HeckeRing.GL2.Newform.exists_isTwistMinimal`: every twist class contains a twist minimal newform.
 * `HeckeRing.GL2.Newform.IsTwistMinimal.eq_of_isTwistEquivalent`: twist equivalent twist minimal
   newforms have the same level.
 -/

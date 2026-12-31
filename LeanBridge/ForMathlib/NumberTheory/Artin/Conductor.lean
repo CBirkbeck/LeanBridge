@@ -16,8 +16,8 @@ does not depend on the choice of `Q`, and the conductor of `ρ` is `∏_p p^f(ρ
 The exponents are defined as rational numbers and the conductor as a real number. Artin's theorem
 that the exponents are natural numbers, so that the conductor is a positive integer, is proved in
 `LeanBridge.ForMathlib.NumberTheory.Artin.ConductorIntegrality`, and the independence of the
-conductor from the Galois extension `K` through which an Artin representation of `Gal(ℚ̄/ℚ)`
-factors in `LeanBridge.ForMathlib.NumberTheory.Artin.ConductorInflation`. For a one-dimensional
+conductor from the Galois extension `K` through which an Artin representation of `Gal(ℚ̄/ℚ)` factors
+in `LeanBridge.ForMathlib.NumberTheory.Artin.ConductorInflation`. For a one-dimensional
 representation and an abelian `K`, `LeanBridge.ForMathlib.NumberTheory.Artin.DimensionOneConductor`
 identifies the conductor with that of the abelian field cut out by the representation.
 
@@ -31,8 +31,8 @@ identifies the conductor with that of the abelian field cut out by the represent
 
 ## Main results
 
-* `Representation.artinConductorExponentAt_smul` and `Representation.artinConductorExponent_eq`:
-  the exponent does not depend on the prime above `p`.
+* `Representation.artinConductorExponentAt_smul` and `Representation.artinConductorExponent_eq`: the
+  exponent does not depend on the prime above `p`.
 * `Representation.artinConductorExponentAt_eq_zero` and
   `Representation.artinConductorExponent_eq_zero`: the exponent vanishes at unramified primes.
 * `Representation.artinConductorExponentAt_pos` and `Representation.artinConductorExponent_pos`: the
@@ -271,8 +271,8 @@ lemma exists_artinConductorExponentAt_eq_sum : ∃ N : ℕ, ρ.artinConductorExp
 
 variable [Q.LiesOver (Ideal.span {(p : ℤ)})]
 
-/-- **The exponent of the Artin conductor at `p` is its exponent at any prime above `p`**, since
-the Galois group acts transitively on the primes above `p`. -/
+/-- **The exponent of the Artin conductor at `p` is its exponent at any prime above `p`**, since the
+Galois group acts transitively on the primes above `p`. -/
 lemma artinConductorExponent_eq : ρ.artinConductorExponent p = ρ.artinConductorExponentAt Q := by
   have : (Ideal.span {(p : ℤ)}).IsPrime := isPrime_span_natCast p
   rcases Ideal.exists_smul_eq_of_isGaloisGroup (Ideal.span {(p : ℤ)})

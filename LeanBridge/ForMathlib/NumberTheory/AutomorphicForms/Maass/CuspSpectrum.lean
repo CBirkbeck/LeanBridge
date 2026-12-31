@@ -411,8 +411,8 @@ lemma finite_of_forall_maassPetersson_eq_zero {α : Type} {S : Set α} {ψ : α 
 variable (Λ) in
 /-- **Discreteness of the spectrum of Maass cusp forms** (Selberg; LMFDB `mf.maass.spectral_index`):
 for `N ≠ 0`, the Maass cusp forms on `Γ₀(N)` with character `χ` have finitely many eigenvalues below
-every bound, eigenforms of different eigenvalues being orthogonal
-(`maassPetersson_eq_zero_of_ne`). -/
+every bound, eigenforms of different eigenvalues being orthogonal (`maassPetersson_eq_zero_of_ne`).
+-/
 lemma finite_maassCuspSpectrum_inter_Iic : (maassCuspSpectrum N χ ∩ Iic Λ).Finite := by
   have hch :
       ∀ x ∈ maassCuspSpectrum N χ ∩ Iic Λ, ∃ F : ℍ → ℂ, F ≠ 0 ∧ F ∈ maassCuspSpace N χ (x : ℂ) :=
@@ -426,10 +426,10 @@ lemma finite_maassCuspSpectrum_inter_Iic : (maassCuspSpectrum N χ ∩ Iic Λ).F
   exact fun he ↦ hxy (Complex.ofReal_injective he)
 
 variable (a) in
-/-- **The eigenspaces of Maass cusp forms are finite-dimensional** (LMFDB
-`mf.maass.spectral_index`, `mf.maass.mwf.dimension`): for `N ≠ 0`, the space of Maass cusp forms on
-`Γ₀(N)` with character `χ` and eigenvalue `λ` has finite dimension, an orthonormal family in it
-having a bounded number of elements (`exists_forall_card_le`). -/
+/-- **The eigenspaces of Maass cusp forms are finite-dimensional** (LMFDB `mf.maass.spectral_index`,
+`mf.maass.mwf.dimension`): for `N ≠ 0`, the space of Maass cusp forms on `Γ₀(N)` with character `χ`
+and eigenvalue `λ` has finite dimension, an orthonormal family in it having a bounded number of
+elements (`exists_forall_card_le`). -/
 lemma finite_maassCuspSpace : Module.Finite ℂ (maassCuspSpace N χ a) := by
   classical
   by_cases ha : conj a = a

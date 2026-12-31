@@ -111,8 +111,8 @@ lemma IsMaassCuspNewform.re_mem_maassNewformSpectrum (hF : IsMaassCuspNewform N 
   exact hF.1
 
 /-- **The order of the eigenvalues by `|R|`**: if `x = 1/4 + R²` with `x` real, then
-`|R|² = |x - 1/4|`, whether `R` is real or purely imaginary. So `|R|` increases with `x` above
-`1/4` and decreases with `x` below `1/4`. -/
+`|R|² = |x - 1/4|`, whether `R` is real or purely imaginary. So `|R|` increases with `x` above `1/4`
+and decreases with `x` below `1/4`. -/
 lemma norm_sq_eq_abs_of_maassEigenvalue_eq (h : maassEigenvalue R = (x : ℂ)) :
     ‖R‖ ^ 2 = |x - 1 / 4| := by
   have h1 : R ^ 2 = ((x - 1 / 4 : ℝ) : ℂ) := by
@@ -130,8 +130,8 @@ lemma maassSpectralIndex_eq_one_of_forall_le (h : x ∈ S) (hx : 1 / 4 < x)
   rw [maassSpectralIndex, ite_eq_left hx, h1, ncard_singleton]
 
 /-- **The next standard eigenvalue has the next spectral index**: if `x' ∈ S` follows `x > 1/4` in
-`S`, a set with finitely many elements below every bound, the index of `x'` is that of `x` plus
-`1`. -/
+`S`, a set with finitely many elements below every bound, the index of `x'` is that of `x` plus `1`.
+-/
 lemma maassSpectralIndex_eq_add_one (hS : ∀ y : ℝ, (S ∩ Iic y).Finite) (h' : x' ∈ S)
     (hx : 1 / 4 < x) (hlt : x < x') (hnext : ∀ y ∈ S, x < y → x' ≤ y) :
     maassSpectralIndex S x' = maassSpectralIndex S x + 1 := by

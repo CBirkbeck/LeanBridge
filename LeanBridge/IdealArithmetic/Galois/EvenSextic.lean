@@ -17,8 +17,8 @@ the block action is `Gal g = C₃`, so `Gal f ↪ C₂³ ⋊ C₃` (order 24, th
 to all of `C₂³` from a single `p = 13` Frobenius involution (via `Certificate.lean`) together with
 the cubic's `C₃` symmetry — the lower bound — avoiding multiquadratic Kummer theory.
 
-This file holds the general lemmas; the specific showcase is in `Examples/DegSixA4C2.lean`.
-See `.mathlib-quality/decomposition.md`, Result R4, and `.mathlib-quality/tickets.md`, T015–T020.
+This file holds the general lemmas; the specific showcase is in `Examples/DegSixA4C2.lean`. See
+`.mathlib-quality/decomposition.md`, Result R4, and `.mathlib-quality/tickets.md`, T015–T020.
 -/
 
 open Polynomial
@@ -40,8 +40,8 @@ theorem natDegree_comp_X_sq [Nontrivial R] [NoZeroDivisors R] (g : R[X]) :
 
 /-- **(L4.2 transport helper).** Transport a Galois group along a polynomial equality. Built with
 `subst` (not `rw`): an inline rewrite along `p = q` triggers a "motive is not type correct" failure
-because `Polynomial.Gal`'s splitting-`Fact` instance depends on the polynomial (red-team
-ATTACK-1). -/
+because `Polynomial.Gal`'s splitting-`Fact` instance depends on the polynomial (red-team ATTACK-1).
+-/
 noncomputable def galCongr {F : Type*} [Field F] {p q : F[X]} (h : p = q) : p.Gal ≃* q.Gal := by
   subst h; exact MulEquiv.refl _
 
@@ -73,10 +73,9 @@ theorem card_gal_comp_eq {F : Type*} [Field F] (p q : F[X]) (hq : q.natDegree �
 /-! ### The `±`-block system on the roots of an even polynomial `h(X²)` (Route G, L4.4)
 
 For `p = h.comp (X²)` and `L = p.SplittingField`, negation `x ↦ -x` is an involution on
-`rootSet p L` whose orbits are the `±`-pairs (the blocks). The honest Galois action
-`galActionAux` satisfies `↑(σ • x) = σ ↑x` by `rfl`, so it commutes with negation, and for a
-kernel element `σ` (fixing the roots of `h`, i.e. the block-squares) `σ • x ∈ {x, -x}`: this is
-the sign coordinate. -/
+`rootSet p L` whose orbits are the `±`-pairs (the blocks). The honest Galois action `galActionAux`
+satisfies `↑(σ • x) = σ ↑x` by `rfl`, so it commutes with negation, and for a kernel element `σ`
+(fixing the roots of `h`, i.e. the block-squares) `σ • x ∈ {x, -x}`: this is the sign coordinate. -/
 
 section EvenPoly
 
@@ -100,8 +99,8 @@ theorem negRoot_involutive : Function.Involutive (negRoot h) := fun x => Subtype
 variable (hq : (X ^ 2 : F[X]).natDegree ≠ 0)
 
 /-- **Kernel fixes the block-squares.** An element `σ ∈ ker(restrictComp)` fixes every root of `h`
-in `L` (the squares `θ` of the roots of `h(X²)`): `restrictComp = restrict h L`, and
-`restrict_smul` says `↑(restrict h L σ • θ) = σ θ`; since `restrict h L σ = 1`, this is `θ`. -/
+in `L` (the squares `θ` of the roots of `h(X²)`): `restrictComp = restrict h L`, and `restrict_smul`
+says `↑(restrict h L σ • θ) = σ θ`; since `restrict h L σ = 1`, this is `θ`. -/
 theorem fixes_rootSet_of_mem_ker {σ : (h.comp (X ^ 2)).Gal}
     (hσ : σ ∈ MonoidHom.ker (Gal.restrictComp h (X ^ 2) hq))
     (x : h.rootSet (h.comp (X ^ 2)).SplittingField) :
@@ -253,8 +252,8 @@ theorem blockSign_injective (hmon : h.Monic) :
   · rwa [← hy]
   · rw [hy, map_neg, map_neg] at hrep; exact neg_injective hrep
 
-/-- **(L4.4) `|K| ≤ 2^{deg h}`** — from injectivity of the block-sign into
-`rootSet h L → ZMod 2`. -/
+/-- **(L4.4) `|K| ≤ 2^{deg h}`** — from injectivity of the block-sign into `rootSet h L → ZMod 2`.
+-/
 theorem card_ker_le (hmon : h.Monic) :
     Nat.card (MonoidHom.ker (Gal.restrictComp h (X ^ 2) hq)) ≤ 2 ^ h.natDegree := by
   calc Nat.card (MonoidHom.ker (Gal.restrictComp h (X ^ 2) hq))
@@ -267,9 +266,9 @@ theorem card_ker_le (hmon : h.Monic) :
         rw [Nat.card_coe_set_eq]
         exact Polynomial.ncard_rootSet_le h _
 
-/-- **(L4.4, homomorphism).** On the kernel the block-sign is additive: `blockSign(στ) = blockSign σ
-+ blockSign τ` (signs compose). Needs nondegenerate blocks (`x ≠ -x`, i.e. no root is `0` and char
-≠ 2) so that "flip" is well-defined. -/
+/-- **(L4.4, homomorphism).** On the kernel the block-sign is additive:
+`blockSign(στ) = blockSign σ + blockSign τ` (signs compose). Needs nondegenerate blocks (`x ≠ -x`,
+i.e. no root is `0` and char ≠ 2) so that "flip" is well-defined. -/
 theorem blockSign_mul (hmon : h.Monic)
     (hnd : ∀ x : (h.comp (X ^ 2)).rootSet (h.comp (X ^ 2)).SplittingField,
       (x : (h.comp (X ^ 2)).SplittingField) ≠ -(x : (h.comp (X ^ 2)).SplittingField))

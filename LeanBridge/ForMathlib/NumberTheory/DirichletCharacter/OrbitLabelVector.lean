@@ -17,8 +17,8 @@ two vectors order the characters of modulus `q` in the same way: the formal labe
 
 ## Main definitions
 
-* `DirichletCharacter.orbitLabelVector` (LMFDB `character.dirichlet.conrey.orbit_label`): the
-  vector `(ord χ, Tr χ(2), …, Tr χ(q - 1))`.
+* `DirichletCharacter.orbitLabelVector` (LMFDB `character.dirichlet.conrey.orbit_label`): the vector
+  `(ord χ, Tr χ(2), …, Tr χ(q - 1))`.
 
 ## Main results
 

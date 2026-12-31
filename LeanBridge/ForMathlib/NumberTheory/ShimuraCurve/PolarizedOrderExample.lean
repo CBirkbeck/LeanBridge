@@ -7,15 +7,15 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.MaximalOrderConjugate
 # A polarized quaternion order
 
 A polarized order `(O, μ)` (LMFDB `shimcurve.polarized_order`, `PolarizedQuaternionOrder`) is an
-order `O` of an indefinite division quaternion algebra `B` over `ℚ` with a unit `μ` of `B` such
-that `μ² ∈ ℤ_{<0}` and `trd(μ x) ∈ ℤ` for all `x ∈ O`. This file gives one, so that the results
-about polarized orders apply to an actual polarized order: in `B = (-1, 3 / ℚ) = ℍ[ℚ,-1,3]`, the
-order `O = ℤ + ℤi + ℤj + ℤij` with `μ = i`, `μ² = -1`.
+order `O` of an indefinite division quaternion algebra `B` over `ℚ` with a unit `μ` of `B` such that
+`μ² ∈ ℤ_{<0}` and `trd(μ x) ∈ ℤ` for all `x ∈ O`. This file gives one, so that the results about
+polarized orders apply to an actual polarized order: in `B = (-1, 3 / ℚ) = ℍ[ℚ,-1,3]`, the order
+`O = ℤ + ℤi + ℤj + ℤij` with `μ = i`, `μ² = -1`.
 
 * `B` is a division algebra: by Tau Ceti's splitting criterion it is either a division algebra or
   isomorphic to `M₂(ℚ)`, and the latter happens exactly when `3 = x² + y²` for rational `x`, `y`.
-  But `3` is not a sum of two rational squares, as the form `x² + y² - 3z²` is anisotropic over
-  `ℚ` (Tau Ceti's `TauCeti.NumberField.QuadraticForm.anisotropic_sumTwoSquaresSubThreeSq`: it is
+  But `3` is not a sum of two rational squares, as the form `x² + y² - 3z²` is anisotropic over `ℚ`
+  (Tau Ceti's `TauCeti.NumberField.QuadraticForm.anisotropic_sumTwoSquaresSubThreeSq`: it is
   anisotropic over `ℚ_3`, where the Hilbert symbol `(-1, 3)` is `-1`).
 * `B` is indefinite: in `ℝ ⊗ B ≅ ℍ[ℝ,-1,3]` the elements `√3 ± j` are nonzero with product
   `3 - j² = 0`; more generally `(a, b / ℚ)` is indefinite when `b > 0`.
@@ -23,8 +23,8 @@ order `O = ℤ + ℤi + ℤj + ℤij` with `μ = i`, `μ² = -1`.
   as `μ x ∈ O` and the reduced trace is integral on an order.
 
 The algebra `B` is a quaternion algebra over `ℚ`: it is central simple of dimension `4`, by Tau
-Ceti's instances for `ℍ[K,a,b]`, recorded here as instances for `ℍ[ℚ,-1,3]`, so that the results
-on polarized orders of quaternion algebras over `ℚ` apply to it.
+Ceti's instances for `ℍ[K,a,b]`, recorded here as instances for `ℍ[ℚ,-1,3]`, so that the results on
+polarized orders of quaternion algebras over `ℚ` apply to it.
 
 This polarized order also shows that the quotient `nrd(μ) / discrd(O)`, which LMFDB
 `shimcurve.nrdmu` calls an integer, need not be one: in the `ℤ`-basis `1, i, j, ij` of `O` the

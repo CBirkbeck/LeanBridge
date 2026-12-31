@@ -12,8 +12,8 @@ ideal of `𝒪_K`. This file draws the consequences of the Main Lemma of Atkin a
 The Fourier–Bessel coefficients `c(α)` of a form of level `Γ₀(𝔑)` only depend on the ideal `(α)`,
 since `(u, 0; 0, 1)` lies in `Γ₀(𝔑)` for a unit `u`, and acts on Fourier–Bessel functions by
 multiplying the frequency by `u`, in even weight, as `|u| = 1`
-(`HyperbolicThreeSpace.HasBianchiWhittakerExpansion.coeff_unit_mul`). This uses the class number
-`1` nowhere.
+(`HyperbolicThreeSpace.HasBianchiWhittakerExpansion.coeff_unit_mul`). This uses the class number `1`
+nowhere.
 
 For an eigenform of the `T_𝔭`, `𝔭 ∤ 𝔑`, the Hecke relations
 `a_𝔭 c(α) = n |ϖ|^{-(k/2+1)} c(ϖα) + |ϖ|^{k/2+1} c(α / ϖ)` then express `c(α)`, for `α` prime to
@@ -24,8 +24,8 @@ prime to `𝔑` vanish, and a form of the newspace with this property is both ne
 * **`c(1) ≠ 0`** for a nonzero eigenform of the newspace
   (`HyperbolicThreeSpace.coeff_one_ne_zero_of_mem_bianchiNewSubspace`);
 * **multiplicity one**: two forms of the newspace with the same eigenvalues at the `𝔭 ∤ 𝔑` are
-  proportional (`HyperbolicThreeSpace.eq_smul_of_mem_bianchiNewSubspace`), and two newforms with
-  the same eigenvalues at the `𝔭 ∤ 𝔑` are equal
+  proportional (`HyperbolicThreeSpace.eq_smul_of_mem_bianchiNewSubspace`), and two newforms with the
+  same eigenvalues at the `𝔭 ∤ 𝔑` are equal
   (`HyperbolicThreeSpace.BianchiNewformOfWeight.toFun_eq_of_eigenvalue_eq`);
 * **strong multiplicity one inside the newspace**: two forms of the newspace with the same
   coefficients prime to `𝔑` are equal
@@ -34,8 +34,8 @@ prime to `𝔑` vanish, and a form of the newspace with this property is both ne
   (`HyperbolicThreeSpace.BianchiNewformOfWeight.ofEigenform`).
 
 The eigenvalue of `T_𝔭` at a prime `𝔭 ∤ 𝔑` is the coefficient of index `𝔭`, for every generator of
-`𝔭` (`HyperbolicThreeSpace.BianchiNewformOfWeight.eigenvalue_eq_idealCoeff`), the coefficients of
-a newform being indexed by the ideals of `𝒪_K`, as the LMFDB has them
+`𝔭` (`HyperbolicThreeSpace.BianchiNewformOfWeight.eigenvalue_eq_idealCoeff`), the coefficients of a
+newform being indexed by the ideals of `𝒪_K`, as the LMFDB has them
 (`HyperbolicThreeSpace.BianchiNewformOfWeight.idealCoeff`).
 
 ## Main definitions
@@ -127,8 +127,8 @@ lemma absNorm_span_lt_of_mul {p β : 𝓞 K} (hp : ¬IsUnit p) (h : p * β ≠ 0
 
 variable [IsTotallyComplex K]
 
-/-- **The Fourier–Bessel coefficients only depend on the ideal** (LMFDB `mf.bianchi.newform`): for
-a quadratic field `K` embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ`, `δ² = Δ`, and `F` invariant under
+/-- **The Fourier–Bessel coefficients only depend on the ideal** (LMFDB `mf.bianchi.newform`): for a
+quadratic field `K` embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ`, `δ² = Δ`, and `F` invariant under
 `Γ₀(𝔑)`, with the Fourier–Bessel expansion of weight `k` with coefficients `c`, one has
 `c(uα) = c(α)` for every unit `u` of `𝒪_K` and every `α ≠ 0`. The matrix `(u, 0; 0, 1)` lies in
 `Γ₀(𝔑)`, so that `F ∣ (u, 0; 0, 1) = F`, and it maps the Fourier–Bessel function of frequency `μ` to

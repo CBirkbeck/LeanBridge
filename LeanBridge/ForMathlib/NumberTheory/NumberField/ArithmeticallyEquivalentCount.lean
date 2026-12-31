@@ -19,9 +19,9 @@ permutation group `G`: it does not depend on the point
 (`MulAction.arithmeticallyEquivalentCount_eq`) and is the same for isomorphic permutation groups.
 
 We count the number fields as the subfields of `AlgebraicClosure ℚ` of finite degree, up to
-isomorphism: every number field embeds there, and the isomorphism class of a number field is that
-of its image (`NumberField.mk_fieldRange_mem_arithmeticallyEquivalentFields_iff`). The group `G` is
-the Galois group of any finite Galois extension `L` of `ℚ` into which `K` embeds, acting on the
+isomorphism: every number field embeds there, and the isomorphism class of a number field is that of
+its image (`NumberField.mk_fieldRange_mem_arithmeticallyEquivalentFields_iff`). The group `G` is the
+Galois group of any finite Galois extension `L` of `ℚ` into which `K` embeds, acting on the
 embeddings `K → L` by composition (Tau Ceti's `AlgEquiv.mulActionAlgHom`); for the Galois closure of
 `K` this is the permutation group `G ≤ S_n` of the `n` embeddings. The value `-1` that the LMFDB
 gives for the groups where the number has not been computed is a search convention.
@@ -142,8 +142,8 @@ variable {F K L : Type*} [Field F] [NumberField F] [Field K] [NumberField K] [Fi
 variable (K) in
 /-- The **arithmetically equivalent fields** of a number field `K` (LMFDB
 `gg.arithmetically_equivalent`): the isomorphism classes of the number fields `E` with the same
-Dedekind zeta function as `K` (LMFDB `nf.arithmetically_equivalent`) that are not isomorphic to
-`K`, the number fields being taken as the subfields of finite degree of `AlgebraicClosure ℚ`. -/
+Dedekind zeta function as `K` (LMFDB `nf.arithmetically_equivalent`) that are not isomorphic to `K`,
+the number fields being taken as the subfields of finite degree of `AlgebraicClosure ℚ`. -/
 noncomputable def arithmeticallyEquivalentFields :
     Set (Quotient (isoSetoid ℚ (AlgebraicClosure ℚ))) :=
   Quotient.mk _ '' {E | ∃ _ : NumberField E, dedekindZeta E = dedekindZeta K ∧ IsEmpty (E ≃ₐ[ℚ] K)}
@@ -157,8 +157,8 @@ of number fields with the same Dedekind zeta function as `K`, not including `K` 
 noncomputable def arithmeticallyEquivalentFieldCount : ℕ :=
   (arithmeticallyEquivalentFields K).ncard
 
-/-- **The arithmetically equivalent fields are the number fields arithmetically equivalent to
-`K`.** A number field `F`, embedded in `AlgebraicClosure ℚ` by `ψ`, gives an element of
+/-- **The arithmetically equivalent fields are the number fields arithmetically equivalent to `K`.**
+A number field `F`, embedded in `AlgebraicClosure ℚ` by `ψ`, gives an element of
 `arithmeticallyEquivalentFields K` exactly when it has the same Dedekind zeta function as `K` and is
 not isomorphic to `K`. -/
 lemma mk_fieldRange_mem_arithmeticallyEquivalentFields_iff (ψ : F →ₐ[ℚ] AlgebraicClosure ℚ) :

@@ -8,8 +8,8 @@ import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.SymplecticPairing
 # The Weil pairing as a symplectic structure on `E[N]`
 
 Let `E` be an elliptic curve over a field `F`, let `K` be a separably closed extension of `F`, an
-algebraic closure for instance, and let `N ≥ 1` be invertible in `K`. The `N`-torsion `E[N]` of
-`E` over `K` is a free `ℤ/Nℤ`-module of rank `2`, and the Weil pairing `e_N` is a nondegenerate
+algebraic closure for instance, and let `N ≥ 1` be invertible in `K`. The `N`-torsion `E[N]` of `E`
+over `K` is a free `ℤ/Nℤ`-module of rank `2`, and the Weil pairing `e_N` is a nondegenerate
 alternating pairing `E[N] × E[N] → μ_N` (Tau Ceti's `TauCeti.Isogeny.weilPairingBilin`). By the
 correspondence of `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.SymplecticPairing` it is a
 symplectic structure `⋀²E[N] ≃ μ_N`, `S ∧ T ↦ e_N(S, T)`: the example `E[N]` of LMFDB
@@ -18,13 +18,13 @@ symplectic structure `⋀²E[N] ≃ μ_N`, `S ∧ T ↦ e_N(S, T)`: the example 
 The automorphisms of `K` over `F` act on `E[N]` (Tau Ceti's
 `WeierstrassCurve.torsionGaloisRepresentation`) and on `μ_N`, and the Weil pairing is Galois
 equivariant, `e_N(σ S, σ T) = σ (e_N(S, T))` (Tau Ceti's
-`WeierstrassCurve.weilPairing_torsionGaloisAction`). So the symplectic structure is an
-isomorphism of Galois modules, and `E[N]` is an example of the Galois-module variant too.
+`WeierstrassCurve.weilPairing_torsionGaloisAction`). So the symplectic structure is an isomorphism
+of Galois modules, and `E[N]` is an example of the Galois-module variant too.
 
 ## Main definitions
 
-* `WeierstrassCurve.weilPairingExteriorEquiv` (LMFDB `alg.symplectic_isomorphism`): the
-  symplectic structure `⋀²E[N] ≃ μ_N` of the Weil pairing.
+* `WeierstrassCurve.weilPairingExteriorEquiv` (LMFDB `alg.symplectic_isomorphism`): the symplectic
+  structure `⋀²E[N] ≃ μ_N` of the Weil pairing.
 
 ## Main results
 
@@ -41,8 +41,8 @@ variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] (W : We
 
 /-- The **Weil pairing as a symplectic structure** (LMFDB `alg.symplectic_isomorphism`): for an
 elliptic curve `W` over `F`, a separably closed extension `K` of `F` and `N` invertible in `K`, the
-isomorphism `⋀²E[N] ≃ μ_N` of `ℤ/Nℤ`-modules sending `S ∧ T` to the Weil pairing `e_N(S, T)`,
-where `E[N]` is the `N`-torsion of `W` over `K` and `μ_N` the `N`-th roots of unity of `K`. -/
+isomorphism `⋀²E[N] ≃ μ_N` of `ℤ/Nℤ`-modules sending `S ∧ T` to the Weil pairing `e_N(S, T)`, where
+`E[N]` is the `N`-torsion of `W` over `K` and `μ_N` the `N`-th roots of unity of `K`. -/
 noncomputable def weilPairingExteriorEquiv :
     ⋀[ZMod N]^2 (AddSubgroup.torsionBy (W⁄K).toAffine.Point (N : ℤ)) ≃ₗ[ZMod N]
       Additive (rootsOfUnity N K) :=

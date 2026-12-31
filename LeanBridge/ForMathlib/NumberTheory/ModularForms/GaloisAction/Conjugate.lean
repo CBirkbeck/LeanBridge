@@ -19,9 +19,9 @@ denominator `D`, the discriminant of `θ`: so `σ(f)` is a meromorphic form, the
 one, its characteristic polynomial: so `σ(f)` is a root of a monic polynomial over level one too, is
 therefore bounded where the denominator vanishes and at the cusps, and is a holomorphic form.
 
-This argument works in every weight. It needs no Eichler–Shimura isomorphism. What it does need is
-a primitive element `θ` whose conjugate `σ(θ)` is known to be modular: this is a real condition,
-false for general noncongruence subgroups, and it comes from Eisenstein series at the congruence
+This argument works in every weight. It needs no Eichler–Shimura isomorphism. What it does need is a
+primitive element `θ` whose conjugate `σ(θ)` is known to be modular: this is a real condition, false
+for general noncongruence subgroups, and it comes from Eisenstein series at the congruence
 subgroups.
 
 ## Main definitions

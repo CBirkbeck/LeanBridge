@@ -37,9 +37,9 @@ related to the rams and to the Swan slopes by the formulas of LMFDB `lf.herbrand
 `lf.means`; they are the means read off the slope polygon of LMFDB `lf.means`
 (`IsNonarchimedeanLocalField.polygonMean_eq_mean`, in a later file). Likewise the Artin slopes are
 the Swan slopes plus `1`, as LMFDB `lf.slopes` relates them; they are the wild slopes of its convex
-hull (`IsNonarchimedeanLocalField.hullWildArtinSlopes_eq_visibleArtinSlopes`). For a relative
-family the LMFDB's family pages show the Artin slopes of `L / ℚ_p` (absolute Artin slopes), which
-this file does not treat.
+hull (`IsNonarchimedeanLocalField.hullWildArtinSlopes_eq_visibleArtinSlopes`). For a relative family
+the LMFDB's family pages show the Artin slopes of `L / ℚ_p` (absolute Artin slopes), which this file
+does not treat.
 
 ## Main definitions
 
@@ -81,8 +81,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
 visible Artin slopes `s̃_1, …, s̃_w`, of a finite separable extension `E` of a nonarchimedean local
 field `K` inside `K̄`: its Swan slopes `IsNonarchimedeanLocalField.visibleSwanSlopes`, Deligne's
 positive upper ramification breaks, plus `1`, as LMFDB `lf.slopes` obtains the Swan slopes by
-subtracting `1` from the Artin slopes. The Artin slopes `0` and `1` of the unramified and tame
-parts of the convex hull of LMFDB `lf.slopes` are not among them. For `E / K` Galois they are
+subtracting `1` from the Artin slopes. The Artin slopes `0` and `1` of the unramified and tame parts
+of the convex hull of LMFDB `lf.slopes` are not among them. For `E / K` Galois they are
 `IsNonarchimedeanLocalField.wildArtinSlopesOfIsGalois`
 (`IsNonarchimedeanLocalField.visibleArtinSlopes_eq_wildArtinSlopesOfIsGalois`). -/
 noncomputable def visibleArtinSlopes [Algebra.IsSeparable K E] : Multiset ℝ :=
@@ -121,9 +121,9 @@ lemma IsInvariantOf.hasSameRams_visibleHerbrandInvariant (hp : ringChar 𝓀[K] 
   have hfact : Fact (ringChar 𝓀[K]).Prime := ⟨CharP.prime_ringChar _⟩
   exact hasSameRams_of_isInvariantOf (isInvariantOf_visibleHerbrandInvariant E) hE
 
-/-- **The rams of an extension in a family** (LMFDB `lf.family_invariants`): an extension `E`
-inside `K̄` in the family `I / K`, for `I = (r_1, …, r_w)_ε^f` at the residue characteristic of
-`K`, has the rams `r_1, …, r_w` (`IsNonarchimedeanLocalField.visibleRams`, Deligne's positive lower
+/-- **The rams of an extension in a family** (LMFDB `lf.family_invariants`): an extension `E` inside
+`K̄` in the family `I / K`, for `I = (r_1, …, r_w)_ε^f` at the residue characteristic of `K`, has
+the rams `r_1, …, r_w` (`IsNonarchimedeanLocalField.visibleRams`, Deligne's positive lower
 ramification breaks). -/
 lemma IsInvariantOf.visibleRams_eq (hp : ringChar 𝓀[K] = p) (hE : I.IsInvariantOf K E) :
     visibleRams E = (Multiset.range I.w).map fun k ↦ I.ram (k + 1) := by
@@ -143,8 +143,8 @@ lemma IsInvariantOf.mean_visibleHerbrandInvariant (hp : ringChar 𝓀[K] = p)
 `lf.family_label`): an extension `E` inside `K̄` in the family `I / K`, for `I = (r_1, …, r_w)_ε^f`
 at the residue characteristic of `K`, has the discriminant exponent `c = f (e - 1 + e m_w)` of `I`
 (`IsNonarchimedeanLocalField.HerbrandInvariant.discriminantExponent`), for `e = ε p ^ w` and `m_w`
-the last mean of `I`, with Tau Ceti's spectral-norm local-field structure on `E`. So `c` is the
-same for all the extensions in `I / K`. -/
+the last mean of `I`, with Tau Ceti's spectral-norm local-field structure on `E`. So `c` is the same
+for all the extensions in `I / K`. -/
 lemma IsInvariantOf.natCast_discriminantExponent (hp : ringChar 𝓀[K] = p)
     (hE : I.IsInvariantOf K E) :
     (TauCeti.discriminantExponent K E : ℚ) = I.discriminantExponent := by

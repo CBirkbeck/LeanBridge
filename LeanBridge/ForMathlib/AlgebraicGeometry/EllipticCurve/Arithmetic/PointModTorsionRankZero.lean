@@ -12,8 +12,8 @@ torsion-free, hence free; so when the rank of `E(K)` is `0` it is trivial
 
 ## Main results
 
-* `WeierstrassCurve.Affine.subsingleton_pointModTorsion_of_finrank_eq_zero` (LMFDB
-  `ec.regulator`): in rank zero, `E(K)/E(K)_tors = 0`.
+* `WeierstrassCurve.Affine.subsingleton_pointModTorsion_of_finrank_eq_zero` (LMFDB `ec.regulator`):
+  in rank zero, `E(K)/E(K)_tors = 0`.
 -/
 
 open Module

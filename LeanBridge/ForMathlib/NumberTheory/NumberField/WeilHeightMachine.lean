@@ -16,10 +16,10 @@ bundles by the linearity `h_{L₁ ⊗ L₂} = h_{L₁} + h_{L₂}`, which holds 
 Here the height attached to a map `φ : V → ℙⁿ(K)` is the pullback `h ∘ φ` of the height of
 projective space, and the two facts that make the knowl's `h_L` meaningful are proved for it. The
 embedding given by `L` depends on the choice of a basis of the sections of `L`, and another choice
-composes it with a linear automorphism of `ℙⁿ`, which changes the height by a bounded function.
-The products `s_i t_j` of the sections `s_i` of `L₁` and `t_j` of `L₂` are sections of `L₁ ⊗ L₂`,
-and the map they give is the Segre map applied to the maps given by `L₁` and `L₂`, under which
-heights add exactly.
+composes it with a linear automorphism of `ℙⁿ`, which changes the height by a bounded function. The
+products `s_i t_j` of the sections `s_i` of `L₁` and `t_j` of `L₂` are sections of `L₁ ⊗ L₂`, and
+the map they give is the Segre map applied to the maps given by `L₁` and `L₂`, under which heights
+add exactly.
 
 The height `h_L` itself, for a globally generated invertible sheaf `L` on a scheme proper over `K`,
 such as a very ample one, is `AlgebraicGeometry.Scheme.Hom.lineBundleHeight` in
@@ -51,9 +51,9 @@ Nullstellensatz for the ring of sections of `L₁ ⊗ L₂`, which is not availa
   line bundle, have heights differing by a bounded amount.
 * `Projectivization.abs_absLogHeight_map_sub_le`: in particular, a linear change of coordinates
   changes heights by a bounded amount.
-* `Projectivization.pullbackHeight_segre` and `Projectivization.abs_pullbackHeight_smul_sub_le`:
-  the same two facts for the heights attached to maps into projective space, the change of
-  coordinates being the action of the general linear group.
+* `Projectivization.pullbackHeight_segre` and `Projectivization.abs_pullbackHeight_smul_sub_le`: the
+  same two facts for the heights attached to maps into projective space, the change of coordinates
+  being the action of the general linear group.
 -/
 
 open Height Real
@@ -122,8 +122,8 @@ lemma pullbackHeight_segre (ψ : V → Projectivization K (ι' → K)) :
 
 variable [Fintype ι] [DecidableEq ι] (f : (ι → K) →ₗ[K] (ι' → K))
 
-/-- The bound `log |ι| + h(A) / [K : ℚ]` by which a linear map `f : K^ι → K^ι'` with matrix `A`
-can increase the absolute logarithmic heights of points of projective space, `h(A)` being the
+/-- The bound `log |ι| + h(A) / [K : ℚ]` by which a linear map `f : K^ι → K^ι'` with matrix `A` can
+increase the absolute logarithmic heights of points of projective space, `h(A)` being the
 logarithmic height of the tuple of the entries of `A`. -/
 noncomputable def linearMapHeightBound : ℝ :=
   (totalWeight K * log (Nat.card ι) +
@@ -152,10 +152,10 @@ variable [Fintype ι'] [DecidableEq ι'] in
 /-- **Two spanning families of the same space of sections give heights differing by a bounded
 amount**: if the coordinates `A x` of a point are linear combinations of the coordinates `x` of
 another, and conversely `x = B (A x)`, as for the values at a point of two spanning families of the
-global sections of the same line bundle `L`, then the heights of `[A x]` and `[x]` differ by at
-most `max(c(A), c(B))`, the bounds `Projectivization.linearMapHeightBound` of `A` and `B`. So the
-height `h_L` attached to the complete linear system of `L` does not depend, up to a bounded
-function, on the choice of a basis or of a spanning family of the sections of `L`. -/
+global sections of the same line bundle `L`, then the heights of `[A x]` and `[x]` differ by at most
+`max(c(A), c(B))`, the bounds `Projectivization.linearMapHeightBound` of `A` and `B`. So the height
+`h_L` attached to the complete linear system of `L` does not depend, up to a bounded function, on
+the choice of a basis or of a spanning family of the sections of `L`. -/
 lemma abs_absLogHeight_mk_sub_le (A : (ι → K) →ₗ[K] (ι' → K)) (B : (ι' → K) →ₗ[K] (ι → K))
     (hx : x ≠ 0) (hAx : A x ≠ 0) (hB : B (A x) = x) :
     |(mk K (A x) hAx).absLogHeight - (mk K x hx).absLogHeight| ≤

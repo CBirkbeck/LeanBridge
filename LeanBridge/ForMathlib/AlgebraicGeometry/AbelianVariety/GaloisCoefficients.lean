@@ -9,24 +9,23 @@ import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
 # The Galois modules of points of an abelian variety
 
 Let `A` be an abelian variety over a field `K`, and `L` a field extension of `K`, with separable
-closure `Lˢ`. The points `A(Lˢ)` of `A` over `Lˢ`, the morphisms `Spec Lˢ ⟶ A` over `Spec K`, form
-a commutative group under the group law of `A`, on which the absolute Galois group
-`G_L = Gal(Lˢ / L)` acts through its action on `Spec Lˢ`. With the discrete topology, this is a
-discrete `G_L`-module: a point of `A(Lˢ)` is fixed by an open subgroup of `G_L`, as it is defined
-over a finite extension of `L`, since `A` is locally of finite type over `K`. So is its `m`-torsion
-`A(Lˢ)[m]`. These are the coefficient modules of the Galois cohomology of `A` over `K` and over the
-extensions `L` of `K`, such as the completions of a number field `K`. A `K`-embedding `Kˢ → Lˢ`
-gives maps `A(Kˢ) → A(Lˢ)` and `A(Kˢ)[m] → A(Lˢ)[m]`, equivariant along the corresponding map
-`G_L → G_K`, which are the coefficient maps of the restriction from `K` to `L` in Galois cohomology.
+closure `Lˢ`. The points `A(Lˢ)` of `A` over `Lˢ`, the morphisms `Spec Lˢ ⟶ A` over `Spec K`, form a
+commutative group under the group law of `A`, on which the absolute Galois group `G_L = Gal(Lˢ / L)`
+acts through its action on `Spec Lˢ`. With the discrete topology, this is a discrete `G_L`-module: a
+point of `A(Lˢ)` is fixed by an open subgroup of `G_L`, as it is defined over a finite extension of
+`L`, since `A` is locally of finite type over `K`. So is its `m`-torsion `A(Lˢ)[m]`. These are the
+coefficient modules of the Galois cohomology of `A` over `K` and over the extensions `L` of `K`,
+such as the completions of a number field `K`. A `K`-embedding `Kˢ → Lˢ` gives maps `A(Kˢ) → A(Lˢ)`
+and `A(Kˢ)[m] → A(Lˢ)[m]`, equivariant along the corresponding map `G_L → G_K`, which are the
+coefficient maps of the restriction from `K` to `L` in Galois cohomology.
 
 ## Main definitions
 
-* `AlgHom.specOverHom`: the morphism `Spec Ω' ⟶ Spec Ω` over `Spec K` of a `K`-algebra
-  homomorphism `Ω → Ω'`.
+* `AlgHom.specOverHom`: the morphism `Spec Ω' ⟶ Spec Ω` over `Spec K` of a `K`-algebra homomorphism
+  `Ω → Ω'`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.PointCoeff`: the discrete `G_L`-module `A(Lˢ)`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.TorsionCoeff`: the discrete `G_L`-module `A(Lˢ)[m]`.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.torsionCoeffIncl`: the inclusion
-  `A(Lˢ)[m] → A(Lˢ)`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.torsionCoeffIncl`: the inclusion `A(Lˢ)[m] → A(Lˢ)`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.pointCoeffMap` and
   `TauCeti.AlgebraicGeometry.AbelianVariety.torsionCoeffMap`: the maps `A(Kˢ) → A(Lˢ)` and
   `A(Kˢ)[m] → A(Lˢ)[m]` along a `K`-embedding `Kˢ → Lˢ`.
@@ -79,8 +78,8 @@ variable {K : Type u} [Field K] (A : AbelianVariety K) (L : Type u) [Field L] [A
 /-- The **points `A(Lˢ)`** of an abelian variety `A` over `K` over the separable closure `Lˢ` of a
 field extension `L` of `K`: the morphisms `Spec Lˢ ⟶ A` over `Spec K`, a commutative group under the
 group law of `A`, with the discrete topology. It is a discrete module over the absolute Galois group
-`G_L = Gal(Lˢ / L)` (`TauCeti.AlgebraicGeometry.AbelianVariety.PointCoeff.isOpen_stabilizer`),
-which acts through its action on `Spec Lˢ`. -/
+`G_L = Gal(Lˢ / L)` (`TauCeti.AlgebraicGeometry.AbelianVariety.PointCoeff.isOpen_stabilizer`), which
+acts through its action on `Spec Lˢ`. -/
 def PointCoeff : Type u :=
   ForcedDiscrete (Additive (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K
     (SeparableClosure L)))) ⟶ A.toOver))
@@ -253,8 +252,8 @@ variable {m} in
 lemma coe_torsionCoeffMap : (A.torsionCoeffMap τ m y : A.PointCoeff L) = A.pointCoeffMap τ y :=
   rfl
 
-/-- The map `A(Kˢ)[m] → A(Lˢ)[m]` along `τ : Kˢ → Lˢ` is equivariant along the map `G_L → G_K`
-given by `τ`. -/
+/-- The map `A(Kˢ)[m] → A(Lˢ)[m]` along `τ : Kˢ → Lˢ` is equivariant along the map `G_L → G_K` given
+by `τ`. -/
 lemma torsionCoeffMap_smul :
     A.torsionCoeffMap τ m (absoluteGaloisGroupMap τ g • y) = g • A.torsionCoeffMap τ m y :=
   Subtype.ext <| A.pointCoeffMap_smul τ g y

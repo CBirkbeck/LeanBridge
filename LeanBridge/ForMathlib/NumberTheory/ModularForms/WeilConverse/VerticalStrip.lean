@@ -9,9 +9,9 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.Basic
 
 Analytic facts behind Hecke's and Weil's converse theorems: the bound
 `|Γ(s)| ≤ Γ(σ + 2) / (|s| |s + 1|)` for `σ = Re s > 0`, which needs no Stirling formula (from Tau
-Ceti's `Complex.norm_Gamma_le_Gamma_re`, `|Γ(s)| ≤ Γ(Re s)`); the upgrade, by Phragmén–Lindelöf,
-of a bound by `1 / |s - a + 1|` on the two edges of a strip to the whole strip, for a function
-bounded on the strip; and the resulting comparison of the integrals over two vertical lines.
+Ceti's `Complex.norm_Gamma_le_Gamma_re`, `|Γ(s)| ≤ Γ(Re s)`); the upgrade, by Phragmén–Lindelöf, of
+a bound by `1 / |s - a + 1|` on the two edges of a strip to the whole strip, for a function bounded
+on the strip; and the resulting comparison of the integrals over two vertical lines.
 
 ## Main results
 

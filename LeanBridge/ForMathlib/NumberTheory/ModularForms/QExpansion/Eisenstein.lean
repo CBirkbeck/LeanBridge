@@ -5,10 +5,9 @@ import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
 /-!
 # `approxTo` base cases for `E₄` and `E₆`
 
-We show that the precomputed lists `E4_qexpList N` and `E6_qexpList N` from `DeltaPoC` are
-correct truncations of `qExpansion 1 ↑E₄` and `qExpansion 1 ↑E₆` respectively. These are the
-base cases for the bridge from list-based computation to `qExpansion` of any polynomial in
-`E₄` and `E₆`.
+We show that the precomputed lists `E4_qexpList N` and `E6_qexpList N` from `DeltaPoC` are correct
+truncations of `qExpansion 1 ↑E₄` and `qExpansion 1 ↑E₆` respectively. These are the base cases for
+the bridge from list-based computation to `qExpansion` of any polynomial in `E₄` and `E₆`.
 -/
 
 namespace LeanBridge.QExpansion

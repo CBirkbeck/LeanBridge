@@ -6,13 +6,13 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.ComplexMultiplicati
 # The conductor and CM parts of the labels of elliptic curves
 
 The LMFDB labels an elliptic curve `E` over a number field `K` by `N.a1` (LMFDB `ec.curve_label`),
-where `N` is the label of its conductor, `a` the label of its isogeny class and `1` the index of
-`E` in its isogeny class, and prefixes the label of `K` to obtain a full label, such as the knowl's
-`3.1.23.1-89.1-A1`. The label `N.i` of the conductor (LMFDB `ec.conductor_label`), an integral
-ideal of `K`, is its norm `N` followed by the index `i` of the conductor in a list of the integral
-ideals of norm `N`. The Cremona label of an elliptic curve over `ℚ` (LMFDB `ec.q.cremona_label`),
-such as `11a1` or `10050bf2`, consists of its conductor, letters for its isogeny class and the
-number of the curve in its class.
+where `N` is the label of its conductor, `a` the label of its isogeny class and `1` the index of `E`
+in its isogeny class, and prefixes the label of `K` to obtain a full label, such as the knowl's
+`3.1.23.1-89.1-A1`. The label `N.i` of the conductor (LMFDB `ec.conductor_label`), an integral ideal
+of `K`, is its norm `N` followed by the index `i` of the conductor in a list of the integral ideals
+of norm `N`. The Cremona label of an elliptic curve over `ℚ` (LMFDB `ec.q.cremona_label`), such as
+`11a1` or `10050bf2`, consists of its conductor, letters for its isogeny class and the number of the
+curve in its class.
 
 Several of these components are numberings of the databases that the knowls do not define, and they
 are not formalised: the order of the integral ideals of a given norm, recorded in the database
@@ -77,8 +77,8 @@ variable [NumberField K] in
 (LMFDB `ec.curve_label`) if `K` is imaginary quadratic and `W` has complex multiplication by an
 order of `K`: its endomorphism ring over `K` is larger than `ℤ` (`WeierstrassCurve.HasCM`, LMFDB
 `ec.complex_multiplication`). Over an imaginary quadratic field `K` this is complex multiplication
-by an order of `K` itself, as the endomorphism ring over `K` acts on the invariant differentials,
-a `K`-vector space of dimension one: this embeds the endomorphism ring into `K` (in characteristic
+by an order of `K` itself, as the endomorphism ring over `K` acts on the invariant differentials, a
+`K`-vector space of dimension one: this embeds the endomorphism ring into `K` (in characteristic
 zero, `WeierstrassCurve.Affine.invariantDifferentialScalarHom_injective`), and with it its fraction
 field, the CM field. The image is an order of `K`, as it consists of algebraic integers
 (`WeierstrassCurve.Affine.invariantDifferentialScalar_mem_integralClosure`) and has rank `2` over

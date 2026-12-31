@@ -23,18 +23,17 @@ settle the conventions that the knowl leaves open, and correct its example.
   `n₀`, which is `r` minus the others, is omitted, as the text of the knowl says. The knowl's
   example is wrong: the pairs (valuation, rank) `(3, 1), (4, 10), (6, 37)` are encoded as `001a0B`,
   not `01a0B`, which omits `n₁` as well. The LMFDB labels `9.9.8.001.76` (`v₂(d) = 3`, so `m ≤ 3`,
-  and a rank code of length `3`) and `3.1.1000.3.3.3b` (`d = 2³ 5³` and both rank codes `3`, that
-  is `n₁ = 3`) cannot omit `n₁`. The encoding `TauCeti.IntegralLattice.GenusLabelData.label` omits
+  and a rank code of length `3`) and `3.1.1000.3.3.3b` (`d = 2³ 5³` and both rank codes `3`, that is
+  `n₁ = 3`) cannot omit `n₁`. The encoding `TauCeti.IntegralLattice.GenusLabelData.label` omits
   `n₁`, following the example; `TauCeti.IntegralLattice.GenusLabelData.lmfdbLabel` corrects its rank
   code, and for a lattice the two agree exactly when no square of a prime divides `d`.
 * The binary digits of the number written in lowercase hexadecimal as `x` are, from the least
-  significant: a `1` for each nonzero dyadic Jordan constituent of type `I` (`0` for type `II`);
-  the oddity of each compartment of the canonical `2`-adic symbol, by its three binary digits from
-  the least significant; a `1` for each train of sign `-1`, the sign of its first constituent in
-  the canonical symbol, that is the product of the signs of its constituents; and, for the odd
-  primes dividing `d` in increasing order, a `1` for each nonzero Jordan constituent of sign `-1`,
-  by increasing scale. These are the conventions of
-  `TauCeti.IntegralLattice.GenusLabelData.labelBits`.
+  significant: a `1` for each nonzero dyadic Jordan constituent of type `I` (`0` for type `II`); the
+  oddity of each compartment of the canonical `2`-adic symbol, by its three binary digits from the
+  least significant; a `1` for each train of sign `-1`, the sign of its first constituent in the
+  canonical symbol, that is the product of the signs of its constituents; and, for the odd primes
+  dividing `d` in increasing order, a `1` for each nonzero Jordan constituent of sign `-1`, by
+  increasing scale. These are the conventions of `TauCeti.IntegralLattice.GenusLabelData.labelBits`.
 
 The examples at the end check the encoding on genera of the LMFDB data whose Gram matrices or
 determinants the test-suite gives, among them `2.2.10.7b` (an oddity `6`, written `0, 1, 1`) and
@@ -48,10 +47,10 @@ constituent of rank `1` and type `II`), of the signs on `3.3.5.77`, and `s = n�
 ## Main definitions
 
 * `TauCeti.IntegralLattice.GenusLabelData.lmfdbRankCode`: the rank code at a prime in the label.
-* `TauCeti.IntegralLattice.GenusLabelData.lmfdbLabel` (LMFDB `lattice.genus_label`): the label
-  with these rank codes.
-* `TauCeti.IntegralLattice.lmfdbGenusLabel` (LMFDB `lattice.genus_label`): the label of the genus
-  of a lattice.
+* `TauCeti.IntegralLattice.GenusLabelData.lmfdbLabel` (LMFDB `lattice.genus_label`): the label with
+  these rank codes.
+* `TauCeti.IntegralLattice.lmfdbGenusLabel` (LMFDB `lattice.genus_label`): the label of the genus of
+  a lattice.
 
 ## Main results
 
@@ -81,10 +80,10 @@ largest scale exponent of a nonzero constituent. -/
 def lmfdbRankCode : String :=
   .ofList <| (List.range' 1 ((D.blocks p).getLast?.getD 0)).map (base62Digit <| D.jordanRank p ·)
 
-/-- The **label of a genus** (LMFDB `lattice.genus_label`), `r.s.d.j₁.⋯.jₖ.x`, as the LMFDB
-computes it: the rank, the signature `n₊ - n₋`, the absolute determinant, the rank codes
-`lmfdbRankCode` at the primes `p` with `p ^ 2 ∣ d`, and the lowercase hexadecimal expansion of the
-number with binary digits `labelBits`, from the least significant. -/
+/-- The **label of a genus** (LMFDB `lattice.genus_label`), `r.s.d.j₁.⋯.jₖ.x`, as the LMFDB computes
+it: the rank, the signature `n₊ - n₋`, the absolute determinant, the rank codes `lmfdbRankCode` at
+the primes `p` with `p ^ 2 ∣ d`, and the lowercase hexadecimal expansion of the number with binary
+digits `labelBits`, from the least significant. -/
 def lmfdbLabel : String :=
   s!"{D.rank}.{D.signature}.{D.absDet}" ++
     .join (D.labelPrimes.map fun q ↦ "." ++ D.lmfdbRankCode q) ++ "." ++
@@ -142,8 +141,8 @@ lemma SameGenus.lmfdbGenusLabel_eq (h : L.SameGenus M) : L.lmfdbGenusLabel = M.l
   rw [lmfdbGenusLabel, lmfdbGenusLabel, h.compartmentOddities_eq, h.trainSigns_eq,
     h.genusLabelData_eq]
 
-/-- **The label agrees with `canonicalGenusLabel` for a squarefree determinant**, when the label
-has no rank code. -/
+/-- **The label agrees with `canonicalGenusLabel` for a squarefree determinant**, when the label has
+no rank code. -/
 lemma lmfdbGenusLabel_eq_canonicalGenusLabel (hL : Squarefree L.determinant.natAbs) :
     L.lmfdbGenusLabel = L.canonicalGenusLabel :=
   GenusLabelData.lmfdbLabel_eq_label _ <| List.filter_eq_nil_iff.mpr fun q hq hq2 ↦
@@ -198,8 +197,8 @@ lemma lmfdbGenusLabel_eq_canonicalGenusLabel_iff :
   exact List.ne_nil_of_mem hmem <| List.length_eq_zero_iff.mp <| by omega
 
 variable (L q) [Fact q.Prime] in
-/-- **The ranks of the Jordan constituents add up to the rank**: at every prime `q`, the ranks
-`n_k` of the constituents of scale `q ^ k` of a nondegenerate integral lattice sum to its rank. -/
+/-- **The ranks of the Jordan constituents add up to the rank**: at every prime `q`, the ranks `n_k`
+of the constituents of scale `q ^ k` of a nondegenerate integral lattice sum to its rank. -/
 lemma finsum_jordanRank : ∑ᶠ k, L.jordanRank q k = finrank ℤ L := by
   let N : ℕ → Submodule ℤ_[q] (L.LocalCarrier q) :=
     (L.exists_isJordanSplitting_localIntegralForm q L.form_nondegenerate).choose
@@ -219,8 +218,8 @@ lemma finsum_jordanRank : ∑ᶠ k, L.jordanRank q k = finrank ℤ L := by
   rfl
 
 variable (L) in
-/-- **The label determines the rank `n₀` that its rank codes omit**: at a prime `q`, the rank `r`
-of the lattice is `n₀` plus the sum of the ranks `n₁, …, n_m` listed by the rank code at `q`. -/
+/-- **The label determines the rank `n₀` that its rank codes omit**: at a prime `q`, the rank `r` of
+the lattice is `n₀` plus the sum of the ranks `n₁, …, n_m` listed by the rank code at `q`. -/
 lemma jordanRank_zero_add_sum_eq_rank (hq : q.Prime) :
     letI D : GenusLabelData := L.genusLabelData oddity trainSign
     D.jordanRank q 0 + ((List.range' 1 ((D.blocks q).getLast?.getD 0)).map (D.jordanRank q)).sum =

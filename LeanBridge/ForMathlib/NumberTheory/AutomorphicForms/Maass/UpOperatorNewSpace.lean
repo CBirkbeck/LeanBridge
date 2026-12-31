@@ -4,8 +4,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.MainLemma
 # The operator `U_p` preserves the new space of Maass forms
 
 For a prime `p` dividing the level `N ≠ 0`, the operator `(U F)(z) = ∑_{j < p} F((z + j)/p)` of
-`UpperHalfPlane.maassUpOperator` maps the space `M(N, 1, λ)` of Maass forms of weight `0` on
-`Γ₀(N)` with trivial character to itself. This file proves that it also maps the new space
+`UpperHalfPlane.maassUpOperator` maps the space `M(N, 1, λ)` of Maass forms of weight `0` on `Γ₀(N)`
+with trivial character to itself. This file proves that it also maps the new space
 `UpperHalfPlane.maassNewSpace`, the orthogonal complement of the old space for the Petersson inner
 product, to itself. This is the step of the theory of Atkin and Lehner that makes a newform an
 eigenfunction of `U_p` for `p ∣ N` (LMFDB `mf.maass.mwf.fourierexpansion`), done here without the
@@ -13,26 +13,26 @@ Fricke involution.
 
 The proof computes the adjoint of `U`. With `α = diag(p, 1)`, the translations `T^j`, `j` modulo
 `p`, represent the right cosets of `Γ₀(N) ∩ Γ⁰(p) = α Γ₀(Np) α⁻¹` in `Γ₀(N)`, and the lower
-unipotent matrices `!![1, 0; N i, 1]` those of `Γ₀(Np)` in `Γ₀(N)`. Unfolding the sum over the
-first transversal, moving the resulting fundamental domain of `Γ₀(N) ∩ Γ⁰(p)` by `α⁻¹` and folding
-it along the second transversal gives `⟨U F, G⟩ = p ⟨F, Tr (G(p ·))⟩`, with `Tr` the trace from
-`Γ₀(Np)` to `Γ₀(N)` (`UpperHalfPlane.maassLevelTrace`). The map `G ↦ Tr (G(p ·))` preserves the
-old space. For an oldform `G(d ·)` with `G` of level `M` and `N = d M e`, it is:
+unipotent matrices `!![1, 0; N i, 1]` those of `Γ₀(Np)` in `Γ₀(N)`. Unfolding the sum over the first
+transversal, moving the resulting fundamental domain of `Γ₀(N) ∩ Γ⁰(p)` by `α⁻¹` and folding it
+along the second transversal gives `⟨U F, G⟩ = p ⟨F, Tr (G(p ·))⟩`, with `Tr` the trace from
+`Γ₀(Np)` to `Γ₀(N)` (`UpperHalfPlane.maassLevelTrace`). The map `G ↦ Tr (G(p ·))` preserves the old
+space. For an oldform `G(d ·)` with `G` of level `M` and `N = d M e`, it is:
 
 * the oldform `G(p d ·)` if `p ∣ e`;
 * `(Tr_{Mp → M} G(p ·))(d ·)`, with `Tr_{Mp → M} G(p ·)` of level `M`, if `p ∤ e` and `p ∣ M`;
 * `p⁻¹ (√p (T_p G)(d ·) - G((d / p) ·))` if `p ∤ e M`, with `T_p` the Hecke operator of level `M`:
   then `p ∣ d`, and `!![1, 0; M e i, 1]`, `i` modulo `p`, together with a matrix of `Γ₀(M)` with
-  lower row `(M, p)` represent the right cosets of `Γ₀(Mp)` in `Γ₀(M)`, as the coset
-  representatives of `T_p` do.
+  lower row `(M, p)` represent the right cosets of `Γ₀(Mp)` in `Γ₀(M)`, as the coset representatives
+  of `T_p` do.
 
 So `U` maps the new space, which is orthogonal to the old space, to itself.
 
 ## Main results
 
 * `UpperHalfPlane.isRightCosetTransversal_option_lowerUnipotent`: the coset representatives of
-  `Γ₀(Mp)` in `Γ₀(M)` that the trace from `Γ₀(Np)` to `Γ₀(N)` uses on an oldform when `p ∤ M`
-  (those for `p ∣ M` are `UpperHalfPlane.isRightCosetTransversal_lowerUnipotent_mul`).
+  `Γ₀(Mp)` in `Γ₀(M)` that the trace from `Γ₀(Np)` to `Γ₀(N)` uses on an oldform when `p ∤ M` (those
+  for `p ∣ M` are `UpperHalfPlane.isRightCosetTransversal_lowerUnipotent_mul`).
 * `UpperHalfPlane.maassPetersson_maassUpOperator`: `⟨U F, G⟩ = p ⟨F, Tr (G(p ·))⟩`.
 * `UpperHalfPlane.maassLevelTrace_maassLevelRaise_mem_maassOldSpace`: `G ↦ Tr (G(p ·))` preserves
   the old space.
@@ -272,8 +272,8 @@ lemma maassUpOperator_mem_maassSpace_of_dvd (hpN : p ∣ N) (hF : F ∈ maassSpa
 
 /-- **The adjoint of `U_p`**: for a prime `p ∣ N ≠ 0` and `F`, `G` in `M(N, 1, λ)`,
 `⟨U F, G⟩ = p ⟨F, Tr (G(p ·))⟩` for `(U F)(z) = ∑_{j < p} F((z + j)/p)` and the trace `Tr` from
-`Γ₀(Np)` to `Γ₀(N)`. The translations `T^j` represent the cosets of `Γ₀(N) ∩ Γ⁰(p)` in `Γ₀(N)`,
-so that `⟨U F, G⟩` is the integral of `F(u / p) conj(G(u))` over a fundamental domain of
+`Γ₀(Np)` to `Γ₀(N)`. The translations `T^j` represent the cosets of `Γ₀(N) ∩ Γ⁰(p)` in `Γ₀(N)`, so
+that `⟨U F, G⟩` is the integral of `F(u / p) conj(G(u))` over a fundamental domain of
 `Γ₀(N) ∩ Γ⁰(p) = α Γ₀(Np) α⁻¹`, `α = diag(p, 1)`; the substitution `u = α v` makes it the integral
 of `F(v) conj(G(pv))` over a fundamental domain of `Γ₀(Np)`, which the lower unipotent matrices
 `!![1, 0; N i, 1]` fold back onto `Γ₀(N) \ ℍ`. -/

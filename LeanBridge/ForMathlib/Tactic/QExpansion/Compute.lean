@@ -53,10 +53,10 @@ macro "qexp_bridge" : tactic =>
     push_cast
     module))
 
-/-- `qexp_coeff f P N n v` closes a goal
-`(PowerSeries.coeff n) (qExpansion 1 (f : ℍ → ℂ)) = v`, where `f` is the *name* of a
-`def f : ModularForm 𝒮ℒ k` built as a sum of `(c : ℂ) • mkMonomForm a b k _` matching the `E₄/E₆`
-polynomial `P : List (ℕ × ℕ × ℚ)`, `N` is a precision `> n`, and `v` is the (numeral) value.
+/-- `qexp_coeff f P N n v` closes a goal `(PowerSeries.coeff n) (qExpansion 1 (f : ℍ → ℂ)) = v`,
+where `f` is the *name* of a `def f : ModularForm 𝒮ℒ k` built as a sum of
+`(c : ℂ) • mkMonomForm a b k _` matching the `E₄/E₆` polynomial `P : List (ℕ × ℕ × ℚ)`, `N` is a
+precision `> n`, and `v` is the (numeral) value.
 
 It auto-derives the `evalEisPS` bridge (no per-form bridge lemma needed), rewrites via
 `qexp_coeff_via_E4E6`, and discharges the rational coefficient by `decide +kernel`. -/

@@ -6,11 +6,10 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Aut
 # Nonabelian automorphism groups in characteristic `2` and `3`
 
 Over an algebraically closed field `K` of characteristic `2` or `3`, the automorphism group of an
-elliptic curve `E` with `j(E) = 0` (`= 1728`) is nonabelian (LMFDB `ec.twists`). (Its order is
-`24`, resp. `12`; this is not proved here, and the knowl does not state it.) Since all curves
-with `j = 0` are isomorphic over `K`, and conjugation by an isomorphism identifies their
-automorphism groups, it suffices to exhibit two automorphisms that do not commute on one curve
-with `j = 0`:
+elliptic curve `E` with `j(E) = 0` (`= 1728`) is nonabelian (LMFDB `ec.twists`). (Its order is `24`,
+resp. `12`; this is not proved here, and the knowl does not state it.) Since all curves with `j = 0`
+are isomorphic over `K`, and conjugation by an isomorphism identifies their automorphism groups, it
+suffices to exhibit two automorphisms that do not commute on one curve with `j = 0`:
 
 * in characteristic `2`, on `y² + y = x³`, the changes of variables `(u, r, s, t) = (1, ω², ω, ω)`
   and `(1, ω, ω², ω²)`, for `ω` a primitive cube root of unity;

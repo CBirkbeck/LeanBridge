@@ -42,9 +42,9 @@ variable {H : Subgroup (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ])}
 
 local notation "ℓ₃" => (Subtype.mk 3 Nat.prime_three : Nat.Primes)
 
-/-- **The `SL₂`-level of an open subgroup `H` of `GL₂(ℤ̂)` divides every `N > 0` with
-`Γ(N) ≤ Γ_H`** (LMFDB `modcurve.sl2level`): `Γ(gcd(s, N)) = Γ(s) ⊔ Γ(N) ≤ Γ_H` for the `SL₂`-level
-`s`, which is minimal, so `gcd(s, N) = s`. -/
+/-- **The `SL₂`-level of an open subgroup `H` of `GL₂(ℤ̂)` divides every `N > 0` with `Γ(N) ≤ Γ_H`**
+(LMFDB `modcurve.sl2level`): `Γ(gcd(s, N)) = Γ(s) ⊔ Γ(N) ≤ Γ_H` for the `SL₂`-level `s`, which is
+minimal, so `gcd(s, N) = s`. -/
 lemma sl2Level_dvd (hH : IsOpen (SetLike.coe H)) {N : ℕ} (hN : 0 < N)
     (hΓ : CongruenceSubgroup.Gamma N ≤ modularGamma H) : sl2Level H ∣ N := by
   have hle : CongruenceSubgroup.Gamma ((sl2Level H).gcd N) ≤ modularGamma H := by
@@ -60,8 +60,8 @@ lemma sl2Level_dvd_adelicLevel (hH : IsOpen (SetLike.coe H)) : sl2Level H ∣ ad
     (Gamma_adelicLevel_le_modularGamma hH)
 
 /-- The subgroup of `GL₂(ℤ̂) = ∏_ℓ GL₂(ℤ_ℓ)` of the matrices whose determinant is `1` modulo `3`:
-the kernel of `g ↦ det(g₃) mod 3`, `g₃ ∈ GL₂(ℤ₃)` being the component of `g` at `3`. It is open,
-of level `3`, `SL₂`-level `1` and index `2`. -/
+the kernel of `g ↦ det(g₃) mod 3`, `g₃ ∈ GL₂(ℤ₃)` being the component of `g` at `3`. It is open, of
+level `3`, `SL₂`-level `1` and index `2`. -/
 noncomputable def detModThreeKer : Subgroup (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]) :=
   (det.comp ((map (PadicInt.toZModPow 1 : ℤ_[3] →+* ZMod (3 ^ 1))).comp
     (Pi.evalMonoidHom (fun ℓ : Nat.Primes ↦ GL (Fin 2) ℤ_[ℓ]) ℓ₃))).ker

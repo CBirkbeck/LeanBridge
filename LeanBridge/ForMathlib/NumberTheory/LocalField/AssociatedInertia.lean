@@ -36,8 +36,8 @@ associated inertias do not depend on the uniformiser: they are invariants of `L 
 
 ## References
 
-* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*,
-  Int. J. Number Theory 13 (2017), Section 4.
+* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*, Int.
+  J. Number Theory 13 (2017), Section 4.
 -/
 
 open Finset IsDiscreteValuationRing Polynomial TauCeti UniqueFactorizationMonoid ValuativeRel
@@ -51,8 +51,8 @@ variable {k : Type*} [Field k] {A : k[X]} {γ c : k}
 
 open scoped Classical in
 variable (A) in
-/-- The **least common multiple of the degrees of the irreducible factors** of a polynomial `A`
-over a field: that of the degrees of its monic irreducible factors, `1` for a constant. -/
+/-- The **least common multiple of the degrees of the irreducible factors** of a polynomial `A` over
+a field: that of the degrees of its monic irreducible factors, `1` for a constant. -/
 noncomputable def factorDegreeLcm : ℕ :=
   (normalizedFactors A).toFinset.lcm natDegree
 
@@ -72,9 +72,9 @@ lemma mem_image_natDegree_normalizedFactors_iff (hA : A ≠ 0) {d : ℕ} :
   rcases exists_mem_normalizedFactors_of_dvd hA hq hdvd with ⟨q', hq', hqq'⟩
   exact ⟨q', hq', (natDegree_eq_of_degree_eq (degree_eq_degree_of_associated hqq')).symm.trans hd⟩
 
-/-- **The least common multiple of the degrees of the irreducible factors of `γ A(u x)`** is that
-of `A`, for `γ, u ≠ 0`: the automorphism `q(x) ↦ q(u x)` of `k[x]` maps the irreducible factors of
-`A` to those of `A(u x)`, with the same degrees, and `γ` is a unit. -/
+/-- **The least common multiple of the degrees of the irreducible factors of `γ A(u x)`** is that of
+`A`, for `γ, u ≠ 0`: the automorphism `q(x) ↦ q(u x)` of `k[x]` maps the irreducible factors of `A`
+to those of `A(u x)`, with the same degrees, and `γ` is a unit. -/
 lemma factorDegreeLcm_C_mul_comp_C_mul_X (hγ : γ ≠ 0) (hc : c ≠ 0) :
     factorDegreeLcm (C γ * A.comp (C c * X)) = factorDegreeLcm A := by
   classical
@@ -122,8 +122,8 @@ of the residual polynomial `A_S` of `S` at `α`. -/
 noncomputable def associatedInertia (ρ : L[X]) (α : L) (kl : ℕ × ℕ) : ℕ :=
   factorDegreeLcm (residualPolynomial ρ α kl.1 kl.2)
 
-/-- The **associated inertias** (LMFDB `lf.associated_inertia`) of the segments `S_1, …, S_ℓ` of
-the lower convex hull of the points `(-i, v_L(ρ_i))` of a polynomial `ρ`, numbered as the residual
+/-- The **associated inertias** (LMFDB `lf.associated_inertia`) of the segments `S_1, …, S_ℓ` of the
+lower convex hull of the points `(-i, v_L(ρ_i))` of a polynomial `ρ`, numbered as the residual
 polynomials `A_1, …, A_ℓ`, from the right. -/
 noncomputable def associatedInertias (ρ : L[X]) (α : L) : List ℕ :=
   (residualSegments ρ).map (associatedInertia ρ α)

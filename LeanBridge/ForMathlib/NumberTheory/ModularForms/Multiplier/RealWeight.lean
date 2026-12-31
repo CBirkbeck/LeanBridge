@@ -5,8 +5,8 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.Basic
 /-!
 # Multiplier systems of real weight
 
-Let `k` be a real number and `Γ` a subgroup of `GL(2, ℝ)`. A **multiplier system** of weight `k`
-on `Γ` is a function `v : Γ → S¹` with the consistency condition
+Let `k` be a real number and `Γ` a subgroup of `GL(2, ℝ)`. A **multiplier system** of weight `k` on
+`Γ` is a function `v : Γ → S¹` with the consistency condition
 
 `v(γδ) j(γδ, z)^k = v(γ) v(δ) j(γ, δz)^k j(δ, z)^k` for all `γ, δ ∈ Γ` and `z ∈ ℍ`,
 
@@ -17,22 +17,21 @@ the LMFDB's Maass forms with multiplier systems) the consistency condition reads
 `j_γ(z; k) = e^{ik Arg(cz + d)}`; it is the same condition, as `w^k = |w|^k e^{ik Arg w}` and
 `|j(γδ, z)| = |j(γ, δz)| |j(δ, z)|`.
 
-The conditions are those that the transformation law `exp(-ik Arg(cz + d)) f(γz) = v(γ) f(z)` of
-the LMFDB's Maass forms of weight `k` (`mf.maass.mwf`) imposes on the multiplier `v` of a function
-`f` that is not identically zero: for `Γ` in `SL(2, ℝ)`, the law at `γ`, `δ` and `γδ` gives the
+The conditions are those that the transformation law `exp(-ik Arg(cz + d)) f(γz) = v(γ) f(z)` of the
+LMFDB's Maass forms of weight `k` (`mf.maass.mwf`) imposes on the multiplier `v` of a function `f`
+that is not identically zero: for `Γ` in `SL(2, ℝ)`, the law at `γ`, `δ` and `γδ` gives the
 consistency condition at every point where `f ≠ 0`, and the law at `-I`, which fixes every point,
 gives `v(-I) = e^{-πik}`. Once `Γ` has a multiplier system `u` of weight `k` (on subgroups of
-`SL(2, ℤ)`, the eta multiplier), the condition at one point is enough: `v / u` is then a
-character, and `v = (v / u) u` satisfies it everywhere.
+`SL(2, ℤ)`, the eta multiplier), the condition at one point is enough: `v / u` is then a character,
+and `v = (v / u) u` satisfies it everywhere.
 
-Products of multiplier systems are multiplier systems, of the sum of the weights, and the inverse
-of a multiplier system of weight `k` has weight `-k`. For `Γ` in `SL(2, ℝ)`, the cocycle relation
+Products of multiplier systems are multiplier systems, of the sum of the weights, and the inverse of
+a multiplier system of weight `k` has weight `-k`. For `Γ` in `SL(2, ℝ)`, the cocycle relation
 `j(γδ, z) = j(γ, δz) j(δ, z)` gives:
 * in integral weight `n`, the multiplier systems are the homomorphisms `v : Γ → S¹` with
   `v(-I) = (-1)^n`, the LMFDB's multiplier systems of integral weight (`mf.multipliersystem`,
   `MonoidHom.IsMultiplierSystem`);
-* the quotient of two multiplier systems of the same weight is a character of `Γ`, trivial at
-  `-I`;
+* the quotient of two multiplier systems of the same weight is a character of `Γ`, trivial at `-I`;
 * the multiplier systems of weight `k` and of weight `k + 2m`, `m ∈ ℤ`, are the same.
 
 ## Main definitions
@@ -55,9 +54,9 @@ of a multiplier system of weight `k` has weight `-k`. For `Γ` in `SL(2, ℝ)`, 
   systems of the same weight is a character trivial at `-I`.
 * `ModularForm.isMultiplierSystemOfWeight_add_two_mul_iff`: the multiplier systems of weight
   `k + 2m` are those of weight `k`.
-* `ModularForm.IsMultiplierSystemOfWeight.of_maassSlash`: if `Γ` has a multiplier system of
-  weight `k`, the multiplier of a function that is not identically zero and satisfies the
-  transformation law of weight `k` is a multiplier system.
+* `ModularForm.IsMultiplierSystemOfWeight.of_maassSlash`: if `Γ` has a multiplier system of weight
+  `k`, the multiplier of a function that is not identically zero and satisfies the transformation
+  law of weight `k` is a multiplier system.
 * `UpperHalfPlane.IsMaassFormOfWeight.isMultiplierSystemOfWeight` (LMFDB `mf.maass.mwf`): the same
   for the multiplier of a nonzero Maass form of weight `k`.
 
@@ -154,9 +153,9 @@ lemma neg_one_of_maassSlash (h : ∀ (γ : Γ) (z : ℍ), maassSlash k f γ z = 
 
 variable [Γ.HasDetOne]
 
-/-- **A multiplier system of integral weight is a homomorphism**, on a subgroup `Γ` of
-`SL(2, ℝ)`: the cocycle relation `j(γδ, z) = j(γ, δz) j(δ, z)` turns the consistency condition in
-weight `n ∈ ℤ` into `v(γδ) = v(γ) v(δ)`. -/
+/-- **A multiplier system of integral weight is a homomorphism**, on a subgroup `Γ` of `SL(2, ℝ)`:
+the cocycle relation `j(γδ, z) = j(γ, δz) j(δ, z)` turns the consistency condition in weight `n ∈ ℤ`
+into `v(γδ) = v(γ) v(δ)`. -/
 lemma IsMultiplierSystemOfWeight.map_mul {n : ℤ} (hv : IsMultiplierSystemOfWeight Γ n v) (γ δ : Γ) :
     v (γ * δ) = v γ * v δ := by
   refine Circle.ext <| mul_right_cancel₀ (mul_ne_zero (zpow_ne_zero n <|
@@ -166,9 +165,9 @@ lemma IsMultiplierSystemOfWeight.map_mul {n : ℤ} (hv : IsMultiplierSystemOfWei
     using hv.mul_cpow_denom γ δ UpperHalfPlane.I
 
 /-- **In integral weight, multiplier systems are the LMFDB's** (`mf.multipliersystem`): on a
-subgroup `Γ` of `SL(2, ℝ)`, a homomorphism `χ : Γ → S¹` is a multiplier system of weight `n ∈ ℤ`
-in the sense of `IsMultiplierSystemOfWeight` exactly when `χ(-I) = (-1)^n` if `-I ∈ Γ`, that is,
-when it is a multiplier system in the sense of `MonoidHom.IsMultiplierSystem`. With
+subgroup `Γ` of `SL(2, ℝ)`, a homomorphism `χ : Γ → S¹` is a multiplier system of weight `n ∈ ℤ` in
+the sense of `IsMultiplierSystemOfWeight` exactly when `χ(-I) = (-1)^n` if `-I ∈ Γ`, that is, when
+it is a multiplier system in the sense of `MonoidHom.IsMultiplierSystem`. With
 `IsMultiplierSystemOfWeight.map_mul`, the multiplier systems of integral weight are these
 homomorphisms. -/
 lemma isMultiplierSystemOfWeight_intCast_iff (χ : Γ →* Circle) (n : ℤ) :
@@ -183,9 +182,9 @@ lemma isMultiplierSystemOfWeight_one_two_mul (m : ℤ) :
   (isMultiplierSystemOfWeight_intCast_iff 1 (2 * m)).mpr <|
     MonoidHom.isMultiplierSystem_one_iff.mpr fun _ ↦ even_two_mul m
 
-/-- **The multiplier systems of weight `k + 2m` are those of weight `k`**, for every integer `m`,
-on a subgroup `Γ` of `SL(2, ℝ)`: the factor `j(γ, z)^{2m}` satisfies the cocycle relation
-exactly, and `e^{-πi(k + 2m)} = e^{-πik}`. -/
+/-- **The multiplier systems of weight `k + 2m` are those of weight `k`**, for every integer `m`, on
+a subgroup `Γ` of `SL(2, ℝ)`: the factor `j(γ, z)^{2m}` satisfies the cocycle relation exactly, and
+`e^{-πi(k + 2m)} = e^{-πik}`. -/
 lemma isMultiplierSystemOfWeight_add_two_mul_iff (m : ℤ) :
     IsMultiplierSystemOfWeight Γ (k + 2 * m) v ↔ IsMultiplierSystemOfWeight Γ k v := by
   refine ⟨fun hv ↦ ?_, fun hv ↦ ?_⟩
@@ -204,8 +203,8 @@ namespace IsMultiplierSystemOfWeight
 variable (hv : IsMultiplierSystemOfWeight Γ k v) (hu : IsMultiplierSystemOfWeight Γ k u)
 
 /-- **The quotient of two multiplier systems of the same weight is a character**: for multiplier
-systems `v` and `u` of weight `k` on a subgroup `Γ` of `SL(2, ℝ)`, the function `γ ↦ v(γ) / u(γ)`,
-a multiplier system of weight `0`, as a homomorphism `Γ → S¹`. It is trivial at `-I`
+systems `v` and `u` of weight `k` on a subgroup `Γ` of `SL(2, ℝ)`, the function `γ ↦ v(γ) / u(γ)`, a
+multiplier system of weight `0`, as a homomorphism `Γ → S¹`. It is trivial at `-I`
 (`divMonoidHom_neg_one`). -/
 noncomputable def divMonoidHom : Γ →* Circle :=
   MonoidHom.mk' (v / u) <| map_mul (n := 0) <| by simpa [div_eq_mul_inv] using hv.mul hu.inv
@@ -241,11 +240,11 @@ lemma mul_cpow_denom_of_maassSlash (h : ∀ (γ : Γ) (z : ℍ), maassSlash k f 
       (v γ * denom γ ↑((δ : GL (Fin 2) ℝ) • z) ^ (k : ℂ)) * e δ z
 
 /-- **The multiplier of a function with the transformation law of weight `k` is a multiplier
-system**, on a subgroup `Γ` of `SL(2, ℝ)` with a multiplier system `u` of weight `k` (on a
-subgroup of `SL(2, ℤ)`, the eta multiplier): if `exp(-ik Arg(cz + d)) f(γz) = v(γ) f(z)` for every
-`γ ∈ Γ` and `z ∈ ℍ`, and `f` is not zero at some point of `ℍ`, then `v` is a multiplier system of
-weight `k`. The law gives the consistency condition at the points where `f ≠ 0`, so `v / u` is a
-character, and `v = (v / u) u`. -/
+system**, on a subgroup `Γ` of `SL(2, ℝ)` with a multiplier system `u` of weight `k` (on a subgroup
+of `SL(2, ℤ)`, the eta multiplier): if `exp(-ik Arg(cz + d)) f(γz) = v(γ) f(z)` for every `γ ∈ Γ`
+and `z ∈ ℍ`, and `f` is not zero at some point of `ℍ`, then `v` is a multiplier system of weight
+`k`. The law gives the consistency condition at the points where `f ≠ 0`, so `v / u` is a character,
+and `v = (v / u) u`. -/
 lemma IsMultiplierSystemOfWeight.of_maassSlash (hu : IsMultiplierSystemOfWeight Γ k u)
     (h : ∀ (γ : Γ) (z : ℍ), maassSlash k f γ z = v γ * f z) (hz : f z ≠ 0) :
     IsMultiplierSystemOfWeight Γ k v := by
@@ -267,10 +266,10 @@ namespace UpperHalfPlane
 
 variable [Γ.HasDetOne] in
 /-- **The multiplier of a nonzero Maass form of weight `k` is a multiplier system** (LMFDB
-`mf.maass.mwf`), on a subgroup `Γ` of `SL(2, ℝ)` with a multiplier system `u` of weight `k`: if
-`f` is a Maass form of weight `k` and multiplier `v` on `Γ` and `f` is not zero at some point of
-`ℍ`, then `v` is a multiplier system of weight `k`. On a subgroup of `SL(2, ℤ)` the eta multiplier
-is such a `u`. -/
+`mf.maass.mwf`), on a subgroup `Γ` of `SL(2, ℝ)` with a multiplier system `u` of weight `k`: if `f`
+is a Maass form of weight `k` and multiplier `v` on `Γ` and `f` is not zero at some point of `ℍ`,
+then `v` is a multiplier system of weight `k`. On a subgroup of `SL(2, ℤ)` the eta multiplier is
+such a `u`. -/
 lemma IsMaassFormOfWeight.isMultiplierSystemOfWeight (hf : IsMaassFormOfWeight Γ k f eigenvalue v)
     (hu : IsMultiplierSystemOfWeight Γ k u) (hz : f z ≠ 0) : IsMultiplierSystemOfWeight Γ k v :=
   hu.of_maassSlash hf.2.2.1 hz

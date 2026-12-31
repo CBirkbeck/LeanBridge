@@ -8,36 +8,36 @@ import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 /-!
 # Gonality of a curve by morphisms to the projective line
 
-The **gonality**, or **`k`-gonality**, of an integral algebraic curve `X` over a field `k`
-(LMFDB `ag.gonality`) is the minimal degree of a dominant `k`-morphism `X → ℙ¹_k`. Here `ℙ¹_k` is
-Tau Ceti's projective line `Proj k[X₀, X₁]` (`TauCeti.AlgebraicGeometry.projectiveLine`), and the
-degree of a dominant morphism `f : X ⟶ Y` of integral schemes is, as in Hartshorne II.6, the degree
+The **gonality**, or **`k`-gonality**, of an integral algebraic curve `X` over a field `k` (LMFDB
+`ag.gonality`) is the minimal degree of a dominant `k`-morphism `X → ℙ¹_k`. Here `ℙ¹_k` is Tau
+Ceti's projective line `Proj k[X₀, X₁]` (`TauCeti.AlgebraicGeometry.projectiveLine`), and the degree
+of a dominant morphism `f : X ⟶ Y` of integral schemes is, as in Hartshorne II.6, the degree
 `[k(X) : f^* k(Y)]` of the function field of `X` over the image of the pullback of rational
 functions `f^*`, which is `0` when this extension is infinite. A dominant morphism from an algebraic
-curve to `ℙ¹_k` has finite degree, so the gonality is the least degree of a dominant `k`-morphism
-of finite degree to `ℙ¹_k`, and `0` when there is none.
+curve to `ℙ¹_k` has finite degree, so the gonality is the least degree of a dominant `k`-morphism of
+finite degree to `ℙ¹_k`, and `0` when there is none.
 
 Pulling back the rational function `X₁ / X₀` of `ℙ¹_k` along a dominant `k`-morphism `f` gives a
 rational function `t` on `X`, transcendental over `k`, with `f^* k(ℙ¹) = k(t)`, so `f` has degree
 `[k(X) : k(t)]`. Conversely, when the local rings of `X` are valuation rings, a transcendental `t`
 is the pullback of `X₁ / X₀` along a dominant `k`-morphism `X ⟶ ℙ¹_k`, by Tau Ceti's extension of
-morphisms into proper schemes (`AlgebraicGeometry.Scheme.homOfFunctionFieldAlgHom`). So for a
-normal curve the gonality is attained and is the minimum of `[k(X) : k(t)]` over the transcendental
+morphisms into proper schemes (`AlgebraicGeometry.Scheme.homOfFunctionFieldAlgHom`). So for a normal
+curve the gonality is attained and is the minimum of `[k(X) : k(t)]` over the transcendental
 `t ∈ k(X)`, LeanBridge's function-field gonality `AlgebraicGeometry.Scheme.gonality`. This covers
 smooth curves, which are regular, hence normal, by Tau Ceti's
 `TauCeti.AlgebraicGeometry.IsRegular.of_smooth` and `TauCeti.AlgebraicGeometry.IsRegular.isNormal`.
 
 The knowl states this equivalence for every integral curve, which is wrong for curves that are not
 normal: the nodal cubic `y² = x²(x + 1)` has function field `k(y / x)`, so the minimum of
-`[k(X) : k(t)]` is `1`, but a morphism of degree one to `ℙ¹_k` would be a finite birational
-morphism onto the normal curve `ℙ¹_k`, hence an isomorphism, so its gonality is `2`. That every
-curve, normal or not, has a dominant morphism to `ℙ¹_k`, so that the minimal degree exists, is
-proved in `GonalityNonNormal.lean` (`AlgebraicGeometry.Scheme.isLeast_morphismGonality`).
+`[k(X) : k(t)]` is `1`, but a morphism of degree one to `ℙ¹_k` would be a finite birational morphism
+onto the normal curve `ℙ¹_k`, hence an isomorphism, so its gonality is `2`. That every curve, normal
+or not, has a dominant morphism to `ℙ¹_k`, so that the minimal degree exists, is proved in
+`GonalityNonNormal.lean` (`AlgebraicGeometry.Scheme.isLeast_morphismGonality`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.functionFieldDegree`: the degree of a dominant morphism of
-  integral schemes.
+* `AlgebraicGeometry.Scheme.Hom.functionFieldDegree`: the degree of a dominant morphism of integral
+  schemes.
 * `AlgebraicGeometry.Scheme.projectiveLineCoordinate`: the affine coordinate `X₁ / X₀` of the
   projective line, as a rational function.
 * `AlgebraicGeometry.Scheme.morphismGonality` (LMFDB `ag.gonality`): the gonality of a curve, the
@@ -53,8 +53,8 @@ proved in `GonalityNonNormal.lean` (`AlgebraicGeometry.Scheme.isLeast_morphismGo
   `X ⟶ ℙ¹_k` has degree `[k(X) : k(t)]`, for `t` the pullback of `X₁ / X₀`.
 * `AlgebraicGeometry.Scheme.finiteDimensional_fieldRange_of_isAlgebraicCurveOver`: a dominant
   morphism from an algebraic curve to the projective line has finite degree.
-* `AlgebraicGeometry.Scheme.morphismGonality_eq_gonality`: when the local rings are valuation
-  rings, the gonality is the function-field gonality.
+* `AlgebraicGeometry.Scheme.morphismGonality_eq_gonality`: when the local rings are valuation rings,
+  the gonality is the function-field gonality.
 * `AlgebraicGeometry.Scheme.exists_functionFieldDegree_eq_morphismGonality`: the gonality is then
   attained.
 * `AlgebraicGeometry.Scheme.morphismGonality_eq_gonality_of_isNormalScheme` and
@@ -78,8 +78,8 @@ variable {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) [IsDomin
 
 /-- The **degree** of a dominant morphism `f : X ⟶ Y` of integral schemes: the degree
 `[K(X) : f^* K(Y)]` of the function field of `X` over the image of the pullback of rational
-functions `f^* : K(Y) → K(X)`, and `0` when this extension is infinite. For a finite flat `f`, it
-is Mathlib's rank `Scheme.Hom.finrank f y` at every point `y` (Tau Ceti's
+functions `f^* : K(Y) → K(X)`, and `0` when this extension is infinite. For a finite flat `f`, it is
+Mathlib's rank `Scheme.Hom.finrank f y` at every point `y` (Tau Ceti's
 `AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`). -/
 noncomputable def functionFieldDegree : ℕ :=
   Module.finrank f.functionFieldMap.hom.fieldRange X.functionField
@@ -112,8 +112,8 @@ variable {K : Type u} [Field K] {X : Scheme.{u}} [X.Over (Spec (.of K))] [IsInte
 
 variable (K) in
 /-- The **affine coordinate** `X₁ / X₀` of the projective line `ℙ¹_K`, as a rational function: the
-preimage of `X` under Tau Ceti's identification `projectiveLine.functionFieldEquiv` of the
-function field of `ℙ¹_K` with `K(X)`. -/
+preimage of `X` under Tau Ceti's identification `projectiveLine.functionFieldEquiv` of the function
+field of `ℙ¹_K` with `K(X)`. -/
 noncomputable def projectiveLineCoordinate : (projectiveLine K).functionField :=
   (functionFieldEquiv K).symm RatFunc.X
 
@@ -141,8 +141,8 @@ lemma transcendental_functionFieldMap_projectiveLineCoordinate :
   (not_congr (isAlgebraic_algHom_iff (f.functionFieldAlgHom K)
     (f.functionFieldAlgHom K).injective)).mpr (transcendental_projectiveLineCoordinate K)
 
-/-- **The degree of a morphism to the projective line**: a dominant `K`-morphism `f : X ⟶ ℙ¹_K`
-has degree `[K(X) : K(t)]`, for `t` the pullback of the rational function `X₁ / X₀` along `f`. -/
+/-- **The degree of a morphism to the projective line**: a dominant `K`-morphism `f : X ⟶ ℙ¹_K` has
+degree `[K(X) : K(t)]`, for `t` the pullback of the rational function `X₁ / X₀` along `f`. -/
 lemma functionFieldDegree_eq_finrank_adjoin : f.functionFieldDegree =
     Module.finrank K⟮f.functionFieldMap (projectiveLineCoordinate K)⟯ X.functionField := by
   rw [f.functionFieldDegree_eq_finrank K, fieldRange_functionFieldAlgHom_projectiveLine]
@@ -155,8 +155,8 @@ lemma finiteDimensional_fieldRange_iff :
 
 variable (K X) in
 /-- The **gonality**, or **`K`-gonality** (LMFDB `ag.gonality`), of an integral curve `X` over `K`:
-the minimal degree of a dominant `K`-morphism `X ⟶ ℙ¹_K`, among those of finite degree (all of
-them when `X` is an algebraic curve), and `0` when there is none. That there is one for every curve,
+the minimal degree of a dominant `K`-morphism `X ⟶ ℙ¹_K`, among those of finite degree (all of them
+when `X` is an algebraic curve), and `0` when there is none. That there is one for every curve,
 normal or not, is proved in `GonalityNonNormal.lean`
 (`AlgebraicGeometry.Scheme.exists_isDominant_toProjectiveLine`). -/
 noncomputable def morphismGonality : ℕ :=
@@ -187,9 +187,9 @@ lemma functionFieldDegree_toProjectiveLineOfTranscendental :
 
 end Transcendental
 
-/-- **The gonality by morphisms is the function-field gonality** when the local rings are
-valuation rings: the degrees of the dominant `K`-morphisms `X ⟶ ℙ¹_K` of finite degree are the
-degrees `[K(X) : K(t)]` of the finite extensions `K(X) / K(t)` with `t` transcendental. -/
+/-- **The gonality by morphisms is the function-field gonality** when the local rings are valuation
+rings: the degrees of the dominant `K`-morphisms `X ⟶ ℙ¹_K` of finite degree are the degrees
+`[K(X) : K(t)]` of the finite extensions `K(X) / K(t)` with `t` transcendental. -/
 lemma morphismGonality_eq_gonality (hX : ∀ x : X, ValuationRing (X.presheaf.stalk x)) :
     X.morphismGonality K = X.gonality K := by
   refine congrArg sInf (Set.ext fun n ↦ ⟨?_, ?_⟩)
@@ -202,9 +202,9 @@ lemma morphismGonality_eq_gonality (hX : ∀ x : X, ValuationRing (X.presheaf.st
       functionFieldDegree_toProjectiveLineOfTranscendental hX ht⟩
     rwa [functionFieldMap_toProjectiveLineOfTranscendental]
 
-/-- **The gonality is attained** when the local rings are valuation rings and the function field
-is an algebraic function field of one variable: some dominant `K`-morphism `X ⟶ ℙ¹_K` has degree
-the gonality. -/
+/-- **The gonality is attained** when the local rings are valuation rings and the function field is
+an algebraic function field of one variable: some dominant `K`-morphism `X ⟶ ℙ¹_K` has degree the
+gonality. -/
 lemma exists_functionFieldDegree_eq_morphismGonality
     (hX : ∀ x : X, ValuationRing (X.presheaf.stalk x)) (hF : IsFunctionField K X.functionField) :
     ∃ (f : X ⟶ projectiveLine K) (_ : f.IsOver (Spec (.of K))) (_ : IsDominant f),
@@ -238,15 +238,15 @@ lemma finiteDimensional_fieldRange_of_isAlgebraicCurveOver :
     (hF.finiteDimensional_adjoin (transcendental_functionFieldMap_projectiveLineCoordinate f))
 
 /-- **The gonality of a normal curve** (LMFDB `ag.gonality`): for a normal algebraic curve `X` over
-`K`, the minimal degree of a dominant `K`-morphism `X ⟶ ℙ¹_K` is the minimum of `[K(X) : K(t)]`
-over the rational functions `t ∈ K(X)` transcendental over `K`. -/
+`K`, the minimal degree of a dominant `K`-morphism `X ⟶ ℙ¹_K` is the minimum of `[K(X) : K(t)]` over
+the rational functions `t ∈ K(X)` transcendental over `K`. -/
 lemma morphismGonality_eq_gonality_of_isNormalScheme [IsNormalScheme X] :
     X.morphismGonality K = X.gonality K :=
   morphismGonality_eq_gonality (valuationRing_stalk_of_isNormalScheme K)
 
 /-- **The gonality of a smooth curve** (LMFDB `ag.gonality`): for a smooth algebraic curve `X` over
-`K`, the minimal degree of a dominant `K`-morphism `X ⟶ ℙ¹_K` is the minimum of `[K(X) : K(t)]`
-over the rational functions `t ∈ K(X)` transcendental over `K`. -/
+`K`, the minimal degree of a dominant `K`-morphism `X ⟶ ℙ¹_K` is the minimum of `[K(X) : K(t)]` over
+the rational functions `t ∈ K(X)` transcendental over `K`. -/
 lemma morphismGonality_eq_gonality_of_smooth [Smooth (X ↘ Spec (.of K))] :
     X.morphismGonality K = X.gonality K := by
   have : IsRegular X := .of_smooth (X ↘ Spec (.of K))

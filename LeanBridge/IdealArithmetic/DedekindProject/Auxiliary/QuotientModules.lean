@@ -43,8 +43,8 @@ variable {ι ι' R M : Type _} [CommRing R] [AddCommGroup M] [Module R M]
 variable [Fintype ι] [Fintype ι']
 
 variable [IsDomain R] [IsPrincipalIdealRing R] in
-/-- For `N` a submodule of a free and finite module `M` of the same rank,
-  we extract a basis for `N` of cardinality the rank of `M`-/
+/-- For `N` a submodule of a free and finite module `M` of the same rank, we extract a basis for `N`
+  of cardinality the rank of `M`-/
 noncomputable def Submodule.basisOfPID_of_eq_rank (N : Submodule R M) [Module.Free R M]
     [Module.Finite R M] (heq : Module.rank R M = Module.rank R N) :
     Basis (Fin (Fintype.card (Module.Free.ChooseBasisIndex R M))) R N := by
@@ -64,9 +64,8 @@ noncomputable def Submodule.indexPID_aux (N : Submodule R M) [Module.Free R M] [
   exact ((LinearMap.toMatrix (Submodule.basisOfPID_of_eq_rank N heq) B (Submodule.subtype N)).det)
 
 variable [IsDomain R] [IsPrincipalIdealRing R] in
-/-- Auxiliary definition: for `N` a submodule of `M` of the same rank,
-  the determinant of the matrix representing the inclusion map `N → M` with
-  respect to some choice of bases.  -/
+/-- Auxiliary definition: for `N` a submodule of `M` of the same rank, the determinant of the matrix
+  representing the inclusion map `N → M` with respect to some choice of bases. -/
 lemma Submodule.indexPID_aux_def (N : Submodule R M) [Module.Free R M] [Module.Finite R M]
     (heq : Module.rank R M = Module.rank R N) : Submodule.indexPID_aux N heq =
     (LinearMap.toMatrix (Submodule.basisOfPID_of_eq_rank N heq) (Basis.reindex
@@ -113,8 +112,8 @@ lemma LinearMap.toMatrix_eq_of_index_equiv {N : Type*} [AddCommMonoid N]
 
 variable [IsDomain R] [IsPrincipalIdealRing R]
 
-/-- Given bases for `N` and  `M`, the determinant of the matrix representing
-`N → M` is an associate to `[M : N]` -/
+/-- Given bases for `N` and `M`, the determinant of the matrix representing `N → M` is an associate
+to `[M : N]` -/
 lemma associated_index_of_basis  [Module.Free R M]
     [Module.Finite R M] (N : Submodule R M) (B : Basis ι R M ) (b : Basis ι R N ) :
     Associated (Submodule.indexPID N) ((LinearMap.toMatrix b B (Submodule.subtype N)).det) := by
@@ -203,8 +202,8 @@ noncomputable def smithBasisModule (N : Submodule R M) (b : Basis ι R M) (b2 : 
 
     --(module_exists_smith_normal_form N b b2).choose
 
-/-- Version of `Submodule.smithNormalFormCoeffs` which takes two bases as input instead of a
-  proof of equalities of ranks.  -/
+/-- Version of `Submodule.smithNormalFormCoeffs` which takes two bases as input instead of a proof
+  of equalities of ranks. -/
 noncomputable def moduleSmithCoeffs (N : Submodule R M) (b : Basis ι R M) (b2 : Basis ι R N) :
     ι → R := by
   refine Submodule.smithNormalFormCoeffs b (N := N) ?_
@@ -223,8 +222,8 @@ theorem smith_coeffs_property (N : Submodule R M) (b : Basis ι R M) (b2 : Basis
 theorem moduleSmithCoeffs_ne_zero (N : Submodule R M) (b : Basis ι R M) (b2 : Basis ι R N) :
     ∀ i, moduleSmithCoeffs N b b2 i ≠ 0 := Submodule.smithNormalFormCoeffs_ne_zero b _
 
-/-- If `N` is a proper submodule of `M`, then at least one of the smith coefficients is not a
-unit. -/
+/-- If `N` is a proper submodule of `M`, then at least one of the smith coefficients is not a unit.
+-/
 lemma moduleSmithCoeff_ne_unit (N : Submodule R M) (b : Basis ι R M) (b2 : Basis ι R N)
     (hneq : N ≠ ⊤) : ∃ i, ¬ (IsUnit (moduleSmithCoeffs N b b2 i)) := by
   by_contra h
@@ -269,8 +268,8 @@ lemma prod_moduleSmithCoeffs_associated_index [Module.Free R M]
   simp_rw [this]
   exact Matrix.det_diagonal.symm
 
-/-- If a prime `π` divides the index `[M : N]`, then there is `m` in `M` that is not in `N`
- and such that `π • m` is in `N`.  -/
+/-- If a prime `π` divides the index `[M : N]`, then there is `m` in `M` that is not in `N` and such
+ that `π • m` is in `N`. -/
 lemma Submodule.prime_dvd_index [Module.Free R M]
     [Module.Finite R M] (N : Submodule R M) {π : R} (hp : Prime π)
     (B : Basis ι R M) (b : Basis ι R N) (hdvd : π ∣ Submodule.indexPID N) :
@@ -292,9 +291,9 @@ lemma Submodule.prime_dvd_index [Module.Free R M]
   · rw [← mul_smul, ← ht, ← smith_coeffs_property N B b]
     simp only [SetLike.coe_mem]
 
-/-- If `M` is a free and finite `ℤ`-module and `N` is a submodule of the same rank,
-  then the absolute value of the index of `N` in `M` (as modules over a PID)
-  coincides with the classical notion of index as the cardinality of `M ⧸ N`. -/
+/-- If `M` is a free and finite `ℤ`-module and `N` is a submodule of the same rank, then the
+  absolute value of the index of `N` in `M` (as modules over a PID) coincides with the classical
+  notion of index as the cardinality of `M ⧸ N`. -/
 lemma indexPID_eq_index_int {n : ℕ} [Module.Free ℤ M]
     [Module.Finite ℤ M] (N : Submodule ℤ M) (b : Basis (Fin n) ℤ M)
     (b2 : Basis (Fin n) ℤ N) : (Submodule.indexPID N).natAbs = Nat.card (M ⧸ N) := by

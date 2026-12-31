@@ -6,18 +6,17 @@ import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 In the theory of elliptic functions and of elliptic curves over `ℂ`, the functions that arise
 naturally are the Eisenstein series `E_k`, or their alternately normalised counterparts `F_k` and
 `G_k`, the quasi-modular Eisenstein series `E₂`, the discriminant function `Δ` and the elliptic
-modular invariant `j` (LMFDB `mf.gl2.history.elliptic`). The knowl defines neither `F_k` nor
-`G_k`. Here `E_k` is Mathlib's normalised Eisenstein series `ModularForm.E`, with constant term
-`1`, and the other two are read as follows.
+modular invariant `j` (LMFDB `mf.gl2.history.elliptic`). The knowl defines neither `F_k` nor `G_k`.
+Here `E_k` is Mathlib's normalised Eisenstein series `ModularForm.E`, with constant term `1`, and
+the other two are read as follows.
 
-* `G_k(τ) = ∑_{(m, n) ≠ (0, 0)} (mτ + n)^{-k}` is the sum over the lattice `ℤτ + ℤ`, the
-  Eisenstein series of the theory of elliptic functions. It is `2 ζ(k) E_k(τ)` for `k ≥ 3`.
-* `F_k(τ) = -B_k/(2k) + ∑_{n ≥ 1} σ_{k-1}(n) qⁿ` is the normalisation with first Fourier
-  coefficient `1`, written `F_k` by Cohen and Strömberg. It is `-(B_k/(2k)) E_k(τ)` for even
-  `k ≥ 4`.
+* `G_k(τ) = ∑_{(m, n) ≠ (0, 0)} (mτ + n)^{-k}` is the sum over the lattice `ℤτ + ℤ`, the Eisenstein
+  series of the theory of elliptic functions. It is `2 ζ(k) E_k(τ)` for `k ≥ 3`.
+* `F_k(τ) = -B_k/(2k) + ∑_{n ≥ 1} σ_{k-1}(n) qⁿ` is the normalisation with first Fourier coefficient
+  `1`, written `F_k` by Cohen and Strömberg. It is `-(B_k/(2k)) E_k(τ)` for even `k ≥ 4`.
 
-The quasi-modularity of `E₂` is LeanBridge's `ModularForm.isQuasiModularForm_E2`, and the
-invariance of `j = E₄³/Δ` under `SL(2, ℤ)` is Tau Ceti's `TauCeti.ModularForm.j_smul`.
+The quasi-modularity of `E₂` is LeanBridge's `ModularForm.isQuasiModularForm_E2`, and the invariance
+of `j = E₄³/Δ` under `SL(2, ℤ)` is Tau Ceti's `TauCeti.ModularForm.j_smul`.
 
 The elliptic curve of the lattice `ℤτ + ℤ` is in Tau Ceti, at the pin, and is not repeated here.
 There `UpperHalfPlane.periodPair` is the period pair `(τ, 1)`, `UpperHalfPlane.G_periodPair` says
@@ -37,10 +36,10 @@ say that its discriminant is `(2π)¹² Δ(τ)` and its `j`-invariant is `j(τ)`
 
 ## References
 
-* H. Cohen and F. Strömberg, *Modular forms: a classical approach*, Graduate Studies in
-  Mathematics 179, AMS, 2017, Chapters 3 and 5.
-* J.-P. Serre, *A course in arithmetic*, Graduate Texts in Mathematics 7, Springer, 1973,
-  Chapter VII.
+* H. Cohen and F. Strömberg, *Modular forms: a classical approach*, Graduate Studies in Mathematics
+  179, AMS, 2017, Chapters 3 and 5.
+* J.-P. Serre, *A course in arithmetic*, Graduate Texts in Mathematics 7, Springer, 1973, Chapter
+  VII.
 -/
 
 open Complex ModularForm EisensteinSeries ArithmeticFunction

@@ -10,21 +10,21 @@ import TauCeti.RingTheory.TensorProduct.Reduced
 # Base change of algebraic Belyi pairs
 
 Let `ι : K → k` be an embedding of fields of characteristic zero, such as an embedding of a number
-field into `ℂ`. An algebraic Belyi pair `Y = (F₀, K(t) ↪ F₀)` over `K` has a base change to `k`:
-the fraction field of `F₀ ⊗[K] k`, a domain because `K` is algebraically closed in `F₀`, with `t`
-acting as the `t` of `F₀` (`TauCeti.AlgebraicBelyiPair.baseChange`). It is an algebraic Belyi
-pair over `k` of the same degree, of which `Y` is a model over `K` in the sense of
+field into `ℂ`. An algebraic Belyi pair `Y = (F₀, K(t) ↪ F₀)` over `K` has a base change to `k`: the
+fraction field of `F₀ ⊗[K] k`, a domain because `K` is algebraically closed in `F₀`, with `t` acting
+as the `t` of `F₀` (`TauCeti.AlgebraicBelyiPair.baseChange`). It is an algebraic Belyi pair over `k`
+of the same degree, of which `Y` is a model over `K` in the sense of
 `TauCeti.AlgebraicBelyiPair.Model` (`TauCeti.AlgebraicBelyiPair.baseChangeModel`). Pairs with
 isomorphic models are isomorphic (`TauCeti.AlgebraicBelyiPair.Model.algEquiv`), so base change
-descends to isomorphism classes (`TauCeti.AlgebraicBelyiPair.IsoClass.baseChange`). It preserves
-the degree, it is transitive, and conjugating a base change along an isomorphism `σ : k ≃ k'` is
-base changing along `σ ∘ ι`. In particular an automorphism of `ℂ` acts on the base changes to `ℂ`
-of a Belyi map over a number field by changing the embedding.
+descends to isomorphism classes (`TauCeti.AlgebraicBelyiPair.IsoClass.baseChange`). It preserves the
+degree, it is transitive, and conjugating a base change along an isomorphism `σ : k ≃ k'` is base
+changing along `σ ∘ ι`. In particular an automorphism of `ℂ` acts on the base changes to `ℂ` of a
+Belyi map over a number field by changing the embedding.
 
 When `K` is algebraically closed in `k` through `ι`, for instance when `K` is algebraically closed,
 the maps and the automorphisms over `k(t)` of pairs with models over `K` are the base changes of
-those of the models over `K(t)` (Tau Ceti `TauCeti.constantExtensionAlgHomEquiv`), so base change
-is injective on isomorphism classes.
+those of the models over `K(t)` (Tau Ceti `TauCeti.constantExtensionAlgHomEquiv`), so base change is
+injective on isomorphism classes.
 
 So the invariants which the LMFDB attaches to a Belyi map over a number field, read off its
 permutation triples (LMFDB `belyi.group`, `belyi.primitive`, `belyi.abc`, `belyi.geometry_type`),
@@ -35,27 +35,26 @@ are those of its base change to `ℂ`.
 * `TauCeti.AlgebraicBelyiPair.baseChange`: the base change of an algebraic Belyi pair along an
   embedding of fields.
 * `TauCeti.AlgebraicBelyiPair.baseChangeModel`: a pair is a model of its base change.
-* `TauCeti.AlgebraicBelyiPair.Model.algEquiv`: the isomorphism of pairs induced by an isomorphism
-  of their models.
-* `TauCeti.AlgebraicBelyiPair.Model.conj` and `TauCeti.AlgebraicBelyiPair.Model.comp`: a model of
-  a pair is a model of its conjugates, and a model of a model is a model.
-* `TauCeti.AlgebraicBelyiPair.Model.algHomEquiv` and
-  `TauCeti.AlgebraicBelyiPair.Model.autMulEquiv`: along a regular extension, the maps and the
-  automorphisms of pairs are those of their models.
+* `TauCeti.AlgebraicBelyiPair.Model.algEquiv`: the isomorphism of pairs induced by an isomorphism of
+  their models.
+* `TauCeti.AlgebraicBelyiPair.Model.conj` and `TauCeti.AlgebraicBelyiPair.Model.comp`: a model of a
+  pair is a model of its conjugates, and a model of a model is a model.
+* `TauCeti.AlgebraicBelyiPair.Model.algHomEquiv` and `TauCeti.AlgebraicBelyiPair.Model.autMulEquiv`:
+  along a regular extension, the maps and the automorphisms of pairs are those of their models.
 * `TauCeti.AlgebraicBelyiPair.IsoClass.baseChange`: the base change of isomorphism classes.
 
 ## Main results
 
 * `TauCeti.AlgebraicBelyiPair.finrank_baseChange` and
   `TauCeti.AlgebraicBelyiPair.IsoClass.degree_baseChange`: base change preserves the degree.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.isDefinedOver_baseChange`: a base change from `K` is
-  defined over `K`.
+* `TauCeti.AlgebraicBelyiPair.IsoClass.isDefinedOver_baseChange`: a base change from `K` is defined
+  over `K`.
 * `TauCeti.AlgebraicBelyiPair.IsoClass.conj_baseChange` and
-  `TauCeti.AlgebraicBelyiPair.IsoClass.smul_baseChange`: conjugating a base change along `σ` is
-  base changing along `σ ∘ ι`.
+  `TauCeti.AlgebraicBelyiPair.IsoClass.smul_baseChange`: conjugating a base change along `σ` is base
+  changing along `σ ∘ ι`.
 * `TauCeti.AlgebraicBelyiPair.IsoClass.baseChange_baseChange`: base change is transitive.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.baseChange_injective`: base change along a regular
-  extension is injective on isomorphism classes.
+* `TauCeti.AlgebraicBelyiPair.IsoClass.baseChange_injective`: base change along a regular extension
+  is injective on isomorphism classes.
 
 ## References
 
@@ -352,8 +351,8 @@ lemma conj_baseChange : (c.baseChange ι).conj σ = c.baseChange ((σ : k →+* 
     exact mk_eq_mk (((Y.baseChangeModel ι).conj σ fun _ ↦ rfl).algEquiv
       (Y.baseChangeModel ((σ : k →+* k').comp ι)) AlgEquiv.refl)
 
-/-- **Base change is transitive**: base changing along `ι : K → k`, then along `j : k → k'`, is
-base changing along `j ∘ ι`. -/
+/-- **Base change is transitive**: base changing along `ι : K → k`, then along `j : k → k'`, is base
+changing along `j ∘ ι`. -/
 lemma baseChange_baseChange (j : k →+* k') :
     (c.baseChange ι).baseChange j = c.baseChange (j.comp ι) := by
   induction c using ind with

@@ -11,9 +11,9 @@ import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 
 The **twist** of a function `φ` on `GL₂(𝔸_F)` by a Hecke character `χ` of `F` (Tau Ceti's
 `TauCeti.GlobalNumberFields.HeckeCharacter`, a continuous character of the idele class group) is
-`φ ⊗ χ : g ↦ χ(det g) φ(g)`. If `φ` is an automorphic form with central character `ω`, then
-`φ ⊗ χ` is one with central character `ω χ²`, cuspidal if `φ` is. At a place `v` where `φ` is
-spherical and `χ` is unramified, `φ ⊗ χ` is spherical and `T_v (φ ⊗ χ) = χ(v) (T_v φ) ⊗ χ`.
+`φ ⊗ χ : g ↦ χ(det g) φ(g)`. If `φ` is an automorphic form with central character `ω`, then `φ ⊗ χ`
+is one with central character `ω χ²`, cuspidal if `φ` is. At a place `v` where `φ` is spherical and
+`χ` is unramified, `φ ⊗ χ` is spherical and `T_v (φ ⊗ χ) = χ(v) (T_v φ) ⊗ χ`.
 
 In particular the function `χ ∘ det` is an automorphic form, with central character `χ²`.
 

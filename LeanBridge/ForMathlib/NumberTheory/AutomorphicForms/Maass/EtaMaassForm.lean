@@ -14,17 +14,17 @@ For a real number `k` and a holomorphic function `F` on the upper half-plane `�
 (`UpperHalfPlane.maassLaplacian_im_rpow_mul`). If `F(γz) = v (cz + d)^k F(z)` for some
 `γ = (a, b; c, d)` in `SL(2, ℤ)`, with the principal power, then
 `exp(-ik Arg(cz + d)) f(γz) = v f(z)` (`UpperHalfPlane.maassSlash_im_rpow_mul`): the unitary slash
-action of weight `k` of the LMFDB (`mf.maass.mwf`) turns the automorphy factor `v (cz + d)^k` of
-`F` into the multiplier `v`.
+action of weight `k` of the LMFDB (`mf.maass.mwf`) turns the automorphy factor `v (cz + d)^k` of `F`
+into the multiplier `v`.
 
 For the powers `η^{2k} = exp(2k log η)` of the Dedekind eta function, whose multiplier is the eta
 multiplier `v_η^{2k}` of weight `k` (`ModularForm.etaMultiplier`, LMFDB `mf.maass.mwf.character`),
 this gives a Maass form of weight `k` that "transforms according to the eta multiplier", in the
 sense of the LMFDB's character column, for every real `k`. For `k ≥ 0` it is `y^(k/2) η(z)^{2k}`,
-with eigenvalue `(k/2)(1 - k/2)`: it is smooth and nowhere zero, and it is bounded, as
-`y⁶ |Δ(z)|` is for the cusp form `Δ = η²⁴`, hence square-integrable on `SL(2, ℤ) \ ℍ`, which has
-finite volume. For `k ≤ 0` it is the complex conjugate of `y^(-k/2) η(z)^{-2k}`, with eigenvalue
-`(-k/2)(1 + k/2)`: conjugating a Maass form negates its weight and inverts its multiplier
+with eigenvalue `(k/2)(1 - k/2)`: it is smooth and nowhere zero, and it is bounded, as `y⁶ |Δ(z)|`
+is for the cusp form `Δ = η²⁴`, hence square-integrable on `SL(2, ℤ) \ ℍ`, which has finite volume.
+For `k ≤ 0` it is the complex conjugate of `y^(-k/2) η(z)^{-2k}`, with eigenvalue `(-k/2)(1 + k/2)`:
+conjugating a Maass form negates its weight and inverts its multiplier
 (`UpperHalfPlane.IsMaassFormOfWeight.conj`).
 
 ## Main definitions
@@ -51,24 +51,24 @@ namespace UpperHalfPlane
 
 variable (k : ℝ) (γ : SL(2, ℤ)) (z : ℍ) {w : ℂ}
 
-/-- The **eta Maass form** `y^(k/2) η(z)^{2k}` of real weight `k`, as a function on `ℂ`
-(only its values on the upper half-plane matter), where `η^{2k} = exp(2k log η)` is the power
+/-- The **eta Maass form** `y^(k/2) η(z)^{2k}` of real weight `k`, as a function on `ℂ` (only its
+values on the upper half-plane matter), where `η^{2k} = exp(2k log η)` is the power
 `ModularForm.etaPow` of the Dedekind eta function. For `k ≥ 0` it is a Maass form of weight `k` on
 `SL(2, ℤ)` with the eta multiplier `v_η^{2k}` (`isMaassFormOfWeight_etaMaassForm`). -/
 noncomputable def etaMaassForm (u : ℂ) : ℂ :=
   (u.im ^ (k / 2) : ℝ) * etaPow (2 * k) u
 
-/-- **`y^(k/2) η(z)^{2k}` has no zero on the upper half-plane**, for every real `k`: the Maass
-forms of `isMaassFormOfWeight_etaMaassForm` and `isMaassFormOfWeight_conj_etaMaassForm` are not
-zero, although the zero function is a Maass form for every multiplier. -/
+/-- **`y^(k/2) η(z)^{2k}` has no zero on the upper half-plane**, for every real `k`: the Maass forms
+of `isMaassFormOfWeight_etaMaassForm` and `isMaassFormOfWeight_conj_etaMaassForm` are not zero,
+although the zero function is a Maass form for every multiplier. -/
 lemma etaMaassForm_ne_zero (hw : 0 < w.im) : etaMaassForm k w ≠ 0 :=
   mul_ne_zero (ofReal_ne_zero.mpr (Real.rpow_pos_of_pos hw _).ne') (etaPow_ne_zero _ _)
 
 lemma contDiffOn_etaMaassForm : ContDiffOn ℝ ∞ (etaMaassForm k) {u | 0 < u.im} :=
   contDiffOn_im_rpow_mul _ (differentiableOn_etaPow _)
 
-/-- **`y^(k/2) η^{2k}` transforms with the eta multiplier** under `SL(2, ℤ)`: for the unitary
-slash action of weight `k`, `exp(-ik Arg(cz + d)) f(γz) = v_η^{2k}(γ) f(z)` for every real `k`. -/
+/-- **`y^(k/2) η^{2k}` transforms with the eta multiplier** under `SL(2, ℤ)`: for the unitary slash
+action of weight `k`, `exp(-ik Arg(cz + d)) f(γz) = v_η^{2k}(γ) f(z)` for every real `k`. -/
 lemma maassSlash_etaMaassForm :
     maassSlash k (etaMaassForm k) γ z = etaMultiplier k γ * etaMaassForm k z :=
   maassSlash_im_rpow_mul (etaPow_smul k γ z)
@@ -107,8 +107,8 @@ variable {k} in
 /-- **`y^(k/2) η(z)^{2k}` is a Maass form of weight `k ≥ 0` with the eta multiplier** (LMFDB
 `mf.maass.mwf.character`): it is a Maass form of weight `k` and multiplier system `v_η^{2k}` on
 `SL(2, ℤ)`, with eigenvalue `λ = (k/2)(1 - k/2)`, in the sense of `IsMaassFormOfWeight`. It is
-smooth, bounded and hence square-integrable on `SL(2, ℤ) \ ℍ`, transforms with `v_η^{2k}` under
-the unitary slash action of weight `k`, and satisfies `(Δ_k + λ) f = 0`. It has no zero on `ℍ`
+smooth, bounded and hence square-integrable on `SL(2, ℤ) \ ℍ`, transforms with `v_η^{2k}` under the
+unitary slash action of weight `k`, and satisfies `(Δ_k + λ) f = 0`. It has no zero on `ℍ`
 (`etaMaassForm_ne_zero`), so Maass forms of weight `k` "with the eta multiplier" exist; for
 `k = 1/2` it is `y^(1/4) η(z)`, with eigenvalue `3/16`. -/
 lemma isMaassFormOfWeight_etaMaassForm (hk : 0 ≤ k) : IsMaassFormOfWeight 𝒮ℒ k (etaMaassForm k)
@@ -128,11 +128,11 @@ lemma isMaassFormOfWeight_etaMaassForm (hk : 0 ≤ k) : IsMaassFormOfWeight 𝒮
     ring1
 
 variable {k} in
-/-- **A Maass form of weight `k ≤ 0` with the eta multiplier** (LMFDB `mf.maass.mwf.character`):
-the complex conjugate of `y^(-k/2) η(z)^{-2k}` is a Maass form of weight `k` and multiplier system
-`v_η^{2k}` on `SL(2, ℤ)`, with eigenvalue `(-k/2)(1 + k/2)`, in the sense of
-`IsMaassFormOfWeight`. With `isMaassFormOfWeight_etaMaassForm`, there is a Maass form without
-zeros that transforms according to the eta multiplier of weight `k`, for every real `k`. -/
+/-- **A Maass form of weight `k ≤ 0` with the eta multiplier** (LMFDB `mf.maass.mwf.character`): the
+complex conjugate of `y^(-k/2) η(z)^{-2k}` is a Maass form of weight `k` and multiplier system
+`v_η^{2k}` on `SL(2, ℤ)`, with eigenvalue `(-k/2)(1 + k/2)`, in the sense of `IsMaassFormOfWeight`.
+With `isMaassFormOfWeight_etaMaassForm`, there is a Maass form without zeros that transforms
+according to the eta multiplier of weight `k`, for every real `k`. -/
 lemma isMaassFormOfWeight_conj_etaMaassForm (hk : k ≤ 0) : IsMaassFormOfWeight 𝒮ℒ k
     (fun u ↦ conj (etaMaassForm (-k) u)) (-k / 2 * (1 + k / 2)) (fun γ ↦ etaMultiplier k γ) := by
   simpa [etaMultiplier_neg, RCLike.conj_ofNat, neg_div] using

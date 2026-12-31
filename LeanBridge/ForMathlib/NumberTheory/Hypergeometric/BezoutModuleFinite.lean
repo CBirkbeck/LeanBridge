@@ -8,9 +8,9 @@ import Mathlib.RingTheory.Polynomial.Resultant.Basic
 
 The defining parameters `(A, B)` of a hypergeometric family have no common entries, and distinct
 cyclotomic polynomials are coprime over `ℚ`, so `Φ_A` and `Φ_B` are coprime over `ℚ`. Their
-resultant is therefore nonzero, and so is the Bézout determinant, which is the resultant up to
-sign. Hence the Bézout module `ℤ^d / B ℤ^d` is finite: its order is the absolute value of the
-Bézout determinant.
+resultant is therefore nonzero, and so is the Bézout determinant, which is the resultant up to sign.
+Hence the Bézout module `ℤ^d / B ℤ^d` is finite: its order is the absolute value of the Bézout
+determinant.
 
 ## Main results
 
@@ -42,8 +42,8 @@ lemma natDegree_map_cyclotomicProd (c : CuspIndex d) :
     (c.cyclotomicProd.map (Int.castRingHom ℚ)).natDegree = d := by
   rw [c.monic_cyclotomicProd.natDegree_map, c.natDegree_cyclotomicProd]
 
-/-- **The Bézout determinant of a hypergeometric family is nonzero**: up to sign it is the
-resultant of `Φ_A` and `Φ_B`, which are coprime over `ℚ` as `A` and `B` have no common entries. -/
+/-- **The Bézout determinant of a hypergeometric family is nonzero**: up to sign it is the resultant
+of `Φ_A` and `Φ_B`, which are coprime over `ℚ` as `A` and `B` have no common entries. -/
 lemma bezoutDeterminant_ne_zero : P.bezoutDeterminant ≠ 0 := by
   rw [bezoutDeterminant_eq]
   refine mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) fun h ↦

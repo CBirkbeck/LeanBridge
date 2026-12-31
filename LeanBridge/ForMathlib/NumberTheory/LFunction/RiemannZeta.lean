@@ -7,10 +7,10 @@ import Mathlib.RingTheory.PowerSeries.WellKnown
 /-!
 # The Riemann zeta function as an analytic L-function
 
-The Riemann zeta function `ζ(s) = ∑ n ^ (-s)` is the analytic L-function of degree `1` and
-conductor `1` with Euler factors `(1 - p ^ (-s))⁻¹`, spectral parameter `μ = 0` and sign `1`: its
-completion is `Λ(s) = Γ_ℝ(s) ζ(s)`, which satisfies `Λ(s) = Λ(1 - s)`. Its Riemann hypothesis in
-the sense of the LMFDB is Mathlib's `RiemannHypothesis`.
+The Riemann zeta function `ζ(s) = ∑ n ^ (-s)` is the analytic L-function of degree `1` and conductor
+`1` with Euler factors `(1 - p ^ (-s))⁻¹`, spectral parameter `μ = 0` and sign `1`: its completion
+is `Λ(s) = Γ_ℝ(s) ζ(s)`, which satisfies `Λ(s) = Λ(1 - s)`. Its Riemann hypothesis in the sense of
+the LMFDB is Mathlib's `RiemannHypothesis`.
 
 ## Main definitions
 
@@ -30,8 +30,8 @@ open scoped ComplexConjugate Polynomial Real
 namespace AnalyticLFunction
 
 /-- The **Riemann zeta function** (LMFDB `lfunction.riemann`) as an analytic L-function: the
-Dirichlet series `∑ n ^ (-s)`, with Euler factors `(1 - p ^ (-s))⁻¹`, continued by `riemannZeta`
-and completed by `completedRiemannZeta`, with Selberg data `(1, 1, (0 : ), 1)`. -/
+Dirichlet series `∑ n ^ (-s)`, with Euler factors `(1 - p ^ (-s))⁻¹`, continued by `riemannZeta` and
+completed by `completedRiemannZeta`, with Selberg data `(1, 1, (0 : ), 1)`. -/
 noncomputable def zeta : AnalyticLFunction where
   coeff := 1
   toFun := riemannZeta

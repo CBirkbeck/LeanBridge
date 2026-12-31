@@ -7,9 +7,9 @@ import TauCeti.NumberTheory.IntegralLattice.Neighbor
 Two integral lattices `L` and `M` on the same rational quadratic space are `p`-neighbours (LMFDB
 `lattice.pneighbor`, Tau Ceti's `TauCeti.IntegralLattice.IsNeighbor`) when their intersection has
 index `p` in each of them, `[L : L ∩ M] = [M : L ∩ M] = p`. Tau Ceti proves that the relation is
-symmetric (`TauCeti.IntegralLattice.IsNeighbor.symm`), and that neighbours lie in one genus when
-`p` is prime to `2 det L` (`TauCeti.IntegralLattice.IsNeighbor.sameGenus`). This file proves the
-knowl's remaining claim, that the relation is in general neither reflexive nor transitive.
+symmetric (`TauCeti.IntegralLattice.IsNeighbor.symm`), and that neighbours lie in one genus when `p`
+is prime to `2 det L` (`TauCeti.IntegralLattice.IsNeighbor.sameGenus`). This file proves the knowl's
+remaining claim, that the relation is in general neither reflexive nor transitive.
 
 A lattice is its own `p`-neighbour only for `p = 1`, as `L ∩ L = L` has index `1` in `L`. And for
 every `p ≠ 0` the hyperbolic plane `L = ℤe₀ ⊕ ℤe₁` on `ℚ²`, with the form `x₀y₁ + x₁y₀`, has the
@@ -126,9 +126,9 @@ lemma isNeighbor_hyperbolicPlaneNeighbor :
     simp
 
 variable {p} in
-/-- **The `p`-neighbour relation is not transitive for `p ≠ 0, 1`** (LMFDB `lattice.pneighbor`):
-the hyperbolic plane `L` and `M = ℤ(pe₀) ⊕ ℤ(e₁/p)` satisfy `L ∼_p M` and `M ∼_p L`, but not
-`L ∼_p L`. For `p = 0` the relation is empty, and for `p = 1` it is equality. -/
+/-- **The `p`-neighbour relation is not transitive for `p ≠ 0, 1`** (LMFDB `lattice.pneighbor`): the
+hyperbolic plane `L` and `M = ℤ(pe₀) ⊕ ℤ(e₁/p)` satisfy `L ∼_p M` and `M ∼_p L`, but not `L ∼_p L`.
+For `p = 0` the relation is empty, and for `p = 1` it is equality. -/
 lemma not_isTrans_isNeighbor (hp : p ≠ 1) :
     ¬IsTrans (IntegralLattice (Fin 2 → ℚ)) fun M N ↦ M.IsNeighbor N p :=
   fun h ↦ hp <| isNeighbor_self_iff.mp <| h.trans _ _ _ (isNeighbor_hyperbolicPlaneNeighbor p)

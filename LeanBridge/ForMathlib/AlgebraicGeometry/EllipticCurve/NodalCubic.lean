@@ -6,10 +6,10 @@ import TauCeti.RingTheory.Kaehler.Hypersurface
 # A Weierstrass cubic with a node is at worst nodal
 
 Let `E` be a Weierstrass curve over a field `F`, with affine equation
-`f(x, y) = y² + a₁ x y + a₃ y - (x³ + a₂ x² + a₄ x + a₆) = 0`, and let
-`A = F[x, y] ⧸ (f)` be its affine coordinate ring. If `Δ = 0` and `c₄ ≠ 0`, the reduced cubic has a
-node (`WeierstrassCurve.hasNode_iff`), at a rational point `(x₀, y₀)`. This file proves that
-`Spec A` is then at worst nodal over `F` in the scheme-theoretic sense of Tau Ceti
+`f(x, y) = y² + a₁ x y + a₃ y - (x³ + a₂ x² + a₄ x + a₆) = 0`, and let `A = F[x, y] ⧸ (f)` be its
+affine coordinate ring. If `Δ = 0` and `c₄ ≠ 0`, the reduced cubic has a node
+(`WeierstrassCurve.hasNode_iff`), at a rational point `(x₀, y₀)`. This file proves that `Spec A` is
+then at worst nodal over `F` in the scheme-theoretic sense of Tau Ceti
 (`TauCeti.AlgebraicGeometry.AffineAtWorstNodalOfRelativeDimensionOne`): it is syntomic of relative
 dimension one, and its singular subscheme, cut out by the first Fitting ideal of `Ω[A⁄F]`, is
 unramified over `F`.
@@ -73,11 +73,11 @@ variable {R : Type u} [CommRing R] (W : WeierstrassCurve.Affine R) {F : Type u} 
 
 namespace AlgebraicGeometry
 
-/-- **A syntomic curve whose singular subscheme is a quotient of the base field is at worst
-nodal.** If `A` is standard syntomic of relative dimension one over a field `F`, and `F` maps onto
-the quotient of `A` by the first Fitting ideal of `Ω[A⁄F]`, then `Spec A` is at worst nodal over
-`F` (Tau Ceti's `AffineAtWorstNodalOfRelativeDimensionOne`): its singular subscheme maps to `Spec F`
-by a closed immersion, hence is unramified over `F`. -/
+/-- **A syntomic curve whose singular subscheme is a quotient of the base field is at worst nodal.**
+If `A` is standard syntomic of relative dimension one over a field `F`, and `F` maps onto the
+quotient of `A` by the first Fitting ideal of `Ω[A⁄F]`, then `Spec A` is at worst nodal over `F`
+(Tau Ceti's `AffineAtWorstNodalOfRelativeDimensionOne`): its singular subscheme maps to `Spec F` by
+a closed immersion, hence is unramified over `F`. -/
 lemma affineAtWorstNodal_Spec_of_surjective {A : Type u} [CommRing A] [Algebra F A]
     [Algebra.FiniteType F A] [Algebra.IsStandardSyntomicOfRelativeDimension 1 F A]
     (h : Function.Surjective (algebraMap F (A ⧸ fittingIdeal A (KaehlerDifferential F A) 1))) :
@@ -220,8 +220,8 @@ lemma comap_fittingIdeal_planeCoordinateRing :
     comap_fittingIdeal_kaehlerDifferential_quotient_span_singleton (K := R) W.planePolynomial
       (KaehlerDifferential.mvPolynomialBasis R (Fin 2))
 
-/-- **The singular subscheme at a node is a rational point.** If `(x₀, y₀)` is a singular point of
-a Weierstrass curve over a field `F` with `c₄ ≠ 0`, then `F` maps onto the quotient of the affine
+/-- **The singular subscheme at a node is a rational point.** If `(x₀, y₀)` is a singular point of a
+Weierstrass curve over a field `F` with `c₄ ≠ 0`, then `F` maps onto the quotient of the affine
 coordinate ring by the first Fitting ideal of its differentials. -/
 lemma surjective_algebraMap_quotient_fittingIdeal (h : E.IsSingular x₀ y₀) (hc₄ : E.c₄ ≠ 0) :
     Function.Surjective (algebraMap F (E.PlaneCoordinateRing ⧸
@@ -268,10 +268,10 @@ end WeierstrassCurve.Affine
 namespace WeierstrassCurve
 
 variable [IsDomain R] [IsDiscreteValuationRing R] in
-/-- **At multiplicative reduction, the affine special fibre of the minimal model is at worst
-nodal** (LMFDB `g2c.semistable_reduction`, `ec.reduction_type`): for a minimal equation over a
-discrete valuation ring `R` with multiplicative reduction, Mathlib's `v(Δ) < 1` and `v(c₄) = 1`,
-the affine cubic of its reduction is at worst nodal over the residue field of `R`. -/
+/-- **At multiplicative reduction, the affine special fibre of the minimal model is at worst nodal**
+(LMFDB `g2c.semistable_reduction`, `ec.reduction_type`): for a minimal equation over a discrete
+valuation ring `R` with multiplicative reduction, Mathlib's `v(Δ) < 1` and `v(c₄) = 1`, the affine
+cubic of its reduction is at worst nodal over the residue field of `R`. -/
 lemma HasMultiplicativeReduction.affineAtWorstNodal [IsMinimal R V]
     (h : V.HasMultiplicativeReduction R) :
     AffineAtWorstNodalOfRelativeDimensionOne (Spec.map (CommRingCat.ofHom

@@ -348,9 +348,9 @@ private lemma exists_two_pow_mul_form_self_div_two_eq_intCast (hL : L.IsEven) {x
   linear_combination hn / 2
 
 variable [L.IsNondegenerate] in
-/-- The half-norm of the `2`-primary class of a local dual vector `z` is `r` modulo `1`, as soon
-as the rational `r` has a `2`-power denominator and differs from `B(z, z) / 2` by an element of
-`ℤ_2`. -/
+/-- The half-norm of the `2`-primary class of a local dual vector `z` is `r` modulo `1`, as soon as
+the rational `r` has a `2`-power denominator and differs from `B(z, z) / 2` by an element of `ℤ_2`.
+-/
 private lemma discriminantQuadraticMap_symm_mk_eq (hL : L.IsEven) {z : L.LocalDualCarrier 2} {r : ℚ}
     {k : ℕ} {n : ℤ} (hr : (2 : ℚ) ^ k * r = n) {t : ℤ_[2]}
     (ht : L.completedRationalForm 2 (L.localizationDualToCompletion 2 z)

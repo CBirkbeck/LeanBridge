@@ -6,8 +6,8 @@ import Mathlib.Algebra.Group.Subgroup.Defs
 The LMFDB defines a subgroup of a group `G` (LMFDB `group.subgroup`) as a subset `H` such that the
 operation of `G` restricts to a binary operation on `H` and `H` is a group for this induced
 operation, and states that equivalently `H` is closed under the operation, contains the identity of
-`G` and the inverses in `G` of its elements: the three conditions that make up Mathlib's
-`Subgroup`. We define the first notion and prove the equivalence.
+`G` and the inverses in `G` of its elements: the three conditions that make up Mathlib's `Subgroup`.
+We define the first notion and prove the equivalence.
 
 ## Main definitions
 
@@ -31,20 +31,18 @@ variable {G : Type*} [Group G] {H : Set G}
 
 variable (H) in
 /-- A subset `H` of a group `G` **is a group for the induced operation** (LMFDB `group.subgroup`,
-where this defines a subgroup): the operation of `G` restricts to a binary operation on `H`, that
-is `H` carries an operation agreeing with that of `G`, and `H` is a group for it. -/
+where this defines a subgroup): the operation of `G` restricts to a binary operation on `H`, that is
+`H` carries an operation agreeing with that of `G`, and `H` is a group for it. -/
 def IsGroupForInducedMul : Prop :=
   ∃ _ : Group H, ∀ a b : H, ((a * b : H) : G) = a * b
 
-/-- **The carrier of a subgroup is a group for the induced operation** (LMFDB
-`group.subgroup`). -/
+/-- **The carrier of a subgroup is a group for the induced operation** (LMFDB `group.subgroup`). -/
 lemma isGroupForInducedMul_coe (K : Subgroup G) : (K : Set G).IsGroupForInducedMul :=
   ⟨K.toGroup, fun _ _ ↦ rfl⟩
 
 /-- **Subgroups by the induced operation and by three conditions** (LMFDB `group.subgroup`): a
 subset `H` of `G` is a group for the operation induced by `G` if and only if it is closed under the
-operation, contains the identity of `G`, and contains the inverse in `G` of each of its
-elements. -/
+operation, contains the identity of `G`, and contains the inverse in `G` of each of its elements. -/
 lemma isGroupForInducedMul_iff :
     H.IsGroupForInducedMul ↔ (∀ a ∈ H, ∀ b ∈ H, a * b ∈ H) ∧ 1 ∈ H ∧ ∀ a ∈ H, a⁻¹ ∈ H := by
   constructor

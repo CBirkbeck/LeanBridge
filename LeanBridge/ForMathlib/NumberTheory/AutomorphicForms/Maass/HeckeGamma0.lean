@@ -135,8 +135,7 @@ lemma IsMaassForm.contDiffOn_maassHeckeOperator {Γ : Subgroup (GL (Fin 2) ℝ)}
     ContDiffOn ℝ ∞ (maassHeckeOperator p f) {w | 0 < w.im} :=
   UpperHalfPlane.contDiffOn_maassHeckeOperator hp hf.1
 
-/-- **`T_p` of a Maass form with eigenvalue `λ` is a Laplace eigenfunction with eigenvalue
-`λ`**. -/
+/-- **`T_p` of a Maass form with eigenvalue `λ` is a Laplace eigenfunction with eigenvalue `λ`**. -/
 lemma IsMaassForm.hyperbolicLaplacian_maassHeckeOperator_add_mul_eq_zero
     {Γ : Subgroup (GL (Fin 2) ℝ)} (hf : IsMaassForm Γ f eigenvalue) (hp : p ≠ 0) {z : ℂ}
     (hz : 0 < z.im) :

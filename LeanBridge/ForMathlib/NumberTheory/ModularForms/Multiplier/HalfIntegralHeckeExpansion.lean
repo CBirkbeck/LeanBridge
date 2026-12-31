@@ -8,18 +8,17 @@ import TauCeti.NumberTheory.ModularForms.HeckeSlash.LevelSupported
 Let `k = 2 l + 1`, `4 ∣ N`, `χ` a Dirichlet character modulo `N` and `p` a prime. For
 `g = ∑ a(n) qⁿ ∈ S_{k/2}(N, χ)`, Shimura's Theorem 1.7 computes the `q`-expansion of the operator
 `T(p²)` of the double coset `Γ₀(N) ξ Γ₀(N)`: `T(p²) g = ∑ b(n) qⁿ` with
-`b(n) = a(p² n) + χ(p) ((-1)^l n / p) p^(l - 1) a(n) + χ(p²) p^(k - 2) a(n / p²)`,
-the coefficients `ModularForm.halfIntegralHeckeCoeff` of LMFDB
-`mf.half_integral_weight.shimura_decomposition`. So `T(p²)` is Shimura's `T_{p²}` for `p ∤ N`, and
-`U_{p²}`, with `b(n) = a(p² n)`, for `p ∣ N`.
+`b(n) = a(p² n) + χ(p) ((-1)^l n / p) p^(l - 1) a(n) + χ(p²) p^(k - 2) a(n / p²)`, the coefficients
+`ModularForm.halfIntegralHeckeCoeff` of LMFDB `mf.half_integral_weight.shimura_decomposition`. So
+`T(p²)` is Shimura's `T_{p²}` for `p ∤ N`, and `U_{p²}`, with `b(n) = a(p² n)`, for `p ∣ N`.
 
 The proof sorts the cosets `Γ' ρ`, `Γ' = Γ₀(N) ∩ Γ⁰(p²)`, by the upper left entry `a` of
 `ρ = (a, b; c, d)`: two matrices of `Γ₀(N)` lie in the same coset if and only if their upper rows
 are proportional modulo `p²`.
 * If `p ∤ a`, the coset is that of `T^β`, `β ≡ b / a` modulo `p²`, and the `p²` terms
   `g((z + β) / p²)` add up to `p² ∑ a(p² n) qⁿ`.
-* If `p ∥ a`, which needs `p ∤ N`, the coset is that of `R = (p α, α j - p m; N, 1 + N j)` for
-  some `j ≡ b / (a / p)` modulo `p` with `4 ∣ j`. Then `R z / p² = γ (z + j / p)` with
+* If `p ∥ a`, which needs `p ∤ N`, the coset is that of `R = (p α, α j - p m; N, 1 + N j)` for some
+  `j ≡ b / (a / p)` modulo `p` with `4 ∣ j`. Then `R z / p² = γ (z + j / p)` with
   `γ = (α, -m; p N, p + N j (p - 1)) ∈ Γ₀(N)`, and quadratic reciprocity turns the theta multiplier
   of `γ` into `(j / p) ε_p⁻¹ p^(1/2)` times that of `R`. Summed over `j`, the quadratic Gauss sum
   `∑ (j / p) e(n j / p) = (n / p) ε_p p^(1/2)` gives the middle term.
@@ -28,13 +27,12 @@ are proportional modulo `p²`.
 So the Shimura lift `Sh_t` (LMFDB `cmf.shimura_correspondence`) intertwines `T(p²)` with the Hecke
 operator `T_p` of weight `k - 1` on `Γ₁(N / 2)`, for every prime `p`: this is the Hecke linearity of
 the correspondence. The spaces `S_{k/2}(N, χ, F)` of LMFDB
-`mf.half_integral_weight.shimura_decomposition` are the joint eigenspaces of the operators
-`T(p²)`, `p ∤ N`, in `S₀'(N, χ)`.
+`mf.half_integral_weight.shimura_decomposition` are the joint eigenspaces of the operators `T(p²)`,
+`p ∤ N`, in `S₀'(N, χ)`.
 
 ## Main results
 
-* `ModularForm.hasSum_halfIntegralHeckeFun`: the `q`-expansion of `T(p²) g`, Shimura's
-  Theorem 1.7.
+* `ModularForm.hasSum_halfIntegralHeckeFun`: the `q`-expansion of `T(p²) g`, Shimura's Theorem 1.7.
 * `ModularForm.coeff_qExpansion_halfIntegralHeckeFun`: its coefficients.
 * `ModularForm.shimuraLift_comp_halfIntegralHeckeOperator`: `Sh_t ∘ T(p²) = T_p ∘ Sh_t`.
 * `ModularForm.mem_shimuraEigenspace_iff`: `S_{k/2}(N, χ, F)` is the joint eigenspace of the
@@ -42,8 +40,8 @@ the correspondence. The spaces `S_{k/2}(N, χ, F)` of LMFDB
 
 ## References
 
-* G. Shimura, *On modular forms of half integral weight*, Ann. of Math. 97 (1973), 440–481,
-  Theorem 1.7.
+* G. Shimura, *On modular forms of half integral weight*, Ann. of Math. 97 (1973), 440–481, Theorem
+  1.7.
 * N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., GTM 97, Chapter IV, §3.
 -/
 

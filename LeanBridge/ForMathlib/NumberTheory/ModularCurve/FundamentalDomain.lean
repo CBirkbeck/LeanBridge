@@ -28,11 +28,10 @@ namespace ModularGroup
 variable {G : Subgroup SL(2, ℤ)} {F : Set Completed}
 
 variable (G F) in
-/-- A set `F ⊆ ℍ* = ℍ ∪ ℚ ∪ {∞}` is a **fundamental domain** for a subgroup `G` of `SL(2, ℤ)`
-(LMFDB `group.fuchsian.fundamental_domain`) if it is closed in the completed upper half-plane
-`ℍ*`, every point of `ℍ` is moved into `F` by an element of `G`, and two distinct points of `F` that
-are `G`-equivalent both lie on the boundary of `F`
-(`ModularGroup.IsFundamentalDomain.mem_frontier` and
+/-- A set `F ⊆ ℍ* = ℍ ∪ ℚ ∪ {∞}` is a **fundamental domain** for a subgroup `G` of `SL(2, ℤ)` (LMFDB
+`group.fuchsian.fundamental_domain`) if it is closed in the completed upper half-plane `ℍ*`, every
+point of `ℍ` is moved into `F` by an element of `G`, and two distinct points of `F` that are
+`G`-equivalent both lie on the boundary of `F` (`ModularGroup.IsFundamentalDomain.mem_frontier` and
 `ModularGroup.IsFundamentalDomain.smul_mem_frontier`). -/
 structure IsFundamentalDomain : Prop where
   /-- A fundamental domain is closed. -/
@@ -87,9 +86,9 @@ lemma mem_frontier_fd_union_infty {z : ℍ} (hz : z ∈ 𝒟) (hz' : z ∉ 𝒟�
   rw [fdo_eq_interior_fd]
   exact mem_interior_iff_mem_nhds.mpr hint
 
-/-- **The standard domain `𝒟`, together with the cusp `∞`, is a fundamental domain for
-`SL(2, ℤ)`**: every point of `ℍ` can be moved into `𝒟`, and an element of `SL(2, ℤ)` moving a point
-of the interior `𝒟ᵒ` into `𝒟` is `±1`. -/
+/-- **The standard domain `𝒟`, together with the cusp `∞`, is a fundamental domain for `SL(2, ℤ)`**:
+every point of `ℍ` can be moved into `𝒟`, and an element of `SL(2, ℤ)` moving a point of the
+interior `𝒟ᵒ` into `𝒟` is `±1`. -/
 lemma isFundamentalDomain_fd : IsFundamentalDomain ⊤ (ofUpperHalfPlane '' 𝒟 ∪ {cusp ∞}) where
   isClosed := isClosed_fd_union_infty
   exists_smul_mem z :=

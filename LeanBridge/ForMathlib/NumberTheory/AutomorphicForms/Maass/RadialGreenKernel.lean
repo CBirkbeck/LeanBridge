@@ -132,8 +132,8 @@ lemma radialInv_eq (hc : 1 / 2 ≤ c) : radialInv c = (c + 1)⁻¹ := by
 
 variable (c) in
 /-- The derivative of `radialGreen n`: for `c ≥ 1/2`, it is
-`(c² - 1)⁻¹ ∫_{(n + 1)(c - 1)}^{2(n + 1)(c - 1)} θ`, smooth at `c = 1`
-(`mul_radialGreenDeriv_eq`). -/
+`(c² - 1)⁻¹ ∫_{(n + 1)(c - 1)}^{2(n + 1)(c - 1)} θ`, smooth at `c = 1` (`mul_radialGreenDeriv_eq`).
+-/
 noncomputable def radialGreenDeriv : ℝ :=
   (n + 1) * radialProfile ((n + 1) * (c - 1)) * radialInv c
 

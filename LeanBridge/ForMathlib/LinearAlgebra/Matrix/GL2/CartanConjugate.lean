@@ -5,10 +5,10 @@ import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.CartanNormalizer
 
 Conjugating by `g ∈ GL₂(R)` the Cartan subgroup of a free rank-2 algebra `A` in a basis `b` gives
 the Cartan subgroup of `A` in the basis `Matrix.GeneralLinearGroup.conjBasis b g`, whose change of
-basis matrix to `b` is `g`: the matrix of multiplication by a unit in the new basis is its matrix
-in `b` conjugated by `g`. So a conjugate of a Cartan subgroup is a Cartan subgroup, and a conjugate
-of the normalizer of a Cartan subgroup of `GL₂(𝔽_p)`, in the LMFDB's convention, is the normalizer
-of the conjugate Cartan subgroup.
+basis matrix to `b` is `g`: the matrix of multiplication by a unit in the new basis is its matrix in
+`b` conjugated by `g`. So a conjugate of a Cartan subgroup is a Cartan subgroup, and a conjugate of
+the normalizer of a Cartan subgroup of `GL₂(𝔽_p)`, in the LMFDB's convention, is the normalizer of
+the conjugate Cartan subgroup.
 
 ## Main definitions
 
@@ -20,8 +20,8 @@ of the conjugate Cartan subgroup.
   of `A` in the basis `b` is its Cartan subgroup in the basis `conjBasis b g`.
 * `Matrix.GeneralLinearGroup.IsCartanSubgroup.map_conj`: a conjugate of a Cartan subgroup is a
   Cartan subgroup.
-* `Matrix.GeneralLinearGroup.IsCartanNormalizer.map_conj`: a conjugate of the normalizer of a
-  Cartan subgroup of `GL₂(𝔽_p)` is the normalizer of a Cartan subgroup.
+* `Matrix.GeneralLinearGroup.IsCartanNormalizer.map_conj`: a conjugate of the normalizer of a Cartan
+  subgroup of `GL₂(𝔽_p)` is the normalizer of a Cartan subgroup.
 -/
 
 open Matrix Module TauCeti
@@ -36,8 +36,8 @@ variable {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Algebra R A] (b : 
   (g : GL (Fin 2) R)
 
 /-- The basis of a free rank-2 `R`-algebra `A` obtained from the basis `b` by the inverse of the
-matrix `g ∈ GL₂(R)`, so that its change of basis matrix to `b` is `g`: the matrix of an
-endomorphism of `A` in this basis is its matrix in `b` conjugated by `g`. -/
+matrix `g ∈ GL₂(R)`, so that its change of basis matrix to `b` is `g`: the matrix of an endomorphism
+of `A` in this basis is its matrix in `b` conjugated by `g`. -/
 noncomputable def conjBasis : Basis (Fin 2) R A :=
   b.map (toLinearEquiv b (g : Matrix (Fin 2) (Fin 2) R) (isUnits_det_units g)).symm
 
@@ -82,9 +82,9 @@ end Basis
 
 variable {p : ℕ} [Fact p.Prime] {N : Subgroup (GL (Fin 2) (ZMod p))}
 
-/-- **A conjugate of the normalizer of a Cartan subgroup of `GL₂(𝔽_p)` is the normalizer of a
-Cartan subgroup**, in the LMFDB's convention: the normalizer of the conjugate Cartan subgroup for
-`p > 2`, and a subgroup containing it with index `2` for `p = 2`. -/
+/-- **A conjugate of the normalizer of a Cartan subgroup of `GL₂(𝔽_p)` is the normalizer of a Cartan
+subgroup**, in the LMFDB's convention: the normalizer of the conjugate Cartan subgroup for `p > 2`,
+and a subgroup containing it with index `2` for `p = 2`. -/
 lemma IsCartanNormalizer.map_conj (hN : IsCartanNormalizer N) (g : GL (Fin 2) (ZMod p)) :
     IsCartanNormalizer (N.map (MulAut.conj g).toMonoidHom) := by
   rcases hN with ⟨C, hC, h⟩

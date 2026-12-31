@@ -4,16 +4,15 @@ import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.KroneckerWeber
 /-!
 # The conductor and the Dirichlet character group of an abelian number field
 
-LeanBridge's conductor `NumberField.abelianConductor K` of a number field `K` (LMFDB
-`nf.conductor`) is the least `n > 0` such that `K` embeds in the cyclotomic field `ℚ(ζ_n)`, with
-the junk value `0` when there is none, and its Dirichlet character group
-`NumberField.dirichletCharacterGroup K` (LMFDB `nf.dirichlet_group`) is the group of Dirichlet
-characters modulo the conductor that the Galois correspondence for `ℚ(ζ_f)` attaches to the image
-of `K`. Tau Ceti's Kronecker–Weber theorem `TauCeti.ClassFieldTheory.kroneckerWeber` shows that
-every abelian number field embeds in a cyclotomic field. So the conductor of an abelian field is
-positive (and the conductor is positive only for abelian fields), it is the least admissible
-level, and it is the absolute norm of the finite part of Tau Ceti's modulus-valued conductor
-`TauCeti.ClassFieldTheory.abelianConductor ℚ K`.
+LeanBridge's conductor `NumberField.abelianConductor K` of a number field `K` (LMFDB `nf.conductor`)
+is the least `n > 0` such that `K` embeds in the cyclotomic field `ℚ(ζ_n)`, with the junk value `0`
+when there is none, and its Dirichlet character group `NumberField.dirichletCharacterGroup K` (LMFDB
+`nf.dirichlet_group`) is the group of Dirichlet characters modulo the conductor that the Galois
+correspondence for `ℚ(ζ_f)` attaches to the image of `K`. Tau Ceti's Kronecker–Weber theorem
+`TauCeti.ClassFieldTheory.kroneckerWeber` shows that every abelian number field embeds in a
+cyclotomic field. So the conductor of an abelian field is positive (and the conductor is positive
+only for abelian fields), it is the least admissible level, and it is the absolute norm of the
+finite part of Tau Ceti's modulus-valued conductor `TauCeti.ClassFieldTheory.abelianConductor ℚ K`.
 
 For an embedding `φ` of an abelian `K` into `ℚ(ζ_f)`, restricting automorphisms along `φ` makes
 `Gal(K/ℚ)` a quotient of `Gal(ℚ(ζ_f)/ℚ) ≅ (ℤ/fℤ)ˣ`. Composing with this quotient map sends the
@@ -37,8 +36,8 @@ Dirichlet character group of `K`: the dual group of `Gal(K/ℚ)` is that subgrou
   with `K ⊆ ℚ(ζ_n)`.
 * `NumberField.abelianConductor_eq_absNorm_finitePart`: it is the norm of the finite part of Tau
   Ceti's conductor.
-* `NumberField.restrictCyclotomic_surjective`, `NumberField.ker_restrictCyclotomic`:
-  `Gal(K/ℚ)` is the quotient of `Gal(ℚ(ζ_n)/ℚ)` by the subgroup fixing the image of `K`.
+* `NumberField.restrictCyclotomic_surjective`, `NumberField.ker_restrictCyclotomic`: `Gal(K/ℚ)` is
+  the quotient of `Gal(ℚ(ζ_n)/ℚ)` by the subgroup fixing the image of `K`.
 * `NumberField.dualToDirichletCharacter_injective`, `NumberField.range_dualToDirichletCharacter`:
   the dual group of `Gal(K/ℚ)` maps isomorphically onto the Dirichlet character group of `K`.
 
@@ -55,8 +54,8 @@ namespace NumberField
 variable (K : Type*) [Field K] [NumberField K]
 
 variable [IsAbelianGalois ℚ K] in
-/-- **The Kronecker–Weber theorem** (LMFDB `nf.conductor`), for number fields in any universe:
-every abelian number field embeds in a cyclotomic field `ℚ(ζ_n)`, `n > 0`. -/
+/-- **The Kronecker–Weber theorem** (LMFDB `nf.conductor`), for number fields in any universe: every
+abelian number field embeds in a cyclotomic field `ℚ(ζ_n)`, `n > 0`. -/
 lemma exists_nonempty_algHom_cyclotomicField :
     ∃ n, 0 < n ∧ Nonempty (K →ₐ[ℚ] CyclotomicField n ℚ) := by
   let ι : K →ₐ[ℚ] AlgebraicClosure ℚ := IsAlgClosed.lift
@@ -87,9 +86,9 @@ lemma isLeast_abelianConductor :
   ⟨⟨abelianConductor_pos K, nonempty_algHom_cyclotomicField_abelianConductor K
     (abelianConductor_pos K)⟩, fun _ hn ↦ abelianConductor_le K hn.1 hn.2⟩
 
-/-- **The conductor is the norm of the finite part of Tau Ceti's conductor**: for an abelian
-number field `E`, `NumberField.abelianConductor E` is the absolute norm of the finite part of the
-modulus `TauCeti.ClassFieldTheory.abelianConductor ℚ E`. -/
+/-- **The conductor is the norm of the finite part of Tau Ceti's conductor**: for an abelian number
+field `E`, `NumberField.abelianConductor E` is the absolute norm of the finite part of the modulus
+`TauCeti.ClassFieldTheory.abelianConductor ℚ E`. -/
 lemma abelianConductor_eq_absNorm_finitePart (E : Type) [Field E] [NumberField E]
     [IsAbelianGalois ℚ E] :
     abelianConductor E = Ideal.absNorm (ClassFieldTheory.abelianConductor ℚ E).finitePart := by
@@ -140,8 +139,8 @@ noncomputable def dualToDirichletCharacter : (Gal(K/ℚ) →* ℂˣ) →* Dirich
   MulChar.mulEquivToUnitHom.symm.toMonoidHom.comp <| MonoidHom.compHom' <|
     (restrictCyclotomic K φ).comp (Rat.galEquivZMod n (CyclotomicField n ℚ)).symm.toMonoidHom
 
-/-- **The characters of `Gal(K/ℚ)` are Dirichlet characters** (LMFDB `nf.dirichlet_group`): the
-map `NumberField.dualToDirichletCharacter` is injective. -/
+/-- **The characters of `Gal(K/ℚ)` are Dirichlet characters** (LMFDB `nf.dirichlet_group`): the map
+`NumberField.dualToDirichletCharacter` is injective. -/
 lemma dualToDirichletCharacter_injective : Function.Injective (dualToDirichletCharacter K φ) := by
   have : IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ) :=
     CyclotomicField.isCyclotomicExtension n ℚ

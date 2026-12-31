@@ -28,8 +28,8 @@ and the functional equation.
   Euler factors, which converges absolutely.
 * `AnalyticLFunction.zeros_diff_trivialZeros_subset_closure_criticalStrip` (LMFDB
   `lfunction.critical_strip`): the nontrivial zeros lie in the closure of the critical strip.
-* `AnalyticLFunction.mem_closure_arithmeticCriticalStrip` (LMFDB `lfunction.critical_strip`): in
-  the arithmetic normalisation, the nontrivial zeros lie in the closure of the critical strip.
+* `AnalyticLFunction.mem_closure_arithmeticCriticalStrip` (LMFDB `lfunction.critical_strip`): in the
+  arithmetic normalisation, the nontrivial zeros lie in the closure of the critical strip.
 -/
 
 open Complex Set TauCeti LSeries

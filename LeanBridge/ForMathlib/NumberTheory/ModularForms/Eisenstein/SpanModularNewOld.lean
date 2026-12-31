@@ -63,8 +63,8 @@ this is also proved by unfolding (`ModularForm.comap_eisensteinSpan_eq_eisenstei
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Sections 4.5–4.8 and 5.6.
+* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Sections
+  4.5–4.8 and 5.6.
 -/
 
 open Matrix SpecialLinearGroup UpperHalfPlane CongruenceSubgroup TauCeti EisensteinSeries
@@ -119,17 +119,16 @@ lemma modFormsOld_le_sup (hk : k ≠ 0) :
   ext z
   simp
 
-/-- **The old subspace is the sum of the old Eisenstein forms and the old cusp forms**
-(LMFDB `cmf.new_subspaces`): in every weight `k ≥ 1`,
-`M_k^old(N, χ) = E_k^old(N, χ) + S_k^old(N, χ)`, with `M_k^old(N, χ)` the span of the raised forms
-of lower level (LMFDB `cmf.subspaces`). -/
+/-- **The old subspace is the sum of the old Eisenstein forms and the old cusp forms** (LMFDB
+`cmf.new_subspaces`): in every weight `k ≥ 1`, `M_k^old(N, χ) = E_k^old(N, χ) + S_k^old(N, χ)`, with
+`M_k^old(N, χ)` the span of the raised forms of lower level (LMFDB `cmf.subspaces`). -/
 lemma eisensteinSpanOld_sup_cuspFormsOldCharSpace (hk : k ≠ 0) :
     eisensteinSpanOld k χ ⊔ cuspFormsOldCharSpace k χ = modFormsOld k χ :=
   (sup_le (eisensteinSpanOld_le_modFormsOld χ) (map_cuspFormsOld_inf_le_modFormsOld k χ)).antisymm
     (modFormsOld_le_sup χ hk)
 
-/-- **The old Eisenstein forms and the old cusp forms meet only in `0`**, in every weight
-`k ≥ 1`. -/
+/-- **The old Eisenstein forms and the old cusp forms meet only in `0`**, in every weight `k ≥ 1`.
+-/
 lemma disjoint_eisensteinSpanOld_cuspFormsOldCharSpace (hk : k ≠ 0) :
     Disjoint (eisensteinSpanOld k χ) (cuspFormsOldCharSpace k χ) :=
   (disjoint_eisensteinSpan_map_cuspFormCharSpace χ hk).mono
@@ -237,9 +236,9 @@ lemma comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff (hk : k ≠ 0) : (eise
 /-- The **projection of the Eisenstein subspace onto the Petersson complement**: the span
 `E_k(N, χ)` of the Eisenstein series (LMFDB `cmf.subspaces`) and the Petersson-orthogonal complement
 of the cusp forms (LMFDB `cmf.eisenstein_form`, LeanBridge's `ModularForm.eisensteinFormCharSpace`)
-are both complements of `S_k(N, χ)` in `M_k(N, χ)` for `k ≥ 1`, and the projection along
-`S_k(N, χ)` is an isomorphism from the first onto the second: each form and its image differ by a
-cusp form (`sub_eisensteinSpanEquivPetersson_mem`). The two are in fact equal
+are both complements of `S_k(N, χ)` in `M_k(N, χ)` for `k ≥ 1`, and the projection along `S_k(N, χ)`
+is an isomorphism from the first onto the second: each form and its image differ by a cusp form
+(`sub_eisensteinSpanEquivPetersson_mem`). The two are in fact equal
 (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`) and the projection is the
 identity. -/
 noncomputable def eisensteinSpanEquivPetersson (hk : k ≠ 0) :

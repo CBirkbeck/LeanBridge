@@ -8,10 +8,10 @@ Let `N ≥ 1` and let `μ_N` be the group of `N`-th roots of unity of a field `K
 of characteristic not dividing `N` in the LMFDB), a `ℤ/Nℤ`-module when written additively
 (`TauCeti.instModuleZModAdditiveRootsOfUnity`). A free `ℤ/Nℤ`-module `M` of rank `2` carries a
 symplectic structure when it comes with an isomorphism `α : ⋀²M ≃ μ_N`, equivalently with the
-nondegenerate alternating pairing `(x, y) ↦ α (x ∧ y)`; for example `E[N]` with the Weil pairing.
-An isomorphism `f : M ≃ M'` is symplectic if the isomorphism `⋀²f` it induces becomes the identity
-of `μ_N` through `α` and `α'`, that is, if it preserves the pairings. The correspondence between
-the isomorphisms `α` and the nondegenerate alternating pairings
+nondegenerate alternating pairing `(x, y) ↦ α (x ∧ y)`; for example `E[N]` with the Weil pairing. An
+isomorphism `f : M ≃ M'` is symplectic if the isomorphism `⋀²f` it induces becomes the identity of
+`μ_N` through `α` and `α'`, that is, if it preserves the pairings. The correspondence between the
+isomorphisms `α` and the nondegenerate alternating pairings
 (`rootsOfUnity.exteriorSquareEquivPairing`), the examples `E[N]`
 (`WeierstrassCurve.weilPairingExteriorEquiv`) and `ℤ/Nℤ × μ_N` (`rootsOfUnity.detSymplecticEquiv`),
 and the variant for Galois modules (`LinearEquiv.IsGaloisSymplectic`) are in

@@ -21,9 +21,9 @@ the tangent slopes are the roots of `T² + a₁ T - (3 x₀ + a₂)`
 point is a **node** if there are two distinct tangent slopes over an algebraic closure, and a
 **cusp** if there is only one. The point at infinity of a Weierstrass cubic is never singular
 (Mathlib's `WeierstrassCurve.Projective.nonsingular_zero`), and a Weierstrass cubic over a field has
-at most one singular point (Tau Ceti's `WeierstrassCurve.Affine.eq_of_isSingular_of_isSingular`),
-so the curve has a nodal or cuspidal singularity when its singular point over an algebraic closure
-is a node or a cusp.
+at most one singular point (Tau Ceti's `WeierstrassCurve.Affine.eq_of_isSingular_of_isSingular`), so
+the curve has a nodal or cuspidal singularity when its singular point over an algebraic closure is a
+node or a cusp.
 
 If `m` is a tangent slope, the other one is `-a₁ - m`, and `c₄ = (2 m + a₁)⁴`, the fourth power of
 their difference (`WeierstrassCurve.Affine.c₄_eq_of_isTangentSlope`). Hence the singular point is a
@@ -31,19 +31,19 @@ node exactly when `c₄ ≠ 0` and a cusp exactly when `c₄ = 0` (Silverman, Pr
 every characteristic. Applied to the reduction of a minimal Weierstrass equation over a discrete
 valuation ring, whose `c₄` is that of the integral model reduced, this identifies Mathlib's
 valuative predicates with the geometric definitions of the LMFDB (Silverman, Proposition VII.5.1):
-the reduction is multiplicative exactly when the reduced curve has a node, and additive exactly
-when it has a cusp. Over a field, the node polynomial of Mathlib's
+the reduction is multiplicative exactly when the reduced curve has a node, and additive exactly when
+it has a cusp. Over a field, the node polynomial of Mathlib's
 `WeierstrassCurve.HasSplitMultiplicativeReduction` is `c₄` times the tangent polynomial at the
 singular point (`WeierstrassCurve.Affine.nodePolynomial_eq_of_isSingular`), so the reduction is
 split multiplicative exactly when both tangent slopes at the node lie in the residue field, and
 non-split exactly when neither does. A node is always a rational point
-(`WeierstrassCurve.Affine.isSingular_of_Δ_eq_zero_of_c₄_ne_zero`), while a cusp need not be over
-an imperfect field, which is why nodes and cusps are looked for over an algebraic closure.
+(`WeierstrassCurve.Affine.isSingular_of_Δ_eq_zero_of_c₄_ne_zero`), while a cusp need not be over an
+imperfect field, which is why nodes and cusps are looked for over an algebraic closure.
 
 These are the conditions under which Tau Ceti's `WeierstrassCurve.Affine.Point.cuspAddEquiv` and
 `WeierstrassCurve.Affine.Point.nodeAddEquiv` identify the nonsingular points with the additive and
-the multiplicative group: a root `α` of the tangent polynomial with `2 α + a₁ = 0`, a single
-tangent slope, or with `2 α + a₁ ≠ 0`, two tangent slopes `α ≠ -a₁ - α` defined over the field.
+the multiplicative group: a root `α` of the tangent polynomial with `2 α + a₁ = 0`, a single tangent
+slope, or with `2 α + a₁ ≠ 0`, two tangent slopes `α ≠ -a₁ - α` defined over the field.
 
 ## Main definitions
 
@@ -62,8 +62,8 @@ tangent slope, or with `2 α + a₁ ≠ 0`, two tangent slopes `α ≠ -a₁ - �
 
 * `WeierstrassCurve.Affine.evalEval_vertical_of_isSingular`: the vertical line through a singular
   point is not tangent.
-* `WeierstrassCurve.Affine.isTangentSlope_iff`: the tangent slopes at a singular point are the
-  roots of `T² + a₁ T - (3 x₀ + a₂)`.
+* `WeierstrassCurve.Affine.isTangentSlope_iff`: the tangent slopes at a singular point are the roots
+  of `T² + a₁ T - (3 x₀ + a₂)`.
 * `WeierstrassCurve.Affine.c₄_eq_of_isTangentSlope`: `c₄ = (2 m + a₁)⁴` for a tangent slope `m`.
 * `WeierstrassCurve.Affine.exists_ne_isTangentSlope_iff` and
   `WeierstrassCurve.Affine.existsUnique_isTangentSlope_iff`: a singular point with a tangent slope
@@ -74,8 +74,8 @@ tangent slope, or with `2 α + a₁ ≠ 0`, two tangent slopes `α ≠ -a₁ - �
 * `WeierstrassCurve.hasNode_iff`, `WeierstrassCurve.hasCusp_iff`,
   `WeierstrassCurve.hasSplitNode_iff` and `WeierstrassCurve.hasNonsplitNode_iff`: the four
   singularity types in terms of `Δ`, `c₄` and the node polynomial (Silverman III.1.4).
-* `WeierstrassCurve.hasNode_or_hasCusp_of_Δ_eq_zero` and `WeierstrassCurve.HasNode.not_hasCusp`:
-  the singularity of a singular Weierstrass cubic is a node or a cusp, and not both.
+* `WeierstrassCurve.hasNode_or_hasCusp_of_Δ_eq_zero` and `WeierstrassCurve.HasNode.not_hasCusp`: the
+  singularity of a singular Weierstrass cubic is a node or a cusp, and not both.
 * `WeierstrassCurve.HasSplitNode.hasNode` and `WeierstrassCurve.HasNonsplitNode.hasNode`: split and
   non-split nodes are nodes.
 * `WeierstrassCurve.hasCusp_cusp`, `WeierstrassCurve.hasSplitNode_x_cube_add_x_sq` and
@@ -92,8 +92,8 @@ tangent slope, or with `2 α + a₁ ≠ 0`, two tangent slopes `α ≠ -a₁ - �
 ## References
 
 * [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1 and VII.5.
-* W. Fulton, *Algebraic Curves*, Chapter 3: the tangent lines at a point of multiplicity `r` are
-  the lines meeting the curve there with multiplicity greater than `r`.
+* W. Fulton, *Algebraic Curves*, Chapter 3: the tangent lines at a point of multiplicity `r` are the
+  lines meeting the curve there with multiplicity greater than `r`.
 -/
 
 open Polynomial
@@ -108,8 +108,8 @@ variable (x₀ y₀ m) in
 with multiplicity at least `3`, that is, `t³` divides the Weierstrass polynomial restricted to the
 line `t ↦ (x₀ + t, y₀ + m t)`. A singular point is a double point: every line through it meets the
 curve there with multiplicity at least `2`, and the tangent lines are those meeting it with higher
-multiplicity. The predicate is only used at singular points: at a nonsingular point the tangent
-line meets the curve with multiplicity at least `2`, and at least `3` only at a flex. -/
+multiplicity. The predicate is only used at singular points: at a nonsingular point the tangent line
+meets the curve with multiplicity at least `2`, and at least `3` only at a flex. -/
 def IsTangentSlope : Prop :=
   X ^ 3 ∣ (W⁄F[X]).polynomial.evalEval (C x₀ + X) (C y₀ + C m * X)
 
@@ -190,8 +190,8 @@ lemma eq_or_eq_of_isTangentSlope (h : W.IsSingular x₀ y₀) (hm₁ : W.IsTange
     linear_combination (isTangentSlope_iff h).mp hm₂ - (isTangentSlope_iff h).mp hm₁
   exact (mul_eq_zero.mp h0).imp sub_eq_zero.mp sub_eq_zero.mp
 
-/-- **A singular point with a tangent slope has two distinct tangent slopes exactly when
-`c₄ ≠ 0`.** Over an algebraically closed field it always has a tangent slope. -/
+/-- **A singular point with a tangent slope has two distinct tangent slopes exactly when `c₄ ≠ 0`.**
+Over an algebraically closed field it always has a tangent slope. -/
 lemma exists_ne_isTangentSlope_iff (h : W.IsSingular x₀ y₀) (hm : W.IsTangentSlope x₀ y₀ m) :
     (∃ m₁ m₂, m₁ ≠ m₂ ∧ W.IsTangentSlope x₀ y₀ m₁ ∧ W.IsTangentSlope x₀ y₀ m₂) ↔ W.c₄ ≠ 0 := by
   refine ⟨fun ⟨m₁, m₂, hne, hm₁, hm₂⟩ ↦ ?_, fun hc₄ ↦
@@ -203,8 +203,8 @@ lemma exists_ne_isTangentSlope_iff (h : W.IsSingular x₀ y₀) (hm : W.IsTangen
   · rw [c₄_eq_of_isTangentSlope h hm]
     exact (pow_eq_zero_iff four_ne_zero).mpr <| by linear_combination he
 
-/-- **A singular point with a tangent slope has a single tangent slope exactly when `c₄ = 0`.**
-Over an algebraically closed field it always has a tangent slope. -/
+/-- **A singular point with a tangent slope has a single tangent slope exactly when `c₄ = 0`.** Over
+an algebraically closed field it always has a tangent slope. -/
 lemma existsUnique_isTangentSlope_iff (h : W.IsSingular x₀ y₀) (hm : W.IsTangentSlope x₀ y₀ m) :
     (∃! m', W.IsTangentSlope x₀ y₀ m') ↔ W.c₄ = 0 := by
   refine ⟨fun ⟨m', _, hu⟩ ↦ ?_, fun hc₄ ↦ ⟨m, hm, fun m' hm' ↦ ?_⟩⟩
@@ -265,8 +265,8 @@ lemma isSingular_of_isSingular_map {L : Type*} [Field L] (φ : F →+* L) {x y :
   exact (map_isSingular φ.injective W _ _).mp h
 
 /-- **The singular point of a Weierstrass curve with `Δ = 0` and `c₄ ≠ 0` is rational**: it is
-`(x₀, (a₁ a₄ - 2 a₂ a₃ - 3 a₁ x₀² - 6 a₃ x₀) / (b₂ + 12 x₀))` with `x₀ = (18 b₆ - b₂ b₄) / c₄`.
-So a node is a point over the base field, with no perfectness assumption. -/
+`(x₀, (a₁ a₄ - 2 a₂ a₃ - 3 a₁ x₀² - 6 a₃ x₀) / (b₂ + 12 x₀))` with `x₀ = (18 b₆ - b₂ b₄) / c₄`. So a
+node is a point over the base field, with no perfectness assumption. -/
 lemma isSingular_of_Δ_eq_zero_of_c₄_ne_zero (hΔ : W.Δ = 0) (hc₄ : W.c₄ ≠ 0) :
     letI x₀ : F := (18 * W.b₆ - W.b₂ * W.b₄) / W.c₄
     W.IsSingular x₀
@@ -441,8 +441,8 @@ lemma hasAdditiveReduction_iff_hasCusp : W.HasAdditiveReduction R ↔ (W.reducti
   · exact ha
 
 /-- **Split multiplicative reduction is reduction with a node whose tangent slopes are defined over
-the residue field**: Mathlib's condition that the node polynomial of the integral model splits
-over the residue field is that both tangent slopes at the node of the reduction lie in it. -/
+the residue field**: Mathlib's condition that the node polynomial of the integral model splits over
+the residue field is that both tangent slopes at the node of the reduction lie in it. -/
 lemma hasSplitMultiplicativeReduction_iff_hasSplitNode :
     W.HasSplitMultiplicativeReduction R ↔ (W.reduction R).HasSplitNode := by
   rw [hasSplitNode_iff, ← and_assoc, ← hasNode_iff, ← hasMultiplicativeReduction_iff_hasNode R]

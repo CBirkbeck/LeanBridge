@@ -6,8 +6,8 @@ import Mathlib.Analysis.Calculus.Deriv.Star
 
 Hyperbolic 3-space `ℋ₃ = {(x, y) ∈ ℂ × ℝ | y > 0}`, `x = x₁ + i x₂`, carries the metric
 `(dx₁² + dx₂² + dy²) / y²`. A complex differential 1-form `ω = a₁ dx₁ + a₂ dx₂ + a₃ dy` on `ℋ₃` is
-given here by its coefficient functions `a : ℂ × ℝ → ℂ³`. For this metric, `g_{ij} = y⁻² δ_{ij}`
-and `√det g = y⁻³`, the codifferentials (the formal adjoints of the exterior derivative `d`) are
+given here by its coefficient functions `a : ℂ × ℝ → ℂ³`. For this metric, `g_{ij} = y⁻² δ_{ij}` and
+`√det g = y⁻³`, the codifferentials (the formal adjoints of the exterior derivative `d`) are
 `δω = -y³ ∑ᵢ ∂ᵢ(y⁻¹ aᵢ)` on 1-forms and `(δη)_j = -y ∑ᵢ ∂ᵢ(y η_{ij})` on 2-forms, and `ω` is
 **harmonic** if its Hodge Laplacian `Δω = dδω + δdω` vanishes.
 
@@ -26,11 +26,11 @@ The knowl's description of the action of `PSL(2, ℂ)` on 1-forms through `Sym²
 (`oneFormPullback_weightTwoOneForm`), by computing the derivative of `z ↦ g z`: the pullback of the
 1-form of `F` is the 1-form of `F ∣ g`. Hence the invariance of the 1-form is `F ∣ γ = F`, that is
 the invariance of `y⁻¹ F` under the weight 2 slash operator `bianchiSlash 2` of LMFDB `mf.bianchi`,
-and the description agrees with the Bianchi modular forms `IsBianchiModularForm` of weight `2`
-(for `y⁻¹ F`) as soon as the harmonicity of the 1-form is equivalent to the Casimir equations
+and the description agrees with the Bianchi modular forms `IsBianchiModularForm` of weight `2` (for
+`y⁻¹ F`) as soon as the harmonicity of the 1-form is equivalent to the Casimir equations
 `IsBianchiHarmonic 2` (`isBianchiWeightTwoForm_iff_isBianchiModularForm`). That equivalence, between
-the Hodge Laplacian of the 1-form and the Casimir operators of `SL(2, ℂ)` on the lift of `y⁻¹ F`,
-is not proved here.
+the Hodge Laplacian of the 1-form and the Casimir operators of `SL(2, ℂ)` on the lift of `y⁻¹ F`, is
+not proved here.
 
 ## Main definitions
 
@@ -43,8 +43,7 @@ is not proved here.
   `F₁β₁ + F₂β₂ + F₃β₃`.
 * `HyperbolicThreeSpace.IsBianchiWeightTwoForm` (LMFDB `mf.bianchi.weight2`): weight 2 Bianchi
   modular forms as harmonic invariant 1-forms.
-* `HyperbolicThreeSpace.IsCuspidalBianchiWeightTwoForm` (LMFDB `mf.bianchi.weight2`): cuspidal
-  ones.
+* `HyperbolicThreeSpace.IsCuspidalBianchiWeightTwoForm` (LMFDB `mf.bianchi.weight2`): cuspidal ones.
 
 ## Main results
 
@@ -53,8 +52,8 @@ is not proved here.
   of `F ∣ g`.
 * `HyperbolicThreeSpace.oneFormPullback_weightTwoOneForm_eq_iff`: the 1-form of `F` is invariant
   under `g` exactly when `F ∣ g = F`.
-* `HyperbolicThreeSpace.bianchiSlash_two_inv_smul_eq_iff`: `F ∣ g = F` exactly when `y⁻¹ F` is
-  fixed by `bianchiSlash 2 g`.
+* `HyperbolicThreeSpace.bianchiSlash_two_inv_smul_eq_iff`: `F ∣ g = F` exactly when `y⁻¹ F` is fixed
+  by `bianchiSlash 2 g`.
 * `HyperbolicThreeSpace.isBianchiWeightTwoForm_iff`: the description in terms of `y⁻¹ F` and the
   conditions of `IsBianchiModularForm`.
 * `HyperbolicThreeSpace.isBianchiWeightTwoForm_iff_isBianchiModularForm`: agreement with
@@ -69,8 +68,8 @@ namespace HyperbolicThreeSpace
 
 variable (ω : ℂ × ℝ → Fin 3 → ℂ) (p : ℂ × ℝ) (i j : Fin 3)
 
-/-- The coordinate vectors `∂/∂x₁ = (1, 0)`, `∂/∂x₂ = (i, 0)` and `∂/∂y = (0, 1)` of
-`ℂ × ℝ = ℝ³`. -/
+/-- The coordinate vectors `∂/∂x₁ = (1, 0)`, `∂/∂x₂ = (i, 0)` and `∂/∂y = (0, 1)` of `ℂ × ℝ = ℝ³`.
+-/
 def coordVector : Fin 3 → ℂ × ℝ :=
   ![(1, 0), (I, 0), (0, 1)]
 
@@ -79,8 +78,8 @@ the dual basis of `coordVector`, with complex values. -/
 noncomputable def coordFun : Fin 3 → ℂ × ℝ → ℂ :=
   ![fun v ↦ (v.1.re : ℂ), fun v ↦ (v.1.im : ℂ), fun v ↦ (v.2 : ℂ)]
 
-/-- The partial derivative `∂f/∂xᵢ` at `p` of `f : ℂ × ℝ → ℂ` in the coordinates
-`(x₁, x₂, y)`, `x = x₁ + i x₂`. -/
+/-- The partial derivative `∂f/∂xᵢ` at `p` of `f : ℂ × ℝ → ℂ` in the coordinates `(x₁, x₂, y)`,
+`x = x₁ + i x₂`. -/
 noncomputable def coordDeriv (f : ℂ × ℝ → ℂ) : ℂ :=
   fderiv ℝ f p (coordVector i)
 
@@ -116,8 +115,8 @@ def IsHarmonicOneForm : Prop :=
 noncomputable def oneFormPullback (g : SL(2, ℂ)) : Fin 3 → ℂ :=
   fun j ↦ ∑ i, ω (moebius g p) i * coordFun i (fderiv ℝ (moebius g) p (coordVector j))
 
-/-- The 1-form `F₁β₁ + F₂β₂ + F₃β₃` (LMFDB `mf.bianchi.weight2`) of `F : ℋ₃ → ℂ³`, given on
-`ℂ × ℝ`, with `β = (-dx/y, 2 dy/y, dx̄/y)`, `dx = dx₁ + i dx₂`, in the coordinates `(x₁, x₂, y)`:
+/-- The 1-form `F₁β₁ + F₂β₂ + F₃β₃` (LMFDB `mf.bianchi.weight2`) of `F : ℋ₃ → ℂ³`, given on `ℂ × ℝ`,
+with `β = (-dx/y, 2 dy/y, dx̄/y)`, `dx = dx₁ + i dx₂`, in the coordinates `(x₁, x₂, y)`:
 `((F₃ - F₁) dx₁ - i (F₁ + F₃) dx₂ + 2 F₂ dy) / y`. The knowl writes `β₂ = dy/y`, which is not
 compatible with its slash operator (`slashTwo`); see the module docstring. -/
 noncomputable def weightTwoOneForm (F : ℂ × ℝ → Fin 3 → ℂ) : Fin 3 → ℂ :=
@@ -127,13 +126,13 @@ variable {K : Type*} [Field K] (σ : K →+* ℂ) (Γ : Subgroup (GL (Fin 2) (�
   (F : ℂ × ℝ → Fin 3 → ℂ)
 
 /-- A **weight 2 Bianchi modular form** for `Γ ≤ GL₂(𝒪_K)`, `K` embedded in `ℂ` by `σ`, in the
-alternative description of LMFDB `mf.bianchi.weight2`: a function `F : ℋ₃ → ℂ³`, given on
-`ℂ × ℝ`, which is real analytic on `ℋ₃`, whose 1-form `F₁β₁ + F₂β₂ + F₃β₃` (`weightTwoOneForm`)
-is harmonic and invariant under the pullback by `z ↦ g z` for every `SL(2, ℂ)`-representative `g`
-of every element of `Γ`, and of polynomial growth at the cusps. The knowl omits the growth
-condition, without which harmonic invariant 1-forms may grow exponentially at the cusps and are
-not the weight 2 Bianchi modular forms of LMFDB `mf.bianchi`; it is imposed on the function
-`y⁻¹ F` of the convention of `bianchiSlash`, as in `IsBianchiModularForm`. -/
+alternative description of LMFDB `mf.bianchi.weight2`: a function `F : ℋ₃ → ℂ³`, given on `ℂ × ℝ`,
+which is real analytic on `ℋ₃`, whose 1-form `F₁β₁ + F₂β₂ + F₃β₃` (`weightTwoOneForm`) is harmonic
+and invariant under the pullback by `z ↦ g z` for every `SL(2, ℂ)`-representative `g` of every
+element of `Γ`, and of polynomial growth at the cusps. The knowl omits the growth condition, without
+which harmonic invariant 1-forms may grow exponentially at the cusps and are not the weight 2
+Bianchi modular forms of LMFDB `mf.bianchi`; it is imposed on the function `y⁻¹ F` of the convention
+of `bianchiSlash`, as in `IsBianchiModularForm`. -/
 structure IsBianchiWeightTwoForm : Prop where
   /-- `F` is real analytic on `ℋ₃`. -/
   analyticAt (p : ℂ × ℝ) : 0 < p.2 → AnalyticAt ℝ F p
@@ -149,9 +148,8 @@ structure IsBianchiWeightTwoForm : Prop where
 
 /-- A weight 2 Bianchi modular form `F` for `Γ`, in the description of LMFDB `mf.bianchi.weight2`
 (`IsBianchiWeightTwoForm`), is **cuspidal** (LMFDB `mf.bianchi.weight2`) if the constant term of
-`F ∣ γ` vanishes for every `γ ∈ SL₂(𝒪_K)` (`IsCuspidalWeightTwo`, which integrates over the
-period lattices of `F ∣ γ`, as the knowl's `∫_{ℂ / 𝒪_K}` is only meaningful for `𝒪_K`-periodic
-`F ∣ γ`). -/
+`F ∣ γ` vanishes for every `γ ∈ SL₂(𝒪_K)` (`IsCuspidalWeightTwo`, which integrates over the period
+lattices of `F ∣ γ`, as the knowl's `∫_{ℂ / 𝒪_K}` is only meaningful for `𝒪_K`-periodic `F ∣ γ`). -/
 def IsCuspidalBianchiWeightTwoForm : Prop :=
   IsBianchiWeightTwoForm σ Γ F ∧ IsCuspidalWeightTwo σ F
 
@@ -335,8 +333,8 @@ lemma bianchiSlash_two_inv_smul_eq_iff :
 /-- **Weight 2 Bianchi modular forms as 1-forms** (LMFDB `mf.bianchi.weight2`): `F` is a weight 2
 Bianchi modular form for `Γ` in the description of the knowl exactly when it is real analytic on
 `ℋ₃`, its 1-form is harmonic and `y⁻¹ F` is invariant under `Γ` for the weight 2 slash operator
-`bianchiSlash 2` of LMFDB `mf.bianchi` (`IsBianchiSlashInvariant`), as for the Bianchi modular
-forms `IsBianchiModularForm` of weight `2`. -/
+`bianchiSlash 2` of LMFDB `mf.bianchi` (`IsBianchiSlashInvariant`), as for the Bianchi modular forms
+`IsBianchiModularForm` of weight `2`. -/
 lemma isBianchiWeightTwoForm_iff : IsBianchiWeightTwoForm σ Γ F ↔
     (∀ p : ℂ × ℝ, 0 < p.2 → AnalyticAt ℝ F p) ∧ IsHarmonicOneForm (weightTwoOneForm · F) ∧
       IsBianchiSlashInvariant σ Γ 2 (fun z ↦ (z.coords.2 : ℂ)⁻¹ • F z.coords) ∧
@@ -373,9 +371,9 @@ lemma analyticAt_iff_analyticAt_extend_inv_smul : (∀ p : ℂ × ℝ, 0 < p.2 �
 /-- **The alternative description of weight 2 forms agrees with the general one, up to
 harmonicity**: if the harmonicity of the 1-form `F₁β₁ + F₂β₂ + F₃β₃` is equivalent to the
 harmonicity `IsBianchiHarmonic 2` of `y⁻¹ F` (the Casimir equations of LMFDB `mf.bianchi`, a
-hypothesis here, not proved), then `F` is a weight 2 Bianchi modular form for `Γ` in the
-description of LMFDB `mf.bianchi.weight2` exactly when `y⁻¹ F` is a Bianchi modular form of weight
-`2` for `Γ` (`IsBianchiModularForm`). -/
+hypothesis here, not proved), then `F` is a weight 2 Bianchi modular form for `Γ` in the description
+of LMFDB `mf.bianchi.weight2` exactly when `y⁻¹ F` is a Bianchi modular form of weight `2` for `Γ`
+(`IsBianchiModularForm`). -/
 lemma isBianchiWeightTwoForm_iff_isBianchiModularForm
     (h : IsHarmonicOneForm (weightTwoOneForm · F) ↔
       IsBianchiHarmonic 2 fun z ↦ (z.coords.2 : ℂ)⁻¹ • F z.coords) :

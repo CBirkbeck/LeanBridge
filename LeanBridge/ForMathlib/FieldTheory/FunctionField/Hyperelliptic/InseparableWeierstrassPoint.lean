@@ -12,9 +12,9 @@ When `k̄ / k` is separable it is the number of Weierstrass places of `F / k` of
 (`LeanBridge.numRationalGeometricWeierstrassPoints_eq`). Over an imperfect field `k`, such as
 `𝔽₃(t)`, the extension `k̄ / k` is not separable, and the genus of a function field can drop under
 it (Tau Ceti's `TauCeti.GenusDrop.genus_lt_genus`). It does not for the function field of a smooth
-curve, which is moreover geometrically reduced with exact constants. This file proves the
-comparison under these conditions, for every algebraic extension `k' / k`; it is applied to smooth
-curves in `AlgebraicGeometry/Curve/GeometricWeierstrassPoint.lean`.
+curve, which is moreover geometrically reduced with exact constants. This file proves the comparison
+under these conditions, for every algebraic extension `k' / k`; it is applied to smooth curves in
+`AlgebraicGeometry/Curve/GeometricWeierstrassPoint.lean`.
 
 Let `F / k` be geometrically reduced with exact constants, and `F' = F · k'` with
 `g(F' / k') = g(F / k)`. Then `F ⊗[k] k'` is a field, so `F` and `k'` are linearly disjoint in `F'`,
@@ -41,8 +41,8 @@ two counts agree (`LeanBridge.numRationalGeometricWeierstrassPoints_eq_of_forall
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Theorem 3.6.3.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Theorem
+  3.6.3.
 * J. Tate, *Genus change in inseparable extensions of function fields*, Proc. Amer. Math. Soc. 3
   (1952), 400–406.
 -/
@@ -102,10 +102,10 @@ lemma riemannRochSpace_conorm_eq_span_of_genus_eq_of_isGeometricallyReduced
     exact (mem_riemannRochSpace_conorm_iff hF' D f).2 hf
 
 variable [∀ P : Place k F, Finite {Q' : Place k' F' // Q'.restrict k F = P}] in
-/-- **`ℓ(Con D) = ℓ(D)` along an algebraic constant field extension without genus drop**: if
-`F / k` is geometrically reduced with exact constants and `F' = F · k'` for an algebraic extension
-`k' / k`, separable or not, with `g(F' / k') = g(F / k)`, then the conorm of every divisor `D` of
-`F / k` has the dimension of `D`. -/
+/-- **`ℓ(Con D) = ℓ(D)` along an algebraic constant field extension without genus drop**: if `F / k`
+is geometrically reduced with exact constants and `F' = F · k'` for an algebraic extension `k' / k`,
+separable or not, with `g(F' / k') = g(F / k)`, then the conorm of every divisor `D` of `F / k` has
+the dimension of `D`. -/
 lemma dim_conorm_of_genus_eq_of_isGeometricallyReduced (hF : IsFunctionField k F)
     (hex : IsIntegrallyClosedIn k F) (h : constantCompositum F k' F' = ⊤)
     (hg : genus k' F' = genus k F) (D : Divisor k F) : (Divisor.conorm k' F' D).dim = D.dim := by

@@ -24,8 +24,8 @@ construct them as such: the degree of the `p`-part is `d` minus the totient sum 
   multisets `A'` and `B'` of positive integers with the same totient sum.
 * `Hypergeometric.Parameters.pPart` (LMFDB `hgm.defining_parameter_ppart`): the `p`-part
   `[A_p, B_p]`.
-* `Hypergeometric.Parameters.pPartCommon` (LMFDB `hgm.defining_parameter_ppart`): the removed
-  common elements `C_p`.
+* `Hypergeometric.Parameters.pPartCommon` (LMFDB `hgm.defining_parameter_ppart`): the removed common
+  elements `C_p`.
 * `Hypergeometric.Parameters.primeToPPart` (LMFDB `hgm.defining_parameter_primetoppart`): the
   prime-to-`p` part `[A^p, B^p]`.
 
@@ -178,11 +178,10 @@ def Parameters.primeToPPartDegree : ℕ :=
   ((P.A.primeToPPartMultiset p - P.B.primeToPPartMultiset p).map φ).sum
 
 /-- The **prime-to-`p` part** `[A^p, B^p]` (LMFDB `hgm.defining_parameter_primetoppart`) of the
-defining parameters `(A, B)` of a hypergeometric family, for a prime `p`: every entry `u = p^s v`
-of `A` and of `B`, with `p ∤ v`, is replaced by `φ(p^s)` copies of `v`, giving multisets `A'` and
-`B'`, and equal numbers of the elements common to `A'` and `B'` are removed, giving
-`A^p = A' - B'` and `B^p = B' - A'`. These are again defining parameters, of degree the totient sum
-of `A^p`. -/
+defining parameters `(A, B)` of a hypergeometric family, for a prime `p`: every entry `u = p^s v` of
+`A` and of `B`, with `p ∤ v`, is replaced by `φ(p^s)` copies of `v`, giving multisets `A'` and `B'`,
+and equal numbers of the elements common to `A'` and `B'` are removed, giving `A^p = A' - B'` and
+`B^p = B' - A'`. These are again defining parameters, of degree the totient sum of `A^p`. -/
 def Parameters.primeToPPart : Parameters (P.primeToPPartDegree p) :=
   .ofMultisets (P.A.primeToPPartMultiset p) (P.B.primeToPPartMultiset p)
     (fun _ ↦ P.A.pos_of_mem_primeToPPartMultiset p) (fun _ ↦ P.B.pos_of_mem_primeToPPartMultiset p)

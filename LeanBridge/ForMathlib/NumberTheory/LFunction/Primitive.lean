@@ -6,17 +6,17 @@ import Mathlib.NumberTheory.LSeries.Convolution
 /-!
 # Primitive L-functions
 
-An L-function is **primitive** (LMFDB `lfunction.primitive`) if it cannot be written as a product
-of nontrivial L-functions, the **trivial L-function** being the constant function `1`.
+An L-function is **primitive** (LMFDB `lfunction.primitive`) if it cannot be written as a product of
+nontrivial L-functions, the **trivial L-function** being the constant function `1`.
 
 For analytic L-functions (`AnalyticLFunction`), the trivial L-function `AnalyticLFunction.one` has
 degree `0`, conductor `1`, sign `1` and Dirichlet coefficients `δ = (1, 0, 0, …)`, and the product
 `AnalyticLFunction.mul` of two analytic L-functions is one again, with the Dirichlet convolution of
 their coefficients, the product of their Euler factors, conductors and signs, and their spectral
-parameters put together. An analytic L-function records, besides its Dirichlet coefficients `aₙ`,
-a continuation, a completion and Selberg data, which do not enter the identity of the L-function:
-`L` is trivial, or is the product of `L₁` and `L₂`, when its Dirichlet coefficients `aₙ` (`n ≥ 1`)
-are those of `1`, or of `L₁ L₂`.
+parameters put together. An analytic L-function records, besides its Dirichlet coefficients `aₙ`, a
+continuation, a completion and Selberg data, which do not enter the identity of the L-function: `L`
+is trivial, or is the product of `L₁` and `L₂`, when its Dirichlet coefficients `aₙ` (`n ≥ 1`) are
+those of `1`, or of `L₁ L₂`.
 
 The degree of an analytic L-function is determined by its Dirichlet coefficients, being the degree
 of its Euler factor at any prime not dividing the conductor. It is therefore additive in products,
@@ -37,10 +37,9 @@ L-function and the products of two nontrivial ones are not.
 
 ## Main results
 
-* `AnalyticLFunction.IsTrivial.toFun_eq_one`: a trivial analytic L-function is the constant
-  function `1`.
-* `AnalyticLFunction.degree_eq_of_coeff_eq`: the degree is determined by the Dirichlet
-  coefficients.
+* `AnalyticLFunction.IsTrivial.toFun_eq_one`: a trivial analytic L-function is the constant function
+  `1`.
+* `AnalyticLFunction.degree_eq_of_coeff_eq`: the degree is determined by the Dirichlet coefficients.
 * `AnalyticLFunction.isTrivial_iff_degree_eq_zero`: an analytic L-function is trivial exactly when
   its degree is `0`.
 * `AnalyticLFunction.isPrimitive_of_degree_eq_one`, `AnalyticLFunction.isPrimitive_zeta`: an

@@ -24,8 +24,8 @@ rams, with the arithmetic ram `p z / (p - 1)` in `𝓡_1^z`, are
   compatibility with a ramification index `e_K`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsCompatibleWith` (LMFDB `lf.herbrand_invariant`):
   compatibility with a `p`-adic field `K`, which depends only on `e_K` by definition.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.ramSet` (LMFDB `lf.rams`): the sets `𝓡_k^z`, as
-  the knowl writes them.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.ramSet` (LMFDB `lf.rams`): the sets `𝓡_k^z`, as the
+  knowl writes them.
 
 ## Main theorems
 
@@ -96,8 +96,8 @@ def IsGeometricRam (eK : ℕ) (b : ℚ) : Prop :=
   b ∈ (Icc 1 I.w).image I.ram ∧ ((p ^ I.ramMultiplicity b - 1) * b).den = 1 ∧
     ¬(p : ℤ) ∣ ((p ^ I.ramMultiplicity b - 1) * b).num ∧ b < I.ramBound eK b
 
-/-- A ram `b` of a Herbrand invariant `I` is **arithmetic** (LMFDB `lf.herbrand_invariant`)
-relative to an absolute ramification index `e_K` if it has multiplicity `1` and
+/-- A ram `b` of a Herbrand invariant `I` is **arithmetic** (LMFDB `lf.herbrand_invariant`) relative
+to an absolute ramification index `e_K` if it has multiplicity `1` and
 `b = p ^ (d_1 + ⋯ + d_{i - 1} + 1) ε e_K / (p - 1)` (then `(p - 1) b` is an integer). -/
 def IsArithmeticRam (eK : ℕ) (b : ℚ) : Prop :=
   b ∈ (Icc 1 I.w).image I.ram ∧ I.ramMultiplicity b = 1 ∧ b = I.ramBound eK b
@@ -154,14 +154,14 @@ lemma ramCountLT_add_ramMultiplicity_le : I.ramCountLT b + I.ramMultiplicity b �
   (I.card_filter_ram_le b).symm.trans_le <|
     (card_filter_le _ _).trans_eq <| by rw [Nat.card_Icc, Nat.add_sub_cancel]
 
-/-- **The rams smaller than `b`**: for `1 ≤ j ≤ w`, `r_j < b` exactly when `j` is at most the
-number `c` of rams smaller than `b`. -/
+/-- **The rams smaller than `b`**: for `1 ≤ j ≤ w`, `r_j < b` exactly when `j` is at most the number
+`c` of rams smaller than `b`. -/
 lemma ram_lt_iff_le_ramCountLT (hj₀ : 1 ≤ j) (hj : j ≤ I.w) : I.ram j < b ↔ j ≤ I.ramCountLT b :=
   apply_iff_le_card_filter (fun _ _ h h' ↦ (I.monotone_ram h).trans_lt h') hj₀ hj
 
 /-- **The rams at most `b`**: for `1 ≤ j ≤ w`, `r_j ≤ b` exactly when `j ≤ c + d`, for the number
-`c` of rams smaller than `b` and the multiplicity `d` of `b`. So the rams equal to `b` are the
-`r_j` with `c < j ≤ c + d`. -/
+`c` of rams smaller than `b` and the multiplicity `d` of `b`. So the rams equal to `b` are the `r_j`
+with `c < j ≤ c + d`. -/
 lemma ram_le_iff_le_ramCountLT_add_ramMultiplicity (hj₀ : 1 ≤ j) (hj : j ≤ I.w) :
     I.ram j ≤ b ↔ j ≤ I.ramCountLT b + I.ramMultiplicity b := by
   rw [← I.card_filter_ram_le b]

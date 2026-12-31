@@ -23,8 +23,8 @@ both cases a nonzero `f` determines `k`.
 
 ## Main results
 
-* `ModularForm.HasWeight.unique`: a nonzero function satisfies the transformation law of at most
-  one weight.
+* `ModularForm.HasWeight.unique`: a nonzero function satisfies the transformation law of at most one
+  weight.
 * `ModularForm.mem_modFormCharSpace_iff_hasWeight`: in integral weight `k`, the transformation law
   is the nebentypus law of Tau Ceti's `M_k(Γ₁(N), χ)`.
 
@@ -53,8 +53,8 @@ if `d ≡ 3 (mod 4)` for odd `d`). -/
 noncomputable def thetaEpsilon : ℂ :=
   if d % 4 = 1 then 1 else Complex.I
 
-/-- **Shimura's theta multiplier** `j(γ, z) = (c/d) ε_d⁻¹ (cz + d)^(1/2)`, with the principal
-square root: for `γ ∈ Γ₀(4)` it is the automorphy factor `θ(γz) / θ(z)` of the theta function
+/-- **Shimura's theta multiplier** `j(γ, z) = (c/d) ε_d⁻¹ (cz + d)^(1/2)`, with the principal square
+root: for `γ ∈ Γ₀(4)` it is the automorphy factor `θ(γz) / θ(z)` of the theta function
 `θ(z) = Σ q^(n²)`, the automorphy factor of weight `1/2`. -/
 noncomputable def thetaFactor : ℂ :=
   shimuraSymbol (γ 1 0) (γ 1 1) * (thetaEpsilon (γ 1 1))⁻¹ * denom γ z ^ (1 / 2 : ℂ)
@@ -66,19 +66,19 @@ lemma thetaFactor_neg_one : thetaFactor (-1) z = 1 := by
   rw [thetaFactor, ModularGroup.denom_apply]
   simp [shimuraSymbol, thetaEpsilon, h]
 
-/-- The **automorphy factor of weight `n / 2`**: `(cz + d)^(n/2)` for even `n`, and `j(γ, z)^n`
-for odd `n`, where `j` is the theta multiplier. -/
+/-- The **automorphy factor of weight `n / 2`**: `(cz + d)^(n/2)` for even `n`, and `j(γ, z)^n` for
+odd `n`, where `j` is the theta multiplier. -/
 noncomputable def weightFactor : ℂ :=
   if Even n then denom γ z ^ (n / 2) else thetaFactor γ z ^ n
 
 variable (f N χ w) in
 /-- A function `f : ℍ → ℂ` **has weight** (LMFDB `cmf.weight`) `w` for `Γ₀(N)` and the Dirichlet
-character `χ` modulo `N` if `w` is an integer or a half-integer and
-`f(γz) = χ(d) (cz + d)^w f(z)` for every `γ = (a, b; c, d) ∈ Γ₀(N)` and `z ∈ ℍ`. For half-integral
-`w` the factor `(cz + d)^w` is replaced by `j(γ, z)^(2w)`, where `j` is Shimura's theta multiplier
-(`thetaFactor`), and `4 ∣ N` is required. The LMFDB's formula `χ(d) (cz + d)^w` omits the theta
-multiplier, without which the law has no nonzero solution for half-integral `w` (at `γ = -I` it
-reads `f = ± i χ(-1) f`). By `HasWeight.unique`, the weight of a nonzero `f` is unique. -/
+character `χ` modulo `N` if `w` is an integer or a half-integer and `f(γz) = χ(d) (cz + d)^w f(z)`
+for every `γ = (a, b; c, d) ∈ Γ₀(N)` and `z ∈ ℍ`. For half-integral `w` the factor `(cz + d)^w` is
+replaced by `j(γ, z)^(2w)`, where `j` is Shimura's theta multiplier (`thetaFactor`), and `4 ∣ N` is
+required. The LMFDB's formula `χ(d) (cz + d)^w` omits the theta multiplier, without which the law
+has no nonzero solution for half-integral `w` (at `γ = -I` it reads `f = ± i χ(-1) f`). By
+`HasWeight.unique`, the weight of a nonzero `f` is unique. -/
 def HasWeight : Prop :=
   ∃ m : ℤ, (m : ℚ) = 2 * w ∧ (Odd m → 4 ∣ N) ∧
     ∀ γ ∈ Gamma0 N, ∀ z, f (γ • z) = χ (γ 1 1) * weightFactor m γ z * f z
@@ -122,9 +122,9 @@ private lemma one_lt_norm [NeZero N] [NeZero N'] :
   push_cast
   nlinarith [mul_le_mul hN hN' zero_le_one (zero_le_one.trans hN), z.im_pos]
 
-/-- **The weight is determined by the form**: a nonzero function satisfies the transformation
-laws of at most one weight, whatever the (positive) levels and the characters. The proof compares
-the two laws at `(1, 0; c, 1)` for a large multiple `c` of both levels, where `|cz + 1| > 1`. -/
+/-- **The weight is determined by the form**: a nonzero function satisfies the transformation laws
+of at most one weight, whatever the (positive) levels and the characters. The proof compares the two
+laws at `(1, 0; c, 1)` for a large multiple `c` of both levels, where `|cz + 1| > 1`. -/
 lemma HasWeight.unique [NeZero N] [NeZero N'] (hf : f ≠ 0) (h : HasWeight f N χ w)
     (h' : HasWeight f N' χ' w') : w = w' := by
   rcases h with ⟨m, hm, -, h⟩

@@ -19,11 +19,11 @@ Lehner (`UpperHalfPlane.sub_maassLevelTrace_maassPeriodAverage`) is: for `N = qM
 `F - Tr (E_q F) = c (F - Z(q ·))` with `c ≠ 0` and `Z` in `M(M, 1, λ)`. Writing `G(w) = F(w / q)`, a
 function invariant under `Γ₀(M) ∩ Γ⁰(q) = diag(q, 1) Γ₀(qM) diag(q, 1)⁻¹`, one has
 `q² Tr (E_q F)(z) = ∑_{i, j} G(T^j !![1, 0; M i, 1] (qz))`. If `q ∣ M`, the matrices `T^j` represent
-the `q` cosets of `Γ₀(M) ∩ Γ⁰(q)` in `Γ₀(M)` and `!![1, 0; M i, 1]` changes nothing: `Tr (E_q F) =
-q⁻¹ (U_q F)(q ·)`, with `U_q F` of level `M`, so that `c = 1`. If `q ∤ M`, there are `q + 1` cosets:
-the matrices with `j = 0` lie in the trivial one, and those with a given `j ≠ 0` run once through
-the `q` others, so that `q² Tr (E_q F) = F + (q - 1) Y(q ·)` for `Y` the trace of `G` to `Γ₀(M)`,
-and `c = 1 - q⁻²`.
+the `q` cosets of `Γ₀(M) ∩ Γ⁰(q)` in `Γ₀(M)` and `!![1, 0; M i, 1]` changes nothing:
+`Tr (E_q F) = q⁻¹ (U_q F)(q ·)`, with `U_q F` of level `M`, so that `c = 1`. If `q ∤ M`, there are
+`q + 1` cosets: the matrices with `j = 0` lie in the trivial one, and those with a given `j ≠ 0` run
+once through the `q` others, so that `q² Tr (E_q F) = F + (q - 1) Y(q ·)` for `Y` the trace of `G`
+to `Γ₀(M)`, and `c = 1 - q⁻²`.
 
 ## Main definitions
 
@@ -94,8 +94,8 @@ lemma IsRightCosetTransversal.sum_smul_smul [Fintype ι] (hr : IsRightCosetTrans
 variable [NeZero N] in
 /-- **The trace of an invariant function along a coset transversal is a Maass form**: for `H`
 invariant under `Γ'` all of whose compositions with `SL(2, ℤ)` lie in `maassTileSpace λ`, and `r` a
-system of representatives of the right cosets of `Γ'` in `Γ₀(N)`, the function
-`z ↦ ∑_i H(r_i z)` lies in `M(N, 1, λ)`. -/
+system of representatives of the right cosets of `Γ'` in `Γ₀(N)`, the function `z ↦ ∑_i H(r_i z)`
+lies in `M(N, 1, λ)`. -/
 lemma sum_comp_mem_maassSpace [Fintype ι] (hr : IsRightCosetTransversal Γ' (Gamma0 N) r)
     (hH : ∀ δ ∈ Γ', ∀ τ : ℍ, H (δ • τ) = H τ)
     (hmem : ∀ σ : SL(2, ℤ), (fun τ ↦ H (σ • τ)) ∈ maassTileSpace eigenvalue) :
@@ -298,9 +298,9 @@ lemma maassPeriodAverage_eq (hq : q ≠ 0) (z : ℍ) :
   field_simp
 
 variable (N q H) in
-/-- The normalised trace `(Tr H)(z) = q⁻¹ ∑_{i < q} H(!![1, 0; N i, 1] z)` of a function `H` on
-`ℍ`, from `Γ₀(Nq)` to `Γ₀(N)` for a prime `q ∣ N`: the matrices represent the right cosets of
-`Γ₀(Nq)` in `Γ₀(N)` (`isRightCosetTransversal_lowerUnipotent`). -/
+/-- The normalised trace `(Tr H)(z) = q⁻¹ ∑_{i < q} H(!![1, 0; N i, 1] z)` of a function `H` on `ℍ`,
+from `Γ₀(Nq)` to `Γ₀(N)` for a prime `q ∣ N`: the matrices represent the right cosets of `Γ₀(Nq)` in
+`Γ₀(N)` (`isRightCosetTransversal_lowerUnipotent`). -/
 noncomputable def maassLevelTrace : ℍ → ℂ :=
   fun z ↦ (q : ℂ)⁻¹ * ∑ i ∈ Finset.range q, H (lowerUnipotent (N * i) • z)
 
@@ -348,8 +348,8 @@ lemma maassLevelTrace_maassPeriodAverage (hq : q ≠ 0) (z : ℍ) :
 
 variable (M q F) in
 /-- The trace of `w ↦ F(w / q)` from `Γ₀(M) ∩ Γ⁰(q)` to `Γ₀(M)` for a prime `q ∤ M`, along the
-representatives `1` and `T !![1, 0; M i, 1]`, `i` modulo `q`, of
-`isRightCosetTransversal_option`. -/
+representatives `1` and `T !![1, 0; M i, 1]`, `i` modulo `q`, of `isRightCosetTransversal_option`.
+-/
 noncomputable def maassLowerTrace [NeZero q] : ℍ → ℂ :=
   fun w ↦ ∑ p : Option (ZMod q), maassLevelLower q F
     ((p.elim 1 fun i ↦ T ^ (1 : ℤ) * lowerUnipotent (M * i.val) : SL(2, ℤ)) • w)
@@ -386,8 +386,8 @@ lemma lowerUnipotent_mul_inv_mem_gamma0_iff (hM : M ≠ 0) (hc : γ 1 0 = M * c)
   push_cast
   rw [ZMod.natCast_zmod_val, sub_eq_zero]
 
-/-- **For a prime `q ∣ M` and `q ∤ e`, the matrices `!![1, 0; M e i, 1]`, `i` modulo `q`,
-represent the right cosets of `Γ₀(Mq)` in `Γ₀(M)`**: `!![1, 0; M e i, 1] γ⁻¹ ∈ Γ₀(Mq)` for
+/-- **For a prime `q ∣ M` and `q ∤ e`, the matrices `!![1, 0; M e i, 1]`, `i` modulo `q`, represent
+the right cosets of `Γ₀(Mq)` in `Γ₀(M)`**: `!![1, 0; M e i, 1] γ⁻¹ ∈ Γ₀(Mq)` for
 `γ = !![a, b; M c, d] ∈ Γ₀(M)` exactly when `e i d ≡ c` modulo `q`, and `d` is prime to `q`. -/
 lemma isRightCosetTransversal_lowerUnipotent_mul (hqM : q ∣ M) (hM : M ≠ 0) (he : ¬q ∣ e) :
     IsRightCosetTransversal (Gamma0 (M * q)) (Gamma0 M) fun i : ZMod q ↦
@@ -404,8 +404,8 @@ lemma isRightCosetTransversal_lowerUnipotent_mul (hqM : q ∣ M) (hM : M ≠ 0) 
   · exact eq_div_of_mul_eq (mul_ne_zero he' hd) <| by
       linear_combination (lowerUnipotent_mul_inv_mem_gamma0_iff i hM hc).mp hi
 
-/-- **The lower unipotent matrices `!![1, 0; M i, 1]`, `i` modulo `q`, represent the right cosets
-of `Γ₀(Mq)` in `Γ₀(M)`** for a prime `q ∣ M ≠ 0`. -/
+/-- **The lower unipotent matrices `!![1, 0; M i, 1]`, `i` modulo `q`, represent the right cosets of
+`Γ₀(Mq)` in `Γ₀(M)`** for a prime `q ∣ M ≠ 0`. -/
 lemma isRightCosetTransversal_lowerUnipotent (hqM : q ∣ M) (hM : M ≠ 0) :
     IsRightCosetTransversal (Gamma0 (M * q)) (Gamma0 M)
       fun i : ZMod q ↦ lowerUnipotent (M * i.val) := by

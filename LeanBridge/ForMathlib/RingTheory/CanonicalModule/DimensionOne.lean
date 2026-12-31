@@ -16,8 +16,8 @@ proof follows Bruns–Herzog:
    `L`, by the bijection `Hom(L, C/xC) ≅ Ext¹(L, C)`; the socle of `C/xC` is `Hom(k, C/xC)`, a copy
    of `Ext¹(k, C) ≅ k`, so `C/xC` embeds into `C'/xC'` and back, and the two are isomorphic;
 4. `Ext¹(C, C') = 0` by Nakayama's lemma, since multiplication by `x` on it is onto, its cokernel
-   lying in `Ext²(C/xC, C') = 0`; so the isomorphism `C/xC ≅ C'/xC'` lifts to a map `C → C'`,
-   which is onto by Nakayama's lemma and one-to-one as `x` is regular on `C'`.
+   lying in `Ext²(C/xC, C') = 0`; so the isomorphism `C/xC ≅ C'/xC'` lifts to a map `C → C'`, which
+   is onto by Nakayama's lemma and one-to-one as `x` is regular on `C'`.
 
 ## Main results
 

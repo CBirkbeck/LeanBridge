@@ -26,8 +26,8 @@ the order.
 
 ## Main results
 
-* `LeanBridge.card_classNumberOneOrderDiscriminants` (LMFDB `modcurve.cm_discriminants`): there
-  are thirteen CM discriminants.
+* `LeanBridge.card_classNumberOneOrderDiscriminants` (LMFDB `modcurve.cm_discriminants`): there are
+  thirteen CM discriminants.
 * `LeanBridge.card_heegnerDiscriminants` (LMFDB `modcurve.cm_discriminants`): there are nine field
   discriminants.
 * `LeanBridge.card_pic_numberFieldOrder_eq_one` (LMFDB `modcurve.cm_discriminants`): each of the
@@ -37,8 +37,7 @@ the order.
 
 ## References
 
-* D. A. Cox, *Primes of the Form x² + ny²*, §7 (Theorem 7.24 and the orders of class number
-  one).
+* D. A. Cox, *Primes of the Form x² + ny²*, §7 (Theorem 7.24 and the orders of class number one).
 -/
 
 open Finset Module TauCeti GlobalNumberFields NumberFieldOrder

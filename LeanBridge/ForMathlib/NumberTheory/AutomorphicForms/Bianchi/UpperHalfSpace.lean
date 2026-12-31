@@ -9,8 +9,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Basic
 /-!
 # The action of `SL(2, ℂ)` on hyperbolic 3-space
 
-Hyperbolic 3-space `ℋ₃ = {(x, y) ∈ ℂ × ℝ | y > 0}`, with the metric `(dx₁² + dx₂² + dy²) / y²`
-where `x = x₁ + i x₂`, is Tau Ceti's upper half-space model `TauCeti.UpperHalfSpace ℂ` (LMFDB
+Hyperbolic 3-space `ℋ₃ = {(x, y) ∈ ℂ × ℝ | y > 0}`, with the metric `(dx₁² + dx₂² + dy²) / y²` where
+`x = x₁ + i x₂`, is Tau Ceti's upper half-space model `TauCeti.UpperHalfSpace ℂ` (LMFDB
 `mf.bianchi.hyperbolic3space`). This file adds the action of `SL(2, ℂ)` on it by the explicit
 formula of the LMFDB, the induced action of the Picard group `PSL(2, ℤ[i])`, the hyperbolic volume
 and the hyperbolic Laplacian in coordinates, which commutes with the similarities
@@ -66,8 +66,8 @@ noncomputable def moebiusDenom : ℝ :=
 
 /-- The action `γ · (x, y) = (((ax + b) conj(cx + d) + a conj(c) y²) / N, y / N)`, where
 `N = |cx + d|² + |c|² y²`, of `γ = (a, b; c, d) ∈ SL(2, ℂ)` on `ℂ × ℝ`, as in the LMFDB
-(`mf.bianchi.hyperbolic3space`). On hyperbolic 3-space it is the action `z ↦ (az + b)(cz + d)⁻¹`
-of `SL(2, ℂ)` in the quaternions, where `z = x + yj`. -/
+(`mf.bianchi.hyperbolic3space`). On hyperbolic 3-space it is the action `z ↦ (az + b)(cz + d)⁻¹` of
+`SL(2, ℂ)` in the quaternions, where `z = x + yj`. -/
 noncomputable def moebius : ℂ × ℝ :=
   (((γ 0 0 * p.1 + γ 0 1) * conj (γ 1 0 * p.1 + γ 1 1) + γ 0 0 * conj (γ 1 0) * (p.2 ^ 2 : ℝ)) /
     (moebiusDenom γ p : ℂ), p.2 / moebiusDenom γ p)
@@ -164,10 +164,10 @@ lemma fderiv_fderiv_apply (h : DifferentiableAt ℝ (fderiv ℝ f) p) (v₁ v₂
   rw [fderiv_clm_apply h (differentiableAt_const v₂)]
   simp
 
-/-- **The hyperbolic Laplacian commutes with the similarities** `(x, y) ↦ (ux + v, |u|y)` of
-`ℋ₃`, `u ∈ ℂ`: the linear part rotates and scales the `x`-plane and scales `y` by `|u|`, so the
-second derivatives along `x₁` and `x₂` are mixed by the rotation (their cross terms cancel) and
-scaled by `|u|²`, which the factor `y²` of the Laplacian absorbs. -/
+/-- **The hyperbolic Laplacian commutes with the similarities** `(x, y) ↦ (ux + v, |u|y)` of `ℋ₃`,
+`u ∈ ℂ`: the linear part rotates and scales the `x`-plane and scales `y` by `|u|`, so the second
+derivatives along `x₁` and `x₂` are mixed by the rotation (their cross terms cancel) and scaled by
+`|u|²`, which the factor `y²` of the Laplacian absorbs. -/
 lemma laplacian_comp_affine (u v : ℂ) (hf : ContDiffAt ℝ 2 f (u * p.1 + v, ‖u‖ * p.2)) :
     laplacian (fun q ↦ f (u * q.1 + v, ‖u‖ * q.2)) p = laplacian f (u * p.1 + v, ‖u‖ * p.2) := by
   let L : ℂ × ℝ →L[ℝ] ℂ × ℝ :=

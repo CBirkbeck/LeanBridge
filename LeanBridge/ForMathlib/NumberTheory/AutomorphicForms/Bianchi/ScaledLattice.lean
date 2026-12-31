@@ -20,8 +20,8 @@ on the lattice of periods.
 
 ## Main results
 
-* `HyperbolicThreeSpace.exists_isBounded_isAddFundamentalDomain_bianchiScaledLattice`:
-  `σ(t𝒪_K)` has a bounded fundamental domain.
+* `HyperbolicThreeSpace.exists_isBounded_isAddFundamentalDomain_bianchiScaledLattice`: `σ(t𝒪_K)` has
+  a bounded fundamental domain.
 * `HyperbolicThreeSpace.setIntegral_image_mul_add`: the change of variables `x ↦ τx + b`.
 * `HyperbolicThreeSpace.isAddFundamentalDomain_image_mul_add`: fundamental domains under the affine
   maps `x ↦ τx + b`.

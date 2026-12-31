@@ -4,36 +4,35 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolDeterminant
 # Labels of genera of integral lattices
 
 The LMFDB labels a genus of nondegenerate integral lattices (LMFDB `lattice.genus_label`) by a
-string `r.s.d.j₁.⋯.jₖ.x`, a deterministic encoding of the Conway genus symbol
-(LMFDB `lattice.conway_genus_symbol`):
+string `r.s.d.j₁.⋯.jₖ.x`, a deterministic encoding of the Conway genus symbol (LMFDB
+`lattice.conway_genus_symbol`):
 
 * `r` is the rank, `s = n₊ - n₋` the signature and `d` the absolute value of the determinant;
-* for the primes `p₁ < ⋯ < pₖ` with `pᵢ ^ 2 ∣ d`, `jᵢ` encodes the ranks of the Jordan
-  constituents at `pᵢ` in base `62`, one digit `0`–`9`, `a`–`z`, `A`–`Z` per rank;
-* `x` is the hexadecimal expansion of a number whose binary digits, from the least significant,
-  are: the types of the nonzero dyadic Jordan constituents, the oddities modulo `8` of the
-  compartments of the `2`-adic symbol (three bits each), the signs of its trains, and, for every
-  odd prime `p ∣ d` in increasing order, the signs of the nonzero Jordan constituents at `p`.
+* for the primes `p₁ < ⋯ < pₖ` with `pᵢ ^ 2 ∣ d`, `jᵢ` encodes the ranks of the Jordan constituents
+  at `pᵢ` in base `62`, one digit `0`–`9`, `a`–`z`, `A`–`Z` per rank;
+* `x` is the hexadecimal expansion of a number whose binary digits, from the least significant, are:
+  the types of the nonzero dyadic Jordan constituents, the oddities modulo `8` of the compartments
+  of the `2`-adic symbol (three bits each), the signs of its trains, and, for every odd prime
+  `p ∣ d` in increasing order, the signs of the nonzero Jordan constituents at `p`.
 
 The encoding is formalised as a function `TauCeti.IntegralLattice.GenusLabelData.label` of these
 data. For a nondegenerate lattice `L`, the rank, signature, absolute determinant
 (`TauCeti.IntegralLattice.SameGenus.natAbs_determinant_eq`), Jordan ranks, signs at the odd primes
 and dyadic types (`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolSign`) are genus
 invariants, and the compartments and trains are determined by the dyadic types. The oddities of the
-compartments and the signs of the trains of Conway and Sloane's canonical `2`-adic symbol, which
-are genus invariants by oddity fusion and sign walking, are not formalised: they enter as
-parameters of the label of `L`, which is a genus invariant for given parameters
+compartments and the signs of the trains of Conway and Sloane's canonical `2`-adic symbol, which are
+genus invariants by oddity fusion and sign walking, are not formalised: they enter as parameters of
+the label of `L`, which is a genus invariant for given parameters
 (`TauCeti.IntegralLattice.SameGenus.genusLabel_eq`).
 
 The knowl leaves some conventions open, which are fixed as follows.
 
 * "Rank decompositions ..., omitting the first": `jᵢ` lists the ranks `n_v` of the constituents of
   scale `pᵢ ^ v` for `2 ≤ v ≤ m`, `m` the largest scale exponent of a nonzero constituent, and is
-  empty when `m ≤ 1`. This is the reading under which the knowl's example holds with its pairs
-  read as (scale exponent, rank): `(3, 1), (4, 10), (6, 37)` give `01a0B`, that is `n₂, …, n₆`,
-  while omitting only `n₀`, as the text says, would give `001a0B`. The LMFDB's data and code omit
-  only `n₀` (checked in round ZP): the LMFDB label is
-  `TauCeti.IntegralLattice.lmfdbGenusLabel` of
+  empty when `m ≤ 1`. This is the reading under which the knowl's example holds with its pairs read
+  as (scale exponent, rank): `(3, 1), (4, 10), (6, 37)` give `01a0B`, that is `n₂, …, n₆`, while
+  omitting only `n₀`, as the text says, would give `001a0B`. The LMFDB's data and code omit only
+  `n₀` (checked in round ZP): the LMFDB label is `TauCeti.IntegralLattice.lmfdbGenusLabel` of
   `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusLabelLMFDB`, which agrees with this encoding
   exactly when `|d|` is squarefree, and the knowl's example is wrong. Since `∑_v v n_v` is the
   valuation of `d` at `pᵢ` (`TauCeti.IntegralLattice.factorization_natAbs_determinant`), the ranks
@@ -55,13 +54,13 @@ The knowl leaves some conventions open, which are fixed as follows.
   `TauCeti.IntegralLattice.GenusLabelData.labelPrimes`: the rank codes and the primes that carry
   them.
 * `TauCeti.IntegralLattice.GenusLabelData.compartmentCount` and
-  `TauCeti.IntegralLattice.GenusLabelData.trainCount`: the numbers of compartments and trains of
-  a list of dyadic constituents.
+  `TauCeti.IntegralLattice.GenusLabelData.trainCount`: the numbers of compartments and trains of a
+  list of dyadic constituents.
 * `TauCeti.IntegralLattice.GenusLabelData.labelBits`: the bits of the last component.
 * `TauCeti.IntegralLattice.GenusLabelData.label` (LMFDB `lattice.genus_label`): the label.
-* `TauCeti.IntegralLattice.genusLabelData` and `TauCeti.IntegralLattice.genusLabel`
-  (LMFDB `lattice.genus_label`): the label data and the label of a lattice, for given oddities of
-  the compartments and signs of the trains.
+* `TauCeti.IntegralLattice.genusLabelData` and `TauCeti.IntegralLattice.genusLabel` (LMFDB
+  `lattice.genus_label`): the label data and the label of a lattice, for given oddities of the
+  compartments and signs of the trains.
 
 ## Main results
 
@@ -109,8 +108,8 @@ lemma associated_determinant_of_equivalent (p : ℕ) [Fact p.Prime]
 
 variable [L.IsNondegenerate] [M.IsNondegenerate]
 
-/-- **Lattices in the same genus have the same absolute determinant**: the determinants agree up
-to a unit of `ℤ_p` at every prime `p`. -/
+/-- **Lattices in the same genus have the same absolute determinant**: the determinants agree up to
+a unit of `ℤ_p` at every prime `p`. -/
 lemma SameGenus.natAbs_determinant_eq (h : L.SameGenus M) :
     L.determinant.natAbs = M.determinant.natAbs := by
   have hdvd (p : ℕ) (hp : p.Prime) (n : ℕ) :
@@ -165,8 +164,8 @@ def blocks : List ℕ :=
   (List.range (D.absDet.factorization p + 1)).filter (D.jordanRank p · ≠ 0)
 
 /-- The **rank code** at `p` in the label (LMFDB `lattice.genus_label`): the base `62` digits of the
-ranks `n_v` of the Jordan constituents of scale `p ^ v`, `2 ≤ v ≤ m`, where `m` is the largest
-scale exponent of a nonzero constituent. -/
+ranks `n_v` of the Jordan constituents of scale `p ^ v`, `2 ≤ v ≤ m`, where `m` is the largest scale
+exponent of a nonzero constituent. -/
 def rankCode : String :=
   .ofList <| (List.range' 2 ((D.blocks p).getLast?.getD 0 - 1)).map
     (base62Digit <| D.jordanRank p ·)
@@ -227,10 +226,10 @@ variable (oddity : ℕ → ZMod 8) (trainSign : ℕ → ℤ)
 
 open scoped Classical in
 variable (L) in
-/-- The **data of the label of the genus** (LMFDB `lattice.genus_label`) of a nondegenerate
-integral lattice `L`: its rank, signature, absolute determinant, Jordan ranks, signs at the odd
-primes and dyadic types, with given oddities of the compartments and signs of the trains of the
-canonical `2`-adic symbol, whose definition is not formalised. -/
+/-- The **data of the label of the genus** (LMFDB `lattice.genus_label`) of a nondegenerate integral
+lattice `L`: its rank, signature, absolute determinant, Jordan ranks, signs at the odd primes and
+dyadic types, with given oddities of the compartments and signs of the trains of the canonical
+`2`-adic symbol, whose definition is not formalised. -/
 noncomputable def genusLabelData : GenusLabelData where
   rank := finrank ℤ L
   signature := L.sigPos - L.sigNeg
@@ -256,8 +255,8 @@ symbol. -/
 noncomputable def genusLabel : String :=
   (L.genusLabelData oddity trainSign).label
 
-/-- **The label data are genus invariants**, for given oddities of the compartments and signs of
-the trains. -/
+/-- **The label data are genus invariants**, for given oddities of the compartments and signs of the
+trains. -/
 lemma SameGenus.genusLabelData_eq (h : L.SameGenus M) :
     L.genusLabelData oddity trainSign = M.genusLabelData oddity trainSign := by
   have hrank : finrank ℤ L = finrank ℤ M := by

@@ -24,8 +24,8 @@ ramification index at a point is its local multiplicity.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Corollary 3.5.6.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Corollary
+  3.5.6.
 * O. Forster, *Lectures on Riemann Surfaces*, GTM 81, Springer, 1981, §17.
 -/
 

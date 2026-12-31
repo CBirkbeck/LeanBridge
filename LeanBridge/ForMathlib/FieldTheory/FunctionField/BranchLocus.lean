@@ -6,8 +6,8 @@ import TauCeti.FieldTheory.FunctionField.Different.Hurwitz
 Let `F / k(t)` be a finite extension of the rational function field over a field `k` of
 characteristic zero, with exact constant field `k`, and let `S` be a set of places of `k(t)`. In
 characteristic zero every place is tame, so the Riemann–Hurwitz formula reads
-`2g - 2 = -2 [F : k(t)] + ∑_P (e_P - 1) deg P`, the sum running over the places `P` of `F`
-(Tau Ceti's `TauCeti.hurwitz_genus_formula_ratFunc` and
+`2g - 2 = -2 [F : k(t)] + ∑_P (e_P - 1) deg P`, the sum running over the places `P` of `F` (Tau
+Ceti's `TauCeti.hurwitz_genus_formula_ratFunc` and
 `TauCeti.Divisor.tameDifferent_eq_different_iff`). Keeping only the places over `S` gives the genus
 that the ramification over `S` predicts, and the other terms of the sum are nonnegative. So `F` has
 the predicted genus exactly when `F / k(t)` is unramified outside `S`.
@@ -28,8 +28,8 @@ index `1`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Theorem 3.4.13 and Corollary 3.5.6.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Theorem
+  3.4.13 and Corollary 3.5.6.
 -/
 
 open Polynomial TauCeti AlgebraicGeometry
@@ -49,11 +49,11 @@ private lemma degree_filter_eq_degree_iff {K E : Type*} [Field K] [Field E] [Alg
 variable {k F : Type*} [Field k] [CharZero k] [Field F] [Algebra k F] [Algebra (RatFunc k) F]
   [IsScalarTower k (RatFunc k) F] [FiniteDimensional (RatFunc k) F]
 
-/-- **The Riemann–Hurwitz formula detects the branch locus** (LMFDB `rcs.rigor.belyi`): for a
-finite extension `F` of `k(t)` in characteristic zero with exact constant field `k` and a set `S` of
-places of `k(t)`, the genus `g` of `F` satisfies
-`2g - 2 = -2 [F : k(t)] + ∑_{P ∣ S} (e_P - 1) deg P`, the sum running over the places of `F` above
-`S`, if and only if every place of `F` that does not lie above `S` is unramified. -/
+/-- **The Riemann–Hurwitz formula detects the branch locus** (LMFDB `rcs.rigor.belyi`): for a finite
+extension `F` of `k(t)` in characteristic zero with exact constant field `k` and a set `S` of places
+of `k(t)`, the genus `g` of `F` satisfies `2g - 2 = -2 [F : k(t)] + ∑_{P ∣ S} (e_P - 1) deg P`, the
+sum running over the places of `F` above `S`, if and only if every place of `F` that does not lie
+above `S` is unramified. -/
 lemma two_mul_genus_sub_two_eq_iff_forall_ramificationIdx_eq_one (hex : IsIntegrallyClosedIn k F)
     (S : Set (Place k (RatFunc k)))
     [DecidablePred fun P : Place k F ↦ P.restrict k (RatFunc k) ∈ S] : 2 * (genus k F : ℤ) - 2 =

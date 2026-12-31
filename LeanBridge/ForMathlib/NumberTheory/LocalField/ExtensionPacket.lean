@@ -9,10 +9,10 @@ Let `K` be a `p`-adic field and `I / K` the family of a Herbrand invariant `I` a
 characteristic of `K` (LMFDB `lf.family_polynomial`): the `K`-isomorphism classes of the extensions
 of `K` inside `K̄` with Herbrand invariant `I`. LMFDB `lf.packet` puts two elements `L₁ / K` and
 `L₂ / K` of `I / K` in the same packet when their residual polynomials are equivalent and they have
-the same hidden invariants: the Galois groups of their Galois closures are isomorphic as
-permutation groups, the Galois closures have the same residue field degree and the same
-ramification index, and `L₁ / K` and `L₂ / K` have the same hidden slopes. "Thus the family `I / K`
-is partitioned into packets."
+the same hidden invariants: the Galois groups of their Galois closures are isomorphic as permutation
+groups, the Galois closures have the same residue field degree and the same ramification index, and
+`L₁ / K` and `L₂ / K` have the same hidden slopes. "Thus the family `I / K` is partitioned into
+packets."
 
 The equivalence of residual polynomials is read as lying in a common subfamily of `I / K` (LMFDB
 `lf.subfamily`): two members of `I / K` do exactly when their classes of residual polynomials, read
@@ -25,8 +25,8 @@ relation is an equivalence relation on `I / K`, and its classes partition `I / K
 
 ## Main definitions
 
-* `Algebra.GaloisPermIsomorphic` (LMFDB `lf.packet`, `group.permutation_representation`): the
-  Galois groups of the Galois closures of two extensions are isomorphic as permutation groups.
+* `Algebra.GaloisPermIsomorphic` (LMFDB `lf.packet`, `group.permutation_representation`): the Galois
+  groups of the Galois closures of two extensions are isomorphic as permutation groups.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.SamePacket` (LMFDB `lf.packet`): two classes of
   extensions are in the same packet of `I / K`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.packets` (LMFDB `lf.packet`): the packets of
@@ -135,9 +135,9 @@ lemma galoisUnramifiedDegree_eq_of_algEquiv (σ : E ≃ₐ[K] E') :
     galoisUnramifiedDegree K E' = galoisUnramifiedDegree K E :=
   inertiaDegree_eq_of_eq (Algebra.galoisClosure_eq_of_algEquiv σ).symm
 
-/-- **The ramification index of the Galois closure is an invariant of the isomorphism class**
-(LMFDB `lf.packet`): `K`-isomorphic extensions `E` and `E'` of a nonarchimedean local field `K`
-inside `K̄` have the same Galois closure `L^Gal`, so the same ramification index `e(L^Gal / K)`. -/
+/-- **The ramification index of the Galois closure is an invariant of the isomorphism class** (LMFDB
+`lf.packet`): `K`-isomorphic extensions `E` and `E'` of a nonarchimedean local field `K` inside `K̄`
+have the same Galois closure `L^Gal`, so the same ramification index `e(L^Gal / K)`. -/
 lemma ramificationIndex_galoisClosure_eq_of_algEquiv (σ : E ≃ₐ[K] E') : TauCeti.ramificationIndex
     K (Algebra.galoisClosure K E') = TauCeti.ramificationIndex K (Algebra.galoisClosure K E) :=
   ramificationIndex_eq_of_eq (Algebra.galoisClosure_eq_of_algEquiv σ).symm
@@ -246,8 +246,8 @@ def packets : Set (Set (I.family K)) :=
 
 variable {K I} {c₁ c₂ c₃ : ExtensionClass K}
 
-/-- **The packet relation does not depend on the members** (LMFDB `lf.packet`): for members `E₁`
-and `E₂` of two classes, the classes are in the same packet exactly when `E₁` and `E₂` themselves
+/-- **The packet relation does not depend on the members** (LMFDB `lf.packet`): for members `E₁` and
+`E₂` of two classes, the classes are in the same packet exactly when `E₁` and `E₂` themselves
 satisfy the five conditions, which are invariants of the `K`-isomorphism classes. -/
 lemma samePacket_mk_iff {E₁ E₂ : FiniteExtension K} : I.SamePacket K ⟦E₁⟧ ⟦E₂⟧ ↔
     haveI : FiniteDimensional K E₁.1 := E₁.2

@@ -9,8 +9,8 @@ import Mathlib.RingTheory.Radical.Basic
 /-!
 # The socle of a finite solvable group
 
-If `G` is a finite solvable group, its socle `soc(G)` is isomorphic to a product of cyclic groups
-of prime order (LMFDB `group.socle`). A minimal normal subgroup `N` of `G` is abelian, since its
+If `G` is a finite solvable group, its socle `soc(G)` is isomorphic to a product of cyclic groups of
+prime order (LMFDB `group.socle`). A minimal normal subgroup `N` of `G` is abelian, since its
 commutator subgroup is normal in `G` and smaller than `N` by solvability, and for a prime `p`
 dividing `|N|` its elements of order dividing `p` form a nontrivial normal subgroup, which is `N`:
 so `N` is elementary abelian. Two distinct minimal normal subgroups meet trivially, so they commute,
@@ -20,8 +20,8 @@ prime.
 
 ## Main results
 
-* `Subgroup.IsMinimalNormal.commutator_eq_bot`: a minimal normal subgroup of a finite solvable
-  group is abelian.
+* `Subgroup.IsMinimalNormal.commutator_eq_bot`: a minimal normal subgroup of a finite solvable group
+  is abelian.
 * `Subgroup.IsMinimalNormal.exists_prime_forall_pow_eq_one`: it has prime exponent.
 * `Subgroup.exists_mulEquiv_pi_zmod_prime_socle` (LMFDB `group.socle`): the socle of a finite
   solvable group is a product of cyclic groups of prime order.

@@ -29,8 +29,8 @@ The form `1` over `K` is the base change of the form `1` over any subfield of `K
 * `AdelicGL2.isHeckeEigenform_one`: `1` is a Hecke eigenform of level `1`.
 * `AdelicGL2.isHeckeEigenform_charDet`: `χ ∘ det` is a Hecke eigenform.
 * `AdelicGL2.not_isCuspidal_one`: the form `1` is not cuspidal, so cuspidality is a real condition.
-* `AdelicGL2.isBaseChangeOf_one` (LMFDB `mf.base_change`): `1` over `K` is a base change of `1`
-  over `F`.
+* `AdelicGL2.isBaseChangeOf_one` (LMFDB `mf.base_change`): `1` over `K` is a base change of `1` over
+  `F`.
 * `AdelicGL2.isBaseChange_one` (LMFDB `mf.base_change`): `1` over `K` is a base change.
 -/
 
@@ -182,8 +182,8 @@ lemma twist_one : twist χ (fun _ ↦ 1) = charDet χ :=
   funext fun _ ↦ mul_one _
 
 variable (χ) in
-/-- **`χ ∘ det` is an automorphic form** with central character `χ²`, for every Hecke character
-`χ`. -/
+/-- **`χ ∘ det` is an automorphic form** with central character `χ²`, for every Hecke character `χ`.
+-/
 lemma isAutomorphicForm_charDet : IsAutomorphicForm (χ ^ 2) (charDet χ) := by
   have h : IsAutomorphicForm (1 * χ ^ 2) (twist χ fun _ ↦ 1) := isAutomorphicForm_one.twist χ
   have he : (1 : HeckeCharacter F) * χ ^ 2 = χ ^ 2 := ContinuousMonoidHom.ext fun _ ↦ by
@@ -256,8 +256,8 @@ private lemma eulerFactor_one : eulerFactor v (1 : HeckeCharacter F) (fun _ ↦ 
   rw [h₄, C_1]
   linear_combination (-(X : ℂ[X]) ^ 2) * h₃
 
-/-- **The form `1` is not cuspidal**, as its constant term is the volume of `𝔸_F / F`:
-cuspidality is a real condition. -/
+/-- **The form `1` is not cuspidal**, as its constant term is the volume of `𝔸_F / F`: cuspidality
+is a real condition. -/
 lemma not_isCuspidal_one : ¬IsCuspidal (fun _ : AdelicGL2 F ↦ (1 : ℂ)) := fun h ↦ by
   have he : constantTerm (fun _ : AdelicGL2 F ↦ (1 : ℂ)) 1 = 0 := h 1
   rw [constantTerm, MeasureTheory.integral_const, Complex.real_smul, mul_one,
@@ -266,9 +266,8 @@ lemma not_isCuspidal_one : ¬IsCuspidal (fun _ : AdelicGL2 F ↦ (1 : ℂ)) := f
 
 variable {K : Type*} [Field K] [NumberField K] [Algebra F K]
 
-/-- **The form `1` over `K` is the base change of the form `1` over `F`** (LMFDB
-`mf.base_change`): `L_𝔮(1, T) = (1 - N(𝔮)^{1/2} T)(1 - N(𝔮)^{-1/2} T) = L_𝔭^{(r)}(1, T)`, since
-`N(𝔮) = N(𝔭)^r`. -/
+/-- **The form `1` over `K` is the base change of the form `1` over `F`** (LMFDB `mf.base_change`):
+`L_𝔮(1, T) = (1 - N(𝔮)^{1/2} T)(1 - N(𝔮)^{-1/2} T) = L_𝔭^{(r)}(1, T)`, since `N(𝔮) = N(𝔭)^r`. -/
 lemma isBaseChangeOf_one (𝔑 : Ideal (𝓞 F)) :
     IsBaseChangeOf 𝔑 (1 : HeckeCharacter F) (fun _ ↦ 1) (1 : HeckeCharacter K) (fun _ ↦ 1) := by
   refine Eventually.of_forall fun 𝔮 h𝔮 h𝔮₀ _ ↦ ?_

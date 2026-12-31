@@ -5,18 +5,18 @@ import TauCeti.NumberTheory.IntegralLattice.Genus
 # Labels of integral lattices
 
 The LMFDB labels an integral lattice `L` by `n.d.N.h.c`: its dimension (rank) `n`, its determinant
-`d`, its level `N` and its class number `h`, followed by a counter `c` enumerating the lattices
-with the same four invariants. The counter follows an LMFDB enumeration of lattices that the knowl
-does not specify: it is a database numbering, with nothing to formalise in it, and so is the
-convention of writing `h = 0` when the class number is not available. The mathematically defined
-part of the label is `n`, `d`, `N` and `h`.
+`d`, its level `N` and its class number `h`, followed by a counter `c` enumerating the lattices with
+the same four invariants. The counter follows an LMFDB enumeration of lattices that the knowl does
+not specify: it is a database numbering, with nothing to formalise in it, and so is the convention
+of writing `h = 0` when the class number is not available. The mathematically defined part of the
+label is `n`, `d`, `N` and `h`.
 
 The class number of `L` (LMFDB `lattice.class_number`) is the number of isometry classes in the
 genus of `L`. Every lattice in the genus of `L` has the rank of `L`, so it is isometric to a lattice
-in the ambient space `V` of `L` (not proved here), and the classes are counted among the lattices
-in `V`. The class number is a cardinality, `0` when the genus contains infinitely many classes; it
-is finite for nondegenerate lattices, in particular for the positive definite lattices of the
-LMFDB (Tau Ceti's `TauCeti.IntegralLattice.IsPosDef.finite_genusClasses`). It is Tau Ceti's
+in the ambient space `V` of `L` (not proved here), and the classes are counted among the lattices in
+`V`. The class number is a cardinality, `0` when the genus contains infinitely many classes; it is
+finite for nondegenerate lattices, in particular for the positive definite lattices of the LMFDB
+(Tau Ceti's `TauCeti.IntegralLattice.IsPosDef.finite_genusClasses`). It is Tau Ceti's
 `TauCeti.IntegralLattice.classNumber` (`TauCeti.IntegralLattice.genusClassNumber_eq_classNumber`).
 
 ## Main definitions
@@ -53,8 +53,8 @@ variable (L) in
 number of isometry classes of integral lattices in the genus of `L`, counted among the lattices in
 `V`, which contain a representative of every class of the genus. It is `0` when the genus contains
 infinitely many classes. It is Tau Ceti's `TauCeti.IntegralLattice.classNumber` by definition
-(`TauCeti.IntegralLattice.genusClassNumber_eq_classNumber`), a stopgap from before the bump, to
-be replaced by it. -/
+(`TauCeti.IntegralLattice.genusClassNumber_eq_classNumber`), a stopgap from before the bump, to be
+replaced by it. -/
 noncomputable def genusClassNumber : ℕ :=
   Nat.card (Quotient.mk (isometricSetoid V) '' {M | L.SameGenus M})
 

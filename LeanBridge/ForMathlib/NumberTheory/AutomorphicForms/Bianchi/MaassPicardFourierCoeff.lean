@@ -6,22 +6,22 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FourierCoeffici
 /-!
 # The Fourier coefficients of a Maass form on the Picard group
 
-Let `f` be a smooth function on hyperbolic 3-space `ℋ₃ = {(x, y) ∈ ℂ × ℝ | y > 0}` which is
-periodic under the translations `x ↦ x + 1` and `x ↦ x + i`, such as a Maass form on the Picard
-group `PSL(2, ℤ[i])` (`HyperbolicThreeSpace.IsPicardMaassForm`, LMFDB `mf.maass.picard`). At every
-height `y > 0` it is the sum of its Fourier series on the torus `ℂ / ℤ[i]`,
-`f(x, y) = ∑_{n ∈ ℤ[i]} a_n(y) e^{2πi Re(nx)}`, the characters `x ↦ e^{2πi Re(nx)}` being those
-of `ℂ / ℤ[i]` (`ℤ[i]` is self-dual for `(n, x) ↦ Re(nx)`), with the coefficients
+Let `f` be a smooth function on hyperbolic 3-space `ℋ₃ = {(x, y) ∈ ℂ × ℝ | y > 0}` which is periodic
+under the translations `x ↦ x + 1` and `x ↦ x + i`, such as a Maass form on the Picard group
+`PSL(2, ℤ[i])` (`HyperbolicThreeSpace.IsPicardMaassForm`, LMFDB `mf.maass.picard`). At every height
+`y > 0` it is the sum of its Fourier series on the torus `ℂ / ℤ[i]`,
+`f(x, y) = ∑_{n ∈ ℤ[i]} a_n(y) e^{2πi Re(nx)}`, the characters `x ↦ e^{2πi Re(nx)}` being those of
+`ℂ / ℤ[i]` (`ℤ[i]` is self-dual for `(n, x) ↦ Re(nx)`), with the coefficients
 `a_n(y) = ∫_{[0,1)²} e^{-2πi Re(nx)} f(x, y) dx` (`picardFourierCoeff`).
 
-If moreover `(Δ + λ) f = 0` for the hyperbolic Laplacian `Δ = y² (∂₁² + ∂₂² + ∂_y²) - y ∂_y`
-(LMFDB `mf.maass.picard.laplacian`), then, differentiating under the integral sign in `y` and
-integrating by parts twice in each of `x₁` and `x₂`, the coefficient `a_n` solves
-`y² a_n'' - y a_n' + (λ - 4π²|n|²y²) a_n = 0`. For `λ = 1 + r²`, `r` the spectral parameter of
-LMFDB `mf.maass.picard.eigenvalue`, the function `a_n(y) / y`, as a function of `2π|n|y`, solves
-the modified Bessel equation of order `ir`, so for `n ≠ 0` a solution `a_n` integrable against a
-power of `y` at `∞` is a multiple of `y K_{ir}(2π|n|y)`: the shape of the terms of the Fourier
-expansion of LMFDB `mf.maass.picard.fourierexpansion`.
+If moreover `(Δ + λ) f = 0` for the hyperbolic Laplacian `Δ = y² (∂₁² + ∂₂² + ∂_y²) - y ∂_y` (LMFDB
+`mf.maass.picard.laplacian`), then, differentiating under the integral sign in `y` and integrating
+by parts twice in each of `x₁` and `x₂`, the coefficient `a_n` solves
+`y² a_n'' - y a_n' + (λ - 4π²|n|²y²) a_n = 0`. For `λ = 1 + r²`, `r` the spectral parameter of LMFDB
+`mf.maass.picard.eigenvalue`, the function `a_n(y) / y`, as a function of `2π|n|y`, solves the
+modified Bessel equation of order `ir`, so for `n ≠ 0` a solution `a_n` integrable against a power
+of `y` at `∞` is a multiple of `y K_{ir}(2π|n|y)`: the shape of the terms of the Fourier expansion
+of LMFDB `mf.maass.picard.fourierexpansion`.
 
 ## Main definitions
 

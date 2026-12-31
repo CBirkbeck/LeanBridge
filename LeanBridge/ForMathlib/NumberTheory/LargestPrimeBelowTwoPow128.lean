@@ -72,9 +72,9 @@ private lemma not_prime_of_two_pow_ne_one (hn : 2 < n) (h : (2 : ZMod n) ^ (n - 
   have hdvd : n ∣ 2 := (ZMod.natCast_eq_zero_iff 2 n).mp (by exact_mod_cast h2)
   exact (le_of_dvd two_pos hdvd).not_gt hn
 
-/-- **`2 ^ 128 - 159` is the largest prime below `2 ^ 128`** (LMFDB
-`group.pseudo_random_elements`): it is prime, and each of the `158` numbers `n` between it and
-`2 ^ 128` is composite, as `2 ^ (n - 1) ≠ 1` modulo `n`. -/
+/-- **`2 ^ 128 - 159` is the largest prime below `2 ^ 128`** (LMFDB `group.pseudo_random_elements`):
+it is prime, and each of the `158` numbers `n` between it and `2 ^ 128` is composite, as
+`2 ^ (n - 1) ≠ 1` modulo `n`. -/
 lemma isGreatest_prime_lt_two_pow_128 :
     IsGreatest {q : ℕ | q.Prime ∧ q < 2 ^ 128} 340282366920938463463374607431768211297 := by
   refine ⟨⟨prime_two_pow_128_sub_159, by norm_num⟩, fun q ⟨hq, hq2⟩ ↦ ?_⟩

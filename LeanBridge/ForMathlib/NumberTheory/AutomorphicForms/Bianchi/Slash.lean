@@ -3,8 +3,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WeightTwo
 /-!
 # The weight `k` slash operator on hyperbolic 3-space
 
-A Bianchi modular form of weight `k` is a function `F : ℋ₃ → ℂ^{k+1}`, and `γ ∈ SL(2, ℂ)` acts on
-it by the weight `k` slash operator `(F ∣_k γ)(z) = Sym^k(J(γ, z)⁻¹) F(γ z)`, where
+A Bianchi modular form of weight `k` is a function `F : ℋ₃ → ℂ^{k+1}`, and `γ ∈ SL(2, ℂ)` acts on it
+by the weight `k` slash operator `(F ∣_k γ)(z) = Sym^k(J(γ, z)⁻¹) F(γ z)`, where
 `J(γ, z) = (cx + d, -cy; c̄y, conj(cx + d))` for `γ = (a, b; c, d)` and `z = (x, y)`, and `Sym^k` is
 the `k`-th symmetric power of the standard representation of `GL(2, ℂ)` on `ℂ²`.
 
@@ -60,12 +60,11 @@ lemma inv_automorphyFactor : (automorphyFactor γ p)⁻¹ = (moebiusDenom γ p :
 of `γ ∈ SL(2, ℂ)` on `F : ℋ₃ → ℂ^{k+1}`.
 
 The automorphy factor `J(γ, z)` is not normalised: its determinant is
-`|cx + d|² + |c|² y² = y / y(γz)`. With the normalised factor `J(γ, z) / √det J(γ, z) ∈ SU(2)`,
-as in LMFDB `mf.bianchi.weight2` and `mf.bianchi.fourierbessell`, a function `G` is invariant
-exactly when `y^{-k/2} G` is invariant here, so both conventions give the same forms up to this
-factor, and the same lifts to `SL(2, ℂ)`. Since
-`Sym^k(-A) = (-1)^k Sym^k(A)`, the operator only depends on the image of `γ` in `PSL(2, ℂ)` when `k`
-is even. -/
+`|cx + d|² + |c|² y² = y / y(γz)`. With the normalised factor `J(γ, z) / √det J(γ, z) ∈ SU(2)`, as
+in LMFDB `mf.bianchi.weight2` and `mf.bianchi.fourierbessell`, a function `G` is invariant exactly
+when `y^{-k/2} G` is invariant here, so both conventions give the same forms up to this factor, and
+the same lifts to `SL(2, ℂ)`. Since `Sym^k(-A) = (-1)^k Sym^k(A)`, the operator only depends on the
+image of `γ` in `PSL(2, ℂ)` when `k` is even. -/
 noncomputable def bianchiSlash : HyperbolicThreeSpace → Fin (k + 1) → ℂ :=
   fun z ↦ symPowMatrix k (automorphyFactor γ z.coords)⁻¹ *ᵥ F (γ • z)
 

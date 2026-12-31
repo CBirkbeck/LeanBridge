@@ -12,23 +12,23 @@ polynomials of the family `I / K` (LMFDB `lf.family_polynomial`) are the special
 (`IsNonarchimedeanLocalField.HerbrandInvariant.semicanonicalPolynomials`, with the `W_σ` as data).
 The knowl leaves the subgroups `W_σ` to Monge, *A family of Eisenstein polynomials generating
 totally ramified extensions, identification of extensions and construction of class fields*
-(arXiv:1109.4617v2, Int. J. Number Theory 10 (2014), doi:10.1142/S1793042114500511, MR 3256847),
-and this file defines them as Monge does: Proposition 1 (p. 4), Proposition 2 (p. 5), Lemma 3 and
+(arXiv:1109.4617v2, Int. J. Number Theory 10 (2014), doi:10.1142/S1793042114500511, MR 3256847), and
+this file defines them as Monge does: Proposition 1 (p. 4), Proposition 2 (p. 5), Lemma 3 and
 Definition 1 (p. 6), Algorithm 1 and Remark 1 (p. 7), Proposition 3 (p. 9), Theorem 1 (p. 11) and
 Theorem 2 (p. 15) of the arXiv version.
 
 Let `g` be an Eisenstein polynomial of degree `n = e` over `R` and `π` a root of `g`, generating a
-totally ramified extension `L` of `K_f` with ring of integers `𝒪_L`. Monge (§2, Proposition 2,
-Lemma 3 and Definition 1) changes `π` into `π + θ π ^ (m + 1) + O(π ^ (m + 2))`, `m ≥ 1`. Then
+totally ramified extension `L` of `K_f` with ring of integers `𝒪_L`. Monge (§2, Proposition 2, Lemma
+3 and Definition 1) changes `π` into `π + θ π ^ (m + 1) + O(π ^ (m + 2))`, `m ≥ 1`. Then
 `g(π + π ^ (m + 1) T) = π ^ n Φ(π ^ m T)`, for the ramification polynomial
 `Φ(T) = π ^ (-n) g(π T + π)`, has valuation `N = n (φ_{L/K_f}(m) + 1)` (Proposition 1), and the
-reduction `S_m` of `π ^ (-N) g(π + π ^ (m + 1) T)` is an additive polynomial over the residue
-field (Proposition 2). Writing `N = (j + 1) n + i` with `0 ≤ i < n`, that is `σ = N - n = j e + i`,
-the change of uniformiser changes the digit `f_σ` of `π_K ^ (j + 1) x ^ i` by any element of
+reduction `S_m` of `π ^ (-N) g(π + π ^ (m + 1) T)` is an additive polynomial over the residue field
+(Proposition 2). Writing `N = (j + 1) n + i` with `0 ≤ i < n`, that is `σ = N - n = j e + i`, the
+change of uniformiser changes the digit `f_σ` of `π_K ^ (j + 1) x ^ i` by any element of
 `(π ^ n / π_K) ^ (j + 1) S_m(λ) = (-d̄_0) ^ (j + 1) S_m(λ)`, and no lower digit; the reduced
 polynomials of Definition 1 take this digit in a fixed set of representatives of the cokernel. So
-`W_σ` is the image of `θ ↦ (-d̄_0) ^ (j + 1) S_m(θ)`, for the `m ≥ 1` with `N = σ + n` (there is
-at most one, `φ_{L/K_f}` being strictly increasing, and none when the lower ramification break with
+`W_σ` is the image of `θ ↦ (-d̄_0) ^ (j + 1) S_m(θ)`, for the `m ≥ 1` with `N = σ + n` (there is at
+most one, `φ_{L/K_f}` being strictly increasing, and none when the lower ramification break with
 `σ = n φ(m)` is not an integer, in which case the digit is not reduced and `W_σ = 0`). It depends on
 `g` only through `L` and the class of `π` modulo `π ^ 2` (Monge, Theorem 2), but it is defined here
 from `g` and its root `π`, with the valuation `N` computed by the multiplicity of `π`, which is the
@@ -76,8 +76,8 @@ the choices of representatives, so that the statement is not vacuous.
   representatives of `λ / W` in `ℛ` for every additive subgroup `W` of `λ`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.MongeChoice.toSemicanonicalChoice`: the coefficient
   sets they give for given subgroups `W_σ`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials`
-  (LMFDB `lf.family_polynomial`): the semicanonical polynomials with Monge's subgroups `W_σ`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.mongeSemicanonicalPolynomials` (LMFDB
+  `lf.family_polynomial`): the semicanonical polynomials with Monge's subgroups `W_σ`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.MongeRepresentation`: the statement of Monge's
   representation theorem for `I / K`.
 
@@ -88,8 +88,8 @@ the choices of representatives, so that the statement is not vacuous.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.algebraMap_eq_eval_mongePolynomial` and
   `IsNonarchimedeanLocalField.HerbrandInvariant.mem_mongeImage_iff`: the values of `S_m`, and
   Monge's image is the image of `θ ↦ (-d̄_0) ^ (j + 1) S_m(θ)`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.pow_natDegree_eq_mul_neg_sum`: `π ^ n = π_K v`
-  with `v ≡ -d_0`, so the factor of Monge's image is the residue of `(π ^ n / π_K) ^ (j + 1)`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.pow_natDegree_eq_mul_neg_sum`: `π ^ n = π_K v` with
+  `v ≡ -d_0`, so the factor of Monge's image is the residue of `(π ^ n / π_K) ^ (j + 1)`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.mongeSubgroup_algEquiv`: Monge's subgroups are
   invariant under isomorphism.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.mongeSubgroup_adjoin_eq_of_minpoly_eq` and
@@ -128,8 +128,8 @@ noncomputable def bIndices : Finset ℕ :=
   {σ ∈ I.genericIndices | I.pointType σ = .B}
 
 /-- The set `𝒞` (LMFDB `lf.family_polynomial`) of a Herbrand invariant: the indices `σ = j e + i` of
-the critical `C`-points of the generic polynomial, on the top border `s = σ / e = s_k` of a band,
-so that they correspond to Swan slopes. -/
+the critical `C`-points of the generic polynomial, on the top border `s = σ / e = s_k` of a band, so
+that they correspond to Swan slopes. -/
 noncomputable def cIndices : Finset ℕ :=
   {σ ∈ I.genericIndices | I.pointType σ = .C}
 
@@ -168,8 +168,8 @@ noncomputable def mongePolynomial : (S ⧸ span {π})[X] :=
       (exists_eq_mul_right_of_dvd h).choose else 0)) * X ^ k
 
 variable {g π m} in
-/-- **The values of Monge's additive polynomial**: if `g(π + π ^ (m + 1) θ) = π ^ N u` for the
-level `N` of `g` at `π` and `m`, then `u ≡ S_m(θ)` modulo `π`. -/
+/-- **The values of Monge's additive polynomial**: if `g(π + π ^ (m + 1) θ) = π ^ N u` for the level
+`N` of `g` at `π` and `m`, then `u ≡ S_m(θ)` modulo `π`. -/
 lemma algebraMap_eq_eval_mongePolynomial [IsDomain S] (hπ : π ≠ 0) {N : ℕ}
     (hN : mongeLevel g π m = N) {x u : S} (hu : (mongeShift g π m).eval x = π ^ N * u) :
     algebraMap S (S ⧸ span {π}) u =
@@ -194,10 +194,10 @@ lemma algebraMap_eq_eval_mongePolynomial [IsDomain S] (hπ : π ≠ 0) {N : ℕ}
 /-- **Monge's image** at the index `σ` for a polynomial `g` of degree `n` over `R` with
 `g(0) = ϖ d_0`, a uniformiser `ϖ`, an ideal `𝔪` of `R` and a root `π` of `g` in `S`: the classes in
 `λ = R / 𝔪` of the `r ∈ R` with `r ≡ (-d_0) ^ (j + 1) u mod π`, where
-`g(π + π ^ (m + 1) θ) = π ^ (σ + n) u`, `θ ∈ R`, for an `m ≥ 1` of level `σ + n`, and
-`j = σ / n`. Since the level `σ + n` is the valuation of the shifted polynomial, the residue of
-`u` is `S_m(θ̄)`, for Monge's additive polynomial `S_m` (`algebraMap_eq_eval_mongePolynomial`), and
-this is the image of `θ ↦ (-d̄_0) ^ (j + 1) S_m(θ)` (`mem_mongeImage_iff`). -/
+`g(π + π ^ (m + 1) θ) = π ^ (σ + n) u`, `θ ∈ R`, for an `m ≥ 1` of level `σ + n`, and `j = σ / n`.
+Since the level `σ + n` is the valuation of the shifted polynomial, the residue of `u` is `S_m(θ̄)`,
+for Monge's additive polynomial `S_m` (`algebraMap_eq_eval_mongePolynomial`), and this is the image
+of `θ ↦ (-d̄_0) ^ (j + 1) S_m(θ)` (`mem_mongeImage_iff`). -/
 def mongeImage : Set (R ⧸ 𝔪) :=
   {x | ∃ m, 1 ≤ m ∧ mongeLevel g π m = (σ + g.natDegree : ℕ) ∧ ∃ d r θ : R, ∃ u : S,
     g.coeff 0 = ϖ * d ∧ algebraMap R (R ⧸ 𝔪) r = x ∧
@@ -206,9 +206,8 @@ def mongeImage : Set (R ⧸ 𝔪) :=
 
 variable {ϖ 𝔪 g π σ} in
 /-- **Monge's image is the image of `θ ↦ (-d̄_0) ^ (j + 1) S_m(θ)`**: over a domain `S`, the classes
-in Monge's image are those of the `r ∈ R` whose residue modulo `π` is
-`(-d̄_0) ^ (j + 1) S_m(θ̄)` for some `θ ∈ R` and the `m ≥ 1` of level `σ + n`, `S_m` being Monge's
-additive polynomial. -/
+in Monge's image are those of the `r ∈ R` whose residue modulo `π` is `(-d̄_0) ^ (j + 1) S_m(θ̄)`
+for some `θ ∈ R` and the `m ≥ 1` of level `σ + n`, `S_m` being Monge's additive polynomial. -/
 lemma mem_mongeImage_iff [IsDomain S] (hπ : π ≠ 0) {x : R ⧸ 𝔪} :
     x ∈ mongeImage ϖ 𝔪 g π σ ↔ ∃ k, 1 ≤ k ∧ mongeLevel g π k = (σ + g.natDegree : ℕ) ∧
       ∃ d r θ : R, g.coeff 0 = ϖ * d ∧ algebraMap R (R ⧸ 𝔪) r = x ∧
@@ -234,8 +233,8 @@ lemma mem_mongeImage_iff [IsDomain S] (hπ : π ≠ 0) {x : R ⧸ 𝔪} :
       algebraMap_eq_eval_mongePolynomial hπ hl hu]
 
 /-- **Monge's subgroup** `W_σ` (LMFDB `lf.family_polynomial`) of `λ = R / 𝔪` at the index `σ`, for a
-polynomial `g` over `R`, a uniformiser `ϖ` and a root `π` of `g`: the additive subgroup generated
-by Monge's image `{(-d̄_0) ^ (j + 1) S_m(θ) | θ ∈ λ}`, which is that image (Monge, Proposition 2).
+polynomial `g` over `R`, a uniformiser `ϖ` and a root `π` of `g`: the additive subgroup generated by
+Monge's image `{(-d̄_0) ^ (j + 1) S_m(θ) | θ ∈ λ}`, which is that image (Monge, Proposition 2).
 Changing the uniformiser `π` changes the digit `c_σ` of a semicanonical polynomial by the elements
 of `W_σ` and no lower digit, so `c_σ` is taken in a set of representatives of `λ / W_σ`. -/
 def mongeSubgroup : AddSubgroup (R ⧸ 𝔪) :=
@@ -317,8 +316,8 @@ lemma mongeSubgroup_adjoin_eq_of_minpoly_eq {x x' : S} (hx : IsIntegral R x) (hx
 ring of integers of `K_f` and its maximal ideal, with residue field `λ = R / 𝔪`: a set `ℛ` of
 representatives of `λ` containing `0` and `1`, for every additive subgroup `W` of `λ` a set of
 representatives of `λ / W` in `ℛ` (Monge's sets `A_m` of representatives of the cokernels of the
-maps `θ ↦ η̄ ^ j S_m(θ)`), and a set `𝒟 ⊆ ℛ ∖ {0}` of representatives of `λ^× / (λ^×)^ε`, which
-is `{1}` when `gcd(ε, |λ| - 1) = 1` (Monge's set `A_0`, for `(λ^×)^ε = (λ^×)^e`). -/
+maps `θ ↦ η̄ ^ j S_m(θ)`), and a set `𝒟 ⊆ ℛ ∖ {0}` of representatives of `λ^× / (λ^×)^ε`, which is
+`{1}` when `gcd(ε, |λ| - 1) = 1` (Monge's set `A_0`, for `(λ^×)^ε = (λ^×)^e`). -/
 structure MongeChoice where
   /-- The set `ℛ` of representatives of the residue ring `λ = R / 𝔪`. -/
   reps : Set R
@@ -421,8 +420,8 @@ characteristic `p`: for every unit `u` of `λ` there is a unit `θ` of `λ` such
 and `𝒟` represents `λ^× / (λ^×)^ε = λ^× / (λ^×)^e`. So for an Eisenstein polynomial `g` of degree
 `e` with root `π` and `g(0) = ϖ d_0`, and a lift `θ` of the unit given for `u = d̄_0`, the
 polynomial `θ ^ e g(θ⁻¹ X)` (`Polynomial.scaleRoots`) has the root `θ π`, which generates the same
-field, and the constant coefficient `ϖ d_0 θ ^ e`, with `d_0 θ ^ e` congruent to an element of
-`𝒟`: this normalises the coefficient `d_0` of the `D`-point. -/
+field, and the constant coefficient `ϖ d_0 θ ^ e`, with `d_0 θ ^ e` congruent to an element of `𝒟`:
+this normalises the coefficient `d_0` of the `D`-point. -/
 lemma exists_mul_pow_ramificationIndex_mem_unitReps (u : (R ⧸ 𝔪)ˣ) :
     ∃ θ : (R ⧸ 𝔪)ˣ, ∃ r ∈ C.unitReps, algebraMap R (R ⧸ 𝔪) r = ↑(u * θ ^ I.ramificationIndex) := by
   rcases C.existsUnique_mem_unitReps u with ⟨r, ⟨hr, v, hv⟩, -⟩
@@ -437,9 +436,9 @@ lemma exists_mul_pow_ramificationIndex_mem_unitReps (u : (R ⧸ 𝔪)ˣ) :
 variable {I} [IsLocalRing R] [Finite (R ⧸ maximalIdeal R)] [ExpChar (R ⧸ maximalIdeal R) p] in
 /-- **Monge's reduction step 0 for the coefficient `d_0`** (Algorithm 1): over a local ring `R` with
 finite residue field of characteristic `p`, for every unit `d_0` of `R` there is a unit `θ` of `R`
-with `d_0 θ ^ e` congruent to an element of `𝒟`. For an Eisenstein polynomial `g` of degree `e`
-with `g(0) = ϖ d_0` and root `π`, the polynomial `θ ^ e g(θ⁻¹ X)` (`Polynomial.scaleRoots`) has
-the root `θ π`, which generates the same field, and the constant coefficient `ϖ d_0 θ ^ e`. -/
+with `d_0 θ ^ e` congruent to an element of `𝒟`. For an Eisenstein polynomial `g` of degree `e` with
+`g(0) = ϖ d_0` and root `π`, the polynomial `θ ^ e g(θ⁻¹ X)` (`Polynomial.scaleRoots`) has the root
+`θ π`, which generates the same field, and the constant coefficient `ϖ d_0 θ ^ e`. -/
 lemma exists_units_mul_pow_ramificationIndex_mem_unitReps (D : I.MongeChoice (maximalIdeal R))
     {d : R} (hd : IsUnit d) : ∃ θ : Rˣ, ∃ r ∈ D.unitReps,
       algebraMap R (R ⧸ maximalIdeal R) (d * θ ^ I.ramificationIndex) =
@@ -500,18 +499,18 @@ lemma MongeChoice.ncard_reps : C.reps.ncard = Nat.card (R ⧸ 𝔪) := by
 
 variable {𝔪} in
 /-- The **semicanonical polynomials** (LMFDB `lf.family_polynomial`) of a Herbrand invariant `I` at
-an element `π` of an `R`-algebra `S`, for a uniformiser `ϖ` and Monge's choices `C`: the
-polynomials `q` with root `π` that are specialisations `x ^ e + ϖ ∑_σ f_σ ϖ ^ j x ^ i` of the
-generic polynomial with `d_0 ∈ 𝒟`, `a_σ ∈ ℛ ∖ {0}`, `b_σ ∈ ℛ`, and `c_σ` in the representatives of
-`λ / W_σ` for Monge's subgroup `W_σ` of `q` at `π`. -/
+an element `π` of an `R`-algebra `S`, for a uniformiser `ϖ` and Monge's choices `C`: the polynomials
+`q` with root `π` that are specialisations `x ^ e + ϖ ∑_σ f_σ ϖ ^ j x ^ i` of the generic polynomial
+with `d_0 ∈ 𝒟`, `a_σ ∈ ℛ ∖ {0}`, `b_σ ∈ ℛ`, and `c_σ` in the representatives of `λ / W_σ` for
+Monge's subgroup `W_σ` of `q` at `π`. -/
 def mongeSemicanonicalPolynomials : Set R[X] :=
   {q | aeval π q = 0 ∧
     q ∈ I.semicanonicalPolynomials ϖ (C.toSemicanonicalChoice (mongeSubgroup ϖ 𝔪 q π))}
 
 variable {I ϖ g π} [NeZero p] [IsDomain R] [IsDiscreteValuationRing R] in
-/-- **The semicanonical polynomials are Eisenstein polynomials**: over a discrete valuation ring
-`R` with uniformiser `ϖ`, every semicanonical polynomial of `I` with Monge's subgroups is
-Eisenstein at the maximal ideal. -/
+/-- **The semicanonical polynomials are Eisenstein polynomials**: over a discrete valuation ring `R`
+with uniformiser `ϖ`, every semicanonical polynomial of `I` with Monge's subgroups is Eisenstein at
+the maximal ideal. -/
 lemma isEisensteinAt_of_mem_mongeSemicanonicalPolynomials (hϖ : Irreducible ϖ)
     {D : I.MongeChoice (maximalIdeal R)} (hg : g ∈ I.mongeSemicanonicalPolynomials ϖ π D) :
     g.IsEisensteinAt (maximalIdeal R) :=

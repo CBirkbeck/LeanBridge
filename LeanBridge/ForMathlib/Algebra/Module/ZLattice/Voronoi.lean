@@ -31,14 +31,14 @@ finite-dimensional real inner product space `E`.
   some `κ > 0` and every self-adjoint `H` with `H[x] ≥ 0` on `S`. For `g` near the identity,
   normalise `P = gᵀ g` by the least value `q` of `P[x] / ‖x‖²` on the minimal vectors:
   `H = P / q - 1` satisfies `H[x] ≥ 0` on `S` and is small, and
-  `det (1 + H) ≥ 1 + tr H - 2 n ‖H‖² ≥ 1`. So `det(g)² = det P ≥ qⁿ`, while
-  `min(g L)² ≤ q min(L)²`: the density of `g L` is at most that of `L`.
+  `det (1 + H) ≥ 1 + tr H - 2 n ‖H‖² ≥ 1`. So `det(g)² = det P ≥ qⁿ`, while `min(g L)² ≤ q min(L)²`:
+  the density of `g L` is at most that of `L`.
 
 Extremality is the local maximality of the packing density, not a strict one, and both directions
-hold in that sense: a lattice that is not perfect or not eutactic has strictly denser lattices
-`g L` arbitrarily close to it. The eutaxy of `ZLattice.IsEutactic`, a positive combination of the
-`x xᵀ` over all the minimal vectors, is Voronoi's eutaxy, which sums over the minimal vectors up
-to sign: the coefficients of `x` and `-x` can be merged or split.
+hold in that sense: a lattice that is not perfect or not eutactic has strictly denser lattices `g L`
+arbitrarily close to it. The eutaxy of `ZLattice.IsEutactic`, a positive combination of the `x xᵀ`
+over all the minimal vectors, is Voronoi's eutaxy, which sums over the minimal vectors up to sign:
+the coefficients of `x` and `-x` can be merged or split.
 
 ## Main results
 
@@ -47,8 +47,8 @@ to sign: the coefficients of `x` and `-x` can be merged or split.
   `|det g| min(L)ⁿ < min(g L)ⁿ`.
 * `ZLattice.exists_forall_minimum_map_pow_le`: for a eutactic lattice whose minimal vectors detect
   self-adjoint maps, `min(g L)ⁿ ≤ |det g| min(L)ⁿ` for `g` near the identity.
-* `ZLattice.IsExtreme.trace_pos`: a nonzero self-adjoint `H` with `H[x] ≥ 0` at the minimal
-  vectors of an extreme lattice has positive trace.
+* `ZLattice.IsExtreme.trace_pos`: a nonzero self-adjoint `H` with `H[x] ≥ 0` at the minimal vectors
+  of an extreme lattice has positive trace.
 * `ZLattice.IsExtreme.isPerfect` (LMFDB `lattice.extreme`): an extreme lattice is perfect.
 * `ZLattice.IsExtreme.isEutactic` (LMFDB `lattice.extreme`): an extreme lattice is eutactic.
 * `ZLattice.IsPerfect.isExtreme` (LMFDB `lattice.extreme`): a perfect eutactic lattice is extreme.
@@ -58,8 +58,8 @@ to sign: the coefficients of `x` and `-x` can be merged or split.
 
 ## References
 
-* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes
-  quadratiques. Premier mémoire*, J. Reine Angew. Math. 133 (1908), 97–178.
+* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes quadratiques.
+  Premier mémoire*, J. Reine Angew. Math. 133 (1908), 97–178.
 * J. Martinet, *Perfect Lattices in Euclidean Spaces*, Springer, 2003, Theorem 3.4.6.
 * A. Schürmann, *Computational Geometry of Positive Definite Quadratic Forms*, University Lecture
   Series 48, AMS, 2009.
@@ -86,10 +86,10 @@ lemma ne_bot_of_isZLattice : L ≠ ⊥ := by
 variable [FiniteDimensional ℝ E]
 
 /-- **A direction that does not shrink the minimal vectors and does not increase the trace gives
-denser lattices** (LMFDB `lattice.extreme`): if `H ≠ 0` is a self-adjoint map with
-`⟪H x, x⟫ ≥ 0` at the minimal vectors `x` of `L` and `tr H ≤ 0`, then for every `ε > 0` some
-`g = 1 + t H`, `t > 0`, with `‖g - 1‖ < ε` has `|det g| min(L)ⁿ < min(g L)ⁿ`: the minimal vectors
-do not shrink, the other vectors of `L` stay longer than them, and `det g < exp (t tr H) ≤ 1`. -/
+denser lattices** (LMFDB `lattice.extreme`): if `H ≠ 0` is a self-adjoint map with `⟪H x, x⟫ ≥ 0` at
+the minimal vectors `x` of `L` and `tr H ≤ 0`, then for every `ε > 0` some `g = 1 + t H`, `t > 0`,
+with `‖g - 1‖ < ε` has `|det g| min(L)ⁿ < min(g L)ⁿ`: the minimal vectors do not shrink, the other
+vectors of `L` stay longer than them, and `det g < exp (t tr H) ≤ 1`. -/
 lemma exists_abs_det_mul_minimum_pow_lt (hL : L ≠ ⊥) (hH : IsSelfAdjoint H) (hH0 : H ≠ 0)
     (hS : ∀ x ∈ minimalVectors L, 0 ≤ ⟪H x, x⟫_ℝ) (htr : LinearMap.trace ℝ E H ≤ 0) {ε : ℝ}
     (hε : 0 < ε) : ∃ g : E ≃L[ℝ] E, ‖(g : E →L[ℝ] E) - .id ℝ E‖ < ε ∧
@@ -152,8 +152,8 @@ lemma exists_abs_det_mul_minimum_pow_lt (hL : L ≠ ⊥) (hH : IsSelfAdjoint H) 
 
 /-- **The minimum of a eutactic lattice whose minimal vectors detect self-adjoint maps is locally
 maximal against the determinant** (LMFDB `lattice.extreme`): if `L` is eutactic and the only
-self-adjoint map `H` with `⟪H x, x⟫ = 0` at the minimal vectors `x` of `L` is `0` (perfection),
-then `min(g L)ⁿ ≤ |det g| min(L)ⁿ` for every invertible `g` near the identity. -/
+self-adjoint map `H` with `⟪H x, x⟫ = 0` at the minimal vectors `x` of `L` is `0` (perfection), then
+`min(g L)ⁿ ≤ |det g| min(L)ⁿ` for every invertible `g` near the identity. -/
 lemma exists_forall_minimum_map_pow_le (hL : L ≠ ⊥) (hE : IsEutactic L)
     (hperf : ∀ H : E →L[ℝ] E, IsSelfAdjoint H → (∀ x ∈ minimalVectors L, ⟪H x, x⟫_ℝ = 0) → H = 0) :
     ∃ ε > 0, ∀ g : E ≃L[ℝ] E, ‖(g : E →L[ℝ] E) - .id ℝ E‖ < ε →
@@ -292,11 +292,11 @@ lemma IsExtreme.trace_pos (h : IsExtreme L) (hH : IsSelfAdjoint H) (hH0 : H ≠ 
   rw [finrank_euclideanSpace] at hlt
   exact hlt.not_ge ((packingDensity_map_le_packingDensity_iff g).mp (h g hg))
 
-/-- **An extreme lattice is perfect** (LMFDB `lattice.extreme`, Voronoi): otherwise a nonzero
-linear form `f` on the matrices vanishes at the matrices `x xᵀ` of the minimal vectors `x` but not
-at some symmetric matrix, and the symmetric matrices of `f` and `-f` are nonzero self-adjoint maps
-`H` with `⟪H x, x⟫ = 0` at the minimal vectors, of traces `f 1` and `-f 1`, one of which is not
-positive, against `ZLattice.IsExtreme.trace_pos`. -/
+/-- **An extreme lattice is perfect** (LMFDB `lattice.extreme`, Voronoi): otherwise a nonzero linear
+form `f` on the matrices vanishes at the matrices `x xᵀ` of the minimal vectors `x` but not at some
+symmetric matrix, and the symmetric matrices of `f` and `-f` are nonzero self-adjoint maps `H` with
+`⟪H x, x⟫ = 0` at the minimal vectors, of traces `f 1` and `-f 1`, one of which is not positive,
+against `ZLattice.IsExtreme.trace_pos`. -/
 lemma IsExtreme.isPerfect (h : IsExtreme L) : IsPerfect L := by
   classical
   rcases isEmpty_or_nonempty ι with _ | _
@@ -408,8 +408,8 @@ lemma IsPerfect.isExtreme (hP : IsPerfect L) (hE : IsEutactic L) : IsExtreme L :
   refine ⟨ε, hε, fun g hg ↦ (packingDensity_map_le_packingDensity_iff g).mpr ?_⟩
   simpa only [finrank_euclideanSpace] using h g hg
 
-/-- **Voronoi's theorem** (LMFDB `lattice.extreme`): a lattice of `ℝⁿ` is extreme, a local
-maximum of the packing density, if and only if it is perfect and eutactic. -/
+/-- **Voronoi's theorem** (LMFDB `lattice.extreme`): a lattice of `ℝⁿ` is extreme, a local maximum
+of the packing density, if and only if it is perfect and eutactic. -/
 lemma isExtreme_iff_isPerfect_and_isEutactic : IsExtreme L ↔ IsPerfect L ∧ IsEutactic L :=
   ⟨fun h ↦ ⟨h.isPerfect, h.isEutactic⟩, fun h ↦ h.1.isExtreme h.2⟩
 

@@ -6,11 +6,11 @@ import TauCeti.FieldTheory.Normal.Embeddings
 /-!
 # CM types, reflex fields and reflex types
 
-A CM type of a CM field `K` is a set `Φ` of complex embeddings of `K` containing exactly one of
-each pair of complex conjugate embeddings. Every complex embedding of `K` takes values in the
-algebraic closure `ℚ̄` of `ℚ` in `ℂ`, so the absolute Galois group `Gal(ℚ̄/ℚ)` acts on the complex
-embeddings of `K` by composition. The reflex field of `Φ` is the fixed field in `ℚ̄` of the
-stabilizer of `Φ`. For a complex embedding `φ₀` of `K`, the reflex type of `Φ` is the CM type
+A CM type of a CM field `K` is a set `Φ` of complex embeddings of `K` containing exactly one of each
+pair of complex conjugate embeddings. Every complex embedding of `K` takes values in the algebraic
+closure `ℚ̄` of `ℚ` in `ℂ`, so the absolute Galois group `Gal(ℚ̄/ℚ)` acts on the complex embeddings
+of `K` by composition. The reflex field of `Φ` is the fixed field in `ℚ̄` of the stabilizer of `Φ`.
+For a complex embedding `φ₀` of `K`, the reflex type of `Φ` is the CM type
 `{σ⁻¹|_E | σ ∈ Gal(ℚ̄/ℚ), σ ∘ φ₀ ∈ Φ}` of the reflex field `E` of `Φ`; up to the action of
 `Gal(ℚ̄/ℚ)`, it does not depend on `φ₀`.
 
@@ -28,8 +28,8 @@ into `ℚ̄`, so that Mathlib's complex embeddings and infinite places apply.
 
 ## Main results
 
-* `NumberField.CMType.card_cmType`: a totally complex field of degree `2g` has `2 ^ g` CM types,
-  so `2 ^ (g - 1)` pairs of complex conjugate CM types (`NumberField.CMType.compl_ne`).
+* `NumberField.CMType.card_cmType`: a totally complex field of degree `2g` has `2 ^ g` CM types, so
+  `2 ^ (g - 1)` pairs of complex conjugate CM types (`NumberField.CMType.compl_ne`).
 * `NumberField.CMType.compl_eq_image_conjugate`: the complement of a CM type is the set of
   conjugates of its embeddings.
 * `NumberField.ComplexEmbedding.exists_galoisMap_eq`: `Gal(ℚ̄/ℚ)` acts transitively on the complex
@@ -44,8 +44,8 @@ into `ℚ̄`, so that Mathlib's complex embeddings and infinite places apply.
   reflex field lies in the reflex type if and only if `σ⁻¹ ∘ φ₀ ∈ Φ`.
 * `NumberField.CMType.reflexType_galoisMap`: replacing `φ₀` by `τ ∘ φ₀` composes the reflex type
   with `τ`.
-* `NumberField.CMType.mem_reflexType_compl_iff`: the reflex type of the complementary CM type is
-  the complement of the reflex type.
+* `NumberField.CMType.mem_reflexType_compl_iff`: the reflex type of the complementary CM type is the
+  complement of the reflex type.
 -/
 
 open NumberField ComplexEmbedding InfinitePlace IntermediateField
@@ -90,8 +90,8 @@ lemma compl_ne : Φ.compl ≠ Φ := fun h ↦ by
   exact not_iff_self h'
 
 variable (K) in
-/-- **A totally complex field of degree `2g` has `2 ^ g` CM types**: one choice of an embedding
-for each complex place. -/
+/-- **A totally complex field of degree `2g` has `2 ^ g` CM types**: one choice of an embedding for
+each complex place. -/
 lemma card_cmType [IsTotallyComplex K] : Nat.card (CMType K) = 2 ^ (Module.finrank ℚ K / 2) := by
   classical
   have hne (φ : K →+* ℂ) : conjugate φ ≠ φ := fun h ↦
@@ -265,8 +265,8 @@ the stabilizer of `Φ` (`fixingSubgroup_reflexField`).
 
 Replacing `φ₀` by `τ ∘ φ₀` composes `Φ*` with `τ` (`reflexType_galoisMap`), and every complex
 embedding of `K` is of this form (`ComplexEmbedding.exists_galoisMap_eq`), so the reflex type is
-well defined up to the action of `Gal(ℚ̄/ℚ)`, by which the LMFDB groups CM types into Galois
-orbits. -/
+well defined up to the action of `Gal(ℚ̄/ℚ)`, by which the LMFDB groups CM types into Galois orbits.
+-/
 noncomputable def reflexType : CMType Φ.reflexField :=
   ⟨(galoisMap ·⁻¹ (algebraMap Φ.reflexField ℂ)) '' {ρ | galoisMap ρ φ₀ ∈ Φ.1}, fun ψ ↦ by
     rcases exists_galoisMap_eq (algebraMap Φ.reflexField ℂ) ψ with ⟨σ, rfl⟩

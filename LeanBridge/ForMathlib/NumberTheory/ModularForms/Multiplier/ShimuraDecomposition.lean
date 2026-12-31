@@ -13,34 +13,33 @@ forms of weight `k/2` and character `χ` to modular forms of weight `k - 1` and 
 `S₀'(N, χ)` its orthogonal complement in `S_{k/2}(N, χ)` for the Petersson product. Then
 `S₀'(N, χ) = ⊕_F S_{k/2}(N, χ, F)` (LMFDB `mf.half_integral_weight.shimura_decomposition`), where
 `F` runs over the newforms of weight `k - 1`, level dividing `N/2` and character `χ²`, and
-`S_{k/2}(N, χ, F)` is the subspace of the `g ∈ S₀'(N, χ)` with `T_{p²} g = a_p(F) g` for every
-prime `p ∤ N`; `T_{p²}` is Shimura's Hecke operator, given on `q`-expansions by
+`S_{k/2}(N, χ, F)` is the subspace of the `g ∈ S₀'(N, χ)` with `T_{p²} g = a_p(F) g` for every prime
+`p ∤ N`; `T_{p²}` is Shimura's Hecke operator, given on `q`-expansions by
 `a(n) ↦ a(p²n) + χ(p) ((-1)^λ n / p) p^{λ-1} a(n) + χ(p²) p^{k-2} a(n/p²)`, `λ = (k - 1)/2`.
 
 The decomposition is stated here, not proved: beyond Shimura's lifting theorem
 (`ModularForm.shimuraCorrespondence`, for `k ≥ 3`) and his Hecke operators `T(p²)` on
 `S_{k/2}(N, χ)` (`ModularForm.halfIntegralHeckeOperator`; the `S_{k/2}(N, χ, F)` are their joint
 eigenspaces in `S₀'(N, χ)` by `ModularForm.mem_shimuraEigenspace_iff`), it needs his results on
-their eigenforms. The knowl defines
-`S₀'(N, χ)` as the orthogonal complement of `S₀(N, χ)` in `S_{3/2}(N, χ)`; it is the complement in
-`S_{k/2}(N, χ)`, of which the `S_{k/2}(N, χ, F)` are subspaces. The knowl does not say which theta
-series span `S₀(N, χ)`; they are Shimura's unary theta series. The orthogonality is that of the
-Petersson product `∫ g h̄ y^{k/2} dμ` over a fundamental domain of `Γ₀(N)`, whose integral
-converges for cusp forms; as that is not proved here, the integrability is part of the definition
-of `S₀'(N, χ)`.
+their eigenforms. The knowl defines `S₀'(N, χ)` as the orthogonal complement of `S₀(N, χ)` in
+`S_{3/2}(N, χ)`; it is the complement in `S_{k/2}(N, χ)`, of which the `S_{k/2}(N, χ, F)` are
+subspaces. The knowl does not say which theta series span `S₀(N, χ)`; they are Shimura's unary theta
+series. The orthogonality is that of the Petersson product `∫ g h̄ y^{k/2} dμ` over a fundamental
+domain of `Γ₀(N)`, whose integral converges for cusp forms; as that is not proved here, the
+integrability is part of the definition of `S₀'(N, χ)`.
 
 ## Main definitions
 
 * `ModularForm.unaryThetaSeries`: the theta series `∑ ψ(n) n q^{tn²}`.
-* `ModularForm.shimuraThetaSpace` (LMFDB `mf.half_integral_weight.shimura_decomposition`): the
-  space `S₀(N, χ)`.
+* `ModularForm.shimuraThetaSpace` (LMFDB `mf.half_integral_weight.shimura_decomposition`): the space
+  `S₀(N, χ)`.
 * `ModularForm.halfIntegralPetersson`: the Petersson product of weight `k/2` on `Γ₀(N)`.
 * `ModularForm.HalfIntegralPeterssonOrthogonal`: orthogonality for the Petersson product.
-* `ModularForm.shimuraComplement` (LMFDB `mf.half_integral_weight.shimura_decomposition`): the
-  space `S₀'(N, χ)`.
+* `ModularForm.shimuraComplement` (LMFDB `mf.half_integral_weight.shimura_decomposition`): the space
+  `S₀'(N, χ)`.
 * `ModularForm.halfIntegralHeckeCoeff`: Shimura's Hecke operator `T_{p²}` on `q`-expansions.
-* `ModularForm.shimuraEigenspace` (LMFDB `mf.half_integral_weight.shimura_decomposition`): the
-  space `S_{k/2}(N, χ, F)`.
+* `ModularForm.shimuraEigenspace` (LMFDB `mf.half_integral_weight.shimura_decomposition`): the space
+  `S_{k/2}(N, χ, F)`.
 * `ModularForm.ShimuraIndex`: the newforms `F` of the decomposition.
 * `ModularForm.ShimuraDecomposition` (LMFDB `mf.half_integral_weight.shimura_decomposition`): the
   decomposition `S₀'(N, χ) = ⊕_F S_{k/2}(N, χ, F)`, as a statement.
@@ -216,8 +215,8 @@ noncomputable def shimuraEigenspace : Submodule ℂ (ℍ → ℂ) where
     rw [halfIntegralHeckeCoeff_smul, hap p hp hpN, smul_comm]
 
 variable (N) in
-/-- The newforms `F` of the Shimura decomposition of `S₀'(N, χ)`: the newforms of weight `k - 1`,
-of a level `M` dividing `N/2` (`2M ∣ N`), and of character `χ²`, that is, whose nebentypus `χ_F`
+/-- The newforms `F` of the Shimura decomposition of `S₀'(N, χ)`: the newforms of weight `k - 1`, of
+a level `M` dividing `N/2` (`2M ∣ N`), and of character `χ²`, that is, whose nebentypus `χ_F`
 satisfies `χ_F(d) = χ(d)²` for every `d` prime to `N`. -/
 def ShimuraIndex : Type :=
   Σ M : ℕ+, {F : Newform M (k - 1) // 2 * (M : ℕ) ∣ N ∧
@@ -225,8 +224,8 @@ def ShimuraIndex : Type :=
 
 /-- **The Shimura decomposition** (LMFDB `mf.half_integral_weight.shimura_decomposition`), as a
 statement: `S₀'(N, χ) = ⊕_F S_{k/2}(N, χ, F)`, where `F` runs over the newforms of weight `k - 1`,
-level dividing `N/2` and character `χ²`. It holds for odd `k ≥ 3` and `4 ∣ N`, by Shimura's
-results on the Hecke eigenforms of `S_{k/2}(N, χ)`, and is not proved here. -/
+level dividing `N/2` and character `χ²`. It holds for odd `k ≥ 3` and `4 ∣ N`, by Shimura's results
+on the Hecke eigenforms of `S_{k/2}(N, χ)`, and is not proved here. -/
 structure ShimuraDecomposition : Prop where
   iSupIndep : iSupIndep fun F : ShimuraIndex N χ k ↦ shimuraEigenspace χ k F.2.1
   iSup_eq : ⨆ F : ShimuraIndex N χ k, shimuraEigenspace χ k F.2.1 = shimuraComplement χ k

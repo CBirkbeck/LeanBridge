@@ -6,8 +6,8 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.PeterssonOrtho
 
 The LMFDB describes the Eisenstein subspace `E_k(N, χ)` of the space `M_k(N, χ)` of modular forms of
 weight `k`, level `N` and character `χ` in two ways: as the span of the Eisenstein series (LMFDB
-`cmf.subspaces`, LeanBridge's `ModularForm.eisensteinSpan`), and as the orthogonal complement of
-the cusp forms under the Petersson scalar product (LMFDB `cmf.eisenstein_form`, LeanBridge's
+`cmf.subspaces`, LeanBridge's `ModularForm.eisensteinSpan`), and as the orthogonal complement of the
+cusp forms under the Petersson scalar product (LMFDB `cmf.eisenstein_form`, LeanBridge's
 `ModularForm.eisensteinFormCharSpace`). This file proves that in weight `k ≥ 3` the two are equal,
 at every level `N` and for every character `χ`; `Eisenstein/HeckeOrthogonal.lean` proves it in every
 weight `k ≥ 1` with the Hecke operators.
@@ -48,8 +48,8 @@ Petersson complement: the statements of LMFDB `cmf.subspaces`, `cmf.eisenstein_n
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Sections 4.5 and 5.4.
+* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Sections 4.5
+  and 5.4.
 -/
 
 open CongruenceSubgroup TauCeti EisensteinSeries

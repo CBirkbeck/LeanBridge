@@ -13,10 +13,10 @@ The finite groups `GL₂(ℤ/nℤ)`, `n ≥ 1`, ordered by divisibility with the
 the discrete topologies, is a profinite group. It is isomorphic, as a topological group, to the
 group of invertible `2 × 2` matrices over the topological ring `ℤ̂` of profinite integers, Tau
 Ceti's `TauCeti.zHat` (in its additive form, a ring), itself the inverse limit of the finite rings
-`ℤ/nℤ` (`TauCeti.zHat.existsUnique_forall_toZMod_eq`). The isomorphism reduces a matrix modulo
-every `n`. It is injective because a profinite integer is determined by its reductions, and
-surjective because a compatible family of matrices has compatible entries, and so do the inverse
-matrices; it is continuous, and `GL₂(ℤ̂)` is compact, so it is a homeomorphism.
+`ℤ/nℤ` (`TauCeti.zHat.existsUnique_forall_toZMod_eq`). The isomorphism reduces a matrix modulo every
+`n`. It is injective because a profinite integer is determined by its reductions, and surjective
+because a compatible family of matrices has compatible entries, and so do the inverse matrices; it
+is continuous, and `GL₂(ℤ̂)` is compact, so it is a homeomorphism.
 
 ## Main definitions
 
@@ -136,8 +136,8 @@ lemma gl2ZHatToLimit_bijective : Function.Bijective (gl2ZHatToLimit.{u}) :=
   ⟨gl2ZHatToLimit_injective, gl2ZHatToLimit_surjective⟩
 
 /-- **The isomorphism of topological groups `GL₂(ℤ̂) ≃ lim_n GL₂(ℤ/nℤ)`** (LMFDB `gl2.profinite`):
-reduction modulo every `n`, a continuous bijection from the compact group `GL₂(ℤ̂)` to the
-Hausdorff inverse limit, hence a homeomorphism. -/
+reduction modulo every `n`, a continuous bijection from the compact group `GL₂(ℤ̂)` to the Hausdorff
+inverse limit, hence a homeomorphism. -/
 noncomputable def gl2ZHatContinuousMulEquiv : GL (Fin 2) (Additive zHat.{u}) ≃ₜ* gl2ZModLimit :=
   letI e : GL (Fin 2) (Additive zHat.{u}) ≃* gl2ZModLimit :=
     MulEquiv.ofBijective _ gl2ZHatToLimit_bijective

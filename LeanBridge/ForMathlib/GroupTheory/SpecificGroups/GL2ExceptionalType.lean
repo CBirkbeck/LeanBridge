@@ -8,14 +8,14 @@ A subgroup `H` of `GL₂(𝔽_p)` is exceptional (LMFDB `gl2.exceptional`) if it
 `SL₂(𝔽_p)` and lies neither in a Borel subgroup nor in the normalizer of a Cartan subgroup. By
 Dickson's classification (`Matrix.GeneralLinearGroup.exists_holds`), some conjugate of `H` contains
 `SL₂(𝔽_p)`, lies in the Borel group `B` of upper triangular matrices, in `Cs ≤ Ns`, `Cn ≤ Nn`, `Ns`
-or `Nn`, or has projective image `A₄`, `S₄` or `A₅`. Conjugating back, `H` would contain
-`SL₂(𝔽_p)`, which is normal, or lie in a conjugate of `B`, a Borel subgroup, or in a conjugate of
-`Ns` or `Nn`, which are normalizers of Cartan subgroups in the LMFDB's sense, conjugates of these
-being again such normalizers (`Matrix.GeneralLinearGroup.IsCartanNormalizer.map_conj`). So an
-exceptional subgroup has projective image `A₄`, `S₄` or `A₅`, the projective images of conjugate
-subgroups being isomorphic; the three types are distinct, of orders `12`, `24` and `60`. For the
-same reason Sutherland's label of an exceptional subgroup has class `A4`, `S4` or `A5`, the type of
-its projective image.
+or `Nn`, or has projective image `A₄`, `S₄` or `A₅`. Conjugating back, `H` would contain `SL₂(𝔽_p)`,
+which is normal, or lie in a conjugate of `B`, a Borel subgroup, or in a conjugate of `Ns` or `Nn`,
+which are normalizers of Cartan subgroups in the LMFDB's sense, conjugates of these being again such
+normalizers (`Matrix.GeneralLinearGroup.IsCartanNormalizer.map_conj`). So an exceptional subgroup
+has projective image `A₄`, `S₄` or `A₅`, the projective images of conjugate subgroups being
+isomorphic; the three types are distinct, of orders `12`, `24` and `60`. For the same reason
+Sutherland's label of an exceptional subgroup has class `A4`, `S4` or `A5`, the type of its
+projective image.
 
 ## Main definitions
 
@@ -29,15 +29,15 @@ its projective image.
 * `Matrix.GeneralLinearGroup.isCartanNormalizer_labelNs`,
   `Matrix.GeneralLinearGroup.isCartanNormalizer_labelNn`: `Ns` and `Nn` are normalizers of Cartan
   subgroups in the LMFDB's sense.
-* `Matrix.GeneralLinearGroup.HasExceptionalType.of_mem_subgroupConjClass`: the exceptional type is
-  a conjugacy invariant.
+* `Matrix.GeneralLinearGroup.HasExceptionalType.of_mem_subgroupConjClass`: the exceptional type is a
+  conjugacy invariant.
 * `Matrix.GeneralLinearGroup.HasExceptionalType.eq`: a subgroup has at most one exceptional type.
 * `Matrix.GeneralLinearGroup.IsExceptionalSubgroup.not_holds` (LMFDB `gl2.exceptional`): an
   exceptional subgroup satisfies none of Sutherland's conditions for the classes `G`, `B`, `Cs`,
   `Cn`, `Ns`, `Nn`.
 * `Matrix.GeneralLinearGroup.IsExceptionalSubgroup.exists_hasExceptionalType` (LMFDB
-  `gl2.exceptional`): the projective image of an exceptional subgroup is isomorphic to `A₄`, `S₄`
-  or `A₅`.
+  `gl2.exceptional`): the projective image of an exceptional subgroup is isomorphic to `A₄`, `S₄` or
+  `A₅`.
 * `Matrix.GeneralLinearGroup.IsExceptionalSubgroup.exists_cls_eq` (LMFDB `gl2.exceptional`):
   Sutherland's label of an exceptional subgroup has class `A4`, `S4` or `A5`, the type of its
   projective image.

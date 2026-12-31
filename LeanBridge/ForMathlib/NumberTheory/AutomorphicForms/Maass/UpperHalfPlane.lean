@@ -22,8 +22,8 @@ half-plane `ℍ` that is invariant under `Γ`, square-integrable on `Γ \ ℍ`, 
 * `UpperHalfPlane.IsMaassFormOfLevel` (LMFDB `mf.maass.mwf.level`).
 * `UpperHalfPlane.maassReflection`, `UpperHalfPlane.IsEvenMaassForm`,
   `UpperHalfPlane.IsOddMaassForm` (LMFDB `mf.maass.mwf.symmetry`).
-* `UpperHalfPlane.IsExceptionalMaassEigenvalue`, `UpperHalfPlane.SelbergEigenvalueConjecture`
-  (LMFDB `mf.maass.exceptional_eigenvalue`).
+* `UpperHalfPlane.IsExceptionalMaassEigenvalue`, `UpperHalfPlane.SelbergEigenvalueConjecture` (LMFDB
+  `mf.maass.exceptional_eigenvalue`).
 
 ## Main results
 
@@ -50,9 +50,9 @@ variable (f z) in
 function `f` on the upper half-plane at `z = x + iy`: the Laplace–Beltrami operator of the metric
 `(dx² + dy²) / y²` (`UpperHalfPlane.hyperbolicLaplacian_eq_laplaceBeltrami`, for `C²` functions),
 with the sign making it negative semi-definite, as in the LMFDB's equation `(Δ + λ) f = 0` with
-`λ ≥ 0`. The knowl `mf.maass.mwf.laplacian` writes `Δ` with a minus sign, which is incompatible
-with that equation; this is its negative. The function is given on `ℂ`; only its values near `z`
-matter. -/
+`λ ≥ 0`. The knowl `mf.maass.mwf.laplacian` writes `Δ` with a minus sign, which is incompatible with
+that equation; this is its negative. The function is given on `ℂ`; only its values near `z` matter.
+-/
 noncomputable def hyperbolicLaplacian : ℂ :=
   (z.im ^ 2 : ℝ) * (fderiv ℝ (fun w ↦ fderiv ℝ f w 1) z 1 +
     fderiv ℝ (fun w ↦ fderiv ℝ f w Complex.I) z Complex.I)
@@ -68,9 +68,9 @@ lemma hyperbolicLaplacian_conj :
 variable (Γ f) in
 /-- A function `f` on the upper half-plane, given on `ℂ`, is a **Maass form** of weight `0` (LMFDB
 `mf.maass.mwf.weight0`) on a subgroup `Γ` of `GL(2, ℝ)` with **eigenvalue** `λ` (LMFDB
-`mf.maass.mwf.eigenvalue`) if it is smooth on `ℍ`, square-integrable on `Γ \ ℍ`, invariant under
-`Γ` (acting through Mathlib's action of `GL(2, ℝ)` on `ℍ`, by `z ↦ σ(γ)((az + b)/(cz + d))` with
-`σ` complex conjugation when `det γ < 0`), and an eigenfunction `(Δ + λ) f = 0` of the hyperbolic
+`mf.maass.mwf.eigenvalue`) if it is smooth on `ℍ`, square-integrable on `Γ \ ℍ`, invariant under `Γ`
+(acting through Mathlib's action of `GL(2, ℝ)` on `ℍ`, by `z ↦ σ(γ)((az + b)/(cz + d))` with `σ`
+complex conjugation when `det γ < 0`), and an eigenfunction `(Δ + λ) f = 0` of the hyperbolic
 Laplacian.
 
 Square-integrability on `Γ \ ℍ` is the integrability of `|f|²` on a fundamental domain of the image
@@ -102,8 +102,8 @@ noncomputable def maassEigenvalue : ℂ :=
 variable (Γ f R) in
 /-- A Maass form `f` on `Γ` has **spectral parameter** `R` (LMFDB `mf.maass.mwf.spectralparameter`)
 if its eigenvalue is `λ = 1/4 + R²`. The spectral parameter of a nonzero Maass form is unique up to
-sign (`HasMaassSpectralParameter.eq_or_eq_neg`); the LMFDB lists the one with nonnegative real
-part (nonnegative imaginary part when it is purely imaginary). -/
+sign (`HasMaassSpectralParameter.eq_or_eq_neg`); the LMFDB lists the one with nonnegative real part
+(nonnegative imaginary part when it is purely imaginary). -/
 def HasMaassSpectralParameter : Prop :=
   IsMaassForm Γ f (maassEigenvalue R)
 
@@ -124,8 +124,8 @@ Maass form on the principal congruence subgroup `Γ(N)`, that is, invariant unde
 def IsMaassFormOfLevel (N : ℕ) (eigenvalue : ℂ) : Prop :=
   IsMaassForm ((Gamma N).map (SpecialLinearGroup.mapGL ℝ)) f eigenvalue
 
-/-- The **reflection** `diag(-1, 1)` (LMFDB `mf.maass.mwf.symmetry`) in `GL(2, ℝ)`, acting on `ℍ`
-by `z ↦ -z̄` (`coe_maassReflection_smul`). -/
+/-- The **reflection** `diag(-1, 1)` (LMFDB `mf.maass.mwf.symmetry`) in `GL(2, ℝ)`, acting on `ℍ` by
+`z ↦ -z̄` (`coe_maassReflection_smul`). -/
 noncomputable def maassReflection : GL (Fin 2) ℝ :=
   GeneralLinearGroup.mkOfDetNeZero !![-1, 0; 0, 1] (by simp)
 

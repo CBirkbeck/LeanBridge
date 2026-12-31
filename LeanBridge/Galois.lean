@@ -3,14 +3,13 @@ import LeanBridge.IdealArithmetic.Galois.Examples.DegSixA4C2
 /-!
 # Galois-group certificates
 
-This module exposes the Galois-group certification library
-(`LeanBridge.IdealArithmetic.Galois`, which comes from the `CertifyingInvariantsNF` project),
-linking LMFDB Galois-group data (`nTk` labels) to formal Lean proofs.
+This module exposes the Galois-group certification library (`LeanBridge.IdealArithmetic.Galois`,
+which comes from the `CertifyingInvariantsNF` project), linking LMFDB Galois-group data (`nTk`
+labels) to formal Lean proofs.
 
-The showcase result, re-exported below: the degree-6 number field
-`ℚ[x]/(x⁶ − 5x⁴ − 50x² + 125)` has Galois group `A₄ × C₂` — the transitive
-group `6T6`, of order `24`. The underlying library also provides reusable
-machinery (Dedekind/Frobenius cycle-type certificates, the discriminant square
+The showcase result, re-exported below: the degree-6 number field `ℚ[x]/(x⁶ − 5x⁴ − 50x² + 125)` has
+Galois group `A₄ × C₂` — the transitive group `6T6`, of order `24`. The underlying library also
+provides reusable machinery (Dedekind/Frobenius cycle-type certificates, the discriminant square
 test, cubic Galois-group determination) not re-exported here.
 -/
 
@@ -18,8 +17,8 @@ namespace LeanBridge.Galois
 
 open Polynomial IdealArithmetic.Galois.DegSix
 
-/-- **`6T6`.** The Galois group of `x⁶ − 5x⁴ − 50x² + 125` over `ℚ` is isomorphic
-to `A₄ × C₂`. Bridged from `IdealArithmetic.Galois.DegSix`. -/
+/-- **`6T6`.** The Galois group of `x⁶ − 5x⁴ − 50x² + 125` over `ℚ` is isomorphic to `A₄ × C₂`.
+Bridged from `IdealArithmetic.Galois.DegSix`. -/
 theorem galoisGroup_degSix_isA4timesC2 :
     Nonempty ((f.map (Int.castRingHom ℚ)).Gal ≃*
       alternatingGroup (Fin 4) × Multiplicative (ZMod 2)) :=

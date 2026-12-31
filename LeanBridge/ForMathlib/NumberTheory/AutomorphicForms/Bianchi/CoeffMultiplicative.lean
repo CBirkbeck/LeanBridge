@@ -44,9 +44,9 @@ variable {K : Type*} [Field K] [NumberField K] {k : ℕ} {𝔑 𝔞 𝔟 : Ideal
 
 open scoped Classical in
 variable (k 𝔑) in
-/-- The weight of the Hecke relation at a prime `𝔭`: `w(𝔭) = N(𝔭)^{k/2}` for `𝔭 ∤ 𝔑`, and
-`w(𝔭) = 0` for `𝔭 ∣ 𝔑`, the coefficient of `X²` in the local factor `1 - a_𝔭 X + w(𝔭) X²` of the
-L-function of a newform. -/
+/-- The weight of the Hecke relation at a prime `𝔭`: `w(𝔭) = N(𝔭)^{k/2}` for `𝔭 ∤ 𝔑`, and `w(𝔭) = 0`
+for `𝔭 ∣ 𝔑`, the coefficient of `X²` in the local factor `1 - a_𝔭 X + w(𝔭) X²` of the L-function of
+a newform. -/
 noncomputable def heckeWeight (𝔭 : Ideal (𝓞 K)) : ℂ :=
   if 𝔑 ≤ 𝔭 then 0 else (Ideal.absNorm 𝔭 : ℂ) ^ (k / 2)
 

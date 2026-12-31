@@ -8,9 +8,9 @@ A passport of degree `n` (`TauCeti.PassportSpec`) is a transitive subgroup of `P
 conjugacy together with three partitions of `n`. An isomorphism class of algebraic Belyi pairs over
 `ℂ` has the passport when one, equivalently every, of its permutation triples has it: its monodromy
 group is conjugate to the subgroup, and the cycle types of its three permutations are the
-partitions. This file shows that the number of isomorphism classes of algebraic Belyi pairs over
-`ℂ` with a given passport is the number of isomorphism classes of connected permutation triples
-with the passport (Tau Ceti's `TauCeti.PassportSpec.passportSize`), the passport size of the LMFDB
+partitions. This file shows that the number of isomorphism classes of algebraic Belyi pairs over `ℂ`
+with a given passport is the number of isomorphism classes of connected permutation triples with the
+passport (Tau Ceti's `TauCeti.PassportSpec.passportSize`), the passport size of the LMFDB
 (`belyi.pass_size`).
 
 ## Main definitions

@@ -39,8 +39,8 @@ lemma isLeast_orderOf : IsLeast {n | 0 < n ∧ χ ^ n = 1} (orderOf χ) :=
 
 variable [IsDomain R]
 
-/-- **The image of a character on units is the group of `n`-th roots of unity**, `n` being the
-order of the character. -/
+/-- **The image of a character on units is the group of `n`-th roots of unity**, `n` being the order
+of the character. -/
 lemma range_toUnitHom_eq_rootsOfUnity : χ.toUnitHom.range = rootsOfUnity (orderOf χ) R := by
   have : NeZero (orderOf χ) := ⟨χ.orderOf_pos.ne'⟩
   rcases χ.exists_isPrimitiveRoot_apply with ⟨u, hu⟩

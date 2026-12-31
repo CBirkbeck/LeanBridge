@@ -21,8 +21,8 @@ trace bound, which is `0` if no `m` works, is positive (`HeckeRing.GL2.Newform.t
 * `HeckeRing.GL2.Newform.coeffTrace`: the trace `Tr_{ℚ(f)/ℚ}(aₙ)` of a coefficient of a newform.
 * `HeckeRing.GL2.Newform.TracesDistinguishNewforms`: the traces of the first `m` coefficients
   distinguish the Galois orbits of a space of newforms (LMFDB `cmf.trace_bound`).
-* `HeckeRing.GL2.Newform.traceBound`: the trace bound of a space of newforms
-  (LMFDB `cmf.trace_bound`).
+* `HeckeRing.GL2.Newform.traceBound`: the trace bound of a space of newforms (LMFDB
+  `cmf.trace_bound`).
 
 ## Main results
 
@@ -40,8 +40,8 @@ namespace HeckeRing.GL2.Newform
 variable {N : ℕ} [NeZero N] {k : ℤ} {f g : Newform N k} {χ : (ZMod N)ˣ →* ℂˣ} {m : ℕ} (n : ℕ)
 
 variable (f) in
-/-- The trace `Tr_{ℚ(f)/ℚ}(aₙ)` of the `n`-th coefficient `aₙ` of a newform `f` from its
-coefficient field `ℚ(f)` down to `ℚ`. -/
+/-- The trace `Tr_{ℚ(f)/ℚ}(aₙ)` of the `n`-th coefficient `aₙ` of a newform `f` from its coefficient
+field `ℚ(f)` down to `ℚ`. -/
 noncomputable def coeffTrace : ℚ :=
   Algebra.trace ℚ (CoefficientField f) (f.orbitQExpansion.coeff n)
 

@@ -20,8 +20,8 @@ if its primary components are, so a non-cyclic isogeny class is non-cyclic at so
 
 ## Main results
 
-* `CommGroup.isCyclic_of_forall_isCyclic_primaryComponent`: a finite commutative group whose
-  primary components are cyclic is cyclic.
+* `CommGroup.isCyclic_of_forall_isCyclic_primaryComponent`: a finite commutative group whose primary
+  components are cyclic is cyclic.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.exists_isNonCyclicAt`: an isogeny class with finite
   groups of points that is not cyclic is non-cyclic at some prime.
 -/

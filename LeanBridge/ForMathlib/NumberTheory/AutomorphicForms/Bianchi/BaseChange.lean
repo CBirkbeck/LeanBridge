@@ -6,12 +6,12 @@ import TauCeti.NumberTheory.ModularForms.Newforms.Newform
 
 For a classical newform `f` of level `N` and an imaginary quadratic field `K`, the **base change**
 `F` of `f` to `K` (LMFDB `mf.bianchi.base_change`) is the Bianchi form whose Hecke eigenvalues are
-determined from those of `f`: for every prime `p ∤ N` with `a_p` the eigenvalue of `T_p` on `f`,
-and every prime `𝔭 ∣ p` of `K`, `a_𝔭 = a_p` if `p` splits or ramifies in `K`, and
+determined from those of `f`: for every prime `p ∤ N` with `a_p` the eigenvalue of `T_p` on `f`, and
+every prime `𝔭 ∣ p` of `K`, `a_𝔭 = a_p` if `p` splits or ramifies in `K`, and
 `a_𝔭 = a_p² - 2p^{k-1}` if `p` is inert, `p𝒪_K = 𝔭`, where `k` is the weight of `f`: with
-`a_p = α + β` and `αβ = p^{k-1}`, `a_𝔭 = α² + β²`. It is cuspidal, a Bianchi newform, unless `f`
-has CM by `K`; that the base change exists is a theorem (Langlands), not proved here, and base
-change is formalised as a relation between a Bianchi newform and a classical newform.
+`a_p = α + β` and `αβ = p^{k-1}`, `a_𝔭 = α² + β²`. It is cuspidal, a Bianchi newform, unless `f` has
+CM by `K`; that the base change exists is a theorem (Langlands), not proved here, and base change is
+formalised as a relation between a Bianchi newform and a classical newform.
 
 The classical newforms are Tau Ceti's `HeckeRing.GL2.Newform`, of level `Γ₁(N)` with a nebentypus
 `χ`, and `a_p` is the coefficient of `qᵖ`, the eigenvalue of `T_p` for a newform. The knowl's

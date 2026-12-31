@@ -10,17 +10,17 @@ import Mathlib.NumberTheory.ModularForms.EisensteinSeries.MDifferentiable
 # Well-definedness and convergence of Poincaré series
 
 The `n`-th Poincaré series of weight `k` and multiplier `v` on `G ≤ SL(2, ℤ)` at the cusp
-`s = γ_s ∞` of width `w` (LMFDB `specialfunction.poincare`) is the sum over the right cosets
-`G_s g` of the cusp stabiliser `G_s` of the terms `conj(v(g)) e^{2πi (n/w) γ_s⁻¹ g z}
-j(γ_s⁻¹ g, z)^{-k}` (`ModularForm.poincareSeries`, with chosen representatives). This file proves
-that the terms are constant on these cosets, so that the series does not depend on the
-representatives, and that for `k ≥ 3` and `n ≥ 0` it converges absolutely and locally uniformly,
-by comparison with the Eisenstein series (the bottom rows of the `γ_s⁻¹ g` over the cosets are
-distinct), so that it is holomorphic on `ℍ`.
+`s = γ_s ∞` of width `w` (LMFDB `specialfunction.poincare`) is the sum over the right cosets `G_s g`
+of the cusp stabiliser `G_s` of the terms `conj(v(g)) e^{2πi (n/w) γ_s⁻¹ g z} j(γ_s⁻¹ g, z)^{-k}`
+(`ModularForm.poincareSeries`, with chosen representatives). This file proves that the terms are
+constant on these cosets, so that the series does not depend on the representatives, and that for
+`k ≥ 3` and `n ≥ 0` it converges absolutely and locally uniformly, by comparison with the Eisenstein
+series (the bottom rows of the `γ_s⁻¹ g` over the cosets are distinct), so that it is holomorphic on
+`ℍ`.
 
 The terms are constant on the cosets when `w` divides the translation of every `γ_s⁻¹ h γ_s = ±T^b`
-with `h ∈ G_s`, that is when `w` is a multiple of the width, and `v(h) = (±1)^k` for these `h`.
-The latter is the LMFDB's conditions `v(-I) = (-1)^k` and "`v` is trivial on `G_s`" read on the
+with `h ∈ G_s`, that is when `w` is a multiple of the width, and `v(h) = (±1)^k` for these `h`. The
+latter is the LMFDB's conditions `v(-I) = (-1)^k` and "`v` is trivial on `G_s`" read on the
 translations `T^b`: taken literally on all of `G_s`, the second fails at `-I` for odd `k`, and at an
 irregular cusp of odd weight it would make the terms depend on the representatives up to sign.
 
@@ -35,15 +35,15 @@ cusp forms are not proved here.
 ## Main results
 
 * `ModularForm.mem_cuspStabilizer_iff`: `h ∈ G_s` exactly when `γ_s⁻¹ h γ_s` fixes `∞`.
-* `ModularForm.poincareTerm_mul_of_mem_cuspStabilizer`,
-  `ModularForm.poincareTerm_eq_of_rightRel`: the terms are constant on the cosets `G_s g`.
+* `ModularForm.poincareTerm_mul_of_mem_cuspStabilizer`, `ModularForm.poincareTerm_eq_of_rightRel`:
+  the terms are constant on the cosets `G_s g`.
 * `ModularForm.poincareSeries_eq_tsum_of_section`: the Poincaré series can be computed with any
   choice of coset representatives.
 * `ModularForm.summable_norm_poincareTerm`, `ModularForm.summable_poincareTerm`: for `k ≥ 3` and
   `n ≥ 0` the series converges absolutely.
 * `ModularForm.tendstoLocallyUniformly_poincareSeries`,
-  `ModularForm.mdifferentiable_poincareSeries`: for `k ≥ 3` and `n ≥ 0` the series converges
-  locally uniformly, and is holomorphic on `ℍ`.
+  `ModularForm.mdifferentiable_poincareSeries`: for `k ≥ 3` and `n ≥ 0` the series converges locally
+  uniformly, and is holomorphic on `ℍ`.
 * `ModularForm.cuspStabilizer_mul_T_zpow`, `ModularForm.poincareTerm_mul_T_zpow`,
   `ModularForm.poincareTerm_mul_T_zpow_of_dvd`, `ModularForm.cuspStabilizer_neg`,
   `ModularForm.poincareTerm_neg`: the dependence on the choice of `γ_s`.
@@ -58,8 +58,8 @@ namespace ModularForm
 variable {G : Subgroup SL(2, ℤ)} (γ : SL(2, ℤ)) (v : G →* Circle) (k n : ℤ) (w : ℕ) (z : ℍ)
     (m : ℤ) {h : G} (g : G)
 
-/-- **The stabiliser of the cusp `γ_s ∞`**: `h ∈ G_s` exactly when `γ_s⁻¹ h γ_s` fixes `∞`, that
-is when its lower left entry vanishes. -/
+/-- **The stabiliser of the cusp `γ_s ∞`**: `h ∈ G_s` exactly when `γ_s⁻¹ h γ_s` fixes `∞`, that is
+when its lower left entry vanishes. -/
 lemma mem_cuspStabilizer_iff : h ∈ cuspStabilizer G γ ↔ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 1 0 = 0 := by
   have hM (M : SL(2, ℤ)) : (mapGL ℝ M : Matrix (Fin 2) (Fin 2) ℝ) 1 0 = (M 1 0 : ℝ) :=
     rfl
@@ -97,9 +97,9 @@ lemma norm_poincareTerm_le (hn : 0 ≤ n) : ‖poincareTerm γ v k n w z g‖ �
     (Nat.cast_nonneg w))) (UpperHalfPlane.im_pos _).le
 
 variable {k n} in
-/-- **Poincaré series of weight `k ≥ 3` and index `n ≥ 0` converge absolutely**, by comparison
-with the Eisenstein series of weight `k`, the bottom rows of the `γ_s⁻¹ g` over the cosets `G_s g`
-being distinct. -/
+/-- **Poincaré series of weight `k ≥ 3` and index `n ≥ 0` converge absolutely**, by comparison with
+the Eisenstein series of weight `k`, the bottom rows of the `γ_s⁻¹ g` over the cosets `G_s g` being
+distinct. -/
 lemma summable_norm_poincareTerm (hk : 3 ≤ k) (hn : 0 ≤ n) :
     Summable fun q : Quotient (QuotientGroup.rightRel (cuspStabilizer G γ)) ↦
       ‖poincareTerm γ v k n w z q.out‖ :=
@@ -119,8 +119,8 @@ lemma poincareTerm_eq_denom : poincareTerm γ v k n w z g = conj (v g : ℂ) *
     denom (γ⁻¹ * (g : SL(2, ℤ)) : SL(2, ℤ)) z ^ (-k) := by
   rw [poincareTerm, map_mul, map_mul]
 
-/-- **The terms are invariant under the cusp stabiliser**: for `h ∈ G_s` with
-`γ_s⁻¹ h γ_s = ±T^b`, if `w ∣ b` and `v(h) = (±1)^k`, then the terms at `h g` and `g` agree. -/
+/-- **The terms are invariant under the cusp stabiliser**: for `h ∈ G_s` with `γ_s⁻¹ h γ_s = ±T^b`,
+if `w ∣ b` and `v(h) = (±1)^k`, then the terms at `h g` and `g` agree. -/
 lemma poincareTerm_mul_of_mem_cuspStabilizer (hh : h ∈ cuspStabilizer G γ)
     (hw : (w : ℤ) ∣ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 0 1)
     (hv : (v h : ℂ) = ((γ⁻¹ * (h : SL(2, ℤ)) * γ) 1 1 : ℂ) ^ k) :
@@ -185,8 +185,8 @@ lemma poincareSeries_eq_tsum_of_section
   tsum_congr fun q ↦ poincareTerm_eq_of_rightRel γ v k n w z hw hv
     (Quotient.exact ((hσ q).trans (Quotient.out_eq q).symm))
 
-/-- **The cusp stabiliser does not depend on the choice of `γ_s`**: `γ_s T^m` also maps `∞` to
-`s`, and has the same stabiliser `G_s`. -/
+/-- **The cusp stabiliser does not depend on the choice of `γ_s`**: `γ_s T^m` also maps `∞` to `s`,
+and has the same stabiliser `G_s`. -/
 lemma cuspStabilizer_mul_T_zpow : cuspStabilizer G (γ * T ^ m) = cuspStabilizer G γ := by
   ext h
   rw [mem_cuspStabilizer_iff, mem_cuspStabilizer_iff,
@@ -195,10 +195,10 @@ lemma cuspStabilizer_mul_T_zpow : cuspStabilizer G (γ * T ^ m) = cuspStabilizer
   generalize γ⁻¹ * (h : SL(2, ℤ)) * γ = P
   simp [Matrix.mul_apply, coe_T_zpow, Matrix.vecMul, dotProduct]
 
-/-- **Changing `γ_s` multiplies the terms by a root of unity** (LMFDB
-`specialfunction.poincare`): replacing `γ_s` by `γ_s T^m` multiplies every term by
-`e^{-2πi n m / w}`, a power of `e^{2πi n / w}`, and so multiplies the Poincaré series by the same
-factor, the cosets `G_s g` being unchanged (`cuspStabilizer_mul_T_zpow`). -/
+/-- **Changing `γ_s` multiplies the terms by a root of unity** (LMFDB `specialfunction.poincare`):
+replacing `γ_s` by `γ_s T^m` multiplies every term by `e^{-2πi n m / w}`, a power of
+`e^{2πi n / w}`, and so multiplies the Poincaré series by the same factor, the cosets `G_s g` being
+unchanged (`cuspStabilizer_mul_T_zpow`). -/
 lemma poincareTerm_mul_T_zpow : poincareTerm (γ * T ^ m) v k n w z g =
     Complex.exp (-(2 * Real.pi * Complex.I * (n / w) * m)) * poincareTerm γ v k n w z g := by
   rw [poincareTerm_eq_denom, poincareTerm_eq_denom,
@@ -227,9 +227,9 @@ lemma cuspStabilizer_neg : cuspStabilizer G (-γ) = cuspStabilizer G γ := by
   ext h
   rw [mem_cuspStabilizer_iff, mem_cuspStabilizer_iff, inv_neg, neg_mul, mul_neg, neg_mul, neg_neg]
 
-/-- **Replacing `γ_s` by `-γ_s` multiplies the terms by `(-1)^k`**, and so the Poincaré series,
-the cosets `G_s g` being unchanged (`cuspStabilizer_neg`): for odd `k` the series depends on the
-choice of `γ_s` also when `w ∣ n`, up to sign. -/
+/-- **Replacing `γ_s` by `-γ_s` multiplies the terms by `(-1)^k`**, and so the Poincaré series, the
+cosets `G_s g` being unchanged (`cuspStabilizer_neg`): for odd `k` the series depends on the choice
+of `γ_s` also when `w ∣ n`, up to sign. -/
 lemma poincareTerm_neg : poincareTerm (-γ) v k n w z g = (-1) ^ k * poincareTerm γ v k n w z g := by
   rw [poincareTerm_eq_denom, poincareTerm_eq_denom, inv_neg, neg_mul, SL_neg_smul, SL_denom_neg,
     neg_eq_neg_one_mul (denom _ _), mul_zpow, ← inv_zpow' (-1 : ℂ), inv_neg_one]

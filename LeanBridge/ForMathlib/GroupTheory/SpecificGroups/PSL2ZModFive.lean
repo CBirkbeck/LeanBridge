@@ -7,16 +7,16 @@ import TauCeti.GroupTheory.TriangleGroup.Polyhedral
 /-!
 # `PSL(2, 5)` is the alternating group `A₅`
 
-The LMFDB writes `SL(2, 5) = C₂.A₅` (knowl `group.perfect`): `SL(2, 5)` has a normal subgroup
-of order `2` with quotient `A₅`. That subgroup is the centre `{±1}`, and the quotient
+The LMFDB writes `SL(2, 5) = C₂.A₅` (knowl `group.perfect`): `SL(2, 5)` has a normal subgroup of
+order `2` with quotient `A₅`. That subgroup is the centre `{±1}`, and the quotient
 `PSL(2, 5) = SL(2, 5) / {±1}` is isomorphic to `A₅`.
 
-The isomorphism comes from the presentation `⟨x, y, z | x², y³, z⁵, zyx⟩` of `A₅` as the
-icosahedral triangle group `Δ(2, 3, 5)` (Tau Ceti's `TauCeti.TriangleGroup.equivIcosahedral`).
-In `SL(2, 5)` the matrices `S = !![0, -1; 1, 0]`, `T = !![0, -1; 1, 1]` and `U = !![1, 0; 1, 1]`
-satisfy `S² = T³ = UTS = -1` and `U⁵ = 1`, so their classes in `PSL(2, 5)` define a homomorphism
-`Δ(2, 3, 5) →* PSL(2, 5)`. It is injective, as `Δ(2, 3, 5) ≅ A₅` is simple and `S` is not
-central, and so bijective, both groups having order `60`.
+The isomorphism comes from the presentation `⟨x, y, z | x², y³, z⁵, zyx⟩` of `A₅` as the icosahedral
+triangle group `Δ(2, 3, 5)` (Tau Ceti's `TauCeti.TriangleGroup.equivIcosahedral`). In `SL(2, 5)` the
+matrices `S = !![0, -1; 1, 0]`, `T = !![0, -1; 1, 1]` and `U = !![1, 0; 1, 1]` satisfy
+`S² = T³ = UTS = -1` and `U⁵ = 1`, so their classes in `PSL(2, 5)` define a homomorphism
+`Δ(2, 3, 5) →* PSL(2, 5)`. It is injective, as `Δ(2, 3, 5) ≅ A₅` is simple and `S` is not central,
+and so bijective, both groups having order `60`.
 
 ## Main definitions
 
@@ -26,16 +26,15 @@ central, and so bijective, both groups having order `60`.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.center_two_zmod_five` (LMFDB `group.perfect`): the centre of
-  `SL(2, 5)` is `{±1}`.
+* `Matrix.SpecialLinearGroup.center_two_zmod_five` (LMFDB `group.perfect`): the centre of `SL(2, 5)`
+  is `{±1}`.
 * `Matrix.SpecialLinearGroup.card_center_two_zmod_five` (LMFDB `group.perfect`): the centre of
   `SL(2, 5)` has order `2`.
 
 ## References
 
-* J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, *ATLAS of Finite
-  Groups*, Clarendon Press, Oxford, 1985, for the notation `2.A₅` and the isomorphism
-  `A₅ ≅ L₂(5)`.
+* J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, *ATLAS of Finite Groups*,
+  Clarendon Press, Oxford, 1985, for the notation `2.A₅` and the isomorphism `A₅ ≅ L₂(5)`.
 * H. S. M. Coxeter and W. O. J. Moser, *Generators and Relations for Discrete Groups*, 4th ed.,
   Springer, 1980, for the presentation of `A₅`.
 -/
@@ -138,8 +137,8 @@ lemma bijective_icosahedralHom : Function.Bijective icosahedralHom :=
 /-- **`PSL(2, 5)` is isomorphic to the alternating group `A₅`** (LMFDB `group.perfect`), so that
 `SL(2, 5) = C₂.A₅`, the centre of `SL(2, 5)` being `{±1}`. It is the inverse of `icosahedralHom`
 followed by Tau Ceti's isomorphism `TauCeti.TriangleGroup.equivIcosahedral` of `Δ(2, 3, 5)` with
-`A₅`: it maps the classes of `!![0, -1; 1, 0]` and `!![0, -1; 1, 1]` to `(0 1)(2 3)` and
-`(0 4 2)`. -/
+`A₅`: it maps the classes of `!![0, -1; 1, 0]` and `!![0, -1; 1, 1]` to `(0 1)(2 3)` and `(0 4 2)`.
+-/
 noncomputable def twoZModFiveEquivAlternatingGroup : PSL(2, ZMod 5) ≃* alternatingGroup (Fin 5) :=
   (MulEquiv.ofBijective icosahedralHom bijective_icosahedralHom).symm.trans
     TriangleGroup.equivIcosahedral

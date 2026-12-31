@@ -42,9 +42,9 @@ namespace GenusTwoCurve
 variable (C : GenusTwoCurve ℚ) {E : HyperellipticEquation 2 ℤ}
 
 variable (E) in
-/-- An integral Weierstrass equation `E` is a **minimal equation** (LMFDB `g2c.minimal_equation`)
-of a genus 2 curve `C` over `ℚ` if it is minimal (`HyperellipticEquation.IsMinimal`) and defines
-the same curve: its function field over `ℚ` is isomorphic to that of `C`. -/
+/-- An integral Weierstrass equation `E` is a **minimal equation** (LMFDB `g2c.minimal_equation`) of
+a genus 2 curve `C` over `ℚ` if it is minimal (`HyperellipticEquation.IsMinimal`) and defines the
+same curve: its function field over `ℚ` is isomorphic to that of `C`. -/
 def IsMinimalEquation : Prop :=
   E.IsMinimal ∧ Nonempty (E.toRat.FunctionField ≃ₐ[ℚ] C.FunctionField)
 
@@ -53,8 +53,8 @@ open scoped Classical in
 `N.s.D.n` of LMFDB `g2c.label`) of a genus 2 curve `C` over `ℚ`: the absolute value `|Δ|` of the
 discriminant of a minimal equation of `C`, which does not depend on the minimal equation
 (`absDiscriminant_eq`), and `0` if `C` has no minimal equation, which does not happen
-(`GenusTwoCurve.exists_isMinimalEquation`). It is positive (`GenusTwoCurve.absDiscriminant_pos`)
-and an integer, as the discriminant of an integral equation is
+(`GenusTwoCurve.exists_isMinimalEquation`). It is positive (`GenusTwoCurve.absDiscriminant_pos`) and
+an integer, as the discriminant of an integral equation is
 (`HyperellipticEquation.discriminant_toRat`). -/
 noncomputable def absDiscriminant : ℚ :=
   if h : ∃ E, C.IsMinimalEquation E then |h.choose.toRat.discriminant| else 0

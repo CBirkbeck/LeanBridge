@@ -5,15 +5,15 @@ import Mathlib.FieldTheory.Finite.GaloisField
 /-!
 # Ore's theorem: the residual polynomials split over the residue field of a Galois closure
 
-Let `L / K` be a totally ramified extension of nonarchimedean local fields, `α` a uniformiser of
-`L` with minimal polynomial `φ` over `K`, `ρ(x) = α ^ (-n) φ(α x + α)` its ramification polynomial
-and `M` a finite Galois extension of `K` containing `L`. For a segment `S` of the ramification
-polygon, of slope `h / m` in lowest terms, Ore's theorem says that the residual polynomial `A_S` of
-`S` (LMFDB `lf.residual_polynomials`) splits over the residue field of `M`, its roots being the
-residues of `β ^ m / α ^ h` for the roots `β` of `ρ` of valuation `h / m`. This file proves the
-splitting, not the description of the roots. Consequently the degrees of the irreducible factors of
-`A_S`, and so the associated inertia of `S` (LMFDB `lf.associated_inertia`), divide the residue
-degree `f(M / L)`.
+Let `L / K` be a totally ramified extension of nonarchimedean local fields, `α` a uniformiser of `L`
+with minimal polynomial `φ` over `K`, `ρ(x) = α ^ (-n) φ(α x + α)` its ramification polynomial and
+`M` a finite Galois extension of `K` containing `L`. For a segment `S` of the ramification polygon,
+of slope `h / m` in lowest terms, Ore's theorem says that the residual polynomial `A_S` of `S`
+(LMFDB `lf.residual_polynomials`) splits over the residue field of `M`, its roots being the residues
+of `β ^ m / α ^ h` for the roots `β` of `ρ` of valuation `h / m`. This file proves the splitting,
+not the description of the roots. Consequently the degrees of the irreducible factors of `A_S`, and
+so the associated inertia of `S` (LMFDB `lf.associated_inertia`), divide the residue degree
+`f(M / L)`.
 
 The proof works with the Gauss norms `‖P‖_c = max_j |P_j| c ^ j` of polynomials over `𝒪_M`, for the
 absolute value `|x| = 2 ^ (-v_M(x))`, which are multiplicative, and the factorisation
@@ -58,8 +58,8 @@ Galois unramified degree (`ResidualPolynomialSplittingInertia.lean`).
 ## References
 
 * O. Ore, *Newtonsche Polygone in der Theorie der algebraischen Körper*, Math. Ann. 99 (1928).
-* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*,
-  Int. J. Number Theory 13 (2017); arXiv:1504.06671, Section 4.
+* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*, Int.
+  J. Number Theory 13 (2017); arXiv:1504.06671, Section 4.
 * J. Guàrdia, J. Montes and E. Nart, *Newton polygons of higher order in algebraic number theory*,
   Trans. Amer. Math. Soc. 364 (2012), Theorem 1.15.
 -/
@@ -73,11 +73,10 @@ namespace Polynomial
 
 variable {R : Type*} [CommRing R] {v : AbsoluteValue R ℝ} {c : ℝ} {G : R[X]} {i j : ℕ}
 
-/-- **A polynomial with two dominant coefficients is not close to a monomial**: for a
-nonarchimedean absolute value `v`, a radius `c > 0` and a polynomial `G` whose coefficients of
-degrees `i ≠ j` both attain `max_n v(G_n) c ^ n`, no monomial `d x ^ s` satisfies
-`‖G - d x ^ s‖ < ‖d x ^ s‖` for the Gauss norm at `c`: that would make `s` the only dominant degree
-of `G`. -/
+/-- **A polynomial with two dominant coefficients is not close to a monomial**: for a nonarchimedean
+absolute value `v`, a radius `c > 0` and a polynomial `G` whose coefficients of degrees `i ≠ j` both
+attain `max_n v(G_n) c ^ n`, no monomial `d x ^ s` satisfies `‖G - d x ^ s‖ < ‖d x ^ s‖` for the
+Gauss norm at `c`: that would make `s` the only dominant degree of `G`. -/
 lemma not_gaussNorm_sub_C_mul_X_pow_lt (hv : IsNonarchimedean v) (hc : 0 < c) (hij : i ≠ j)
     (hi : ∀ n, v (G.coeff n) * c ^ n ≤ v (G.coeff i) * c ^ i)
     (hj : v (G.coeff j) * c ^ j = v (G.coeff i) * c ^ i) (d : R) (s : ℕ) :
@@ -159,11 +158,11 @@ lemma gaussNorm_addValAbs_one_of_monic {P : T[X]} (hP : P.Monic) :
       le_gaussNorm (addValAbs T) P zero_le_one P.natDegree
     rwa [coeff_natDegree, hP.leadingCoeff, map_one, one_pow, mul_one] at h
 
-/-- **A product of linear polynomials with two dominant coefficients has a balanced factor**: over
-a discrete valuation ring with the absolute value `|x| = 2 ^ (-v(x))`, if the product `G` of the
-polynomials `u_c + y x` has two dominant coefficients `G_i`, `G_j`, `i ≠ j`, at the radius
-`r > 0`, then `|u_c| = |y| r` for some `c`. Otherwise each factor is close to the monomial `u_c` or
-`y x`, and so is their product to a monomial, at the radius `r`. -/
+/-- **A product of linear polynomials with two dominant coefficients has a balanced factor**: over a
+discrete valuation ring with the absolute value `|x| = 2 ^ (-v(x))`, if the product `G` of the
+polynomials `u_c + y x` has two dominant coefficients `G_i`, `G_j`, `i ≠ j`, at the radius `r > 0`,
+then `|u_c| = |y| r` for some `c`. Otherwise each factor is close to the monomial `u_c` or `y x`,
+and so is their product to a monomial, at the radius `r`. -/
 lemma exists_addValAbs_eq_mul_of_dominant {r : ℝ} (hr : 0 < r)
     (hG : ∏ c ∈ s, (C (u c) + C y * X) = G) {i j : ℕ} (hij : i ≠ j)
     (hi : ∀ n, addValAbs T (G.coeff n) * r ^ n ≤ addValAbs T (G.coeff i) * r ^ i)
@@ -193,10 +192,10 @@ lemma exists_addValAbs_eq_mul_of_dominant {r : ℝ} (hr : 0 < r)
   rw [hprod, hG] at h
   exact not_gaussNorm_sub_C_mul_X_pow_lt isNonarchimedean_addValAbs hr hij hi hj _ _ h
 
-/-- **A product of linear polynomials is a constant times a polynomial with split reduction**:
-over a discrete valuation ring, the product of the polynomials `u_c + y x`, `y ≠ 0`, is `E Q` for
-some `E ≠ 0` and some `Q` whose reduction modulo the maximal ideal is nonzero and splits. At the
-radius `1`, a factor with `y ∤ u_c` is close to the constant `u_c`, and the other factors are
+/-- **A product of linear polynomials is a constant times a polynomial with split reduction**: over
+a discrete valuation ring, the product of the polynomials `u_c + y x`, `y ≠ 0`, is `E Q` for some
+`E ≠ 0` and some `Q` whose reduction modulo the maximal ideal is nonzero and splits. At the radius
+`1`, a factor with `y ∤ u_c` is close to the constant `u_c`, and the other factors are
 `y (x + r_c)`; the product of the approximations is `E` times a monic polynomial, which `Q`
 approaches. -/
 lemma exists_eq_C_mul_splits (hy : y ≠ 0) : ∃ E Q, E ≠ 0 ∧ ∏ c ∈ s, (C (u c) + C y * X) = C E * Q ∧
@@ -470,10 +469,10 @@ lemma coeffVal_sub_mul_lt_of_not_dvd (hkl : kl ∈ residualSegments ρ) (hn : ρ
   exact hcop.dvd_of_dvd_mul_left ⟨_, h₁⟩
 
 /-- **The points off a segment lie strictly above its line**: for a segment `(k, l)` of slope
-`h / m` of the ramification polygon of `ρ`, every point `(-n, v(ρ_n))` with `ρ_n ≠ 0` other than
-the points `(-(i m + k), v(ρ_{i m + k}))`, `0 ≤ i ≤ l / m`, lies strictly above the line of the
-segment: `v(ρ_k) - (h / m) (n - k) < v(ρ_n)`. Outside the segment because it is an edge of the
-lower convex hull, and inside it because `v(ρ_n)` is an integer. -/
+`h / m` of the ramification polygon of `ρ`, every point `(-n, v(ρ_n))` with `ρ_n ≠ 0` other than the
+points `(-(i m + k), v(ρ_{i m + k}))`, `0 ≤ i ≤ l / m`, lies strictly above the line of the segment:
+`v(ρ_k) - (h / m) (n - k) < v(ρ_n)`. Outside the segment because it is an edge of the lower convex
+hull, and inside it because `v(ρ_n)` is an integer. -/
 lemma coeffVal_sub_mul_lt_of_ne (hkl : kl ∈ residualSegments ρ) (hn : ρ.coeff n ≠ 0)
     (hne : ∀ i ≤ kl.2 / (residualSlope ρ kl.1 kl.2).den,
       n ≠ i * (residualSlope ρ kl.1 kl.2).den + kl.1) :
@@ -658,8 +657,8 @@ lemma map_minpoly_comp_eq_prod (hKL : IsTotallyRamified K L) (hα : Irreducible 
   ring1
 
 variable (M) [IsGalois K M] in
-/-- **The ramification polynomial has a root of the valuation of each segment** (the root–slope
-step of Ore's theorem): for a totally ramified extension `L / K` of nonarchimedean local fields, a
+/-- **The ramification polynomial has a root of the valuation of each segment** (the root–slope step
+of Ore's theorem): for a totally ramified extension `L / K` of nonarchimedean local fields, a
 uniformiser `α` of `L`, a finite Galois extension `M / K` containing `L` and a segment of slope
 `h / m` of the ramification polygon, some `σ ∈ Gal(M / K)` has `|α - σ α| = |α| c`, for
 `|x| = 2 ^ (-v_M(x))` and `c = 2 ^ (-e(M / L) h / m)`: the root `σ α / α - 1` of `ρ` has valuation
@@ -833,9 +832,9 @@ lemma splits_map_residualPolynomial (hKL : IsTotallyRamified K L) (hα : Irreduc
   exact dvd_mul_of_dvd_right (dvd_mul_left _ _) _
 
 variable (M) [IsGalois K M] in
-/-- **The associated inertia of a segment divides the residue degree of a Galois extension**
-(LMFDB `lf.associated_inertia`): for a totally ramified extension `L / K` of nonarchimedean local
-fields, a uniformiser `α` of `L` with ramification polynomial `ρ`, a finite Galois extension `M / K`
+/-- **The associated inertia of a segment divides the residue degree of a Galois extension** (LMFDB
+`lf.associated_inertia`): for a totally ramified extension `L / K` of nonarchimedean local fields, a
+uniformiser `α` of `L` with ramification polynomial `ρ`, a finite Galois extension `M / K`
 containing `L` and a segment `S` of the ramification polygon, every irreducible factor of the
 residual polynomial `A_S` splits over the residue field of `M`, so its degree divides `f(M / L)`,
 and so does the associated inertia of `S`, the least common multiple of these degrees. -/

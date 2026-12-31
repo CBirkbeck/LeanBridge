@@ -24,8 +24,8 @@ Hasse–Minkowski theorem
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.not_hasLocalObstruction`: a scheme over `ℚ` with a rational point has
-  no local obstruction.
+* `AlgebraicGeometry.Scheme.not_hasLocalObstruction`: a scheme over `ℚ` with a rational point has no
+  local obstruction.
 -/
 
 open CategoryTheory

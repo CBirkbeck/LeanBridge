@@ -13,14 +13,14 @@ product, and its elements as the Eisenstein forms; the Eisenstein forms of level
 
 Tau Ceti defines Eisenstein subspaces as spans of Eisenstein series in every weight
 (`TauCeti.eisensteinSubspace` for weight at least `3`, `TauCeti.weightTwoEisensteinSubspace`,
-`TauCeti.weightOneEisensteinSubspace`, `TauCeti.EisensteinSeries.congruenceEisensteinSubspace`),
-put together in LeanBridge's `ModularForm.eisensteinSpan`. These are also complements of the cusp
-forms, and they equal the orthogonal complement exactly when the Eisenstein series are
-Petersson-orthogonal to the cusp forms
-(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`). They are in every weight
-`k ≥ 1` (`ModularForm.charIndexSeries_mem_eisensteinFormSubmodule_of_ne_zero`), so that the two
-subspaces are equal (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`; in
-weight at least `3` also `ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace` and
+`TauCeti.weightOneEisensteinSubspace`, `TauCeti.EisensteinSeries.congruenceEisensteinSubspace`), put
+together in LeanBridge's `ModularForm.eisensteinSpan`. These are also complements of the cusp forms,
+and they equal the orthogonal complement exactly when the Eisenstein series are Petersson-orthogonal
+to the cusp forms (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`). They are in
+every weight `k ≥ 1` (`ModularForm.charIndexSeries_mem_eisensteinFormSubmodule_of_ne_zero`), so that
+the two subspaces are equal
+(`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`; in weight at least `3`
+also `ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace` and
 `ModularForm.congruenceEisensteinSubspace_Gamma1_eq_eisensteinFormSubmodule`).
 
 ## Main definitions
@@ -69,9 +69,9 @@ variable (Γ k)
 
 variable [Γ.FiniteIndex] in
 /-- **Every modular form is uniquely the sum of an Eisenstein form and a cusp form**:
-`M_k(Γ) = E_k(Γ) ⊕ S_k(Γ)`. The cusp forms meet their orthogonal complement only in `0` because
-the Petersson scalar product is positive definite on them, and they have a complement because they
-form a finite-dimensional space. -/
+`M_k(Γ) = E_k(Γ) ⊕ S_k(Γ)`. The cusp forms meet their orthogonal complement only in `0` because the
+Petersson scalar product is positive definite on them, and they have a complement because they form
+a finite-dimensional space. -/
 lemma isCompl_eisensteinFormSubmodule_cuspFormSubmodule :
     IsCompl (eisensteinFormSubmodule Γ k) (cuspFormSubmodule (Γ.map (mapGL ℝ)) k) := by
   refine ⟨Submodule.disjoint_def.mpr ?_, codisjoint_iff.mpr (eq_top_iff.mpr fun f _ ↦ ?_)⟩
@@ -135,15 +135,15 @@ variable [NeZero N] (χ : (ZMod N)ˣ →* ℂˣ)
 
 variable (k) in
 /-- The **Eisenstein subspace** `E_k(N, χ)` (LMFDB `cmf.eisenstein_form`) of the space `M_k(N, χ)`
-of modular forms of weight `k`, level `N` and character `χ`: the Eisenstein forms of
-`E_k(Γ₁(N))` (`eisensteinFormSubmodule`) that lie in `M_k(N, χ)`, as a subspace of `M_k(N, χ)`
-(Tau Ceti's `modFormCharSpace k χ`). It is a complement of the cusp forms of character `χ`
+of modular forms of weight `k`, level `N` and character `χ`: the Eisenstein forms of `E_k(Γ₁(N))`
+(`eisensteinFormSubmodule`) that lie in `M_k(N, χ)`, as a subspace of `M_k(N, χ)` (Tau Ceti's
+`modFormCharSpace k χ`). It is a complement of the cusp forms of character `χ`
 (`isCompl_eisensteinFormCharSpace_range_cuspToModFormCharSpace`). -/
 noncomputable def eisensteinFormCharSpace : Submodule ℂ (modFormCharSpace k χ) :=
   (eisensteinFormSubmodule (Gamma1 N) k).comap (modFormCharSpace k χ).subtype
 
-/-- **The diamond operators preserve the Eisenstein forms**, being unitary for the Petersson
-scalar product and preserving the cusp forms. -/
+/-- **The diamond operators preserve the Eisenstein forms**, being unitary for the Petersson scalar
+product and preserving the cusp forms. -/
 lemma diamondOp_mem_eisensteinFormSubmodule (hf : f ∈ eisensteinFormSubmodule (Gamma1 N) k) :
     diamondOp k d f ∈ eisensteinFormSubmodule (Gamma1 N) k := by
   rw [mem_eisensteinFormSubmodule_iff] at hf ⊢

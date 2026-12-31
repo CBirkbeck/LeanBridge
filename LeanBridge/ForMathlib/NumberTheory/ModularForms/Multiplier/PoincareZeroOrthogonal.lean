@@ -3,31 +3,31 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.PoincareSpanCu
 /-!
 # The Eisenstein series at a cusp is Petersson-orthogonal to the cusp forms
 
-Let `G` be a subgroup of finite index of `SL(2, ℤ)` and `s = γ_s ∞` a cusp of `G` of width `w`.
-The Poincaré series of index `0` and trivial multiplier at `s` (LMFDB `specialfunction.poincare`,
+Let `G` be a subgroup of finite index of `SL(2, ℤ)` and `s = γ_s ∞` a cusp of `G` of width `w`. The
+Poincaré series of index `0` and trivial multiplier at `s` (LMFDB `specialfunction.poincare`,
 LeanBridge's `ModularForm.poincareSeries`) is the Eisenstein series of weight `k` of `G` at `s`,
-`E_s(z) = Σ_{g ∈ G_s \ G} j(γ_s⁻¹ g, z)^{-k}`. This file proves that for `k ≥ 3` it is orthogonal
-to every cusp form `f` of weight `k` on `G` under the Petersson product.
+`E_s(z) = Σ_{g ∈ G_s \ G} j(γ_s⁻¹ g, z)^{-k}`. This file proves that for `k ≥ 3` it is orthogonal to
+every cusp form `f` of weight `k` on `G` under the Petersson product.
 
 The unfolding of `PoincareUnfolding.lean` writes the Petersson integral `∫_D conj(E_s) f y^k dμ`
 over a fundamental domain `D` of `G` as the integral of `(f ∣[k] γ_s)(z) y^k` over the vertical
 strip `S = {0 ≤ Re z < w}`, for the invariant measure `dμ = dx dy / y²`. At every height `y` the
 integral over `0 ≤ x < w` of `(f ∣[k] γ_s)(x + iy)` is `w` times the constant term of the Fourier
 expansion of `f ∣[k] γ_s`, which vanishes for a cusp form. The integral over the strip converges
-absolutely for `k ≥ 3`, which is what makes the unfolding and Fubini's theorem apply:
-`|f ∣[k] γ_s|` is at most `C y^{-k/2}` on `ℍ` and decays like `e^{-2πy/w}` as `y → ∞`, so that
+absolutely for `k ≥ 3`, which is what makes the unfolding and Fubini's theorem apply: `|f ∣[k] γ_s|`
+is at most `C y^{-k/2}` on `ℍ` and decays like `e^{-2πy/w}` as `y → ∞`, so that
 `y^{-2} |(f ∣[k] γ_s)(z)| y^k` is at most `(C₁ y^{k/2 - 2} + C₂ y^{k - 2}) e^{-2πy/w}`, which is
 integrable on `[0, w) × (0, ∞)`.
 
 ## Main results
 
 * `UpperHalfPlane.integrableOn_petersson_one_re_mem_Ico`: if
-  `|F(z)| ≤ (C₁ y^{-k/2} + C₂) e^{-2πy/w}` with `k ≥ 3`, then `F(z) y^k` is integrable on the
-  strip `{0 ≤ Re z < w}`.
+  `|F(z)| ≤ (C₁ y^{-k/2} + C₂) e^{-2πy/w}` with `k ≥ 3`, then `F(z) y^k` is integrable on the strip
+  `{0 ≤ Re z < w}`.
 * `UpperHalfPlane.setIntegral_petersson_one_eq_zero`: the integral over the strip of `F(z) y^k`
   vanishes when `F` has a Fourier expansion of period `w` without constant term.
-* `ModularForm.peterssonInner_poincareSeries_zero_eq_zero`: the Eisenstein series of weight
-  `k ≥ 3` at a cusp is Petersson-orthogonal to every cusp form.
+* `ModularForm.peterssonInner_poincareSeries_zero_eq_zero`: the Eisenstein series of weight `k ≥ 3`
+  at a cusp is Petersson-orthogonal to every cusp form.
 
 ## References
 

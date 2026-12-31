@@ -17,34 +17,33 @@ dyadic constituents do not depend on the Jordan decomposition and are genus inva
 signs, the key point is that if `N` and `N'` are two Jordan splittings of a symmetric form `B` over
 `ℤ_p`, the vectors `x` with `p ^ j ∣ B x y` for all `y` are, modulo the constituents of index above
 `j` and `p` times the module, the vectors of `N j`; so projecting a basis of `N' j` to `N j` modulo
-these gives a matrix `P` with `A' ≡ Pᵀ A P mod p` for the Gram matrices `A`, `A'` of the unit
-forms, and `det A' ≡ (det P) ^ 2 det A mod p`. For the types, `f_q` is even exactly when `2 q`
-divides the norm of every vector `x` with `q ∣ B x y` for all `y`, a condition that does not
-mention the splitting.
+these gives a matrix `P` with `A' ≡ Pᵀ A P mod p` for the Gram matrices `A`, `A'` of the unit forms,
+and `det A' ≡ (det P) ^ 2 det A mod p`. For the types, `f_q` is even exactly when `2 q` divides the
+norm of every vector `x` with `q ∣ B x y` for all `y`, a condition that does not mention the
+splitting.
 
 At `p = 2`, Conway and Sloane's signs `ε_q = (2 | det f_q)` and the oddities of the constituents
 depend on the decomposition; only the oddity of each compartment and the sign of each train of the
 canonical `2`-adic symbol are invariants (oddity fusion and sign walking). These are defined in
-`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolCanonical` and proved to be genus
-invariants in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign` (the signs of the
-trains) and `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolGaussSum` (the oddities of the
-compartments). That the symbol and the signature determine the genus is proved at the odd primes
-in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddPrime`.
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolCanonical` and proved to be genus invariants
+in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign` (the signs of the trains) and
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolGaussSum` (the oddities of the
+compartments). That the symbol and the signature determine the genus is proved at the odd primes in
+`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddPrime`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsJordanSplitting.unitForm`: the unimodular form `C` of a Jordan
-  constituent, `B|N j = p ^ j • C`.
-* `LinearMap.BilinForm.IsJordanSplitting.sign` (LMFDB `lattice.conway_genus_symbol`): the sign of
-  a Jordan constituent over `ℤ_p`.
+* `LinearMap.BilinForm.IsJordanSplitting.unitForm`: the unimodular form `C` of a Jordan constituent,
+  `B|N j = p ^ j • C`.
+* `LinearMap.BilinForm.IsJordanSplitting.sign` (LMFDB `lattice.conway_genus_symbol`): the sign of a
+  Jordan constituent over `ℤ_p`.
 * `TauCeti.IntegralLattice.jordanSign` (LMFDB `lattice.conway_genus_symbol`): the sign `ε_q` of an
   integral lattice at an odd prime.
 * `TauCeti.IntegralLattice.dyadicJordanType` (LMFDB `lattice.conway_genus_symbol`): the type of a
   dyadic Jordan constituent.
 * `TauCeti.IntegralLattice.ConwayGenusSymbolSigned` and
-  `TauCeti.IntegralLattice.conwayGenusSymbolSigned` (LMFDB `lattice.conway_genus_symbol`,
-  partial): the type, the signature, the Jordan ranks, the signs at the odd primes and the dyadic
-  types.
+  `TauCeti.IntegralLattice.conwayGenusSymbolSigned` (LMFDB `lattice.conway_genus_symbol`, partial):
+  the type, the signature, the Jordan ranks, the signs at the odd primes and the dyadic types.
 
 ## Main results
 
@@ -58,8 +57,8 @@ in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddPrime`.
 * `TauCeti.IntegralLattice.jordanSign_eq_one_or_eq_neg_one`: the signs are `±1`.
 * `TauCeti.IntegralLattice.SameGenus.jordanSign_eq` and
   `TauCeti.IntegralLattice.SameGenus.dyadicJordanType_eq`: they are genus invariants.
-* `TauCeti.IntegralLattice.SameGenus.conwayGenusSymbolSigned_eq`: the formalised part of the
-  Conway genus symbol is a genus invariant.
+* `TauCeti.IntegralLattice.SameGenus.conwayGenusSymbolSigned_eq`: the formalised part of the Conway
+  genus symbol is a genus invariant.
 -/
 
 open Module
@@ -244,11 +243,11 @@ variable [Module.Free ℤ_[p] M] [Module.Finite ℤ_[p] M]
 
 variable (j) in
 /-- The **sign** `ε_q` (LMFDB `lattice.conway_genus_symbol`) of the constituent `N j`, of scale
-`q = p ^ j`, of a Jordan splitting `N` of a bilinear form `B` over `ℤ_p`: the quadratic character
-of `ZMod p` (the Legendre symbol) of the reduction modulo `p` of the determinant of the unit form
-`C`, `B|N j = p ^ j • C`, in a basis of `N j`. It is `±1` (`sign_eq_one_or_eq_neg_one`), it does
-not depend on the basis (`sign_eq_quadraticChar`) and, for a symmetric form, it does not depend on
-the Jordan splitting either, being an isometry invariant (`sign_eq_of_equivalent`). This is the sign
+`q = p ^ j`, of a Jordan splitting `N` of a bilinear form `B` over `ℤ_p`: the quadratic character of
+`ZMod p` (the Legendre symbol) of the reduction modulo `p` of the determinant of the unit form `C`,
+`B|N j = p ^ j • C`, in a basis of `N j`. It is `±1` (`sign_eq_one_or_eq_neg_one`), it does not
+depend on the basis (`sign_eq_quadraticChar`) and, for a symmetric form, it does not depend on the
+Jordan splitting either, being an isometry invariant (`sign_eq_of_equivalent`). This is the sign
 `ε_q = (det f_q / p)` of Conway and Sloane at an odd prime `p`. At `p = 2` the quadratic character
 of `ZMod 2` is trivial, so that the sign is `1`: there Conway and Sloane use the Jacobi symbol
 `(2 | det f_q)` instead, which depends on the splitting (sign walking). -/
@@ -290,9 +289,9 @@ variable (L) in
 /-- The **sign** `ε_q` (LMFDB `lattice.conway_genus_symbol`) of the `q`-modular constituent `q f_q`
 of the `p`-adic Jordan decompositions of a nondegenerate integral lattice `L`, `q = p ^ k`, for an
 odd prime `p`: the Legendre symbol of the determinant of the unimodular form `f_q`, `1` for a zero
-constituent. It is `±1` (`jordanSign_eq_one_or_eq_neg_one`), it can be read off any Jordan
-splitting (`jordanSign_eq`) and it is a genus invariant (`SameGenus.jordanSign_eq`). At `p = 2` it
-is `1`, which is not Conway and Sloane's dyadic sign. -/
+constituent. It is `±1` (`jordanSign_eq_one_or_eq_neg_one`), it can be read off any Jordan splitting
+(`jordanSign_eq`) and it is a genus invariant (`SameGenus.jordanSign_eq`). At `p = 2` it is `1`,
+which is not Conway and Sloane's dyadic sign. -/
 noncomputable def jordanSign : ℤ :=
   (L.exists_isJordanSplitting_localIntegralForm p L.form_nondegenerate).choose_spec.sign k
 

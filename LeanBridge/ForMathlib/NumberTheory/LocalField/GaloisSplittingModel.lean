@@ -5,16 +5,16 @@ import Mathlib.RingTheory.AdjoinRoot
 /-!
 # Galois splitting models of `p`-adic fields
 
-A Galois splitting model of a finite extension `K` of `ℚ_p` is an irreducible polynomial
-`f ∈ ℚ[x]` with `K ≅ ℚ_p[x]/(f)` whose Galois groups over `ℚ` and over `ℚ_p` are isomorphic. The
-Galois group of `f` over `ℚ_p` always embeds in its Galois group over `ℚ`, by restriction to the
-splitting field of `f` over `ℚ`; the condition says that this embedding is onto. Not every
-`p`-adic field has one: `Polynomial.not_isGaloisSplittingModel_unramifiedExtension`.
+A Galois splitting model of a finite extension `K` of `ℚ_p` is an irreducible polynomial `f ∈ ℚ[x]`
+with `K ≅ ℚ_p[x]/(f)` whose Galois groups over `ℚ` and over `ℚ_p` are isomorphic. The Galois group
+of `f` over `ℚ_p` always embeds in its Galois group over `ℚ`, by restriction to the splitting field
+of `f` over `ℚ`; the condition says that this embedding is onto. Not every `p`-adic field has one:
+`Polynomial.not_isGaloisSplittingModel_unramifiedExtension`.
 
 ## Main definitions
 
-* `Polynomial.Gal.restrictMap`: for a field extension `E/F` and `f ∈ F[x]`, the restriction from
-  the Galois group of `f` over `E` to that over `F`.
+* `Polynomial.Gal.restrictMap`: for a field extension `E/F` and `f ∈ F[x]`, the restriction from the
+  Galois group of `f` over `E` to that over `F`.
 * `Polynomial.IsGaloisSplittingModel` (LMFDB `lf.galois_splitting_model`).
 
 ## Main results
@@ -65,8 +65,8 @@ variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K] [Algebra ℚ_[p] K]
 
 /-- A **Galois splitting model** of a finite extension `K` of `ℚ_p` (LMFDB
 `lf.galois_splitting_model`): an irreducible polynomial `f ∈ ℚ[x]` such that `K ≅ ℚ_p[x]/(f)` as
-`ℚ_p`-algebras and the Galois group of `f` over `ℚ` is isomorphic to its Galois group over `ℚ_p`.
-As the latter embeds in the former by restriction, the last condition says that the restriction
+`ℚ_p`-algebras and the Galois group of `f` over `ℚ` is isomorphic to its Galois group over `ℚ_p`. As
+the latter embeds in the former by restriction, the last condition says that the restriction
 `Polynomial.Gal.restrictMap` is bijective
 (`Polynomial.Gal.nonempty_mulEquiv_iff_bijective_restrictMap`). -/
 structure IsGaloisSplittingModel (f : ℚ[X]) : Prop where

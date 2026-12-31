@@ -5,9 +5,9 @@ import Mathlib.MeasureTheory.Group.FundamentalDomain
 /-!
 # Maass forms on the Picard group
 
-The Picard group `PSL(2, ℤ[i])` acts on hyperbolic 3-space `ℋ₃` through `PSL(2, ℂ)`. A Maass
-form on it is a smooth function on `ℋ₃` that is invariant under the Picard group, square-integrable
-on the quotient, and an eigenfunction `(Δ + λ) f = 0` of the hyperbolic Laplacian.
+The Picard group `PSL(2, ℤ[i])` acts on hyperbolic 3-space `ℋ₃` through `PSL(2, ℂ)`. A Maass form on
+it is a smooth function on `ℋ₃` that is invariant under the Picard group, square-integrable on the
+quotient, and an eigenfunction `(Δ + λ) f = 0` of the hyperbolic Laplacian.
 
 ## Main definitions
 
@@ -31,9 +31,9 @@ abbrev PicardGroup : Type :=
 `ℋ₃ = {(x, y) | y > 0}`, square-integrable on `Γ \ ℋ₃`, invariant under `Γ`, and an eigenfunction
 `(Δ + λ) f = 0` of the hyperbolic Laplacian.
 
-Square-integrability on `Γ \ ℋ₃` is stated as the integrability of `|f|²` on a fundamental domain
-of `Γ` for the hyperbolic volume `dx₁ dx₂ dy / y³`. Fundamental domains exist, since `Γ` is
-discrete (`exists_isFundamentalDomain_picardGroup`; the classical one is Picard's
+Square-integrability on `Γ \ ℋ₃` is stated as the integrability of `|f|²` on a fundamental domain of
+`Γ` for the hyperbolic volume `dx₁ dx₂ dy / y³`. Fundamental domains exist, since `Γ` is discrete
+(`exists_isFundamentalDomain_picardGroup`; the classical one is Picard's
 `{|x₁| ≤ 1/2, 0 ≤ x₂ ≤ 1/2, |x|² + y² ≥ 1}`), and the integrability of the `Γ`-invariant function
 `|f|²` does not depend on the choice, since the hyperbolic volume is invariant under `PSL(2, ℂ)`
 (`integrableOn_iff_of_isFundamentalDomain_picardGroup`); both are proved in

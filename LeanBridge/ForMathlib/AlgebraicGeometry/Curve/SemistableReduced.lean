@@ -5,8 +5,8 @@ import TauCeti.AlgebraicGeometry.Curves.Node.Reduced
 # Semistable curves are geometrically reduced
 
 LMFDB `g2c.semistable_reduction` asks the special fibre of a model of a curve to be a geometrically
-reduced curve with at most nodal singularities, each of whose components of geometric genus zero
-has at least two singular points, counted with multiplicity. LeanBridge's
+reduced curve with at most nodal singularities, each of whose components of geometric genus zero has
+at least two singular points, counted with multiplicity. LeanBridge's
 `AlgebraicGeometry.Scheme.IsSemistableOver` states the nodal condition by Tau Ceti's
 `TauCeti.AlgebraicGeometry.AffineAtWorstNodalOfRelativeDimensionOne` and leaves the reducedness as a
 consequence. This file proves it: an at worst nodal morphism of relative dimension one to a reduced

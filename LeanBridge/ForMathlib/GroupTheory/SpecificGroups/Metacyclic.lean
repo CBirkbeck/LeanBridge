@@ -11,8 +11,8 @@ with a normal subgroup `N` and quotient `Q`, LMFDB `group.nonsplit_product`).
 
 The knowl adds that metacyclic groups are supersolvable, hence monomial, and that Z-groups are
 metacyclic but not conversely. Supersolvability, the metacyclicity of finite Z-groups and a
-counterexample to the converse, the Klein four-group, are proved here; that finite metacyclic
-groups are monomial, by Huppert's theorem, is `IsMetacyclic.isMGroup`
+counterexample to the converse, the Klein four-group, are proved here; that finite metacyclic groups
+are monomial, by Huppert's theorem, is `IsMetacyclic.isMGroup`
 (`LeanBridge/ForMathlib/RepresentationTheory/MGroupSupersolvable.lean`).
 
 ## Main definitions
@@ -23,8 +23,8 @@ groups are monomial, by Huppert's theorem, is `IsMetacyclic.isMGroup`
 
 * `IsMetacyclic.isSupersolvable`: metacyclic groups are supersolvable.
 * `IsZGroup.isMetacyclic`: finite Z-groups are metacyclic.
-* `IsKleinFour.isMetacyclic`, `IsKleinFour.not_isZGroup`: the Klein four-group is metacyclic but
-  not a Z-group.
+* `IsKleinFour.isMetacyclic`, `IsKleinFour.not_isZGroup`: the Klein four-group is metacyclic but not
+  a Z-group.
 * The instance `IsMetacyclic G` for cyclic `G`.
 -/
 
@@ -70,8 +70,8 @@ namespace IsKleinFour
 
 variable [IsKleinFour G]
 
-/-- **The Klein four-group is metacyclic** (LMFDB `group.metacyclic`): it is an extension of `C₂`
-by `C₂`. -/
+/-- **The Klein four-group is metacyclic** (LMFDB `group.metacyclic`): it is an extension of `C₂` by
+`C₂`. -/
 lemma isMetacyclic : IsMetacyclic G := by
   have hG : Nat.card G = 4 := card_four
   have : Nontrivial G := Finite.one_lt_card_iff_nontrivial.mp <| hG ▸ by norm_num

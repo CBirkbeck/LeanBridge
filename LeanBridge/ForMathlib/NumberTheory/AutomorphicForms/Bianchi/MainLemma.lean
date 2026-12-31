@@ -347,11 +347,11 @@ lemma bianchiLevelTrace_mem_bianchiOldPart (hK : finrank ℚ K = 2) (hk : Even k
 
 /-- **The Main Lemma of Atkin and Lehner, for a list of primes**: for a list `S` of pairwise
 non-associated primes dividing `N`, in even weight, and `F` in `S_k(N)`, if
-`(1 - E_{q_r}) ⋯ (1 - E_{q_1}) F = 0`, then `F` lies in the span of the functions
-`G ∣ (p, 0; 0, 1)` with `p` in `S` and `G` in `S_k(N / p)`. The induction on `S` goes through the
-level `Nq`: `H = F - E_q F` lies in `S_k(Nq)`, so `H` is a sum of `G_p ∣ (p, 0; 0, 1)` with `G_p` of
-level `Nq / p`, and the trace from `Γ₀(Nq)` to `Γ₀(N)` gives `Tr H = c (F - Z ∣ (q, 0; 0, 1))`
-on one side and a sum of `(Tr G_p) ∣ (p, 0; 0, 1)` on the other, with `Tr G_p` of level `N / p`. -/
+`(1 - E_{q_r}) ⋯ (1 - E_{q_1}) F = 0`, then `F` lies in the span of the functions `G ∣ (p, 0; 0, 1)`
+with `p` in `S` and `G` in `S_k(N / p)`. The induction on `S` goes through the level `Nq`:
+`H = F - E_q F` lies in `S_k(Nq)`, so `H` is a sum of `G_p ∣ (p, 0; 0, 1)` with `G_p` of level
+`Nq / p`, and the trace from `Γ₀(Nq)` to `Γ₀(N)` gives `Tr H = c (F - Z ∣ (q, 0; 0, 1))` on one side
+and a sum of `(Tr G_p) ∣ (p, 0; 0, 1)` on the other, with `Tr G_p` of level `N / p`. -/
 lemma mem_bianchiOldPart_of_bianchiCoprimeFilter_eq_zero (hK : finrank ℚ K = 2) (hk : Even k)
     (hS₀ : S.Pairwise fun p p' : (𝓞 K)⁰ ↦ ¬Associated (p : 𝓞 K) p')
     (hS : ∀ p ∈ S, Prime (p : 𝓞 K) ∧ (p : 𝓞 K) ∣ N)
@@ -396,8 +396,8 @@ lemma mem_bianchiOldPart_of_bianchiCoprimeFilter_eq_zero (hK : finrank ℚ K = 2
 /-- **The Main Lemma of Atkin and Lehner for Bianchi forms** (the analogue of Atkin and Lehner,
 *Hecke operators on `Γ₀(m)`*, Theorem 1; Miyake, *Modular forms*, 4.6.8): for `K` imaginary
 quadratic of class number `1` and `F` in `S_k(𝔑)`, `𝔑 ≠ 0`, if the Fourier–Bessel coefficients
-`c(α)` of `F` vanish at every `α` prime to `𝔑`, then `F` is old. The weight is any `k`, forms of
-odd weight vanishing. -/
+`c(α)` of `F` vanish at every `α` prime to `𝔑`, then `F` is old. The weight is any `k`, forms of odd
+weight vanishing. -/
 lemma mem_bianchiOldforms_of_coeff_eq_zero (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0)
     (hδ : δ ^ 2 = discr K) {𝔑 : Ideal (𝓞 K)} (h𝔑 : 𝔑 ≠ ⊥) (hF : F ∈ bianchiCuspForms σ 𝔑.gamma0GL k)
     (hc : HasBianchiWhittakerExpansion σ δ k (extend F) c)

@@ -9,36 +9,36 @@ import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Dimension
 # The Eisenstein subspace spanned by the Eisenstein series, and its old and new parts
 
 The Eisenstein subspace `E_k(N, χ)` of the space `M_k(N, χ)` of modular forms of weight `k ≥ 1`,
-level `N` and character `χ` is, in the LMFDB's words, the span of the Eisenstein series
-(LMFDB `cmf.subspaces`): the series `E_k^{ψ, φ}(t z)` attached to primitive characters `ψ` modulo
-`u` and `φ` modulo `v` of the parity of `k`, with `ψ φ` inducing `χ` and `t u v ∣ N`, where in
-weight `2` the series of the trivial pair, which is not holomorphic, is replaced by
-`E₂(z) - t E₂(t z)`. Tau Ceti indexes these series by `TauCeti.EisensteinSeries.CharIndex N k` and
-proves in each weight that they span a complement of the cusp forms. This file puts the three
-weight ranges together (`charIndexSeries`, `eisensteinSpan`), so that
-`M_k(N, χ) = E_k(N, χ) ⊕ S_k(N, χ)` in every weight `k ≥ 1`, and splits `E_k(N, χ)` into its old
-and new parts. The series of an index is the LMFDB's `E_k^{ψ, φ}` (LMFDB `cmf.eisenstein_series`,
-LeanBridge's `EisensteinSeries.charEisensteinSeries`) at `t z`
-(`charIndexSeries_apply_eq_charEisensteinSeries`), and for the trivial pair in weight `2` it is
-`-24 (E_2^{1, 1}(z) - t E_2^{1, 1}(t z))` (`charIndexSeries_apply_eq_charEisensteinSeries_one`).
+level `N` and character `χ` is, in the LMFDB's words, the span of the Eisenstein series (LMFDB
+`cmf.subspaces`): the series `E_k^{ψ, φ}(t z)` attached to primitive characters `ψ` modulo `u` and
+`φ` modulo `v` of the parity of `k`, with `ψ φ` inducing `χ` and `t u v ∣ N`, where in weight `2`
+the series of the trivial pair, which is not holomorphic, is replaced by `E₂(z) - t E₂(t z)`. Tau
+Ceti indexes these series by `TauCeti.EisensteinSeries.CharIndex N k` and proves in each weight that
+they span a complement of the cusp forms. This file puts the three weight ranges together
+(`charIndexSeries`, `eisensteinSpan`), so that `M_k(N, χ) = E_k(N, χ) ⊕ S_k(N, χ)` in every weight
+`k ≥ 1`, and splits `E_k(N, χ)` into its old and new parts. The series of an index is the LMFDB's
+`E_k^{ψ, φ}` (LMFDB `cmf.eisenstein_series`, LeanBridge's `EisensteinSeries.charEisensteinSeries`)
+at `t z` (`charIndexSeries_apply_eq_charEisensteinSeries`), and for the trivial pair in weight `2`
+it is `-24 (E_2^{1, 1}(z) - t E_2^{1, 1}(t z))`
+(`charIndexSeries_apply_eq_charEisensteinSeries_one`).
 
-The new subspace `E_k^new(N, χ)` is spanned by the series of the new indices: those with `t = 1`
-and `u v = N`, the LMFDB's `E_k^{χ₁, χ₂}` with `N₁ N₂ = N`, and in weight `2` also the corrected
-series `E₂(z) - N E₂(N z)` when `N` is prime. The old subspace `E_k^old(N, χ)` is the span of the
-images of the maps `E_k(M, χ_M) → M_k(N, χ)`, `f(z) ↦ f(d z)`, over the proper divisors `M` of `N`,
-the characters `χ_M` modulo `M` inducing `χ` and the divisors `d` of `N / M`. These maps take
-values in `E_k(N, χ)`: a raised series is a series of level `N`, and in weight `2` the image of
+The new subspace `E_k^new(N, χ)` is spanned by the series of the new indices: those with `t = 1` and
+`u v = N`, the LMFDB's `E_k^{χ₁, χ₂}` with `N₁ N₂ = N`, and in weight `2` also the corrected series
+`E₂(z) - N E₂(N z)` when `N` is prime. The old subspace `E_k^old(N, χ)` is the span of the images of
+the maps `E_k(M, χ_M) → M_k(N, χ)`, `f(z) ↦ f(d z)`, over the proper divisors `M` of `N`, the
+characters `χ_M` modulo `M` inducing `χ` and the divisors `d` of `N / M`. These maps take values in
+`E_k(N, χ)`: a raised series is a series of level `N`, and in weight `2` the image of
 `E₂(z) - t E₂(t z)` is `d⁻¹` times the difference of `E₂(z) - d t E₂(d t z)` and
-`E₂(z) - d E₂(d z)`. Conversely the series of every index that is not new is old: it is raised
-from its natural level `u v`, or, for `E₂(z) - t E₂(t z)`, it lies at level `t`, or it is
+`E₂(z) - d E₂(d z)`. Conversely the series of every index that is not new is old: it is raised from
+its natural level `u v`, or, for `E₂(z) - t E₂(t z)`, it lies at level `t`, or it is
 `E₂(z) - p E₂(p z) + p (E₂(p z) - s E₂(p s z))` for `t = p s` with `p` prime and `s > 1`. So
 `E_k^old(N, χ)` is spanned by the series of the old indices, and the linear independence of the
 series (Tau Ceti's; in weight `1` up to the exchange `E₁^{ψ, φ} = E₁^{φ, ψ}`) gives
 `E_k(N, χ) = E_k^new(N, χ) ⊕ E_k^old(N, χ)`.
 
 In weight `2` and trivial character the LMFDB's description of `E_2^new(N)`, spanned by
-`E₂(z) - p E₂(p z)` when `N = p` is prime and `0` otherwise, omits the series `E_2^{ψ, ψ⁻¹}` of
-the nontrivial primitive characters `ψ` with `cond(ψ)² = N`; `eisensteinSpanNew_two_one` proves the
+`E₂(z) - p E₂(p z)` when `N = p` is prime and `0` otherwise, omits the series `E_2^{ψ, ψ⁻¹}` of the
+nontrivial primitive characters `ψ` with `cond(ψ)² = N`; `eisensteinSpanNew_two_one` proves the
 corrected description. In weight `k ≥ 3` the new subspace is the deprecated
 `ModularForm.eisensteinFormsNew`.
 
@@ -86,8 +86,8 @@ exactly when the Eisenstein series are Petersson-orthogonal to the cusp forms
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Sections 4.5–4.8 and 5.6.
+* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Sections
+  4.5–4.8 and 5.6.
 -/
 
 open Matrix SpecialLinearGroup UpperHalfPlane CongruenceSubgroup TauCeti EisensteinSeries
@@ -113,11 +113,11 @@ variable [NeZero N] (a : CharIndex N k)
 `E_k^{ψ, φ}(t z)` (`TauCeti.EisensteinSeries.CharIndex.form`), in weight `2` its series
 `TauCeti.EisensteinSeries.CharIndex.weightTwoForm`, which is `E₂^{ψ, φ}(t z)` for a nontrivial pair
 and `E₂(z) - t E₂(t z)` for the trivial one, and in weight `1` its series `E₁^{ψ, φ}(t z)`
-(`TauCeti.EisensteinSeries.CharIndex.weightOneForm`). It is the LMFDB's series `E_k^{ψ, φ}`
-(LMFDB `cmf.eisenstein_series`) at `t z` (`charIndexSeries_apply_eq_charEisensteinSeries`), and
+(`TauCeti.EisensteinSeries.CharIndex.weightOneForm`). It is the LMFDB's series `E_k^{ψ, φ}` (LMFDB
+`cmf.eisenstein_series`) at `t z` (`charIndexSeries_apply_eq_charEisensteinSeries`), and
 `-24 (E_2^{1, 1}(z) - t E_2^{1, 1}(t z))` for the trivial pair in weight `2`
-(`charIndexSeries_apply_eq_charEisensteinSeries_one`). The LMFDB's weights are positive; in
-weight `0` this is `0`. -/
+(`charIndexSeries_apply_eq_charEisensteinSeries_one`). The LMFDB's weights are positive; in weight
+`0` this is `0`. -/
 noncomputable def charIndexSeries : ModularForm ((Gamma1 N).map (mapGL ℝ)) k :=
   match k, a with
   | 0, _ => 0
@@ -155,8 +155,8 @@ lemma isNewCharIndex_swap : IsNewCharIndex e.swap ↔ IsNewCharIndex e := by
 
 variable (b : CharIndex M k) (t : ℕ) (htL : t * (b.u * b.v) ∣ L)
 
-/-- The index of level `L` with the characters `ψ` modulo `u` and `φ` modulo `v` of an index `b`
-of level `M`, and raising parameter `t`, for `t u v ∣ L`. -/
+/-- The index of level `L` with the characters `ψ` modulo `u` and `φ` modulo `v` of an index `b` of
+level `M`, and raising parameter `t`, for `t u v ∣ L`. -/
 @[simps]
 def charIndexRaise : CharIndex L k where
   u := b.u
@@ -220,9 +220,9 @@ lemma charIndexSeries_apply_of_eq_one (hc : c.psi = 1 ∧ c.phi = 1) :
   rw [charIndexSeries_two, CharIndex.weightTwoForm_of_eq_one c hc]
   rfl
 
-/-- **The series of an index is the LMFDB's Eisenstein series** (LMFDB `cmf.eisenstein_series`):
-in every weight `k ≥ 1`, the series of an index `(ψ, φ, t)` other than the trivial pair in weight
-`2` is `E_k^{ψ, φ}(t z)`, for the LMFDB's Eisenstein series `E_k^{ψ, φ}`
+/-- **The series of an index is the LMFDB's Eisenstein series** (LMFDB `cmf.eisenstein_series`): in
+every weight `k ≥ 1`, the series of an index `(ψ, φ, t)` other than the trivial pair in weight `2`
+is `E_k^{ψ, φ}(t z)`, for the LMFDB's Eisenstein series `E_k^{ψ, φ}`
 (`EisensteinSeries.charEisensteinSeries`). -/
 lemma charIndexSeries_apply_eq_charEisensteinSeries (hk : k ≠ 0)
     (ha : k = 2 → a.psi ≠ 1 ∨ a.phi ≠ 1) : haveI : NeZero a.u := NeZero.of_dvd a.u_dvd
@@ -264,14 +264,14 @@ variable (k) in
 modular forms of weight `k ≥ 1`, level `N` and character `χ`, in the LMFDB's words the span of the
 Eisenstein series: the span of the series `E_k^{ψ, φ}(t z)` (`charIndexSeries`) of the indices
 `(ψ, φ, t)` whose characters induce `χ`, in weight `2` with `E₂(z) - t E₂(t z)` for the trivial
-pair; these are the LMFDB's `E_k^{ψ, φ}(t z)` (`charIndexSeries_apply_eq_charEisensteinSeries`)
-and, up to the factor `-24`, `E_2^{1, 1}(z) - t E_2^{1, 1}(t z)`
+pair; these are the LMFDB's `E_k^{ψ, φ}(t z)` (`charIndexSeries_apply_eq_charEisensteinSeries`) and,
+up to the factor `-24`, `E_2^{1, 1}(z) - t E_2^{1, 1}(t z)`
 (`charIndexSeries_apply_eq_charEisensteinSeries_one`). It is a complement of the cusp forms in
 `M_k(N, χ)` (`isCompl_comap_eisensteinSpan`). The LMFDB's knowl `cmf.eisenstein_form` calls the
 Petersson-orthogonal complement of the cusp forms `E_k(N, χ)`
-(`ModularForm.eisensteinFormCharSpace`); the two agree exactly when the series are orthogonal to
-the cusp forms (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`), as they are in
-every weight `k ≥ 1` (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`). -/
+(`ModularForm.eisensteinFormCharSpace`); the two agree exactly when the series are orthogonal to the
+cusp forms (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_iff`), as they are in every
+weight `k ≥ 1` (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`). -/
 noncomputable def eisensteinSpan : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   Submodule.span ℂ (charIndexSeries '' {a | a.nebentypus = χ})
 
@@ -280,15 +280,15 @@ variable (k) in
 `cmf.subspaces`) of weight `k ≥ 1`, level `N` and character `χ`: the span of the series of the new
 indices (`IsNewCharIndex`) whose characters induce `χ`, that is of the Eisenstein series
 `E_k^{χ₁, χ₂}` of primitive characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂` with `χ₁ χ₂ = χ` and
-`N₁ N₂ = N`, and in weight `2` and trivial character, when `N = p` is prime, of
-`E₂(z) - p E₂(p z)` (`eisensteinSpanNew_two_one`). -/
+`N₁ N₂ = N`, and in weight `2` and trivial character, when `N = p` is prime, of `E₂(z) - p E₂(p z)`
+(`eisensteinSpanNew_two_one`). -/
 noncomputable def eisensteinSpanNew : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   Submodule.span ℂ (charIndexSeries '' {a | a.nebentypus = χ ∧ IsNewCharIndex a})
 
 variable (k) in
 /-- The **old Eisenstein subspace** `E_k^old(N, χ)` (LMFDB `cmf.eisenstein_newspace`) of weight
-`k ≥ 1`, level `N` and character `χ`: the span of the images of the Eisenstein subspaces
-`E_k(M, ψ)` (`eisensteinSpan`) under the level-raising maps `V_d : f(z) ↦ f(d z)` (Tau Ceti's
+`k ≥ 1`, level `N` and character `χ`: the span of the images of the Eisenstein subspaces `E_k(M, ψ)`
+(`eisensteinSpan`) under the level-raising maps `V_d : f(z) ↦ f(d z)` (Tau Ceti's
 `TauCeti.ModularForm.levelRaise`), over the proper divisors `M` of `N`, the divisors `d` of `N / M`
 and the characters `ψ` modulo `M` that induce `χ`. It lies in `E_k(N, χ)`
 (`eisensteinSpanOld_le_eisensteinSpan`). -/
@@ -369,8 +369,8 @@ lemma disjoint_eisensteinSpan_map_cuspFormCharSpace (hk : k ≠ 0) :
 the primitive characters `ψ ≠ 1` with `cond(ψ)² = N` (the indices `(ψ, φ, 1)` with `u v = N` whose
 characters induce the trivial character, which forces `φ = ψ⁻¹` and `u = v`), together with
 `E₂(z) - p E₂(p z)` when `N = p` is prime (LeanBridge's `ModularForm.eisensteinFormsNewWeightTwo`).
-The LMFDB's text omits the series `E_2^{ψ, ψ⁻¹}`, so that for example `E_2^new(9, 1)` is spanned
-by `E_2^{ψ, ψ}` for the quadratic character `ψ` modulo `3`, and not `0`. -/
+The LMFDB's text omits the series `E_2^{ψ, ψ⁻¹}`, so that for example `E_2^new(9, 1)` is spanned by
+`E_2^{ψ, ψ}` for the quadratic character `ψ` modulo `3`, and not `0`. -/
 lemma eisensteinSpanNew_two_one : eisensteinSpanNew 2 (1 : (ZMod N)ˣ →* ℂˣ) = Submodule.span ℂ
     (charIndexSeries '' {a : CharIndex N 2 | a.nebentypus = 1 ∧ a.t = 1 ∧ a.u * a.v = N ∧
       (a.psi ≠ 1 ∨ a.phi ≠ 1)}) ⊔ eisensteinFormsNewWeightTwo N := by
@@ -402,8 +402,8 @@ lemma eisensteinSpanNew_two_one : eisensteinSpanNew 2 (1 : (ZMod N)ˣ →* ℂˣ
 
 set_option linter.deprecated false in
 /-- **The new Eisenstein subspace in weight `k ≥ 3`** is LeanBridge's
-`ModularForm.eisensteinFormsNew`, the span of the Eisenstein series `E_k^{χ₁, χ₂}` with
-`χ₁ χ₂ = χ` and `N₁ N₂ = N`. -/
+`ModularForm.eisensteinFormsNew`, the span of the Eisenstein series `E_k^{χ₁, χ₂}` with `χ₁ χ₂ = χ`
+and `N₁ N₂ = N`. -/
 @[deprecated "`ModularForm.eisensteinFormsNew` is deprecated" (since := "2026-12-02")]
 lemma eisensteinSpanNew_eq_eisensteinFormsNew :
     eisensteinSpanNew (k + 3) χ = eisensteinFormsNew (k + 3) χ (by simp) := by
@@ -586,10 +586,9 @@ lemma eisensteinSpanOld_le_eisensteinSpan : eisensteinSpanOld k χ ≤ eisenstei
   rw [eisensteinSpanOld_eq_span]
   exact Submodule.span_mono (Set.image_mono fun _ ha ↦ ha.1)
 
-/-- **The degeneracy maps preserve the Eisenstein subspace** (LMFDB `cmf.eisenstein_newspace`):
-for a proper divisor `M` of `N`, a character `ψ` modulo `M` and `d * M ∣ N`, the map
-`f(z) ↦ f(d z)` takes `E_k(M, ψ)` into `E_k(N, χ)`, where `χ` is the character modulo `N` induced
-by `ψ`. -/
+/-- **The degeneracy maps preserve the Eisenstein subspace** (LMFDB `cmf.eisenstein_newspace`): for
+a proper divisor `M` of `N`, a character `ψ` modulo `M` and `d * M ∣ N`, the map `f(z) ↦ f(d z)`
+takes `E_k(M, ψ)` into `E_k(N, χ)`, where `χ` is the character modulo `N` induced by `ψ`. -/
 lemma levelRaise_mem_eisensteinSpan (hM : M ≠ N) (hf : f ∈ eisensteinSpan k ψ) :
     ModularForm.levelRaise d (Gamma1_map_le_conjAct_scaleGL_of_dvd h) f ∈ eisensteinSpan k
       (ψ.comp (ZMod.unitsMap ((Dvd.intro_left d rfl).trans h))) :=

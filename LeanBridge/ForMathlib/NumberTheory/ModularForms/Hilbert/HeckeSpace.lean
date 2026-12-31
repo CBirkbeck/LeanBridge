@@ -3,12 +3,12 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.HeckeEigenvalue
 /-!
 # Hecke operators on the space of Hilbert modular forms
 
-The slash operator `f ↦ f ∣ₖ g` by a matrix `g ∈ GL₂(F)` with totally positive determinant
-preserves holomorphy on `ℍⁿ`, since `z ↦ g z` is holomorphic coordinatewise and the automorphy
-factor is holomorphic and nowhere zero. It also preserves boundedness and vanishing at the cusps:
-for `α ∈ SL₂(F)`, `g α = β diag(1, det g)` with `β ∈ SL₂(F)`, and the slash by `diag(1, d)`, `d`
-totally positive, is a constant times `z ↦ f(z / d)`, which keeps all the imaginary parts tending
-to infinity. Hence the Hecke operators `T_𝔭`, for primes `𝔭 = (π)` with `π` totally positive, map
+The slash operator `f ↦ f ∣ₖ g` by a matrix `g ∈ GL₂(F)` with totally positive determinant preserves
+holomorphy on `ℍⁿ`, since `z ↦ g z` is holomorphic coordinatewise and the automorphy factor is
+holomorphic and nowhere zero. It also preserves boundedness and vanishing at the cusps: for
+`α ∈ SL₂(F)`, `g α = β diag(1, det g)` with `β ∈ SL₂(F)`, and the slash by `diag(1, d)`, `d` totally
+positive, is a constant times `z ↦ f(z / d)`, which keeps all the imaginary parts tending to
+infinity. Hence the Hecke operators `T_𝔭`, for primes `𝔭 = (π)` with `π` totally positive, map
 Hilbert modular forms (LMFDB `mf.hilbert`) to Hilbert modular forms and cusp forms to cusp forms,
 and they are linear endomorphisms of the space of Hilbert modular forms of level `𝔑` and weight `k`.
 The Hecke orbit of a Hilbert modular form (LMFDB `mf.hilbert.hecke_orbit`) lies in this space.
@@ -225,9 +225,9 @@ variable {𝔑 : Ideal (𝓞 F)} {𝔟 : NarrowClassGroup F → (FractionalIdeal
 
 variable (𝔑 k 𝔟) in
 /-- The **space of Hilbert modular forms** (LMFDB `mf.hilbert`) of weight `k` and level `𝔑`,
-relative to the representatives `𝔟`: the subspace of the tuples `(f_c)` of functions on `ℍⁿ`
-whose components are holomorphic, bounded at the cusps and satisfy the transformation law of
-weight `k` for `Γ₀(𝔑)_{𝔟_c}`; these are the tuples `HilbertModularForm.toFun`. -/
+relative to the representatives `𝔟`: the subspace of the tuples `(f_c)` of functions on `ℍⁿ` whose
+components are holomorphic, bounded at the cusps and satisfy the transformation law of weight `k`
+for `Γ₀(𝔑)_{𝔟_c}`; these are the tuples `HilbertModularForm.toFun`. -/
 def space : Submodule ℂ (NarrowClassGroup F → ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ) where
   carrier := {f | ∀ c, IsHolomorphic (f c) ∧ IsBoundedAtCusps k (f c) ∧
     f c ∈ slashInvariants k (gammaZero (𝔟 c : FractionalIdeal (𝓞 F)⁰ F) (glPlus (𝔟 c : _)) 𝔑)}

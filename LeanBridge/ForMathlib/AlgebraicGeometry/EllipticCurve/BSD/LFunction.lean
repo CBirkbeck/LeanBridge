@@ -5,13 +5,13 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 # The analytic rank and the special value of an elliptic curve
 
 The L-function `L(E / K, s)` of a Weierstrass curve `E` over a number field `K` is the Dirichlet
-series of Mathlib's formal L-function `WeierstrassCurve.LFunction`, in the arithmetic
-normalisation of weight `1`, with central point `s = 1`. Its analytic continuation is not
-formalised (for `K = ℚ` it follows from the modularity theorem), so the analytic L-function of `E`
-is taken as given: an analytic L-function whose arithmetic normalisation of weight `1` has the
-Dirichlet coefficients of `L(E / K, s)` (`WeierstrassCurve.IsAnalyticLFunction`). Its continuation
-is determined by these coefficients, so the analytic rank and the special value of `E` are
-well defined: they are those of any analytic L-function of `E` (`WeierstrassCurve.analyticRank_eq`,
+series of Mathlib's formal L-function `WeierstrassCurve.LFunction`, in the arithmetic normalisation
+of weight `1`, with central point `s = 1`. Its analytic continuation is not formalised (for `K = ℚ`
+it follows from the modularity theorem), so the analytic L-function of `E` is taken as given: an
+analytic L-function whose arithmetic normalisation of weight `1` has the Dirichlet coefficients of
+`L(E / K, s)` (`WeierstrassCurve.IsAnalyticLFunction`). Its continuation is determined by these
+coefficients, so the analytic rank and the special value of `E` are well defined: they are those of
+any analytic L-function of `E` (`WeierstrassCurve.analyticRank_eq`,
 `WeierstrassCurve.specialValue_eq`), with the junk value `0` if there is none.
 
 ## Main definitions
@@ -23,15 +23,15 @@ well defined: they are those of any analytic L-function of `E` (`WeierstrassCurv
 
 ## Main results
 
-* `WeierstrassCurve.IsAnalyticLFunction.arithmeticNormalization_eq_LSeries`: an analytic
-  L-function of `E` continues Mathlib's L-series `WeierstrassCurve.LSeries` of `E`.
-* `WeierstrassCurve.analyticRank_eq` and `WeierstrassCurve.specialValue_eq`: the analytic rank
-  and the special value of `E` are those of any analytic L-function of `E`.
-* `WeierstrassCurve.analyticRank_eq_analyticOrderNatAt`: the analytic rank is the order of
-  vanishing of `L(E, s)` at `s = 1`.
+* `WeierstrassCurve.IsAnalyticLFunction.arithmeticNormalization_eq_LSeries`: an analytic L-function
+  of `E` continues Mathlib's L-series `WeierstrassCurve.LSeries` of `E`.
+* `WeierstrassCurve.analyticRank_eq` and `WeierstrassCurve.specialValue_eq`: the analytic rank and
+  the special value of `E` are those of any analytic L-function of `E`.
+* `WeierstrassCurve.analyticRank_eq_analyticOrderNatAt`: the analytic rank is the order of vanishing
+  of `L(E, s)` at `s = 1`.
 * `WeierstrassCurve.iteratedDeriv_eq_zero_of_lt_analyticRank`,
-  `WeierstrassCurve.specialValue_eq_iteratedDeriv` and `WeierstrassCurve.specialValue_ne_zero`:
-  the special value is the first nonzero value of `L⁽ʳ⁾(E, 1) / r!`.
+  `WeierstrassCurve.specialValue_eq_iteratedDeriv` and `WeierstrassCurve.specialValue_ne_zero`: the
+  special value is the first nonzero value of `L⁽ʳ⁾(E, 1) / r!`.
 -/
 
 open scoped Nat
@@ -44,26 +44,25 @@ variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K) {L L' : 
 variable (L) in
 /-- An analytic L-function `L` is the **analytic L-function of** a Weierstrass curve `W` over a
 number field: its arithmetic normalisation of weight `1` is the L-series of `W`, that is, its
-Dirichlet coefficients `aₙ / √n` come from the coefficients `aₙ` of `WeierstrassCurve.LFunction`.
-By the modularity theorem, every elliptic curve over `ℚ` has one. -/
+Dirichlet coefficients `aₙ / √n` come from the coefficients `aₙ` of `WeierstrassCurve.LFunction`. By
+the modularity theorem, every elliptic curve over `ℚ` has one. -/
 def IsAnalyticLFunction : Prop :=
   ∀ n, L.arithmeticCoeff 1 n = W.LFunction n
 
 open scoped Classical in
 /-- The **analytic rank** (LMFDB `ec.q.analytic_rank`) of a Weierstrass curve over a number field:
-the analytic rank of its L-function `L(E, s)`, its order of vanishing at the central point
-`s = 1`. It is the analytic rank of any analytic L-function of `W` (`analyticRank_eq`), and takes
-the junk value `0` if `L(E, s)` has no analytic continuation of the LMFDB's form. -/
+the analytic rank of its L-function `L(E, s)`, its order of vanishing at the central point `s = 1`.
+It is the analytic rank of any analytic L-function of `W` (`analyticRank_eq`), and takes the junk
+value `0` if `L(E, s)` has no analytic continuation of the LMFDB's form. -/
 noncomputable def analyticRank : ℕ :=
   if h : ∃ L, W.IsAnalyticLFunction L then h.choose.analyticRank else 0
 
 open scoped Classical in
 /-- The **special value** (LMFDB `ec.special_value`, `ec.q.special_value`) of a Weierstrass curve
 over a number field: the leading coefficient of its L-function `L(E, s)` at the central point
-`s = 1`, that is, the first nonzero value of `L⁽ʳ⁾(E, 1) / r!`
-(`specialValue_eq_iteratedDeriv`). It is the leading coefficient of any analytic L-function of
-`W` (`specialValue_eq`), and takes the junk value `0` if `L(E, s)` has no analytic continuation of
-the LMFDB's form. -/
+`s = 1`, that is, the first nonzero value of `L⁽ʳ⁾(E, 1) / r!` (`specialValue_eq_iteratedDeriv`). It
+is the leading coefficient of any analytic L-function of `W` (`specialValue_eq`), and takes the junk
+value `0` if `L(E, s)` has no analytic continuation of the LMFDB's form. -/
 noncomputable def specialValue : ℂ :=
   if h : ∃ L, W.IsAnalyticLFunction L then h.choose.leadingCoeff else 0
 
@@ -116,8 +115,8 @@ lemma iteratedDeriv_eq_zero_of_lt_analyticRank (hL : W.IsAnalyticLFunction L)
   (iteratedDeriv_arithmeticNormalization_one k).trans <|
     L.iteratedDeriv_eq_zero_of_lt_analyticRank <| analyticRank_eq hL ▸ hk
 
-/-- The special value of a Weierstrass curve is `L⁽ʳ⁾(E, 1) / r!`, where `r` is its analytic
-rank. -/
+/-- The special value of a Weierstrass curve is `L⁽ʳ⁾(E, 1) / r!`, where `r` is its analytic rank.
+-/
 lemma specialValue_eq_iteratedDeriv (hL : W.IsAnalyticLFunction L) : W.specialValue =
     iteratedDeriv W.analyticRank (L.arithmeticNormalization 1) 1 / W.analyticRank ! := by
   rw [specialValue_eq hL, iteratedDeriv_arithmeticNormalization_one, analyticRank_eq hL]

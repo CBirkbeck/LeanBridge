@@ -78,8 +78,8 @@ lemma squareAndMultiply_eq_pow {m b e} :
   rw [squareAndMultiply_aux_eq_pow ]
   simp only [Nat.cast_one, ZMod.natCast_mod, one_mul]
 
-/-- Tactic to simplify expressions of the form `(a : ZMod m) ^ n` using a tail-recursive
-algorithm. -/
+/-- Tactic to simplify expressions of the form `(a : ZMod m) ^ n` using a tail-recursive algorithm.
+-/
 macro "zmod_pow" : tactic =>
   `(tactic| (
     try simp only [Int.cast_ofNat]

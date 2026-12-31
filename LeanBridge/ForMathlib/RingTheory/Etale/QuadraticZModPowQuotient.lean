@@ -9,19 +9,19 @@ import TauCeti.NumberTheory.NumberField.QuadraticAlgebra
 # The non-split algebra over `ℤ/p^eℤ` as a quotient `O/p^eO`
 
 Let `p` be a prime and `e ≥ 1`. If `O` is a commutative ring in which `p O` is a prime ideal, with
-`#(O/pO) = p²` and `#(O/p^eO) = p^{2e}`, then `O/p^eO` is the non-split algebra over `ℤ/p^eℤ`
-(LMFDB `gl2.cartan`): `O/pO` is a finite domain, hence the field `𝔽_{p²}`, and the reduction
-`O/p^eO → O/pO` is surjective with kernel `p (O/p^eO)`, so the non-split algebra, which is
-formally smooth, lifts to an isomorphism onto `O/p^eO`. The cardinalities hold for every `O` free
-of rank `2` over `ℤ_p` or over `ℤ`, since `O/tO ≅ (Λ/tΛ) ⊗ O ≅ (Λ/tΛ)²` for such an algebra over
-`Λ`. This covers the knowl's two descriptions:
+`#(O/pO) = p²` and `#(O/p^eO) = p^{2e}`, then `O/p^eO` is the non-split algebra over `ℤ/p^eℤ` (LMFDB
+`gl2.cartan`): `O/pO` is a finite domain, hence the field `𝔽_{p²}`, and the reduction
+`O/p^eO → O/pO` is surjective with kernel `p (O/p^eO)`, so the non-split algebra, which is formally
+smooth, lifts to an isomorphism onto `O/p^eO`. The cardinalities hold for every `O` free of rank `2`
+over `ℤ_p` or over `ℤ`, since `O/tO ≅ (Λ/tΛ) ⊗ O ≅ (Λ/tΛ)²` for such an algebra over `Λ`. This
+covers the knowl's two descriptions:
 * the unramified extension of degree `2` of `ℤ_p`, a free `ℤ_p`-algebra of rank `2` in which `p`
   generates the maximal ideal, that is, in which `p O` is prime;
 * a quadratic order in which `p` is inert, that is, an order `O` of a quadratic number field (Tau
   Ceti's `NumberFieldOrder`), free of rank `2` over `ℤ`, with `p O` prime.
 
-The statements are ring isomorphisms: a ring has at most one `ℤ/p^eℤ`-algebra structure, so they
-are isomorphisms of `ℤ/p^eℤ`-algebras.
+The statements are ring isomorphisms: a ring has at most one `ℤ/p^eℤ`-algebra structure, so they are
+isomorphisms of `ℤ/p^eℤ`-algebras.
 
 ## Main results
 
@@ -33,17 +33,17 @@ are isomorphisms of `ℤ/p^eℤ`-algebras.
 * `Matrix.GeneralLinearGroup.isPrime_span_natCast_quadraticAlgebra_padicInt`: `p` is inert in the
   free `ℤ_p`-algebra `ℤ_p[ω]` of rank `2`, `ω² = a + b ω` with `a` and `b` lifting the coefficients
   of `𝔽_{p²}`.
-* `Matrix.GeneralLinearGroup.nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_int`: the case of a
-  free `ℤ`-algebra of rank `2`.
-* `Matrix.GeneralLinearGroup.nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_numberFieldOrder`
-  (LMFDB `gl2.cartan`): the case of a quadratic order in which `p` is inert.
+* `Matrix.GeneralLinearGroup.nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_int`: the case of a free
+  `ℤ`-algebra of rank `2`.
+* `Matrix.GeneralLinearGroup.nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_numberFieldOrder` (LMFDB
+  `gl2.cartan`): the case of a quadratic order in which `p` is inert.
 * `Matrix.GeneralLinearGroup.isPrime_span_natCast_ofIsFractionRing_quadraticAlgebra`: every prime
   `p` is inert in the order `ℤ[ω]` of the quadratic field `ℚ(ω)`, with `ω` as above.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.finrank_int_toSubalgebra`: an order of a number
-  field `K` has rank `[K : ℚ]` over `ℤ`.
+* `TauCeti.GlobalNumberFields.NumberFieldOrder.finrank_int_toSubalgebra`: an order of a number field
+  `K` has rank `[K : ℚ]` over `ℤ`.
 
-The ring of integers of Tau Ceti's unramified quadratic extension `TauCeti.unramifiedExtension ℚ_[p]
-Ω 2` is such a free `ℤ_p`-algebra: see
+The ring of integers of Tau Ceti's unramified quadratic extension
+`TauCeti.unramifiedExtension ℚ_[p] Ω 2` is such a free `ℤ_p`-algebra: see
 `LeanBridge.ForMathlib.NumberTheory.LocalField.UnramifiedNonsplitCartan`.
 -/
 
@@ -137,10 +137,10 @@ lemma nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_isPrime (hp : (Ideal.span {
     hker (GaloisField.algEquivGaloisField p 2 h₁).toRingEquiv with ⟨φ⟩
   exact ⟨φ.symm.toRingEquiv⟩
 
-/-- **`O/p^eO` for the unramified quadratic extension `O` of `ℤ_p`** (LMFDB `gl2.cartan`): if `O`
-is a free `ℤ_p`-algebra of rank `2` in which `p O` is a prime ideal, such as the ring of integers
-of the unramified quadratic extension of `ℚ_p`, then `O/p^eO` is isomorphic to the non-split
-algebra `NonsplitCartanAlgebraPow p e`. -/
+/-- **`O/p^eO` for the unramified quadratic extension `O` of `ℤ_p`** (LMFDB `gl2.cartan`): if `O` is
+a free `ℤ_p`-algebra of rank `2` in which `p O` is a prime ideal, such as the ring of integers of
+the unramified quadratic extension of `ℚ_p`, then `O/p^eO` is isomorphic to the non-split algebra
+`NonsplitCartanAlgebraPow p e`. -/
 lemma nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_padicInt [Algebra ℤ_[p] O]
     (b : Basis (Fin 2) ℤ_[p] O) (hp : (Ideal.span {(p : O)}).IsPrime) :
     Nonempty (O ⧸ Ideal.span {(p : O) ^ e} ≃+* NonsplitCartanAlgebraPow p e) := by

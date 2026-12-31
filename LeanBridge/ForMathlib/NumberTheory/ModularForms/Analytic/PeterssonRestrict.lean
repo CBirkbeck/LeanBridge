@@ -4,9 +4,9 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.Petersson
 /-!
 # The Petersson scalar product under restriction to a subgroup of finite index
 
-Let `Γ' ≤ Γ` be subgroups of finite index of `SL(2, ℤ)`, and `Γ̄' ≤ Γ̄` their images in
-`PSL(2, ℤ)`. A modular form `f` and a cusp form `g` of weight `k` for `Γ` are also forms for `Γ'`
-(Mathlib's `ModularForm.restrict`, `CuspForm.restrict`). A fundamental domain for `Γ̄'` is tiled by
+Let `Γ' ≤ Γ` be subgroups of finite index of `SL(2, ℤ)`, and `Γ̄' ≤ Γ̄` their images in `PSL(2, ℤ)`.
+A modular form `f` and a cusp form `g` of weight `k` for `Γ` are also forms for `Γ'` (Mathlib's
+`ModularForm.restrict`, `CuspForm.restrict`). A fundamental domain for `Γ̄'` is tiled by
 `[Γ̄ : Γ̄']` translates of a fundamental domain for `Γ̄` by elements of `Γ̄`, under which the
 Petersson integrand `conj(g) f y^k` is invariant, so the Petersson integral over a fundamental
 domain of `Γ'` is `[Γ̄ : Γ̄']` times the one over a fundamental domain of `Γ`. With the LMFDB's
@@ -53,10 +53,10 @@ lemma peterssonInner_iUnion_restrict (hle : Γ' ≤ Γ) : peterssonInner k
       (f.restrict hle') hD' (.inr ⟨g.restrict hle', rfl⟩)).congr_fun_ae (ae_of_all _ fun τ ↦ ?_))
   exact congrArg (· * _) (mul_comm _ _)
 
-/-- **The Petersson scalar product under restriction to a subgroup of finite index**: for
-`Γ' ≤ Γ` of finite index in `SL(2, ℤ)`, a modular form `f` and a cusp form `g` of weight `k` for
-`Γ`, `[SL(2, ℤ) : Γ'] ⟨f, g⟩_Γ' = [Γ̄ : Γ̄'] [SL(2, ℤ) : Γ] ⟨f, g⟩_Γ`, where `Γ̄ ⊇ Γ̄'` are the
-images of `Γ ⊇ Γ'` in `PSL(2, ℤ)`. -/
+/-- **The Petersson scalar product under restriction to a subgroup of finite index**: for `Γ' ≤ Γ`
+of finite index in `SL(2, ℤ)`, a modular form `f` and a cusp form `g` of weight `k` for `Γ`,
+`[SL(2, ℤ) : Γ'] ⟨f, g⟩_Γ' = [Γ̄ : Γ̄'] [SL(2, ℤ) : Γ] ⟨f, g⟩_Γ`, where `Γ̄ ⊇ Γ̄'` are the images of
+`Γ ⊇ Γ'` in `PSL(2, ℤ)`. -/
 lemma peterssonScalarProduct_restrict (hle : Γ' ≤ Γ) : (Γ'.index : ℂ) * peterssonScalarProduct
     (f.restrict (Subgroup.map_mono hle)) (g.restrict (Subgroup.map_mono hle)) =
       (Γ'.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))).relIndex

@@ -7,13 +7,13 @@ import Mathlib.NumberTheory.NumberField.Units.Basic
 
 Let `f = (f_c)` be a Hilbert modular form (LMFDB `mf.hilbert`) over a totally real field `F`, with
 components indexed by representatives `𝔟_c` of the narrow class group, and let `𝔡` be the different
-of `𝒪_F`. The component `f_c` has a Fourier expansion `∑ a_c(ν) e^{2πi Tr(νz)}` over
-`ν ∈ 𝔟_c𝔡⁻¹` (`Hilbert/FourierExpansion.lean`). For a nonzero ideal `𝔪` of `𝒪_F`, the LMFDB's
-coefficient `a_𝔪` (Shimura's `C(𝔪, f)`) is `a_c(ν)` for a totally positive `ν` with
-`(ν) 𝔟_c⁻¹ 𝔡 = 𝔪`: such `ν` exist exactly for the class `c = [𝔡𝔪⁻¹]`, where they exist, and they are
-unique up to totally positive units `ε` of `𝒪_F`. In parallel weight `a_c(εν) = a_c(ν)`, by the
-transformation law under `diag(1, ε) ∈ Γ₀(𝔑)_{𝔟_c}`, whose automorphy factor is
-`N(ε)^{-k/2} = 1`, and the uniqueness of Fourier expansions, so `a_𝔪` is well defined.
+of `𝒪_F`. The component `f_c` has a Fourier expansion `∑ a_c(ν) e^{2πi Tr(νz)}` over `ν ∈ 𝔟_c𝔡⁻¹`
+(`Hilbert/FourierExpansion.lean`). For a nonzero ideal `𝔪` of `𝒪_F`, the LMFDB's coefficient `a_𝔪`
+(Shimura's `C(𝔪, f)`) is `a_c(ν)` for a totally positive `ν` with `(ν) 𝔟_c⁻¹ 𝔡 = 𝔪`: such `ν` exist
+exactly for the class `c = [𝔡𝔪⁻¹]`, where they exist, and they are unique up to totally positive
+units `ε` of `𝒪_F`. In parallel weight `a_c(εν) = a_c(ν)`, by the transformation law under
+`diag(1, ε) ∈ Γ₀(𝔑)_{𝔟_c}`, whose automorphy factor is `N(ε)^{-k/2} = 1`, and the uniqueness of
+Fourier expansions, so `a_𝔪` is well defined.
 
 A Hecke eigenform is normalised if `a_(1) = 1`. The relation `a_𝔪(f) = λ_𝔪 a_(1)(f)` between the
 coefficients and the Hecke eigenvalues `λ_𝔪` of `HilbertModularForm.heckeIdealSpace`, which in the
@@ -232,12 +232,12 @@ lemma mem_fourierDual_of_isIdealIndex (hν : IsIdealIndex 𝔟 𝔪 ν) :
 
 variable (𝔪) in
 /-- The **Fourier coefficient `a_𝔪`** (LMFDB `mf.hilbert.q_expansion`; Shimura's `C(𝔪, f)`) of a
-Hilbert modular form `f` at a nonzero ideal `𝔪` of `𝒪_F`: the coefficient `a_c(ν)` of the
-component `c = [𝔡𝔪⁻¹]` at a totally positive `ν` with `(ν) 𝔟_c⁻¹ 𝔡 = 𝔪`. In the knowl's notation,
-`𝔞 = 𝔟_c⁻¹` and `u = ν`. In parallel weight and for `F` totally real, it does not depend on the
-choice of `ν` (`HilbertModularForm.idealCoeff_eq`); in non-parallel weight `a_c(εν)` differs from
-`a_c(ν)` by `∏_w w(ε)^{k_w/2}`, so the LMFDB's `a_𝔪` needs a choice there. It is the junk value `0`
-if `f_c` has no Fourier expansion, which does not happen for `F` totally real
+Hilbert modular form `f` at a nonzero ideal `𝔪` of `𝒪_F`: the coefficient `a_c(ν)` of the component
+`c = [𝔡𝔪⁻¹]` at a totally positive `ν` with `(ν) 𝔟_c⁻¹ 𝔡 = 𝔪`. In the knowl's notation, `𝔞 = 𝔟_c⁻¹`
+and `u = ν`. In parallel weight and for `F` totally real, it does not depend on the choice of `ν`
+(`HilbertModularForm.idealCoeff_eq`); in non-parallel weight `a_c(εν)` differs from `a_c(ν)` by
+`∏_w w(ε)^{k_w/2}`, so the LMFDB's `a_𝔪` needs a choice there. It is the junk value `0` if `f_c` has
+no Fourier expansion, which does not happen for `F` totally real
 (`HilbertModularForm.hasHilbertFourierExpansion_toFun`). -/
 noncomputable def idealCoeff : ℂ :=
   fourierCoeff (𝔟 (idealComponent 𝔪)) (f.toFun (idealComponent 𝔪))

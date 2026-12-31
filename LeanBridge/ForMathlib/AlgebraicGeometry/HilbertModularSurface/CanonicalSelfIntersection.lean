@@ -6,12 +6,12 @@ import TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic
 
 Let `X` be a smooth projective surface over a field `k`, such as a Hilbert modular surface. The
 **intersection number** of two line bundles `L` and `M` on `X` is
-`(L · M) = χ(𝒪_X) - χ(L⁻¹) - χ(M⁻¹) + χ(L⁻¹ ⊗ M⁻¹)` (Beauville, *Complex algebraic surfaces*,
-I.4; Hartshorne, *Algebraic geometry*, V, Exercise 1.1), where `χ(G) = ∑ᵢ (-1)ⁱ dim_k Hⁱ(X, G)` is
-the Euler characteristic of a coherent sheaf `G`, a sum over `i ≤ 2` since the cohomology of a
-coherent sheaf on a surface vanishes in degrees `i > 2`. By Beauville's theorem it is a symmetric
-bilinear form on the Picard group, and `(𝒪(C) · 𝒪(D))` is the number of intersection points of two
-curves `C` and `D` meeting transversally; only the symmetry is formalised here
+`(L · M) = χ(𝒪_X) - χ(L⁻¹) - χ(M⁻¹) + χ(L⁻¹ ⊗ M⁻¹)` (Beauville, *Complex algebraic surfaces*, I.4;
+Hartshorne, *Algebraic geometry*, V, Exercise 1.1), where `χ(G) = ∑ᵢ (-1)ⁱ dim_k Hⁱ(X, G)` is the
+Euler characteristic of a coherent sheaf `G`, a sum over `i ≤ 2` since the cohomology of a coherent
+sheaf on a surface vanishes in degrees `i > 2`. By Beauville's theorem it is a symmetric bilinear
+form on the Picard group, and `(𝒪(C) · 𝒪(D))` is the number of intersection points of two curves `C`
+and `D` meeting transversally; only the symmetry is formalised here
 (`AlgebraicGeometry.Scheme.surfaceIntersectionNumber_comm`). The **self-intersection of the
 canonical divisor** `K` (LMFDB `hmsurface.k2`) is `K² = (ω_X · ω_X)` for the canonical line bundle
 `ω_X = ⋀² Ω_{X/k}`. The knowl notes that it is also the first Chern number `c₁²` of `X`, as
@@ -22,17 +22,17 @@ monoidal category of `𝒪_X`-modules, whose tensor product is used: by definiti
 `SheafOfModules.dual L`, which gives the inverse in its Picard group
 `TauCeti.AlgebraicGeometry.LineBundleClass X`. The Euler characteristic `χ` is Tau Ceti's truncated
 Euler characteristic `AlgebraicGeometry.Scheme.Modules.eulerCharBelow` in degrees `< 3`. The
-definitions make sense for any scheme `X` over `k` and any `𝒪_X`-modules `L` and `M`; they give
-the intersection numbers when `X` is a smooth projective surface and `L` and `M` are line bundles.
-The canonical sheaf is `AlgebraicGeometry.Scheme.canonicalSheaf`, `⋀ⁿ Ω_{X/k}` for the dimension
-`n` of `X`, which is `2` for a surface. The knowl's `K²` is that of a Hilbert modular surface,
-which is not available.
+definitions make sense for any scheme `X` over `k` and any `𝒪_X`-modules `L` and `M`; they give the
+intersection numbers when `X` is a smooth projective surface and `L` and `M` are line bundles. The
+canonical sheaf is `AlgebraicGeometry.Scheme.canonicalSheaf`, `⋀ⁿ Ω_{X/k}` for the dimension `n` of
+`X`, which is `2` for a surface. The knowl's `K²` is that of a Hilbert modular surface, which is not
+available.
 
 ## Main definitions
 
 * `AlgebraicGeometry.Scheme.surfaceIntersectionNumber`: the intersection number `(L · M)`.
-* `AlgebraicGeometry.Scheme.canonicalSelfIntersection` (LMFDB `hmsurface.k2`): the
-  self-intersection `K²` of the canonical divisor.
+* `AlgebraicGeometry.Scheme.canonicalSelfIntersection` (LMFDB `hmsurface.k2`): the self-intersection
+  `K²` of the canonical divisor.
 
 ## Main results
 
@@ -60,8 +60,8 @@ noncomputable def surfaceIntersectionNumber : ℤ :=
 
 /-- The **self-intersection `K²` of the canonical divisor** (LMFDB `hmsurface.k2`) of a smooth
 projective surface `X` over `k`, such as a Hilbert modular surface: the intersection number
-`(ω_X · ω_X) = χ(𝒪_X) - 2 χ(ω_X⁻¹) + χ(ω_X⁻²)` of its canonical line bundle `ω_X = ⋀² Ω_{X/k}`
-with itself. It is also the first Chern number `c₁²` of `X`. -/
+`(ω_X · ω_X) = χ(𝒪_X) - 2 χ(ω_X⁻¹) + χ(ω_X⁻²)` of its canonical line bundle `ω_X = ⋀² Ω_{X/k}` with
+itself. It is also the first Chern number `c₁²` of `X`. -/
 noncomputable def canonicalSelfIntersection : ℤ :=
   X.surfaceIntersectionNumber k (X.canonicalSheaf k) (X.canonicalSheaf k)
 

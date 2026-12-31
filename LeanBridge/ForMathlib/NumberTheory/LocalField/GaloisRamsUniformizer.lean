@@ -5,8 +5,8 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeUnramifiedBase
 
 Let `L / K` be a finite Galois extension of nonarchimedean local fields with group `G`, lower
 ramification groups `G_i` and a uniformiser `π_L`. LMFDB `lf.rams` states that a ram of `L / K` is
-any number of the form `v_L(σ(π_L) - π_L) - 1` for some `σ ≠ 1` in the wild inertia group of `G`,
-so that the rams of a Galois extension are positive integers. This file proves it, for the rams
+any number of the form `v_L(σ(π_L) - π_L) - 1` for some `σ ≠ 1` in the wild inertia group of `G`, so
+that the rams of a Galois extension are positive integers. This file proves it, for the rams
 `IsNonarchimedeanLocalField.ramsOfIsGalois`, the positive lower ramification jumps `i`, repeated
 `log_p [G_i : G_{i + 1}]` times, and the wild inertia group `G_1`.
 
@@ -98,9 +98,9 @@ lemma mem_ramsOfIsGalois_iff : n ∈ ramsOfIsGalois K L ↔
       lowerRamificationGroup_eq_bot_of_largestLowerJump_lt h₁]
 
 /-- **The rams of a Galois extension through a uniformiser** (LMFDB `lf.rams`): for a finite Galois
-extension `L / K` of nonarchimedean local fields and a uniformiser `π_L` of `L`, a ram of `L / K`
-is any number of the form `v_L(σ π_L - π_L) - 1` for some `σ ≠ 1` in the wild inertia group `G_1`
-of `Gal(L / K)`: a natural number `n` is a ram if and only if `v_L(σ π_L - π_L) = n + 1` for such a
+extension `L / K` of nonarchimedean local fields and a uniformiser `π_L` of `L`, a ram of `L / K` is
+any number of the form `v_L(σ π_L - π_L) - 1` for some `σ ≠ 1` in the wild inertia group `G_1` of
+`Gal(L / K)`: a natural number `n` is a ram if and only if `v_L(σ π_L - π_L) = n + 1` for such a
 `σ`. -/
 lemma mem_ramsOfIsGalois_iff_exists_addVal (hπ : Irreducible π) : n ∈ ramsOfIsGalois K L ↔
     ∃ σ ∈ lowerRamificationGroup K L 1, σ ≠ 1 ∧ addVal 𝒪[L] (σ • π - π) = (n + 1 : ℕ) := by

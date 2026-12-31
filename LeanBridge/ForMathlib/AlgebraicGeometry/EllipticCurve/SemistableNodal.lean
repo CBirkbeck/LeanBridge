@@ -11,8 +11,8 @@ that at no height-one prime `v` of `O` does a minimal equation over the local ri
 additive reduction. The LMFDB calls an elliptic curve semistable if it has multiplicative reduction
 at every bad prime (`WeierstrassCurve.isSemistable_iff_forall_hasMultiplicativeReduction`), and
 defines multiplicative reduction as a nodal singularity of the reduction, which is
-`WeierstrassCurve.hasMultiplicativeReduction_iff_hasNode`: so a curve is semistable exactly when
-its reduction at every bad prime has a node (`WeierstrassCurve.isSemistable_iff_forall_hasNode`).
+`WeierstrassCurve.hasMultiplicativeReduction_iff_hasNode`: so a curve is semistable exactly when its
+reduction at every bad prime has a node (`WeierstrassCurve.isSemistable_iff_forall_hasNode`).
 
 The knowl `ec.reduction` also says that `W` has potential good reduction if its `j`-invariant is
 integral, and that such a curve cannot be semistable unless it has good reduction everywhere. Here
@@ -22,9 +22,9 @@ depend on the prime) at every height-one prime
 (`WeierstrassCurve.forall_hasPotentialGoodReduction_iff_isInteger_j`), and a semistable curve with
 integral `j`-invariant has good reduction everywhere
 (`WeierstrassCurve.IsSemistable.hasGoodReduction_of_isInteger_j`): at a prime of bad reduction a
-semistable curve has multiplicative reduction, where `j` has a pole. The potential good reduction
-of LMFDB `ec.potential_good_reduction`, everywhere good reduction over one finite extension of `F`,
-and its equivalence with the integrality of `j` are formalised in
+semistable curve has multiplicative reduction, where `j` has a pole. The potential good reduction of
+LMFDB `ec.potential_good_reduction`, everywhere good reduction over one finite extension of `F`, and
+its equivalence with the integrality of `j` are formalised in
 `LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.PotentialGoodReduction`.
 
 ## Main results
@@ -50,8 +50,8 @@ variable {O : Type*} [CommRing O] [IsDedekindDomain O] {F : Type*} [Field F] [Al
   [IsFractionRing O F] (W : WeierstrassCurve F) [W.IsElliptic]
 
 /-- **An elliptic curve is semistable exactly when it has multiplicative reduction at every bad
-prime** (LMFDB `ec.semistable`, `ec.q.semistable`): at every height-one prime `v` at which a
-minimal equation over `Oᵥ` has bad reduction, it has multiplicative reduction. -/
+prime** (LMFDB `ec.semistable`, `ec.q.semistable`): at every height-one prime `v` at which a minimal
+equation over `Oᵥ` has bad reduction, it has multiplicative reduction. -/
 lemma isSemistable_iff_forall_hasMultiplicativeReduction : W.IsSemistable O ↔
     ∀ v : HeightOneSpectrum O, (W.minimal (Localization.AtPrime v.asIdeal)).IsBadReduction
       (Localization.AtPrime v.asIdeal) →
@@ -92,8 +92,8 @@ lemma forall_hasPotentialGoodReduction_iff_isInteger_j :
       (hasPotentialGoodReduction_iff_isInteger_j _).mpr ⟨algebraMap O _ r, ?_⟩⟩
   rw [← hr, ← IsScalarTower.algebraMap_apply]
 
-/-- **A semistable elliptic curve with integral `j`-invariant has good reduction everywhere**
-(LMFDB `ec.reduction`, with potential good reduction read as the integrality of `j`): it cannot be
+/-- **A semistable elliptic curve with integral `j`-invariant has good reduction everywhere** (LMFDB
+`ec.reduction`, with potential good reduction read as the integrality of `j`): it cannot be
 semistable unless it has good reduction at every prime. -/
 lemma IsSemistable.hasGoodReduction_of_isInteger_j (h : W.IsSemistable O)
     (hj : IsLocalization.IsInteger O W.j) (v : HeightOneSpectrum O) :

@@ -10,8 +10,8 @@ generator of `π₁(Y - B, y₀)` at `b ∈ B` is the homotopy class of a loop t
 makes a counterclockwise loop about `b` containing no other point of `B`: it runs along a path to
 the boundary of a disc about `b` in a chart of `Y` whose only point of `B` is `b`, goes once
 counterclockwise around the boundary circle, and returns along the same path. Its class depends on
-the path, so standard generators for `π₁(Y - B, y₀)` are such classes chosen coherently, one at
-each point of `B`: they generate `π₁(Y - B, y₀)`, and their product is `1` when `B` is listed in a
+the path, so standard generators for `π₁(Y - B, y₀)` are such classes chosen coherently, one at each
+point of `B`: they generate `π₁(Y - B, y₀)`, and their product is `1` when `B` is listed in a
 suitable order. The LMFDB takes `Y` compact of genus `0`, that is the Riemann sphere, and `B`
 finite, the branch points of a quotient map; then standard generators exist and satisfy no other
 relation (`LeanBridge.RiemannSurface.exists_isStandardGeneratingSystem` and
@@ -115,8 +115,8 @@ variable (b) in
 counterclockwise loop about `b` containing no other point of `B`. It runs along a path `δ` in
 `Y - B` to the boundary of a closed disc about `b` in a chart of `Y` whose only point of `B` is `b`
 (`TauCeti.RiemannSurface.IsolatingDisc`), goes once counterclockwise around the boundary circle
-(`TauCeti.RiemannSurface.IsolatingDisc.loop`) and returns along `δ`. The LMFDB takes `Y` compact
-of genus `0` and `B` finite; on a Riemann surface the transition maps of the atlas preserve the
+(`TauCeti.RiemannSurface.IsolatingDisc.loop`) and returns along `δ`. The LMFDB takes `Y` compact of
+genus `0` and `B` finite; on a Riemann surface the transition maps of the atlas preserve the
 orientation, so that counterclockwise does not depend on the chart. The class depends on the path
 `δ`, and changing `δ` conjugates it: standard generators at all the points of `B` chosen coherently
 are `TauCeti.RiemannSurface.IsStandardGeneratingSystem`. -/

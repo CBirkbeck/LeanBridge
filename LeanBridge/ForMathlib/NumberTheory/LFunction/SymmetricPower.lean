@@ -13,8 +13,8 @@ product, of degree `r` outside a finite set `S` of primes. Its symmetric `n`-th 
 
 `L(s, symⁿ) = ∏_{p ∉ S} ∏_m (1 - m(α₁(p), …, α_r(p)) p ^ (-s))⁻¹ × ∏_{p ∈ S} L_p(s, symⁿ)`,
 
-where `m` runs over the degree-`n` monomials in `r` variables. The knowl leaves the Euler factors
-at the primes of `S` to "a more complicated recipe", which needs more information on the underlying
+where `m` runs over the degree-`n` monomials in `r` variables. The knowl leaves the Euler factors at
+the primes of `S` to "a more complicated recipe", which needs more information on the underlying
 object than `L`.
 
 For an analytic L-function (`AnalyticLFunction`) of degree `d` and conductor `N`, `S` is the set of
@@ -76,11 +76,10 @@ noncomputable def satakeParameters : Multiset ℂ :=
   (L.eulerPolynomial p).roots.map (·⁻¹)
 
 /-- The **Satake parameters of the symmetric `n`-th power** (LMFDB `lfunction.symm`) of an analytic
-L-function at `p`: the degree-`n` monomials `α_{i₁} ⋯ α_{iₙ}` in its Satake parameters
-`α₁, …, α_r`, one for each multiset `{i₁, …, iₙ}` of `n` indices, of which there are
-`multichoose r n` (`card_symmetricPowerSatakeParameters`). The indices are the positions in the
-list `Multiset.toList` of the Satake parameters, so that a repeated parameter is counted as often
-as it occurs. -/
+L-function at `p`: the degree-`n` monomials `α_{i₁} ⋯ α_{iₙ}` in its Satake parameters `α₁, …, α_r`,
+one for each multiset `{i₁, …, iₙ}` of `n` indices, of which there are `multichoose r n`
+(`card_symmetricPowerSatakeParameters`). The indices are the positions in the list `Multiset.toList`
+of the Satake parameters, so that a repeated parameter is counted as often as it occurs. -/
 noncomputable def symmetricPowerSatakeParameters : Multiset ℂ :=
   ((L.satakeParameters p).toList.sym n).map fun s : Sym ℂ n ↦ (s : Multiset ℂ).prod
 
@@ -95,9 +94,9 @@ L-function `L` (LMFDB `lfunction.symm`) if its Euler factor at every prime `p` n
 conductor of `L` is `∏_m (1 - m T)`, where `m` runs over the degree-`n` monomials in the Satake
 parameters of `L` at `p`. The Euler factors at the primes dividing the conductor of `L` are given in
 the knowl by a recipe that needs more information than `L` and that it does not state, so they are
-not constrained. The knowl also claims that they have smaller degree than the others, which fails
-in general: twisting an elliptic curve with good reduction at `p` by a quadratic character ramified
-at `p` gives a curve with additive reduction at `p`, whose symmetric square, the same as that of the
+not constrained. The knowl also claims that they have smaller degree than the others, which fails in
+general: twisting an elliptic curve with good reduction at `p` by a quadratic character ramified at
+`p` gives a curve with additive reduction at `p`, whose symmetric square, the same as that of the
 untwisted curve, has an Euler factor of full degree `3` at `p`. -/
 def IsSymmetricPower (M : AnalyticLFunction) : Prop :=
   ∀ p : ℕ, p.Prime → ¬p ∣ L.conductor → M.eulerFactor p = L.symmetricPowerEulerFactor n p
@@ -135,8 +134,8 @@ lemma ne_zero_of_mem_satakeParameters {α : ℂ} (hα : α ∈ L.satakeParameter
   rcases Multiset.mem_map.mp hα with ⟨r, hr, rfl⟩
   exact inv_ne_zero <| ne_zero_of_mem_roots_eulerPolynomial hr
 
-/-- **The Euler factor is `L_p(T) = ∏ⱼ (1 - αⱼ(p) T)`** over the Satake parameters `αⱼ(p)`: over
-`ℂ` the Euler factor splits, and its constant coefficient is `1`. -/
+/-- **The Euler factor is `L_p(T) = ∏ⱼ (1 - αⱼ(p) T)`** over the Satake parameters `αⱼ(p)`: over `ℂ`
+the Euler factor splits, and its constant coefficient is `1`. -/
 lemma prod_one_sub_C_mul_X_satakeParameters :
     ((L.satakeParameters p).map fun α ↦ 1 - C α * X).prod = L.eulerPolynomial p := by
   have h₁ : C (L.eulerPolynomial p).leadingCoeff *
@@ -161,8 +160,8 @@ lemma prod_one_sub_C_mul_X_satakeParameters :
     inv_mul_cancel₀ (ne_zero_of_mem_roots_eulerPolynomial hr), C_1]
   ring1
 
-/-- **There are `d` Satake parameters at a prime not dividing the conductor**, `d` the degree,
-where the Euler factor has degree `d`. -/
+/-- **There are `d` Satake parameters at a prime not dividing the conductor**, `d` the degree, where
+the Euler factor has degree `d`. -/
 lemma card_satakeParameters (hp : p.Prime) (hpN : ¬p ∣ L.conductor) :
     (L.satakeParameters p).card = L.degree := by
   rw [satakeParameters, Multiset.card_map, IsAlgClosed.card_roots_eq_natDegree,

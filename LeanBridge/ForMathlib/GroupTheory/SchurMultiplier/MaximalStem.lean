@@ -16,10 +16,10 @@ the Schur cover `SchurCover G`, whose kernel is `M(G)`. Hence a stem extension h
 size exactly when `|K| = |M(G)|`, and then `H₂(G, ℤ) → K` is an isomorphism.
 
 Two stem extensions of maximal size have isoclinic middle groups `C₁` and `C₂` (LMFDB
-`group.isoclinism`). Their fibre product `P` over `G` is a central extension of `G` by `K₁ × K₂`,
-so its kernel meets `P'` in a quotient of `M(G)`. The first projection maps this intersection onto
-`K₁ ≅ M(G)`, as `K₁ ≤ C₁'` is the image of the part of `P'` over `K₁`; so it is injective there,
-and the kernel `1 × K₂` of the projection `P → C₁` meets `P'` trivially. By
+`group.isoclinism`). Their fibre product `P` over `G` is a central extension of `G` by `K₁ × K₂`, so
+its kernel meets `P'` in a quotient of `M(G)`. The first projection maps this intersection onto
+`K₁ ≅ M(G)`, as `K₁ ≤ C₁'` is the image of the part of `P'` over `K₁`; so it is injective there, and
+the kernel `1 × K₂` of the projection `P → C₁` meets `P'` trivially. By
 `Group.isIsoclinic_of_surjective` the group `P` is isoclinic to `C₁`, and in the same way to `C₂`.
 When `G` is perfect (LMFDB `group.perfect`), so are `C₁` and `C₂`, and both projections map `P'`
 isomorphically onto them: `C₁ ≅ C₂`.
@@ -33,8 +33,8 @@ isomorphically onto them: `C₁ ≅ C₂`.
 
 ## Main results
 
-* `MonoidHom.nat_card_ker_inf_commutator_le` (LMFDB `group.stem_extension`): for a central
-  extension `π : C → G` of a finite group, `|ker π ∩ C'| ≤ |M(G)|`.
+* `MonoidHom.nat_card_ker_inf_commutator_le` (LMFDB `group.stem_extension`): for a central extension
+  `π : C → G` of a finite group, `|ker π ∩ C'| ≤ |M(G)|`.
 * `GroupExtension.IsStem.surjective_H2ToKernel` (LMFDB `group.schur_multiplier`,
   `group.stem_extension`): the kernel of a stem extension is a quotient of the Schur multiplier.
 * `GroupExtension.IsStem.nat_card_kernel_le` (LMFDB `group.schur_multiplier`,
@@ -49,8 +49,8 @@ isomorphically onto them: `C₁ ≅ C₂`.
 * `GroupExtension.IsMaximalStem.bijective_H2ToKernel` (LMFDB `group.stem_extension`,
   `group.schur_multiplier`): the kernel of a stem extension of maximal size is isomorphic to the
   Schur multiplier.
-* `SchurCover.isMaximalStem_extension` (LMFDB `group.stem_extension`, `group.schur_multiplier`):
-  the Schur cover is a stem extension of maximal size.
+* `SchurCover.isMaximalStem_extension` (LMFDB `group.stem_extension`, `group.schur_multiplier`): the
+  Schur cover is a stem extension of maximal size.
 * `GroupExtension.IsMaximalStem.isIsoclinic` (LMFDB `group.stem_extension`): the middle groups of
   two stem extensions of maximal size are isoclinic.
 * `GroupExtension.IsStem.isPerfect`: the middle group of a stem extension of a perfect group is
@@ -60,8 +60,8 @@ isomorphically onto them: `C₁ ≅ C₂`.
 
 ## References
 
-* I. Schur, *Über die Darstellung der endlichen Gruppen durch gebrochene lineare Substitutionen*,
-  J. Reine Angew. Math. 127 (1904), 20–50.
+* I. Schur, *Über die Darstellung der endlichen Gruppen durch gebrochene lineare Substitutionen*, J.
+  Reine Angew. Math. 127 (1904), 20–50.
 * I. Schur, *Untersuchungen über die Darstellung der endlichen Gruppen durch gebrochene lineare
   Substitutionen*, J. Reine Angew. Math. 132 (1907), 85–137.
 * G. Karpilovsky, *The Schur Multiplier*, London Mathematical Society Monographs 2, Oxford
@@ -170,9 +170,9 @@ lemma finite (hS : S.IsStem) : Finite C := by
     exact mul_ne_zero Nat.card_pos.ne' Nat.card_pos.ne'
 
 /-- **For a fixed finite group `G`, the order of the middle group of a stem extension is bounded**
-(LMFDB `group.stem_extension`): `|C| ≤ |G| |H₂(G, ℤ)|` for every stem extension
-`1 → K → C → G → 1`, whose middle group `C` is finite (`GroupExtension.IsStem.finite`). The bound
-is attained by `SchurCover G` (`SchurCover.nat_card`). -/
+(LMFDB `group.stem_extension`): `|C| ≤ |G| |H₂(G, ℤ)|` for every stem extension `1 → K → C → G → 1`,
+whose middle group `C` is finite (`GroupExtension.IsStem.finite`). The bound is attained by
+`SchurCover G` (`SchurCover.nat_card`). -/
 lemma nat_card_le (hS : S.IsStem) :
     Nat.card C ≤ Nat.card G * Nat.card (H2 (Rep.trivial ℤ G ℤ)) := by
   rw [S.nat_card_eq_mul]
@@ -195,8 +195,8 @@ variable (S) in
 /-- A stem extension `1 → K → C → G → 1` **of maximal size** (LMFDB `group.stem_extension`): a stem
 extension whose middle group `C` has the largest order among the middle groups of the stem
 extensions of `G`. Only the stem extensions with `K' C' : Type` are compared, which loses nothing
-for a finite group `G`: by `GroupExtension.isMaximalStem_iff` the condition says
-`|K| = |H₂(G, ℤ)|`, and `|G| |H₂(G, ℤ)|` bounds the middle groups in every universe. -/
+for a finite group `G`: by `GroupExtension.isMaximalStem_iff` the condition says `|K| = |H₂(G, ℤ)|`,
+and `|G| |H₂(G, ℤ)|` bounds the middle groups in every universe. -/
 def IsMaximalStem : Prop :=
   S.IsStem ∧ ∀ (K' C' : Type) [Group K'] [Group C'] (S' : GroupExtension K' C' G), S'.IsStem →
     Nat.card C' ≤ Nat.card C
@@ -312,8 +312,8 @@ lemma IsStem.isPerfect (hS : S.IsStem) : IsPerfect C := by
 variable {S₁ S₂} [Finite G] [IsPerfect G] in
 /-- **For a perfect group, the middle groups of two stem extensions of maximal size are isomorphic**
 (LMFDB `group.stem_extension`): for stem extensions `1 → Kᵢ → Cᵢ → G → 1` of a finite perfect group
-`G` whose middle groups have maximal size, `C₁ ≅ C₂`; both are isomorphic to the commutator
-subgroup of the fibre product `GroupExtension.fiberProduct`. -/
+`G` whose middle groups have maximal size, `C₁ ≅ C₂`; both are isomorphic to the commutator subgroup
+of the fibre product `GroupExtension.fiberProduct`. -/
 lemma IsMaximalStem.nonempty_mulEquiv (h₁ : S₁.IsMaximalStem) (h₂ : S₂.IsMaximalStem) :
     Nonempty (C₁ ≃* C₂) := by
   have : IsPerfect C₁ := h₁.1.isPerfect

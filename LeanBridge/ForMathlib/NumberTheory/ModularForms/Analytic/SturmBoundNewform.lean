@@ -105,10 +105,10 @@ lemma eq_of_forall_prime_le_sturmBoundGamma0 (hχ : f.χ = g.χ)
       ihb ((Nat.le_mul_of_pos_left b (by omega)).trans hn)]
 
 /-- **A better Sturm bound for newforms** (LMFDB `cmf.sturm_bound`): two newforms of level `N`,
-weight `k` and the same character whose `q`-expansions agree up to an index `m` are equal as soon
-as every prime `p ≤ B(M_k(N, χ))` is at most `m`. When the Sturm bound is at least `2`, the least
-such `m` is the largest prime not exceeding it, which is smaller than the Sturm bound whenever the
-latter is composite. -/
+weight `k` and the same character whose `q`-expansions agree up to an index `m` are equal as soon as
+every prime `p ≤ B(M_k(N, χ))` is at most `m`. When the Sturm bound is at least `2`, the least such
+`m` is the largest prime not exceeding it, which is smaller than the Sturm bound whenever the latter
+is composite. -/
 lemma eq_of_coeff_eq_of_forall_prime_le (hχ : f.χ = g.χ) {m : ℕ}
     (hm : ∀ p ≤ ModularForm.sturmBoundGamma0 N k, p.Prime → p ≤ m) (h : ∀ n ≤ m,
     (qExpansion 1 f.toCuspForm).coeff n = (qExpansion 1 g.toCuspForm).coeff n) : f = g :=

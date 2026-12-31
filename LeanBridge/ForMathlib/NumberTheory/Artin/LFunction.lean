@@ -17,8 +17,8 @@ inertia group `I_Q` is normal in the decomposition group `D_Q`, so `D_Q` acts on
 invariants `V^{I_Q}`; the arithmetic Frobenius elements at `Q` (Mathlib's `IsArithFrobAt`) form a
 coset of `I_Q`, so they all act on `V^{I_Q}` by the same linear map. Its reversed characteristic
 polynomial `det(1 - T ρ(Frob_Q) | V^{I_Q})` does not depend on the prime `Q` above `p`, and the
-Artin L-function is the Euler product `L(ρ, s) = ∏_p det(1 - ρ(Frob_p) p ^ (-s) | V^{I_p})⁻¹`,
-which converges for `re s > 1`.
+Artin L-function is the Euler product `L(ρ, s) = ∏_p det(1 - ρ(Frob_p) p ^ (-s) | V^{I_p})⁻¹`, which
+converges for `re s > 1`.
 
 ## Main definitions
 
@@ -136,8 +136,8 @@ noncomputable def frobeniusInertiaInvariants : Module.End ℂ (ρ.inertiaInvaria
     ρ.apply_mem_inertiaInvariants Q (IsArithFrobAt.arithFrobAt R G Q).mem_stabilizer
 
 /-- **Frobenius acts on the inertia invariants by a single linear map**: every arithmetic Frobenius
-element `σ` at `Q` acts on `V^{I_Q}` as `frobeniusInertiaInvariants`, since two of them differ by
-an element of the inertia group. -/
+element `σ` at `Q` acts on `V^{I_Q}` as `frobeniusInertiaInvariants`, since two of them differ by an
+element of the inertia group. -/
 lemma apply_eq_frobeniusInertiaInvariants (hσ : IsArithFrobAt R σ Q) (w : ρ.inertiaInvariants Q) :
     ρ σ w = ρ.frobeniusInertiaInvariants R Q w := by
   have h : ρ (σ * (arithFrobAt R G Q)⁻¹) (ρ (arithFrobAt R G Q) w) = ρ (arithFrobAt R G Q) w :=
@@ -252,12 +252,12 @@ lemma artinEulerPolynomial_eq (Q : Ideal (𝓞 K)) [Q.IsPrime] [Q.LiesOver (Idea
 
 variable (s) in
 /-- The **Artin L-function** of `ρ` (LMFDB `artin.lfunction`): the Euler product
-`L(ρ, s) = ∏_p det(1 - ρ(Frob_p) p ^ (-s) | V^{I_p})⁻¹` over the prime numbers `p`, where
-`Frob_p` acts on the inertia invariants `V^{I_p}` (all of `V` at the primes unramified in `K`). It
-converges for `re s > 1` (`Representation.multipliable_artinLFunction`), where it defines `L(ρ, s)`.
-Elsewhere the value is junk: Mathlib's `tprod` is `1` where the product does not converge, and the
-product may also converge there, e.g. to `0` at `s = 0` for the trivial representation, where every
-factor is `0⁻¹ = 0`. The meromorphic continuation of `L(ρ, s)` is not defined here. -/
+`L(ρ, s) = ∏_p det(1 - ρ(Frob_p) p ^ (-s) | V^{I_p})⁻¹` over the prime numbers `p`, where `Frob_p`
+acts on the inertia invariants `V^{I_p}` (all of `V` at the primes unramified in `K`). It converges
+for `re s > 1` (`Representation.multipliable_artinLFunction`), where it defines `L(ρ, s)`. Elsewhere
+the value is junk: Mathlib's `tprod` is `1` where the product does not converge, and the product may
+also converge there, e.g. to `0` at `s = 0` for the trivial representation, where every factor is
+`0⁻¹ = 0`. The meromorphic continuation of `L(ρ, s)` is not defined here. -/
 noncomputable def artinLFunction : ℂ :=
   ∏' p : Nat.Primes, ((ρ.artinEulerPolynomial p).eval ((p : ℂ) ^ (-s)))⁻¹
 
@@ -318,8 +318,8 @@ variable (s) in
 /-- The **Artin L-function** `L(ρ, s) = ∏_p det(1 - ρ(Frob_p) p ^ (-s) | V^{I_p})⁻¹` of an Artin
 representation `ρ` of `Gal(ℚ̄/ℚ)` (LMFDB `artin.lfunction`), the Euler product of
 `Representation.IsArtin.eulerPolynomial`, which converges for `re s > 1`
-(`Representation.IsArtin.multipliable_lFunction`). As for `Representation.artinLFunction`, its
-value outside `re s > 1` is junk. -/
+(`Representation.IsArtin.multipliable_lFunction`). As for `Representation.artinLFunction`, its value
+outside `re s > 1` is junk. -/
 noncomputable def lFunction : ℂ :=
   ∏' p : Nat.Primes, ((h.eulerPolynomial p).eval ((p : ℂ) ^ (-s)))⁻¹
 

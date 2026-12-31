@@ -5,8 +5,8 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
 # The Möbius transformation of the LMFDB's portraits
 
 The LMFDB draws a classical modular form, through its trace form (LMFDB `cmf.picture_description`,
-`portrait.cmf`), or a Maass form (LMFDB `portrait.maass`) on the unit disc `𝔻`: the point `z ∈ 𝔻`
-is coloured by the value of the form at `μ(z)` for the Möbius transformation
+`portrait.cmf`), or a Maass form (LMFDB `portrait.maass`) on the unit disc `𝔻`: the point `z ∈ 𝔻` is
+coloured by the value of the form at `μ(z)` for the Möbius transformation
 `μ(z) = (1 - iz) / (z - i)`. It is the action on the Riemann sphere `ℂ ∪ {∞}` (`OnePoint ℂ`) of the
 matrix `!![-i, 1; 1, -i]`, of determinant `-2`, and it maps `𝔻` bijectively onto the upper
 half-plane `ℍ`, since `μ(z) = C(-iz)` for the inverse Cayley transform `C(w) = i(1 + w) / (1 - w)`
@@ -33,8 +33,8 @@ radius `r ≤ 1` tangent to the unit circle at `i`, since `Im μ(z) = (1 - |z|²
 * `UpperHalfPlane.portraitMoebius_neg_I`: the bottom `-i` of the disc goes to `0`.
 * `UpperHalfPlane.portraitMoebius_zero`: the centre of the disc goes to `i`.
 * `UpperHalfPlane.portraitMoebius_I_mul`: `μ(it) = i(1 + t) / (1 - t)` on the imaginary axis.
-* `UpperHalfPlane.strictMonoOn_im_portraitMoebius_I_mul`: `μ` keeps the orientation of the
-  vertical diameter.
+* `UpperHalfPlane.strictMonoOn_im_portraitMoebius_I_mul`: `μ` keeps the orientation of the vertical
+  diameter.
 * `UpperHalfPlane.tendsto_im_portraitMoebius_I_mul`: `μ(it)` tends to `i∞` as `t` tends to `1`.
 * `UpperHalfPlane.im_portraitMoebius`: `Im μ(z) = (1 - |z|²) / |z - i|²`.
 * `UpperHalfPlane.bijOn_portraitMoebius_ball`: `μ` maps the horodisc `B(i(1 - r), r)` onto the
@@ -47,15 +47,15 @@ namespace UpperHalfPlane
 
 /-- The **Möbius transformation** `μ(z) = (1 - iz) / (z - i)` (LMFDB `cmf.picture_description`,
 `portrait.cmf`, `portrait.maass`), which maps the unit disc onto the upper half-plane
-(`bijOn_portraitMoebius`): the LMFDB colours a point `z` of the unit disc by the value of a
-modular form or a Maass form at `μ(z)`. It is the Möbius transformation of
-`portraitMoebiusMatrix` (`portraitMoebiusMatrix_smul_coe`), which sends the pole `i` to `∞`
+(`bijOn_portraitMoebius`): the LMFDB colours a point `z` of the unit disc by the value of a modular
+form or a Maass form at `μ(z)`. It is the Möbius transformation of `portraitMoebiusMatrix`
+(`portraitMoebiusMatrix_smul_coe`), which sends the pole `i` to `∞`
 (`portraitMoebiusMatrix_smul_I`); here `μ(i)` is the junk value `0`. -/
 noncomputable def portraitMoebius (z : ℂ) : ℂ :=
   (1 - Complex.I * z) / (z - Complex.I)
 
-/-- The matrix `!![-i, 1; 1, -i]` of the Möbius transformation `portraitMoebius`, of
-determinant `-2`. -/
+/-- The matrix `!![-i, 1; 1, -i]` of the Möbius transformation `portraitMoebius`, of determinant
+`-2`. -/
 noncomputable def portraitMoebiusMatrix : GL (Fin 2) ℂ :=
   GeneralLinearGroup.mkOfDetNeZero !![-Complex.I, 1; 1, -Complex.I] <| by
     rw [det_fin_two_of, neg_mul_neg, I_mul_I, mul_one]
@@ -93,8 +93,8 @@ lemma bijOn_portraitMoebius : BijOn portraitMoebius (ball 0 1) upperHalfPlaneSet
   exact TauCeti.bijOn_I_mul_one_add_div_one_sub_ball.comp hrot
 
 /-- **`μ` is the Möbius transformation of the matrix `!![-i, 1; 1, -i]`** on the Riemann sphere
-`ℂ ∪ {∞}` (LMFDB `cmf.picture_description`, `portrait.cmf`, `portrait.maass`: "the Möbius
-transform `μ`"), away from its pole `i`. -/
+`ℂ ∪ {∞}` (LMFDB `cmf.picture_description`, `portrait.cmf`, `portrait.maass`: "the Möbius transform
+`μ`"), away from its pole `i`. -/
 lemma portraitMoebiusMatrix_smul_coe (hz : z ≠ Complex.I) :
     portraitMoebiusMatrix • (z : OnePoint ℂ) = (portraitMoebius z : OnePoint ℂ) := by
   have hz' : 1 * z + -Complex.I ≠ 0 := by
@@ -106,15 +106,15 @@ lemma portraitMoebiusMatrix_smul_coe (hz : z ≠ Complex.I) :
     neg_mul, neg_add_eq_sub]
 
 /-- **The top `i` of the disc goes to `∞`** (LMFDB `portrait.maass`: "the point `(0, 1)` in `𝒟`
-corresponds to `i∞` in `ℋ`"): the Möbius transformation of `portraitMoebiusMatrix` sends `i` to
-the point `∞` of the Riemann sphere, the cusp `i∞` of `ℍ`. -/
+corresponds to `i∞` in `ℋ`"): the Möbius transformation of `portraitMoebiusMatrix` sends `i` to the
+point `∞` of the Riemann sphere, the cusp `i∞` of `ℍ`. -/
 lemma portraitMoebiusMatrix_smul_I :
     portraitMoebiusMatrix • (Complex.I : OnePoint ℂ) = OnePoint.infty := by
   rw [OnePoint.smul_some_eq_ite, ite_eq_left_of_eq_true _ _ (eq_true ?_)]
   simp
 
-/-- **The bottom `-i` of the disc goes to `0`** (LMFDB `portrait.maass`: "the point `(0, -1)` in
-`𝒟` corresponds to `0` in `ℋ`"). -/
+/-- **The bottom `-i` of the disc goes to `0`** (LMFDB `portrait.maass`: "the point `(0, -1)` in `𝒟`
+corresponds to `0` in `ℋ`"). -/
 lemma portraitMoebius_neg_I : portraitMoebius (-Complex.I) = 0 := by
   simp [portraitMoebius]
 
@@ -123,9 +123,9 @@ to `i` in `ℋ`"). -/
 lemma portraitMoebius_zero : portraitMoebius 0 = Complex.I := by
   simp [portraitMoebius]
 
-/-- **`μ` on the imaginary axis**: `μ(it) = i(1 + t) / (1 - t)` for every real `t` (both sides
-being `0` at `t = 1`), so `μ` maps the vertical diameter of the disc onto the positive imaginary
-axis (LMFDB `portrait.maass`). -/
+/-- **`μ` on the imaginary axis**: `μ(it) = i(1 + t) / (1 - t)` for every real `t` (both sides being
+`0` at `t = 1`), so `μ` maps the vertical diameter of the disc onto the positive imaginary axis
+(LMFDB `portrait.maass`). -/
 lemma portraitMoebius_I_mul :
     portraitMoebius (Complex.I * t) = Complex.I * (((1 + t) / (1 - t) : ℝ) : ℂ) := by
   rcases eq_or_ne t 1 with rfl | ht
@@ -185,10 +185,10 @@ lemma dist_lt_iff_lt_im_portraitMoebius (hr : 0 < r) (hz : z ≠ Complex.I) :
     ofReal_im]
   constructor <;> intro h <;> nlinarith
 
-/-- **`μ` maps the horodisc `B(i(1 - r), r)` onto the horoball `{w : Im w > (1 - r) / r}`**
-(LMFDB `portrait.maass`): for `0 < r ≤ 1`, the disc of radius `r` tangent to the unit circle at the
-top `i` of the disc goes onto the neighbourhood `{w : Im w > (1 - r) / r}` of the cusp `i∞`, so
-that near the top of the disc means near `i∞` in `ℍ`. -/
+/-- **`μ` maps the horodisc `B(i(1 - r), r)` onto the horoball `{w : Im w > (1 - r) / r}`** (LMFDB
+`portrait.maass`): for `0 < r ≤ 1`, the disc of radius `r` tangent to the unit circle at the top `i`
+of the disc goes onto the neighbourhood `{w : Im w > (1 - r) / r}` of the cusp `i∞`, so that near
+the top of the disc means near `i∞` in `ℍ`. -/
 lemma bijOn_portraitMoebius_ball (hr₀ : 0 < r) (hr₁ : r ≤ 1) :
     BijOn portraitMoebius (ball (Complex.I * (1 - r : ℝ)) r) {w | (1 - r) / r < w.im} := by
   have hsub : ball (Complex.I * (1 - r : ℝ)) r ⊆ ball 0 1 := by

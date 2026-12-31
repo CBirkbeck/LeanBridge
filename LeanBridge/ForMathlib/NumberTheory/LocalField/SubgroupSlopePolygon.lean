@@ -86,9 +86,9 @@ variable (K M : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   (H J : Subgroup (M ≃ₐ[K] M)) (t : ℕ)
 
 /-- The **discriminant exponent of a subgroup** `J` of the Galois group `G` of a finite Galois
-extension `M / K` of nonarchimedean local fields: `c(J) = [G : J] ∑_{i = 0}^{T} (#G_i - #(J ∩ G_i))
-/ #G_0`, for the lower ramification groups `G_i` and the largest lower jump `T`. It is the
-discriminant exponent of the fixed field of `J`
+extension `M / K` of nonarchimedean local fields:
+`c(J) = [G : J] ∑_{i = 0}^{T} (#G_i - #(J ∩ G_i)) / #G_0`, for the lower ramification groups `G_i`
+and the largest lower jump `T`. It is the discriminant exponent of the fixed field of `J`
 (`IsNonarchimedeanLocalField.natCast_discriminantExponent_eq_subgroupDiscriminantExponent`). -/
 noncomputable def subgroupDiscriminantExponent : ℚ :=
   (J.index * ∑ i ∈ range ((largestLowerJump K M).toNat + 1),
@@ -117,8 +117,8 @@ noncomputable def slopeVertexSubgroup : ℕ → Subgroup (M ≃ₐ[K] M)
   | s + 1 => H ⊔ lowerRamificationGroup K M s
 
 /-- The **points of the subgroups containing** `H`: the points `([G : J], c(J))` of the plane, for
-the subgroups `J ⊇ H` of the Galois group `G` of `M / K`, those of the subextensions of
-`M^H / K`. -/
+the subgroups `J ⊇ H` of the Galois group `G` of `M / K`, those of the subextensions of `M^H / K`.
+-/
 noncomputable def subgroupSlopePoints : Set (ℝ × ℝ) :=
   (fun J : Subgroup (M ≃ₐ[K] M) ↦ ((J.index : ℝ), (subgroupDiscriminantExponent K M J : ℝ))) ''
     {J | H ≤ J}
@@ -214,8 +214,8 @@ lemma subgroupDiscriminantExponent_sub_subgroupSlope_mul
   simp only [sum_sub_distrib, ← mul_sum]
   ring1
 
-/-- **The points of the subgroups containing `H` lie above the lines of slope `τ_t`**: for
-`J ⊇ H` and `t ≤ T + 1`, `c(J) - τ_t [G : J]` is at least the `t`-th intercept of `H`. -/
+/-- **The points of the subgroups containing `H` lie above the lines of slope `τ_t`**: for `J ⊇ H`
+and `t ≤ T + 1`, `c(J) - τ_t [G : J]` is at least the `t`-th intercept of `H`. -/
 lemma subgroupIntercept_le (hHJ : H ≤ J) (ht : t ≤ (largestLowerJump K M).toNat + 1) :
     subgroupIntercept K M H t ≤ subgroupDiscriminantExponent K M J -
       subgroupSlope K M t * J.index := by
@@ -323,8 +323,8 @@ lemma subgroupDiscriminantExponent_slopeVertexSubgroup_succ_sub
 variable (H) in
 /-- **The vertices of the slope polygon of a subgroup**: for a subgroup `H` of the Galois group `G`
 of `M / K`, the points `([G : X], c(X))` of the subgroups `X = G, H G_0, H G_1, …, H G_{T + 1} = H`
-are the vertices of the lower convex hull of the points `([G : J], c(J))` of the subgroups
-`J ⊇ H`, with slopes `τ_0 = 0, τ_1 = 1, τ_2, …, τ_{T + 1}`. -/
+are the vertices of the lower convex hull of the points `([G : J], c(J))` of the subgroups `J ⊇ H`,
+with slopes `τ_0 = 0, τ_1 = 1, τ_2, …, τ_{T + 1}`. -/
 lemma isLowerHullVertices_subgroupSlopePoints :
     IsLowerHullVertices (subgroupSlopePoints K M H) ((largestLowerJump K M).toNat + 1)
       (fun t ↦ (slopeVertexSubgroup K M H t).index)
@@ -464,8 +464,9 @@ lemma natCast_subgroupSlope_succ : (subgroupSlope K M (t + 1) : ℝ) =
 
 variable (H i) in
 /-- **Consecutive vertices differ by a power of `p`**: for `i ≥ 0`, the index of `H G_{i + 2}` is
-`p ^ m` times that of `H G_{i + 1}`, where `p ^ m = [G_{i + 1} : H ∩ G_{i + 1}] /
-[G_{i + 2} : H ∩ G_{i + 2}]` and `p` is the residue characteristic. -/
+`p ^ m` times that of `H G_{i + 1}`, where
+`p ^ m = [G_{i + 1} : H ∩ G_{i + 1}] / [G_{i + 2} : H ∩ G_{i + 2}]` and `p` is the residue
+characteristic. -/
 lemma index_sup_lowerRamificationGroup_add_two :
     (H ⊔ lowerRamificationGroup K M (i + 2 : ℕ)).index =
       (H ⊔ lowerRamificationGroup K M (i + 1 : ℕ)).index * ringChar 𝓀[K] ^

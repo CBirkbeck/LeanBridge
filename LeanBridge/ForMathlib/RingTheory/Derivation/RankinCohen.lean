@@ -8,17 +8,17 @@ Let `A` be a commutative ring with a derivation `a ↦ a′`, and let `k` and `�
 `n`-th Rankin–Cohen bracket of `u, v ∈ A` in weights `k` and `ℓ` is
 `[u, v]ₙ = ∑_{r + s = n} (-1)^r C(k + n - 1, s) C(ℓ + n - 1, r) u^(r) v^(s)`, where `u^(r)` is the
 `r`-th derivative. This file proves the algebraic identity behind Cohen's theorem that the brackets
-of modular forms are modular forms: if `x ∈ A` satisfies `x′ = -x²` and the derivative of an
-element `a` of weight `w` is replaced by its covariant derivative `a′ + w x a`, of weight `w + 2`,
-then the bracket does not change. For modular forms, `x` is the function `c / (cz + d)` and the
-covariant derivatives of `f ∣[k] γ` are the slashes of the derivatives of `f`.
+of modular forms are modular forms: if `x ∈ A` satisfies `x′ = -x²` and the derivative of an element
+`a` of weight `w` is replaced by its covariant derivative `a′ + w x a`, of weight `w + 2`, then the
+bracket does not change. For modular forms, `x` is the function `c / (cz + d)` and the covariant
+derivatives of `f ∣[k] γ` are the slashes of the derivatives of `f`.
 
 The proof makes `x` a formal variable. In `A[X]`, with the derivation extending that of `A` by
 `X′ = -X²`, the iterated covariant derivatives `Θ_k^r u` of `u` are polynomials in `X`, whose
 derivative in `X` is `r (k + r - 1) Θ_k^(r - 1) u`. So the bracket of these polynomials has
-derivative `0` in `X`: the terms cancel in pairs, by `(j + 1) C(a, j + 1) = (a - j) C(a, j)`. If
-`A` has no additive torsion, the bracket is then a constant polynomial, and its values at `X = x`
-and at `X = 0` agree.
+derivative `0` in `X`: the terms cancel in pairs, by `(j + 1) C(a, j + 1) = (a - j) C(a, j)`. If `A`
+has no additive torsion, the bracket is then a constant polynomial, and its values at `X = x` and at
+`X = 0` agree.
 
 ## Main definitions
 
@@ -33,14 +33,14 @@ and at `X = 0` agree.
   variable is `(r + 1) (k + r) Θ_k^r u`.
 * `Differential.aeval_weightDerivPoly_succ`: at an `x` with `x′ = -x²`, the polynomials `Θ_k^r u`
   take the iterated covariant derivatives of `u` as values.
-* `Differential.derivative_rankinCohenPoly`: the bracket of the polynomials `Θ_k^r u` and
-  `Θ_ℓ^s v` has derivative `0` in the formal variable.
+* `Differential.derivative_rankinCohenPoly`: the bracket of the polynomials `Θ_k^r u` and `Θ_ℓ^s v`
+  has derivative `0` in the formal variable.
 * `Differential.aeval_rankinCohenPoly`: the bracket of the covariant derivatives is `[u, v]ₙ`.
 
 ## References
 
-* H. Cohen, *Sums involving the values at negative integers of L-functions of quadratic
-  characters*, Math. Ann. 217 (1975), 271–285.
+* H. Cohen, *Sums involving the values at negative integers of L-functions of quadratic characters*,
+  Math. Ann. 217 (1975), 271–285.
 * D. Zagier, *Modular forms and differential operators*, Proc. Indian Acad. Sci. Math. Sci. 104
   (1994), 57–75.
 -/
@@ -123,8 +123,8 @@ noncomputable def rankinCohenPoly : A[X] :=
       (weightDerivPoly k u p.1 * weightDerivPoly l v p.2)
 
 /-- The **`n`-th Rankin–Cohen bracket**
-`[u, v]ₙ = ∑_{r + s = n} (-1)^r C(k + n - 1, s) C(ℓ + n - 1, r) u^(r) v^(s)` of elements `u` and
-`v` of a differential ring, taken in weights `k` and `ℓ`, where `u^(r)` is the `r`-th derivative. -/
+`[u, v]ₙ = ∑_{r + s = n} (-1)^r C(k + n - 1, s) C(ℓ + n - 1, r) u^(r) v^(s)` of elements `u` and `v`
+of a differential ring, taken in weights `k` and `ℓ`, where `u^(r)` is the `r`-th derivative. -/
 noncomputable def rankinCohenBracket : A :=
   ∑ p ∈ antidiagonal n,
     ((-1) ^ p.1 * Ring.choose (k + n - 1) p.2 * Ring.choose (l + n - 1) p.1 : ℤ) •

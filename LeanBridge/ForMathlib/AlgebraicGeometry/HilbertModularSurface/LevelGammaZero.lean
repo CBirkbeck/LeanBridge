@@ -12,17 +12,15 @@ nonzero ideal of `𝒪_F`. The congruence subgroup `Γ₀(𝔑)_𝔟` (LMFDB `hm
 congruence subgroup `Γ_𝔟(𝔑)`, and `𝔑` is its level in the sense of LMFDB
 `hmsurface.congruence_subgroup` (`HilbertModularGroup.IsLevel`): if `Γ_𝔟(𝔐) ≤ Γ₀(𝔑)_𝔟`, then
 `𝔑 ∣ 𝔐`. Indeed, for `c ∈ 𝔐𝔟` the lower unipotent matrix `(1, 0; c, 1)`
-(`Matrix.GeneralLinearGroup.lowerUnipotent`) lies in `Γ_𝔟(𝔐)`, and if it lies in `Γ₀(𝔑)_𝔟` it
-maps `(1, 0)` into `𝒪_F ⊕ 𝔑𝔟`, so that `c ∈ 𝔑𝔟`; then `𝔐𝔟 ≤ 𝔑𝔟`, and `𝔐 ≤ 𝔑` as `𝔟` is
-invertible. So `𝔑` is the least ideal for divisibility whose principal congruence subgroup lies in
-`Γ₀(𝔑)_𝔟`: the level `𝔑` determines `Γ₀(𝔑)_𝔟`, and is determined by it.
+(`Matrix.GeneralLinearGroup.lowerUnipotent`) lies in `Γ_𝔟(𝔐)`, and if it lies in `Γ₀(𝔑)_𝔟` it maps
+`(1, 0)` into `𝒪_F ⊕ 𝔑𝔟`, so that `c ∈ 𝔑𝔟`; then `𝔐𝔟 ≤ 𝔑𝔟`, and `𝔐 ≤ 𝔑` as `𝔟` is invertible. So `𝔑`
+is the least ideal for divisibility whose principal congruence subgroup lies in `Γ₀(𝔑)_𝔟`: the level
+`𝔑` determines `Γ₀(𝔑)_𝔟`, and is determined by it.
 
 ## Main results
 
-* `HilbertModularGroup.isLevel_gammaZero` (LMFDB `hmsurface.level`): `𝔑` is the level of
-  `Γ₀(𝔑)_𝔟`.
-* `HilbertModularGroup.level_gammaZero` (LMFDB `hmsurface.level`): the level of `Γ₀(𝔑)_𝔟` is
-  `𝔑`.
+* `HilbertModularGroup.isLevel_gammaZero` (LMFDB `hmsurface.level`): `𝔑` is the level of `Γ₀(𝔑)_𝔟`.
+* `HilbertModularGroup.level_gammaZero` (LMFDB `hmsurface.level`): the level of `Γ₀(𝔑)_𝔟` is `𝔑`.
 -/
 
 open Matrix NumberField

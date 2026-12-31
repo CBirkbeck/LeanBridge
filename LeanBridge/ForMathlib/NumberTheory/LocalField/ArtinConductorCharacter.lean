@@ -13,11 +13,11 @@ Serre's formula
 
 `f(χ) · #G_0 = ∑_{i ≥ 0, χ(G_i) ≠ 1} #G_i`
 
-for an abelian extension `L/K`. It holds for every Galois extension `L/K`, as in Serre's
-*Local Fields* (VI §2): if `t` is the last index with `χ(G_t) ≠ 1`, then `φ(t)` is
-an upper break of the fixed field `E` of `ker χ`, which is abelian over `K`, since by Herbrand's
-theorem the upper filtration of `Gal(E/K)` is the image of that of `G`. So `φ(t)` is an integer by
-the Hasse–Arf theorem for `E/K`, and the rest of Tau Ceti's proof applies unchanged.
+for an abelian extension `L/K`. It holds for every Galois extension `L/K`, as in Serre's *Local
+Fields* (VI §2): if `t` is the last index with `χ(G_t) ≠ 1`, then `φ(t)` is an upper break of the
+fixed field `E` of `ker χ`, which is abelian over `K`, since by Herbrand's theorem the upper
+filtration of `Gal(E/K)` is the image of that of `G`. So `φ(t)` is an integer by the Hasse–Arf
+theorem for `E/K`, and the rest of Tau Ceti's proof applies unchanged.
 
 In particular `#G_0` divides `∑_{i ≥ 0, χ(G_i) ≠ 1} #G_i`: this is Artin's integrality theorem for
 the conductor of a one-dimensional representation, the case to which Brauer's theorem reduces it.

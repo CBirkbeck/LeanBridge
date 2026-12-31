@@ -57,8 +57,8 @@ lemma coe_toLin'_symm (φ : LinearMap.GeneralLinearGroup R V) :
   rw [MulEquiv.apply_symm_apply] at h
   rw [h, LinearMap.toMatrix_toLin]
 
-/-- **The matrices of an automorphism in two bases are conjugate**, by the change-of-basis
-matrix, which does not depend on the automorphism. -/
+/-- **The matrices of an automorphism in two bases are conjugate**, by the change-of-basis matrix,
+which does not depend on the automorphism. -/
 lemma exists_toLin'_symm_eq_conj : ∃ P : GL n R, ∀ φ : LinearMap.GeneralLinearGroup R V,
     (toLin' b').symm φ = P * (toLin' b).symm φ * P⁻¹ := by
   refine ⟨⟨b'.toMatrix b, b.toMatrix b', b'.toMatrix_mul_toMatrix_flip b,
@@ -77,11 +77,11 @@ section Torsion
 variable (m : ℕ)
   (b b' : Module.Basis (Fin 2) (ZMod m) (AddSubgroup.torsionBy (W⁄K).toAffine.Point (m : ℤ)))
 
-/-- The **mod-`m` Galois representation** (LMFDB `ec.galois_rep`) of an elliptic curve `W` over
-`F`: the action of `K ≃ₐ[F] K` on the `m`-torsion `E[m]` of `W` over `K`, by `ℤ/mℤ`-linear
-automorphisms. It is Tau Ceti's `WeierstrassCurve.torsionGaloisAction`, every additive
-automorphism of `E[m]` being `ℤ/mℤ`-linear; for `K` an algebraic closure of `F` it is the
-representation `Gal(F̄/F) → Aut(E[m])` of the LMFDB. -/
+/-- The **mod-`m` Galois representation** (LMFDB `ec.galois_rep`) of an elliptic curve `W` over `F`:
+the action of `K ≃ₐ[F] K` on the `m`-torsion `E[m]` of `W` over `K`, by `ℤ/mℤ`-linear automorphisms.
+It is Tau Ceti's `WeierstrassCurve.torsionGaloisAction`, every additive automorphism of `E[m]` being
+`ℤ/mℤ`-linear; for `K` an algebraic closure of `F` it is the representation `Gal(F̄/F) → Aut(E[m])`
+of the LMFDB. -/
 noncomputable def modGaloisRepresentation : (K ≃ₐ[F] K) →* LinearMap.GeneralLinearGroup (ZMod m)
     (AddSubgroup.torsionBy (W⁄K).toAffine.Point (m : ℤ)) where
   toFun σ := ofLinearEquiv
@@ -136,8 +136,8 @@ end TateModule
 
 variable (b b' : ∀ ℓ : Nat.Primes, Module.Basis (Fin 2) ℤ_[ℓ] (TateModule ℓ (W⁄K).toAffine.Point))
 
-/-- The **adelic Galois representation** (LMFDB `ec.galois_rep`): given a basis `b ℓ` of every
-Tate module `T_ℓ E` over `ℤ_ℓ`, the product of the `ℓ`-adic representations, with values in
+/-- The **adelic Galois representation** (LMFDB `ec.galois_rep`): given a basis `b ℓ` of every Tate
+module `T_ℓ E` over `ℤ_ℓ`, the product of the `ℓ`-adic representations, with values in
 `∏_ℓ GL₂(ℤ_ℓ)`, which is `GL₂(ℤ̂)` as `ℤ̂ = ∏_ℓ ℤ_ℓ`. This is the inverse limit of the mod-`m`
 representations over all `m`, as `lim E[m] = ∏_ℓ T_ℓ E`. Other bases conjugate it
 (`exists_adelicGaloisRepresentationGL_eq_conj`). -/

@@ -7,14 +7,13 @@ import TauCeti.LinearAlgebra.QuadraticForm.Representation
 /-!
 # Nondegenerate quadratic forms over finite fields
 
-Over a finite field `𝔽_q` the nondegenerate quadratic forms (Mathlib's
-`QuadraticMap.Nondegenerate`, which makes sense in every characteristic) fall into the classes of
-LMFDB `group.orthogonal`:
+Over a finite field `𝔽_q` the nondegenerate quadratic forms (Mathlib's `QuadraticMap.Nondegenerate`,
+which makes sense in every characteristic) fall into the classes of LMFDB `group.orthogonal`:
 
-* in odd dimension `2 m + 1` they form one similarity class: each becomes isometric to the
-  parabolic form `z² + x₁ y₁ + ⋯ + x_m y_m` after scaling by a unit; for odd `q` this class
-  consists of two isometry classes, those of the parabolic form and of its multiple by a
-  non-square, which take the value `1` a different number of times;
+* in odd dimension `2 m + 1` they form one similarity class: each becomes isometric to the parabolic
+  form `z² + x₁ y₁ + ⋯ + x_m y_m` after scaling by a unit; for odd `q` this class consists of two
+  isometry classes, those of the parabolic form and of its multiple by a non-square, which take the
+  value `1` a different number of times;
 * in even dimension `2 m + 2` they form two isometry classes, those of the hyperbolic form
   `x₁ y₁ + ⋯ + x_{m+1} y_{m+1}` (`+` type) and of the elliptic form
   `x₁ y₁ + ⋯ + x_m y_m + (z² + z w + ζ w²)` (`-` type), and these two are not even similar.
@@ -23,8 +22,8 @@ These counts are exact: the standard forms are nondegenerate in every characteri
 (`QuadraticForm.nondegenerate_parabolicForm'`, `QuadraticForm.nondegenerate_hyperbolicForm'`,
 `QuadraticForm.nondegenerate_ellipticForm`), and so are the unit multiples of the parabolic form.
 
-The proof works in every characteristic. A quadratic form in at least three variables over `𝔽_q`
-is isotropic by the Chevalley–Warning theorem. A nonzero isotropic vector `u` of a form with trivial
+The proof works in every characteristic. A quadratic form in at least three variables over `𝔽_q` is
+isotropic by the Chevalley–Warning theorem. A nonzero isotropic vector `u` of a form with trivial
 radical has a partner `w` with `Q w = 0` and `polar Q u w = 1`, and the space splits as the
 orthogonal sum of the plane `x y` spanned by `u`, `w` and of the vectors orthogonal to both, whose
 radical is again trivial. So a nondegenerate form is an orthogonal sum of hyperbolic planes and an
@@ -214,9 +213,9 @@ private lemma exists_equivalent_smul_parabolicForm_zero (hQ : Q.radical = ⊥)
 variable [Finite F]
 
 variable (Q) in
-/-- **Chevalley–Warning for quadratic forms**: a quadratic form on a space of dimension at least
-`3` over a finite field is isotropic. In coordinates it is a polynomial of degree `2` in at least
-`3` variables, whose number of zeros is divisible by the characteristic. -/
+/-- **Chevalley–Warning for quadratic forms**: a quadratic form on a space of dimension at least `3`
+over a finite field is isotropic. In coordinates it is a polynomial of degree `2` in at least `3`
+variables, whose number of zeros is divisible by the characteristic. -/
 lemma not_anisotropic_of_three_le_finrank (hV : 3 ≤ finrank F V) : ¬Q.Anisotropic := by
   classical
   let : Fintype F := Fintype.ofFinite F

@@ -7,29 +7,29 @@ import Mathlib.Analysis.Normed.Group.Tannery
 # The vanishing of Jacobi forms of weight 2 and index 1
 
 For a Jacobi form `φ ∈ J_{k,1}` with Fourier coefficients `c(n, r)` the second derivative
-`g(τ) = ∂²φ/∂z²(τ, 0)` is the `q`-series `∑_{n, r} c(n, r) (2πir)² qⁿ`: the Fourier expansion of
-`φ` converges absolutely at every point of `ℍ × ℂ`, which bounds it uniformly on the strips
+`g(τ) = ∂²φ/∂z²(τ, 0)` is the `q`-series `∑_{n, r} c(n, r) (2πir)² qⁿ`: the Fourier expansion of `φ`
+converges absolutely at every point of `ℍ × ℂ`, which bounds it uniformly on the strips
 `|Im z| ≤ δ`, so that it can be differentiated termwise in `z`. Differentiating the transformation
 law `φ(γτ, z/(cτ + d)) = (cτ + d)^k e^{2πicz²/(cτ + d)} φ(τ, z)` twice at `z = 0` gives
 `(cτ + d)^{-2} g(γτ) = (cτ + d)^k (g(τ) + 4πic/(cτ + d) φ(τ, 0))`, so that `g` is a modular form of
-weight `k + 2` on `SL(2, ℤ)` as soon as `φ(τ, 0) = 0`; it vanishes at `∞`, its `q`-series having
-no constant term (`c(0, r) = 0` for `r ≠ 0`). For `k = 2`, `φ(τ, 0)` is a modular form of weight
-`2`, hence `0`, so `g` is a cusp form of weight `4`, hence `0`, and `∑_r r² c(n, r) = 0` for every
-`n`. With the vanishing of `∑_r c(n, r)` this forces `c = 0`
-(`ModularForm.jacobiCoeff_eq_zero_of_tsum_eq_zero`): `J_{2,1} = 0` (Eichler and Zagier,
-Theorem 3.5).
+weight `k + 2` on `SL(2, ℤ)` as soon as `φ(τ, 0) = 0`; it vanishes at `∞`, its `q`-series having no
+constant term (`c(0, r) = 0` for `r ≠ 0`). For `k = 2`, `φ(τ, 0)` is a modular form of weight `2`,
+hence `0`, so `g` is a cusp form of weight `4`, hence `0`, and `∑_r r² c(n, r) = 0` for every `n`.
+With the vanishing of `∑_r c(n, r)` this forces `c = 0`
+(`ModularForm.jacobiCoeff_eq_zero_of_tsum_eq_zero`): `J_{2,1} = 0` (Eichler and Zagier, Theorem
+3.5).
 
 ## Main definitions
 
 * `ModularForm.jacobiSecondDeriv`: the second derivative `∂²φ/∂z²(τ, 0)`.
-* `ModularForm.jacobiSecondDerivCuspForm`: the cusp form `τ ↦ ∂²φ/∂z²(τ, 0)` of weight `k + 2` of
-  a Jacobi form `φ ∈ J_{k,1}` with `φ(τ, 0) = 0`.
+* `ModularForm.jacobiSecondDerivCuspForm`: the cusp form `τ ↦ ∂²φ/∂z²(τ, 0)` of weight `k + 2` of a
+  Jacobi form `φ ∈ J_{k,1}` with `φ(τ, 0) = 0`.
 
 ## Main results
 
 * `ModularForm.hasSum_jacobiSecondDeriv`: `∂²φ/∂z²(τ, 0) = ∑_{n, r} c(n, r) (2πir)² qⁿ`.
-* `ModularForm.jacobiSecondDeriv_smul`: the transformation law of weight `k + 2` of
-  `∂²φ/∂z²(τ, 0)` when `φ(τ, 0) = 0`.
+* `ModularForm.jacobiSecondDeriv_smul`: the transformation law of weight `k + 2` of `∂²φ/∂z²(τ, 0)`
+  when `φ(τ, 0) = 0`.
 * `ModularForm.tsum_sq_mul_jacobiCoeff_eq_zero_of_apply_zero`: `∑_r r² c(n, r) = 0` for
   `φ ∈ J_{k,1}`, `k < 10`, with `φ(τ, 0) = 0`.
 * `ModularForm.tsum_sq_mul_jacobiCoeff_eq_zero`: `∑_r r² c(n, r) = 0` for `φ ∈ J_{2,1}`.
@@ -107,8 +107,8 @@ private lemma differentiable_apply_mk (hφ : φ ∈ jacobiFormSpace k N) :
 /-- **The transformation law of `∂²φ/∂z²(τ, 0)`**: for a Jacobi form `φ ∈ J_{k,1}` with
 `φ(τ, 0) = 0` for every `τ`, `g(τ) = ∂²φ/∂z²(τ, 0)` satisfies `g(γτ) = (cτ + d)^{k+2} g(τ)` for
 every `γ = (a, b; c, d) ∈ SL(2, ℤ)`: differentiate
-`φ(γτ, z/(cτ + d)) = (cτ + d)^k e^{2πicz²/(cτ + d)} φ(τ, z)` twice at `z = 0`, where the
-derivative of the exponential and `φ(τ, 0)` vanish. -/
+`φ(γτ, z/(cτ + d)) = (cτ + d)^k e^{2πicz²/(cτ + d)} φ(τ, z)` twice at `z = 0`, where the derivative
+of the exponential and `φ(τ, 0)` vanish. -/
 lemma jacobiSecondDeriv_smul (hφ : φ ∈ jacobiFormSpace k 1) (h0 : ∀ τ : ℍ, φ (τ, 0) = 0) :
     jacobiSecondDeriv φ (γ • τ) = denom γ τ ^ (k + 2) * jacobiSecondDeriv φ τ := by
   have hD : denom γ τ ≠ 0 := denom_ne_zero γ τ
@@ -236,8 +236,8 @@ private lemma slash_jacobiSecondDeriv (hφ : φ ∈ jacobiFormSpace k 1) (h0 : �
 
 /-- The **cusp form** `τ ↦ ∂²φ/∂z²(τ, 0)` of weight `k + 2` on `SL(2, ℤ)` of a Jacobi form
 `φ ∈ J_{k,1}` with `φ(τ, 0) = 0` for every `τ`: it transforms with weight `k + 2`
-(`ModularForm.jacobiSecondDeriv_smul`), it is holomorphic, and it vanishes at `∞`, as its
-`q`-series `∑_{n, r} c(n, r) (2πir)² qⁿ` has no constant term. -/
+(`ModularForm.jacobiSecondDeriv_smul`), it is holomorphic, and it vanishes at `∞`, as its `q`-series
+`∑_{n, r} c(n, r) (2πir)² qⁿ` has no constant term. -/
 noncomputable def jacobiSecondDerivCuspForm (hφ : φ ∈ jacobiFormSpace k 1)
     (h0 : ∀ τ : ℍ, φ (τ, 0) = 0) : CuspForm 𝒮ℒ (k + 2) where
   toFun := jacobiSecondDeriv φ
@@ -248,8 +248,8 @@ noncomputable def jacobiSecondDerivCuspForm (hφ : φ ∈ jacobiFormSpace k 1)
 
 /-- **The `z²`-coefficients of a Jacobi form vanishing at `z = 0`**: if `φ ∈ J_{k,1}`, `k < 10`,
 satisfies `φ(τ, 0) = 0` for every `τ`, then `∑_r r² c(n, r) = 0` for every `n`, as
-`∂²φ/∂z²(τ, 0) = -4π² ∑_n (∑_r r² c(n, r)) qⁿ` is a cusp form of weight `k + 2 < 12` on
-`SL(2, ℤ)`, hence `0`. -/
+`∂²φ/∂z²(τ, 0) = -4π² ∑_n (∑_r r² c(n, r)) qⁿ` is a cusp form of weight `k + 2 < 12` on `SL(2, ℤ)`,
+hence `0`. -/
 lemma tsum_sq_mul_jacobiCoeff_eq_zero_of_apply_zero (hφ : φ ∈ jacobiFormSpace k 1)
     (h0 : ∀ τ : ℍ, φ (τ, 0) = 0) (hk : k < 10) :
     ∑' r : ℤ, (r : ℂ) ^ 2 * jacobiCoeff φ (n, r) = 0 := by
@@ -272,10 +272,10 @@ lemma tsum_sq_mul_jacobiCoeff_eq_zero (hφ : φ ∈ jacobiFormSpace 2 1) :
   tsum_sq_mul_jacobiCoeff_eq_zero_of_apply_zero n hφ (apply_zero_of_mem_jacobiFormSpace_two hφ)
     (by norm_num)
 
-/-- **There are no nonzero Jacobi forms of weight `2` and index `1`** (Eichler and Zagier,
-Theorem 3.5): `J_{2,1} = 0`. The Taylor coefficients `φ(τ, 0)` and `∂²φ/∂z²(τ, 0)` of
-`φ ∈ J_{2,1}` at `z = 0` are a modular form of weight `2` and a cusp form of weight `4` on
-`SL(2, ℤ)`, both `0`, and a Jacobi form of index `1` is determined by these two. -/
+/-- **There are no nonzero Jacobi forms of weight `2` and index `1`** (Eichler and Zagier, Theorem
+3.5): `J_{2,1} = 0`. The Taylor coefficients `φ(τ, 0)` and `∂²φ/∂z²(τ, 0)` of `φ ∈ J_{2,1}` at
+`z = 0` are a modular form of weight `2` and a cusp form of weight `4` on `SL(2, ℤ)`, both `0`, and
+a Jacobi form of index `1` is determined by these two. -/
 lemma eq_zero_of_mem_jacobiFormSpace_two (hφ : φ ∈ jacobiFormSpace 2 1) : φ = 0 :=
   eq_zero_of_mem_jacobiFormSpace_two_of_tsum_sq hφ fun n ↦ tsum_sq_mul_jacobiCoeff_eq_zero n hφ
 

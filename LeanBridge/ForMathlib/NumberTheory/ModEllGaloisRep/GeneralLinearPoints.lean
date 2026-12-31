@@ -123,8 +123,8 @@ variable (ι : G ⟶ GeneralLinear.groupScheme R n)
 
 /-- The homomorphism `G(R) → GL_n(R)` on `R`-points induced by a morphism of group schemes
 `ι : G ⟶ GL_n` over `R`, a linear representation of `G`: an `R`-point `x` of `G` is sent to the
-`R`-point `ι ∘ x` of `GL_n`, an invertible matrix over `R`. It is injective when `ι` is an
-embedding (`AlgebraicGeometry.rationalPointsToGL_injective`). -/
+`R`-point `ι ∘ x` of `GL_n`, an invertible matrix over `R`. It is injective when `ι` is an embedding
+(`AlgebraicGeometry.rationalPointsToGL_injective`). -/
 noncomputable def rationalPointsToGL : rationalPoints G →* GL (Fin n) R :=
   (rationalPointsGLMulEquiv R n).toMonoidHom.comp (IsMonHom.monoidHom ι.hom.hom _)
 
@@ -141,8 +141,8 @@ lemma rationalPointsToGL_injective [Mono ι.hom.hom.left] :
   have : Mono ι.hom.hom := Over.mono_of_mono_left _
   (rationalPointsGLMulEquiv R n).injective.comp fun _ _ h ↦ (cancel_mono ι.hom.hom).mp h
 
-/-- **For `GL_n` itself, the identity induces the identification of its `R`-points with
-`GL_n(R)`.** -/
+/-- **For `GL_n` itself, the identity induces the identification of its `R`-points with `GL_n(R)`.**
+-/
 lemma rationalPointsToGL_id : rationalPointsToGL (𝟙 (GeneralLinear.groupScheme R n)) =
     (rationalPointsGLMulEquiv R n).toMonoidHom :=
   MonoidHom.ext fun x ↦ by

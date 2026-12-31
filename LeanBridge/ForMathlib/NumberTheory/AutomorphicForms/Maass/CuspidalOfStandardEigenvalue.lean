@@ -11,8 +11,8 @@ term of `F` vanishes at every cusp: `∫_0^N F(σ(t + iy)) dt = 0` for every `σ
 the function `f(z) = F(σ(Nz))` is `1`-periodic with eigenvalue `1/4 + r²`, so that its constant term
 solves the Euler equation `y² a'' + (1/4 + r²) a = 0` (`UpperHalfPlane.fourierCoeff_ode`), and it is
 square-integrable on `(1, ∞)` for `dy / y²`, the rectangles `(j - 1/2, j + 1/2) × (1, ∞)` lying in
-translates of the standard fundamental domain, on which `F ∘ σ` is square-integrable. So it
-vanishes (`UpperHalfPlane.integral_comp_add_mul_I_eq_zero_of_euler`).
+translates of the standard fundamental domain, on which `F ∘ σ` is square-integrable. So it vanishes
+(`UpperHalfPlane.integral_comp_add_mul_I_eq_zero_of_euler`).
 
 Hence the spectrum of the square-integrable Maass forms and that of the Maass cusp forms
 (`UpperHalfPlane.maassCuspSpectrum`) have the same elements in `[1/4, ∞)`, and these eigenspaces are
@@ -20,8 +20,8 @@ finite-dimensional.
 
 ## Main results
 
-* `UpperHalfPlane.integral_sl_smul_eq_zero_of_mem_maassSpace`: the constant term at every cusp of
-  an element of `M(N, χ, 1/4 + r²)`, `r` real, vanishes.
+* `UpperHalfPlane.integral_sl_smul_eq_zero_of_mem_maassSpace`: the constant term at every cusp of an
+  element of `M(N, χ, 1/4 + r²)`, `r` real, vanishes.
 * `UpperHalfPlane.mem_maassCuspSpace_of_mem_maassSpace`: `M(N, χ, 1/4 + r²)` consists of cusp forms.
 * `UpperHalfPlane.finite_maassSpace`: it is finite-dimensional.
 * `UpperHalfPlane.maassMultiplicity_lt_aleph0`: the multiplicity of `1/4 + r²` is finite.
@@ -198,9 +198,8 @@ lemma finite_maassSpace : Module.Finite ℂ (maassSpace N χ (maassEigenvalue r)
   rw [h]
   exact finite_maassCuspSpace _
 
-/-- **The multiplicity of an eigenvalue at least `1/4` is finite** (LMFDB
-`mf.maass.mwf.dimension`): for `r` real and `N ≠ 0`, the new space of `M(N, χ, 1/4 + r²)` has
-finite dimension. -/
+/-- **The multiplicity of an eigenvalue at least `1/4` is finite** (LMFDB `mf.maass.mwf.dimension`):
+for `r` real and `N ≠ 0`, the new space of `M(N, χ, 1/4 + r²)` has finite dimension. -/
 lemma maassMultiplicity_lt_aleph0 :
     maassMultiplicity N χ (maassEigenvalue r) < Cardinal.aleph0 := by
   have h : FiniteDimensional ℂ (maassSpace N χ (maassEigenvalue r)) := finite_maassSpace

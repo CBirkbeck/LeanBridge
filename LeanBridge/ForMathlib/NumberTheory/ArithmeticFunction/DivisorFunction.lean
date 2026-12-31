@@ -15,8 +15,8 @@ takes natural values.
 ## Main results
 
 * `ArithmeticFunction.isMultiplicative_divisorFunction`: the divisor function is multiplicative.
-* `ArithmeticFunction.divisorFunction_natCast`: for a natural exponent `k`, the divisor function
-  is Mathlib's `σ k`.
+* `ArithmeticFunction.divisorFunction_natCast`: for a natural exponent `k`, the divisor function is
+  Mathlib's `σ k`.
 -/
 
 open Finset

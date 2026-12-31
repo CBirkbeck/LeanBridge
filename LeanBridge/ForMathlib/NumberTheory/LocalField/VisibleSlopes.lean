@@ -4,19 +4,19 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.SubgroupSlopePolygon
 /-!
 # The visible slopes of an extension of `p`-adic fields
 
-Let `L / K` be a finite separable extension of nonarchimedean local fields of residue
-characteristic `p`, inside `K̄`. LMFDB `lf.slopes` plots the point `(n_E, c_E)`, degree and
-discriminant exponent, of every subextension `E / K` of `L / K`
-(`IsNonarchimedeanLocalField.subextensionPoints`), and takes the boundary `B` of the lower convex
-hull of these points (`IsNonarchimedeanLocalField.slopesPolygon`). The slopes of the segments of `B`
-are the Artin slopes of `L / K`, and those greater than `1` the wild Artin slopes; a segment of wild
-slope running from `(n₁, c₁)` to `(n₂, c₂)` has `n₂ / n₁ = p ^ m`, and its slope is repeated `m`
-times (`IsNonarchimedeanLocalField.hullWildArtinSlopes`). The Swan slopes are the Artin slopes minus
-`1`, and the wild Swan slopes the positive ones. With the residue degree `f` and the tame degree
-`ε`, the Artin slope content is `[a_1, …, a_w]_ε^f` and the Swan slope content `[s_1, …, s_w]_ε^f`.
+Let `L / K` be a finite separable extension of nonarchimedean local fields of residue characteristic
+`p`, inside `K̄`. LMFDB `lf.slopes` plots the point `(n_E, c_E)`, degree and discriminant exponent,
+of every subextension `E / K` of `L / K` (`IsNonarchimedeanLocalField.subextensionPoints`), and
+takes the boundary `B` of the lower convex hull of these points
+(`IsNonarchimedeanLocalField.slopesPolygon`). The slopes of the segments of `B` are the Artin slopes
+of `L / K`, and those greater than `1` the wild Artin slopes; a segment of wild slope running from
+`(n₁, c₁)` to `(n₂, c₂)` has `n₂ / n₁ = p ^ m`, and its slope is repeated `m` times
+(`IsNonarchimedeanLocalField.hullWildArtinSlopes`). The Swan slopes are the Artin slopes minus `1`,
+and the wild Swan slopes the positive ones. With the residue degree `f` and the tame degree `ε`, the
+Artin slope content is `[a_1, …, a_w]_ε^f` and the Swan slope content `[s_1, …, s_w]_ε^f`.
 
-We prove the knowl's theorem that the wild Swan slopes are the positive upper ramification breaks
-of `L / K`, with multiplicities, in the sense of Deligne when `L / K` is not Galois. Let `M` be the
+We prove the knowl's theorem that the wild Swan slopes are the positive upper ramification breaks of
+`L / K`, with multiplicities, in the sense of Deligne when `L / K` is not Galois. Let `M` be the
 Galois closure of `L` in `K̄`, with group `G`, lower ramification groups `G_i` and `H = Gal(M / L)`.
 The subextensions `E` of `L / K` are the fixed fields of the subgroups `J ⊇ H`, with `n_E = [G : J]`
 and `c_E = [G : J] ∑_i (#G_i - #(J ∩ G_i)) / #G_0`
@@ -35,8 +35,8 @@ positive upper ramification breaks of Serre's *Local Fields*, Chapter IV.
 * `IsNonarchimedeanLocalField.subextensionPoints` (LMFDB `lf.slopes`): the points `(n_E, c_E)`.
 * `IsNonarchimedeanLocalField.slopesPolygon` (LMFDB `lf.slopes`): the polygon `B`.
 * `IsNonarchimedeanLocalField.hullArtinSlopes` (LMFDB `lf.slopes`): the Artin slopes.
-* `IsNonarchimedeanLocalField.hullWildArtinSlopes` (LMFDB `lf.slopes`): the wild Artin slopes,
-  with multiplicities.
+* `IsNonarchimedeanLocalField.hullWildArtinSlopes` (LMFDB `lf.slopes`): the wild Artin slopes, with
+  multiplicities.
 * `IsNonarchimedeanLocalField.hullSwanSlopes` (LMFDB `lf.slopes`): the Swan slopes.
 * `IsNonarchimedeanLocalField.hullWildSwanSlopes` (LMFDB `lf.slopes`): the wild Swan slopes, with
   multiplicities.
@@ -54,12 +54,12 @@ positive upper ramification breaks of Serre's *Local Fields*, Chapter IV.
 * `IsNonarchimedeanLocalField.mem_hullWildSwanSlopes_iff` (LMFDB `lf.slopes`): the wild Swan slopes
   are the positive Swan slopes.
 * `IsNonarchimedeanLocalField.eq_zero_or_eq_one_of_mem_hullArtinSlopes` and
-  `IsNonarchimedeanLocalField.mem_hullWildArtinSlopes_iff` (LMFDB `lf.slopes`,
-  `lf.visible_slopes`): an Artin slope at most `1` is `0` or `1`, and the wild Artin slopes are the
-  Artin slopes greater than `1`.
+  `IsNonarchimedeanLocalField.mem_hullWildArtinSlopes_iff` (LMFDB `lf.slopes`, `lf.visible_slopes`):
+  an Artin slope at most `1` is `0` or `1`, and the wild Artin slopes are the Artin slopes greater
+  than `1`.
 * `IsNonarchimedeanLocalField.count_hullWildArtinSlopes` and
-  `IsNonarchimedeanLocalField.slopeMultiplicity_pos` (LMFDB `lf.visible_slopes`): a wild Artin
-  slope is listed `m` times, for the multiplicity `m` of its segment, and `m ≥ 1`.
+  `IsNonarchimedeanLocalField.slopeMultiplicity_pos` (LMFDB `lf.visible_slopes`): a wild Artin slope
+  is listed `m` times, for the multiplicity `m` of its segment, and `m ≥ 1`.
 * `IsNonarchimedeanLocalField.hullWildArtinSlopes_eq_visibleArtinSlopes` and
   `IsNonarchimedeanLocalField.hullWildSwanSlopes_eq_visibleSwanSlopes` (LMFDB `lf.slopes`): the wild
   Swan slopes are the positive upper ramification breaks of `L / K`, after Deligne, with
@@ -212,17 +212,17 @@ lemma hullWildSwanSlopes_eq_visibleSwanSlopes : hullWildSwanSlopes L = visibleSw
     Multiset.map_map]
   exact (Multiset.map_congr rfl fun x _ ↦ add_sub_cancel_right x 1).trans (Multiset.map_id _)
 
-/-- **The Swan slopes of a Galois extension are its upper ramification breaks** (LMFDB
-`lf.slopes`): for a finite Galois extension `E / K` of nonarchimedean local fields inside `K̄`, the
-wild Swan slopes read off the lower convex hull of the points of the subextensions are the positive
-upper ramification breaks of `Gal(E / K)` (Serre, *Local Fields*, IV), with multiplicities. -/
+/-- **The Swan slopes of a Galois extension are its upper ramification breaks** (LMFDB `lf.slopes`):
+for a finite Galois extension `E / K` of nonarchimedean local fields inside `K̄`, the wild Swan
+slopes read off the lower convex hull of the points of the subextensions are the positive upper
+ramification breaks of `Gal(E / K)` (Serre, *Local Fields*, IV), with multiplicities. -/
 lemma hullWildSwanSlopes_eq_swanSlopesOfIsGalois (E : IntermediateField K (AlgebraicClosure K))
     [FiniteDimensional K E] [IsGalois K E] : hullWildSwanSlopes E = swanSlopesOfIsGalois K E := by
   rw [hullWildSwanSlopes_eq_visibleSwanSlopes, visibleSwanSlopes_eq_swanSlopesOfIsGalois]
 
-/-- **The Artin slope content through the upper ramification breaks** (LMFDB `lf.slopes`): the
-Artin slope content `[a_1, …, a_w]_ε^f` of a finite separable extension `L / K` inside `K̄` consists
-of its positive upper ramification breaks plus `1`, its tame degree and its residue degree. -/
+/-- **The Artin slope content through the upper ramification breaks** (LMFDB `lf.slopes`): the Artin
+slope content `[a_1, …, a_w]_ε^f` of a finite separable extension `L / K` inside `K̄` consists of
+its positive upper ramification breaks plus `1`, its tame degree and its residue degree. -/
 lemma visibleArtinSlopeContent_eq :
     visibleArtinSlopeContent L = (visibleArtinSlopes L, tameDegree K L, inertiaDegree K L) := by
   rw [visibleArtinSlopeContent, hullWildArtinSlopes_eq_visibleArtinSlopes]

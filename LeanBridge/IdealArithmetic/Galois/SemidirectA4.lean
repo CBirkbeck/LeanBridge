@@ -95,8 +95,8 @@ noncomputable def A4iso :=
 ## The abstract iso `C₂³ ⋊ C₃ ≅ A₄ × C₂`
 
 We realise `A₄ × C₂` as the semidirect product `C₂³ ⋊ C₃` with `C₃` acting by cyclic coordinate
-permutation, then transport a single explicit lift and check bijectivity by `decide` (everything
-in sight is a finite decidable structure). No abstract Maschke splitting is needed: the intertwining
+permutation, then transport a single explicit lift and check bijectivity by `decide` (everything in
+sight is a finite decidable structure). No abstract Maschke splitting is needed: the intertwining
 map `blockHom` bakes the decomposition `𝔽₂³ = ⟨(1, 1, 1)⟩ ⊕ {Σ = 0}` into its formula, and the
 compatibility with the two cyclic actions is a finite check.
 -/
@@ -121,8 +121,8 @@ def cycAction : Multiplicative (ZMod 3) →* MulAut (Multiplicative (ZMod 2 × Z
   map_one' := by decide
   map_mul' := by decide
 
-/-- `C₂³ ⋊ C₃` with the cyclic action — the abstract group shape of
-`Gal(X⁶ − 5X⁴ − 50X² + 125)` (`6T6`). -/
+/-- `C₂³ ⋊ C₃` with the cyclic action — the abstract group shape of `Gal(X⁶ − 5X⁴ − 50X² + 125)`
+(`6T6`). -/
 abbrev C2cubedC3 : Type :=
   Multiplicative (ZMod 2 × ZMod 2 × ZMod 2) ⋊[cycAction] Multiplicative (ZMod 3)
 
@@ -139,8 +139,8 @@ def kleinOf (p : ZMod 2 × ZMod 2 × ZMod 2) : alternatingGroup (Fin 4) :=
   if p.1 + p.2.1 = 0 then (if p.2.1 + p.2.2 = 0 then 1 else kleinU)
   else (if p.2.1 + p.2.2 = 0 then kleinW else kleinV)
 
-/-- The intertwining hom `C₂³ →* A₄ × C₂`: the `V₄`-part is `kleinOf` (the sum-zero plane),
-the `C₂`-part is the coordinate sum `Σ = x+y+z` (the `C₃`-fixed diagonal `⟨(1, 1, 1)⟩`). -/
+/-- The intertwining hom `C₂³ →* A₄ × C₂`: the `V₄`-part is `kleinOf` (the sum-zero plane), the
+`C₂`-part is the coordinate sum `Σ = x+y+z` (the `C₃`-fixed diagonal `⟨(1, 1, 1)⟩`). -/
 def blockHom : Multiplicative (ZMod 2 × ZMod 2 × ZMod 2) →* A4timesC2 where
   toFun p := (kleinOf (Multiplicative.toAdd p),
     Multiplicative.ofAdd ((Multiplicative.toAdd p).1 + (Multiplicative.toAdd p).2.1 +
@@ -231,8 +231,8 @@ noncomputable def coordEquiv {S : Type*} [DecidableEq S] (e : Fin 3 ≃ S) :
     Multiplicative (S → ZMod 2) ≃* Multiplicative (ZMod 2 × ZMod 2 × ZMod 2) :=
   AddEquiv.toMultiplicative (coordAdd e)
 
-/-- With an adapted indexing, `coordEquiv` conjugates precomposition-by-`τ` to the standard
-shift. -/
+/-- With an adapted indexing, `coordEquiv` conjugates precomposition-by-`τ` to the standard shift.
+-/
 theorem coord_intertwine {S : Type*} [DecidableEq S] (e : Fin 3 ≃ S) (τ : Equiv.Perm S)
     (he : ∀ i, τ (e i) = e (succ3 i)) (x : Multiplicative (S → ZMod 2)) :
     coordEquiv e (precompAut τ x) = shiftMul (coordEquiv e x) := by
@@ -300,9 +300,9 @@ theorem threeBlockIso {S : Type*} [Fintype S] [DecidableEq S] (hcard : Fintype.c
   exact ⟨(SemidirectProduct.congr (coordEquiv e) (MulEquiv.refl _) compat).trans
     C2cubedC3MulEquivA4timesC2⟩
 
-/-- **Semiconjugacy is preserved by powers.** If a `MulEquiv` `e` intertwines the automorphisms
-`a` and `b` (`e ∘ a = b ∘ e`), then it intertwines `aⁿ` and `bⁿ` for every `n`. The inductive
-engine that lifts a base-case action-compatibility (`n = 1`) to full `C₃`-equivariance. -/
+/-- **Semiconjugacy is preserved by powers.** If a `MulEquiv` `e` intertwines the automorphisms `a`
+and `b` (`e ∘ a = b ∘ e`), then it intertwines `aⁿ` and `bⁿ` for every `n`. The inductive engine
+that lifts a base-case action-compatibility (`n = 1`) to full `C₃`-equivariance. -/
 theorem conj_pow_trans {M N : Type*} [Group M] [Group N] (e : M ≃* N) (a : MulAut M) (b : MulAut N)
     (base : ∀ x, e (a x) = b (e x)) (n : ℕ) : ∀ x, e ((a ^ n) x) = (b ^ n) (e x) := by
   induction n with

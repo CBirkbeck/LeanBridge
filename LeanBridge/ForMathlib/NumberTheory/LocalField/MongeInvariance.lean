@@ -419,10 +419,10 @@ lemma mongeImage_subset_of_pow_two_dvd_sub (M : Type*) [Field M] [ValuativeRel M
   exact dvd_sub (dvd_add (mem_span_singleton.mp hmem) (hA.mul_right u)) (huu.mul_left _)
 
 /-- **Monge's subgroups depend only on `L` and the uniformiser modulo its square** (Monge,
-arXiv:1109.4617, p. 6; LMFDB `lf.family_polynomial`): in a tower `M / L / K` with
-`M / K` finite Galois, let `f`, `f'` be monic Eisenstein polynomials over `𝒪[K]` with roots `y`,
-`y' ∈ 𝒪[L]` generating `L` over `K`, and `y' ≡ y` modulo `y ^ 2`. Then for a uniformiser `ϖ` of `K`,
-Monge's subgroups `W_σ` of `f` at `y` and of `f'` at `y'` are the same. -/
+arXiv:1109.4617, p. 6; LMFDB `lf.family_polynomial`): in a tower `M / L / K` with `M / K` finite
+Galois, let `f`, `f'` be monic Eisenstein polynomials over `𝒪[K]` with roots `y`, `y' ∈ 𝒪[L]`
+generating `L` over `K`, and `y' ≡ y` modulo `y ^ 2`. Then for a uniformiser `ϖ` of `K`, Monge's
+subgroups `W_σ` of `f` at `y` and of `f'` at `y'` are the same. -/
 lemma mongeSubgroup_eq_of_pow_two_dvd_sub (M : Type*) [Field M] [ValuativeRel M]
     [TopologicalSpace M] [IsNonarchimedeanLocalField M] [Algebra L M] [ValuativeExtension L M]
     [Module.Finite L M] [Algebra K M] [ValuativeExtension K M] [Module.Finite K M] [IsGalois K M]

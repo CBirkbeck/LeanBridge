@@ -5,10 +5,10 @@ import TauCeti.NumberTheory.ModularForms.Newforms.Fields
 /-!
 # Galois conjugate newforms
 
-Two newforms `f = ∑ aₙ qⁿ` and `g = ∑ bₙ qⁿ` are *Galois conjugate* (LMFDB
-`cmf.galois_conjugate`) if there is an automorphism `σ` with `bₙ = σ(aₙ)` for all `n ≥ 1`, and one
-then writes `g = σ(f)`. The newforms are Tau Ceti's `HeckeRing.GL2.Newform`: normalised good
-Hecke eigenforms in the new subspace of `S_k(Γ₁(N))`, with a nebentypus.
+Two newforms `f = ∑ aₙ qⁿ` and `g = ∑ bₙ qⁿ` are *Galois conjugate* (LMFDB `cmf.galois_conjugate`)
+if there is an automorphism `σ` with `bₙ = σ(aₙ)` for all `n ≥ 1`, and one then writes `g = σ(f)`.
+The newforms are Tau Ceti's `HeckeRing.GL2.Newform`: normalised good Hecke eigenforms in the new
+subspace of `S_k(Γ₁(N))`, with a nebentypus.
 
 The LMFDB takes `σ ∈ Gal(ℚ̄/ℚ)`. Here `σ` is an automorphism of `ℂ`, an element of `Gal(ℂ/ℚ)`
 (Mathlib's notation for `ℂ ≃ₐ[ℚ] ℂ`), which acts on the complex Fourier coefficients of a newform
@@ -16,8 +16,8 @@ directly. This is the same relation: the coefficients of a newform are algebraic
 (`HeckeRing.GL2.Newform.isIntegral_coeff`, in `Newform/CoefficientIntegrality.lean`), so only the
 restriction of `σ` to `ℚ̄` matters, and every automorphism of `ℚ̄` extends to `ℂ`.
 
-The relation is defined between newforms of any two levels and weights, as the LMFDB definition
-does not fix them, so that it applies for instance to a newform and a twist of it. Galois conjugate
+The relation is defined between newforms of any two levels and weights, as the LMFDB definition does
+not fix them, so that it applies for instance to a newform and a twist of it. Galois conjugate
 newforms do have the same level and weight, but that is not proved here. That `σ(f)` exists for
 every newform `f` and every `σ`, i.e. that `σ` applied to the coefficients of a newform gives a
 newform of the level and weight of `f`, is `HeckeRing.GL2.Newform.exists_isGaloisConjugateBy`, in
@@ -25,17 +25,17 @@ newform of the level and weight of `f`, is `HeckeRing.GL2.Newform.exists_isGaloi
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.IsGaloisConjugateBy`: `g = σ(f)` for an automorphism `σ` of `ℂ`
-  (LMFDB `cmf.galois_conjugate`).
-* `HeckeRing.GL2.Newform.IsGaloisConjugate`: Galois conjugacy of newforms
-  (LMFDB `cmf.galois_conjugate`).
+* `HeckeRing.GL2.Newform.IsGaloisConjugateBy`: `g = σ(f)` for an automorphism `σ` of `ℂ` (LMFDB
+  `cmf.galois_conjugate`).
+* `HeckeRing.GL2.Newform.IsGaloisConjugate`: Galois conjugacy of newforms (LMFDB
+  `cmf.galois_conjugate`).
 * `HeckeRing.GL2.Newform.IsGaloisConjugateBy.coefficientFieldEquiv`: the isomorphism
   `ℚ(f) ≃ ℚ(σ(f))` of coefficient fields induced by `σ`.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.isGaloisConjugateBy_iff_forall_pnat`: `g = σ(f)` exactly when
-  `bₙ = σ(aₙ)` for all `n ≥ 1`, the form of the LMFDB definition.
+* `HeckeRing.GL2.Newform.isGaloisConjugateBy_iff_forall_pnat`: `g = σ(f)` exactly when `bₙ = σ(aₙ)`
+  for all `n ≥ 1`, the form of the LMFDB definition.
 * `HeckeRing.GL2.Newform.isGaloisConjugateBy_conj`: Tau Ceti's conjugate newform `f.conj` is the
   Galois conjugate of `f` by complex conjugation.
 * `HeckeRing.GL2.Newform.IsGaloisConjugateBy.unique`: `σ(f)` is unique for given level and weight.
@@ -59,13 +59,12 @@ variable {N' N'' : ℕ} [NeZero N'] [NeZero N''] {k' k'' : ℤ} {g : Newform N' 
   {h : Newform N'' k''}
 
 variable (σ f g) in
-/-- For an automorphism `σ` of `ℂ`, the newform `g = ∑ bₙ qⁿ` is the **Galois conjugate** `σ(f)`
-of the newform `f = ∑ aₙ qⁿ` (LMFDB `cmf.galois_conjugate`) if `bₙ = σ(aₙ)` for all `n`, i.e. if
-the `q`-expansion of `g` is that of `f` with `σ` applied to its coefficients. Both are cusp forms,
-so `a₀ = b₀ = 0`, and it is the same to ask it for `n ≥ 1` as the LMFDB does
-(`isGaloisConjugateBy_iff_forall_pnat`). The LMFDB takes `σ ∈ Gal(ℚ̄/ℚ)`; this is the same
-relation, as the coefficients of a newform are algebraic and automorphisms of `ℚ̄` extend to
-`ℂ`. -/
+/-- For an automorphism `σ` of `ℂ`, the newform `g = ∑ bₙ qⁿ` is the **Galois conjugate** `σ(f)` of
+the newform `f = ∑ aₙ qⁿ` (LMFDB `cmf.galois_conjugate`) if `bₙ = σ(aₙ)` for all `n`, i.e. if the
+`q`-expansion of `g` is that of `f` with `σ` applied to its coefficients. Both are cusp forms, so
+`a₀ = b₀ = 0`, and it is the same to ask it for `n ≥ 1` as the LMFDB does
+(`isGaloisConjugateBy_iff_forall_pnat`). The LMFDB takes `σ ∈ Gal(ℚ̄/ℚ)`; this is the same relation,
+as the coefficients of a newform are algebraic and automorphisms of `ℚ̄` extend to `ℂ`. -/
 def IsGaloisConjugateBy : Prop :=
   qExpansion 1 g.toCuspForm = PowerSeries.map σ (qExpansion 1 f.toCuspForm)
 
@@ -136,8 +135,8 @@ lemma IsGaloisConjugateBy.coe_coefficientFieldEquiv_apply (hfg : f.IsGaloisConju
   rfl
 
 variable (f g) in
-/-- Two newforms `f` and `g` are **Galois conjugate** (LMFDB `cmf.galois_conjugate`) if
-`g = σ(f)` for some automorphism `σ` of `ℂ`, i.e. if `bₙ = σ(aₙ)` for all `n`. -/
+/-- Two newforms `f` and `g` are **Galois conjugate** (LMFDB `cmf.galois_conjugate`) if `g = σ(f)`
+for some automorphism `σ` of `ℂ`, i.e. if `bₙ = σ(aₙ)` for all `n`. -/
 def IsGaloisConjugate : Prop :=
   ∃ σ : Gal(ℂ/ℚ), f.IsGaloisConjugateBy σ g
 
@@ -173,8 +172,8 @@ variable {g : Newform N k}
 
 /-- **The nebentypus of `σ(f)` is `σ ∘ χ`**: if `g = σ(f)` for newforms `f` and `g` of the same
 level and weight, the nebentypus of `g` is that of `f` followed by `σ`. At a prime `p ∤ N`, Tau
-Ceti's `char_prime_eq_coeff` gives `χ(p) = (a_p² - a_{p²}) / p ^ (k - 1)`, and every unit modulo
-`N` is the class of such a prime, by Dirichlet's theorem. -/
+Ceti's `char_prime_eq_coeff` gives `χ(p) = (a_p² - a_{p²}) / p ^ (k - 1)`, and every unit modulo `N`
+is the class of such a prime, by Dirichlet's theorem. -/
 lemma IsGaloisConjugateBy.χ_eq (hfg : f.IsGaloisConjugateBy σ g) :
     g.χ = (Units.map (σ : ℂ →* ℂ)).comp f.χ := by
   refine MonoidHom.ext fun u ↦ Units.ext ?_

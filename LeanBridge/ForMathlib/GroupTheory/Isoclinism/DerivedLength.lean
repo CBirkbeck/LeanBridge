@@ -13,13 +13,13 @@ nontrivial solvable groups, which are not perfect, and non-solvable groups such 
 lengths `0` and `1`.
 
 The trivial group, which is perfect, is the exception that LMFDB `group.isoclinism` makes: its
-nilpotency class and derived length, both `0`, differ from those of every nontrivial group
-isoclinic to it.
+nilpotency class and derived length, both `0`, differ from those of every nontrivial group isoclinic
+to it.
 
 ## Main results
 
-* `Group.IsIsoclinic.derivedLength_eq_of_isPerfect_iff` (LMFDB `group.isoclinism`): isoclinic
-  groups that are both perfect or both not perfect have the same derived length.
+* `Group.IsIsoclinic.derivedLength_eq_of_isPerfect_iff` (LMFDB `group.isoclinism`): isoclinic groups
+  that are both perfect or both not perfect have the same derived length.
 * `Group.IsIsoclinic.derivedLength_eq` (LMFDB `group.isoclinism`): isoclinic nontrivial solvable
   groups have the same derived length.
 * `Group.IsIsoclinic.nilpotencyClass_ne_of_subsingleton` (LMFDB `group.isoclinism`): the nilpotency

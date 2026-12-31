@@ -36,14 +36,14 @@ integral `WeierstrassCurve.periodCovolume` instead, which is that covolume
 ## Main definitions
 
 * `WeierstrassCurve.latticeFaltingsHeight`: the Faltings height (LMFDB `ec.q.faltings_height`).
-* `WeierstrassCurve.latticeStableFaltingsHeight`: the stable Faltings height
-  (LMFDB `ec.q.faltings_height`).
+* `WeierstrassCurve.latticeStableFaltingsHeight`: the stable Faltings height (LMFDB
+  `ec.q.faltings_height`).
 
 ## Main results
 
 * `WeierstrassCurve.exists_basis_neronLattice_of_pos`,
-  `WeierstrassCurve.exists_basis_neronLattice_of_neg`: the Néron lattice has a `ℤ`-basis
-  `⟨x, y i⟩` when `Δ > 0`, and `⟨2x, x + y i⟩` when `Δ < 0`.
+  `WeierstrassCurve.exists_basis_neronLattice_of_neg`: the Néron lattice has a `ℤ`-basis `⟨x, y i⟩`
+  when `Δ > 0`, and `⟨2x, x + y i⟩` when `Δ < 0`.
 * `WeierstrassCurve.minimalRealPeriod_eq_of_basis_of_pos`,
   `WeierstrassCurve.minimalRealPeriod_eq_of_basis_of_neg`: the real period of the Néron lattice is
   `Ω_E`.
@@ -62,8 +62,8 @@ integral `WeierstrassCurve.periodCovolume` instead, which is that covolume
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
-  106, Springer, 2009, §VII.1 and §VIII.8.
+* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics 106,
+  Springer, 2009, §VII.1 and §VIII.8.
 * G. Faltings, *Endlichkeitssätze für abelsche Varietäten über Zahlkörpern*, Invent. Math. 73
   (1983), 349–366.
 -/
@@ -96,9 +96,9 @@ lemma exists_basis_neronLattice_of_neg (h : E.Δ < 0) : ∃ x y : ℝ, 0 < x ∧
   rw [map_Δ, hΔ, eq_ratCast]
   exact_mod_cast mul_neg_of_pos_of_neg hc h
 
-/-- **The real period of the Néron lattice is `Ω_E` when `Δ > 0`** (LMFDB `ec.q.period_lattice`):
-if the discriminant of an elliptic curve `E` over `ℚ` is positive, then for every `ℤ`-basis
-`⟨x, y i⟩` of its Néron lattice with `x` and `y` positive, `2x` is the real period `Ω_E` of `E`. -/
+/-- **The real period of the Néron lattice is `Ω_E` when `Δ > 0`** (LMFDB `ec.q.period_lattice`): if
+the discriminant of an elliptic curve `E` over `ℚ` is positive, then for every `ℤ`-basis `⟨x, y i⟩`
+of its Néron lattice with `x` and `y` positive, `2x` is the real period `Ω_E` of `E`. -/
 lemma minimalRealPeriod_eq_of_basis_of_pos (h : 0 < E.Δ) (b : Basis (Fin 2) ℤ E.neronLattice)
     {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (hb₀ : (b 0 : ℂ) = x) (hb₁ : (b 1 : ℂ) = y * I) :
     E.minimalRealPeriod = 2 * x := by
@@ -108,8 +108,8 @@ lemma minimalRealPeriod_eq_of_basis_of_pos (h : 0 < E.Δ) (b : Basis (Fin 2) ℤ
   rw [map_Δ, hΔ, eq_ratCast]
   exact_mod_cast mul_pos hc h
 
-/-- **The real period of the Néron lattice is `Ω_E` when `Δ < 0`** (LMFDB `ec.q.period_lattice`):
-if the discriminant of an elliptic curve `E` over `ℚ` is negative, then for every `ℤ`-basis
+/-- **The real period of the Néron lattice is `Ω_E` when `Δ < 0`** (LMFDB `ec.q.period_lattice`): if
+the discriminant of an elliptic curve `E` over `ℚ` is negative, then for every `ℤ`-basis
 `⟨2x, x + y i⟩` of its Néron lattice with `x` and `y` positive, `2x` is the real period `Ω_E` of
 `E`. -/
 lemma minimalRealPeriod_eq_of_basis_of_neg (h : E.Δ < 0) (b : Basis (Fin 2) ℤ E.neronLattice)
@@ -170,9 +170,8 @@ lemma latticeStableFaltingsHeight_reducedMinimalModel :
   rcases exists_smul_eq_reducedMinimalModel E with ⟨D, hD⟩
   simp only [← hD, latticeStableFaltingsHeight_variableChange]
 
-/-- **The stable Faltings height is the Faltings height plus
-`(1/12) (log denom(j) - log |Δ_min|)`** (LMFDB `ec.q.faltings_height`), where `|Δ_min|` is the norm
-of the minimal discriminant ideal. -/
+/-- **The stable Faltings height is the Faltings height plus `(1/12) (log denom(j) - log |Δ_min|)`**
+(LMFDB `ec.q.faltings_height`), where `|Δ_min|` is the norm of the minimal discriminant ideal. -/
 lemma latticeStableFaltingsHeight_eq_latticeFaltingsHeight_add : E.latticeStableFaltingsHeight =
     E.latticeFaltingsHeight +
       (Real.log E.j.den - Real.log (Ideal.absNorm (minimalDiscriminantIdeal ℤ E))) / 12 := by
@@ -183,9 +182,9 @@ lemma latticeStableFaltingsHeight_eq_latticeFaltingsHeight_add : E.latticeStable
     latticeFaltingsHeight, hΔ, j_reducedMinimalModel, neronLattice_def]
   ring1
 
-/-- **On a semistable curve, `denom(j) = |Δ_min|`** (LMFDB `ec.q.faltings_height`): the
-denominator of the `j`-invariant of a semistable elliptic curve over `ℚ` is the norm of its minimal
-discriminant ideal, since on the reduced minimal model `c₄` and `Δ` are coprime. -/
+/-- **On a semistable curve, `denom(j) = |Δ_min|`** (LMFDB `ec.q.faltings_height`): the denominator
+of the `j`-invariant of a semistable elliptic curve over `ℚ` is the norm of its minimal discriminant
+ideal, since on the reduced minimal model `c₄` and `Δ` are coprime. -/
 lemma IsSemistable.den_j_eq_absNorm_minimalDiscriminantIdeal (h : IsSemistable ℤ E) :
     E.j.den = Ideal.absNorm (minimalDiscriminantIdeal ℤ E) := by
   rcases exists_smul_eq_reducedMinimalModel E with ⟨D, hD⟩
@@ -221,18 +220,17 @@ lemma IsSemistable.den_j_eq_absNorm_minimalDiscriminantIdeal (h : IsSemistable �
   exact_mod_cast hnorm.symm
 
 variable {E} in
-/-- **`denom(j) = |Δ|` on a global minimal model of a semistable curve**
-(LMFDB `ec.q.faltings_height`, as corrected): if `E` is a global minimal model of a semistable
-elliptic curve over `ℚ`, the denominator of its `j`-invariant is the absolute value of its
-discriminant. -/
+/-- **`denom(j) = |Δ|` on a global minimal model of a semistable curve** (LMFDB
+`ec.q.faltings_height`, as corrected): if `E` is a global minimal model of a semistable elliptic
+curve over `ℚ`, the denominator of its `j`-invariant is the absolute value of its discriminant. -/
 lemma IsSemistable.den_j_eq_abs_Δ (h : IsSemistable ℤ E) (hE : IsGlobalMinimal ℤ E) :
     (E.j.den : ℚ) = |E.Δ| := by
   have : IsIntegral ℤ E := hE.isIntegral
   rw [h.den_j_eq_absNorm_minimalDiscriminantIdeal, E.absNorm_minimalDiscriminantIdeal,
     (abs_Δ_reducedMinimalModel_eq_iff E).mpr hE]
 
-/-- **The stable and unstable Faltings heights agree on a semistable curve**
-(LMFDB `ec.q.faltings_height`), for which `denom(j) = |Δ_min|`. -/
+/-- **The stable and unstable Faltings heights agree on a semistable curve** (LMFDB
+`ec.q.faltings_height`), for which `denom(j) = |Δ_min|`. -/
 lemma IsSemistable.latticeStableFaltingsHeight_eq (h : IsSemistable ℤ E) :
     E.latticeStableFaltingsHeight = E.latticeFaltingsHeight := by
   rw [latticeStableFaltingsHeight_eq_latticeFaltingsHeight_add,

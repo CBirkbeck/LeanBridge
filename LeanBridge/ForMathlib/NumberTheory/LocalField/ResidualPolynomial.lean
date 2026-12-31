@@ -7,15 +7,15 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolynomial
 
 Let `L` be a nonarchimedean local field, `α` a uniformiser of `L` and `ρ(x) = ∑_i ρ_i x ^ i` a
 polynomial over `L`, such as the ramification polynomial `α ^ (-n) φ(α x + α)` of the minimal
-polynomial `φ` of `α` over a subfield (LMFDB `lf.ramification_polygon`). Let `S` be a segment of
-the ramification polygon, the lower convex hull of the points `(-i, v_L(ρ_i))`, with endpoints
-`(-k - l, v_L(ρ_{k + l}))` and `(-k, v_L(ρ_k))` and slope
-`h / m = (v_L(ρ_k) - v_L(ρ_{k + l})) / l` in lowest terms. Its **residual polynomial** (LMFDB
-`lf.residual_polynomials`) is `A(x) = ∑_{j = 0}^{l / m} (ρ_{j m + k} α ^ (j h - v_L(ρ_k)))‾ x ^ j`
-over the residue field `L̲`, where `δ‾` is the image of `δ ∈ 𝒪_L` in `L̲`.
+polynomial `φ` of `α` over a subfield (LMFDB `lf.ramification_polygon`). Let `S` be a segment of the
+ramification polygon, the lower convex hull of the points `(-i, v_L(ρ_i))`, with endpoints
+`(-k - l, v_L(ρ_{k + l}))` and `(-k, v_L(ρ_k))` and slope `h / m = (v_L(ρ_k) - v_L(ρ_{k + l})) / l`
+in lowest terms. Its **residual polynomial** (LMFDB `lf.residual_polynomials`) is
+`A(x) = ∑_{j = 0}^{l / m} (ρ_{j m + k} α ^ (j h - v_L(ρ_k)))‾ x ^ j` over the residue field `L̲`,
+where `δ‾` is the image of `δ ∈ 𝒪_L` in `L̲`.
 
-This file defines the residual polynomial of a segment, exactly as the knowl writes it, the
-segments `S_1, …, S_ℓ` of the ramification polygon, numbered from the right as in Pauli and Sinclair
+This file defines the residual polynomial of a segment, exactly as the knowl writes it, the segments
+`S_1, …, S_ℓ` of the ramification polygon, numbered from the right as in Pauli and Sinclair
 (*Enumerating extensions of (π)-adic fields with given invariants*, Theorem 4.8), the list of their
 residual polynomials, and the knowl's equivalence class
 `𝒜 = {(γ_{δ,1} A_1(δ^{h_1} x), …, γ_{δ,ℓ} A_ℓ(δ^{h_ℓ} x)) : δ ∈ K̲ ^ ×}` of the list, with
@@ -48,8 +48,8 @@ LMFDB's diagram (LMFDB `lf.ramification_polygon_display`).
 * `IsNonarchimedeanLocalField.residualSegments_succ_fst` and
   `IsNonarchimedeanLocalField.residualSlope_lt_residualSlope`: each segment starts where the
   previous one ends, and the slopes decrease from the right to the left.
-* `IsNonarchimedeanLocalField.mem_integer_residualPolynomial` (LMFDB `lf.residual_polynomials`):
-  the elements reduced in the residual polynomial of a segment lie in `𝒪_L`.
+* `IsNonarchimedeanLocalField.mem_integer_residualPolynomial` (LMFDB `lf.residual_polynomials`): the
+  elements reduced in the residual polynomial of a segment lie in `𝒪_L`.
 * `IsNonarchimedeanLocalField.natDegree_residualPolynomial` and
   `IsNonarchimedeanLocalField.coeff_zero_residualPolynomial_ne_zero`: the residual polynomial of a
   segment of length `l` and slope `h / m` has degree `l / m` and a nonzero constant term.
@@ -60,8 +60,8 @@ LMFDB's diagram (LMFDB `lf.ramification_polygon_display`).
 ## References
 
 * O. Ore, *Newtonsche Polygone in der Theorie der algebraischen Körper*, Math. Ann. 99 (1928).
-* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*,
-  Int. J. Number Theory 13 (2017); arXiv:1504.06671, Definition 4.1 and Theorem 4.8.
+* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*, Int.
+  J. Number Theory 13 (2017); arXiv:1504.06671, Definition 4.1 and Theorem 4.8.
 -/
 
 open LeanBridge Polynomial TauCeti ValuativeRel
@@ -130,8 +130,8 @@ variable (ρ α k l) in
 /-- The **residual polynomial** (LMFDB `lf.residual_polynomials`, after Ore) of the segment of the
 ramification polygon with endpoints `(-k - l, v_L(ρ_{k + l}))` and `(-k, v_L(ρ_k))`, of slope
 `h / m = (v_L(ρ_k) - v_L(ρ_{k + l})) / l` in lowest terms:
-`A(x) = ∑_{j = 0}^{l / m} (ρ_{j m + k} α ^ (j h - v_L(ρ_k)))‾ x ^ j` over the residue field,
-where `‾` is the reduction `IsNonarchimedeanLocalField.residueOf`. -/
+`A(x) = ∑_{j = 0}^{l / m} (ρ_{j m + k} α ^ (j h - v_L(ρ_k)))‾ x ^ j` over the residue field, where
+`‾` is the reduction `IsNonarchimedeanLocalField.residueOf`. -/
 noncomputable def residualPolynomial : 𝓀[L][X] :=
   ∑ j ∈ Finset.range (l / (residualSlope ρ k l).den + 1),
     C (residueOf L (ρ.coeff (j * (residualSlope ρ k l).den + k) *
@@ -294,9 +294,9 @@ lemma coeffVal_sub_mul_le (hkl : kl ∈ residualSegments ρ) (hn : ρ.coeff n �
     linarith
   exact_mod_cast h₂
 
-/-- **The segments of the ramification polygon** (LMFDB `lf.residual_polynomials`): the segments
-of the ramification polygon of `φ` at `α`, the lower convex hull of the points `(-i, v_L(ρ_i))` of
-the ramification polynomial `ρ`, are the segments `S_i` from `(-k - l, v_L(ρ_{k + l}))` to
+/-- **The segments of the ramification polygon** (LMFDB `lf.residual_polynomials`): the segments of
+the ramification polygon of `φ` at `α`, the lower convex hull of the points `(-i, v_L(ρ_i))` of the
+ramification polynomial `ρ`, are the segments `S_i` from `(-k - l, v_L(ρ_{k + l}))` to
 `(-k, v_L(ρ_k))`, for the pairs `(k, l)` of `IsNonarchimedeanLocalField.residualSegments ρ`. So
 their ends are points `(-i, v_L(ρ_i))`, as the knowl's notation for a segment says. -/
 lemma mem_polygonEdges_ramificationPolygonOf_iff [Algebra F L] {φ : F[X]} {σ : Set (ℝ × ℝ)} :
@@ -447,8 +447,8 @@ lemma coeff_div_den_residualPolynomial (hkl : kl ∈ residualSegments ρ) :
 
 /-- **The constant term of the residual polynomial of a segment is nonzero** (LMFDB
 `lf.residual_polynomials`): for a segment `(k, l)` of the ramification polygon of `ρ` and a
-uniformiser `α`, the constant term `(ρ_k α ^ (-v_L(ρ_k)))‾` of its residual polynomial is
-nonzero. -/
+uniformiser `α`, the constant term `(ρ_k α ^ (-v_L(ρ_k)))‾` of its residual polynomial is nonzero.
+-/
 lemma coeff_zero_residualPolynomial_ne_zero (hϖ : Irreducible ϖ) (hkl : kl ∈ residualSegments ρ) :
     (residualPolynomial ρ ϖ kl.1 kl.2).coeff 0 ≠ 0 := by
   rw [coeff_zero_residualPolynomial]
@@ -530,9 +530,9 @@ lemma residualSlope_lt_residualSlope (h : i + 1 < (residualSegments ρ).length) 
     linarith
   exact_mod_cast h₃
 
-/-- **The constant term of each residual polynomial is the leading coefficient of the next**
-(LMFDB `lf.ramification_polygon_display`): the segments `S_{i + 1}` and `S_i` of the ramification
-polygon of `ρ` share the vertex `(-k, v_L(ρ_k))`, the left end of `S_i`, so the constant term of the
+/-- **The constant term of each residual polynomial is the leading coefficient of the next** (LMFDB
+`lf.ramification_polygon_display`): the segments `S_{i + 1}` and `S_i` of the ramification polygon
+of `ρ` share the vertex `(-k, v_L(ρ_k))`, the left end of `S_i`, so the constant term of the
 residual polynomial `A_{i + 1}` is the leading coefficient of `A_i`, both being
 `(ρ_k α ^ (-v_L(ρ_k)))‾`, for a uniformiser `α`. The LMFDB lists the residual polynomials from the
 left, `A_ℓ, …, A_1`, so `A_i` is the next one after `A_{i + 1}`. -/

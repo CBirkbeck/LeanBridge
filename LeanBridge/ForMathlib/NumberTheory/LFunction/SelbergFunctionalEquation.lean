@@ -41,13 +41,13 @@ nothing about which Dirichlet series satisfy such an equation.
 
 * `AnalyticLFunction.SelbergData.conductor_cpow_mul_gammaFactor`: the LMFDB's gamma factor
   `N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)` is `C Q ^ s ∏ᵢ Γ(λᵢ s + μᵢ)`.
-* `AnalyticLFunction.SelbergData.toFun_selbergGammaFactor_mul_eq_conj_iff`: a function satisfies
-  the LMFDB's functional equation with given Selberg data at a point if and only if it satisfies
+* `AnalyticLFunction.SelbergData.toFun_selbergGammaFactor_mul_eq_conj_iff`: a function satisfies the
+  LMFDB's functional equation with given Selberg data at a point if and only if it satisfies
   Selberg's there, with the gamma factor `AnalyticLFunction.SelbergData.selbergGammaFactor`.
 * `AnalyticLFunction.SelbergData.not_eqOn_gammaDivThree` (LMFDB `lfunction.functional_equation`):
   the gamma factor `Γ(s / 3)` of Selberg's form is not of the LMFDB's form.
-* `AnalyticLFunction.selbergFunctionalEquation_coeff` (LMFDB `lfunction.functional_equation`):
-  every analytic L-function satisfies Selberg's functional equation axiom.
+* `AnalyticLFunction.selbergFunctionalEquation_coeff` (LMFDB `lfunction.functional_equation`): every
+  analytic L-function satisfies Selberg's functional equation axiom.
 -/
 
 open Complex LSeries Set
@@ -81,9 +81,9 @@ namespace AnalyticLFunction.SelbergData
 
 variable (D : SelbergData) {s : ℂ}
 
-/-- The constant `C = ∏ⱼ π ^ (-μⱼ / 2) ∏ₖ 2 (2π) ^ (-νₖ)` of a functional equation with Selberg
-data `(N, μ, ν, ε)` written in Selberg's form: `N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)` is `C`
-times a gamma factor `Q ^ s ∏ᵢ Γ(λᵢ s + μᵢ)` (`conductor_cpow_mul_gammaFactor`). -/
+/-- The constant `C = ∏ⱼ π ^ (-μⱼ / 2) ∏ₖ 2 (2π) ^ (-νₖ)` of a functional equation with Selberg data
+`(N, μ, ν, ε)` written in Selberg's form: `N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)` is `C` times a
+gamma factor `Q ^ s ∏ᵢ Γ(λᵢ s + μᵢ)` (`conductor_cpow_mul_gammaFactor`). -/
 noncomputable def gammaConst : ℂ :=
   (D.μ.map fun x ↦ (π : ℂ) ^ (-x / 2)).prod * (D.ν.map fun x ↦ 2 * (2 * π : ℂ) ^ (-x)).prod
 
@@ -160,9 +160,9 @@ lemma toFun_selbergGammaFactor : D.selbergGammaFactor.toFun s =
 /-- **The LMFDB's functional equation is one of Selberg's form** (LMFDB
 `lfunction.functional_equation`, `lfunction.selberg_class.axioms`): if `|ε| = 1`, a function `F`
 satisfies `N ^ (s / 2) L_∞(s) F(s) = ε conj (N ^ (s' / 2) L_∞(s') F(s'))`, where `s' = 1 - conj s`
-and `L_∞` is the gamma factor `∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)` of the Selberg data
-`(N, μ, ν, ε)`, if and only if `γ(s) F(s) = conj (γ(s') F(s'))` for the gamma factor
-`γ = selbergGammaFactor` of Selberg's form. -/
+and `L_∞` is the gamma factor `∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)` of the Selberg data `(N, μ, ν, ε)`, if
+and only if `γ(s) F(s) = conj (γ(s') F(s'))` for the gamma factor `γ = selbergGammaFactor` of
+Selberg's form. -/
 lemma toFun_selbergGammaFactor_mul_eq_conj_iff {F : ℂ → ℂ} (hD : ‖D.sign‖ = 1) :
     D.selbergGammaFactor.toFun s * F s =
       conj (D.selbergGammaFactor.toFun (1 - conj s) * F (1 - conj s)) ↔
@@ -192,8 +192,8 @@ lemma toFun_selbergGammaFactor_mul_eq_conj_iff {F : ℂ → ℂ} (hD : ‖D.sign
     fun h ↦ by linear_combination D.selbergGammaFactor.ε / D.gammaConst * h⟩
 
 /-- **The axioms of the Selberg class allow more gamma factors than the LMFDB's functional
-equation** (LMFDB `lfunction.functional_equation`): the gamma factor `Γ(s / 3)` of Selberg's form
-is not `c N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)` for any Selberg data `(N, μ, ν, ε)` and any
+equation** (LMFDB `lfunction.functional_equation`): the gamma factor `Γ(s / 3)` of Selberg's form is
+not `c N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)` for any Selberg data `(N, μ, ν, ε)` and any
 constant `c`, not even on the half-plane `re s > 0`, where both sides are holomorphic. The proof
 uses only the spacing of the poles, not the LMFDB's restrictions on `N`, `μⱼ` and `νₖ`. -/
 lemma not_eqOn_gammaDivThree (c : ℂ) : ¬EqOn SelbergGammaFactor.gammaDivThree.toFun

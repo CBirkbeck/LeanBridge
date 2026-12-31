@@ -15,10 +15,10 @@ complex conjugate, for a point `z` of `ℍ` and the translate `F = f ∣[k] γ�
 arithmetic group `γ Γ₁(N) γ⁻¹`. The integral of `F` along a horizontal segment whose length is the
 strict width `T` of this group is `T` times the constant coefficient of its `q`-expansion, which
 vanishes. As `ℚ` is dense in `𝔸_ℚ^f`, every adele is `q + s + λ` with `q ∈ ℚ`, `s ∈ ℝ` and `λ` a
-finite adele such that `g⁻¹ n(λ) g ∈ K₁(N)`, so `φ_f(n(a + t) g) = φ_f(n(s + t) g)` and the
-integral of `t ↦ φ_f(n(a + t) g)` over `[0, T]` vanishes for every adele `a`. The Haar measure of
-the compact group `𝔸_ℚ / ℚ` being invariant, `T` times the constant term at `g` is the integral over
-`𝔸_ℚ / ℚ` of these integrals, by Fubini's theorem, so it vanishes.
+finite adele such that `g⁻¹ n(λ) g ∈ K₁(N)`, so `φ_f(n(a + t) g) = φ_f(n(s + t) g)` and the integral
+of `t ↦ φ_f(n(a + t) g)` over `[0, T]` vanishes for every adele `a`. The Haar measure of the compact
+group `𝔸_ℚ / ℚ` being invariant, `T` times the constant term at `g` is the integral over `𝔸_ℚ / ℚ`
+of these integrals, by Fubini's theorem, so it vanishes.
 
 ## Main definitions
 
@@ -60,8 +60,8 @@ lemma intervalIntegral_σ (G : ℝ → ℂ) (a b : ℝ) :
   · simp [intervalIntegral.intervalIntegral_conj]
 
 /-- **A cusp form integrates to zero along a horizontal period**: for a cusp form `f` of an
-arithmetic group of strict width `T` at `∞`, `∫_0^T f(t + z) dt = 0` for every `z ∈ ℍ`, as it is
-`T` times the constant coefficient of the `q`-expansion of `f`. -/
+arithmetic group of strict width `T` at `∞`, `∫_0^T f(t + z) dt = 0` for every `z ∈ ℍ`, as it is `T`
+times the constant coefficient of the `q`-expansion of `f`. -/
 lemma intervalIntegral_cuspForm_vadd_eq_zero (z : ℍ) :
     ∫ t in 0..𝒢.strictWidthInfty, f (t +ᵥ z) = 0 := by
   have hT : 0 < 𝒢.strictWidthInfty := 𝒢.strictWidthInfty_pos
@@ -219,8 +219,8 @@ lemma exists_intervalIntegral_adelicLift_eq_zero :
   rw [intervalIntegral.integral_const_mul, intervalIntegral_normalizedSlash_upperRightHom_mul,
     mul_zero]
 
-/-- **The adelic lift of a cusp form is continuous** on `GL₂(𝔸_ℚ)`: it is smooth in the
-archimedean variable, and right invariant under the open subgroup `K₁(N)` of `GL₂(𝔸_ℚ^f)`. -/
+/-- **The adelic lift of a cusp form is continuous** on `GL₂(𝔸_ℚ)`: it is smooth in the archimedean
+variable, and right invariant under the open subgroup `K₁(N)` of `GL₂(𝔸_ℚ^f)`. -/
 lemma continuous_adelicLift : Continuous (adelicLift N k f) := by
   rcases exists_openSubgroup_adelicLift f with ⟨U, hU⟩
   refine continuous_iff_continuousAt.mpr fun g₀ ↦ ?_
@@ -235,10 +235,10 @@ lemma continuous_adelicLift : Continuous (adelicLift N k f) := by
   exact ((isSmoothAtInfinity_adelicLift_cuspForm f _).continuous.comp
     (continuous_toInf ℚ)).continuousAt
 
-/-- **The adelic lift of a cusp form is cuspidal**: the constant term
-`∫_{𝔸_ℚ / ℚ} φ_f(n(x) g) dx` of the adelic lift `φ_f` of a cusp form `f` of level `Γ₁(N)` vanishes
-for every `g ∈ GL₂(𝔸_ℚ)`. It is `T⁻¹` times the integral over `𝔸_ℚ / ℚ` of the integrals of
-`t ↦ φ_f(n(x + t) g)` over `[0, T]`, which vanish for a suitable `T > 0`. -/
+/-- **The adelic lift of a cusp form is cuspidal**: the constant term `∫_{𝔸_ℚ / ℚ} φ_f(n(x) g) dx`
+of the adelic lift `φ_f` of a cusp form `f` of level `Γ₁(N)` vanishes for every `g ∈ GL₂(𝔸_ℚ)`. It
+is `T⁻¹` times the integral over `𝔸_ℚ / ℚ` of the integrals of `t ↦ φ_f(n(x + t) g)` over `[0, T]`,
+which vanish for a suitable `T > 0`. -/
 lemma isCuspidal_adelicLift : IsCuspidal (adelicLift N k f) := fun g ↦ by
   rcases exists_intervalIntegral_adelicLift_eq_zero f g with ⟨T, hT, hT₀⟩
   rcases exists_norm_adelicLift_le f with ⟨C, hC⟩

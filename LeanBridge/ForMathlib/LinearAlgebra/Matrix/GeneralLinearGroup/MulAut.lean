@@ -6,13 +6,13 @@ import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 # The general linear group over `ℤ/n` as an automorphism group
 
 The automorphisms of an abelian group `M` killed by `n`, a `ZMod n`-module, are its `ZMod n`-linear
-automorphisms, since every additive map between such groups is `ZMod n`-linear. For
-`M = (ℤ/n)^ι` these are the invertible matrices, so `GL(ι, ℤ/n)` is the automorphism group of
-`C_n^ι`; for `n = p` prime and `ι = Fin m`, `GL(m, p)` is the automorphism group of the abelian
-group `C_p^m` (LMFDB `group.general_linear`). Mathlib's `AddAut M` is an additive group, so we
-state this for the multiplicative group `C_n^ι = ι → Multiplicative (ZMod n)`, the product of
-`|ι|` copies of the cyclic group `C_n = Multiplicative (ZMod n)`; any group isomorphic to it has an
-isomorphic automorphism group (`MulAut.congr`).
+automorphisms, since every additive map between such groups is `ZMod n`-linear. For `M = (ℤ/n)^ι`
+these are the invertible matrices, so `GL(ι, ℤ/n)` is the automorphism group of `C_n^ι`; for `n = p`
+prime and `ι = Fin m`, `GL(m, p)` is the automorphism group of the abelian group `C_p^m` (LMFDB
+`group.general_linear`). Mathlib's `AddAut M` is an additive group, so we state this for the
+multiplicative group `C_n^ι = ι → Multiplicative (ZMod n)`, the product of `|ι|` copies of the
+cyclic group `C_n = Multiplicative (ZMod n)`; any group isomorphic to it has an isomorphic
+automorphism group (`MulAut.congr`).
 
 ## Main definitions
 

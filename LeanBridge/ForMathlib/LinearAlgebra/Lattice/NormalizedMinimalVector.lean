@@ -41,8 +41,8 @@ lemma neg_mem_minimalVectors_iff : -x ∈ L.minimalVectors ↔ x ∈ L.minimalVe
   rw [minimalVectors, Set.mem_sdiff, Set.mem_sdiff, neg_mem_vectorsOfNorm_iff,
     Set.mem_singleton_iff, Set.mem_singleton_iff, neg_eq_zero]
 
-/-- **A minimal vector `v` differs from `-v`**: it is nonzero, and the lattice has no
-`2`-torsion. -/
+/-- **A minimal vector `v` differs from `-v`**: it is nonzero, and the lattice has no `2`-torsion.
+-/
 lemma neg_ne_self_of_mem_minimalVectors (hx : x ∈ L.minimalVectors) : -x ≠ x := fun h ↦ by
   have h₂ : (2 : ℚ) • (x : V) = 0 := by
     rw [two_smul]

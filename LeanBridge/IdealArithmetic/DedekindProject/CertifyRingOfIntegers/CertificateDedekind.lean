@@ -15,8 +15,8 @@ We define certificates for Dedekind criterion.
 ## Certificates:
 - `CertificateDedekindCriterion` : certifies that `T` satisifes Dedekind criterion at `p`
 - `CertificateDedekindCriterionLists` : version of `CertificateDedekindCriterion` using lists.
-- `CertificateDedekindAlmostAll` : certifies that `T` satisfies Dedekind criterion at all
-  but a finite list of primes.
+- `CertificateDedekindAlmostAll` : certifies that `T` satisfies Dedekind criterion at all but a
+  finite list of primes.
 - `CertificateDedekindAlmostAllLists` : version of `CertificateDedekindAlmostAll` using lists.
 
 -/
@@ -73,8 +73,8 @@ theorem satisfiesDedekindCriterion_of_certificate (T : ℤ[X]) (p : ℕ) [hp : F
 attribute [-instance]  Lean.Omega.IntList.instMul
 attribute [-instance]  Lean.Omega.IntList.instAdd
 
-/-- Certifies that a polynomial `T` satisfies Dedekind criterion at a prime `p`
-  Version of `CertificateDedekindCriterion` using lists. -/
+/-- Certifies that a polynomial `T` satisfies Dedekind criterion at a prime `p` Version of
+  `CertificateDedekindCriterion` using lists. -/
 structure CertificateDedekindCriterionLists (T : List ℤ)(p : ℕ) where
   n : ℕ
   a' : List (ZMod p)
@@ -128,8 +128,8 @@ theorem satisfiesDedekindCriterion_of_certificate_lists (T : ℤ[X])(l : List �
   rw [← heq]
   exact satisfiesDedekindCriterion_of_certificate (ofList l) p C'
 
-/-- Certifies that `T` satisfies Dedekind criterion for all but finitely many primes
- in the list `pb` -
+/-- Certifies that `T` satisfies Dedekind criterion for all but finitely many primes in the list
+ `pb` -
 - `a` and `b`: polynomials such that `a * T + b * derivative(T) = m`
 - `n` : number of distinct primes dividing `m`
 - `exp` : the exponents of each of the prime factors of `m`
@@ -167,8 +167,8 @@ theorem satisfiesDedekindAlmostAll_of_certificate (T : ℤ[X])(pdbad : List ℕ)
     · exfalso
       exact hpnein h2
 
-/-- Certifies that `T` satisfies Dedekind criterion for all but finitely many primes
- in the list `pb`. This is a version of `CertificateDedekindAlmostAll` using lists.  -/
+/-- Certifies that `T` satisfies Dedekind criterion for all but finitely many primes in the list
+ `pb`. This is a version of `CertificateDedekindAlmostAll` using lists. -/
 structure CertificateDedekindAlmostAllLists (T : ℤ[X])(l : List ℤ)(pb : List ℕ) where
   n : ℕ
   p : Fin n → ℕ

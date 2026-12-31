@@ -64,8 +64,7 @@ private lemma summable_mul_cexp_gauss (hκ : 0 < κ) :
   exact mul_le_mul_of_nonneg_right (hK _) (by positivity)
 
 /-- **Poisson summation for a periodic weight and a Gaussian**: for `φ` on `ℤ / N`, `κ > 0` and
-`ν ∈ ℂ`,
-`∑_μ φ(μ) exp(-π κ (μ + ν)²) = (√κ N)⁻¹ ∑_n φ̂(n) exp(-2 π i n ν / N - π n² / (κ N²))`,
+`ν ∈ ℂ`, `∑_μ φ(μ) exp(-π κ (μ + ν)²) = (√κ N)⁻¹ ∑_n φ̂(n) exp(-2 π i n ν / N - π n² / (κ N²))`,
 with `φ̂` the finite Fourier transform of `φ`. -/
 lemma tsum_zmod_mul_cexp_gauss (hκ : 0 < κ) : ∑' μ : ℤ,
     φ μ * cexp (-(π : ℂ) * κ * ((μ : ℂ) + ν) ^ 2) = ((Real.sqrt κ * N : ℝ) : ℂ)⁻¹ * ∑' n : ℤ,

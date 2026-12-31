@@ -10,8 +10,8 @@ discriminant `D`, and let `N` be a positive integer. A subgroup `H̄` of the fin
 The LMFDB's standard Shimura curves are:
 
 * `X(D;N)` (LMFDB `shimcurve.xdn`), for `O` maximal and `H̄ = {1}` at level `N`, so that `H` is the
-  kernel `Γ(Ô, N)` of `Ô^× → (O/NO)^×` and `X_H` is the full level `N` Shimura curve
-  `X(O;N)^big` of LMFDB `shimcurve`;
+  kernel `Γ(Ô, N)` of `Ô^× → (O/NO)^×` and `X_H` is the full level `N` Shimura curve `X(O;N)^big` of
+  LMFDB `shimcurve`;
 * `X(D;1)` (LMFDB `shimcurve.xd1`), its case `N = 1`, where `H = Ô^×` and `X_H(ℂ) = O^× \ ℋ^±`;
 * `X^*(D;N)` (LMFDB `shimcurve.xdn_star`), for `O` maximal and `H̄ = Aut_{±μ}(O)` at level `N`, so
   that `H = Aut_{±μ}(O) ⋉ Γ(Ô, N)` and `X_H` is the quotient of `X(D;N)` by `Aut_{±μ}(O)`;
@@ -107,9 +107,9 @@ namespace PolarizedQuaternionOrder
 
 /-- The **standard Shimura curves** (LMFDB `shimcurve.standard`), defined from a polarized order
 `(O, μ)` in an indefinite division quaternion algebra over `ℚ` of discriminant `D` and a subgroup
-`H̄` of `Aut_{±μ}(O) ⋉ (O/NO)^×`: `X(D;N)` (LMFDB `shimcurve.xdn`, and `shimcurve.xd1` for
-`N = 1`), `X^*(D;N)` (LMFDB `shimcurve.xdn_star`, and `shimcurve.xd1_star` for `N = 1`) and
-`X(D,M;1)` (LMFDB `shimcurve.xdm1`). -/
+`H̄` of `Aut_{±μ}(O) ⋉ (O/NO)^×`: `X(D;N)` (LMFDB `shimcurve.xdn`, and `shimcurve.xd1` for `N = 1`),
+`X^*(D;N)` (LMFDB `shimcurve.xdn_star`, and `shimcurve.xd1_star` for `N = 1`) and `X(D,M;1)` (LMFDB
+`shimcurve.xdm1`). -/
 inductive StandardShimuraCurve
   /-- `X(D;N)`: `O` maximal and `H̄ = {1}` at level `N`. -/
   | full (N : ℕ+)
@@ -188,9 +188,9 @@ variable (O : PolarizedQuaternionOrder B)
 /-- The Shimura curve `X_H` of a polarized order `(O, μ)` in an indefinite division quaternion
 algebra `B` over `ℚ` and of a subgroup `H` of its enhanced group `Aut_{±μ}(O) ⋉ Ô^×` **is the
 standard Shimura curve** `c` of discriminant `D` (LMFDB `shimcurve.xd1`, `shimcurve.xd1_star`,
-`shimcurve.xdm1`, `shimcurve.xdn`, `shimcurve.xdn_star`): `B` has discriminant `D`, the order `O`
-is maximal for `X(D;N)` and `X^*(D;N)` and Eichler of level `M` for `X(D,M;1)`, and `H` is the
-group of `c`. -/
+`shimcurve.xdm1`, `shimcurve.xdn`, `shimcurve.xdn_star`): `B` has discriminant `D`, the order `O` is
+maximal for `X(D;N)` and `X^*(D;N)` and Eichler of level `M` for `X(D,M;1)`, and `H` is the group of
+`c`. -/
 structure IsStandardShimuraCurve (c : StandardShimuraCurve) (D : ℕ)
     (H : Subgroup (O.order.EnhancedGroup O.polarization)) : Prop where
   /-- The quaternion algebra `B` has discriminant `D`. -/

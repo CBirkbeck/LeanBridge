@@ -1747,8 +1747,8 @@ lemma sturm_theorem_induction_aux [Field F] [IsStrictOrderedRing F]
       rw [← hn (#(filter (fun x ↦ x ∈ Set.Icc d b) P.prod.roots.toFinset) ) hcard2 hdlb hdnz hb rfl]
       rw [add_assoc]
 
-/-- `Sturm Theorem` for intervals (we assume that none of the polynomials in the sequence
-  have zeros at the extremes of the interval.)-/
+/-- `Sturm Theorem` for intervals (we assume that none of the polynomials in the sequence have zeros
+  at the extremes of the interval.)-/
 theorem sturm_theorem [Field F] [IsStrictOrderedRing F] (hc : IsRealClosedField F) {a b : F}
     (hab : a < b) {P : List F[X]} {p : F[X]} (hs : IsSturmSequence P p (derivative p))
     (ha : ∀ i , ∀ h : i < P.length , P[i].eval a ≠ 0)
@@ -1885,8 +1885,7 @@ lemma sign_at_neg_infinity_eq_sign_leading_coeff_mul [Field F] [IsStrictOrderedR
     simp [hn, h3]
     exact ne_of_gt hn
 
-/--  Sturm's theorem over (-∞, + ∞)
-    Count the total number of distinct roots.  -/
+/--  Sturm's theorem over (-∞, + ∞) Count the total number of distinct roots. -/
 
 theorem sturm_theorem_total [Field F] [IsStrictOrderedRing F]  (hc : IsRealClosedField F)
     {P : List F[X]} {p : F[X]} (hs : IsSturmSequence P p (derivative p)) :

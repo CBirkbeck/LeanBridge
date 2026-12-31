@@ -8,19 +8,18 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 /-!
 # Unfolding the Petersson product of a Poincaré series
 
-Let `P` be the `n`-th Poincaré series of weight `k` and multiplier `v` on `G ≤ SL(2, ℤ)` at the
-cusp `s = γ_s ∞` of width `w` (LMFDB `specialfunction.poincare`), and `f` a function with
-`f ∣[k] g = v(g) f` for `g ∈ G`. With `T₁(z) = e^{2πi (n/w) γ_s⁻¹ z} j(γ_s⁻¹, z)^{-k}`, the term
-of `P` at the identity, the Petersson integrand `conj(P) f y^k` is the periodisation over the
-cosets `G_s \ G` of `φ = conj(T₁) f y^k`: `conj(P(z)) f(z) y^k = Σ_{G_s g} φ(g z)`, since
-`φ(g z) = conj(T_g(z)) f(z) y^k` for the term `T_g` of `P` at `g`, the multiplier cancelling
-against its conjugate. The function `φ` is invariant under the cusp stabiliser `G_s`.
-Unfolding then gives, for any fundamental domains `D` of `G` and `F` of `G_s` (which exist when
-`G` acts on `ℍ` without kernel, that is `-I ∉ G`) and `φ` integrable on `F`,
-`∫_D conj(P) f y^k dμ = ∫_F conj(T₁) f y^k dμ`. When `w` is the width of the cusp, `γ_s S` with
-`S = {0 ≤ Re z < w}` is a fundamental domain for `G_s`, and
-`∫_{γ_s S} conj(T₁) f y^k dμ = ∫_S conj(e^{2πi n z / w}) (f ∣[k] γ_s)(z) y^k dμ`, which the
-Fourier expansion `(f ∣[k] γ_s)(z) = Σ_j a_j e^{2πi j z / w}` evaluates to
+Let `P` be the `n`-th Poincaré series of weight `k` and multiplier `v` on `G ≤ SL(2, ℤ)` at the cusp
+`s = γ_s ∞` of width `w` (LMFDB `specialfunction.poincare`), and `f` a function with
+`f ∣[k] g = v(g) f` for `g ∈ G`. With `T₁(z) = e^{2πi (n/w) γ_s⁻¹ z} j(γ_s⁻¹, z)^{-k}`, the term of
+`P` at the identity, the Petersson integrand `conj(P) f y^k` is the periodisation over the cosets
+`G_s \ G` of `φ = conj(T₁) f y^k`: `conj(P(z)) f(z) y^k = Σ_{G_s g} φ(g z)`, since
+`φ(g z) = conj(T_g(z)) f(z) y^k` for the term `T_g` of `P` at `g`, the multiplier cancelling against
+its conjugate. The function `φ` is invariant under the cusp stabiliser `G_s`. Unfolding then gives,
+for any fundamental domains `D` of `G` and `F` of `G_s` (which exist when `G` acts on `ℍ` without
+kernel, that is `-I ∉ G`) and `φ` integrable on `F`, `∫_D conj(P) f y^k dμ = ∫_F conj(T₁) f y^k dμ`.
+When `w` is the width of the cusp, `γ_s S` with `S = {0 ≤ Re z < w}` is a fundamental domain for
+`G_s`, and `∫_{γ_s S} conj(T₁) f y^k dμ = ∫_S conj(e^{2πi n z / w}) (f ∣[k] γ_s)(z) y^k dμ`, which
+the Fourier expansion `(f ∣[k] γ_s)(z) = Σ_j a_j e^{2πi j z / w}` evaluates to
 `w (w / 4πn)^{k-1} Γ(k - 1) a_n` for `n ≥ 1` (Iwaniec, *Topics in classical automorphic forms*,
 Proposition 3.3). This is the Petersson product `⟨P, f⟩` over a fundamental domain (Tau Ceti's
 `UpperHalfPlane.peterssonInner`), linear in `f`. Hence a form with no constant term orthogonal to
@@ -38,16 +37,15 @@ match those of the images, since `-I` lies in `G_s`.
 
 ## Main results
 
-* `ModularForm.petersson_poincareSeries_eq_tsum`: the Petersson integrand of `P` against `f` is
-  the periodisation of `φ`.
+* `ModularForm.petersson_poincareSeries_eq_tsum`: the Petersson integrand of `P` against `f` is the
+  periodisation of `φ`.
 * `ModularForm.setIntegral_petersson_poincareSeries`,
   `ModularForm.setIntegral_petersson_poincareSeries_psl`: the unfolding
   `∫_D conj(P) f y^k dμ = ∫_F conj(T₁) f y^k dμ`.
-* `ModularForm.setIntegral_smul_set_petersson_poincareTerm_one`: the change of variables
-  `z = γ_s u` on `F = γ_s S`.
+* `ModularForm.setIntegral_smul_set_petersson_poincareTerm_one`: the change of variables `z = γ_s u`
+  on `F = γ_s S`.
 * `ModularForm.isFundamentalDomain_smul_re_mem_Ico`,
-  `ModularForm.isFundamentalDomain_smul_re_mem_Ico_psl`: `γ_s S` is a fundamental domain for
-  `G_s`.
+  `ModularForm.isFundamentalDomain_smul_re_mem_Ico_psl`: `γ_s S` is a fundamental domain for `G_s`.
 * `ModularForm.setIntegral_petersson_poincareSeries_eq`,
   `ModularForm.setIntegral_petersson_poincareSeries_eq_psl`:
   `⟨P, f⟩ = w (w / 4πn)^{k-1} Γ(k - 1) a_n`.
@@ -87,9 +85,9 @@ lemma petersson_poincareSeries_eq_tsum (hf : ∀ g : G, f ∣[k] (g : SL(2, ℤ)
   rw [tsum_mul_right, tsum_mul_right, ← Complex.conj_tsum]
   rfl
 
-/-- **Unfolding the Petersson product of a Poincaré series** (LMFDB `specialfunction.poincare`):
-if `f ∣[k] g = v(g) f` for `g ∈ G` and the terms of `P` are constant on the cosets `G_s g`, then
-for any fundamental domains `D` of `G` and `F` of the cusp stabiliser `G_s` (which exist only when
+/-- **Unfolding the Petersson product of a Poincaré series** (LMFDB `specialfunction.poincare`): if
+`f ∣[k] g = v(g) f` for `g ∈ G` and the terms of `P` are constant on the cosets `G_s g`, then for
+any fundamental domains `D` of `G` and `F` of the cusp stabiliser `G_s` (which exist only when
 `-I ∉ G`, `G` then acting on `ℍ` without kernel) and `φ = conj(T₁) f y^k` integrable on `F`,
 `∫_D conj(P) f y^k dμ = ∫_F φ dμ`. -/
 lemma setIntegral_petersson_poincareSeries (hD : IsFundamentalDomain G D volume)
@@ -124,8 +122,8 @@ lemma poincareTerm_one_slash : (fun u ↦ poincareTerm γ v k n w u 1) ∣[k] γ
   rw [SL_slash_apply, poincareTerm_smul_mul_denom]
   simp
 
-/-- **The change of variables `z = γ_s u`** (LMFDB `specialfunction.poincare`): over the
-translate `γ_s S` of a set `S`, the integral of `φ = conj(T₁) f y^k` is that of
+/-- **The change of variables `z = γ_s u`** (LMFDB `specialfunction.poincare`): over the translate
+`γ_s S` of a set `S`, the integral of `φ = conj(T₁) f y^k` is that of
 `conj(e^{2πi n u / w}) (f ∣[k] γ_s)(u) (Im u)^k` over `S`. -/
 lemma setIntegral_smul_set_petersson_poincareTerm_one :
     ∫ z in γ • S, petersson k (fun u ↦ poincareTerm γ v k n w u 1) f z =
@@ -246,9 +244,9 @@ lemma eq_or_eq_neg_of_smul_mem_smul_re_mem_Ico (hw₀ : 0 < w)
   · exact .inr <| mul_left_cancel <| mul_right_cancel <| h.trans <| by rw [mul_neg, neg_mul]
 
 /-- **The translate of a vertical strip is a fundamental domain for the cusp stabiliser**: if
-`-I ∉ G`, `w` divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`, and some `t ∈ G`
-has `γ_s⁻¹ t γ_s = ±T^w` (so that `w` is the width of the cusp), then `γ_s S` with
-`S = {0 ≤ Re z < w}` is a fundamental domain for `G_s` acting on `ℍ`. -/
+`-I ∉ G`, `w` divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`, and some `t ∈ G` has
+`γ_s⁻¹ t γ_s = ±T^w` (so that `w` is the width of the cusp), then `γ_s S` with `S = {0 ≤ Re z < w}`
+is a fundamental domain for `G_s` acting on `ℍ`. -/
 lemma isFundamentalDomain_smul_re_mem_Ico (hw₀ : 0 < w) (hG : (-1 : SL(2, ℤ)) ∉ G)
     (hw : ∀ h ∈ cuspStabilizer G γ, (w : ℤ) ∣ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 0 1)
     (ht : γ⁻¹ * (t : SL(2, ℤ)) * γ = T ^ (w : ℤ) ∨ γ⁻¹ * (t : SL(2, ℤ)) * γ = -T ^ (w : ℤ)) :
@@ -266,11 +264,11 @@ lemma isFundamentalDomain_smul_re_mem_Ico (hw₀ : 0 < w) (hG : (-1 : SL(2, ℤ)
     exact G.mul_mem (g : G).2 (G.inv_mem (t ^ _ : G).2)
 
 /-- **The Petersson product of a Poincaré series against a form is its `m`-th Fourier coefficient**
-(LMFDB `specialfunction.poincare`), up to the factor `w (w / 4πm)^{k-1} Γ(k - 1)`: let `-I ∉ G`,
-`D` be a fundamental domain for `G`, `f ∣[k] g = v(g) f` for `g ∈ G`, and the terms of the `m`-th
-Poincaré series `P` be constant on the cosets `G_s g`, with `w` the width of the cusp (some
-`t ∈ G` has `γ_s⁻¹ t γ_s = ±T^w`). If `(f ∣[k] γ_s)(z) = Σ_{j ≥ 0} a_j e^{2πi j z / w}` on `ℍ`
-and the integrand is integrable on the strip `S = {0 ≤ Re z < w}`, then for `m ≥ 1` and `k ≥ 2`,
+(LMFDB `specialfunction.poincare`), up to the factor `w (w / 4πm)^{k-1} Γ(k - 1)`: let `-I ∉ G`, `D`
+be a fundamental domain for `G`, `f ∣[k] g = v(g) f` for `g ∈ G`, and the terms of the `m`-th
+Poincaré series `P` be constant on the cosets `G_s g`, with `w` the width of the cusp (some `t ∈ G`
+has `γ_s⁻¹ t γ_s = ±T^w`). If `(f ∣[k] γ_s)(z) = Σ_{j ≥ 0} a_j e^{2πi j z / w}` on `ℍ` and the
+integrand is integrable on the strip `S = {0 ≤ Re z < w}`, then for `m ≥ 1` and `k ≥ 2`,
 `∫_D conj(P) f y^k dμ = w (w / 4πm)^{k-1} Γ(k - 1) a_m`. -/
 lemma setIntegral_petersson_poincareSeries_eq (hw₀ : 0 < w) (hm : 0 < m) (hk : 2 ≤ k)
     (hG : (-1 : SL(2, ℤ)) ∉ G) (hD : IsFundamentalDomain G D volume)
@@ -321,10 +319,10 @@ lemma eq_zero_of_forall_mul_coeff_eq_zero (hw₀ : 0 < w) (hk : 2 ≤ k)
 
 /-- **The Poincaré series detect cusp forms** (LMFDB `specialfunction.poincare`): under the
 hypotheses of `setIntegral_petersson_poincareSeries_eq`, if the Fourier expansion of `f ∣[k] γ_s`
-has no constant term and `f` is Petersson-orthogonal to the Poincaré series `P_m` for every
-`m ≥ 1`, then `f = 0`, each product being a nonzero multiple of `a_m`. On a finite-dimensional
-space of such forms this gives that the `P_m` span it, with no need for the definiteness of the
-Petersson product (`span_poincareSeries_eq`). -/
+has no constant term and `f` is Petersson-orthogonal to the Poincaré series `P_m` for every `m ≥ 1`,
+then `f = 0`, each product being a nonzero multiple of `a_m`. On a finite-dimensional space of such
+forms this gives that the `P_m` span it, with no need for the definiteness of the Petersson product
+(`span_poincareSeries_eq`). -/
 lemma eq_zero_of_forall_setIntegral_petersson_poincareSeries_eq_zero (hw₀ : 0 < w) (hk : 2 ≤ k)
     (hG : (-1 : SL(2, ℤ)) ∉ G) (hD : IsFundamentalDomain G D volume)
     (ht : γ⁻¹ * (t : SL(2, ℤ)) * γ = T ^ (w : ℤ) ∨ γ⁻¹ * (t : SL(2, ℤ)) * γ = -T ^ (w : ℤ))
@@ -342,8 +340,8 @@ lemma eq_zero_of_forall_setIntegral_petersson_poincareSeries_eq_zero (hw₀ : 0 
       (hint m hm)).symm.trans (horth m hm)
 
 variable (G) in
-/-- The image in `PSL(2, ℤ)` of the cusp stabiliser `G_s`, a subgroup of the image of `G`: the
-group whose fundamental domains the unfolding uses when `-I ∈ G`, `-I` acting trivially on `ℍ`. -/
+/-- The image in `PSL(2, ℤ)` of the cusp stabiliser `G_s`, a subgroup of the image of `G`: the group
+whose fundamental domains the unfolding uses when `-I ∈ G`, `-I` acting trivially on `ℍ`. -/
 noncomputable def pslCuspStabilizer :
     Subgroup (G.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) :=
   (cuspStabilizer G γ).map ((QuotientGroup.mk' (Subgroup.center SL(2, ℤ))).subgroupMap G)
@@ -410,8 +408,8 @@ lemma setIntegral_petersson_poincareSeries_psl
 
 /-- **The translate of a vertical strip is a fundamental domain for the cusp stabiliser in
 `PSL(2, ℤ)`**: if `w` divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`, and some
-`t ∈ G` has `γ_s⁻¹ t γ_s = ±T^w`, then `γ_s S` with `S = {0 ≤ Re z < w}` is a fundamental domain
-for the image of `G_s` in `PSL(2, ℤ)`, whether or not `-I ∈ G`. -/
+`t ∈ G` has `γ_s⁻¹ t γ_s = ±T^w`, then `γ_s S` with `S = {0 ≤ Re z < w}` is a fundamental domain for
+the image of `G_s` in `PSL(2, ℤ)`, whether or not `-I ∈ G`. -/
 lemma isFundamentalDomain_smul_re_mem_Ico_psl (hw₀ : 0 < w)
     (hw : ∀ h ∈ cuspStabilizer G γ, (w : ℤ) ∣ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 0 1)
     (ht : γ⁻¹ * (t : SL(2, ℤ)) * γ = T ^ (w : ℤ) ∨ γ⁻¹ * (t : SL(2, ℤ)) * γ = -T ^ (w : ℤ)) :
@@ -461,8 +459,7 @@ lemma setIntegral_petersson_poincareSeries_eq_psl (hw₀ : 0 < w) (hm : 0 < m) (
 
 /-- **The Poincaré series detect cusp forms, through `PSL(2, ℤ)`** (LMFDB
 `specialfunction.poincare`): as `eq_zero_of_forall_setIntegral_petersson_poincareSeries_eq_zero`,
-for any `G` (`-I ∈ G` allowed), with `D` a fundamental domain of the image of `G` in
-`PSL(2, ℤ)`. -/
+for any `G` (`-I ∈ G` allowed), with `D` a fundamental domain of the image of `G` in `PSL(2, ℤ)`. -/
 lemma eq_zero_of_forall_setIntegral_petersson_poincareSeries_eq_zero_psl (hw₀ : 0 < w) (hk : 2 ≤ k)
     (hD : IsFundamentalDomain (G.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) D volume)
     (ht : γ⁻¹ * (t : SL(2, ℤ)) * γ = T ^ (w : ℤ) ∨ γ⁻¹ * (t : SL(2, ℤ)) * γ = -T ^ (w : ℤ))

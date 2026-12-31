@@ -6,8 +6,8 @@ import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
 # The old-space decomposition of spaces of cusp forms
 
 For `M ∣ N` and `t ∣ N / M`, the level-raising map `α_{M,t} : S_k(Γ₁(M)) → S_k(Γ₁(N))`,
-`f(q) ↦ f(q^t)` (Tau Ceti's `TauCeti.CuspForm.levelRaise`), is injective, and the LMFDB states
-the decomposition (LMFDB `cmf.decomposition.old.gamma1`; Diamond–Shurman, Theorem 5.8.3)
+`f(q) ↦ f(q^t)` (Tau Ceti's `TauCeti.CuspForm.levelRaise`), is injective, and the LMFDB states the
+decomposition (LMFDB `cmf.decomposition.old.gamma1`; Diamond–Shurman, Theorem 5.8.3)
 
 `S_k(Γ₁(N)) = ⨁_{M ∣ N} ⨁_{t ∣ N/M} α_{M,t}(S_k^new(Γ₁(M)))`,
 
@@ -31,8 +31,8 @@ one newform `f` are independent by their `q`-expansions.
 
 * `HeckeRing.GL2.Newform.newformLevelRaise` (LMFDB `cmf.decomposition.old.gamma1`): the image
   `α_{M,t}(S_k^new(Γ₁(M)))`.
-* `HeckeRing.GL2.Newform.newformCharLevelRaise` (LMFDB `cmf.decomposition.old.gamma0chi`): the
-  image `α_{M,d}(S_k^new(M, χ_M))`.
+* `HeckeRing.GL2.Newform.newformCharLevelRaise` (LMFDB `cmf.decomposition.old.gamma0chi`): the image
+  `α_{M,d}(S_k^new(M, χ_M))`.
 * `HeckeRing.GL2.Newform.CrossLevelMultiplicityOne`: strong multiplicity one across the levels
   dividing `N`, the hypothesis of the independence statements.
 
@@ -99,21 +99,21 @@ instance : NeZero i.1.1 :=
 instance : NeZero i.1.2 :=
   NeZero.of_dvd (dvd_of_mul_right_dvd i.2)
 
-/-- The image `α_{M,t}(S_k^new(Γ₁(M)))` (LMFDB `cmf.decomposition.old.gamma1`) of the new
-subspace of level `M` in `S_k(Γ₁(N))` under the level-raising map `α_{M,t}`, `f(q) ↦ f(q^t)`
-(Tau Ceti's `TauCeti.CuspForm.levelRaise`), for `t M ∣ N`. The map is injective
+/-- The image `α_{M,t}(S_k^new(Γ₁(M)))` (LMFDB `cmf.decomposition.old.gamma1`) of the new subspace
+of level `M` in `S_k(Γ₁(N))` under the level-raising map `α_{M,t}`, `f(q) ↦ f(q^t)` (Tau Ceti's
+`TauCeti.CuspForm.levelRaise`), for `t M ∣ N`. The map is injective
 (`TauCeti.CuspForm.levelRaiseₗ_injective`), so the image is a copy of `S_k^new(Γ₁(M))`. -/
 noncomputable def newformLevelRaise : Submodule ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   (cuspFormsNew i.1.1 k).map (CuspForm.levelRaiseₗ i.1.2 (Gamma1_map_le_conjAct_scaleGL_of_dvd i.2))
 
-/-- **Strong multiplicity one across the levels dividing `N`** (Atkin–Lehner, Li; Miyake,
-Theorem 4.6.19): two newforms of weight `k` and levels `M₁, M₂ ∣ N`, whose nebentypes induce the
-same character modulo `N` and whose eigenvalues agree at every prime not dividing `N`, have the
-same level and are the same function. It is the hypothesis of the independence statements of this
-file, and it is not proved: the pinned Tau Ceti has it when one level divides the other and the
+/-- **Strong multiplicity one across the levels dividing `N`** (Atkin–Lehner, Li; Miyake, Theorem
+4.6.19): two newforms of weight `k` and levels `M₁, M₂ ∣ N`, whose nebentypes induce the same
+character modulo `N` and whose eigenvalues agree at every prime not dividing `N`, have the same
+level and are the same function. It is the hypothesis of the independence statements of this file,
+and it is not proved: the pinned Tau Ceti has it when one level divides the other and the
 eigenvalues agree at every prime prime to the larger level
-(`HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`), and at a fixed level
-when the eigenvalues agree at every index outside a finite set
+(`HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq`), and at a fixed level when
+the eigenvalues agree at every index outside a finite set
 (`HeckeRing.GL2.Newform.eq_of_forall_notMem_eigenvalue_eq`), but neither the case of two levels
 neither of which divides the other nor agreement away from finitely many primes. -/
 def CrossLevelMultiplicityOne : Prop :=
@@ -134,11 +134,11 @@ lemma iSup_newformLevelRaise : ⨆ i, newformLevelRaise N k i = ⊤ := by
 variable {N k}
 
 /-- **The level-raised newforms are linearly independent**, given strong multiplicity one across
-levels (Diamond–Shurman, Theorem 5.8.3): the forms `f(q^t)`, for the newforms `f` of the levels
-`M` and the `t` with `t M ∣ N`, are linearly independent in `S_k(Γ₁(N))`. Eigenvectors of the
-good Hecke operators and of the diamond operators with different eigenvalues are independent;
-those with the same eigenvalues come from a single newform `f`, and the `f(q^t)` are independent
-by their `q`-expansions. -/
+levels (Diamond–Shurman, Theorem 5.8.3): the forms `f(q^t)`, for the newforms `f` of the levels `M`
+and the `t` with `t M ∣ N`, are linearly independent in `S_k(Γ₁(N))`. Eigenvectors of the good Hecke
+operators and of the diamond operators with different eigenvalues are independent; those with the
+same eigenvalues come from a single newform `f`, and the `f(q^t)` are independent by their
+`q`-expansions. -/
 lemma linearIndependent_levelRaise_of_crossLevelMultiplicityOne
     (h : CrossLevelMultiplicityOne N k) :
     LinearIndependent ℂ fun j : Σ i : LevelRaiseIndex N, Newform i.1.1 k ↦
@@ -219,8 +219,8 @@ lemma newformLevelRaise_le_span : newformLevelRaise N k i ≤ Submodule.span ℂ
   rintro _ ⟨_, ⟨g, rfl⟩, rfl⟩
   exact ⟨⟨i, g⟩, rfl, rfl⟩
 
-/-- **The images `α_{M,t}(S_k^new(Γ₁(M)))` are independent**, given strong multiplicity one
-across levels. -/
+/-- **The images `α_{M,t}(S_k^new(Γ₁(M)))` are independent**, given strong multiplicity one across
+levels. -/
 lemma iSupIndep_newformLevelRaise (h : CrossLevelMultiplicityOne N k) :
     iSupIndep (newformLevelRaise N k) := by
   refine iSupIndep_def.mpr fun i ↦
@@ -231,19 +231,18 @@ lemma iSupIndep_newformLevelRaise (h : CrossLevelMultiplicityOne N k) :
   · rintro _ ⟨j, hj, rfl⟩
     exact ⟨j, (hj : j.1 = i').trans_ne hi', rfl⟩
 
-/-- **The old-space decomposition** (LMFDB `cmf.decomposition.old.gamma1`; Diamond–Shurman,
-Theorem 5.8.3), given strong multiplicity one across levels: `S_k(Γ₁(N))` is the internal direct
-sum of the images `α_{M,t}(S_k^new(Γ₁(M)))` over the pairs `(M, t)` with `t M ∣ N`. -/
+/-- **The old-space decomposition** (LMFDB `cmf.decomposition.old.gamma1`; Diamond–Shurman, Theorem
+5.8.3), given strong multiplicity one across levels: `S_k(Γ₁(N))` is the internal direct sum of the
+images `α_{M,t}(S_k^new(Γ₁(M)))` over the pairs `(M, t)` with `t M ∣ N`. -/
 lemma isInternal_newformLevelRaise (h : CrossLevelMultiplicityOne N k) :
     DirectSum.IsInternal (newformLevelRaise N k) :=
   DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top (iSupIndep_newformLevelRaise h)
     (iSup_newformLevelRaise N k)
 
 variable (k) in
-/-- The image `α_{M,t}(S_k^new(M, χ_M))` (LMFDB `cmf.decomposition.old.gamma0chi`) in
-`S_k(N, χ)`, for `t M ∣ N`, where `χ_M` runs over the characters modulo `M` that induce `χ`:
-there is exactly one when the conductor of `χ` divides `M`, and none otherwise, when the image
-is `0`. -/
+/-- The image `α_{M,t}(S_k^new(M, χ_M))` (LMFDB `cmf.decomposition.old.gamma0chi`) in `S_k(N, χ)`,
+for `t M ∣ N`, where `χ_M` runs over the characters modulo `M` that induce `χ`: there is exactly one
+when the conductor of `χ` divides `M`, and none otherwise, when the image is `0`. -/
 noncomputable def newformCharLevelRaise : Submodule ℂ (CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :=
   ⨆ (ψ : (ZMod i.1.1)ˣ →* ℂˣ) (_ : ψ.comp (ZMod.unitsMap (dvd_of_mul_left_dvd i.2)) = χ),
     (cuspFormsNew i.1.1 k ⊓ cuspFormCharSpace k ψ).map
@@ -260,8 +259,8 @@ lemma newformCharLevelRaise_le_cuspFormCharSpace :
   rw [CuspForm.levelRaiseₗ_apply, ← hψ]
   exact CuspForm.levelRaise_mem_cuspFormCharSpace_of_dvd i.2 ψ hg.2
 
-/-- **The images `α_{M,d}(S_k^new(M, χ_M))` are independent**, given strong multiplicity one
-across levels (LMFDB `cmf.decomposition.old.gamma0chi`). -/
+/-- **The images `α_{M,d}(S_k^new(M, χ_M))` are independent**, given strong multiplicity one across
+levels (LMFDB `cmf.decomposition.old.gamma0chi`). -/
 lemma iSupIndep_newformCharLevelRaise (h : CrossLevelMultiplicityOne N k) :
     iSupIndep (newformCharLevelRaise k χ) :=
   (iSupIndep_newformLevelRaise h).mono (newformCharLevelRaise_le_newformLevelRaise χ)

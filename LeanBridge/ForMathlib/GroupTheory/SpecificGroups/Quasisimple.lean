@@ -14,8 +14,8 @@ A group `G` is quasisimple if it is perfect and a central extension of a simple 
 
 ## Main results
 
-* `isQuasisimple_iff_isSimpleGroup_quotient_center`: `G` is quasisimple if and only if it is
-  perfect and `G ⧸ Z(G)` is simple.
+* `isQuasisimple_iff_isSimpleGroup_quotient_center`: `G` is quasisimple if and only if it is perfect
+  and `G ⧸ Z(G)` is simple.
 * `IsSimpleGroup.isQuasisimple`: non-abelian simple groups are quasisimple.
 -/
 
@@ -34,8 +34,8 @@ class IsQuasisimple : Prop where
 
 variable {G}
 
-/-- **A group is quasisimple if and only if it is perfect and its quotient by its centre is
-simple** (LMFDB `group.quasisimple`): the central subgroup with simple quotient is the centre. -/
+/-- **A group is quasisimple if and only if it is perfect and its quotient by its centre is simple**
+(LMFDB `group.quasisimple`): the central subgroup with simple quotient is the centre. -/
 lemma isQuasisimple_iff_isSimpleGroup_quotient_center :
     IsQuasisimple G ↔ Group.IsPerfect G ∧ IsSimpleGroup (G ⧸ center G) := by
   refine ⟨fun ⟨hP, A, hA, hAZ, hS⟩ ↦ ⟨hP, ?_⟩,

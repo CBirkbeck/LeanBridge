@@ -10,25 +10,24 @@ import TauCeti.RepresentationTheory.Subrepresentation
 /-!
 # Huppert's criterion: maximal subgroups of prime index
 
-A finite group is supersolvable if and only if each of its maximal subgroups has prime index
-(LMFDB `group.supersolvable`). That the maximal subgroups of a finite supersolvable group have
-prime index is `Group.IsSupersolvable.index_prime_of_isCoatom`; this file proves the converse, due
-to Huppert.
+A finite group is supersolvable if and only if each of its maximal subgroups has prime index (LMFDB
+`group.supersolvable`). That the maximal subgroups of a finite supersolvable group have prime index
+is `Group.IsSupersolvable.index_prime_of_isCoatom`; this file proves the converse, due to Huppert.
 
 Let `G` be a finite group all of whose maximal subgroups have prime index; so do its quotients. Let
 `p` be the largest prime dividing `|G|` and `P` a Sylow `p`-subgroup. If `P` were not normal, its
 normalizer would lie in a maximal subgroup `M` of prime index `q`, and counting the Sylow
-`p`-subgroups of `G` and of `M` would give `q ≡ 1 (mod p)`, so `q > p`. So `P` is normal; let `H`
-be a complement (Schur–Zassenhaus). The group `H` acts by conjugation on the `𝔽_p`-vector space
-`V = P / Φ(P)`, semisimply by Maschke's theorem since `|H|` is prime to `p`. A maximal
-`H`-invariant subspace `W` of `V`, with preimage `W̃` in `P`, gives the maximal subgroup `W̃ H` of
-`G`, of index `|V / W|`, which is therefore `p`. So the simple summands of `V` are lines, on which
-`H` acts by scalars: commutators and `(p - 1)`-th powers of elements of `H` act trivially on `V`,
-hence on `P` by Burnside's theorem (Tau Ceti's `IsPGroup.isPGroup_ker_mapQuotient_frattini`: the
-automorphisms of a finite `p`-group acting trivially on its Frattini quotient form a `p`-group).
-Then `H` acts on the elements of order `p` of the centre of `P` through commuting operators `f`
-with `f ^ (p - 1) = 1`, which have a common eigenvector: a normal subgroup of `G` of order `p`,
-whose quotient is supersolvable by induction.
+`p`-subgroups of `G` and of `M` would give `q ≡ 1 (mod p)`, so `q > p`. So `P` is normal; let `H` be
+a complement (Schur–Zassenhaus). The group `H` acts by conjugation on the `𝔽_p`-vector space
+`V = P / Φ(P)`, semisimply by Maschke's theorem since `|H|` is prime to `p`. A maximal `H`-invariant
+subspace `W` of `V`, with preimage `W̃` in `P`, gives the maximal subgroup `W̃ H` of `G`, of index
+`|V / W|`, which is therefore `p`. So the simple summands of `V` are lines, on which `H` acts by
+scalars: commutators and `(p - 1)`-th powers of elements of `H` act trivially on `V`, hence on `P`
+by Burnside's theorem (Tau Ceti's `IsPGroup.isPGroup_ker_mapQuotient_frattini`: the automorphisms of
+a finite `p`-group acting trivially on its Frattini quotient form a `p`-group). Then `H` acts on the
+elements of order `p` of the centre of `P` through commuting operators `f` with `f ^ (p - 1) = 1`,
+which have a common eigenvector: a normal subgroup of `G` of order `p`, whose quotient is
+supersolvable by induction.
 
 ## Main definitions
 
@@ -53,8 +52,8 @@ whose quotient is supersolvable by induction.
   the Sylow subgroups for the largest prime are normal.
 * `Group.relIndex_prime_of_forall_isCoatom`, `Group.card_eq_mul_card_of_isCoatom`: with a normal
   subgroup `P` and a complement `H`, a maximal proper `H`-invariant subgroup of `P` normalized by
-  `P` has prime index in `P`; so for a `p`-group `P` the maximal subrepresentations of the
-  Frattini quotient have index `p`.
+  `P` has prime index in `P`; so for a `p`-group `P` the maximal subrepresentations of the Frattini
+  quotient have index `p`.
 * `Group.exists_ne_one_normal_zpowers_of_forall_commute`: a normal `p`-subgroup `P ≠ 1` with a
   complement whose commutators and `(p - 1)`-th powers centralize `P` contains a nontrivial cyclic
   normal subgroup.
@@ -225,9 +224,9 @@ lemma apply_eq_self_of_forall_isCoatom
   rw [hUC.inf_eq_bot] at hw
   exact hw0 hw
 
-/-- **Commutators act trivially** on a finite `𝔽_p`-representation of a finite group of order
-prime to `p` in which every maximal subrepresentation has codimension one: by Maschke's theorem
-the minimal subrepresentations are lines, on which the group acts by scalars. -/
+/-- **Commutators act trivially** on a finite `𝔽_p`-representation of a finite group of order prime
+to `p` in which every maximal subrepresentation has codimension one: by Maschke's theorem the
+minimal subrepresentations are lines, on which the group acts by scalars. -/
 lemma commutatorElement_eq_one_of_forall_isCoatom
     (hρ : ∀ σ : Subrepresentation ρ, IsCoatom σ → Nat.card V = p * Nat.card σ) (a b : H) :
     ρ ⁅a, b⁆ = 1 :=
@@ -257,10 +256,10 @@ namespace IsPGroup
 
 variable [Finite G] {P : Subgroup G} [P.Normal]
 
-/-- **Burnside's theorem**: an element `x` of order prime to `p` that acts trivially on the
-Frattini quotient of a normal `p`-subgroup `P` centralizes `P`. The automorphisms of `P` acting
-trivially on `P / Φ(P)` form a `p`-group (Tau Ceti), containing the conjugation by `x`, whose
-order divides that of `x`. -/
+/-- **Burnside's theorem**: an element `x` of order prime to `p` that acts trivially on the Frattini
+quotient of a normal `p`-subgroup `P` centralizes `P`. The automorphisms of `P` acting trivially on
+`P / Φ(P)` form a `p`-group (Tau Ceti), containing the conjugation by `x`, whose order divides that
+of `x`. -/
 lemma commute_of_forall_conjNormal_eq (hP : IsPGroup p P) {x : G} (hx : (orderOf x).Coprime p)
     (hxP : ∀ y : P, (MulAut.conjNormal x y : P ⧸ frattini P) = y) {y : G} (hy : y ∈ P) :
     Commute x y := by
@@ -284,8 +283,8 @@ end IsPGroup
 
 namespace Group
 
-/-- **If every maximal subgroup of `G` has prime index, so does every maximal subgroup of a
-quotient of `G`**, its preimage in `G` being maximal of the same index. -/
+/-- **If every maximal subgroup of `G` has prime index, so does every maximal subgroup of a quotient
+of `G`**, its preimage in `G` being maximal of the same index. -/
 lemma index_prime_quotient_of_forall_isCoatom (hG : ∀ M : Subgroup G, IsCoatom M → M.index.Prime)
     (N : Subgroup G) [N.Normal] {M : Subgroup (G ⧸ N)} (hM : IsCoatom M) : M.index.Prime :=
   have hN : Surjective (QuotientGroup.mk' N) := QuotientGroup.mk'_surjective N
@@ -321,10 +320,10 @@ lemma normal_sylow_of_forall_isCoatom_index_prime
 
 variable {P H : Subgroup G} [P.Normal]
 
-/-- **The maximal `H`-invariant subgroups below a normal subgroup `P` with complement `H` have
-prime index** when every maximal subgroup of `G` has prime index: if `W ≤ P` is normalized by `P`
-and `H` and maximal among the proper subgroups of `P` normalized by `H`, then `W H` is a maximal
-subgroup of `G` of index `[P : W]`. -/
+/-- **The maximal `H`-invariant subgroups below a normal subgroup `P` with complement `H` have prime
+index** when every maximal subgroup of `G` has prime index: if `W ≤ P` is normalized by `P` and `H`
+and maximal among the proper subgroups of `P` normalized by `H`, then `W H` is a maximal subgroup of
+`G` of index `[P : W]`. -/
 lemma relIndex_prime_of_forall_isCoatom (hG : ∀ M : Subgroup G, IsCoatom M → M.index.Prime)
     {W : Subgroup G} (hPH : P.IsComplement' H) (hWP : W ≤ P)
     (hPW : ∀ x ∈ P, ∀ w ∈ W, x * w * x⁻¹ ∈ W) (hHW : ∀ h ∈ H, ∀ w ∈ W, h * w * h⁻¹ ∈ W)
@@ -424,8 +423,8 @@ lemma card_eq_mul_card_of_isCoatom (hG : ∀ M : Subgroup G, IsCoatom M → M.in
 
 /-- **A nontrivial cyclic normal subgroup from a coprime action**: let `P` be a normal `p`-subgroup
 with a complement `H` such that commutators and `(p - 1)`-th powers of elements of `H` centralize
-`P`. Then `P` contains a nontrivial cyclic normal subgroup of `G`: `H` acts on the elements of
-order `p` of the centre of `P` with a common eigenvector. -/
+`P`. Then `P` contains a nontrivial cyclic normal subgroup of `G`: `H` acts on the elements of order
+`p` of the centre of `P` with a common eigenvector. -/
 lemma exists_ne_one_normal_zpowers_of_forall_commute (hP : IsPGroup p P) (hP1 : P ≠ ⊥)
     (hPH : P.IsComplement' H) (hcomm : ∀ a ∈ H, ∀ b ∈ H, ∀ y ∈ P, Commute ⁅a, b⁆ y)
     (hpow : ∀ a ∈ H, ∀ y ∈ P, Commute (a ^ (p - 1)) y) : ∃ c ∈ P, c ≠ 1 ∧ (zpowers c).Normal := by
@@ -488,12 +487,11 @@ lemma exists_ne_one_normal_zpowers_of_forall_commute (hP : IsPGroup p P) (hP1 : 
     rw [← conj_zpow, hc, ← zpow_natCast, ← zpow_mul]
     exact zpow_mem (mem_zpowers _) _
 
-/-- **A finite group all of whose maximal subgroups have prime index has a nontrivial cyclic
-normal subgroup inside each normal Sylow subgroup** `P ≠ 1`. With a complement `H`
-(Schur–Zassenhaus), every maximal subrepresentation of the Frattini quotient `P / Φ(P)` has index
-`p`; so commutators and `(p - 1)`-th powers of elements of `H` act trivially on it (Maschke), hence
-on `P` (Burnside), and then `H` has a common eigenvector on the elements of order `p` of the
-centre of `P`. -/
+/-- **A finite group all of whose maximal subgroups have prime index has a nontrivial cyclic normal
+subgroup inside each normal Sylow subgroup** `P ≠ 1`. With a complement `H` (Schur–Zassenhaus),
+every maximal subrepresentation of the Frattini quotient `P / Φ(P)` has index `p`; so commutators
+and `(p - 1)`-th powers of elements of `H` act trivially on it (Maschke), hence on `P` (Burnside),
+and then `H` has a common eigenvector on the elements of order `p` of the centre of `P`. -/
 lemma exists_ne_one_normal_zpowers_of_forall_isCoatom
     (hG : ∀ M : Subgroup G, IsCoatom M → M.index.Prime) (hP : IsPGroup p P)
     (hPc : (Nat.card P).Coprime P.index) (hP1 : P ≠ ⊥) : ∃ c ∈ P, c ≠ 1 ∧ (zpowers c).Normal := by
@@ -558,8 +556,8 @@ lemma isSupersolvable_of_forall_isCoatom_index_prime
   exact lt_mul_left (Nat.pos_of_ne_zero (zpowers c).index_ne_zero_of_finite)
     (Nat.lt_of_le_of_ne (orderOf_pos c) fun h ↦ hc1 (orderOf_eq_one_iff.mp h.symm))
 
-/-- **A finite group is supersolvable if and only if each of its maximal subgroups has prime
-index** (LMFDB `group.supersolvable`, Huppert). -/
+/-- **A finite group is supersolvable if and only if each of its maximal subgroups has prime index**
+(LMFDB `group.supersolvable`, Huppert). -/
 lemma isSupersolvable_iff_forall_isCoatom_index_prime :
     IsSupersolvable G ↔ ∀ M : Subgroup G, IsCoatom M → M.index.Prime :=
   ⟨fun h _ hM ↦ h.index_prime_of_isCoatom hM, isSupersolvable_of_forall_isCoatom_index_prime⟩

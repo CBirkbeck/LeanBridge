@@ -9,20 +9,20 @@ import Mathlib.GroupTheory.Index
 /-!
 # LMFDB labels of subgroups
 
-The LMFDB labels a subgroup `H` of a finite group `G` (LMFDB `group.subgroup_label`) by
-`N.i.m.a.j`, or by `N.i.m.a` for the ambient groups whose subgroups it only classifies up to
-automorphism, and by the short labels `m.a.j` and `m.a` when `G` is clear from the context. Here
-`N.i` is the label of `G` (LMFDB `group.label`) and `m` is the index of `H` in `G`; `a`
-distinguishes the subgroups up to automorphisms of `G`, and `j` distinguishes the subgroups with the
-same `a` up to conjugacy. Both `a` and `j` are a sequence of letters followed by an ordinal: the
-letters write a number in base `26` with the digits `a`, …, `z` (`DirichletCharacter.letterCode`),
-the position of the Gassmann class of `H` in an ordering of the Gassmann classes, and the ordinal
-distinguishes the subgroups in the same Gassmann class. For `j` this is Gassmann equivalence
-(`Subgroup.IsGassmannEquivalent`, LMFDB `group.gassmann_equivalence`); for `a` the LMFDB collects
-together the conjugacy classes of `G` related by an automorphism (LMFDB
-`group.computing_subgroup_labels`), that is, it compares subgroups on the orbits of `Aut(G)` on `G`
-(`Subgroup.IsAutGassmannEquivalent`), a relation that, unlike Gassmann equivalence, is invariant
-under automorphisms (`Subgroup.IsAutomorphic.isAutGassmannEquivalent`).
+The LMFDB labels a subgroup `H` of a finite group `G` (LMFDB `group.subgroup_label`) by `N.i.m.a.j`,
+or by `N.i.m.a` for the ambient groups whose subgroups it only classifies up to automorphism, and by
+the short labels `m.a.j` and `m.a` when `G` is clear from the context. Here `N.i` is the label of
+`G` (LMFDB `group.label`) and `m` is the index of `H` in `G`; `a` distinguishes the subgroups up to
+automorphisms of `G`, and `j` distinguishes the subgroups with the same `a` up to conjugacy. Both
+`a` and `j` are a sequence of letters followed by an ordinal: the letters write a number in base
+`26` with the digits `a`, …, `z` (`DirichletCharacter.letterCode`), the position of the Gassmann
+class of `H` in an ordering of the Gassmann classes, and the ordinal distinguishes the subgroups in
+the same Gassmann class. For `j` this is Gassmann equivalence (`Subgroup.IsGassmannEquivalent`,
+LMFDB `group.gassmann_equivalence`); for `a` the LMFDB collects together the conjugacy classes of
+`G` related by an automorphism (LMFDB `group.computing_subgroup_labels`), that is, it compares
+subgroups on the orbits of `Aut(G)` on `G` (`Subgroup.IsAutGassmannEquivalent`), a relation that,
+unlike Gassmann equivalence, is invariant under automorphisms
+(`Subgroup.IsAutomorphic.isAutGassmannEquivalent`).
 
 The orderings of the Gassmann classes and of the subgroups within them are database conventions
 (LMFDB `group.computing_subgroup_labels`), which are not formalised; neither is the label `N.i` of
@@ -37,9 +37,9 @@ exactly the right classes of subgroups (`Subgroup.IsLabelling`, `Subgroup.IsAutL
   related by an automorphism of `G`, by an inner automorphism.
 * `Subgroup.IsAutGassmannEquivalent` (LMFDB `group.subgroup_label`): Gassmann equivalence up to
   automorphism.
-* `Subgroup.LabelPart`, `Subgroup.Label`, `Subgroup.Label.toString`,
-  `Subgroup.Label.toShortString` and `Subgroup.Label.IsConsistent` (LMFDB `group.subgroup_label`):
-  subgroup labels and their consistency with a subgroup.
+* `Subgroup.LabelPart`, `Subgroup.Label`, `Subgroup.Label.toString`, `Subgroup.Label.toShortString`
+  and `Subgroup.Label.IsConsistent` (LMFDB `group.subgroup_label`): subgroup labels and their
+  consistency with a subgroup.
 * `Subgroup.IsLabelling` and `Subgroup.IsAutLabelling` (LMFDB `group.subgroup_label`): labellings of
   the subgroups up to conjugacy and up to automorphism.
 
@@ -47,8 +47,8 @@ exactly the right classes of subgroups (`Subgroup.IsLabelling`, `Subgroup.IsAutL
 
 * `Subgroup.IsAutomorphic.index_eq`: automorphic subgroups have the same index.
 * `Subgroup.IsConjugate.isGassmannEquivalent`: conjugate subgroups are Gassmann equivalent.
-* `Subgroup.IsAutomorphic.isAutGassmannEquivalent`: automorphic subgroups are Gassmann equivalent
-  up to automorphism.
+* `Subgroup.IsAutomorphic.isAutGassmannEquivalent`: automorphic subgroups are Gassmann equivalent up
+  to automorphism.
 * `Subgroup.natCard_orbit_inter_eq_finsum` (LMFDB `group.computing_subgroup_labels`): up to
   automorphism, the count on an orbit of `Aut(G)` is the sum of the counts on the conjugacy classes
   that it collects.
@@ -128,10 +128,10 @@ lemma IsAutomorphic.isAutGassmannEquivalent (h : H.IsAutomorphic K) :
   rcases h with ⟨φ, rfl⟩
   exact fun x ↦ (natCard_inter_smul H (smul_orbit φ x)).symm
 
-/-- **Gassmann vectors up to automorphism collect the conjugacy classes related by an
-automorphism** (LMFDB `group.computing_subgroup_labels`): in a finite group, the number of elements
-of `H` in the orbit of `x` under `Aut(G)` is the sum, over the conjugacy classes `C` in the orbit of
-the class of `x`, of the numbers of elements of `H` in `C`. -/
+/-- **Gassmann vectors up to automorphism collect the conjugacy classes related by an automorphism**
+(LMFDB `group.computing_subgroup_labels`): in a finite group, the number of elements of `H` in the
+orbit of `x` under `Aut(G)` is the sum, over the conjugacy classes `C` in the orbit of the class of
+`x`, of the numbers of elements of `H` in `C`. -/
 lemma natCard_orbit_inter_eq_finsum [Finite G] (x : G) : Nat.card ↥(orbit (MulAut G) x ∩ H) =
     ∑ᶠ C ∈ orbit (MulAut G) (ConjClasses.mk x), Nat.card ↥(C.carrier ∩ H) := by
   rw [MulAut.orbit_eq_iUnion_carrier, Set.iUnion₂_inter]
@@ -147,8 +147,8 @@ lemma IsGassmannEquivalent.isAutGassmannEquivalent [Finite G] (h : H.IsGassmannE
   exact finsum_mem_congr rfl fun C _ ↦ h C
 
 /-- The part `a` or `j` of the LMFDB label of a subgroup (LMFDB `group.subgroup_label`), as data:
-the position of a Gassmann class, written in letters, and an ordinal distinguishing the subgroups
-in that Gassmann class. Both come from database orderings, recorded here but not determined. -/
+the position of a Gassmann class, written in letters, and an ordinal distinguishing the subgroups in
+that Gassmann class. Both come from database orderings, recorded here but not determined. -/
 @[ext]
 structure LabelPart where
   /-- The position of the Gassmann class, written in base `26` with the letters `a`, …, `z`. -/
@@ -179,8 +179,8 @@ namespace Label
 
 variable (ℓ : Label)
 
-/-- The **short label** `m.a.j` or `m.a` of a subgroup (LMFDB `group.subgroup_label`), used when
-the ambient group is clear from the context, as in `2.b1.a1`. -/
+/-- The **short label** `m.a.j` or `m.a` of a subgroup (LMFDB `group.subgroup_label`), used when the
+ambient group is clear from the context, as in `2.b1.a1`. -/
 def toShortString : String :=
   ℓ.index.repr ++ "." ++ ℓ.aut.toString ++ (ℓ.conj.map fun p ↦ "." ++ p.toString).getD ""
 
@@ -255,8 +255,8 @@ private lemma exists_code {r : Subgroup G → Subgroup G → Prop} (hr : Equival
   exact ⟨fun H ↦ f ⟦H⟧, fun H K ↦ hf.eq_iff.trans Quotient.eq⟩
 
 /-- **The subgroups of a finite group have a labelling** (LMFDB `group.subgroup_label`), for any
-ambient label consistent with the group: for instance with letters and ordinals coding the
-classes of subgroups for the four relations. -/
+ambient label consistent with the group: for instance with letters and ordinals coding the classes
+of subgroups for the four relations. -/
 lemma exists_isLabelling (hG : ℓG.IsConsistent G) : ∃ ℓ : Subgroup G → Label, IsLabelling ℓG ℓ := by
   rcases exists_code (isAutGassmannEquivalent_equivalence (G := G)) with ⟨f₁, hf₁⟩
   rcases exists_code (isAutomorphic_equivalence (G := G)) with ⟨f₂, hf₂⟩

@@ -41,11 +41,11 @@ at class number `1`).
 
 ## Main results
 
-* `TauCeti.GlobalNumberFields.RayClassCharacter.isIdealHeckeCharacter_comp_rayClassMk`: a ray
-  class character is a Hecke character.
+* `TauCeti.GlobalNumberFields.RayClassCharacter.isIdealHeckeCharacter_comp_rayClassMk`: a ray class
+  character is a Hecke character.
 * `HyperbolicThreeSpace.BianchiNewformOfWeight.HasCMBy.eigenvalue_eq_zero` and
-  `HyperbolicThreeSpace.IsBianchiHeckeEigenform.HasCMBy.eigenvalue_eq_zero`: the eigenvalues
-  vanish at the primes `𝔭` with `χ(𝔭) ≠ 1`, in particular where `χ(𝔭) = -1`.
+  `HyperbolicThreeSpace.IsBianchiHeckeEigenform.HasCMBy.eigenvalue_eq_zero`: the eigenvalues vanish
+  at the primes `𝔭` with `χ(𝔭) ≠ 1`, in particular where `χ(𝔭) = -1`.
 * `HyperbolicThreeSpace.BianchiNewform.hasCMBy_toBianchiNewformOfWeight_iff` and
   `HyperbolicThreeSpace.BianchiNewform.HasCM.toBianchiNewformOfWeight`: in weight `2`, complex
   multiplication by a ray class character is that of `BianchiNewform.HasCMBy`.
@@ -62,9 +62,9 @@ namespace TauCeti.GlobalNumberFields.RayClassCharacter
 variable (ψ : RayClassCharacter 𝔪)
 
 /-- **A ray class character is a Hecke character** (LMFDB `character.hecke`): the character
-`ψ ∘ rayClassMk : I(𝔪) → ℂˣ` of a ray class character `ψ` is trivial on the principal ideals of
-the elements congruent to one modulo `𝔪`, so it is a Hecke character modulo `𝔪` with trivial
-characters at the infinite places. -/
+`ψ ∘ rayClassMk : I(𝔪) → ℂˣ` of a ray class character `ψ` is trivial on the principal ideals of the
+elements congruent to one modulo `𝔪`, so it is a Hecke character modulo `𝔪` with trivial characters
+at the infinite places. -/
 lemma isIdealHeckeCharacter_comp_rayClassMk : IsIdealHeckeCharacter 𝔪 (ψ.comp (rayClassMk 𝔪)) :=
   ⟨fun _ ↦ 1, fun x hx ↦ by
     rw [MonoidHom.comp_apply, rayClassMk_eq_one_iff.mpr (mem_ray_iff.mpr ⟨x, hx, rfl⟩), map_one]
@@ -86,8 +86,8 @@ variable [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)] (F : BianchiNewfor
 
 /-- A Bianchi newform `F` of weight `k` and level `𝔑` has **complex multiplication by** the Hecke
 character `χ : I(𝔪) → ℂˣ` of `K` (LMFDB `mf.bianchi.cm`, `character.hecke`) if `χ` is a nontrivial
-Hecke character modulo `𝔪` and `F` equals its twist by `χ`: `a_𝔭 = χ(𝔭) a_𝔭` for every prime
-`𝔭 ∤ 𝔑` prime to `𝔪`, where `a_𝔭` is the eigenvalue of the arithmetic Hecke operator `T_𝔭`. -/
+Hecke character modulo `𝔪` and `F` equals its twist by `χ`: `a_𝔭 = χ(𝔭) a_𝔭` for every prime `𝔭 ∤ 𝔑`
+prime to `𝔪`, where `a_𝔭` is the eigenvalue of the arithmetic Hecke operator `T_𝔭`. -/
 def HasCMBy : Prop :=
   IsIdealHeckeCharacter 𝔪 χ ∧ χ ≠ 1 ∧ ∀ (𝔭 : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥})
     (h𝔭 : 𝔭.1 ∈ integralIdealsPrimeTo 𝔪), ¬𝔑 ≤ 𝔭.1 →
@@ -102,8 +102,8 @@ def HasCM : Prop :=
 variable {F χ}
 
 /-- **The eigenvalues of a CM newform vanish where its character is not `1`**: if `F` has complex
-multiplication by `χ`, then `a_𝔭 = 0` for every prime `𝔭 ∤ 𝔑` prime to the modulus with
-`χ(𝔭) ≠ 1`, in particular with `χ(𝔭) = -1`. -/
+multiplication by `χ`, then `a_𝔭 = 0` for every prime `𝔭 ∤ 𝔑` prime to the modulus with `χ(𝔭) ≠ 1`,
+in particular with `χ(𝔭) = -1`. -/
 lemma HasCMBy.eigenvalue_eq_zero (hF : F.HasCMBy χ) (𝔭 : {𝔭 : Ideal (𝓞 K) // 𝔭.IsPrime ∧ 𝔭 ≠ ⊥})
     (h𝔭 : 𝔭.1 ∈ integralIdealsPrimeTo 𝔪) (h𝔑 : ¬𝔑 ≤ 𝔭.1)
     (hχ : (χ (integralIdealsAwayHom K 𝔪.support ⟨𝔭.1, h𝔭⟩) : ℂ) ≠ 1) : F.eigenvalue 𝔭 = 0 :=
@@ -143,8 +143,8 @@ variable {𝔟 : NarrowClassGroup K → (FractionalIdeal (𝓞 K)⁰ K)ˣ} {Φ :
 /-- A Hecke eigenform `Φ` of weight `k` and level `𝔑` over an imaginary quadratic field `K` of any
 class number has **complex multiplication by** the Hecke character `χ : I(𝔪) → ℂˣ` of `K` (LMFDB
 `mf.bianchi.cm` for class number `1`, `character.hecke`) if `χ` is a nontrivial Hecke character
-modulo `𝔪` and `a_𝔭 = χ(𝔭) a_𝔭` for every prime `𝔭 ∤ 𝔑` prime to `𝔪`, principal or not, where
-`a_𝔭` is the eigenvalue of the arithmetic Hecke operator `T_𝔭`. -/
+modulo `𝔪` and `a_𝔭 = χ(𝔭) a_𝔭` for every prime `𝔭 ∤ 𝔑` prime to `𝔪`, principal or not, where `a_𝔭`
+is the eigenvalue of the arithmetic Hecke operator `T_𝔭`. -/
 def HasCMBy : Prop :=
   IsIdealHeckeCharacter 𝔪 χ ∧ χ ≠ 1 ∧
     ∀ (𝔭 : {𝔭 : (Ideal (𝓞 K))⁰ // (𝔭 : Ideal (𝓞 K)).IsPrime ∧ ¬𝔑 ≤ 𝔭})
@@ -160,8 +160,8 @@ def HasCM : Prop :=
 variable {hΦ χ}
 
 /-- **The eigenvalues of a CM eigenform vanish where its character is not `1`**: if `Φ` has complex
-multiplication by `χ`, then `a_𝔭 = 0` for every prime `𝔭 ∤ 𝔑` prime to the modulus with
-`χ(𝔭) ≠ 1`, in particular with `χ(𝔭) = -1`. -/
+multiplication by `χ`, then `a_𝔭 = 0` for every prime `𝔭 ∤ 𝔑` prime to the modulus with `χ(𝔭) ≠ 1`,
+in particular with `χ(𝔭) = -1`. -/
 lemma HasCMBy.eigenvalue_eq_zero (h : hΦ.HasCMBy χ)
     (𝔭 : {𝔭 : (Ideal (𝓞 K))⁰ // (𝔭 : Ideal (𝓞 K)).IsPrime ∧ ¬𝔑 ≤ 𝔭})
     (h𝔭 : (𝔭.1 : Ideal (𝓞 K)) ∈ integralIdealsPrimeTo 𝔪)

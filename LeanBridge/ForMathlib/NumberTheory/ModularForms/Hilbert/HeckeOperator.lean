@@ -3,19 +3,19 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.HeckeRing
 /-!
 # Hecke operators on Hilbert modular forms
 
-The slash operator `f ↦ f ∣ₖ g` of weight `k` is a right action of the monoid `GL₂⁺(F)` of
-matrices with totally positive determinant. For a Hecke pair `(Γ, GL₂⁺(F))`, such as
-`Γ = Γ₀(𝔑)_𝔟`, a double coset `ΓαΓ = ⊔ᵢ Γαᵢ` acts on the functions satisfying the transformation
-law of weight `k` for `Γ` by `f ↦ ∑ᵢ f ∣ₖ αᵢ`, which does not depend on the representatives and
-again satisfies the transformation law; linearly, the Hecke ring acts.
+The slash operator `f ↦ f ∣ₖ g` of weight `k` is a right action of the monoid `GL₂⁺(F)` of matrices
+with totally positive determinant. For a Hecke pair `(Γ, GL₂⁺(F))`, such as `Γ = Γ₀(𝔑)_𝔟`, a double
+coset `ΓαΓ = ⊔ᵢ Γαᵢ` acts on the functions satisfying the transformation law of weight `k` for `Γ`
+by `f ↦ ∑ᵢ f ∣ₖ αᵢ`, which does not depend on the representatives and again satisfies the
+transformation law; linearly, the Hecke ring acts.
 
-For a prime `𝔭 = (π)` with `π` totally positive, so that `𝔭` is trivial in the narrow class
-group, the Hecke operator `T_𝔭` of the double coset `Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟` acts on each
-component `f_𝔟` of a Hilbert modular form (LMFDB `mf.hilbert`). A Hilbert modular form is a Hecke
-eigenform if it is nonzero and an eigenvector, with one eigenvalue for all components, of every
-such `T_𝔭` with `𝔭 ∤ 𝔑`. The general `T_𝔭`, which permutes the components by `𝔟 ↦ 𝔟𝔭⁻¹`, is not
-formalised. That the slash operator preserves holomorphy and boundedness at the cusps, making `T_𝔭`
-an endomorphism of the space of Hilbert modular forms, is proved in `Hilbert/HeckeSpace.lean`.
+For a prime `𝔭 = (π)` with `π` totally positive, so that `𝔭` is trivial in the narrow class group,
+the Hecke operator `T_𝔭` of the double coset `Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟` acts on each component
+`f_𝔟` of a Hilbert modular form (LMFDB `mf.hilbert`). A Hilbert modular form is a Hecke eigenform if
+it is nonzero and an eigenvector, with one eigenvalue for all components, of every such `T_𝔭` with
+`𝔭 ∤ 𝔑`. The general `T_𝔭`, which permutes the components by `𝔟 ↦ 𝔟𝔭⁻¹`, is not formalised. That the
+slash operator preserves holomorphy and boundedness at the cusps, making `T_𝔭` an endomorphism of
+the space of Hilbert modular forms, is proved in `Hilbert/HeckeSpace.lean`.
 
 ## Main definitions
 
@@ -31,8 +31,8 @@ an endomorphism of the space of Hilbert modular forms, is proved in `Hilbert/Hec
 * `HilbertModularForm.slash_mul`: the slash operator is a right action of `GL₂⁺(F)`.
 * `HilbertModularForm.heckeOperator_eq_sum`: the Hecke operator is the sum over any family of
   representatives of the right cosets.
-* `HilbertModularForm.isHolomorphic_heckeOperator`: the Hecke operators preserve holomorphy when
-  the slash operators do.
+* `HilbertModularForm.isHolomorphic_heckeOperator`: the Hecke operators preserve holomorphy when the
+  slash operators do.
 * `HilbertModularForm.heckeTComponent_smul_eq`: `T_𝔭` preserves the transformation law.
 * `HilbertModularForm.isHeckeEigenform_indicatorOne`: Hecke eigenforms exist.
 -/
@@ -77,8 +77,8 @@ lemma automorphyFactor_mul (hg : IsTotallyPositive g.det.val) (hh : IsTotallyPos
   push_cast
   ring1
 
-/-- **The slash operator is a right action of `GL₂⁺(F)`**: `f ∣ₖ gh = (f ∣ₖ g) ∣ₖ h` for `g` and
-`h` with totally positive determinant, by the cocycle relation of the automorphy factor. -/
+/-- **The slash operator is a right action of `GL₂⁺(F)`**: `f ∣ₖ gh = (f ∣ₖ g) ∣ₖ h` for `g` and `h`
+with totally positive determinant, by the cocycle relation of the automorphy factor. -/
 lemma slash_mul (hg : IsTotallyPositive g.det.val) (hh : IsTotallyPositive h.det.val) :
     slash k (g * h) f = slash k h (slash k g f) := by
   ext z
@@ -94,8 +94,8 @@ lemma slash_one : slash k 1 f = f := by
 variable (Γ : Subgroup (GL (Fin 2) F))
 
 /-- The space of functions `f : ℍⁿ → ℂ` satisfying the transformation law of weight `k` for a
-subgroup `Γ` of `GL₂(F)`: `f ∣ₖ γ = f`, that is, `f(γ z) = automorphyFactor k γ z · f(z)`, for
-every `γ ∈ Γ`. -/
+subgroup `Γ` of `GL₂(F)`: `f ∣ₖ γ = f`, that is, `f(γ z) = automorphyFactor k γ z · f(z)`, for every
+`γ ∈ Γ`. -/
 def slashInvariants : Submodule ℂ (({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ) where
   carrier := {f | ∀ γ ∈ Γ, slash k γ f = f}
   add_mem' {f₁ f₂} hf₁ hf₂ γ hγ := by
@@ -150,10 +150,10 @@ noncomputable def heckeRep (v : DecompQuotient Γ Γ (D.out : GL (Fin 2) F)⁻¹
   ⟨rightCosetRep D v, rightCosetRep_mem D D.out.2 (IsHeckeTriple.left_le (H₂ := Γ)) v⟩
 
 /-- The **Hecke operator** of a double coset `D = ΓαΓ = ⊔ᵢ Γαᵢ`, `α ∈ GL₂⁺(F)`, of a Hecke pair
-`(Γ, GL₂⁺(F))`, such as `Γ = Γ₀(𝔑)_𝔟`, on the functions satisfying the transformation law of
-weight `k` for `Γ`: `f ↦ ∑ᵢ f ∣ₖ αᵢ`. It is defined with chosen representatives `αᵢ` but does not
-depend on them (`heckeOperator_eq_sum`), and its value again satisfies the transformation law, since
-right multiplication by `γ ∈ Γ` permutes the right cosets `Γαᵢ`. -/
+`(Γ, GL₂⁺(F))`, such as `Γ = Γ₀(𝔑)_𝔟`, on the functions satisfying the transformation law of weight
+`k` for `Γ`: `f ↦ ∑ᵢ f ∣ₖ αᵢ`. It is defined with chosen representatives `αᵢ` but does not depend on
+them (`heckeOperator_eq_sum`), and its value again satisfies the transformation law, since right
+multiplication by `γ ∈ Γ` permutes the right cosets `Γαᵢ`. -/
 noncomputable def heckeOperator : Module.End ℂ (slashInvariants k Γ) where
   toFun f := ⟨∑ v, slashLinearMap k (heckeRep Γ D v) f, fun γ hγ ↦ by
     rw [← slashLinearMap_apply, map_sum]
@@ -183,8 +183,8 @@ lemma coe_heckeOperator (φ : slashInvariants k Γ) :
   rfl
 
 /-- **The Hecke operator does not depend on the representatives**: for any family `(aᵢ)` in
-`GL₂⁺(F)` whose right cosets `Γaᵢ` are pairwise distinct and cover `D = ΓαΓ`,
-`f ∣ₖ D = ∑ᵢ f ∣ₖ aᵢ`. -/
+`GL₂⁺(F)` whose right cosets `Γaᵢ` are pairwise distinct and cover `D = ΓαΓ`, `f ∣ₖ D = ∑ᵢ f ∣ₖ aᵢ`.
+-/
 lemma heckeOperator_eq_sum {ι : Type*} [Fintype ι] (a : ι → glTotallyPositive F)
     (hcover : doubleCoset (D.out : GL (Fin 2) F) (Γ : Set (GL (Fin 2) F)) Γ =
       ⋃ i, MulOpposite.op (a i : GL (Fin 2) F) • (Γ : Set (GL (Fin 2) F)))
@@ -233,10 +233,10 @@ lemma toFun_mem_slashInvariants (c : NarrowClassGroup F) : f.toFun c ∈
 variable [NeZero 𝔑]
 
 /-- The **Hecke operator `T_𝔭`** applied to the component `f_c` of a Hilbert modular form, for a
-prime `𝔭 = (π)` with `π` totally positive: `f_c ∣ₖ Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟 = ∑ᵢ f_c ∣ₖ αᵢ`,
-with `𝔟 = 𝔟_c` and `Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟 = ⊔ᵢ Γ₀(𝔑)_𝔟 αᵢ`. As `𝔭` is trivial in the
-narrow class group, `𝔟𝔭⁻¹` and `𝔟` are in the same narrow class, so `T_𝔭` maps each component to
-itself; the general case, where `T_𝔭` permutes the components by `𝔟 ↦ 𝔟𝔭⁻¹`, is not covered. -/
+prime `𝔭 = (π)` with `π` totally positive: `f_c ∣ₖ Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟 = ∑ᵢ f_c ∣ₖ αᵢ`, with
+`𝔟 = 𝔟_c` and `Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟 = ⊔ᵢ Γ₀(𝔑)_𝔟 αᵢ`. As `𝔭` is trivial in the narrow class
+group, `𝔟𝔭⁻¹` and `𝔟` are in the same narrow class, so `T_𝔭` maps each component to itself; the
+general case, where `T_𝔭` permutes the components by `𝔟 ↦ 𝔟𝔭⁻¹`, is not covered. -/
 noncomputable def heckeTComponent (c : NarrowClassGroup F) (π : Fˣ)
     (hπ : IsTotallyPositive (π : F)) : ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ :=
   heckeOperator k _ (heckeT (𝔟 c : FractionalIdeal (𝓞 F)⁰ F) 𝔑 π hπ)
@@ -253,17 +253,17 @@ lemma heckeTComponent_smul_eq (c : NarrowClassGroup F) (π : Fˣ) (hπ : IsTotal
       ⟨f.toFun c, f.toFun_mem_slashInvariants c⟩).2 γ hγ z
 
 /-- A Hilbert modular form `f` is a **Hecke eigenform** if it is nonzero and, for every prime
-`𝔭 ∤ 𝔑` generated by a totally positive `π`, it is an eigenvector of `T_𝔭`: there is `a_𝔭 ∈ ℂ`
-with `T_𝔭 f_c = a_𝔭 f_c` for every component `c`, the same eigenvalue on all components. Only the
-primes trivial in the narrow class group are covered, for which `T_𝔭` preserves each component. -/
+`𝔭 ∤ 𝔑` generated by a totally positive `π`, it is an eigenvector of `T_𝔭`: there is `a_𝔭 ∈ ℂ` with
+`T_𝔭 f_c = a_𝔭 f_c` for every component `c`, the same eigenvalue on all components. Only the primes
+trivial in the narrow class group are covered, for which `T_𝔭` preserves each component. -/
 def IsHeckeEigenform : Prop :=
   f.toFun ≠ 0 ∧ ∀ (π : Fˣ) (hπ : IsTotallyPositive (π : F)) (p : 𝓞 F), algebraMap (𝓞 F) F p = π →
     (Ideal.span {p}).IsPrime → ¬𝔑 ≤ Ideal.span {p} →
       ∃ a : ℂ, ∀ c, f.heckeTComponent c π hπ = a • f.toFun c
 
 open scoped Classical in
-/-- The Hilbert modular form of weight `0` whose component at the narrow class `c₀` is the
-constant `1` and whose other components vanish. -/
+/-- The Hilbert modular form of weight `0` whose component at the narrow class `c₀` is the constant
+`1` and whose other components vanish. -/
 noncomputable def indicatorOne (c₀ : NarrowClassGroup F) : HilbertModularForm 𝔑 0 𝔟 h𝔟 where
   toFun c _ := if c = c₀ then 1 else 0
   isHolomorphic _ := differentiableOn_const _

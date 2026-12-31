@@ -24,9 +24,9 @@ which is the number of distinct Swan slopes, as `s_j = s_k` exactly when `r_j = 
   number of distinct rams of `I`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.ncard_image_swanSlope_eq_wildSegmentCount`: it is
   the number of distinct Swan slopes of `I`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_polygonEdgesWithSlope_eq`
-  (LMFDB `lf.wild_segments`): for every extension in `I / K` and every uniformiser, the number of
-  segments of positive slope of its ramification polygon is the number of wild segments of `I / K`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_polygonEdgesWithSlope_eq` (LMFDB
+  `lf.wild_segments`): for every extension in `I / K` and every uniformiser, the number of segments
+  of positive slope of its ramification polygon is the number of wild segments of `I / K`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.ncard_setOfPred_mem_visibleSwanSlopes`
   (LMFDB `lf.wild_segments`): the number of distinct positive Swan slopes of every extension in
   `I / K` is the number of wild segments of `I / K`.
@@ -123,8 +123,8 @@ lemma wildSegmentCount_eq_ncard_image_ram : I.wildSegmentCount = (I.ram '' Icc 1
     I.setOfPred_neg_unitSlope_ramificationPolygon_ne_zero, hR,
     ncard_image_of_injective _ Rat.cast_injective]
 
-/-- **The number of wild segments is the number of distinct Swan slopes**: the Swan slopes
-`s_j` and `s_k` of `I` agree exactly when the rams `r_j` and `r_k` do. -/
+/-- **The number of wild segments is the number of distinct Swan slopes**: the Swan slopes `s_j` and
+`s_k` of `I` agree exactly when the rams `r_j` and `r_k` do. -/
 lemma ncard_image_swanSlope_eq_wildSegmentCount :
     (I.swanSlope '' Icc 1 I.w).ncard = I.wildSegmentCount := by
   rw [I.wildSegmentCount_eq_ncard_image_ram]
@@ -159,9 +159,9 @@ end HerbrandInvariant
 
 /-- **The segments of positive slope of the ramification polygon and the Swan slopes** (LMFDB
 `lf.wild_segments`): for a finite extension `E` of a `p`-adic field `K` inside `K̄`, with maximal
-unramified subextension `K'`, and a uniformiser `π` of `E`, the number of segments of positive
-slope of the ramification polygon of `E / K` at `π` is the number of distinct positive Swan slopes
-of `E / K`. -/
+unramified subextension `K'`, and a uniformiser `π` of `E`, the number of segments of positive slope
+of the ramification polygon of `E / K` at `π` is the number of distinct positive Swan slopes of
+`E / K`. -/
 lemma ncard_polygonEdgesWithSlope_ramificationPolygonOf_minpoly (hπ : Irreducible π) :
     (polygonEdgesWithSlope (ramificationPolygonOf
       (minpoly (unramifiedExtension K E (inertiaDegree K E)) (π : E)) (π : E)) (Ioi 0)).ncard =

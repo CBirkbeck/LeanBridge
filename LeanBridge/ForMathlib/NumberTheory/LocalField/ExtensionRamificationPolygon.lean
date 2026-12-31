@@ -19,8 +19,8 @@ unramified base, and inside `K̄`, for the Herbrand invariant
 `IsNonarchimedeanLocalField.visibleHerbrandInvariant`. So the ramification polygon does not depend
 on the uniformiser, it is the same for all the extensions in a family `I / K` (the extensions with
 Herbrand invariant `I`), and its nonzero slopes are the rams of `L / K`. For `ε > 1` it has a
-segment of slope `0`, which is not a ram, so the knowl's "The slopes of the segments of `P` are
-the rams" needs "nonzero slopes".
+segment of slope `0`, which is not a ram, so the knowl's "The slopes of the segments of `P` are the
+rams" needs "nonzero slopes".
 
 ## Main results
 
@@ -64,9 +64,9 @@ variable (K : Type*) {L : Type*} (M : Type*) [Field K] [ValuativeRel K] [Topolog
 /-- **The minimal polynomial of a uniformiser over the maximal unramified subextension is
 Eisenstein** (LMFDB `lf.ramification_polygon`): for a finite extension `L / K` of nonarchimedean
 local fields with maximal unramified subextension `K'`, over which `L` is totally ramified
-(`TauCeti.isTotallyRamified_unramifiedExtension_inertiaDegree`), the minimal polynomial over
-`𝒪[K']` of a uniformiser `α` of `L` is Eisenstein. The minimal polynomial of `α` over the field
-`K'` is its image (Mathlib's `minpoly.isIntegrallyClosed_eq_field_fractions`). -/
+(`TauCeti.isTotallyRamified_unramifiedExtension_inertiaDegree`), the minimal polynomial over `𝒪[K']`
+of a uniformiser `α` of `L` is Eisenstein. The minimal polynomial of `α` over the field `K'` is its
+image (Mathlib's `minpoly.isIntegrallyClosed_eq_field_fractions`). -/
 lemma isEisensteinAt_minpoly_unramifiedExtension (hα : Irreducible α) :
     (minpoly 𝒪[unramifiedExtension K L (inertiaDegree K L)] α).IsEisensteinAt
       𝓂[unramifiedExtension K L (inertiaDegree K L)] :=
@@ -102,8 +102,8 @@ variable {K} [CharZero K] (E : IntermediateField K (AlgebraicClosure K)) [Finite
 (LMFDB `lf.ramification_polygon`): let `E` be a finite extension of a `p`-adic field `K` inside
 `K̄`, with maximal unramified subextension `K'`. For every uniformiser `π` of `E`, with minimal
 polynomial `φ` over `K'`, the ramification polygon of `E / K` at `π`, the lower convex hull of the
-points `(-i, v_E(ρ_i))` of `ρ(x) = π ^ (-n) φ(π x + π)`, is the ramification polygon of the
-Herbrand invariant of `E / K`, for Tau Ceti's spectral-norm local-field structure on `E`. -/
+points `(-i, v_E(ρ_i))` of `ρ(x) = π ^ (-n) φ(π x + π)`, is the ramification polygon of the Herbrand
+invariant of `E / K`, for Tau Ceti's spectral-norm local-field structure on `E`. -/
 lemma ramificationPolygonOf_minpoly_eq_visibleHerbrandInvariant (hπ : Irreducible π) :
     ramificationPolygonOf (minpoly (unramifiedExtension K E (inertiaDegree K E)) (π : E)) (π : E) =
       (visibleHerbrandInvariant E).reflectedPolygon := by

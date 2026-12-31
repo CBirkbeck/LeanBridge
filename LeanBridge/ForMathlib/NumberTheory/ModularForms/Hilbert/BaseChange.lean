@@ -10,8 +10,8 @@ and `α_p β_p = χ(p) p^{w-1}` at the primes `p ∤ N`, so that its good Euler 
 `L_p(f, T) = (1 - α_p T)(1 - β_p T)`. A modular form `g` on `GL(2)` over a number field `K` is a
 base change of `f` (LMFDB `mf.base_change`) if `L_𝔮(g, T) = L_p^{(r)}(f, T)` at almost all primes
 `𝔮 ∣ p` of `K`, `r` being the residue degree of `𝔮`; comparing the coefficients of `T`
-(`HeckeRing.GL2.Newform.rootPowers_eulerFactor`), its Hecke eigenvalue is `a_𝔮 = α_p^r + β_p^r`,
-the power sum `s_r` given by `s₀ = 2`, `s₁ = a_p` and `s_{r+2} = a_p s_{r+1} - χ(p) p^{w-1} s_r`
+(`HeckeRing.GL2.Newform.rootPowers_eulerFactor`), its Hecke eigenvalue is `a_𝔮 = α_p^r + β_p^r`, the
+power sum `s_r` given by `s₀ = 2`, `s₁ = a_p` and `s_{r+2} = a_p s_{r+1} - χ(p) p^{w-1} s_r`
 (`HeckeRing.GL2.Newform.frobeniusPowerSum`). For an imaginary quadratic `K` this is the formula of
 LMFDB `mf.bianchi.base_change`
 (`HeckeRing.GL2.Newform.quadraticBaseChangeEigenvalue_eq_frobeniusPowerSum`).
@@ -21,11 +21,11 @@ For a totally real field `K`, the base change of `f` is a Hilbert modular form o
 (`HilbertModularForm.IsHeckeIdealEigenform`), by their eigenvalues in the LMFDB's normalisation
 (`HilbertModularForm.heckeIdealEigenvalueNormalised`), which are defined at every prime `𝔮 ∤ 𝔑`,
 principal or not: they must be the power sums. The constant terms of the Euler factors involve the
-central character of `g`, `χ ∘ N_{K/ℚ}` for a base change, which the tuples of Hilbert modular
-forms here do not determine. That the base change exists is a theorem for solvable extensions
-(Langlands, Arthur–Clozel), not proved here. A Hilbert modular form over a real quadratic field is
-a base change if it is the base change of a classical newform, `ℚ` being the only proper subfield;
-over fields of higher degree, base changes from intermediate fields are not formalised.
+central character of `g`, `χ ∘ N_{K/ℚ}` for a base change, which the tuples of Hilbert modular forms
+here do not determine. That the base change exists is a theorem for solvable extensions (Langlands,
+Arthur–Clozel), not proved here. A Hilbert modular form over a real quadratic field is a base change
+if it is the base change of a classical newform, `ℚ` being the only proper subfield; over fields of
+higher degree, base changes from intermediate fields are not formalised.
 
 ## Main definitions
 
@@ -149,8 +149,8 @@ variable {F : Type*} [Field F] [NumberField F] {k : {v : InfinitePlace F // v.Is
   {h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c} {ψ : HilbertModularForm 𝔑 k 𝔟 h𝔟}
   (hψ : ψ.IsHeckeIdealEigenform) {N : ℕ} [NeZero N] {w : ℤ} (f : Newform N w)
 
-/-- A Hilbert modular form `ψ` of level `𝔑` over a totally real field `F`, a Hecke eigenform for
-the `T_𝔞` with `𝔞` coprime to `𝔑`, is the **base change** (LMFDB `mf.base_change`) of the classical
+/-- A Hilbert modular form `ψ` of level `𝔑` over a totally real field `F`, a Hecke eigenform for the
+`T_𝔞` with `𝔞` coprime to `𝔑`, is the **base change** (LMFDB `mf.base_change`) of the classical
 newform `f` of weight `w`, level `N` and nebentypus `χ`: `ψ` has parallel weight `w`, and for every
 prime `p ∤ N` and every prime `𝔮 ∣ p` of `F` with `𝔮 ∤ 𝔑`, principal or not, its Hecke eigenvalue
 `a_𝔮` in the LMFDB's normalisation is `α_p^r + β_p^r` (`frobeniusPowerSum`), where `r` is the
@@ -163,17 +163,17 @@ def IsBaseChange : Prop :=
       heckeIdealEigenvalueNormalised w 𝔮 hψ h𝔮 =
         f.frobeniusPowerSum p ((𝔮 : Ideal (𝓞 F)).inertiaDeg ℤ)
 
-/-- A Hilbert Hecke eigenform **is a base change from `ℚ`** (LMFDB `mf.base_change`): it is the
-base change of some classical newform. Over a real quadratic field, whose only proper subfield is
-`ℚ`, this is the LMFDB's notion of being a base change. -/
+/-- A Hilbert Hecke eigenform **is a base change from `ℚ`** (LMFDB `mf.base_change`): it is the base
+change of some classical newform. Over a real quadratic field, whose only proper subfield is `ℚ`,
+this is the LMFDB's notion of being a base change. -/
 def IsBaseChangeFromRat : Prop :=
   ∃ (N : ℕ) (_ : NeZero N) (w : ℤ) (f : Newform N w), hψ.IsBaseChange f
 
 variable {hψ f}
 
 /-- **The eigenvalues of a base change agree at the primes above the same `p` with the same residue
-degree** (LMFDB `mf.base_change`): in particular `a_{τ(𝔮)} = a_𝔮` for every automorphism `τ` of
-`F`, which preserves residue degrees. -/
+degree** (LMFDB `mf.base_change`): in particular `a_{τ(𝔮)} = a_𝔮` for every automorphism `τ` of `F`,
+which preserves residue degrees. -/
 lemma IsBaseChange.heckeIdealEigenvalueNormalised_eq (h : hψ.IsBaseChange f) {p : ℕ} (hp : p.Prime)
     (hpN : ¬p ∣ N) {𝔮 𝔮' : (Ideal (𝓞 F))⁰} (h𝔮 : (𝔮 : Ideal (𝓞 F)).IsPrime)
     (h𝔮' : (𝔮' : Ideal (𝓞 F)).IsPrime) (h𝔑 : (𝔮 : Ideal (𝓞 F)) ⊔ 𝔑 = ⊤)

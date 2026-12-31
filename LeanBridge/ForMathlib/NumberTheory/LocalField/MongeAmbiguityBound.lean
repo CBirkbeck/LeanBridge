@@ -23,8 +23,8 @@ maximal ideal: if `y_g = t y_{g₀}`, the uniqueness of the digit `d_0` in its s
 of `λ^× / (λ^×)^ε` (Monge's Definition 1, p. 6) makes the residue of `t` an `e`-th root of unity,
 `e = ε p ^ w`. A class modulo the `(m + 1)`-th power, `m ≥ 1`, meets at most `gcd(p ^ ρ, q)` classes
 modulo the next power, `ρ` being the multiplicity of `m` among the rams: for two of its roots `y`
-and `y + y ^ (m + 1) z`, the residue `z̄` is a root of Monge's additive polynomial `S_m` (§2.3,
-p. 9), and the roots of `S_m` are counted in
+and `y + y ^ (m + 1) z`, the residue `z̄` is a root of Monge's additive polynomial `S_m` (§2.3, p.
+9), and the roots of `S_m` are counted in
 `LeanBridge.ForMathlib.NumberTheory.LocalField.MongeCount`, by a bound that the paper does not
 state. Far enough down, the classes separate the polynomials, whose digits agree below the level of
 `m` (Lemma 3 and the discussion after it, p. 6). Inside `K̄`, the same bound holds for the
@@ -53,8 +53,8 @@ equality (LMFDB `lf.eisenstein_diagram`) is proved here.
 
 * M. Monge, *A family of Eisenstein polynomials generating totally ramified extensions,
   identification of extensions and construction of class fields*, Int. J. Number Theory 10 (2014),
-  doi:10.1142/S1793042114500511; arXiv:1109.4617v2, Definition 1 and Lemma 3 (p. 6) and §2.3
-  (pp. 9–11).
+  doi:10.1142/S1793042114500511; arXiv:1109.4617v2, Definition 1 and Lemma 3 (p. 6) and §2.3 (pp.
+  9–11).
 -/
 
 open Algebra Finset Ideal IntermediateField IsDiscreteValuationRing IsLocalRing Polynomial TauCeti

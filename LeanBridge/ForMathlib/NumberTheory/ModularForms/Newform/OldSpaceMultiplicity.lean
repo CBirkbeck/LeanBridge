@@ -8,22 +8,22 @@ import TauCeti.NumberTheory.ModularForms.Newforms.Nebentypus
 Let `χ` be a Dirichlet character modulo `N`, read on units as Tau Ceti does, and `S_k(N, χ)` the
 space of cusp forms of weight `k`, level `Γ₁(N)` and nebentypus `χ` (Tau Ceti's
 `TauCeti.cuspFormCharSpace`). Its **old subspace** `S_k^old(N, χ)` is
-`TauCeti.cuspFormsOld N k ⊓ TauCeti.cuspFormCharSpace k χ`, the forms of nebentypus `χ` in the
-span of the forms of lower level raised to level `N` (LMFDB `cmf.oldspace`).
+`TauCeti.cuspFormsOld N k ⊓ TauCeti.cuspFormCharSpace k χ`, the forms of nebentypus `χ` in the span
+of the forms of lower level raised to level `N` (LMFDB `cmf.oldspace`).
 
 For `cond(χ) ∣ M ∣ N`, the character `χ_M` modulo `M` induced by the primitive character that
 induces `χ` (`HeckeRing.GL2.OldSpace.inducedChar`) is the unique character modulo `M` that induces
 `χ` (`HeckeRing.GL2.OldSpace.comp_unitsMap_eq_iff`). For each divisor `d` of `N / M`, the map
-`ι_d : S_k(M, χ_M) → S_k(N, χ)`, `f ↦ f(dτ)`, is injective (`HeckeRing.GL2.OldSpace.levelRaise`),
-so its image is isomorphic to `S_k(M, χ_M)`. Tau Ceti proves that `S_k(N, χ)` is the internal
-direct sum of the images `ι_d(S_k^new(M, χ_M))`
+`ι_d : S_k(M, χ_M) → S_k(N, χ)`, `f ↦ f(dτ)`, is injective (`HeckeRing.GL2.OldSpace.levelRaise`), so
+its image is isomorphic to `S_k(M, χ_M)`. Tau Ceti proves that `S_k(N, χ)` is the internal direct
+sum of the images `ι_d(S_k^new(M, χ_M))`
 (`TauCeti.isInternal_comap_map_levelRaiseₗ_cuspFormsNew_inf_cuspFormCharSpace`, through strong
 multiplicity one across levels). This file deduces the knowl's form of the decomposition,
-`S_k(N, χ) ≃ ⨁_{cond(χ) ∣ M ∣ N} S_k^new(M, χ_M)^{⊕ m_M}`, where `m_M` is the number of divisors
-of `N / M`. The summands are indexed by the pairs `(M, d)` with `d * M ∣ N` and `cond(χ) ∣ M`, and
-there are `m_M` of them for each `M` (`HeckeRing.GL2.OldSpace.card_index_fst_eq`). Restricted to
-the proper divisors `M` of `N`, the sum is `S_k^old(N, χ)`: the summand with `M = N` is the new
-subspace `S_k^new(N, χ)`, which meets the old subspace only in `0`.
+`S_k(N, χ) ≃ ⨁_{cond(χ) ∣ M ∣ N} S_k^new(M, χ_M)^{⊕ m_M}`, where `m_M` is the number of divisors of
+`N / M`. The summands are indexed by the pairs `(M, d)` with `d * M ∣ N` and `cond(χ) ∣ M`, and
+there are `m_M` of them for each `M` (`HeckeRing.GL2.OldSpace.card_index_fst_eq`). Restricted to the
+proper divisors `M` of `N`, the sum is `S_k^old(N, χ)`: the summand with `M = N` is the new subspace
+`S_k^new(N, χ)`, which meets the old subspace only in `0`.
 
 ## Main definitions
 
@@ -53,8 +53,7 @@ subspace `S_k^new(N, χ)`, which meets the old subspace only in `0`.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Theorem 5.8.3.
+* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Theorem 5.8.3.
 -/
 
 open UpperHalfPlane CongruenceSubgroup Matrix SpecialLinearGroup TauCeti DirichletCharacter
@@ -187,9 +186,9 @@ lemma summand_le_cuspFormsNew (hp : (p.1.1 : ℕ) = N) : summand k χ p ≤ cusp
 
 variable (χ) in
 /-- **The decomposition `S_k(N, χ) ≃ ⨁_{cond(χ) ∣ M ∣ N} S_k^new(M, χ_M)^{⊕ m_M}`** (LMFDB
-`cmf.oldspace`; Diamond–Shurman, Theorem 5.8.3): the summands are indexed by the pairs `(M, d)`
-with `d * M ∣ N` and `cond(χ) ∣ M`, `S_k^new(M, χ_M)` occurring once for each divisor `d` of
-`N / M` (`card_index_fst_eq`), and the inverse isomorphism is the sum of the maps `ι_d`
+`cmf.oldspace`; Diamond–Shurman, Theorem 5.8.3): the summands are indexed by the pairs `(M, d)` with
+`d * M ∣ N` and `cond(χ) ∣ M`, `S_k^new(M, χ_M)` occurring once for each divisor `d` of `N / M`
+(`card_index_fst_eq`), and the inverse isomorphism is the sum of the maps `ι_d`
 (`cuspFormCharSpaceEquiv_symm_lof`). -/
 noncomputable def cuspFormCharSpaceEquiv : cuspFormCharSpace k χ ≃ₗ[ℂ]
     ⨁ p : Index χ, ↥(cuspFormsNew p.1.1 k ⊓ cuspFormCharSpace k (inducedChar p.2.2)) :=
@@ -250,9 +249,9 @@ lemma iSup_map_levelRaiseₗ_eq_cuspFormsOld_inf :
     rw [sup_inf_assoc_of_le _ hW, hdisj, sup_bot_eq]
 
 variable (χ) in
-/-- **`S_k^old(N, χ)` is the internal direct sum of the images `ι_d(S_k^new(M, χ_M))` with
-`M ≠ N`** (LMFDB `cmf.oldspace`): the decomposition of `S_k(N, χ)` restricted to the proper
-divisors `M` of `N`. -/
+/-- **`S_k^old(N, χ)` is the internal direct sum of the images `ι_d(S_k^new(M, χ_M))` with `M ≠ N`**
+(LMFDB `cmf.oldspace`): the decomposition of `S_k(N, χ)` restricted to the proper divisors `M` of
+`N`. -/
 lemma isInternal_oldSpace : DirectSum.IsInternal fun p : OldIndex χ ↦
     (summand k χ p.1).comap (cuspFormsOld N k ⊓ cuspFormCharSpace k χ).subtype :=
   DirectSum.isInternal_submodule_comap_subtype

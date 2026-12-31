@@ -8,15 +8,15 @@ natural number, the valuation of `p` in the base field. LMFDB `lf.herbrand_invar
 compatible with `e₀` (`IsNonarchimedeanLocalField.HerbrandInvariant.IsCompatible`) if each distinct
 ram `b`, of multiplicity `d` and with `c` rams smaller than it, is geometric (`(p ^ d - 1) b` is an
 integer prime to `p` and `b < p ^ (c + 1) ε e₀ / (p - 1)`) or arithmetic (`d = 1` and
-`b = p ^ (c + 1) ε e₀ / (p - 1)`). The Herbrand invariants of the extensions of a `p`-adic field
-are admissible (`IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible`, Monge's conditions at
-the vertices of the ramification polygon), and an admissible invariant is compatible
+`b = p ^ (c + 1) ε e₀ / (p - 1)`). The Herbrand invariants of the extensions of a `p`-adic field are
+admissible (`IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible`, Monge's conditions at the
+vertices of the ramification polygon), and an admissible invariant is compatible
 (`IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible.isCompatible`).
 
 This file proves the converse: a compatible invariant is admissible. So compatibility, which is
-stated in terms of the rams alone, is equivalent to the conditions under which Monge's
-semicanonical polynomials have the ramification polygon of `I`, and it is sufficient for `I` to be
-the Herbrand invariant of an extension (LMFDB `lf.rams`).
+stated in terms of the rams alone, is equivalent to the conditions under which Monge's semicanonical
+polynomials have the ramification polygon of `I`, and it is sufficient for `I` to be the Herbrand
+invariant of an extension (LMFDB `lf.rams`).
 
 Write `e = ε p ^ w`. A vertex `k ≥ 1` of `I` ends the block `r_{c + 1} = ⋯ = r_{c + d} = b` of its
 ram `b = r_k`, so `k = c + d`, and `c` is a vertex. Since

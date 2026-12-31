@@ -20,11 +20,11 @@ this field in the LMFDB (label `2.1.4.6a2.1`). For `c = 1 + π⁵`, of depth `5`
 `-1 = (1 + π)⁴ (c⁻¹)² (α₂ c²)`, where `α₂ c²` still has depth `7`, with the increasing sequence
 `[1, 5, 7]`. The missing condition is (C.1) of Pagano (*Jump sets in local fields*,
 arXiv:1810.09975, §1.2, J. Algebra 593 (2022)): `ρ(a) ≤ b` for `a < b` in the jump set, that is
-`ρ(uᵢ) ≤ u_{i+1}`, which `[1, 5, 7]` violates. It says that the levels of the factors
-`αᵢ^{p^{r-i}}` strictly increase with `i`. Pagano, §1.4, quotes Miki's Lemma 17 for an element
-`(I_K, β_K)` of the set of extended jump sets, so with this condition, and it is what the sentence
-of the knowl "these values are independent of the choice of `α₀, …, α_r`" needs. This example is
-checked by hand, not formalised.
+`ρ(uᵢ) ≤ u_{i+1}`, which `[1, 5, 7]` violates. It says that the levels of the factors `αᵢ^{p^{r-i}}`
+strictly increase with `i`. Pagano, §1.4, quotes Miki's Lemma 17 for an element `(I_K, β_K)` of the
+set of extended jump sets, so with this condition, and it is what the sentence of the knowl "these
+values are independent of the choice of `α₀, …, α_r`" needs. This example is checked by hand, not
+formalised.
 
 So the jump set is defined here through the *reduced* Miki factorisations
 (`IsNonarchimedeanLocalField.IsReducedMikiFactorisation`). The principal units of `K` with the unit
@@ -35,11 +35,10 @@ every primitive `p`-th root of unity of `K` has a reduced Miki factorisation
 extended jump sequence does not depend on the factorisation or the root of unity
 (`IsNonarchimedeanLocalField.jumpSequence_eq_of_isReducedMikiFactorisation`, the independence the
 knowl attributes to Pagano, which is the uniqueness in Miki's Lemma 17). The ingredients on `K` are
-the expansion
-`(1 + t) ^ p = 1 + t ^ p + p t + p t ^ 2 r`, the perfectness of the residue field, the relation
-`Z ^ (p - 1) ≡ -p / π ^ e` for `ζ = 1 + π ^ e' Z`, the fixed points `F_p` of the Frobenius of the
-residue field and Tau Ceti's theorem that the `p`-th power maps `U(K, a)` onto `U(K, a + e)` for
-`a > e'`.
+the expansion `(1 + t) ^ p = 1 + t ^ p + p t + p t ^ 2 r`, the perfectness of the residue field, the
+relation `Z ^ (p - 1) ≡ -p / π ^ e` for `ζ = 1 + π ^ e' Z`, the fixed points `F_p` of the Frobenius
+of the residue field and Tau Ceti's theorem that the `p`-th power maps `U(K, a)` onto `U(K, a + e)`
+for `a > e'`.
 
 The knowl also states that the jump set determines the structure of the principal units of `K` as a
 filtered `ℤ_p`-module (Pagano, Theorem 1.5). No definition or statement here depends on this
@@ -1049,8 +1048,8 @@ lemma IsReducedMikiFactorisation.pow_mul_jumpSequence_zero (hζ : IsPrimitiveRoo
   rw [h₃]
   exact_mod_cast hmul
 
-/-- **The depth of a primitive `p`-th root of unity** `ζ` of a `p`-adic field is
-`e' = e / (p - 1)`. -/
+/-- **The depth of a primitive `p`-th root of unity** `ζ` of a `p`-adic field is `e' = e / (p - 1)`.
+-/
 lemma unitDepth_eq_rootLevel (hζ : IsPrimitiveRoot ζ p) : unitDepth ζ = rootLevel K p := by
   have h : ((principalRoot hζ : Kˣ) : K) = ζ :=
     coe_principalRoot hζ

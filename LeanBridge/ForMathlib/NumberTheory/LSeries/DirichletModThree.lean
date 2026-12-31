@@ -108,8 +108,8 @@ variable {s : ℂ} {σ : ℝ} (n : ℕ)
 
 /-- The **Dirichlet character `χ₃` modulo `3`** (LMFDB `lfunction.history.dirichlet`), with values
 `1`, `-1`, `0` at the integers congruent to `1`, `2`, `0` modulo `3`
-(`DirichletCharacter.χ₃_intCast`): the quadratic character of the field `ℤ/3ℤ`, with complex
-values. -/
+(`DirichletCharacter.χ₃_intCast`): the quadratic character of the field `ℤ/3ℤ`, with complex values.
+-/
 noncomputable def χ₃ : DirichletCharacter ℂ 3 :=
   (quadraticChar (ZMod 3)).ringHomComp (Int.castRingHom ℂ)
 
@@ -225,10 +225,10 @@ lemma completedLFunctionModThree_one_sub :
     (by ring1 : (1 - s) / 2 + (s - 1 / 2) = s / 2), mul_assoc]
 
 /-- **The functional equation of `L(s, χ₃)`** (LMFDB `lfunction.history.dirichlet`), for the
-expression `(3 / π) ^ (s / 2) Γ((s + 1) / 2) L(s, χ₃)` itself: it is invariant under `s ↦ 1 - s`
-for `s` outside `-1, -3, -5, …` and `2, 4, 6, …`, where one of the two sides is not the value of
-the entire function `DirichletCharacter.completedLFunctionModThree`, as Mathlib's `Complex.Gamma`
-is `0` at its poles. -/
+expression `(3 / π) ^ (s / 2) Γ((s + 1) / 2) L(s, χ₃)` itself: it is invariant under `s ↦ 1 - s` for
+`s` outside `-1, -3, -5, …` and `2, 4, 6, …`, where one of the two sides is not the value of the
+entire function `DirichletCharacter.completedLFunctionModThree`, as Mathlib's `Complex.Gamma` is `0`
+at its poles. -/
 lemma Gamma_mul_LFunction_χ₃_one_sub (hs : ∀ n : ℕ, s ≠ -(2 * n + 1))
     (hs' : ∀ n : ℕ, s ≠ 2 * n + 2) : (3 / π) ^ ((1 - s) / 2) * Gamma ((1 - s + 1) / 2) *
     LFunction χ₃ (1 - s) = (3 / π) ^ (s / 2) * Gamma ((s + 1) / 2) * LFunction χ₃ s := by
@@ -245,17 +245,16 @@ lemma completedLFunctionModThree_ne_zero_of_one_le_re (hs : 1 ≤ s.re) :
       LFunction_χ₃_eq_completed_div_Gammaℝ s ▸
         χ₃.LFunction_ne_zero_of_one_le_re (.inl χ₃_ne_one) hs).1
 
-/-- **The completed L-function of `χ₃` does not vanish for `re s ≤ 0`**, by the functional
-equation. In particular it is not `0` at the poles `s = -1, -3, -5, …` of `Γ((s + 1) / 2)`, where
-the expression `(3 / π) ^ (s / 2) * Gamma ((s + 1) / 2) * LFunction χ₃ s` is `0` in Lean. -/
+/-- **The completed L-function of `χ₃` does not vanish for `re s ≤ 0`**, by the functional equation.
+In particular it is not `0` at the poles `s = -1, -3, -5, …` of `Γ((s + 1) / 2)`, where the
+expression `(3 / π) ^ (s / 2) * Gamma ((s + 1) / 2) * LFunction χ₃ s` is `0` in Lean. -/
 lemma completedLFunctionModThree_ne_zero_of_re_nonpos (hs : s.re ≤ 0) :
     completedLFunctionModThree s ≠ 0 :=
   completedLFunctionModThree_one_sub s ▸
     completedLFunctionModThree_ne_zero_of_one_le_re (by simpa using hs)
 
 /-- **The series for `L(s, χ₃)`**, for `re s > 1`, summed over the pairs of consecutive integers
-`3k + 1` and `3k + 2`: `L(s, χ₃)` is the sum over `k ≥ 0` of
-`(3k + 1) ^ (-s) - (3k + 2) ^ (-s)`. -/
+`3k + 1` and `3k + 2`: `L(s, χ₃)` is the sum over `k ≥ 0` of `(3k + 1) ^ (-s) - (3k + 2) ^ (-s)`. -/
 lemma hasSum_LFunction_χ₃ (hs : 1 < s.re) :
     HasSum (fun k : ℕ ↦ 1 / (3 * k + 1 : ℂ) ^ s - 1 / (3 * k + 2 : ℂ) ^ s) (LFunction χ₃ s) := by
   have hL : HasSum (LSeries.term (χ₃ ·) s) (LFunction χ₃ s) :=

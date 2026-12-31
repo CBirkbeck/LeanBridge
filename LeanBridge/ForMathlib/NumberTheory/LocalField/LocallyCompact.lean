@@ -11,10 +11,10 @@ import TauCeti.NumberTheory.LocalField.NormedField
 # Local fields: fields with a locally compact absolute value
 
 A local field (LMFDB `lf.local_field`) is a field `K` with a nontrivial absolute value `v` (LMFDB
-`nf.absolute_value`, Mathlib's `AbsoluteValue K ℝ`) for which `K` is locally compact in the
-topology of the distance `d(x, y) = v (x - y)`, that is, Mathlib's `WithAbs v` is locally compact.
-It is archimedean or nonarchimedean as `v` is (Mathlib's `IsNonarchimedean`). A local field is
-complete, being a locally compact normed field.
+`nf.absolute_value`, Mathlib's `AbsoluteValue K ℝ`) for which `K` is locally compact in the topology
+of the distance `d(x, y) = v (x - y)`, that is, Mathlib's `WithAbs v` is locally compact. It is
+archimedean or nonarchimedean as `v` is (Mathlib's `IsNonarchimedean`). A local field is complete,
+being a locally compact normed field.
 
 A nonarchimedean local field is a nonarchimedean local field in Mathlib's sense
 (`IsNonarchimedeanLocalField`) for the valuative relation `v x ≤ v y`. Its ring of integers
@@ -22,17 +22,17 @@ A nonarchimedean local field is a nonarchimedean local field in Mathlib's sense
 of those with `v x < 1` (LMFDB `lf.maximal_ideal`), and its residue field `𝓀[WithAbs v]` (LMFDB
 `lf.residue_field`) has characteristic `p` for the primes `p` with `v p < 1`: the residue
 characteristic itself, and every prime `q` of norm less than `1` in a normed field mapping
-continuously to `K`, such as `ℚ_q`. Conversely, a nonarchimedean local field in Mathlib's sense is
-a local field for its normalized absolute value, which induces its topology and its valuative
+continuously to `K`, such as `ℚ_q`. Conversely, a nonarchimedean local field in Mathlib's sense is a
+local field for its normalized absolute value, which induces its topology and its valuative
 relation, and Riesz's theorem holds over it.
 
 The classification of local fields goes through Riesz's theorem (Mathlib's
-`FiniteDimensional.of_locallyCompactSpace`). When the restriction of `v` to `ℚ` is equivalent to
-an absolute value `u`, the map `ℚ → K` extends to a continuous ring homomorphism from the
-completion `E` of `ℚ` at `u` (`ℝ` or `ℚ_p`), and `K` is a finite-dimensional vector space over `E`
-whose topology is the module topology: `K` is a finite extension of `E` as a topological field.
-The archimedean case (`ℝ` or `ℂ`), the case of characteristic zero (finite extensions of `ℚ_p`)
-and the case of characteristic `p` (finite extensions of `𝔽_p((t))`) are in
+`FiniteDimensional.of_locallyCompactSpace`). When the restriction of `v` to `ℚ` is equivalent to an
+absolute value `u`, the map `ℚ → K` extends to a continuous ring homomorphism from the completion
+`E` of `ℚ` at `u` (`ℝ` or `ℚ_p`), and `K` is a finite-dimensional vector space over `E` whose
+topology is the module topology: `K` is a finite extension of `E` as a topological field. The
+archimedean case (`ℝ` or `ℂ`), the case of characteristic zero (finite extensions of `ℚ_p`) and the
+case of characteristic `p` (finite extensions of `𝔽_p((t))`) are in
 `LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactArchimedean`,
 `LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactPadic` and
 `LeanBridge.ForMathlib.NumberTheory.LocalField.LocallyCompactLaurent`.
@@ -55,12 +55,11 @@ and the case of characteristic `p` (finite extensions of `𝔽_p((t))`) are in
   Mathlib's sense.
 * `AbsoluteValue.mem_integer_iff`, `AbsoluteValue.mem_maximalIdeal_iff`: the ring of integers and
   the maximal ideal of a nonarchimedean absolute value.
-* `AbsoluteValue.ringChar_residueField_eq`,
-  `AbsoluteValue.ringChar_residueField_eq_of_continuous`,
+* `AbsoluteValue.ringChar_residueField_eq`, `AbsoluteValue.ringChar_residueField_eq_of_continuous`,
   `AbsoluteValue.IsLocalField.prime_ringChar_residueField`,
   `AbsoluteValue.apply_ringChar_residueField_lt_one`: the residue characteristic.
-* `AbsoluteValue.isLocalField_toAbsoluteValue`: a locally compact nontrivially normed field, such
-  as `ℝ`, `ℂ` or `ℚ_p`, is a local field.
+* `AbsoluteValue.isLocalField_toAbsoluteValue`: a locally compact nontrivially normed field, such as
+  `ℝ`, `ℂ` or `ℚ_p`, is a local field.
 * `AbsoluteValue.IsLocalField.finiteDimensional_ratExtension`: `K` is finite-dimensional over `E`.
 * `IsNonarchimedeanLocalField.isLocalField_absoluteValue`,
   `IsNonarchimedeanLocalField.absoluteValue_le_absoluteValue_iff`: a nonarchimedean local field in
@@ -86,8 +85,8 @@ variable {K : Type*} [Field K] {v : AbsoluteValue K ℝ} (hna : IsNonarchimedean
 
 variable (v) in
 /-- A **local field** (LMFDB `lf.local_field`): a field `K` with a nontrivial absolute value `v`
-such that `K` is locally compact in the topology of the distance `d(x, y) = v (x - y)`, the
-topology of `WithAbs v`. It is archimedean or nonarchimedean as `v` is. -/
+such that `K` is locally compact in the topology of the distance `d(x, y) = v (x - y)`, the topology
+of `WithAbs v`. It is archimedean or nonarchimedean as `v` is. -/
 structure IsLocalField : Prop where
   isNontrivial : v.IsNontrivial
   locallyCompactSpace : LocallyCompactSpace (WithAbs v)
@@ -111,8 +110,8 @@ lemma IsLocalField.completeSpace (hv : v.IsLocalField) : CompleteSpace (WithAbs 
   have : ProperSpace (WithAbs v) := hv.properSpace
   infer_instance
 
-/-- The valuation `x ↦ v x` of `WithAbs v`, with values in `ℝ≥0`, of a nonarchimedean absolute
-value `v`. -/
+/-- The valuation `x ↦ v x` of `WithAbs v`, with values in `ℝ≥0`, of a nonarchimedean absolute value
+`v`. -/
 noncomputable def valuation : Valuation (WithAbs v) ℝ≥0 :=
   haveI : IsUltrametricDist (WithAbs v) := hna.isUltrametricDist_withAbs
   NormedField.valuation
@@ -120,9 +119,9 @@ noncomputable def valuation : Valuation (WithAbs v) ℝ≥0 :=
 lemma coe_valuation_apply (x : WithAbs v) : (valuation hna x : ℝ) = v x.ofAbs :=
   rfl
 
-/-- The valuative relation `v x ≤ v y` on `WithAbs v`, for a nonarchimedean absolute value `v`.
-For it, `WithAbs v` of a nonarchimedean local field is a nonarchimedean local field in Mathlib's
-sense, with residue field `𝓀[WithAbs v]` (LMFDB `lf.residue_field`). -/
+/-- The valuative relation `v x ≤ v y` on `WithAbs v`, for a nonarchimedean absolute value `v`. For
+it, `WithAbs v` of a nonarchimedean local field is a nonarchimedean local field in Mathlib's sense,
+with residue field `𝓀[WithAbs v]` (LMFDB `lf.residue_field`). -/
 @[instance_reducible]
 noncomputable def valuativeRel : ValuativeRel (WithAbs v) :=
   .ofValuation (valuation hna)
@@ -189,8 +188,8 @@ lemma mem_maximalIdeal_iff (x : letI : ValuativeRel (WithAbs v) := valuativeRel 
     ← (ValuativeRel.valuation (WithAbs v)).vlt_one_iff, (valuation hna).vlt_one_iff,
     ← NNReal.coe_lt_coe, coe_valuation_apply, NNReal.coe_one]
 
-/-- **The residue field of a nonarchimedean absolute value has characteristic `p`** for every
-prime `p` with `v p < 1`. -/
+/-- **The residue field of a nonarchimedean absolute value has characteristic `p`** for every prime
+`p` with `v p < 1`. -/
 lemma ringChar_residueField_eq {p : ℕ} (hp : p.Prime) (h : v p < 1) :
     letI : ValuativeRel (WithAbs v) := valuativeRel hna
     ringChar 𝓀[WithAbs v] = p := by
@@ -236,8 +235,8 @@ lemma isNontrivial_toAbsoluteValue : (NormedField.toAbsoluteValue F).IsNontrivia
   rcases NormedField.exists_one_lt_norm F with ⟨x, hx⟩
   exact ⟨x, norm_pos_iff.1 (one_pos.trans hx), hx.ne'⟩
 
-/-- **A locally compact nontrivially normed field is a local field** for its norm, such as `ℝ`,
-`ℂ` and `ℚ_p`. -/
+/-- **A locally compact nontrivially normed field is a local field** for its norm, such as `ℝ`, `ℂ`
+and `ℚ_p`. -/
 lemma isLocalField_toAbsoluteValue [LocallyCompactSpace F] :
     (NormedField.toAbsoluteValue F).IsLocalField where
   isNontrivial := isNontrivial_toAbsoluteValue F
@@ -268,8 +267,8 @@ variable (hv : v.IsLocalField) (hu : ∀ q : ℚ, ‖(q : E)‖ = u q) (hd : Den
   (h : u.IsEquiv (v.comp (Rat.castHom K).injective))
 
 /-- The continuous ring homomorphism `E → K` extending `ℚ → K`, for a local field `K` and the
-completion `E` of `ℚ` at an absolute value `u` equivalent to the restriction of `v` to `ℚ`, such
-as `ℝ` or `ℚ_p`. -/
+completion `E` of `ℚ` at an absolute value `u` equivalent to the restriction of `v` to `ℚ`, such as
+`ℝ` or `ℚ_p`. -/
 noncomputable def IsLocalField.ratExtension : E →+* WithAbs v :=
   haveI : CompleteSpace (WithAbs v) := hv.completeSpace
   IsDenseInducing.extendRingHom (isUniformInducing_ratCast_comp hu) (denseRange_ratCast_comp hd)
@@ -309,9 +308,9 @@ namespace IsNonarchimedeanLocalField
 variable (F : Type*) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
   (E : Type*) [AddCommGroup E] [Module F E] [TopologicalSpace E] [ContinuousSMul F E]
 
-/-- The normalized absolute value `x ↦ q ^ (-v(x))` of a nonarchimedean local field `F` in
-Mathlib's sense, `q` the cardinality of the residue field: Tau Ceti's
-`TauCeti.normalizedAbsoluteValue`, as a real absolute value. -/
+/-- The normalized absolute value `x ↦ q ^ (-v(x))` of a nonarchimedean local field `F` in Mathlib's
+sense, `q` the cardinality of the residue field: Tau Ceti's `TauCeti.normalizedAbsoluteValue`, as a
+real absolute value. -/
 noncomputable def absoluteValue : AbsoluteValue F ℝ :=
   letI : NormedField F := TauCeti.normalizedNormedField F
   NormedField.toAbsoluteValue F

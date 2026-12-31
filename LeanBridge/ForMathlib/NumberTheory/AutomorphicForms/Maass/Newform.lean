@@ -10,24 +10,24 @@ import TauCeti.NumberTheory.ModularForms.Petersson.Basic
 
 A Maass form of weight `0` on `Γ₀(N)` with character `χ` (a Dirichlet character modulo `N`) and
 Laplace eigenvalue `λ` is a smooth function `f` on `ℍ`, square-integrable on `Γ₀(N) \ ℍ`, with
-`f(γz) = χ(d) f(z)` for `γ = !![a, b; c, d] ∈ Γ₀(N)` and `(Δ + λ) f = 0`. They form a complex
-vector space `M(N, χ, λ)`, with the Petersson inner product `⟨F, G⟩ = ∫_{Γ₀(N) \ ℍ} F conj(G) dμ`,
-which converges and is definite. For `d M ∣ N ≠ 0`, a Maass form `G` of level `M` and character
-`χ'` inducing `χ` gives the oldform `G(dz)`, which lies in `M(N, χ, λ)`: it is smooth, transforms
-under `Γ₀(N)` with `χ`, has the same eigenvalue, and is square-integrable on `Γ₀(N) \ ℍ`, since
+`f(γz) = χ(d) f(z)` for `γ = !![a, b; c, d] ∈ Γ₀(N)` and `(Δ + λ) f = 0`. They form a complex vector
+space `M(N, χ, λ)`, with the Petersson inner product `⟨F, G⟩ = ∫_{Γ₀(N) \ ℍ} F conj(G) dμ`, which
+converges and is definite. For `d M ∣ N ≠ 0`, a Maass form `G` of level `M` and character `χ'`
+inducing `χ` gives the oldform `G(dz)`, which lies in `M(N, χ, λ)`: it is smooth, transforms under
+`Γ₀(N)` with `χ`, has the same eigenvalue, and is square-integrable on `Γ₀(N) \ ℍ`, since
 `diag(d, 1)` conjugates `Γ₀(N)` into a congruence subgroup of `Γ₀(M)`. The old space is spanned by
 the oldforms with `M` a proper divisor of `N` (the oldforms of Atkin and Lehner), the new space is
 its orthogonal complement in `M(N, χ, λ)` for the Petersson inner product, which meets it only in
-`0`, and the multiplicity of `λ` (LMFDB `mf.maass.mwf.dimension`) is the dimension of the new
-space. Maass newforms are the nonzero elements of the new space that are eigenfunctions of the
-Hecke operators `T_p`, `p ∤ N`.
+`0`, and the multiplicity of `λ` (LMFDB `mf.maass.mwf.dimension`) is the dimension of the new space.
+Maass newforms are the nonzero elements of the new space that are eigenfunctions of the Hecke
+operators `T_p`, `p ∤ N`.
 
-Functions on `ℍ` are given as functions `ℍ → ℂ`, extended to `ℂ` by
-`UpperHalfPlane.ofComplex` to take derivatives. Square-integrability is the integrability of
-`|f|²` on the fundamental domain `gammaZeroDomain N` of `Γ₀(N)`, a union of translates of the
-open standard domain, for the invariant measure `dx dy / y²`; it does not depend on the
-fundamental domain (`integrableOn_iff_of_isFundamentalDomain`), nor does the Petersson inner
-product (`maassPetersson_eq_setIntegral`).
+Functions on `ℍ` are given as functions `ℍ → ℂ`, extended to `ℂ` by `UpperHalfPlane.ofComplex` to
+take derivatives. Square-integrability is the integrability of `|f|²` on the fundamental domain
+`gammaZeroDomain N` of `Γ₀(N)`, a union of translates of the open standard domain, for the invariant
+measure `dx dy / y²`; it does not depend on the fundamental domain
+(`integrableOn_iff_of_isFundamentalDomain`), nor does the Petersson inner product
+(`maassPetersson_eq_setIntegral`).
 
 For `N ≠ 0`, the Maass cusp forms with eigenvalue `λ` form a finite-dimensional space for every `λ`
 (`UpperHalfPlane.finite_maassCuspSpace`), and the new space is finite-dimensional for `λ ≥ 1/4`
@@ -48,27 +48,25 @@ assuming its finiteness.
   `Γ₀(N)` with character `χ`.
 * `UpperHalfPlane.maassSpace`: the space `M(N, χ, λ)` of these forms on `ℍ`.
 * `UpperHalfPlane.maassPetersson`: the Petersson inner product.
-* `UpperHalfPlane.gammaZeroScale`: the matrix `!![a, d b; c / d, d']` with
-  `d (γ z) = γ' (d z)`.
+* `UpperHalfPlane.gammaZeroScale`: the matrix `!![a, d b; c / d, d']` with `d (γ z) = γ' (d z)`.
 * `UpperHalfPlane.maassLevelRaise`: the oldform `z ↦ G(dz)`.
-* `UpperHalfPlane.maassOldSpace`, `UpperHalfPlane.maassNewSpace` (LMFDB
-  `mf.maass.mwf.dimension`): the old and new spaces.
+* `UpperHalfPlane.maassOldSpace`, `UpperHalfPlane.maassNewSpace` (LMFDB `mf.maass.mwf.dimension`):
+  the old and new spaces.
 * `UpperHalfPlane.maassMultiplicity` (LMFDB `mf.maass.mwf.dimension`): the multiplicity of `λ`.
 * `UpperHalfPlane.maassHeckeOperatorChar`: the Hecke operator `T_p` with character `χ`.
-* `UpperHalfPlane.IsMaassNewform` (LMFDB `mf.maass.mwf.dimension`,
-  `mf.maass.mwf.coefficients`): Maass newforms.
+* `UpperHalfPlane.IsMaassNewform` (LMFDB `mf.maass.mwf.dimension`, `mf.maass.mwf.coefficients`):
+  Maass newforms.
 
 ## Main results
 
-* `UpperHalfPlane.isFundamentalDomain_gammaZeroDomain`: `gammaZeroDomain N` is a fundamental
-  domain of `Γ₀(N)`.
-* `UpperHalfPlane.integrableOn_iff_of_isFundamentalDomain`: square-integrability does not depend
-  on the fundamental domain.
-* `UpperHalfPlane.integrableOn_mul_conj`: the integral of the Petersson inner product converges.
-* `UpperHalfPlane.maassPetersson_eq_setIntegral`: the Petersson inner product does not depend on
+* `UpperHalfPlane.isFundamentalDomain_gammaZeroDomain`: `gammaZeroDomain N` is a fundamental domain
+  of `Γ₀(N)`.
+* `UpperHalfPlane.integrableOn_iff_of_isFundamentalDomain`: square-integrability does not depend on
   the fundamental domain.
-* `UpperHalfPlane.eq_zero_of_maassPetersson_self_eq_zero`: the Petersson inner product is
-  definite.
+* `UpperHalfPlane.integrableOn_mul_conj`: the integral of the Petersson inner product converges.
+* `UpperHalfPlane.maassPetersson_eq_setIntegral`: the Petersson inner product does not depend on the
+  fundamental domain.
+* `UpperHalfPlane.eq_zero_of_maassPetersson_self_eq_zero`: the Petersson inner product is definite.
 * `UpperHalfPlane.maassLevelRaise_smul`, `UpperHalfPlane.contDiffOn_maassLevelRaise`,
   `UpperHalfPlane.hyperbolicLaplacian_maassLevelRaise_add_mul`: `G(dz)` transforms under `Γ₀(N)`
   with the character `χ` induced by that of `G`, is smooth, and has the eigenvalue of `G`.
@@ -104,16 +102,15 @@ lemma isFundamentalDomain_gammaZeroDomain : IsFundamentalDomain
 variable (f) in
 /-- A function `f` on the upper half-plane, given on `ℂ`, is a **Maass form** of weight `0` on
 `Γ₀(N)` with **character** `χ`, a Dirichlet character modulo `N`, and eigenvalue `λ` (LMFDB
-`mf.maass.mwf`, with the character of `cmf.character`) if it is smooth on `ℍ`, square-integrable
-on `Γ₀(N) \ ℍ`, satisfies `f(γz) = χ(d) f(z)` for every `γ = !![a, b; c, d] ∈ Γ₀(N)`, and
+`mf.maass.mwf`, with the character of `cmf.character`) if it is smooth on `ℍ`, square-integrable on
+`Γ₀(N) \ ℍ`, satisfies `f(γz) = χ(d) f(z)` for every `γ = !![a, b; c, d] ∈ Γ₀(N)`, and
 `(Δ + λ) f = 0` for the hyperbolic Laplacian `Δ` of `hyperbolicLaplacian`.
 
-Square-integrability is the integrability of `|f|²`, which is `Γ₀(N)`-invariant, on the
-fundamental domain `gammaZeroDomain N` for the invariant measure `dx dy / y²`; any other
-fundamental domain gives the same condition (`integrableOn_iff_of_isFundamentalDomain`). For the
-trivial character these are the Maass forms on `Γ₀(N)` of `IsMaassForm`, whose
-square-integrability is taken on a fundamental domain in `PGL(2, ℝ)` instead
-(`UpperHalfPlane.isMaassFormWithCharacter_one_iff`). -/
+Square-integrability is the integrability of `|f|²`, which is `Γ₀(N)`-invariant, on the fundamental
+domain `gammaZeroDomain N` for the invariant measure `dx dy / y²`; any other fundamental domain
+gives the same condition (`integrableOn_iff_of_isFundamentalDomain`). For the trivial character
+these are the Maass forms on `Γ₀(N)` of `IsMaassForm`, whose square-integrability is taken on a
+fundamental domain in `PGL(2, ℝ)` instead (`UpperHalfPlane.isMaassFormWithCharacter_one_iff`). -/
 def IsMaassFormWithCharacter : Prop :=
   ContDiffOn ℝ ∞ f {z | 0 < z.im} ∧ IntegrableOn (fun z : ℍ ↦ ‖f z‖ ^ 2) (gammaZeroDomain N) ∧
     (∀ γ ∈ Gamma0 N, ∀ z : ℍ, f ↑(γ • z) = χ (γ 1 1 : ℤ) * f z) ∧
@@ -179,9 +176,9 @@ lemma norm_sq_smul_eq (hf : ∀ γ ∈ Gamma0 N, ∀ z : ℍ, f ↑(γ • z) = 
   rw [Subgroup.smul_def, ← hσ, QuotientGroup.mk'_apply, pslMk_smul, hf γ hγ z, norm_mul,
     norm_dirichletCharacter_of_mem_gamma0 χ hγ, one_mul]
 
-/-- **Square-integrability does not depend on the fundamental domain**: for `f` transforming
-under `Γ₀(N)` with a character, `|f|²` is integrable on a fundamental domain of `Γ₀(N)` if and
-only if it is integrable on `gammaZeroDomain N`. -/
+/-- **Square-integrability does not depend on the fundamental domain**: for `f` transforming under
+`Γ₀(N)` with a character, `|f|²` is integrable on a fundamental domain of `Γ₀(N)` if and only if it
+is integrable on `gammaZeroDomain N`. -/
 lemma integrableOn_iff_of_isFundamentalDomain
     (hf : ∀ γ ∈ Gamma0 N, ∀ z : ℍ, f ↑(γ • z) = χ (γ 1 1 : ℤ) * f z)
     (hD : IsFundamentalDomain ((Gamma0 N).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) D
@@ -228,10 +225,10 @@ variable (N F G) in
 /-- The **Petersson inner product** `⟨F, G⟩ = ∫_{Γ₀(N) \ ℍ} F(z) conj(G(z)) dx dy / y²` of two
 functions on `ℍ`, integrated over the fundamental domain `gammaZeroDomain N` of `Γ₀(N)`: linear in
 `F` and conjugate-linear in `G`, as the LMFDB's Petersson scalar product
-(`cmf.petersson_scalar_product`), here without its normalisation by the index of `Γ₀(N)`, which
-does not change orthogonality. The integral converges on `M(N, χ, λ)` (`integrableOn_mul_conj`),
-where it does not depend on the fundamental domain (`maassPetersson_eq_setIntegral`) and is
-definite (`eq_zero_of_maassPetersson_self_eq_zero`). -/
+(`cmf.petersson_scalar_product`), here without its normalisation by the index of `Γ₀(N)`, which does
+not change orthogonality. The integral converges on `M(N, χ, λ)` (`integrableOn_mul_conj`), where it
+does not depend on the fundamental domain (`maassPetersson_eq_setIntegral`) and is definite
+(`eq_zero_of_maassPetersson_self_eq_zero`). -/
 noncomputable def maassPetersson : ℂ :=
   ∫ z in gammaZeroDomain N, F z * conj (G z)
 
@@ -264,8 +261,8 @@ lemma maassPetersson_self :
   simp only [maassPetersson, h]
   rw [integral_complex_ofReal]
 
-/-- **The Petersson inner product is definite** on Maass forms: `⟨F, F⟩ = 0` forces `F = 0`.
-`|F|²` vanishes almost everywhere on the fundamental domain, hence, being `Γ₀(N)`-invariant, almost
+/-- **The Petersson inner product is definite** on Maass forms: `⟨F, F⟩ = 0` forces `F = 0`. `|F|²`
+vanishes almost everywhere on the fundamental domain, hence, being `Γ₀(N)`-invariant, almost
 everywhere on `ℍ`, hence everywhere, `F` being continuous. -/
 lemma eq_zero_of_maassPetersson_self_eq_zero (hF : F ∈ maassSpace N χ eigenvalue)
     (h : maassPetersson N F F = 0) : F = 0 := by
@@ -297,9 +294,9 @@ lemma integral_norm_sq_pos (hF : F ∈ maassSpace N χ eigenvalue) (hF0 : F ≠ 
   rw [maassPetersson_self, ← h, Complex.ofReal_zero]
 
 variable (d γ) in
-/-- The matrix `γ' = !![a, d b; c / d, d']` of `SL(2, ℤ)` for `γ = !![a, b; c, d']` with `d ∣ c`,
-so that `d (γ z) = γ' (d z)` on `ℍ` (`coe_gammaZeroScale_smul`): the conjugate of `γ` by
-`diag(d, 1)`. -/
+/-- The matrix `γ' = !![a, d b; c / d, d']` of `SL(2, ℤ)` for `γ = !![a, b; c, d']` with `d ∣ c`, so
+that `d (γ z) = γ' (d z)` on `ℍ` (`coe_gammaZeroScale_smul`): the conjugate of `γ` by `diag(d, 1)`.
+-/
 def gammaZeroScale (hd : (d : ℤ) ∣ γ 1 0) : SL(2, ℤ) :=
   ⟨!![γ 0 0, d * γ 0 1; γ 1 0 / d, γ 1 1], by
     rw [det_fin_two_of]
@@ -323,8 +320,7 @@ lemma coe_gammaZeroScale_smul (hd : (d : ℤ) ∣ γ 1 0) (hd0 : 0 < d) :
 
 variable (d F) in
 /-- The **oldform** `z ↦ F(dz)` on `ℍ` of a function `F` on `ℍ` and a positive integer `d`: for a
-Maass form `F` of level `M` and `d M ∣ N` it transforms under `Γ₀(N)`
-(`maassLevelRaise_smul`). -/
+Maass form `F` of level `M` and `d M ∣ N` it transforms under `Γ₀(N)` (`maassLevelRaise_smul`). -/
 noncomputable def maassLevelRaise : ℍ → ℂ :=
   fun z ↦ F (ofComplex (d * z))
 
@@ -456,8 +452,8 @@ lemma coe_scaleRep_map_smul (hd0 : 0 < d) :
     simp [hd0]
 
 variable [NeZero N] in
-/-- **Oldforms are square-integrable**: for a Maass form `F` on `Γ₀(M)` with character `χ'`,
-`d > 0` and `d M ∣ N ≠ 0`, the function `z ↦ F(dz)` is square-integrable on `Γ₀(N) \ ℍ`. With
+/-- **Oldforms are square-integrable**: for a Maass form `F` on `Γ₀(M)` with character `χ'`, `d > 0`
+and `d M ∣ N ≠ 0`, the function `z ↦ F(dz)` is square-integrable on `Γ₀(N) \ ℍ`. With
 `α = diag(d, 1)`, `α Γ₀(N) α⁻¹` is the subgroup `Δ = SL(2, ℤ) ∩ α Γ₀(N) α⁻¹` of `Γ₀(M)` (a
 congruence subgroup), so `α⁻¹ D` is a fundamental domain of `Γ₀(N)` for the fundamental domain `D`
 of `Δ` made of finitely many translates `g 𝒟ᵒ`, `g ∈ SL(2, ℤ)`, and
@@ -484,9 +480,9 @@ lemma integrableOn_maassLevelRaise (hF : F ∈ maassSpace M χ' eigenvalue) (hd0
     exact integrableOn_finite_iUnion.mpr fun q ↦ integrableOn_norm_sq_smul_fdo _ hF
 
 variable [NeZero N] in
-/-- **Oldforms are Maass forms**: for a Maass form `F` on `Γ₀(M)` with character `χ'` and
-eigenvalue `λ`, `d > 0` and `d M ∣ N ≠ 0`, the function `z ↦ F(dz)` lies in `M(N, χ, λ)` for the
-character `χ` modulo `N` induced by `χ'`. -/
+/-- **Oldforms are Maass forms**: for a Maass form `F` on `Γ₀(M)` with character `χ'` and eigenvalue
+`λ`, `d > 0` and `d M ∣ N ≠ 0`, the function `z ↦ F(dz)` lies in `M(N, χ, λ)` for the character `χ`
+modulo `N` induced by `χ'`. -/
 lemma maassLevelRaise_mem_maassSpace (hF : F ∈ maassSpace M χ' eigenvalue) (hd0 : 0 < d)
     (h : d * M ∣ N) :
     maassLevelRaise d F ∈ maassSpace N (χ'.changeLevel (dvd_of_mul_left_dvd h)) eigenvalue :=
@@ -526,11 +522,11 @@ lemma maassLevelRaise_mem_maassOldSpace (hG : G ∈ maassSpace M χ' eigenvalue)
   exact Submodule.subset_span ⟨maassLevelRaise_mem_maassSpace hG hd0 h, M, d, _, χ', hMN, h, rfl,
     G, hG, rfl⟩
 
-/-- The **new space** (LMFDB `mf.maass.mwf.dimension`) of `M(N, χ, λ)`: the orthogonal complement
-of the old space `maassOldSpace` in `M(N, χ, λ)` for the Petersson inner product
-`maassPetersson`, the knowl's eigenspace `M(Γ₀(N), χ, λ)` of Maass newforms of level `N`,
-character `χ` and eigenvalue `λ`. That it is spanned by the Maass newforms of `IsMaassNewform` (the
-Hecke eigenforms in it) is a theorem of spectral and Hecke theory, not proved here. -/
+/-- The **new space** (LMFDB `mf.maass.mwf.dimension`) of `M(N, χ, λ)`: the orthogonal complement of
+the old space `maassOldSpace` in `M(N, χ, λ)` for the Petersson inner product `maassPetersson`, the
+knowl's eigenspace `M(Γ₀(N), χ, λ)` of Maass newforms of level `N`, character `χ` and eigenvalue
+`λ`. That it is spanned by the Maass newforms of `IsMaassNewform` (the Hecke eigenforms in it) is a
+theorem of spectral and Hecke theory, not proved here. -/
 noncomputable def maassNewSpace : Submodule ℂ (ℍ → ℂ) where
   carrier := {F | F ∈ maassSpace N χ eigenvalue ∧
     ∀ G ∈ maassOldSpace N χ eigenvalue, maassPetersson N F G = 0}
@@ -574,13 +570,12 @@ noncomputable def maassMultiplicity : Cardinal :=
   Module.rank ℂ (maassNewSpace N χ eigenvalue)
 
 variable {N} in
-/-- The **Hecke operator** `T_p` with character `χ` on functions `φ` on the upper half-plane,
-given on `ℂ`: `(T_p φ)(z) = p^{-1/2} (χ(p) φ(pz) + ∑_{j < p} φ((z + j)/p))`, the LMFDB's
-normalisation of `maassHeckeOperator` (for which the `p`-th coefficient of a normalised eigenform
-is its eigenvalue) with the factor `χ(p)` of the nebentypus. For the trivial character it is
-`maassHeckeOperator` at the primes `p ∤ N` (`maassHeckeOperatorChar_one`) and, at the primes
-`p ∣ N`, where `χ(p) = 0`, the operator `U_p φ(z) = p^{-1/2} ∑_{j < p} φ((z + j)/p)`
-(`maassHeckeOperatorChar_one_of_dvd`, in
+/-- The **Hecke operator** `T_p` with character `χ` on functions `φ` on the upper half-plane, given
+on `ℂ`: `(T_p φ)(z) = p^{-1/2} (χ(p) φ(pz) + ∑_{j < p} φ((z + j)/p))`, the LMFDB's normalisation of
+`maassHeckeOperator` (for which the `p`-th coefficient of a normalised eigenform is its eigenvalue)
+with the factor `χ(p)` of the nebentypus. For the trivial character it is `maassHeckeOperator` at
+the primes `p ∤ N` (`maassHeckeOperatorChar_one`) and, at the primes `p ∣ N`, where `χ(p) = 0`, the
+operator `U_p φ(z) = p^{-1/2} ∑_{j < p} φ((z + j)/p)` (`maassHeckeOperatorChar_one_of_dvd`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpOperatorEigenvalue`). -/
 noncomputable def maassHeckeOperatorChar (φ : ℂ → ℂ) (z : ℂ) : ℂ :=
   ((√p)⁻¹ : ℝ) * (χ p * φ (p * z) + ∑ j ∈ Finset.range p, φ ((z + j) / p))
@@ -594,9 +589,9 @@ lemma maassHeckeOperatorChar_one (hp : p.Coprime N) :
     MulChar.one_apply <| (ZMod.isUnit_iff_coprime p N).mpr hp, one_mul]
 
 variable (F) in
-/-- A **Maass newform** (LMFDB `mf.maass.mwf.dimension`, `mf.maass.mwf.coefficients`) of weight
-`0` on `Γ₀(N)` with character `χ` and eigenvalue `λ`: a nonzero function `F` on `ℍ` in the new
-space `maassNewSpace N χ λ` that is an eigenfunction of every Hecke operator `T_p`, `p ∤ N`, of
+/-- A **Maass newform** (LMFDB `mf.maass.mwf.dimension`, `mf.maass.mwf.coefficients`) of weight `0`
+on `Γ₀(N)` with character `χ` and eigenvalue `λ`: a nonzero function `F` on `ℍ` in the new space
+`maassNewSpace N χ λ` that is an eigenfunction of every Hecke operator `T_p`, `p ∤ N`, of
 `maassHeckeOperatorChar`. -/
 def IsMaassNewform : Prop :=
   F ∈ maassNewSpace N χ eigenvalue ∧ F ≠ 0 ∧ ∀ p : ℕ, p.Prime → ¬p ∣ N →

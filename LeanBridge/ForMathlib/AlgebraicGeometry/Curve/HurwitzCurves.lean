@@ -13,8 +13,8 @@ import TauCeti.GroupTheory.TriangleGroup.CosetTriple
 # Curves attaining Hurwitz's bound
 
 By Hurwitz's theorem, a curve of genus `g ≥ 2` over `ℂ` has at most `84 (g - 1)` automorphisms
-(`TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`, for its function field).
-This file proves that the bound is attained for infinitely many genera `g`, among them `3` and `7`.
+(`TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`, for its function field). This
+file proves that the bound is attained for infinitely many genera `g`, among them `3` and `7`.
 
 Let `N ≠ Δ(2, 3, 7)` be a normal subgroup of finite index `n` of the triangle group
 `Δ(2, 3, 7) = ⟨x, y, z | x², y³, z⁷, zyx⟩`. The action of `Δ(2, 3, 7)` on the cosets of `N` is a

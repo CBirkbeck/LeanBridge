@@ -28,8 +28,8 @@ in `[1, q - 1]`, so the generators can be given as such integers.
   value of `χ` at a unit is `e(r)` for a rational number `r`.
 * `DirichletCharacter.apply_eq_zero_or_exists_rat_apply_eq_exp` (LMFDB
   `character.dirichlet.values`): every value of `χ` is `0` or `e(r)` for a rational number `r`.
-* `ZMod.val_mem_Icc_of_isUnit` (LMFDB `character.dirichlet.values_on_gens`): for `q > 1`, the
-  least nonnegative representative of a unit modulo `q` lies in `[1, q - 1]`.
+* `ZMod.val_mem_Icc_of_isUnit` (LMFDB `character.dirichlet.values_on_gens`): for `q > 1`, the least
+  nonnegative representative of a unit modulo `q` lies in `[1, q - 1]`.
 -/
 
 open Complex
@@ -43,8 +43,8 @@ namespace DirichletCharacter
 variable (χ ψ : DirichletCharacter ℂ q)
 
 variable [NeZero q] in
-/-- **A Dirichlet character of modulus `q` is determined by its list of values
-`χ(1), …, χ(q)`**, as every residue class modulo `q` has a representative in `[1, q]`. -/
+/-- **A Dirichlet character of modulus `q` is determined by its list of values `χ(1), …, χ(q)`**, as
+every residue class modulo `q` has a representative in `[1, q]`. -/
 lemma eq_iff_forall_mem_Icc : χ = ψ ↔ ∀ n ∈ Finset.Icc 1 q, χ n = ψ n := by
   refine ⟨fun h _ _ ↦ h ▸ rfl, fun h ↦ MulChar.ext' fun a ↦ ?_⟩
   rcases eq_or_ne a.val 0 with ha | ha
@@ -58,8 +58,8 @@ lemma apply_modulus (hq : q ≠ 1) : χ q = 0 := by
   have : Nontrivial (ZMod q) := ZMod.nontrivial_iff.mpr hq
   rw [ZMod.natCast_self, χ.map_zero]
 
-/-- **A Dirichlet character is determined by its values on generators of `(ℤ/qℤ)ˣ`**: if the
-units `g i` generate `(ℤ/qℤ)ˣ`, then two characters that agree at every `g i` are equal. -/
+/-- **A Dirichlet character is determined by its values on generators of `(ℤ/qℤ)ˣ`**: if the units
+`g i` generate `(ℤ/qℤ)ˣ`, then two characters that agree at every `g i` are equal. -/
 lemma eq_iff_forall_apply_eq_of_closure_eq_top {ι : Type*} {g : ι → (ZMod q)ˣ}
     (hg : Subgroup.closure (Set.range g) = ⊤) : χ = ψ ↔ ∀ i, χ (g i) = ψ (g i) := by
   refine ⟨fun h _ ↦ h ▸ rfl, fun h ↦ MulChar.ext fun u ↦ ?_⟩
@@ -93,8 +93,8 @@ end DirichletCharacter
 
 namespace ZMod
 
-/-- **For `q > 1`, the least nonnegative representative of a unit modulo `q` lies in
-`[1, q - 1]`**, so every element of `(ℤ/qℤ)ˣ` is the class of an integer in `[1, q - 1]`. -/
+/-- **For `q > 1`, the least nonnegative representative of a unit modulo `q` lies in `[1, q - 1]`**,
+so every element of `(ℤ/qℤ)ˣ` is the class of an integer in `[1, q - 1]`. -/
 lemma val_mem_Icc_of_isUnit (hq : 1 < q) {a : ZMod q} (ha : IsUnit a) :
     a.val ∈ Finset.Icc 1 (q - 1) := by
   have : NeZero q := ⟨by omega⟩

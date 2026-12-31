@@ -13,10 +13,10 @@ that `ρ` is trivial on `Gal(ℚ̄/ℚ(ζ_n))`, the kernel of the mod-`n` cyclot
 `χ_n : Gal(ℚ̄/ℚ) → (ℤ/nℤ)ˣ`, `σ(ζ) = ζ ^ χ_n(σ)` for the `n`-th roots of unity `ζ`; equivalently,
 the Artin field of `ρ` lies in `ℚ(ζ_n)`. Since `χ_n` is surjective, it induces the canonical
 isomorphism `Gal(ℚ(ζ_n)/ℚ) ≅ (ℤ/nℤ)ˣ`, and `σ ↦ det ρ(σ)` factors through it: this gives a
-homomorphism `(ℤ/nℤ)ˣ → ℂˣ`, which extended by `0` is the Dirichlet character `χ_ρ` modulo `n`.
-The construction is a bijection between the one-dimensional representations trivial on `ker χ_n`,
-up to isomorphism, and the Dirichlet characters modulo `n`, and it is compatible with replacing `n`
-by a multiple.
+homomorphism `(ℤ/nℤ)ˣ → ℂˣ`, which extended by `0` is the Dirichlet character `χ_ρ` modulo `n`. The
+construction is a bijection between the one-dimensional representations trivial on `ker χ_n`, up to
+isomorphism, and the Dirichlet characters modulo `n`, and it is compatible with replacing `n` by a
+multiple.
 
 By the Kronecker–Weber theorem (`TauCeti.ClassFieldTheory.kroneckerWeber`), every one-dimensional
 Artin representation is trivial on `ker χ_n` for some `n`, so that `χ_ρ` is defined for all of them;
@@ -28,10 +28,10 @@ which `χ_ρ` is primitive: by class field theory, the Artin conductor of `ρ` i
 
 * `Rat.cyclotomicCharacterMod`: the mod-`n` cyclotomic character of `ℚ`.
 * `Representation.detCharacter`: the character `σ ↦ det ρ(σ)`.
-* `Representation.dirichletCharacter` (LMFDB `artin.dimensionone`): the Dirichlet character
-  modulo `n` of a one-dimensional Artin representation trivial on `ker χ_n`.
-* `DirichletCharacter.artinRepresentation`: the one-dimensional Artin representation of a
-  Dirichlet character.
+* `Representation.dirichletCharacter` (LMFDB `artin.dimensionone`): the Dirichlet character modulo
+  `n` of a one-dimensional Artin representation trivial on `ker χ_n`.
+* `DirichletCharacter.artinRepresentation`: the one-dimensional Artin representation of a Dirichlet
+  character.
 
 ## Main results
 
@@ -41,8 +41,8 @@ which `χ_ρ` is primitive: by class field theory, the Artin conductor of `ρ` i
 * `Representation.dirichletCharacter_eq_iff`: `χ_ρ` is the only Dirichlet character with this
   property.
 * `DirichletCharacter.isArtin_artinRepresentation` and
-  `DirichletCharacter.dirichletCharacter_artinRepresentation`: every Dirichlet character modulo
-  `n` is `χ_ρ` for a one-dimensional Artin representation `ρ`.
+  `DirichletCharacter.dirichletCharacter_artinRepresentation`: every Dirichlet character modulo `n`
+  is `χ_ρ` for a one-dimensional Artin representation `ρ`.
 * `Representation.dirichletCharacter_changeLevel`: changing `n` to a multiple `m` changes the level
   of `χ_ρ` to `m`.
 * `Representation.factorsThrough_dirichletCharacter_iff`: `χ_ρ` factors through level `d ∣ n`

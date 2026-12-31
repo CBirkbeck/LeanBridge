@@ -4,18 +4,18 @@ import TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
 /-!
 # The functional equation of the L-function of a Hecke eigenform
 
-Hecke, building on Mordell, introduced operators acting on spaces of modular forms, and a
-normalised simultaneous eigenform of these operators has multiplicative Fourier coefficients, so
-that its Dirichlet series has an Euler product and a functional equation (LMFDB
+Hecke, building on Mordell, introduced operators acting on spaces of modular forms, and a normalised
+simultaneous eigenform of these operators has multiplicative Fourier coefficients, so that its
+Dirichlet series has an Euler product and a functional equation (LMFDB
 `lfunction.history.hecke_operators`). The eigenforms are Tau Ceti's full Hecke eigenforms
 `HeckeRing.GL2.Eigenform N k`: nonzero cusp forms of weight `k` on `Γ₁(N)` with a nebentypus that
 are eigenforms of every Hecke operator `T_n`. For such an `f`, normalised by `a₁ = 1`, Tau Ceti
-proves that the coefficients are multiplicative (`HeckeRing.GL2.Eigenform.qExpansion_coeff_mul`)
-and that the Dirichlet series `L(s, f) = ∑ aₙ n⁻ˢ` is the product of its Euler factors
+proves that the coefficients are multiplicative (`HeckeRing.GL2.Eigenform.qExpansion_coeff_mul`) and
+that the Dirichlet series `L(s, f) = ∑ aₙ n⁻ˢ` is the product of its Euler factors
 (`HeckeRing.GL2.Eigenform.LSeries_eulerProduct_hasProd`).
 
-This file gives the functional equation of the Dirichlet series. It needs no eigenform: let `f` be
-a cusp form of weight `k > 0` on `Γ₁(N)`. On `Re s > k/2 + 1` the Dirichlet series is completed by
+This file gives the functional equation of the Dirichlet series. It needs no eigenform: let `f` be a
+cusp form of weight `k > 0` on `Γ₁(N)`. On `Re s > k/2 + 1` the Dirichlet series is completed by
 `Λ_M(s, f) = M^{s/2} (2π)^{-s} Γ(s) L(s, f)`, Tau Ceti's level-`M` completed L-function, which is
 entire (`CuspForm.differentiable_frickeCompletedL`). Hecke's equation is
 `Λ_N(k - s, f) = i^k Λ_N(s, 𝒲_N f)` (`CuspForm.frickeCompletedL_functional_equation_gamma1`), where
@@ -36,8 +36,8 @@ multiple of the newform with the conjugate coefficients, and the equation become
 
 ## References
 
-* E. Hecke, *Über Modulfunktionen und die Dirichletschen Reihen mit Eulerscher
-  Produktentwicklung. I, II*, Math. Ann. 114 (1937), 1–28 and 316–351.
+* E. Hecke, *Über Modulfunktionen und die Dirichletschen Reihen mit Eulerscher Produktentwicklung.
+  I, II*, Math. Ann. 114 (1937), 1–28 and 316–351.
 -/
 
 open Complex CongruenceSubgroup Matrix SpecialLinearGroup
@@ -90,8 +90,8 @@ lemma normalizedFrickeOperatorCusp_eq_self : TauCeti.normalizedFrickeOperatorCus
 
 variable (s) in
 /-- **The functional equation of a cusp form of level `1`** (LMFDB
-`lfunction.history.hecke_operators`), Hecke's case: `Λ(k - s, f) = i^k Λ(s, f)` for a cusp form
-`f` of level `1` and any weight `k`, in particular for a Hecke eigenform, where, for `k > 0`,
+`lfunction.history.hecke_operators`), Hecke's case: `Λ(k - s, f) = i^k Λ(s, f)` for a cusp form `f`
+of level `1` and any weight `k`, in particular for a Hecke eigenform, where, for `k > 0`,
 `Λ(s, f) = (2π)^{-s} Γ(s) ∑ aₙ n⁻ˢ` on `Re s > k/2 + 1`
 (`CuspForm.frickeCompletedL_eq_mul_LSeries`). -/
 lemma frickeCompletedL_sub_eq_of_level_one :

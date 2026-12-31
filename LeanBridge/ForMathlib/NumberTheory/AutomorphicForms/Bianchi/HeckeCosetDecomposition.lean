@@ -13,9 +13,8 @@ exactly once (`doubleCoset_heckeDiagonal_eq_iUnion`): these cosets are those of 
 Hecke set `HilbertModularGroup.heckeSet 𝔑 𝔭 1 1` (`HilbertModularForm.isHeckeCosetDecomposition`),
 which contains the double coset, and each of them lies in the double coset, as
 `(1, β; 0, ϖ) = diag(1, ϖ) (1, β; 0, 1)` and, writing `1 = ϖu + n` with `n ∈ 𝔑`,
-`(ϖ, 0; 0, 1) = (ϖu, -1; n, 1) diag(1, ϖ) (ϖ, 1; -n, u)`. Hence
-`T_𝔭 F = ∑_r F ∣_k r` over these representatives, acting through their `SL(2, ℂ)`-representatives
-(`coe_bianchiHeckeTPrime_eq_sum`).
+`(ϖ, 0; 0, 1) = (ϖu, -1; n, 1) diag(1, ϖ) (ϖ, 1; -n, u)`. Hence `T_𝔭 F = ∑_r F ∣_k r` over these
+representatives, acting through their `SL(2, ℂ)`-representatives (`coe_bianchiHeckeTPrime_eq_sum`).
 
 ## Main results
 
@@ -75,9 +74,9 @@ private lemma heckeLower_mem_doubleCoset (hϖ : algebraMap (𝓞 K) K p = ϖ) {u
 variable [NumberField K]
 
 /-- **The coset decomposition of `Γ₀(𝔑) diag(1, ϖ) Γ₀(𝔑)`** (LMFDB `mf.bianchi.hecke_algebra`): for
-a totally complex `K` and `ϖ = p ∈ 𝒪_K` generating a prime `𝔭 = (p)` with `𝔭 ⊔ 𝔑 = 𝒪_K`, the
-double coset `Γ₀(𝔑) diag(1, ϖ) Γ₀(𝔑)` in `GL₂(K)` is the union of the right cosets `Γ₀(𝔑) r` of
-the representatives `r = (ϖ, 0; 0, 1)` and `r = (1, β; 0, ϖ)`, `β ∈ 𝒪_K / 𝔭`
+a totally complex `K` and `ϖ = p ∈ 𝒪_K` generating a prime `𝔭 = (p)` with `𝔭 ⊔ 𝔑 = 𝒪_K`, the double
+coset `Γ₀(𝔑) diag(1, ϖ) Γ₀(𝔑)` in `GL₂(K)` is the union of the right cosets `Γ₀(𝔑) r` of the
+representatives `r = (ϖ, 0; 0, 1)` and `r = (1, β; 0, ϖ)`, `β ∈ 𝒪_K / 𝔭`
 (`HilbertModularForm.heckeCosetRep`). -/
 lemma doubleCoset_heckeDiagonal_eq_iUnion (h𝔭 : (Ideal.span {p}).IsPrime)
     (h𝔭𝔑 : Ideal.span {p} ⊔ 𝔑 = ⊤) (hϖ : algebraMap (𝓞 K) K p = ϖ) :

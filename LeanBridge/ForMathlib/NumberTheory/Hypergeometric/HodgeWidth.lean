@@ -15,8 +15,8 @@ given as lists `(h^{0,w}, …, h^{w,0})` like those of hypergeometric motives (L
 `(w, p ↦ h^{p,w-p})` of pure Hodge structures, such as the Hodge realisation of a motive. The two
 agree on the Hodge vector of an effective Hodge type.
 
-The knowl's example is the Hodge vector `(0, 2, 3, 1, 3, 2, 0)`, of width `4`. Having seven
-entries, it is a Hodge vector of weight `6`, not of the weight `7` that the knowl states.
+The knowl's example is the Hodge vector `(0, 2, 3, 1, 3, 2, 0)`, of width `4`. Having seven entries,
+it is a Hodge vector of weight `6`, not of the weight `7` that the knowl states.
 
 ## Main definitions
 
@@ -47,9 +47,8 @@ variable {v : List ℕ} {a b : ℕ}
 
 variable (v) in
 /-- The **width** (LMFDB `mot.width`) of a Hodge vector `(h^{0,w}, …, h^{w,0})`, given as a list:
-the number of steps from its first nonzero entry, of index `v.findIdx (· ≠ 0)`, to its last
-nonzero entry, of index `v.length - 1 - v.reverse.findIdx (· ≠ 0)`. It is `0` when all entries
-vanish. -/
+the number of steps from its first nonzero entry, of index `v.findIdx (· ≠ 0)`, to its last nonzero
+entry, of index `v.length - 1 - v.reverse.findIdx (· ≠ 0)`. It is `0` when all entries vanish. -/
 def hodgeVectorWidth : ℕ :=
   v.length - 1 - v.reverse.findIdx (· ≠ 0) - v.findIdx (· ≠ 0)
 
@@ -121,16 +120,16 @@ namespace TauCeti.Hodge.HodgeType
 
 variable (t : HodgeType) {a b : ℤ}
 
-/-- The **Hodge vector** `(h^{0,w}, …, h^{w,0})` (LMFDB `mot.hodgevector`) of a Hodge type of
-weight `w`: its Hodge numbers `h^{p,w-p}` for `0 ≤ p ≤ w`, empty if `w < 0`. They are all the
-nonzero Hodge numbers when the type is effective. -/
+/-- The **Hodge vector** `(h^{0,w}, …, h^{w,0})` (LMFDB `mot.hodgevector`) of a Hodge type of weight
+`w`: its Hodge numbers `h^{p,w-p}` for `0 ≤ p ≤ w`, empty if `w < 0`. They are all the nonzero Hodge
+numbers when the type is effective. -/
 def hodgeVector : List ℕ :=
   (List.range (t.weight + 1).toNat).map fun p : ℕ ↦ t.h p
 
-/-- The **width** (LMFDB `mot.width`) of a Hodge type: the number of steps `p_max - p_min` from
-the first nonzero Hodge number `h^{p_min,w-p_min}` to the last one `h^{p_max,w-p_max}`, and `0`
-when all Hodge numbers vanish. For the Hodge type of a pure Hodge structure, such as the Hodge
-realisation of a motive, this is the width of the motive. -/
+/-- The **width** (LMFDB `mot.width`) of a Hodge type: the number of steps `p_max - p_min` from the
+first nonzero Hodge number `h^{p_min,w-p_min}` to the last one `h^{p_max,w-p_max}`, and `0` when all
+Hodge numbers vanish. For the Hodge type of a pure Hodge structure, such as the Hodge realisation of
+a motive, this is the width of the motive. -/
 noncomputable def width : ℕ :=
   (sSup {p | t.h p ≠ 0} - sInf {p | t.h p ≠ 0}).toNat
 

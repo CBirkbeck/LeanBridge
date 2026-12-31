@@ -6,8 +6,8 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.SingularPri
 An order `R` in an étale `ℚ`-algebra `K` is a `ℤ`-conductor sum if `R = ℤ + 𝔣_R`, and an overorder
 `R` of the Frobenius order `ℤ[F, V]` of an isogeny class of abelian varieties over a finite field is
 a `ℤ[F, V]`-conductor sum if `R = ℤ[F, V] + 𝔣_R`, where `𝔣_R = (R : 𝒪_K) = {x ∈ K | x 𝒪_K ⊆ R}` is
-the conductor of `R` in the maximal order `𝒪_K` of `K`. Equivalently, the image of `ℤ`,
-respectively of `ℤ[F, V]`, in the quotient ring `R / 𝔣_R` is everything.
+the conductor of `R` in the maximal order `𝒪_K` of `K`. Equivalently, the image of `ℤ`, respectively
+of `ℤ[F, V]`, in the quotient ring `R / 𝔣_R` is everything.
 
 ## Main definitions
 
@@ -17,8 +17,8 @@ respectively of `ℤ[F, V]`, in the quotient ring `R / 𝔣_R` is everything.
 
 ## Main results
 
-* `Subalgebra.isConductorSum_iff_surjective`: for `R₀ ⊆ R`, `R = R₀ + 𝔣_R` if and only if `R₀`
-  maps onto `R / 𝔣_R`.
+* `Subalgebra.isConductorSum_iff_surjective`: for `R₀ ⊆ R`, `R = R₀ + 𝔣_R` if and only if `R₀` maps
+  onto `R / 𝔣_R`.
 * `Subalgebra.isIntConductorSum_iff_surjective`: `R = ℤ + 𝔣_R` if and only if `ℤ` maps onto
   `R / 𝔣_R`.
 * `Subalgebra.isConductorSum_of_integralClosure_le`: the maximal order is a conductor sum.
@@ -32,19 +32,19 @@ variable {K : Type*} [CommRing K] (R R₀ : Subalgebra ℤ K)
 
 /-- An order `R` in an étale `ℚ`-algebra `K` is an **`R₀`-conductor sum**, for a subring `R₀` of
 `K`, if `R = R₀ + 𝔣_R` as additive subgroups of `K`, where `𝔣_R = (R : 𝒪_K) = {x ∈ K | x 𝒪_K ⊆ R}`
-is the conductor of `R` in the maximal order `𝒪_K` of `K`, the integral closure of `ℤ` in `K`
-(LMFDB `av.fq.conductor`). The conductor lies in `R`, so this needs `R₀ ⊆ R`, and then it says that
-`R₀` maps onto `R / 𝔣_R` (`Subalgebra.isConductorSum_iff_surjective`). The definition makes sense
-for any two subrings of a commutative ring. -/
+is the conductor of `R` in the maximal order `𝒪_K` of `K`, the integral closure of `ℤ` in `K` (LMFDB
+`av.fq.conductor`). The conductor lies in `R`, so this needs `R₀ ⊆ R`, and then it says that `R₀`
+maps onto `R / 𝔣_R` (`Subalgebra.isConductorSum_iff_surjective`). The definition makes sense for any
+two subrings of a commutative ring. -/
 def IsConductorSum : Prop :=
   toSubmodule R = toSubmodule R₀ ⊔ toSubmodule R / toSubmodule (integralClosure ℤ K)
 
 /-- An order `R` in an étale `ℚ`-algebra `K` is a **`ℤ`-conductor sum** (LMFDB
 `av.fq.is_zconductor_sum`) if `R = ℤ + 𝔣_R` as additive subgroups of `K`, where
 `𝔣_R = (R : 𝒪_K) = {x ∈ K | x 𝒪_K ⊆ R}` is the conductor of `R` in the maximal order `𝒪_K` of `K`,
-the integral closure of `ℤ` in `K`, and `ℤ` is the image of `ℤ` in `K`. Equivalently, `R / 𝔣_R` is
-a quotient of `ℤ` (`Subalgebra.isIntConductorSum_iff_surjective`). The definition makes sense for
-any subring of a commutative ring. -/
+the integral closure of `ℤ` in `K`, and `ℤ` is the image of `ℤ` in `K`. Equivalently, `R / 𝔣_R` is a
+quotient of `ℤ` (`Subalgebra.isIntConductorSum_iff_surjective`). The definition makes sense for any
+subring of a commutative ring. -/
 def IsIntConductorSum : Prop :=
   R.IsConductorSum ⊥
 

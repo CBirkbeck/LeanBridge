@@ -63,16 +63,16 @@ over `𝔽_ℓ`, indexed by `l ⊕ l`, the matrices of the mod-`ℓ` Galois repr
 image a subgroup of a group isomorphic to `GSp(2g, 𝔽_ℓ)` (not formalised), and this says that the
 image is that whole group. For the Jacobian of a generic genus `2` curve over `ℚ`
 (`HasIntGeometricEndomorphismRing`), with `l = Fin 2`, this is the LMFDB's maximality; for a
-non-generic curve the LMFDB's maximal image is a proper subgroup of `GSp(4, 𝔽_ℓ)`, not specified
-by the knowl, so that this condition is not the LMFDB's maximality. -/
+non-generic curve the LMFDB's maximal image is a proper subgroup of `GSp(4, 𝔽_ℓ)`, not specified by
+the knowl, so that this condition is not the LMFDB's maximality. -/
 def HasMaximalTorsionImage : Prop :=
   ∃ b : Module.Basis (l ⊕ l) (ZMod ℓ) (A.TorsionCoeff K ℓ),
     (A.torsionRepMatrix ℓ b).range = Matrix.generalSymplecticGroup l (ZMod ℓ)
 
 /-- The **nonmaximal primes** (LMFDB `g2c.galois_rep.non_maximal_primes`) of an abelian variety `A`
 over `K`: the primes `ℓ` at which the mod-`ℓ` Galois image of `A` is not maximal
-(`HasMaximalTorsionImage`), with `l = Fin 2` for the Jacobian of a genus `2` curve. The LMFDB
-gives them only for generic curves over `ℚ`, whose Jacobian has geometric endomorphism ring `ℤ`
+(`HasMaximalTorsionImage`), with `l = Fin 2` for the Jacobian of a genus `2` curve. The LMFDB gives
+them only for generic curves over `ℚ`, whose Jacobian has geometric endomorphism ring `ℤ`
 (`HasIntGeometricEndomorphismRing`), for which they are the primes at which the mod-`ℓ` Galois
 representation is not surjective onto `GSp(4, 𝔽_ℓ)`; that there are finitely many of them is not
 formalised. -/

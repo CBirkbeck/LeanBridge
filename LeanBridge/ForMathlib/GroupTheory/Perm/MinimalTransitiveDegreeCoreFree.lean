@@ -4,10 +4,10 @@ import LeanBridge.ForMathlib.FieldTheory.Galois.ResolventField
 # The minimal transitive degree as a least index
 
 The minimal transitive degree of a finite group `G` (LMFDB `group.transitive_degree`,
-`Group.minTransitiveDegree`) is the least degree of a faithful transitive permutation
-representation of `G`. Equivalently, it is the least positive `n` such that the symmetric group
-`S_n` has a transitive subgroup isomorphic to `G`; and it is the least index of a subgroup of `G`
-with trivial normal core (LMFDB `group.core`), by LeanBridge's
+`Group.minTransitiveDegree`) is the least degree of a faithful transitive permutation representation
+of `G`. Equivalently, it is the least positive `n` such that the symmetric group `S_n` has a
+transitive subgroup isomorphic to `G`; and it is the least index of a subgroup of `G` with trivial
+normal core (LMFDB `group.core`), by LeanBridge's
 `Subgroup.IsResolventSubgroup.index_eq_minTransitiveDegree` for the trivial normal subgroup, the
 minimal transitive degree being invariant under isomorphism.
 
@@ -63,8 +63,8 @@ lemma isLeast_pretransitive_minTransitiveDegree : IsLeast {n | 0 < n ∧
     fun _ ⟨hn, _, hf, ht⟩ ↦ minTransitiveDegree_le hn hf ht⟩
 
 /-- **The minimal transitive degree of `G` is the least index of a subgroup of `G` with trivial
-normal core** (LMFDB `group.transitive_degree`, `group.core`): the index of a resolvent subgroup
-for the trivial normal subgroup, `Subgroup.IsResolventSubgroup.index_eq_minTransitiveDegree`. -/
+normal core** (LMFDB `group.transitive_degree`, `group.core`): the index of a resolvent subgroup for
+the trivial normal subgroup, `Subgroup.IsResolventSubgroup.index_eq_minTransitiveDegree`. -/
 lemma isLeast_index_minTransitiveDegree :
     IsLeast {n | ∃ H : Subgroup G, H.normalCore = ⊥ ∧ H.index = n} (minTransitiveDegree G) := by
   rcases Subgroup.exists_isResolventSubgroup (⊥ : Subgroup G) with ⟨H, hH⟩

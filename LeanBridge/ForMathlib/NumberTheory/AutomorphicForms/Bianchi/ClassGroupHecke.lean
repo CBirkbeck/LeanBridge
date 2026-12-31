@@ -10,25 +10,25 @@ totally complex field is its class group). Adelically, a Bianchi modular form of
 level `𝔑` is a function on `GL₂(K) \ GL₂(𝔸_K) / K₀(𝔑)`, whose `h` components are the functions
 `F_c : ℋ₃ → ℂ^{k+1}` invariant under the groups `Γ₀(𝔑)_{𝔟_c}` of the matrices of `GL₂(K)`
 stabilising the lattices `𝒪_K ⊕ 𝔟_c` and `𝒪_K ⊕ 𝔑𝔟_c` (`HilbertModularGroup.gammaZero`), the
-component of the trivial class with `𝔟 = 𝒪_K` being the level `Γ₀(𝔑)` of LMFDB `mf.bianchi.level`.
-A tuple `(F_c)` of Bianchi modular forms (real analytic, invariant, harmonic, of polynomial growth
-at the cusps) is the analogue for any class number of the space `M_k(Γ₀(𝔑))` of the LMFDB, which
-only considers fields of class number `1`.
+component of the trivial class with `𝔟 = 𝒪_K` being the level `Γ₀(𝔑)` of LMFDB `mf.bianchi.level`. A
+tuple `(F_c)` of Bianchi modular forms (real analytic, invariant, harmonic, of polynomial growth at
+the cusps) is the analogue for any class number of the space `M_k(Γ₀(𝔑))` of the LMFDB, which only
+considers fields of class number `1`.
 
 For every nonzero ideal `𝔞` of `𝒪_K`, the **Hecke operator** `T_𝔞` (LMFDB `mf.bianchi.hecke_algebra`
 for class number `1`) is `(T_𝔞 F)_c = ∑_α F_{c'} ∣_k α`, `c' = c [𝔞]⁻¹`, where `α` runs over the
 finitely many right cosets `Γ₀(𝔑)_{𝔟_{c'}} α` of the matrices `α ∈ GL₂(K)` mapping `𝒪_K ⊕ 𝔟_c` into
 `𝒪_K ⊕ 𝔟_{c'}` and `𝒪_K ⊕ 𝔑𝔟_c` into `𝒪_K ⊕ 𝔑𝔟_{c'}`, with `(det α) 𝔟_c = 𝔞 𝔟_{c'}`
 (`HilbertModularGroup.heckeSet`, Shimura's `T(𝔞)`; for a prime `𝔭 ∤ 𝔑` this is `T_𝔭`), acting
-through `PSL(2, ℂ)`. It permutes the components, and is defined at every prime, principal or not.
-As in `bianchiHeckeTPrimeArith`, the arithmetic normalisation, in which the eigenvalues `a_𝔭` of
-the LMFDB are algebraic integers, is `N(𝔞)^{(k - 2) / 4} T_𝔞`.
+through `PSL(2, ℂ)`. It permutes the components, and is defined at every prime, principal or not. As
+in `bianchiHeckeTPrimeArith`, the arithmetic normalisation, in which the eigenvalues `a_𝔭` of the
+LMFDB are algebraic integers, is `N(𝔞)^{(k - 2) / 4} T_𝔞`.
 
 A **Hecke eigenform** is a nonzero form which is an eigenvector of every `T_𝔭`, `𝔭 ∤ 𝔑` prime, with
 eigenvalues `a_𝔭`; its **Hecke field** is the field they generate, and its **dimension** the degree
 of the Hecke field (LMFDB `mf.bianchi.newform` for class number `1`). It is **normalised** if the
-component of the trivial class, with `𝔟 = 𝒪_K`, has the Fourier–Bessel coefficient `c(1) = 1`.
-That the operators preserve cusp forms, commute, and that the eigenvalues `a_𝔭` are the Fourier
+component of the trivial class, with `𝔟 = 𝒪_K`, has the Fourier–Bessel coefficient `c(1) = 1`. That
+the operators preserve cusp forms, commute, and that the eigenvalues `a_𝔭` are the Fourier
 coefficients of a normalised eigenform are theorems, not proved here (proved for class number `1`:
 `commute_bianchiHeckeTPrimeCusp`, `BianchiNewformOfWeight.eigenvalue_eq_idealCoeff`); newforms,
 which need the oldforms of every component, are only formalised for class number `1`
@@ -75,10 +75,10 @@ variable {K : Type*} [Field K] (σ : K →+* ℂ) (k : ℕ) (Γ : Subgroup (GL (
 variable (F) in
 /-- `F : ℋ₃ → ℂ^{k+1}` is a **Bianchi modular form** of weight `k` for a subgroup `Γ` of `GL₂(K)`,
 `K` being embedded in `ℂ` by `σ`: it is real analytic, invariant under every `SL(2, ℂ)`
-representative of every element of `Γ` (`bianchiSlashInvariants`), harmonic and of polynomial
-growth at the cusps, as in LMFDB `mf.bianchi` (`IsBianchiModularForm`, for subgroups of `GL₂(𝒪_K)`;
-`isBianchiModularFormGL_iff`). The groups `Γ₀(𝔑)_𝔟` of the components of Bianchi modular forms
-over fields of class number `> 1` are not contained in `GL₂(𝒪_K)`. -/
+representative of every element of `Γ` (`bianchiSlashInvariants`), harmonic and of polynomial growth
+at the cusps, as in LMFDB `mf.bianchi` (`IsBianchiModularForm`, for subgroups of `GL₂(𝒪_K)`;
+`isBianchiModularFormGL_iff`). The groups `Γ₀(𝔑)_𝔟` of the components of Bianchi modular forms over
+fields of class number `> 1` are not contained in `GL₂(𝒪_K)`. -/
 structure IsBianchiModularFormGL : Prop where
   /-- `F` is real analytic. -/
   analyticAt (z : HyperbolicThreeSpace) : AnalyticAt ℝ (extend F) z.coords
@@ -151,9 +151,9 @@ variable [NumberField K] (𝔟 : NarrowClassGroup K → (FractionalIdeal (𝓞 K
 /-- The space of **Bianchi modular forms** of weight `k` and level `𝔑` over a number field `K` of
 any class number (LMFDB `mf.bianchi` for class number `1`), embedded in `ℂ` by `σ`: the tuples
 `(F_c)`, indexed by the narrow class group of `K` (its class group for `K` totally complex), of
-Bianchi modular forms `F_c : ℋ₃ → ℂ^{k+1}` for the groups `Γ₀(𝔑)_{𝔟_c}` of the matrices of
-`GL₂(K)` stabilising `𝒪_K ⊕ 𝔟_c` and `𝒪_K ⊕ 𝔑𝔟_c`, for representatives `𝔟_c` of the classes. For
-class number `1` and `𝔟 = 𝒪_K` it is `M_k(Γ₀(𝔑))` (`isBianchiModularFormGL_iff`). -/
+Bianchi modular forms `F_c : ℋ₃ → ℂ^{k+1}` for the groups `Γ₀(𝔑)_{𝔟_c}` of the matrices of `GL₂(K)`
+stabilising `𝒪_K ⊕ 𝔟_c` and `𝒪_K ⊕ 𝔑𝔟_c`, for representatives `𝔟_c` of the classes. For class number
+`1` and `𝔟 = 𝒪_K` it is `M_k(Γ₀(𝔑))` (`isBianchiModularFormGL_iff`). -/
 def bianchiClassGroupForms :
     Submodule ℂ (NarrowClassGroup K → HyperbolicThreeSpace → Fin (k + 1) → ℂ) where
   carrier := {F | ∀ c, IsBianchiModularFormGL σ k
@@ -166,10 +166,10 @@ variable (𝔫 𝔡 𝔠) [NeZero 𝔑] [NeZero 𝔫] [NeZero 𝔡]
 
 /-- The **Hecke operator `T_𝔫`** (LMFDB `mf.bianchi.hecke_algebra`) from the component of `𝔠` to the
 component of `𝔡`, on the functions invariant under `Γ₀(𝔑)_𝔠` in weight `k`: `φ ↦ ∑_α φ ∣_k g_α`,
-where `α` runs over representatives of the finitely many right cosets `Γ₀(𝔑)_𝔠 α` of the matrices
-of `HilbertModularGroup.heckeSet 𝔑 𝔫 𝔡 𝔠` (`HilbertModularGroup.finite_heckeCosets`) and `g_α` is
-the chosen `SL(2, ℂ)`-representative of `α`. The sum does not depend on the representatives, as
-`φ` is invariant, and is invariant under `Γ₀(𝔑)_𝔡`, which permutes the cosets. -/
+where `α` runs over representatives of the finitely many right cosets `Γ₀(𝔑)_𝔠 α` of the matrices of
+`HilbertModularGroup.heckeSet 𝔑 𝔫 𝔡 𝔠` (`HilbertModularGroup.finite_heckeCosets`) and `g_α` is the
+chosen `SL(2, ℂ)`-representative of `α`. The sum does not depend on the representatives, as `φ` is
+invariant, and is invariant under `Γ₀(𝔑)_𝔡`, which permutes the cosets. -/
 noncomputable def bianchiHeckeIdealOperator :
     bianchiSlashInvariants σ k (gammaZero 𝔠 (glPlus 𝔠) 𝔑) →ₗ[ℂ]
       bianchiSlashInvariants σ k (gammaZero 𝔡 (glPlus 𝔡) 𝔑) where
@@ -235,8 +235,8 @@ lemma IsBianchiModularFormGL.heckeIdeal
 
 variable (σ k 𝔑) (𝔞 : (Ideal (𝓞 K))⁰)
 
-/-- The component `Φ_c` of a Bianchi modular form `Φ = (Φ_c)` over a field of any class number, as
-a function invariant under `Γ₀(𝔑)_{𝔟_c}`. -/
+/-- The component `Φ_c` of a Bianchi modular form `Φ = (Φ_c)` over a field of any class number, as a
+function invariant under `Γ₀(𝔑)_{𝔟_c}`. -/
 noncomputable def bianchiClassGroupFormsComponent (c : NarrowClassGroup K) :
     bianchiClassGroupForms σ k 𝔑 𝔟 →ₗ[ℂ] bianchiSlashInvariants σ k
       (gammaZero (𝔟 c : FractionalIdeal (𝓞 K)⁰ K) (glPlus (𝔟 c : FractionalIdeal (𝓞 K)⁰ K)) 𝔑) :=
@@ -302,8 +302,8 @@ lemma eq_eigenvalue {a : ℂ} (h : bianchiHeckeIdealArith σ k 𝔑 𝔟 𝔭.1 
   smul_left_injective ℂ hΦ.1 <| h.symm.trans (hΦ.eigenvalue_spec 𝔭)
 
 /-- The **Hecke field** (LMFDB `mf.bianchi.newform` for class number `1`) of a Hecke eigenform: the
-subfield of `ℂ` generated by its eigenvalues `a_𝔭` at the primes `𝔭 ∤ 𝔑`, principal or not. That
-it is a totally real number field for a newform is a theorem, not proved here. -/
+subfield of `ℂ` generated by its eigenvalues `a_𝔭` at the primes `𝔭 ∤ 𝔑`, principal or not. That it
+is a totally real number field for a newform is a theorem, not proved here. -/
 noncomputable def heckeField : IntermediateField ℚ ℂ :=
   IntermediateField.adjoin ℚ (Set.range hΦ.eigenvalue)
 

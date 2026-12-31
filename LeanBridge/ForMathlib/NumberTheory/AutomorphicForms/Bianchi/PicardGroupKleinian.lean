@@ -4,9 +4,9 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.MaassPicard
 /-!
 # The Picard group is a discrete, cofinite, non-cocompact subgroup of `PSL(2, ℂ)`
 
-The Picard group `Γ = PSL(2, ℤ[i])` (LMFDB `mf.maass.picard`) is a subgroup of `PSL(2, ℂ)`
-through the inclusion `ℤ[i] ⊆ ℂ` (`picardToPSL_injective`), acting on hyperbolic 3-space `ℋ₃` in
-the same way (`picardToPSL_smul`), and its image `picardSubgroup` is
+The Picard group `Γ = PSL(2, ℤ[i])` (LMFDB `mf.maass.picard`) is a subgroup of `PSL(2, ℂ)` through
+the inclusion `ℤ[i] ⊆ ℂ` (`picardToPSL_injective`), acting on hyperbolic 3-space `ℋ₃` in the same
+way (`picardToPSL_smul`), and its image `picardSubgroup` is
 
 * **discrete**: there are finitely many Gaussian integers of bounded absolute value, and the
   representatives in `SL(2, ℂ)` of an element of `Γ` are `±` a matrix of `SL(2, ℤ[i])`;
@@ -14,10 +14,10 @@ the same way (`picardToPSL_smul`), and its image `picardSubgroup` is
   reduction theory every point of `ℋ₃` is moved by `SL(2, ℤ[i])` into the set
   `{(x, y) : |x| ≤ 1, y ≥ 1/2}` of finite volume: a point `w = (x, y)` of maximal height in its
   orbit (there are finitely many lower rows `(c, d)` with `|cx + d|² + |c|²y² ≤ 1`) is translated by
-  a Gaussian integer into `|Re x|, |Im x| ≤ 1/2`, and then `|x|² + y² ≥ 1`, or else
-  `(0, -1; 1, 0)` would raise its height `y` to `y / (|x|² + y²)`;
-* **not cocompact**: the quotient `Γ \ ℋ₃` is not compact, and so neither is `PSL(2, ℂ) / Γ`, as
-  an element `(a, b; c, d)` of `SL(2, ℤ[i])` sends a point of height `y` to a height
+  a Gaussian integer into `|Re x|, |Im x| ≤ 1/2`, and then `|x|² + y² ≥ 1`, or else `(0, -1; 1, 0)`
+  would raise its height `y` to `y / (|x|² + y²)`;
+* **not cocompact**: the quotient `Γ \ ℋ₃` is not compact, and so neither is `PSL(2, ℂ) / Γ`, as an
+  element `(a, b; c, d)` of `SL(2, ℤ[i])` sends a point of height `y` to a height
   `y / (|cx + d|² + |c|²y²)`, which is `y` if `c = 0` (then `d` is a unit) and at most `1 / y`
   otherwise (then `|c| ≥ 1`).
 
@@ -29,23 +29,21 @@ depend on the choice: this makes the condition `f ∈ L²(Γ \ ℋ₃)` of `IsPi
 
 * `HyperbolicThreeSpace.picardToPSL` (LMFDB `mf.maass.picard`): the homomorphism
   `PSL(2, ℤ[i]) → PSL(2, ℂ)`.
-* `HyperbolicThreeSpace.picardSubgroup` (LMFDB `mf.maass.picard`): the Picard group as a subgroup
-  of `PSL(2, ℂ)`.
+* `HyperbolicThreeSpace.picardSubgroup` (LMFDB `mf.maass.picard`): the Picard group as a subgroup of
+  `PSL(2, ℂ)`.
 
 ## Main results
 
 * `HyperbolicThreeSpace.picardToPSL_injective` (LMFDB `mf.maass.picard`): the Picard group is a
   subgroup of `PSL(2, ℂ)`.
 * `HyperbolicThreeSpace.picardToPSL_smul`: it acts on `ℋ₃` through `PSL(2, ℂ)`.
-* `HyperbolicThreeSpace.discreteTopology_picardSubgroup` (LMFDB `mf.maass.picard`): it is
-  discrete.
-* `HyperbolicThreeSpace.exists_isFundamentalDomain_picardSubgroup` (LMFDB `mf.maass.picard`): it
-  has a measurable fundamental domain.
+* `HyperbolicThreeSpace.discreteTopology_picardSubgroup` (LMFDB `mf.maass.picard`): it is discrete.
+* `HyperbolicThreeSpace.exists_isFundamentalDomain_picardSubgroup` (LMFDB `mf.maass.picard`): it has
+  a measurable fundamental domain.
 * `HyperbolicThreeSpace.exists_norm_le_one_and_le_height`: reduction theory for the Picard group.
 * `HyperbolicThreeSpace.hyperbolicVolume_lt_top_picardSubgroup` (LMFDB `mf.maass.picard`): its
   fundamental domains have finite volume.
-* `HyperbolicThreeSpace.covolume_picardSubgroup_lt_top` (LMFDB `mf.maass.picard`): it is
-  cofinite.
+* `HyperbolicThreeSpace.covolume_picardSubgroup_lt_top` (LMFDB `mf.maass.picard`): it is cofinite.
 * `HyperbolicThreeSpace.not_compactSpace_quotient_picardSubgroup` (LMFDB `mf.maass.picard`): the
   quotient `Γ \ ℋ₃` is not compact.
 * `HyperbolicThreeSpace.not_compactSpace_quotientGroup_picardSubgroup` (LMFDB `mf.maass.picard`):
@@ -104,13 +102,13 @@ namespace HyperbolicThreeSpace
 
 variable (C : ℝ) (γ : PicardGroup) (z : HyperbolicThreeSpace) {s : Set HyperbolicThreeSpace}
 
-/-- The homomorphism `PSL(2, ℤ[i]) → PSL(2, ℂ)` (LMFDB `mf.maass.picard`) induced by
-`ℤ[i] ⊆ ℂ`, through which the Picard group acts on `ℋ₃` (`picardToPSL_smul`). -/
+/-- The homomorphism `PSL(2, ℤ[i]) → PSL(2, ℂ)` (LMFDB `mf.maass.picard`) induced by `ℤ[i] ⊆ ℂ`,
+through which the Picard group acts on `ℋ₃` (`picardToPSL_smul`). -/
 noncomputable def picardToPSL : PicardGroup →* PSL(2, ℂ) :=
   SpecialLinear.projectiveMap 2 GaussianInt.toComplex
 
-/-- The **Picard group** `PSL(2, ℤ[i])` as a subgroup of `PSL(2, ℂ)` (LMFDB `mf.maass.picard`):
-the image of `picardToPSL`, which is injective (`picardToPSL_injective`). -/
+/-- The **Picard group** `PSL(2, ℤ[i])` as a subgroup of `PSL(2, ℂ)` (LMFDB `mf.maass.picard`): the
+image of `picardToPSL`, which is injective (`picardToPSL_injective`). -/
 noncomputable abbrev picardSubgroup : Subgroup PSL(2, ℂ) :=
   picardToPSL.range
 
@@ -119,8 +117,8 @@ noncomputable abbrev picardSubgroup : Subgroup PSL(2, ℂ) :=
 lemma picardToPSL_injective : Function.Injective picardToPSL :=
   projectiveMap_injective GaussianInt.toComplex_injective
 
-/-- **The Picard group acts on `ℋ₃` through `PSL(2, ℂ)`**: `γ z` is the image of `z` under the
-image of `γ` in `PSL(2, ℂ)`. -/
+/-- **The Picard group acts on `ℋ₃` through `PSL(2, ℂ)`**: `γ z` is the image of `z` under the image
+of `γ` in `PSL(2, ℂ)`. -/
 lemma picardToPSL_smul : picardToPSL γ • z = γ • z :=
   QuotientGroup.induction_on γ fun _ ↦ rfl
 
@@ -259,8 +257,7 @@ lemma exists_mem_picardSubgroup_smul_mem : ∃ δ ∈ picardSubgroup, δ • z �
   rcases exists_norm_le_one_and_le_height z with ⟨a, ha₁, ha₂⟩
   exact ⟨picardToPSL (QuotientGroup.mk a), ⟨_, rfl⟩, mem_closedBall_zero_iff.mpr ha₁, ha₂⟩
 
-/-- **The fundamental domains of the Picard group have finite volume** (LMFDB
-`mf.maass.picard`). -/
+/-- **The fundamental domains of the Picard group have finite volume** (LMFDB `mf.maass.picard`). -/
 lemma hyperbolicVolume_lt_top_picardSubgroup
     (hs : IsFundamentalDomain picardSubgroup s hyperbolicVolume) : hyperbolicVolume s < ⊤ :=
   hyperbolicVolume_lt_top_of_forall_exists_smul_mem (hyperbolicVolume_siegelSet_lt_top
@@ -350,8 +347,8 @@ lemma isFundamentalDomain_picardGroup_iff : IsFundamentalDomain PicardGroup s hy
     dsimp only [Function.onFun] at h'
     rwa [rangeRestrict_picardToPSL_smul_set, rangeRestrict_picardToPSL_smul_set] at h'
 
-/-- **The Picard group has a measurable fundamental domain** in `ℋ₃` (LMFDB `mf.maass.picard`),
-so that the condition `f ∈ L²(Γ \ ℋ₃)` of `IsPicardMaassForm` is not vacuous. -/
+/-- **The Picard group has a measurable fundamental domain** in `ℋ₃` (LMFDB `mf.maass.picard`), so
+that the condition `f ∈ L²(Γ \ ℋ₃)` of `IsPicardMaassForm` is not vacuous. -/
 lemma exists_isFundamentalDomain_picardGroup : ∃ s : Set HyperbolicThreeSpace, MeasurableSet s ∧
     IsFundamentalDomain PicardGroup s hyperbolicVolume := by
   rcases exists_isFundamentalDomain_picardSubgroup with ⟨s, hs, hF⟩

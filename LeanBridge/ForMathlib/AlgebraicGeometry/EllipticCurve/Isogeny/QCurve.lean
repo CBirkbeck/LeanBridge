@@ -44,8 +44,8 @@ lemma isQCurve_baseChange [CharZero K] (E : WeierstrassCurve ℚ) : (E.baseChang
   fun σ ↦ by
     rw [baseChange, map_map, map_map, Subsingleton.elim (σ.comp _) ((algebraMap K _).comp _)]
 
-/-- **An elliptic curve with rational `j`-invariant is a `ℚ`-curve**: its Galois conjugates have
-the same `j`-invariant, so they are isomorphic to it over the algebraically closed field `K̄`. -/
+/-- **An elliptic curve with rational `j`-invariant is a `ℚ`-curve**: its Galois conjugates have the
+same `j`-invariant, so they are isomorphic to it over the algebraically closed field `K̄`. -/
 lemma isQCurve_of_j_eq_ratCast [W.IsElliptic] {q : ℚ} (hj : W.j = q) : W.IsQCurve :=
   fun σ ↦ by
     rcases exists_variableChange_of_j_eq (W.map (algebraMap K (AlgebraicClosure K))) (W.map σ)

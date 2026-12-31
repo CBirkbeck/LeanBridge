@@ -18,9 +18,9 @@ generated abelian group: `K` is reduced and finite-dimensional, hence the produc
 rings of integers, which are finitely generated.
 
 An order `R` of `K` is a subring whose additive group is free of rank `dim_ℚ K`, that is, finitely
-generated and spanning `K` over `ℚ`: a full lattice (`Submodule.IsFullLattice`). It is integral
-over `ℤ`, so it lies in `𝒪_K`, which is then a full lattice too, and the index `[𝒪_K : R]` of `R`
-in `𝒪_K` is a finite positive integer (LMFDB `av.fq.index_of_order`), by Tau Ceti's comparison of
+generated and spanning `K` over `ℚ`: a full lattice (`Submodule.IsFullLattice`). It is integral over
+`ℤ`, so it lies in `𝒪_K`, which is then a full lattice too, and the index `[𝒪_K : R]` of `R` in
+`𝒪_K` is a finite positive integer (LMFDB `av.fq.index_of_order`), by Tau Ceti's comparison of
 nested lattices.
 
 For a subring `R` of a commutative `ℚ`-algebra `K` whose additive group is a full lattice, `K` is
@@ -33,10 +33,10 @@ with another one, such as `Fin n → ℚ` or an `AdjoinRoot`, they apply by name
 
 * The instances `Module.Finite ℤ R`, `IsFractionRing R K` and `IsNoetherianRing R`, for a subring
   `R` of a commutative `ℚ`-algebra `K` whose additive group is a full lattice.
-* The instance `Module.Finite ℤ (integralClosure ℤ K)`: the maximal order of an étale `ℚ`-algebra
-  is a finitely generated abelian group.
-* `Subalgebra.isLattice_integralClosure`: the maximal order of an étale `ℚ`-algebra with an order
-  is a full lattice.
+* The instance `Module.Finite ℤ (integralClosure ℤ K)`: the maximal order of an étale `ℚ`-algebra is
+  a finitely generated abelian group.
+* `Subalgebra.isLattice_integralClosure`: the maximal order of an étale `ℚ`-algebra with an order is
+  a full lattice.
 * `Subalgebra.maximalOrderIndex_pos` (LMFDB `av.fq.index_of_order`): the index `[𝒪_K : R]` of an
   order `R` of an étale `ℚ`-algebra `K` is a finite positive integer.
 -/

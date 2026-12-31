@@ -15,8 +15,8 @@ identity component `G⁰ = Subgroup.connectedComponentOfOne G`, by Mathlib's
 ## Main definitions
 
 * `connectedComponentsEquivQuotient`: the bijection between the connected components of a
-  topological group `G` and the cosets of its identity component, sending the connected component
-  of `g` to the coset `g G⁰`.
+  topological group `G` and the cosets of its identity component, sending the connected component of
+  `g` to the coset `g G⁰`.
 
 ## Main results
 

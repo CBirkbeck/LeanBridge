@@ -128,8 +128,8 @@ structure IsUniformizer (ϖ : L) : Prop where
   dvd (x : L) : x ∈ O → x⁻¹ ∉ O → ϖ⁻¹ * x ∈ O
 
 /-- A family `r` is a **system of representatives of the residue field** of `O`, with uniformizer
-`ϖ`: its members lie in `O`, and every element of `O` is congruent modulo `ϖ` to exactly one
-member. -/
+`ϖ`: its members lie in `O`, and every element of `O` is congruent modulo `ϖ` to exactly one member.
+-/
 structure IsResidueSystem (ϖ : L) {ι : Type*} (r : ι → L) : Prop where
   /-- The representatives lie in `O`. -/
   mem (i : ι) : r i ∈ O

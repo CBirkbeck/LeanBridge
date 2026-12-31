@@ -5,9 +5,9 @@ import LeanBridge.ForMathlib.FieldTheory.FunctionField.Hyperelliptic.Weierstrass
 # Curves over `ℚ` with any possible number of rational Weierstrass points
 
 The function field of a Weierstrass equation `y² + h(x)y = f(x)` of genus `g ≥ 2` with nonzero
-discriminant, over a field of characteristic other than two, has as many rational Weierstrass
-points as `4f + h²` has roots, plus one when `4f + h²` has odd degree. A hyperelliptic curve of
-genus `g` over `ℚ` has at most `2g + 2` rational Weierstrass points, and never exactly `2g + 1`
+discriminant, over a field of characteristic other than two, has as many rational Weierstrass points
+as `4f + h²` has roots, plus one when `4f + h²` has odd degree. A hyperelliptic curve of genus `g`
+over `ℚ` has at most `2g + 2` rational Weierstrass points, and never exactly `2g + 1`
 (`LeanBridge.numRationalWeierstrassPoints_le` and
 `LeanBridge.numRationalWeierstrassPoints_ne_two_mul_genus_add_one`). Every other number occurs
 (LMFDB `g2c.num_rat_wpts`): for `n ≤ 2g + 2` with `n ≠ 2g + 1`, the curve
@@ -24,12 +24,12 @@ Weierstrass points, the points `(i, 0)` for `0 ≤ i < n`, since `2` has no rati
 
 ## Main results
 
-* `HyperellipticEquation.numRationalWeierstrassPoints_functionField` (LMFDB `g2c.num_rat_wpts`):
-  the number of rational Weierstrass points of a Weierstrass equation is the number of roots of
+* `HyperellipticEquation.numRationalWeierstrassPoints_functionField` (LMFDB `g2c.num_rat_wpts`): the
+  number of rational Weierstrass points of a Weierstrass equation is the number of roots of
   `4f + h²`, plus one when its degree is odd.
-* `LeanBridge.numRationalWeierstrassPoints_weierstrassCountEquation` (LMFDB `g2c.num_rat_wpts`):
-  for `g ≥ 2`, `n ≤ 2g + 2` and `n ≠ 2g + 1`, the function field of this equation, of genus `g`,
-  has exactly `n` rational Weierstrass points.
+* `LeanBridge.numRationalWeierstrassPoints_weierstrassCountEquation` (LMFDB `g2c.num_rat_wpts`): for
+  `g ≥ 2`, `n ≤ 2g + 2` and `n ≠ 2g + 1`, the function field of this equation, of genus `g`, has
+  exactly `n` rational Weierstrass points.
 
 ## References
 
@@ -47,8 +47,8 @@ namespace HyperellipticEquation
 /-- **The number of rational Weierstrass points of a Weierstrass equation** (LMFDB
 `g2c.num_rat_wpts`): the function field of a Weierstrass equation `y² + h(x)y = f(x)` of genus
 `g ≥ 2` with nonzero discriminant, away from characteristic two, has as many rational Weierstrass
-points as `4f + h²` has roots in `K`, plus one, the point at infinity, when `4f + h²` has odd
-degree `2g + 1`. -/
+points as `4f + h²` has roots in `K`, plus one, the point at infinity, when `4f + h²` has odd degree
+`2g + 1`. -/
 lemma numRationalWeierstrassPoints_functionField (hE : E.discriminant ≠ 0) (hg : 2 ≤ g) :
     haveI : Fact (Irreducible E.equationPolynomial) := ⟨irreducible_equationPolynomial hE⟩
     numRationalWeierstrassPoints K E.FunctionField = E.simplifiedPolynomial.roots.toFinset.card +

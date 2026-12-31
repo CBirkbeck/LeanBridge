@@ -27,8 +27,8 @@ Dedekind's different theorem,
 * `LeanBridge.PadicRadical.discriminantExponent_eq`: its discriminant exponent is `e − 1` when
   `p ∤ e`.
 * `LeanBridge.PadicRadical.discriminantExponent_three_two` and
-  `LeanBridge.PadicRadical.discriminantExponent_five_three`: `ℚ₃(√3)` has discriminant exponent
-  `1`, and `ℚ₅(∛5)` has discriminant exponent `2`.
+  `LeanBridge.PadicRadical.discriminantExponent_five_three`: `ℚ₃(√3)` has discriminant exponent `1`,
+  and `ℚ₅(∛5)` has discriminant exponent `2`.
 -/
 
 open Polynomial ValuativeRel TauCeti
@@ -49,8 +49,8 @@ lemma inertiaDegree_eq_one : inertiaDegree ℚ_[p] (PadicRadical p e) = 1 :=
 
 variable {p e}
 
-/-- **`ℚ_p(p^{1/e})` is tamely ramified** over `ℚ_p` when `p ∤ e`: its ramification index `e` is
-a unit in the residue field `𝔽_p`. -/
+/-- **`ℚ_p(p^{1/e})` is tamely ramified** over `ℚ_p` when `p ∤ e`: its ramification index `e` is a
+unit in the residue field `𝔽_p`. -/
 lemma isTamelyRamified (h : ¬p ∣ e) : IsTamelyRamified ℚ_[p] (PadicRadical p e) := by
   rw [isTamelyRamified_iff_natCast_ne_zero, ramificationIndex_eq,
     ← map_natCast (IsLocalRing.residue 𝒪[ℚ_[p]]), IsLocalRing.residue_ne_zero_iff_isUnit,

@@ -20,11 +20,10 @@ exceptional subgroup, that it has one of these types
 ## Main definitions
 
 * `Matrix.GeneralLinearGroup.IsExceptionalSubgroup` (LMFDB `gl2.exceptional`).
-* `Matrix.GeneralLinearGroup.projectiveImage`: the image of a subgroup of `GL₂(𝔽_p)` in
-  `PGL₂(𝔽_p)`.
-* `Matrix.GeneralLinearGroup.ExceptionalType` and
-  `Matrix.GeneralLinearGroup.HasExceptionalType` (LMFDB `gl2.exceptional`): the three possible
-  projective images `A₄`, `S₄`, `A₅`, and the property of having one of them.
+* `Matrix.GeneralLinearGroup.projectiveImage`: the image of a subgroup of `GL₂(𝔽_p)` in `PGL₂(𝔽_p)`.
+* `Matrix.GeneralLinearGroup.ExceptionalType` and `Matrix.GeneralLinearGroup.HasExceptionalType`
+  (LMFDB `gl2.exceptional`): the three possible projective images `A₄`, `S₄`, `A₅`, and the property
+  of having one of them.
 -/
 
 open Matrix

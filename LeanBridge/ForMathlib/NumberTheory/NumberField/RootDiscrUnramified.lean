@@ -52,9 +52,9 @@ lemma abs_discr_eq_pow_of_ramificationIdx_eq_one
     ← IsFractionRing.finrank_eq (𝓞 K) K (𝓞 L) L] at htower
   rw [← abs_pow, Int.abs_eq_natAbs, Int.abs_eq_natAbs, htower]
 
-/-- **The root discriminant does not change in an unramified extension**
-(LMFDB `nf.root_discriminant`): `rd(K) = rd(L)` when every maximal ideal of `𝓞 L` has ramification
-index `1` over `𝓞 K`. -/
+/-- **The root discriminant does not change in an unramified extension** (LMFDB
+`nf.root_discriminant`): `rd(K) = rd(L)` when every maximal ideal of `𝓞 L` has ramification index
+`1` over `𝓞 K`. -/
 lemma rootDiscr_eq_of_ramificationIdx_eq_one
     (h : ∀ P : Ideal (𝓞 L), P.IsMaximal → P.ramificationIdx (𝓞 K) = 1) :
     rootDiscr K = rootDiscr L := by

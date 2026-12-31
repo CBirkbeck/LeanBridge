@@ -5,10 +5,10 @@ import TauCeti.RepresentationTheory.Augmentation.Basic
 # The modules of Mazur and Ullom as modules over the group ring
 
 Mazur and Ullom describe the four basic types I–IV of the units of a real biquadratic field by four
-`ℤ[V₄]`-modules: `A₁ ⊕ A₂ ⊕ A₃`, `Aₖ ⊕ Bₖ`, the augmentation ideal `J` of `ℤ[V₄]`, and
-`ℤ[V₄]/(ν)` for the trace `ν = Σ_{g ∈ V₄} g`. Here `Aₖ` is `ℤ` with `σₖ` acting by `1` and the two
-other nontrivial elements by `-1`, and `Bₖ` is free with a basis `b, c` such that `σₖ b = -b`,
-`σᵢ b = c` and `σⱼ b = -c`, for `{i, j, k} = {1, 2, 3}`. This file identifies the modules
+`ℤ[V₄]`-modules: `A₁ ⊕ A₂ ⊕ A₃`, `Aₖ ⊕ Bₖ`, the augmentation ideal `J` of `ℤ[V₄]`, and `ℤ[V₄]/(ν)`
+for the trace `ν = Σ_{g ∈ V₄} g`. Here `Aₖ` is `ℤ` with `σₖ` acting by `1` and the two other
+nontrivial elements by `-1`, and `Bₖ` is free with a basis `b, c` such that `σₖ b = -b`, `σᵢ b = c`
+and `σⱼ b = -c`, for `{i, j, k} = {1, 2, 3}`. This file identifies the modules
 `NumberField.Units.MazurUllomBasicType.rep` of `Units/MazurUllomModule.lean`, sublattices of `ℤ³` on
 which `V₄ = ℤˣ × ℤˣ` acts by signs, with these. The module of type I is `A₀ ⊕ A₁ ⊕ A₂` by
 definition, and:
@@ -78,8 +78,8 @@ lemma coe_typeIIBasis (i : Fin 3) :
   rw [typeIIBasis, Basis.coe_ofEquivFun]
   fin_cases i <;> funext k <;> fin_cases k <;> rfl
 
-/-- **The module of type II contains `B₂`**: on `b = (1, 1, 0)` and `c = (1, -1, 0)`,
-`σ₀ b = c`, `σ₁ b = -c` and `σ₂ b = -b`, the relations defining Mazur and Ullom's `B₂`. -/
+/-- **The module of type II contains `B₂`**: on `b = (1, 1, 0)` and `c = (1, -1, 0)`, `σ₀ b = c`,
+`σ₁ b = -c` and `σ₂ b = -b`, the relations defining Mazur and Ullom's `B₂`. -/
 lemma rep_typeIIBasis_zero (i : Fin 3) :
     II.rep (kleinSigma i) (typeIIBasis 0) = ![typeIIBasis 1, -typeIIBasis 1, -typeIIBasis 0] i := by
   refine Subtype.ext <| funext fun k ↦ ?_
@@ -172,9 +172,9 @@ lemma surjective_charVec :
     charVec_single, charVec_single, map_one, kleinChar_kleinSigma, kleinChar_kleinSigma]
   fin_cases k <;> simp <;> omega
 
-/-- **The module of type IV is `ℤ[V₄]/(ν)`** (Mazur and Ullom's `A`): `x ↦ (Σ_g x_g χⱼ g)ⱼ`
-induces an isomorphism of `ℤ[V₄]`-modules from `ℤ[V₄]/(ν)` onto the module of type IV, the class
-of `1` going to `(1, 1, 1)`. The ideal `(ν)` is the line `ℤ ν`, Tau Ceti's invariant line. -/
+/-- **The module of type IV is `ℤ[V₄]/(ν)`** (Mazur and Ullom's `A`): `x ↦ (Σ_g x_g χⱼ g)ⱼ` induces
+an isomorphism of `ℤ[V₄]`-modules from `ℤ[V₄]/(ν)` onto the module of type IV, the class of `1`
+going to `(1, 1, 1)`. The ideal `(ν)` is the line `ℤ ν`, Tau Ceti's invariant line. -/
 noncomputable def traceQuotientEquiv :
     (invariantLine ℤ (ℤˣ × ℤˣ) (ℤˣ × ℤˣ)).quotient.Equiv IV.rep :=
   .mk ((Submodule.quotEquivOfEq _ _ <| ker_charVec.symm.trans

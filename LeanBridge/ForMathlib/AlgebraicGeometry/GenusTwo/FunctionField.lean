@@ -6,8 +6,8 @@ import TauCeti.FieldTheory.FunctionField.Hyperelliptic.Genus.Basic
 # The function field of a hyperelliptic Weierstrass equation
 
 A Weierstrass equation `y² + h(x)y = f(x)` over a field `K` defines the function field
-`K(x, y) = K(x)[Y] / (Y² + h(x)Y - f(x))` of a curve. When `2` is invertible and the discriminant
-is nonzero, `f + h²/4` and `4f + h²` are separable, and `w = 2y + h(x)` satisfies the simplified
+`K(x, y) = K(x)[Y] / (Y² + h(x)Y - f(x))` of a curve. When `2` is invertible and the discriminant is
+nonzero, `f + h²/4` and `4f + h²` are separable, and `w = 2y + h(x)` satisfies the simplified
 equation `w² = 4f + h²`, with `4f + h²` squarefree of degree `2g + 1` or `2g + 2`. Hence
 `Y² + h(x)Y - f(x)` is irreducible, and Tau Ceti's computation of the genus of `w² = F(x)` shows
 that the function field has genus `g`, and is hyperelliptic for `g ≥ 2`.
@@ -95,9 +95,9 @@ lemma squarefree_simplifiedPolynomial (hE : E.discriminant ≠ 0) :
 lemma simplifiedPolynomial_ne_zero (hE : E.discriminant ≠ 0) : E.simplifiedPolynomial ≠ 0 :=
   (squarefree_simplifiedPolynomial hE).ne_zero
 
-/-- **The equation polynomial of an equation with nonzero discriminant is irreducible**, so that
-its function field is a field: `4f + h²` is squarefree of positive degree, hence not a square in
-`K(x)`. -/
+/-- **The equation polynomial of an equation with nonzero discriminant is irreducible**, so that its
+function field is a field: `4f + h²` is squarefree of positive degree, hence not a square in `K(x)`.
+-/
 lemma irreducible_equationPolynomial (hE : E.discriminant ≠ 0) :
     Irreducible E.equationPolynomial := by
   refine irreducible_of_degree_le_three_of_not_isRoot ?_ fun r hr ↦ ?_
@@ -134,8 +134,8 @@ lemma adjoin_w_eq_top : (RatFunc K)⟮E.w⟯ = ⊤ :=
     IntermediateField.adjoin_simple_le_iff.mpr y_mem_adjoin_w
 
 /-- **The function field of a Weierstrass equation of genus `g` with nonzero discriminant has genus
-`g`**: it is `K(x, w)` with `w² = 4f + h²`, a squarefree polynomial of degree `2g + 1` or
-`2g + 2`. -/
+`g`**: it is `K(x, w)` with `w² = 4f + h²`, a squarefree polynomial of degree `2g + 1` or `2g + 2`.
+-/
 lemma genus_functionField (hE : E.discriminant ≠ 0) : TauCeti.genus K E.FunctionField = g := by
   rcases natDegree_simplifiedPolynomial_eq hE with h | h <;>
   rw [TauCeti.genus_eq_of_sq_eq two_ne_zero (squarefree_simplifiedPolynomial hE) (by omega)

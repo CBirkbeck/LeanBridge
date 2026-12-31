@@ -10,8 +10,8 @@ A quaternion algebra `B` over `ℚ`, a central simple `ℚ`-algebra of dimension
 (LMFDB `shimcurve.quaternion_algebra`) if `ℝ ⊗ B` is split, that is, isomorphic to `M₂(ℝ)`. The
 polarized orders of `shimcurve.polarized_order` are formalised with
 `QuaternionAlgebra.IsIndefinite B`: `ℝ ⊗ B` is not a division algebra. The two agree
-(`QuaternionAlgebra.isIndefinite_iff_nonempty_algEquiv_matrix`), by the split-or-division
-dichotomy for central simple real algebras of dimension `4`
+(`QuaternionAlgebra.isIndefinite_iff_nonempty_algEquiv_matrix`), by the split-or-division dichotomy
+for central simple real algebras of dimension `4`
 (`QuaternionAlgebra.not_forall_isUnit_iff_nonempty_algEquiv_matrix`): by Wedderburn–Artin such an
 algebra is `Mₙ(D)` for a central division algebra `D` with `n² dim D = 4`, so it is either a
 division algebra (`n = 1`) or `M₂(ℝ)` (`n = 2`, `D = ℝ`). So a polarized order of a quaternion
@@ -20,8 +20,8 @@ algebra over `ℚ` (`PolarizedQuaternionOrder`) has `ℝ ⊗ B ≅ M₂(ℝ)`
 
 ## Main results
 
-* `QuaternionAlgebra.not_forall_isUnit_iff_nonempty_algEquiv_matrix`: a central simple real
-  algebra of dimension `4` is not a division algebra exactly when it is isomorphic to `M₂(ℝ)`.
+* `QuaternionAlgebra.not_forall_isUnit_iff_nonempty_algEquiv_matrix`: a central simple real algebra
+  of dimension `4` is not a division algebra exactly when it is isomorphic to `M₂(ℝ)`.
 * `QuaternionAlgebra.isIndefinite_iff_nonempty_algEquiv_matrix` (LMFDB `shimcurve.polarized_order`,
   `shimcurve.quaternion_algebra`): a quaternion algebra `B` over `ℚ` is indefinite exactly when
   `ℝ ⊗ B ≅ M₂(ℝ)`.
@@ -66,8 +66,8 @@ variable (B : Type*) [Ring B] [Algebra ℚ B] [Algebra.IsCentral ℚ B] [IsSimpl
 
 /-- **A quaternion algebra over `ℚ` is indefinite exactly when `ℝ ⊗ B ≅ M₂(ℝ)`** (LMFDB
 `shimcurve.polarized_order`, `shimcurve.quaternion_algebra`): for a central simple `ℚ`-algebra `B`
-of dimension `4`, `QuaternionAlgebra.IsIndefinite B`, that `ℝ ⊗ B` is not a division algebra, is
-the splitting of `ℝ ⊗ B`. -/
+of dimension `4`, `QuaternionAlgebra.IsIndefinite B`, that `ℝ ⊗ B` is not a division algebra, is the
+splitting of `ℝ ⊗ B`. -/
 lemma isIndefinite_iff_nonempty_algEquiv_matrix (h4 : finrank ℚ B = 4) :
     IsIndefinite B ↔ Nonempty (ℝ ⊗[ℚ] B ≃ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ) :=
   not_forall_isUnit_iff_nonempty_algEquiv_matrix _ <| by rw [finrank_baseChange, h4]

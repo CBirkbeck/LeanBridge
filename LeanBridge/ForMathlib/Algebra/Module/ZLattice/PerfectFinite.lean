@@ -8,8 +8,8 @@ import TauCeti.NumberTheory.DiophantineApproximation.Dirichlet
 There are only finitely many similarity classes of perfect lattices of `ℝⁿ` (LMFDB
 `lattice.perfect`), for every `n`.
 
-Let `L` be a perfect lattice of `ℝⁿ` with minimal norm `m`. Its minimal vectors span `ℝⁿ`, so
-some of them, `b₁, …, bₙ`, form a basis of `ℝⁿ`. Write `K = (n + 1)ⁿ`.
+Let `L` be a perfect lattice of `ℝⁿ` with minimal norm `m`. Its minimal vectors span `ℝⁿ`, so some
+of them, `b₁, …, bₙ`, form a basis of `ℝⁿ`. Write `K = (n + 1)ⁿ`.
 
 * For every `y ∈ L` there is an integer `1 ≤ q ≤ K` such that the coordinates of `q y` in the basis
   `b` are integers. By Dirichlet's simultaneous approximation theorem (Tau Ceti's
@@ -32,12 +32,12 @@ classes as pairs of subsets of that finite set.
 ## Main definitions
 
 * `ZLattice.coordBound`: the bound `K = (n + 1)ⁿ`.
-* `ZLattice.coordBox`: the finite set of the coordinate vectors with entries `a / K!`, `a ∈ ℤ`,
-  of absolute value at most `K`.
-* `ZLattice.similaritySetoid`: similarity, as an equivalence relation on the lattices of `ℝⁿ`
-  with a given property.
-* `ZLattice.perfectSimilaritySetoid`: similarity, as an equivalence relation on the perfect
-  lattices of `ℝⁿ`.
+* `ZLattice.coordBox`: the finite set of the coordinate vectors with entries `a / K!`, `a ∈ ℤ`, of
+  absolute value at most `K`.
+* `ZLattice.similaritySetoid`: similarity, as an equivalence relation on the lattices of `ℝⁿ` with a
+  given property.
+* `ZLattice.perfectSimilaritySetoid`: similarity, as an equivalence relation on the perfect lattices
+  of `ℝⁿ`.
 
 ## Main results
 
@@ -49,15 +49,15 @@ classes as pairs of subsets of that finite set.
   coordinate vectors.
 * `ZLattice.IsPerfect.exists_basis_mem_minimalVectors`: a perfect lattice has a basis of `ℝⁿ`
   consisting of minimal vectors.
-* `ZLattice.finite_quotient_perfectSimilaritySetoid` (LMFDB `lattice.perfect`): Voronoi's
-  finiteness theorem.
+* `ZLattice.finite_quotient_perfectSimilaritySetoid` (LMFDB `lattice.perfect`): Voronoi's finiteness
+  theorem.
 * `ZLattice.exists_finite_forall_isPerfect_exists_isSimilarLattice` (LMFDB `lattice.perfect`):
   finitely many perfect lattices of `ℝⁿ` represent all of them up to similarity.
 
 ## References
 
-* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes
-  quadratiques. Premier mémoire*, J. Reine Angew. Math. 133 (1908), 97–178.
+* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes quadratiques.
+  Premier mémoire*, J. Reine Angew. Math. 133 (1908), 97–178.
 * J. Martinet, *Perfect Lattices in Euclidean Spaces*, Springer, 2003, Theorem 3.5.4.
 -/
 
@@ -177,8 +177,8 @@ variable (ι) in
 /-- The **coordinate box** of dimension `n`: the finite set (`ZLattice.finite_coordBox`) of the
 vectors of `ℝⁿ` whose entries are the numbers `a / K!`, `a ∈ ℤ`, of absolute value at most
 `K = (n + 1)ⁿ` (`ZLattice.coordBound`). In a basis of `ℝⁿ` consisting of minimal vectors of a
-lattice `L`, it contains the coordinate vectors of the minimal vectors of `L` and of the vectors
-of `L` with coordinates in `[0, 1)`. -/
+lattice `L`, it contains the coordinate vectors of the minimal vectors of `L` and of the vectors of
+`L` with coordinates in `[0, 1)`. -/
 def coordBox : Set (ι → ℝ) :=
   {t | ∀ i, |t i| ≤ coordBound ι ∧ ∃ a : ℤ, ((coordBound ι).factorial : ℝ) * t i = a}
 
@@ -315,9 +315,8 @@ lemma IsPerfect.isSimilarLattice_of_coord_eq (h : IsPerfect L)
 
 variable (ι) in
 /-- **Similarity of perfect lattices**: the equivalence relation of similarity (LMFDB
-`lattice.similarity`, `LinearMap.BilinForm.IsSimilarLattice`) on the perfect lattices of `ℝⁿ`
-(LMFDB `lattice.perfect`). Its classes are the similarity classes of perfect lattices of
-dimension `n`. -/
+`lattice.similarity`, `LinearMap.BilinForm.IsSimilarLattice`) on the perfect lattices of `ℝⁿ` (LMFDB
+`lattice.perfect`). Its classes are the similarity classes of perfect lattices of dimension `n`. -/
 def perfectSimilaritySetoid : Setoid {L : Submodule ℤ (EuclideanSpace ℝ ι) // IsPerfect L} :=
   similaritySetoid ι IsPerfect
 

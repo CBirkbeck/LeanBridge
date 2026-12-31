@@ -5,13 +5,13 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 /-!
 # The analytic conductor of an analytic L-function
 
-The analytic conductor of an analytic L-function with gamma factor `L_∞(s)` and conductor `N` is
-the positive real number `exp (2 re (L_∞'(1 / 2) / L_∞(1 / 2))) N`.
+The analytic conductor of an analytic L-function with gamma factor `L_∞(s)` and conductor `N` is the
+positive real number `exp (2 re (L_∞'(1 / 2) / L_∞(1 / 2))) N`.
 
 ## Main definitions
 
-* `AnalyticLFunction.SelbergData.analyticConductor` and `AnalyticLFunction.analyticConductor`
-  (LMFDB `lfunction.analytic_conductor`): the analytic conductor of a functional equation and of an
+* `AnalyticLFunction.SelbergData.analyticConductor` and `AnalyticLFunction.analyticConductor` (LMFDB
+  `lfunction.analytic_conductor`): the analytic conductor of a functional equation and of an
   analytic L-function.
 
 ## Main results

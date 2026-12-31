@@ -6,11 +6,11 @@ import TauCeti.NumberTheory.LocalField.Herbrand.Basic
 
 Let `L / K` be a finite Galois extension of nonarchimedean local fields with Galois group `G` and
 residue characteristic `p`. The LMFDB writes `G^{(s)} = G^{s - 1}` for Serre's upper numbering and
-`G^{(s+)} = ⋃_{ε > 0} G^{(s + ε)}`. The wild Artin slopes are the `s > 1` with
-`G^{(s)} ≠ G^{(s+)}`, each repeated `m` times where `p ^ m = [G^{(s)} : G^{(s+)}]`.
+`G^{(s+)} = ⋃_{ε > 0} G^{(s + ε)}`. The wild Artin slopes are the `s > 1` with `G^{(s)} ≠ G^{(s+)}`,
+each repeated `m` times where `p ^ m = [G^{(s)} : G^{(s+)}]`.
 
-Lower jumps are integers, and the Herbrand function `φ` carries them exactly to the upper jumps
-(Tau Ceti's `upperJump_herbrand_iff`). For an integer `i ≥ 0` we have `G^{φ(i)} = G_i`, and
+Lower jumps are integers, and the Herbrand function `φ` carries them exactly to the upper jumps (Tau
+Ceti's `upperJump_herbrand_iff`). For an integer `i ≥ 0` we have `G^{φ(i)} = G_i`, and
 `G^v = G_{i + 1}` for `φ(i) < v ≤ φ(i + 1)`, so `G^{φ(i)+} = G_{i + 1}`. Hence the wild Artin slopes
 are the `1 + φ(i)` for the positive lower jumps `i`, with multiplicity `log_p [G_i : G_{i + 1}]`,
 which is how we define them.
@@ -80,8 +80,8 @@ noncomputable def swanSlopesOfIsGalois : Multiset ℝ :=
   (wildArtinSlopesOfIsGalois K L).map (· - 1)
 
 /-- The **rams** (LMFDB `lf.rams`) of a finite Galois extension `L / K` of nonarchimedean local
-fields: the positive lower ramification jumps `i`, each repeated `log_p [G_i : G_{i + 1}]` times,
-so that there are `v_p(e(L / K))` of them. The rams of a non-Galois extension (Deligne's lower
+fields: the positive lower ramification jumps `i`, each repeated `log_p [G_i : G_{i + 1}]` times, so
+that there are `v_p(e(L / K))` of them. The rams of a non-Galois extension (Deligne's lower
 numbering) are `IsNonarchimedeanLocalField.visibleRams`, in
 `LeanBridge.ForMathlib.NumberTheory.LocalField.DeligneRamificationBreaks`. -/
 noncomputable def ramsOfIsGalois : Multiset ℕ :=
@@ -93,8 +93,8 @@ variable (E : Type*) [Field E] [Algebra K E] [FiniteDimensional K E] [Algebra.Is
 
 /-- The **wild Artin slopes** (LMFDB `lf.slope_content`, `lf.galois_invariants`) of a finite
 separable extension `E / K` of a nonarchimedean local field: those of its Galois closure
-`Algebra.galoisClosure K E` over `K`, equipped with Tau Ceti's spectral-norm local-field
-structure. -/
+`Algebra.galoisClosure K E` over `K`, equipped with Tau Ceti's spectral-norm local-field structure.
+-/
 noncomputable def wildArtinSlopes : Multiset ℝ :=
   letI : ValuativeRel (Algebra.galoisClosure K E) := finiteIntermediateFieldValuativeRel K _ _
   letI : TopologicalSpace (Algebra.galoisClosure K E) := finiteIntermediateFieldTopology K _ _
@@ -109,9 +109,9 @@ extension `E / K` of a nonarchimedean local field: its wild Artin slopes minus `
 noncomputable def swanSlopes : Multiset ℝ :=
   (wildArtinSlopes K E).map (· - 1)
 
-/-- The **Artin slope content** `[s_1, …, s_k]_t^u` (LMFDB `lf.slope_content`) of a finite
-separable extension `E / K` of a nonarchimedean local field: the wild Artin slopes `s_i` of its
-Galois closure, its tame degree `t` and its unramified degree `u`. -/
+/-- The **Artin slope content** `[s_1, …, s_k]_t^u` (LMFDB `lf.slope_content`) of a finite separable
+extension `E / K` of a nonarchimedean local field: the wild Artin slopes `s_i` of its Galois
+closure, its tame degree `t` and its unramified degree `u`. -/
 noncomputable def artinSlopeContent : Multiset ℝ × ℕ × ℕ :=
   (wildArtinSlopes K E, galoisTameDegree K E, galoisUnramifiedDegree K E)
 

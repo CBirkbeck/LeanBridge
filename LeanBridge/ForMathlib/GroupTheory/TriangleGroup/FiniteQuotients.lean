@@ -21,8 +21,8 @@ many, as Macbeath showed.
 
 ## Main results
 
-* `LeanBridge.TriangleGroup.exists_infinite_range`: a hyperbolic triangle group has a
-  representation in `PSL(2, ℝ)` with infinite image.
+* `LeanBridge.TriangleGroup.exists_infinite_range`: a hyperbolic triangle group has a representation
+  in `PSL(2, ℝ)` with infinite image.
 * `LeanBridge.TriangleGroup.exists_normal_lt_index`: a hyperbolic triangle group has normal
   subgroups of arbitrarily large finite index.
 

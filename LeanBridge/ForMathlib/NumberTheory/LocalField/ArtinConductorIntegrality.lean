@@ -14,8 +14,8 @@ finite-dimensional complex vector space `V`. The exponent of the Artin conductor
 
 `f(ρ) = ∑_{i ≥ 0} (g_i / g_0) (dim V - dim V^{G_i})`.
 
-**Artin's theorem** says that `f(ρ)` is a natural number. We prove it by Serre's argument
-(*Local Fields*, VI §2). The exponent extends to an additive function of functions `θ` on `G`,
+**Artin's theorem** says that `f(ρ)` is a natural number. We prove it by Serre's argument (*Local
+Fields*, VI §2). The exponent extends to an additive function of functions `θ` on `G`,
 `f(θ) = (1 / g_0) ∑_σ (θ(1) - θ(σ)) i(σ)` with `i(σ)` Serre's lower index, whose value at the
 character of `ρ` is `f(ρ)`. By Brauer's induction theorem with linear characters, the character of
 `ρ` is an integral combination of characters `Ind_H^G ψ` induced from linear characters `ψ` of
@@ -27,9 +27,9 @@ is the induction formula
 where `d(K'/K)` is the different exponent of `K'/K` and `f(ψ)` the Artin conductor exponent of `ψ`
 as a character of `Gal(L/K') = H`. It comes from
 `∑_{σ ∈ G_i} Ind_H^G ψ(σ) = [G : H] ∑_{τ ∈ H_i} ψ(τ)`, where `H_i = H ∩ G_i` (the lower filtration
-of `L/K'`) and `G_i` is normal in `G`; from Hilbert's
-formula for the different and the different of a tower, which give `∑_i (g_i - h_i) = h_0 d(K'/K)`
-for `h_i = |H_i|`; and from Serre's formula `f(ψ) h_0 = ∑_{ψ(H_i) ≠ 1} h_i` for the character `ψ`
+of `L/K'`) and `G_i` is normal in `G`; from Hilbert's formula for the different and the different of
+a tower, which give `∑_i (g_i - h_i) = h_0 d(K'/K)` for `h_i = |H_i|`; and from Serre's formula
+`f(ψ) h_0 = ∑_{ψ(H_i) ≠ 1} h_i` for the character `ψ`
 (`LeanBridge.ForMathlib.NumberTheory.LocalField.ArtinConductorCharacter`).
 
 ## Main definitions
@@ -46,13 +46,12 @@ for `h_i = |H_i|`; and from Serre's formula `f(ψ) h_0 = ∑_{ψ(H_i) ≠ 1} h_i
 * `IsNonarchimedeanLocalField.artinConductorFunctional_indClassFun`: the induction formula
   `f(Ind_H^G ψ) = [G : H G_0] (d(L^H/K) + f(ψ))`.
 * `Representation.natCast_floor_localArtinConductorExponent` (LMFDB `artin.conductor`): Artin's
-  theorem, the exponent of the Artin conductor of a local Galois representation is a natural
-  number.
+  theorem, the exponent of the Artin conductor of a local Galois representation is a natural number.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter IV,
-  §1–§3, and Chapter VI, §2.
+* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter IV, §1–§3,
+  and Chapter VI, §2.
 * J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §10.
 -/
 
@@ -100,8 +99,8 @@ namespace Representation
 
 variable (ρ : Representation ℂ (L ≃ₐ[K] L) V)
 
-/-- The **exponent of the Artin conductor** of a representation `ρ` of the Galois group of a
-finite Galois extension `L/K` of nonarchimedean local fields (LMFDB `artin.conductor`):
+/-- The **exponent of the Artin conductor** of a representation `ρ` of the Galois group of a finite
+Galois extension `L/K` of nonarchimedean local fields (LMFDB `artin.conductor`):
 `f(ρ) = ∑_{i ≥ 0} (g_i / g_0) (dim V - dim V^{G_i})`, where `G_i` is the `i`-th lower ramification
 group of `L/K` and `g_i` its order. -/
 noncomputable def localArtinConductorExponent : ℚ :=
@@ -195,8 +194,8 @@ lemma map_subgroupEquivAlgEquiv_lowerRamificationGroup (i : ℤ) :
 variable [IsGalois K L] in
 /-- **The Artin conductor of an induced character** (Serre, *Local Fields*, VI §2): for a subgroup
 `H` of `G = Gal(L/K)` with fixed field `K' = L^H` and a linear character `ψ` of `H = Gal(L/K')`,
-`f(Ind_H^G ψ) = [G : H G_0] (d(K'/K) + f(ψ))`, where `d(K'/K)` is the different exponent of
-`K'/K` and `f(ψ)` the Artin conductor exponent of `ψ`. In particular it is a natural number. -/
+`f(Ind_H^G ψ) = [G : H G_0] (d(K'/K) + f(ψ))`, where `d(K'/K)` is the different exponent of `K'/K`
+and `f(ψ)` the Artin conductor exponent of `ψ`. In particular it is a natural number. -/
 lemma artinConductorFunctional_indClassFun (ψ : H →* ℂˣ) :
     artinConductorFunctional K L (H.indClassFun fun h ↦ (ψ h : ℂ)) =
       ((H ⊔ lowerRamificationGroup K L 0).index * (differentExponent K (fixedField H) +

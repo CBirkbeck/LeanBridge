@@ -69,8 +69,8 @@ private lemma isZeroAtImInfty_slash_thetaSeries_mul_discriminant (γ : SL(2, ℤ
   ring1
 
 /-- **`θ Δ` is a cusp form of half-integral weight**: `θ Δ ∈ S_{25/2}(4, 1)`, for `θ` the theta
-function and `Δ` the discriminant. So the domain of the Shimura correspondence
-(LMFDB `cmf.shimura_correspondence`) is not zero. -/
+function and `Δ` the discriminant. So the domain of the Shimura correspondence (LMFDB
+`cmf.shimura_correspondence`) is not zero. -/
 lemma thetaSeries_mul_discriminant_mem_halfIntegralWeightCuspSpace : thetaSeries * discriminant ∈
     halfIntegralWeightCuspSpace (1 : DirichletCharacter ℂ 4) (2 * ((12 : ℕ) : ℤ) + 1) := by
   refine ⟨⟨mdifferentiable_thetaSeries.mul CuspForm.discriminant.holo', fun γ hγ z ↦ ?_,

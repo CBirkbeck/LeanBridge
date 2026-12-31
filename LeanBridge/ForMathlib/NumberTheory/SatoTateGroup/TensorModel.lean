@@ -7,15 +7,15 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 
 A tensor of `(ℂ^I)^{⊗P}` is a function on the tuples `P → I`, its coordinates. The Kronecker product
 `SatoTateGroup.kroneckerFamily` of a family of matrices `(M_p)_{p ∈ P}` acts on these. It is
-multiplicative, so that `A ↦ A^{⊗P}` (`SatoTateGroup.tensorRep`) and
-`X ↦ ∑_p 1 ⊗ ⋯ ⊗ X ⊗ ⋯ ⊗ 1` (`SatoTateGroup.tensorAction`) are the actions of the general linear
-group and of its Lie algebra on the tensor power.
+multiplicative, so that `A ↦ A^{⊗P}` (`SatoTateGroup.tensorRep`) and `X ↦ ∑_p 1 ⊗ ⋯ ⊗ X ⊗ ⋯ ⊗ 1`
+(`SatoTateGroup.tensorAction`) are the actions of the general linear group and of its Lie algebra on
+the tensor power.
 
 The second part computes the action of the Lie algebra on the tensor attached to a family of
 columns: a tensor product of the wedges of the vectors `e j`, the coordinates of a wedge being
 minors. A matrix preserving the span of the vectors of each column acts by the sum of the traces of
-its blocks. With the columns of a Young diagram, these tensors are the highest weight vectors of
-the tensor powers.
+its blocks. With the columns of a Young diagram, these tensors are the highest weight vectors of the
+tensor powers.
 
 ## Main definitions
 

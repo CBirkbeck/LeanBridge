@@ -10,8 +10,8 @@ import TauCeti.LinearAlgebra.IntegralLattice.Gram
 
 The tensor product (LMFDB `lattice.tensor_decomposition`) of integral lattices `L₁` and `L₂` is the
 lattice `L₁ ⊗_ℤ L₂` with the bilinear form determined by
-`B(v₁ ⊗ w₁, v₂ ⊗ w₂) = B_{L₁}(v₁, v₂) B_{L₂}(w₁, w₂)`. Here `L₁` and `L₂` span rational spaces
-`V₁` and `V₂`, and `L₁ ⊗ L₂` is the `ℤ`-span of the tensors `v ⊗ w` with `v ∈ L₁` and `w ∈ L₂` in
+`B(v₁ ⊗ w₁, v₂ ⊗ w₂) = B_{L₁}(v₁, v₂) B_{L₂}(w₁, w₂)`. Here `L₁` and `L₂` span rational spaces `V₁`
+and `V₂`, and `L₁ ⊗ L₂` is the `ℤ`-span of the tensors `v ⊗ w` with `v ∈ L₁` and `w ∈ L₂` in
 `V₁ ⊗_ℚ V₂`, with Mathlib's tensor product `LinearMap.BilinForm.tmul` of the two rational forms; it
 is a copy of `L₁ ⊗_ℤ L₂`, a `ℤ`-basis being given by the tensors `bᵢ ⊗ cⱼ` of bases `(bᵢ)` of `L₁`
 and `(cⱼ)` of `L₂`. Its rank is the product of the ranks, and
@@ -36,8 +36,8 @@ being defined in the same way in `⨂ᵢ Vᵢ`; as in the knowl, its factors are
 
 * `TauCeti.IntegralLattice.tensorProduct_form_tmul`: the form of `L₁ ⊗ L₂` is
   `B(v₁ ⊗ w₁, v₂ ⊗ w₂) = B_{L₁}(v₁, v₂) B_{L₂}(w₁, w₂)`.
-* `TauCeti.IntegralLattice.tensorProduct_carrier`: `L₁ ⊗ L₂` is spanned by the tensors `v ⊗ w`
-  with `v ∈ L₁` and `w ∈ L₂`.
+* `TauCeti.IntegralLattice.tensorProduct_carrier`: `L₁ ⊗ L₂` is spanned by the tensors `v ⊗ w` with
+  `v ∈ L₁` and `w ∈ L₂`.
 * `TauCeti.IntegralLattice.finrank_tensorProduct`: its rank is the product of the ranks.
 * `TauCeti.IntegralLattice.determinant_tensorProduct`:
   `det(L₁ ⊗ L₂) = det(L₁)^{rank L₂} det(L₂)^{rank L₁}`.
@@ -69,18 +69,18 @@ lemma form_tmul_form_mem_one (p q : Free.ChooseBasisIndex ℤ L × Free.ChooseBa
   exact one_mul (1 : Submodule ℤ ℚ) ▸
     Submodule.mul_mem_mul (M.form_mem_one _ _) (L.form_mem_one _ _)
 
-/-- The **tensor product** `L ⊗ M` (LMFDB `lattice.tensor_decomposition`) of integral lattices
-`L` and `M` in rational spaces `V` and `W`: the lattice of `V ⊗ W` spanned by the tensors `v ⊗ w`
-with `v ∈ L` and `w ∈ M` (`tensorProduct_carrier`), a copy of `L ⊗_ℤ M`, with the tensor product
-of the bilinear forms, `B(v ⊗ w, v' ⊗ w') = B_L(v, v') B_M(w, w')` (`tensorProduct_form_tmul`). It
-is built from the tensor products of chosen bases of `L` and `M`, but does not depend on them. -/
+/-- The **tensor product** `L ⊗ M` (LMFDB `lattice.tensor_decomposition`) of integral lattices `L`
+and `M` in rational spaces `V` and `W`: the lattice of `V ⊗ W` spanned by the tensors `v ⊗ w` with
+`v ∈ L` and `w ∈ M` (`tensorProduct_carrier`), a copy of `L ⊗_ℤ M`, with the tensor product of the
+bilinear forms, `B(v ⊗ w, v' ⊗ w') = B_L(v, v') B_M(w, w')` (`tensorProduct_form_tmul`). It is built
+from the tensor products of chosen bases of `L` and `M`, but does not depend on them. -/
 noncomputable def tensorProduct : IntegralLattice (V ⊗[ℚ] W) :=
   ofBasis (L.rationalBasis.tensorProduct M.rationalBasis) (L.form.tmul M.form)
     (BilinForm.isSymm_iff.mpr <| (BilinForm.isSymm_iff.mp L.isSymm).tmul <|
       BilinForm.isSymm_iff.mp M.isSymm) (L.form_tmul_form_mem_one M)
 
-/-- The basis `(bᵢ ⊗ cⱼ)` of `L ⊗ M` made of the tensor products of the chosen bases `(bᵢ)` of
-`L` and `(cⱼ)` of `M`. -/
+/-- The basis `(bᵢ ⊗ cⱼ)` of `L ⊗ M` made of the tensor products of the chosen bases `(bᵢ)` of `L`
+and `(cⱼ)` of `M`. -/
 noncomputable def tensorProductBasis :
     Basis (Free.ChooseBasisIndex ℤ L × Free.ChooseBasisIndex ℤ M) ℤ (L.tensorProduct M) :=
   ofBasis.basis _ _ _ _
@@ -129,16 +129,16 @@ lemma determinant_tensorProduct : (L.tensorProduct M).determinant =
     ← determinant_eq_gramDet, ← determinant_eq_gramDet, finrank_eq_card_chooseBasisIndex,
     finrank_eq_card_chooseBasisIndex]
 
-/-- An integral lattice `L` is **tensor decomposable** (LMFDB `lattice.tensor_decomposition`) if
-it is isometric to a tensor product `L₁ ⊗ L₂` of integral lattices of rank at least `2`. The ranks
-are bounded below as usual, since `L ≅ L ⊗ ⟨1⟩` for every `L`. The factors are taken in the
-rational spaces `ℚᵐ` and `ℚⁿ`, which is no restriction (`isTensorDecomposable_of_isometry`). -/
+/-- An integral lattice `L` is **tensor decomposable** (LMFDB `lattice.tensor_decomposition`) if it
+is isometric to a tensor product `L₁ ⊗ L₂` of integral lattices of rank at least `2`. The ranks are
+bounded below as usual, since `L ≅ L ⊗ ⟨1⟩` for every `L`. The factors are taken in the rational
+spaces `ℚᵐ` and `ℚⁿ`, which is no restriction (`isTensorDecomposable_of_isometry`). -/
 def IsTensorDecomposable : Prop :=
   ∃ (m n : ℕ) (L₁ : IntegralLattice (Fin m → ℚ)) (L₂ : IntegralLattice (Fin n → ℚ)),
     2 ≤ m ∧ 2 ≤ n ∧ Nonempty (Isometry (L₁.tensorProduct L₂) L)
 
-/-- An integral lattice is **tensor indecomposable** (LMFDB `lattice.tensor_decomposition`) if it
-is not tensor decomposable. -/
+/-- An integral lattice is **tensor indecomposable** (LMFDB `lattice.tensor_decomposition`) if it is
+not tensor decomposable. -/
 def IsTensorIndecomposable : Prop :=
   ¬L.IsTensorDecomposable
 
@@ -168,17 +168,17 @@ lemma piTensorProductForm_mem_one (p q : (i : ι) → Free.ChooseBasisIndex ℤ 
     (Free.chooseBasis ℤ (Λ i) (q i)), ?_⟩
   simp
 
-/-- The **tensor product** `Λ₁ ⊗ ⋯ ⊗ Λ_r` of finitely many integral lattices `Λᵢ` in rational
-spaces `Uᵢ`: the lattice of `⨂ᵢ Uᵢ` spanned by the tensors `⨂ᵢ vᵢ` with `vᵢ ∈ Λᵢ`
+/-- The **tensor product** `Λ₁ ⊗ ⋯ ⊗ Λ_r` of finitely many integral lattices `Λᵢ` in rational spaces
+`Uᵢ`: the lattice of `⨂ᵢ Uᵢ` spanned by the tensors `⨂ᵢ vᵢ` with `vᵢ ∈ Λᵢ`
 (`piTensorProduct_carrier`), with the bilinear form `(⨂ᵢ vᵢ, ⨂ᵢ wᵢ) ↦ ∏ᵢ B_{Λᵢ}(vᵢ, wᵢ)`
-(`piTensorProduct_form_tprod`). It is built from the tensors `⨂ᵢ bᵢ(pᵢ)` of chosen bases `bᵢ` of
-the `Λᵢ`, but does not depend on them. -/
+(`piTensorProduct_form_tprod`). It is built from the tensors `⨂ᵢ bᵢ(pᵢ)` of chosen bases `bᵢ` of the
+`Λᵢ`, but does not depend on them. -/
 noncomputable def piTensorProduct : IntegralLattice (⨂[ℚ] i, U i) :=
   ofBasis (Basis.piTensorProduct fun i ↦ (Λ i).rationalBasis) (piTensorProductForm Λ)
     (isSymm_piTensorProductForm Λ) (piTensorProductForm_mem_one Λ)
 
-/-- The basis `(⨂ᵢ bᵢ(pᵢ))` of `Λ₁ ⊗ ⋯ ⊗ Λ_r` made of the tensor products of the chosen bases
-`bᵢ` of the `Λᵢ`. -/
+/-- The basis `(⨂ᵢ bᵢ(pᵢ))` of `Λ₁ ⊗ ⋯ ⊗ Λ_r` made of the tensor products of the chosen bases `bᵢ`
+of the `Λᵢ`. -/
 noncomputable def piTensorProductBasis :
     Basis ((i : ι) → Free.ChooseBasisIndex ℤ (Λ i)) ℤ (piTensorProduct Λ) :=
   ofBasis.basis _ _ _ _
@@ -213,9 +213,9 @@ lemma finrank_piTensorProduct : finrank ℤ (piTensorProduct Λ) = ∏ i, finran
   rw [finrank_eq_card_basis (piTensorProductBasis Λ), Fintype.card_pi]
   exact Finset.prod_congr rfl fun i _ ↦ (finrank_eq_card_chooseBasisIndex ℤ (Λ i)).symm
 
-/-- A **tensor decomposition** `L = L₁ ⊗ L₂ ⊗ ⋯ ⊗ L_r` (LMFDB `lattice.tensor_decomposition`) of
-an integral lattice `L`: integral lattices `L₁, …, L_r`, in the rational spaces
-`ℚ^{n₁}, …, ℚ^{n_r}`, with an isometry from their tensor product onto `L`. -/
+/-- A **tensor decomposition** `L = L₁ ⊗ L₂ ⊗ ⋯ ⊗ L_r` (LMFDB `lattice.tensor_decomposition`) of an
+integral lattice `L`: integral lattices `L₁, …, L_r`, in the rational spaces `ℚ^{n₁}, …, ℚ^{n_r}`,
+with an isometry from their tensor product onto `L`. -/
 structure TensorDecomposition where
   /-- The number `r` of factors. -/
   length : ℕ
@@ -240,8 +240,7 @@ lemma tensorProduct_form_congr (x y : V ⊗[ℚ] W) : (L'.tensorProduct M').form
     | add y z hy hz => rw [map_add, map_add, map_add, hy, hz]
   | add x x' hx hx' => simp only [map_add, LinearMap.add_apply, hx, hx']
 
-/-- The **tensor product of isometries** `L ≅ L'` and `M ≅ M'`: an isometry
-`L ⊗ M ≅ L' ⊗ M'`. -/
+/-- The **tensor product of isometries** `L ≅ L'` and `M ≅ M'`: an isometry `L ⊗ M ≅ L' ⊗ M'`. -/
 noncomputable def Isometry.tensorProduct : Isometry (L.tensorProduct M) (L'.tensorProduct M') where
   toLinearEquiv := congr e.toLinearEquiv f.toLinearEquiv
   map_app' := tensorProduct_form_congr e f

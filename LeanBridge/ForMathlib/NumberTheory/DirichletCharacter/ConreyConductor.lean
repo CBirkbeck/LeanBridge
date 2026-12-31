@@ -4,10 +4,10 @@ import TauCeti.NumberTheory.DirichletCharacter.Basic
 /-!
 # The conductor of a Dirichlet character from its Conrey label
 
-Let `χ_q(n, ·) = ∏_{p ∣ q} χ_{p ^ e}(n, ·)` be the factorisation of the Conrey character
-`χ_q(n, ·)` into the Conrey characters of the prime powers `p ^ e` exactly dividing `q`
-(`DirichletCharacter.localFactor_conreyCharacter`). This file computes the conductor of
-`χ_q(n, ·)` from its label, as the LMFDB knowl `character.dirichlet.conrey.conductor` does.
+Let `χ_q(n, ·) = ∏_{p ∣ q} χ_{p ^ e}(n, ·)` be the factorisation of the Conrey character `χ_q(n, ·)`
+into the Conrey characters of the prime powers `p ^ e` exactly dividing `q`
+(`DirichletCharacter.localFactor_conreyCharacter`). This file computes the conductor of `χ_q(n, ·)`
+from its label, as the LMFDB knowl `character.dirichlet.conrey.conductor` does.
 
 The conductor of `χ_q(n, ·)` is the product of the conductors of the `χ_{p ^ e}(n, ·)`. For an odd
 prime `p` and `1 ≤ f ≤ e`, the map `x ↦ x ^ p ^ (e - f)` induces an isomorphism from `(ℤ/p ^ f)ˣ`
@@ -24,8 +24,8 @@ its conductor is
 * otherwise `2 ^ (f + 2)`, where `ε n` has order `2 ^ f` modulo `2 ^ e`; in particular `4` when
   `e = 2` and `n ≡ 3 mod 4`.
 
-The knowl's lists of cases are read in order: its second bullet at odd `p`, and its third bullet
-at `p = 2`, would give `p` and `4` for `n ≡ 1`.
+The knowl's lists of cases are read in order: its second bullet at odd `p`, and its third bullet at
+`p = 2`, would give `p` and `4` for `n ≡ 1`.
 
 ## Main definitions
 
@@ -38,8 +38,8 @@ at `p = 2`, would give `p` and `4` for `n ≡ 1`.
 * `DirichletCharacter.unitsPowRangeEquiv_unitsMap`: the isomorphism is induced by
   `x ↦ x ^ p ^ (e - f)`.
 * `DirichletCharacter.conreyCharacter_pow_eq_changeLevel`,
-  `DirichletCharacter.conreyCharacter_unitsPowRangeEquiv`: the compatibility of the isomorphism
-  with the Conrey labelling.
+  `DirichletCharacter.conreyCharacter_unitsPowRangeEquiv`: the compatibility of the isomorphism with
+  the Conrey labelling.
 * `DirichletCharacter.conductor_conreyCharacter_one`: the conductor of `χ_q(1, ·)` is `1`.
 * `DirichletCharacter.conductor_conreyCharacter_prime_pow`: the conductor at an odd prime.
 * `DirichletCharacter.conductor_conreyCharacter_two_pow`,
@@ -110,8 +110,8 @@ lemma coe_unitsMap_unitOfCoprime_conreyGenerator (hp2 : p ≠ 2) (hfe : f ≤ e)
 
 /-- **The compatibility of the powers with the Conrey labelling** (LMFDB
 `character.dirichlet.conrey.conductor`): for an odd prime `p` and `1 ≤ f ≤ e`, the Conrey character
-`χ_{p ^ e}(x ^ p ^ (e - f), ·)` is the lift of `χ_{p ^ f}(x, ·)`, for every unit `x` modulo
-`p ^ e`. -/
+`χ_{p ^ e}(x ^ p ^ (e - f), ·)` is the lift of `χ_{p ^ f}(x, ·)`, for every unit `x` modulo `p ^ e`.
+-/
 lemma conreyCharacter_pow_eq_changeLevel (hp2 : p ≠ 2) (hf : f ≠ 0) (hfe : f ≤ e)
     (x : (ZMod (p ^ e))ˣ) : conreyCharacter (p ^ e) (x ^ p ^ (e - f)) = changeLevel
     (pow_dvd_pow p hfe) (conreyCharacter (p ^ f) (ZMod.unitsMap (pow_dvd_pow p hfe) x)) := by
@@ -149,9 +149,9 @@ lemma ker_unitsMap_eq_ker_powMonoidHom (hp2 : p ≠ 2) (hf : f ≠ 0) (hfe : f �
     ← (conreyCharacter (p ^ e)).map_eq_one_iff, conreyCharacter_pow_eq_changeLevel hp2 hf hfe,
     changeLevel_eq_one_iff, MulEquiv.map_eq_one_iff]
 
-/-- **The isomorphism between `(ℤ/p ^ f)ˣ` and the image of `x ↦ x ^ p ^ (e - f)` in
-`(ℤ/p ^ e)ˣ`** (LMFDB `character.dirichlet.conrey.conductor`), for an odd prime `p` and
-`1 ≤ f ≤ e`: it sends the class modulo `p ^ f` of a unit `x` modulo `p ^ e` to `x ^ p ^ (e - f)`
+/-- **The isomorphism between `(ℤ/p ^ f)ˣ` and the image of `x ↦ x ^ p ^ (e - f)` in `(ℤ/p ^ e)ˣ`**
+(LMFDB `character.dirichlet.conrey.conductor`), for an odd prime `p` and `1 ≤ f ≤ e`: it sends the
+class modulo `p ^ f` of a unit `x` modulo `p ^ e` to `x ^ p ^ (e - f)`
 (`DirichletCharacter.unitsPowRangeEquiv_unitsMap`). -/
 noncomputable def unitsPowRangeEquiv (hp2 : p ≠ 2) (hf : f ≠ 0) (hfe : f ≤ e) :
     (ZMod (p ^ f))ˣ ≃* (powMonoidHom (p ^ (e - f)) : (ZMod (p ^ e))ˣ →* (ZMod (p ^ e))ˣ).range :=

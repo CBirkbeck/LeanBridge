@@ -11,23 +11,23 @@ import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 /-!
 # Results on embeddings and orders torsion subgroups
 
-In the context of number fields, we express the number of infinite places
-in terms of the degree and the number of real roots of a defining polynomial. We give
-results to certify divisibility conditions on the order of the torsion subgroup.
+In the context of number fields, we express the number of infinite places in terms of the degree and
+the number of real roots of a defining polynomial. We give results to certify divisibility
+conditions on the order of the torsion subgroup.
 ## Main definition
 - `RankUnitsCertificate`: certify the rank of the unit group from a sturm sequence.
 
 ## Main results
-- `card_infinite_place_adjoin_root`: the number of infinite places in terms of the number of
-  real roots and the degree of a defining polynomial.
-- `prime_not_dvd_torsion_of_not_dvd`: a way to prove that a prime `p` does not divide the
-  torsion order by using a witness ideal.
+- `card_infinite_place_adjoin_root`: the number of infinite places in terms of the number of real
+  roots and the degree of a defining polynomial.
+- `prime_not_dvd_torsion_of_not_dvd`: a way to prove that a prime `p` does not divide the torsion
+  order by using a witness ideal.
 - `eq_card_torsion_of_pow_of_gcd `: can be used to prove the exact size of the torsion subgroup.  -/
 
 open Classical Finset NumberField InfinitePlace Polynomial Module
 
-/-- The real embeddings of a number field are in bijection with the real
-  roots of a defining polynomial-/
+/-- The real embeddings of a number field are in bijection with the real roots of a defining
+  polynomial-/
 noncomputable def equivRealEmbeddingsRealRoots (K : Type*) [Field K] [NumberField K] {f : ℚ[X]}
     (hf : f ≠ 0) (hr : IsAdjoinRoot K f) :
     { φ : K →+* ℂ // ComplexEmbedding.IsReal φ } ≃ { x // x ∈ (map (algebraMap ℚ ℝ) f).roots} := by
@@ -98,8 +98,8 @@ lemma card_infinite_place_eq (K : Type*) [Field K] [NumberField K] :
     ← mul_add]
   simp[NumberField.InfinitePlace.card_eq_nrRealPlaces_add_nrComplexPlaces]
 
-/-- The number of infinite places of a number field in terms of the number of real roots
-  and the degree of the polynomial. -/
+/-- The number of infinite places of a number field in terms of the number of real roots and the
+  degree of the polynomial. -/
 lemma card_infinite_place_adjoin_root (K : Type*) [Field K] [NumberField K] (f : ℚ[X]) (hf : f ≠ 0)
     (hr : IsAdjoinRoot K f) :
     Fintype.card (InfinitePlace K) =
@@ -115,9 +115,8 @@ lemma card_infinite_place_adjoin_root (K : Type*) [Field K] [NumberField K] (f :
   divides the degree `n` of `K`.
   Hence, if `p^m` divides torsion order, then `p^(m-1) * (p - 1)` divides `n`. -/
 
-/-- If an element `x` of prime order `p` is mapped through a ring homomorphism,
-  and the characteristic of the codomain does not divide `p`, then the image
-  of `x` also has order `p`.  -/
+/-- If an element `x` of prime order `p` is mapped through a ring homomorphism, and the
+  characteristic of the codomain does not divide `p`, then the image of `x` also has order `p`. -/
 lemma orderOf_prime_map  {S R : Type*} {q p : ℕ} [CommRing S] [IsDomain S] [CommRing R] [CharP R q]
   [hp : Fact $ Nat.Prime p] (hneq : ¬ q ∣ p)
   (φ : S →+* R) {x : S} (ho : orderOf x = p) : orderOf (φ x) = p := by
@@ -136,8 +135,8 @@ lemma orderOf_prime_map  {S R : Type*} {q p : ℕ} [CommRing S] [IsDomain S] [Co
       eval_one_cyclotomic_prime, map_zero, CharP.cast_eq_zero_iff R q p] at hec
     exact hneq hec
 
-/-- Similar to `orderOf_prime_map` but for a general `n`. However, we include
-  the assumption that `R` is a domain. -/
+/-- Similar to `orderOf_prime_map` but for a general `n`. However, we include the assumption that
+  `R` is a domain. -/
 lemma orderOf_map_CharP  {S R : Type*} {q n : ℕ} [CommRing S] [IsDomain S]
   [CommRing R] [IsDomain R] [CharP R q] [NeZero n] (hneq : ¬ q ∣ n)
   (φ : S →+* R) {x : S} (ho : orderOf x = n) : orderOf (φ x) = n  := by
@@ -151,9 +150,9 @@ lemma orderOf_map_CharP  {S R : Type*} {q n : ℕ} [CommRing S] [IsDomain S]
   simp at aux ⊢
   rw [Polynomial.cyclotomic.eval_apply, aux, map_zero]
 
-/--  If an element `x` of prime order `p ^ m` is mapped through a ring homomorphism,
-  and the characteristic of the codomain does not divide `p`,
-  then the image of `x` also has order `p ^ m`. -/
+/--  If an element `x` of prime order `p ^ m` is mapped through a ring homomorphism, and the
+  characteristic of the codomain does not divide `p`, then the image of `x` also has order `p ^ m`.
+  -/
 lemma orderOf_prime_pow_map  {S R : Type*} {q p m : ℕ} [CommRing S] [IsDomain S]
   [CommRing R] [IsDomain R] [CharP R q] [hp : Fact $ Nat.Prime p] (hneq : ¬ q ∣ p)
   (φ : S →+* R) {x : S} (ho : orderOf x = p ^ m) : orderOf (φ x) = p ^ m  := by
@@ -248,14 +247,12 @@ lemma dvd_of_dvd_torsion {S : Type*} [CommRing S] [IsDomain S]
 
 /-- We can certify that the size of the torsion group is exactly `n`, without explicitely
   calculating it if:
-* We provide a set `M` of primes containing all the possible prime divisors of the
-  torsion order (for a number field of degree `d`, this can be the primes `≤ d + 1`
-  such that `p-1 ∣ d`).
-* We provide a set of natural numbers `P` such that `lcm P = n` and for every `p ∈ P`
-  there exists an `x` of order `p`.
-* We provide a collection of prime ideals `I₁, ..., Iₘ` of degree 1 of norm
-  `q₁, ..., qₘ` respectively, such that the `gcd` of the set
-  `{q₁-1, ..., qₘ-1}` is `n`. -/
+* We provide a set `M` of primes containing all the possible prime divisors of the torsion order
+  (for a number field of degree `d`, this can be the primes `≤ d + 1` such that `p-1 ∣ d`).
+* We provide a set of natural numbers `P` such that `lcm P = n` and for every `p ∈ P` there exists
+  an `x` of order `p`.
+* We provide a collection of prime ideals `I₁, ..., Iₘ` of degree 1 of norm `q₁, ..., qₘ`
+  respectively, such that the `gcd` of the set `{q₁-1, ..., qₘ-1}` is `n`. -/
 
 theorem eq_card_torsion_of_pow_of_gcd {ι : Type*} {S : Type*} [CommRing S] [IsDomain S]
     {n : ℕ} (M P : Finset ℕ) [Fintype ι] (q : ι → ℕ) (hq : ∀ i, Nat.Prime (q i))

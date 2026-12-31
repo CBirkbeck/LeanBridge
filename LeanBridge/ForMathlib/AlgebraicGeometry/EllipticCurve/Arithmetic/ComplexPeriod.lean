@@ -14,16 +14,16 @@ import TauCeti.MeasureTheory.Integral.NormRpow
 # The complex period of a Weierstrass curve over `ℂ`
 
 Let `W` be a Weierstrass curve over `ℂ` and `ω = dx / (2y + a₁x + a₃)` its invariant differential.
-For a complex place `v` of a number field, the local factor of the global period (LMFDB
-`ec.period`) is `Ω_v = |∫_{E(ℂ)} ω ∧ ω̄|`, twice the covolume of the period lattice `Λ` of `ω`
-(LMFDB `ec.q.period_lattice`). On the curve, `(2y + a₁x + a₃)² = Ψ₂Sq(x)`, where
+For a complex place `v` of a number field, the local factor of the global period (LMFDB `ec.period`)
+is `Ω_v = |∫_{E(ℂ)} ω ∧ ω̄|`, twice the covolume of the period lattice `Λ` of `ω` (LMFDB
+`ec.q.period_lattice`). On the curve, `(2y + a₁x + a₃)² = Ψ₂Sq(x)`, where
 
   `Ψ₂Sq(x) = 4x³ + b₂x² + 2b₄x + b₆`
 
-is Mathlib's `WeierstrassCurve.Ψ₂Sq`. The `x`-coordinate exhibits `E(ℂ)` as a double cover of
-`ℂ`, and the density of `|ω ∧ ω̄|` is `2 dA(x) / |Ψ₂Sq(x)|`, where `dA` is the Lebesgue measure on
-`ℂ`. Equivalently, under the uniformisation `ℂ/Λ ≅ E(ℂ)`, `x = ℘(z) - b₂/12` and
-`2y + a₁x + a₃ = ℘'(z)`, so `dA(x) = |Ψ₂Sq(x)| dA(z)` on each of the two sheets. Hence
+is Mathlib's `WeierstrassCurve.Ψ₂Sq`. The `x`-coordinate exhibits `E(ℂ)` as a double cover of `ℂ`,
+and the density of `|ω ∧ ω̄|` is `2 dA(x) / |Ψ₂Sq(x)|`, where `dA` is the Lebesgue measure on `ℂ`.
+Equivalently, under the uniformisation `ℂ/Λ ≅ E(ℂ)`, `x = ℘(z) - b₂/12` and `2y + a₁x + a₃ = ℘'(z)`,
+so `dA(x) = |Ψ₂Sq(x)| dA(z)` on each of the two sheets. Hence
 
   `covol(Λ) = 2 ∫_ℂ dA(x) / |Ψ₂Sq(x)|` and `Ω_v = |∫_{E(ℂ)} ω ∧ ω̄| = 4 ∫_ℂ dA(x) / |Ψ₂Sq(x)|`.
 
@@ -39,28 +39,26 @@ root the integrand is at most a constant times `|x - eᵢ|⁻¹`, which is integ
 and far from the roots it is at most a constant times `(1 + |x|)⁻³`, which is integrable at
 infinity.
 
-Under a change of variables `C = (u, r, s, t)` the invariant differential becomes `u ω`, its
-period lattice `u Λ`, and correspondingly the covolume and the complex period are multiplied by
-`|u|²`.
+Under a change of variables `C = (u, r, s, t)` the invariant differential becomes `u ω`, its period
+lattice `u Λ`, and correspondingly the covolume and the complex period are multiplied by `|u|²`.
 
 ## Main definitions
 
 * `WeierstrassCurve.complexPeriodLIntegral`: the integral `∫_ℂ dA(x) / |Ψ₂Sq(x)|` in `ℝ≥0∞`.
 * `WeierstrassCurve.periodCovolume`: the covolume `2 ∫_ℂ dA(x) / |Ψ₂Sq(x)|` of the period lattice
   (LMFDB `ec.q.period_lattice`).
-* `WeierstrassCurve.complexPeriod`: the period `Ω = |∫_{E(ℂ)} ω ∧ ω̄|` at a complex place
-  (LMFDB `ec.period`).
+* `WeierstrassCurve.complexPeriod`: the period `Ω = |∫_{E(ℂ)} ω ∧ ω̄|` at a complex place (LMFDB
+  `ec.period`).
 
 ## Main results
 
 * `WeierstrassCurve.complexPeriodLIntegral_pos`: the integral is positive.
 * `WeierstrassCurve.complexPeriodLIntegral_lt_top`: the integral is finite on an elliptic curve.
-* `WeierstrassCurve.periodCovolume_pos` and `WeierstrassCurve.complexPeriod_pos`: the covolume
-  and the complex period of an elliptic curve are positive.
+* `WeierstrassCurve.periodCovolume_pos` and `WeierstrassCurve.complexPeriod_pos`: the covolume and
+  the complex period of an elliptic curve are positive.
 * `WeierstrassCurve.complexPeriodLIntegral_variableChange`,
   `WeierstrassCurve.periodCovolume_variableChange` and
-  `WeierstrassCurve.complexPeriod_variableChange`: a change of variables multiplies them by
-  `|u|²`.
+  `WeierstrassCurve.complexPeriod_variableChange`: a change of variables multiplies them by `|u|²`.
 * `WeierstrassCurve.complexPeriodLIntegral_map_conj` and `WeierstrassCurve.complexPeriod_map_conj`:
   they are invariant under complex conjugation of the coefficients.
 -/
@@ -270,8 +268,7 @@ lemma complexPeriodLIntegral_map_conj :
     Complex.conjLIE.toHomeomorph.measurableEmbedding fun x ↦ ‖W.Ψ₂Sq.eval x‖ₑ⁻¹
 
 /-- **The complex period is invariant under complex conjugation of the coefficients**, so that the
-local period at a complex place does not depend on which of its two conjugate embeddings is
-used. -/
+local period at a complex place does not depend on which of its two conjugate embeddings is used. -/
 @[simp]
 lemma complexPeriod_map_conj : (W.map conj).complexPeriod = W.complexPeriod := by
   rw [complexPeriod, complexPeriod, periodCovolume, periodCovolume, complexPeriodLIntegral_map_conj]

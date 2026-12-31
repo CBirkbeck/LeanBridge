@@ -41,8 +41,8 @@ variable (L : Type*) [Field L] [NumberField L] (ℓ : ℕ) [Fact ℓ.Prime]
 
 /-- **The top Artin slope at `ℓ` is the largest top Artin slope of the factors** (LMFDB
 `modlgal.top_slope`): the local algebra `ℚ_ℓ ⊗ L` has finitely many factors `(ℚ_ℓ ⊗ L) / 𝔪`, at
-least one, so the supremum `NumberField.topArtinSlopeAt` of their top Artin slopes is the largest
-of them. -/
+least one, so the supremum `NumberField.topArtinSlopeAt` of their top Artin slopes is the largest of
+them. -/
 lemma isGreatest_topArtinSlopeAt : IsGreatest (Set.range fun 𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L) ↦
     haveI : 𝔪.asIdeal.IsMaximal := 𝔪.isMaximal
     letI : Field ((ℚ_[ℓ] ⊗[ℚ] L) ⧸ 𝔪.asIdeal) := Quotient.field _
@@ -105,8 +105,8 @@ attribute [local instance] finiteIntermediateFieldValuativeRel finiteIntermediat
   finiteIntermediateField_isNonarchimedeanLocalField finiteIntermediateField_valuativeExtension
 
 /-- **The top Artin slope of a number field at `ℓ` is that of the compositum of its `ℓ`-adic
-fields** (LMFDB `modlgal.top_slope`): for every number field `L`, the largest top Artin slope of
-the factors `(ℚ_ℓ ⊗ L) / 𝔪` of the local algebra is the top Artin slope of their compositum, whose
+fields** (LMFDB `modlgal.top_slope`): for every number field `L`, the largest top Artin slope of the
+factors `(ℚ_ℓ ⊗ L) / 𝔪` of the local algebra is the top Artin slope of their compositum, whose
 Galois closure in `ℚ̄_ℓ` is the Galois closure of `ℚ_ℓ ⊗ L`. -/
 lemma topArtinSlopeAt_eq_topArtinSlopeOfIsGalois :
     topArtinSlopeAt L ℓ = topArtinSlopeOfIsGalois ℚ_[ℓ] (galoisClosure ℚ_[ℓ] (ℚ_[ℓ] ⊗[ℚ] L)) := by

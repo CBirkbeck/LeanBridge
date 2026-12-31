@@ -15,9 +15,9 @@ equation `G ∈ k[X₀, X₁, X₂]` is homogeneous, the curve `G = 0` is Tau Ce
 `Proj (k[X₀, X₁, X₂] ⧸ (G))` (`TauCeti.AlgebraicGeometry.projectivePlaneCurve`), and birationality
 over `k` is Mathlib's `AlgebraicGeometry.Scheme.BirationalOver`. The curve `G = 0` is a closed
 subscheme of `ℙ²_k = Proj k[X₀, X₁, X₂]`, through the closed immersion induced by the quotient map
-`k[X₀, X₁, X₂] → k[X₀, X₁, X₂] ⧸ (G)` (Tau Ceti's `AlgebraicGeometry.Proj.isClosedImmersion_map`).
-A curve in the LMFDB's sense (LMFDB `ag.curve`) is a variety, defined over the algebraic closure
-`k̄` by a prime ideal (LMFDB `ag.variety`), that is a geometrically integral scheme over `k`; so the
+`k[X₀, X₁, X₂] → k[X₀, X₁, X₂] ⧸ (G)` (Tau Ceti's `AlgebraicGeometry.Proj.isClosedImmersion_map`). A
+curve in the LMFDB's sense (LMFDB `ag.curve`) is a variety, defined over the algebraic closure `k̄`
+by a prime ideal (LMFDB `ag.variety`), that is a geometrically integral scheme over `k`; so the
 curve `G = 0` of a plane model is geometrically integral over `k`. When `X` is an algebraic curve,
 so is the curve `G = 0`, of dimension one as dimension is a birational invariant (Tau Ceti's
 `AlgebraicGeometry.Scheme.Birational.topologicalKrullDim_eq_of_locallyOfFiniteType`).
@@ -77,11 +77,11 @@ variable {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
 variable (k X) in
 /-- A **plane model** (LMFDB `ag.plane_model`) of a scheme `X` over a field `k`, such as a smooth
-projective curve: a projective plane curve `G = 0`, for a homogeneous polynomial
-`G ∈ k[X₀, X₁, X₂]` of degree `d`, that is geometrically integral over `k`, as a curve is
-(LMFDB `ag.curve`), and birational to `X` over `k`. The curve `G = 0` is Tau Ceti's
-`Proj (k[X₀, X₁, X₂] ⧸ (G))` (`TauCeti.AlgebraicGeometry.projectivePlaneCurve`), a closed subscheme
-of `ℙ²_k` (`PlaneModel.toProjectivePlane`), and an algebraic curve when `X` is one
+projective curve: a projective plane curve `G = 0`, for a homogeneous polynomial `G ∈ k[X₀, X₁, X₂]`
+of degree `d`, that is geometrically integral over `k`, as a curve is (LMFDB `ag.curve`), and
+birational to `X` over `k`. The curve `G = 0` is Tau Ceti's `Proj (k[X₀, X₁, X₂] ⧸ (G))`
+(`TauCeti.AlgebraicGeometry.projectivePlaneCurve`), a closed subscheme of `ℙ²_k`
+(`PlaneModel.toProjectivePlane`), and an algebraic curve when `X` is one
 (`PlaneModel.isAlgebraicCurveOver`). -/
 structure PlaneModel where
   /-- The degree `d` of the equation. -/
@@ -107,10 +107,10 @@ def IsSingular : Prop :=
   ∃ b : Fin 3 → AlgebraicClosure k, b ≠ 0 ∧ aeval b M.equation = 0 ∧
     ∀ j, aeval b (pderiv j M.equation) = 0
 
-/-- A plane model is **smooth** (LMFDB `ag.plane_model`) if it is not singular: its equation `G`
-and the partial derivatives of `G` have no common zero in `ℙ²_{k̄}`. Then the plane curve `G = 0`
-is a smooth scheme of relative dimension one over `k`
-(`PlaneModel.IsSmooth.smoothOfRelativeDimension`). -/
+/-- A plane model is **smooth** (LMFDB `ag.plane_model`) if it is not singular: its equation `G` and
+the partial derivatives of `G` have no common zero in `ℙ²_{k̄}`. Then the plane curve `G = 0` is a
+smooth scheme of relative dimension one over `k` (`PlaneModel.IsSmooth.smoothOfRelativeDimension`).
+-/
 def IsSmooth : Prop :=
   ¬M.IsSingular
 
@@ -202,8 +202,8 @@ lemma isSmooth_ofEquation_X : (ofEquation (isHomogeneous_X k 0)
   simpa [ofEquation] using h 0
 
 /-- **The cuspidal cubic `X₀ X₁² + X₂³ = 0` is a singular plane model** of itself, over an
-algebraically closed field: its equation and the three partial derivatives vanish at
-`(1 : 0 : 0)`. -/
+algebraically closed field: its equation and the three partial derivatives vanish at `(1 : 0 : 0)`.
+-/
 lemma isSingular_ofEquation_cusp : (ofEquation isHomogeneous_cusp
     (geometricallyIntegral_of_isAlgClosed (k := k) _ irreducible_cusp)).IsSingular := by
   refine ⟨![1, 0, 0], fun h ↦ one_ne_zero (congrFun h 0), by simp [ofEquation], fun j ↦ ?_⟩

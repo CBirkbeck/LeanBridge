@@ -9,16 +9,17 @@ import TauCeti.RingTheory.Radical.Ideal
 Tau Ceti proves that the abc conjecture implies the modified Szpiro conjecture
 (`TauCeti.AbcConjecture.algorithmicModifiedSzpiroConjecture`) and that Szpiro's conjecture implies
 the abc conjecture with exponent `3 / 2`
-(`TauCeti.AlgorithmicSzpiroConjecture.abcConjectureWithExponent`). This file proves the converse
-of the first, so the two conjectures are equivalent, as the LMFDB
-knowl `ec.q.abc_quality` states (Oesterlé).
+(`TauCeti.AlgorithmicSzpiroConjecture.abcConjectureWithExponent`). This file proves the converse of
+the first, so the two conjectures are equivalent, as the LMFDB knowl `ec.q.abc_quality` states
+(Oesterlé).
 
 For coprime `a + b = c` the Frey curve `y² = x (x - a) (x + b)` has `c₄ = 16 (a² + a b + b²)` and
 `a² + a b + b² = (a² + b² + c²) / 2 ≥ max (|a|, |b|, |c|)² / 2`. Its conductor is at most
 `2¹¹ rad (a b c)` and its minimal model has `c₄` equal to that of the Frey equation, or to it
-divided by `2⁴` after a reordering making the curve semistable at `2`; either way `|c₄| ≥ a² + a b
-+ b²` (`LeanBridge.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel`). So the modified Szpiro
-bound `|c₄|³ ≪ N ^ (6 + 6 ε)` gives `max (|a|, |b|, |c|) ^ 6 ≪ rad (a b c) ^ (6 + 6 ε)`.
+divided by `2⁴` after a reordering making the curve semistable at `2`; either way
+`|c₄| ≥ a² + a b + b²` (`LeanBridge.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel`). So the
+modified Szpiro bound `|c₄|³ ≪ N ^ (6 + 6 ε)` gives
+`max (|a|, |b|, |c|) ^ 6 ≪ rad (a b c) ^ (6 + 6 ε)`.
 
 Two private lemmas of Tau Ceti's `TauCeti/AlgebraicGeometry/EllipticCurve/FreyCurve/Abc.lean` are
 re-proved here, since private declarations cannot be used outside their module:
@@ -32,8 +33,8 @@ LMFDB knowl `ec.q.szpiro_ratio` states it as the finiteness of the curves of Szp
 ## Main results
 
 * `LeanBridge.exists_sq_add_mul_add_sq_le_abs_c₄_reducedMinimalModel`: for coprime `A`, `B` with
-  `A B (A + B) ≠ 0`, some elliptic curve over `ℚ` has conductor at most `2¹¹ rad (A B (A + B))`
-  and reduced minimal model with `|c₄| ≥ A² + A B + B²`.
+  `A B (A + B) ≠ 0`, some elliptic curve over `ℚ` has conductor at most `2¹¹ rad (A B (A + B))` and
+  reduced minimal model with `|c₄| ≥ A² + A B + B²`.
 * `TauCeti.AlgorithmicModifiedSzpiroConjecture.abcConjecture` (LMFDB `ec.q.abc_quality`): the
   modified Szpiro conjecture implies the abc conjecture.
 * `LeanBridge.abcConjecture_iff_algorithmicModifiedSzpiroConjecture` (LMFDB `ec.q.abc_quality`): the

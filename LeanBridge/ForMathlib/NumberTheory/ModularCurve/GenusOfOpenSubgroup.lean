@@ -28,8 +28,7 @@ geometric components of the modular curve `X_H`, is not formalised.
 * `Subgroup.numFixedRightCosets`: the number of right cosets of a subgroup fixed by an element.
 * `Subgroup.modularGenusFormula`: the genus formula `1 + i/12 - ν₂/4 - ν₃/3 - ν_∞/2`.
 * `Matrix.GeneralLinearGroup.adelicGenus` (LMFDB `gl2.genus`): the genus of a subgroup of `GL₂(ℤ̂)`.
-* `Matrix.GeneralLinearGroup.padicGenus` (LMFDB `gl2.genus`): the genus of a subgroup of
-  `GL₂(ℤ_ℓ)`.
+* `Matrix.GeneralLinearGroup.padicGenus` (LMFDB `gl2.genus`): the genus of a subgroup of `GL₂(ℤ_ℓ)`.
 -/
 
 open scoped MatrixGroups
@@ -64,10 +63,10 @@ namespace Matrix.GeneralLinearGroup
 def sl2zOrderThree : SL(2, ℤ) :=
   ⟨!![0, 1; -1, -1], by simp [Matrix.det_fin_two_of]⟩
 
-/-- The **genus formula of a reduction**: for a group `R` (such as `GL₂(ℤ/Nℤ)`) with a subgroup
-`S` (such as `SL₂(ℤ/Nℤ)`), a morphism `ρ : SL₂(ℤ) → S` (reduction modulo `N`) and a subgroup `K` of
-`R` (the reduction `H_N` of `H`), the genus formula for `Γ = ±K ∩ S` in `S` and the images under `ρ`
-of `[[0, 1], [-1, 0]]`, `[[0, 1], [-1, -1]]` and `[[1, 1], [0, 1]]`. -/
+/-- The **genus formula of a reduction**: for a group `R` (such as `GL₂(ℤ/Nℤ)`) with a subgroup `S`
+(such as `SL₂(ℤ/Nℤ)`), a morphism `ρ : SL₂(ℤ) → S` (reduction modulo `N`) and a subgroup `K` of `R`
+(the reduction `H_N` of `H`), the genus formula for `Γ = ±K ∩ S` in `S` and the images under `ρ` of
+`[[0, 1], [-1, 0]]`, `[[0, 1], [-1, -1]]` and `[[1, 1], [0, 1]]`. -/
 noncomputable def reductionGenus {R : Type*} [Group R] [HasDistribNeg R] (S : Subgroup R)
     (ρ : SL(2, ℤ) →* S) (K : Subgroup R) : ℚ :=
   Subgroup.modularGenusFormula (K.adjoinNegOne.comap S.subtype) (ρ ModularGroup.S⁻¹)
@@ -87,16 +86,16 @@ noncomputable def adelicReductionSL :
   (MonoidHom.pi fun ℓ ↦ det.comp (Pi.evalMonoidHom
     (fun ℓ : Nat.Primes ↦ GL (Fin 2) (ZMod ((ℓ : ℕ) ^ N.factorization ℓ))) ℓ)).ker
 
-/-- Reduction modulo `N` of `SL₂(ℤ)`, with values in `SL₂(ℤ/Nℤ)` inside
-`∏_ℓ GL₂(ℤ / ℓ ^ v_ℓ(N) ℤ)`. -/
+/-- Reduction modulo `N` of `SL₂(ℤ)`, with values in `SL₂(ℤ/Nℤ)` inside `∏_ℓ GL₂(ℤ / ℓ ^ v_ℓ(N) ℤ)`.
+-/
 noncomputable def sl2zAdelicReduction : SL(2, ℤ) →* adelicReductionSL N :=
   ((adelicReduction N).comp sl2zToAdelic).codRestrict _ fun g ↦ funext fun ℓ ↦ Units.ext <| by
     simpa [adelicReduction, padicReduction, sl2zToAdelic] using
       det_map_sl2z ((PadicInt.toZModPow _).comp (Int.castRingHom ℤ_[ℓ])) g
 
 /-- The **genus** (LMFDB `gl2.genus`) of a subgroup `H` of `GL₂(ℤ̂)` of level `N`:
-`g(H) = 1 + i/12 - ν₂/4 - ν₃/3 - ν_∞/2` for `Γ_H = ±H_N ∩ SL₂(ℤ/Nℤ)` in `SL₂(ℤ/Nℤ)`, where `H_N`
-is the reduction of `H` modulo `N` (see `reductionGenus`). -/
+`g(H) = 1 + i/12 - ν₂/4 - ν₃/3 - ν_∞/2` for `Γ_H = ±H_N ∩ SL₂(ℤ/Nℤ)` in `SL₂(ℤ/Nℤ)`, where `H_N` is
+the reduction of `H` modulo `N` (see `reductionGenus`). -/
 noncomputable def adelicGenus : ℚ :=
   reductionGenus _ (sl2zAdelicReduction (adelicLevel ⊤ H)) (H.map (adelicReduction _))
 
@@ -114,8 +113,8 @@ noncomputable def sl2zPadicReduction :
       det_map_sl2z ((PadicInt.toZModPow _).comp (Int.castRingHom ℤ_[ℓ])) g
 
 /-- The **genus** (LMFDB `gl2.genus`) of a subgroup `H` of `GL₂(ℤ_ℓ)` of level `N`:
-`g(H) = 1 + i/12 - ν₂/4 - ν₃/3 - ν_∞/2` for `Γ_H = ±H_N ∩ SL₂(ℤ/Nℤ)` in `SL₂(ℤ/Nℤ)`, where `H_N`
-is the reduction of `H` modulo `N`, a power of `ℓ` (see `reductionGenus`). -/
+`g(H) = 1 + i/12 - ν₂/4 - ν₃/3 - ν_∞/2` for `Γ_H = ±H_N ∩ SL₂(ℤ/Nℤ)` in `SL₂(ℤ/Nℤ)`, where `H_N` is
+the reduction of `H` modulo `N`, a power of `ℓ` (see `reductionGenus`). -/
 noncomputable def padicGenus : ℚ :=
   reductionGenus _ (sl2zPadicReduction ℓ (padicLevel ℓ ⊤ H)) (H.map (padicReduction ℓ _))
 

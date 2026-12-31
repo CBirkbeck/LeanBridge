@@ -4,10 +4,10 @@ import TauCeti.Algebra.Squarefree
 /-!
 # Prime divisors of squarefree integers
 
-Elementary facts on the prime divisors of squarefree integers. A prime `p` with `p ∣ D` and
-`p² ∤ D` divides every integer `E = D s²` with `s` rational. A prime dividing a squarefree integer
-`a` divides `b` or `c` whenever `a b c` is a square. A positive squarefree integer other than `1`
-whose only prime divisor is `2` is `2`.
+Elementary facts on the prime divisors of squarefree integers. A prime `p` with `p ∣ D` and `p² ∤ D`
+divides every integer `E = D s²` with `s` rational. A prime dividing a squarefree integer `a`
+divides `b` or `c` whenever `a b c` is a square. A positive squarefree integer other than `1` whose
+only prime divisor is `2` is `2`.
 -/
 
 namespace Int

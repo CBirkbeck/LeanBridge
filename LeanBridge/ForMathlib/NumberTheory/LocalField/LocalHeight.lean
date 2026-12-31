@@ -9,9 +9,9 @@ import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
 Let `G` be a finite group with a weight function `w`, and `φ : Γ_K → G` a continuous homomorphism
 from the absolute Galois group of a nonarchimedean local field `K` of residue characteristic
 `p ∤ #G`. The extension cut out by `ker φ` is tamely ramified, so the image `φ(I_K)` of the inertia
-subgroup is cyclic, and the local height of `φ` is `w(φ(τ))` for a generator `φ(τ)` of `φ(I_K)`.
-It does not depend on the generator, since a weight function takes the same value at any two
-generators of a cyclic subgroup.
+subgroup is cyclic, and the local height of `φ` is `w(φ(τ))` for a generator `φ(τ)` of `φ(I_K)`. It
+does not depend on the generator, since a weight function takes the same value at any two generators
+of a cyclic subgroup.
 
 ## Main definitions
 
@@ -59,11 +59,10 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
 
 /-- The **local height** `H_w(φ)` (LMFDB `lf.local_height_function`) of a continuous homomorphism
 `φ : Γ_K → G` to a finite group with respect to a weight function `w` on `G`: `w(φ(τ))`, where
-`φ(τ)` generates the image `φ(I_K)` of the inertia subgroup, i.e. `τ` generates the inertia group
-of the extension cut out by `ker φ`. It is the supremum of `w` over the generators of `φ(I_K)`,
-which all have the same `w` (`localHeight_eq`). When `p ∤ #G` the image of inertia is cyclic (the
-cut out extension is tame), so a generator exists; this is not formalised. The LMFDB takes
-`K = ℚ_p`. -/
+`φ(τ)` generates the image `φ(I_K)` of the inertia subgroup, i.e. `τ` generates the inertia group of
+the extension cut out by `ker φ`. It is the supremum of `w` over the generators of `φ(I_K)`, which
+all have the same `w` (`localHeight_eq`). When `p ∤ #G` the image of inertia is cyclic (the cut out
+extension is tame), so a generator exists; this is not formalised. The LMFDB takes `K = ℚ_p`. -/
 noncomputable def localHeight : ℝ≥0 :=
   ⨆ g : {g : G // Subgroup.zpowers g = (TauCeti.inertiaSubgroup K).map φ.toMonoidHom}, w g
 

@@ -50,8 +50,8 @@ the `τ_t > 1` with `n_t < n_{t + 1}`, repeated `log_p (n_{t + 1} / n_t)` times.
   `IsLowerHullVertices.exists_eq_of_mem_polygonEdges`: a segment of the hull runs from `n_t` to
   `n_{t + 1}`, with slope `τ_t`.
 * `IsLowerHullVertices.slopeMultiplicity_lowerConvexHull` and
-  `IsLowerHullVertices.wildSegmentSlopes_lowerConvexHull`: for increasing slopes, the wild slopes
-  of the hull are the `τ_t > 1` with `n_t < n_{t + 1}`, repeated `log_p (n_{t + 1} / n_t)` times.
+  `IsLowerHullVertices.wildSegmentSlopes_lowerConvexHull`: for increasing slopes, the wild slopes of
+  the hull are the `τ_t > 1` with `n_t < n_{t + 1}`, repeated `log_p (n_{t + 1} / n_t)` times.
 -/
 
 open Set
@@ -93,8 +93,8 @@ noncomputable def vertexHeights : WithTop ℝ :=
 variable (p B) in
 /-- The **multiplicity at `p` of a slope** `s` of a polygon `B` (LMFDB `lf.slopes`): the `m` with
 `n₂ / n₁ = p ^ m`, for the segment of `B` of slope `s` running from the abscissa `n₁` to `n₂`. It is
-`⌊log_p (n₂ / n₁)⌋`, read off the projection to the first coordinate of the segments of slope
-`s`. -/
+`⌊log_p (n₂ / n₁)⌋`, read off the projection to the first coordinate of the segments of slope `s`.
+-/
 noncomputable def slopeMultiplicity (s : ℝ) : ℕ :=
   Nat.log p ⌊sSup (Prod.fst '' ⋃₀ polygonEdgesWithSlope B {s}) /
     sInf (Prod.fst '' ⋃₀ polygonEdgesWithSlope B {s})⌋₊
@@ -176,8 +176,8 @@ lemma mk_vertexPolygon_mem_convexHull (hS : IsLowerHullVertices S k n y τ)
 
 /-- **The lower convex hull from its vertices**: if the points `(n_t, y_t)` are the vertices of the
 lower convex hull of `S` with slopes `τ_t`, in the sense of `IsLowerHullVertices`, then the lower
-convex hull of `S` is the graph of the polygon `vertexPolygon` through them over
-`[n_0, n_{k + 1}]`. -/
+convex hull of `S` is the graph of the polygon `vertexPolygon` through them over `[n_0, n_{k + 1}]`.
+-/
 lemma lowerConvexHull_eq (hS : IsLowerHullVertices S k n y τ) : lowerConvexHull S =
     {q | q.1 ∈ Icc (n 0 : ℝ) (n (k + 1)) ∧ q.2 = vertexPolygon k n y τ q.1} := by
   ext q

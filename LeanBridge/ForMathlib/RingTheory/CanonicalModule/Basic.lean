@@ -15,9 +15,9 @@ import TauCeti.RingTheory.Depth.Basic
 A canonical module of a Cohen–Macaulay local ring `A` with residue field `k` is a finite maximal
 Cohen–Macaulay `A`-module `C` of type one and of finite injective dimension (Bruns–Herzog,
 Definition 3.3.1): `depth C = dim A`, the `A`-module `Ext^{depth C}(k, C)` is simple (it is killed
-by the maximal ideal, so this says that it is a one-dimensional `k`-vector space: the type of `C`
-is one), and `C` has a finite injective resolution. A canonical module of a Cohen–Macaulay ring `R`
-is a finite `R`-module `C` whose localisation `C_𝔪` is a canonical module of `R_𝔪` at every maximal
+by the maximal ideal, so this says that it is a one-dimensional `k`-vector space: the type of `C` is
+one), and `C` has a finite injective resolution. A canonical module of a Cohen–Macaulay ring `R` is
+a finite `R`-module `C` whose localisation `C_𝔪` is a canonical module of `R_𝔪` at every maximal
 ideal `𝔪` (Bruns–Herzog, Definition 3.3.16).
 
 This file states both definitions and proves the homological lemmas behind their uniqueness and

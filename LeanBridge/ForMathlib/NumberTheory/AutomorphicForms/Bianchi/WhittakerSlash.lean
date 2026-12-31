@@ -14,9 +14,9 @@ Fourier–Bessel expansion of weight `k` with coefficients `c(α)` (`HasBianchiW
 mapped to the series `∑_{α ≠ 0} c(α) |a|^{k+2} ψ(μ_α ab) y W_k(…) ψ(μ_α a² x)`, `μ_α = σ(α) / δ`
 (`HasBianchiWhittakerExpansion.hasSum_bianchiSlash`).
 
-These are the terms of the Hecke operator `T_𝔭`, `𝔭 = (π)`, on Fourier–Bessel expansions: its
-right cosets are represented, for `𝔭 ∤ 𝔑`, by `(1, β; 0, π)`, `β ∈ 𝒪_K / 𝔭`, and `(π, 0; 0, 1)`,
-whose `SL(2, ℂ)`-representatives are upper triangular with `a = π^{-1/2}`, `ab = σ(β) / π`, and
+These are the terms of the Hecke operator `T_𝔭`, `𝔭 = (π)`, on Fourier–Bessel expansions: its right
+cosets are represented, for `𝔭 ∤ 𝔑`, by `(1, β; 0, π)`, `β ∈ 𝒪_K / 𝔭`, and `(π, 0; 0, 1)`, whose
+`SL(2, ℂ)`-representatives are upper triangular with `a = π^{-1/2}`, `ab = σ(β) / π`, and
 `a = π^{1/2}`, `b = 0`; the resulting action of `T_𝔭` on the Fourier–Bessel coefficients is in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerHecke`.
 

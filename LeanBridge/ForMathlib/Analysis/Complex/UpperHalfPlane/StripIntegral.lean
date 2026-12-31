@@ -9,8 +9,8 @@ import Mathlib.NumberTheory.ModularForms.Petersson
 /-!
 # Petersson integrals over a vertical strip
 
-The invariant measure `dx dy / y²` on `ℍ` restricted to the vertical strip `S_w = {0 ≤ Re z < w}`
-is the Lebesgue measure on `[0, w) × (0, ∞)` with density `y⁻²`. For a function
+The invariant measure `dx dy / y²` on `ℍ` restricted to the vertical strip `S_w = {0 ≤ Re z < w}` is
+the Lebesgue measure on `[0, w) × (0, ∞)` with density `y⁻²`. For a function
 `F(z) = Σ_{m ≥ 0} a_m e^{2πi m z / w}` on `ℍ`, the expansion converges absolutely (it converges at
 height `y / 2`), the integral over `[0, w)` of `conj(e^{2πi n z / w}) F(z)` at height `y` picks out
 `w a_n e^{-4π n y / w}`, and the Petersson integral over the strip is
@@ -112,8 +112,8 @@ lemma setOfPred_re_mem_eq : {z : ℍ | z.re ∈ s} = {z : ℍ | z.re ∈ s ∧ z
   Set.ext fun z ↦ (and_iff_left z.im_pos).symm
 
 /-- **The integral over a vertical strip in coordinates**: the integral over
-`{z ∈ ℍ | 0 ≤ Re z < b}` for the invariant measure is the Lebesgue integral over
-`[0, b) × (0, ∞)` of `y⁻² g(x + iy)`. -/
+`{z ∈ ℍ | 0 ≤ Re z < b}` for the invariant measure is the Lebesgue integral over `[0, b) × (0, ∞)`
+of `y⁻² g(x + iy)`. -/
 lemma setIntegral_re_mem_Ico : ∫ z in {z : ℍ | z.re ∈ Ico 0 b}, g z =
     ∫ p in Ico 0 b ×ˢ Ioi 0, ((p.2 ^ 2)⁻¹ : ℝ) • g (ofComplex (p.1 + p.2 * Complex.I)) :=
   setOfPred_re_mem_eq ▸ setIntegral_re_im_mem_prod g measurableSet_Ico measurableSet_Ioi subset_rfl
@@ -154,8 +154,8 @@ lemma integral_exp_two_pi_I_mul (hw : 0 < w) (j : ℤ) : ∫ x in (0 : ℝ)..w,
     rw [h1]
     simp
 
-/-- **The Fourier coefficient at height `y`**: if `G(x + iy) = Σ_m a_m e^{2πi m (x + iy) / w}`
-for every `x` with `Σ |a_m| e^{-2π m y / w} < ∞`, then
+/-- **The Fourier coefficient at height `y`**: if `G(x + iy) = Σ_m a_m e^{2πi m (x + iy) / w}` for
+every `x` with `Σ |a_m| e^{-2π m y / w} < ∞`, then
 `∫_0^w conj(e^{2πi n (x + iy) / w}) G(x + iy) dx = w e^{-4π n y / w} a_n`. -/
 lemma integral_conj_exp_mul_eq (hw : 0 < w) (G : ℂ → ℂ)
     (hG : ∀ x : ℝ, HasSum (fun m : ℕ ↦

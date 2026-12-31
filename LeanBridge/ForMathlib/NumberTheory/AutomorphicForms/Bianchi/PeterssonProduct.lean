@@ -5,8 +5,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.FiniteDimensi
 
 Let `K` be an imaginary quadratic field of class number `1`, embedded in `ℂ` by `σ`, and `𝔑 ≠ 0` an
 ideal of `𝒪_K`. By reduction theory, `ℋ₃` is covered by the translates under `Γ̄₀(𝔑)` of a set of
-finite hyperbolic volume, a finite union of translates of the Siegel set
-`{(x, y) : x ∈ P, y ≥ y₀}`. So **the fundamental domains of `Γ̄₀(𝔑)` have finite volume**
+finite hyperbolic volume, a finite union of translates of the Siegel set `{(x, y) : x ∈ P, y ≥ y₀}`.
+So **the fundamental domains of `Γ̄₀(𝔑)` have finite volume**
 (`HyperbolicThreeSpace.hyperbolicVolume_lt_top`). As the invariant norm of a cusp form is bounded
 (`HyperbolicThreeSpace.exists_bianchiNormSq_le`), the function `y^k ⟨F, G⟩_k` is integrable on the
 fundamental domains, for `F`, `G` in `S_k(𝔑)`, and the **Petersson product**

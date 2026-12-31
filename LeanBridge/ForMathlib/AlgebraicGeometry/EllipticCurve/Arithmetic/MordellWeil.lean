@@ -14,15 +14,15 @@ consequences of finite generation.
   and unit hypotheses, as the input of the descent
   (`WeierstrassCurve.Affine.finiteIndex_range_nsmulAddMonoidHom_two`); over a number field it holds
   for every `n` and every Weierstrass equation.
-* The structure theorem `E(K) ≅ ℤ ^ r × E(K)_tors`, where `r = Module.finrank ℤ E(K)` is the rank
-  of `E(K)` (LMFDB `ec.rank`) and `E(K)_tors` is its torsion subgroup.
+* The structure theorem `E(K) ≅ ℤ ^ r × E(K)_tors`, where `r = Module.finrank ℤ E(K)` is the rank of
+  `E(K)` (LMFDB `ec.rank`) and `E(K)_tors` is its torsion subgroup.
 
 ## Main results
 
 * `WeierstrassCurve.Affine.finiteIndex_range_nsmulAddMonoidHom_of_numberField`: **the weak
   Mordell–Weil theorem**, `E(K)/nE(K)` is finite for every `n ≠ 0`.
-* `WeierstrassCurve.Affine.nonempty_addEquiv_pi_int_prod_torsion_of_numberField`: **the
-  Mordell–Weil theorem** in structure form, `E(K) ≃+ ℤ ^ r × E(K)_tors` with `r` the rank of `E(K)`.
+* `WeierstrassCurve.Affine.nonempty_addEquiv_pi_int_prod_torsion_of_numberField`: **the Mordell–Weil
+  theorem** in structure form, `E(K) ≃+ ℤ ^ r × E(K)_tors` with `r` the rank of `E(K)`.
 -/
 
 namespace WeierstrassCurve.Affine

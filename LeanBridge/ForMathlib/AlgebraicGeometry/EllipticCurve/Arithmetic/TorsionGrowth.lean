@@ -6,20 +6,19 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
 /-!
 # Torsion growth of an elliptic curve in field extensions
 
-Let `E` be an elliptic curve over a field `k` and `K` an extension of `k`. Base change embeds
-`E(k)` in `E(K)` (`WeierstrassCurve.Affine.Point.baseChange`), and with it `E(k)_tors` in
-`E(K)_tors`. There is **torsion growth** from `k` to `K` (LMFDB `ec.q.torsion_growth`, where
-`k = ℚ` and `K` is a number field) when `E(K)_tors` is strictly larger than the image of
-`E(k)_tors`, and the torsion growth in `K` is **primitive** when moreover `E(K)_tors` is strictly
-larger than `E(K')_tors` for every proper subfield `K'` of `K` containing `k`; over `k = ℚ` these
-are all the proper subfields of `K`. Here `E(k)` is the group of points of the base change `W⁄k`,
-which is `W` itself.
+Let `E` be an elliptic curve over a field `k` and `K` an extension of `k`. Base change embeds `E(k)`
+in `E(K)` (`WeierstrassCurve.Affine.Point.baseChange`), and with it `E(k)_tors` in `E(K)_tors`.
+There is **torsion growth** from `k` to `K` (LMFDB `ec.q.torsion_growth`, where `k = ℚ` and `K` is a
+number field) when `E(K)_tors` is strictly larger than the image of `E(k)_tors`, and the torsion
+growth in `K` is **primitive** when moreover `E(K)_tors` is strictly larger than `E(K')_tors` for
+every proper subfield `K'` of `K` containing `k`; over `k = ℚ` these are all the proper subfields of
+`K`. Here `E(k)` is the group of points of the base change `W⁄k`, which is `W` itself.
 
 ## Main definitions
 
 * `WeierstrassCurve.HasTorsionGrowth`: torsion growth from `k` to `K` (LMFDB `ec.q.torsion_growth`).
-* `WeierstrassCurve.HasPrimitiveTorsionGrowth`: primitive torsion growth in `K`
-  (LMFDB `ec.q.torsion_growth`).
+* `WeierstrassCurve.HasPrimitiveTorsionGrowth`: primitive torsion growth in `K` (LMFDB
+  `ec.q.torsion_growth`).
 
 ## Main results
 
@@ -46,8 +45,8 @@ def HasTorsionGrowth : Prop :=
 
 /-- The torsion growth in `K` is **primitive** (LMFDB `ec.q.torsion_growth`) if there is torsion
 growth from `k` to `K` and `E(K)_tors` is strictly larger than the image of `E(K')_tors` for every
-proper subfield `K'` of `K` containing `k`. Over `k = ℚ`, these are all the proper subfields of
-`K`. -/
+proper subfield `K'` of `K` containing `k`. Over `k = ℚ`, these are all the proper subfields of `K`.
+-/
 def HasPrimitiveTorsionGrowth : Prop :=
   W.HasTorsionGrowth K ∧ ∀ K' : IntermediateField k K, K' ≠ ⊤ →
     (AddCommGroup.torsion (W⁄K').toAffine.Point).map (Point.map K'.val) <

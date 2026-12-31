@@ -11,30 +11,30 @@ invertible diagonal matrices. That conjugate is then the whole diagonal torus, o
 Over `𝔽₂` the torus is trivial. Otherwise `F` has an element `c ≠ 0, 1`; an element `a` of `A`
 outside `F` has a translate `a + t`, `t ∈ {0, 1, c}`, that is a unit, since the determinant of
 multiplication by `a + t` is a monic quadratic polynomial in `t`, and the three values cannot all
-vanish. The matrix of multiplication by `u = a + t` is then diagonal with distinct entries, so
-every diagonal matrix is the matrix of multiplication by some `α + β u`, `α, β ∈ F`, and every
-invertible one by a unit of `A`. So the split Cartan subgroups are exactly the conjugates of the
-diagonal torus, which is isomorphic to `Fˣ × Fˣ`.
+vanish. The matrix of multiplication by `u = a + t` is then diagonal with distinct entries, so every
+diagonal matrix is the matrix of multiplication by some `α + β u`, `α, β ∈ F`, and every invertible
+one by a unit of `A`. So the split Cartan subgroups are exactly the conjugates of the diagonal
+torus, which is isomorphic to `Fˣ × Fˣ`.
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.diagonalTorusMulEquivProd` (LMFDB `gl2.split_cartan`): the
-  isomorphism of the diagonal torus of `GL₂(F)` with `Fˣ × Fˣ`.
+* `Matrix.GeneralLinearGroup.diagonalTorusMulEquivProd` (LMFDB `gl2.split_cartan`): the isomorphism
+  of the diagonal torus of `GL₂(F)` with `Fˣ × Fˣ`.
 
 ## Main results
 
 * `Matrix.GeneralLinearGroup.isUnit_iff_det_leftMulMatrix_ne_zero`: an element of a free algebra of
   finite rank over a field is a unit exactly when the determinant of multiplication by it is
   nonzero.
-* `Matrix.GeneralLinearGroup.exists_det_leftMulMatrix_add_algebraMap_ne_zero`: over a field with
-  an element other than `0` and `1`, every element of a free rank-2 algebra has a translate by a
-  scalar that is a unit.
-* `Matrix.GeneralLinearGroup.cartanSubgroup_eq_diagonalTorus_of_le`: a Cartan subgroup consisting
-  of diagonal matrices is the whole diagonal torus.
-* `Matrix.GeneralLinearGroup.IsSplitCartanSubgroup.exists_map_conj_eq` (LMFDB
-  `gl2.split_cartan`): every split Cartan subgroup is conjugate to the diagonal torus.
-* `Matrix.GeneralLinearGroup.isSplitCartanSubgroup_iff` (LMFDB `gl2.split_cartan`): the split
-  Cartan subgroups are exactly the conjugates of the diagonal torus.
+* `Matrix.GeneralLinearGroup.exists_det_leftMulMatrix_add_algebraMap_ne_zero`: over a field with an
+  element other than `0` and `1`, every element of a free rank-2 algebra has a translate by a scalar
+  that is a unit.
+* `Matrix.GeneralLinearGroup.cartanSubgroup_eq_diagonalTorus_of_le`: a Cartan subgroup consisting of
+  diagonal matrices is the whole diagonal torus.
+* `Matrix.GeneralLinearGroup.IsSplitCartanSubgroup.exists_map_conj_eq` (LMFDB `gl2.split_cartan`):
+  every split Cartan subgroup is conjugate to the diagonal torus.
+* `Matrix.GeneralLinearGroup.isSplitCartanSubgroup_iff` (LMFDB `gl2.split_cartan`): the split Cartan
+  subgroups are exactly the conjugates of the diagonal torus.
 -/
 
 open Matrix Module TauCeti
@@ -60,9 +60,9 @@ lemma isUnit_iff_det_leftMulMatrix_ne_zero (x : A) :
   rw [← Algebra.lmul_isUnit_iff (R := F), LinearMap.isUnit_iff_isUnit_det,
     ← LinearMap.det_toMatrix b, ← Algebra.leftMulMatrix_apply, isUnit_iff_ne_zero]
 
-/-- **Every element of a free rank-2 algebra over a field with an element `c ≠ 0, 1` has a
-translate by a scalar that is a unit**: the determinant of multiplication by `a + t` is a monic
-quadratic polynomial in `t`, which cannot vanish at `0`, `1` and `c`. -/
+/-- **Every element of a free rank-2 algebra over a field with an element `c ≠ 0, 1` has a translate
+by a scalar that is a unit**: the determinant of multiplication by `a + t` is a monic quadratic
+polynomial in `t`, which cannot vanish at `0`, `1` and `c`. -/
 lemma exists_det_leftMulMatrix_add_algebraMap_ne_zero (a : A) {c : F} (hc : c ≠ 0) (hc₁ : c ≠ 1) :
     ∃ t : F, (Algebra.leftMulMatrix b (a + algebraMap F A t)).det ≠ 0 := by
   by_contra h

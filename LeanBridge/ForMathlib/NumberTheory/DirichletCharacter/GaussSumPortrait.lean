@@ -22,24 +22,24 @@ The LMFDB draws a Dirichlet character `χ` of modulus `N` through its partial Ga
   `|τ_a(χ)| < √N` for every `a` coprime to `N`.
 * For `a` coprime to `N`, `τ_a(χ) = χ̄(a) τ_1(χ)`, so the complete Gauss sums at the units are the
   points `τ_1(χ) ζ`, `ζ` an `n`-th root of unity, `n` the order of `χ`: the vertices
-  `τ_1(χ) e^{2πik/n}` of a regular `n`-gon. When `χ` is primitive, they are `n` distinct points,
-  and they are the complete Gauss sums on the circle of radius `√N`.
+  `τ_1(χ) e^{2πik/n}` of a regular `n`-gon. When `χ` is primitive, they are `n` distinct points, and
+  they are the complete Gauss sums on the circle of radius `√N`.
 * `S_{-a}(k)` is the complex conjugate of `S_a(k)` when `χ` is real, so the points `S_a(k)` of a
   real character are symmetric about the real axis.
 * For the principal character, `S_0(k)` is the number of integers in `[1, k]` coprime to `N`, and
   `S_0(N) = τ_0 = φ(N)`.
 
-The converse for imprimitive characters rests on Parseval's identity
-`∑_a |τ_a(χ)|² = N φ(N)` and on a nonzero Gauss sum at a non-unit: if `χ` is induced by the
-primitive character `ψ` of modulus `d < N`, then `τ_{N/d}(χ)` is a positive multiple of `τ(ψ) ≠ 0`.
-That the Gauss sum of a primitive character does not vanish is, for any primitive additive
-character, Tau Ceti's `DirichletCharacter.gaussSum_ne_zero_of_isPrimitive`, at the pin; the case of
-the standard additive character is proved here and should be replaced by it.
+The converse for imprimitive characters rests on Parseval's identity `∑_a |τ_a(χ)|² = N φ(N)` and on
+a nonzero Gauss sum at a non-unit: if `χ` is induced by the primitive character `ψ` of modulus
+`d < N`, then `τ_{N/d}(χ)` is a positive multiple of `τ(ψ) ≠ 0`. That the Gauss sum of a primitive
+character does not vanish is, for any primitive additive character, Tau Ceti's
+`DirichletCharacter.gaussSum_ne_zero_of_isPrimitive`, at the pin; the case of the standard additive
+character is proved here and should be replaced by it.
 
 ## Main definitions
 
-* `DirichletCharacter.partialGaussSum` (LMFDB `portrait.character.dirichlet`): the partial Gauss
-  sum `S_a(k)`.
+* `DirichletCharacter.partialGaussSum` (LMFDB `portrait.character.dirichlet`): the partial Gauss sum
+  `S_a(k)`.
 
 ## Main results
 
@@ -51,18 +51,18 @@ the standard additive character is proved here and should be replaced by it.
 * `DirichletCharacter.partialGaussSum_succ_of_not_coprime`: a stage not coprime to `N` repeats the
   previous one.
 * `DirichletCharacter.partialGaussSum_neg`: `S_{-a}(k) = conj (S_a(k))` for a real character.
-* `DirichletCharacter.image_conj_range_partialGaussSum`: the points `S_a(k)` of a real character
-  are symmetric about the real axis.
+* `DirichletCharacter.image_conj_range_partialGaussSum`: the points `S_a(k)` of a real character are
+  symmetric about the real axis.
 * `DirichletCharacter.partialGaussSum_one_zero`: for the principal character, `S_0(k)` counts the
   integers in `[1, k]` coprime to `N`.
 * `DirichletCharacter.gaussSum_one_mulShift_zero`: for the principal character, `τ_0 = φ(N)`.
 * `DirichletCharacter.partialGaussSum_one_zero_modulus`: for the principal character,
   `S_0(N) = φ(N)`.
 * `DirichletCharacter.gaussSum_mulShift_unit`: `τ_a(χ) = χ̄(a) τ_1(χ)` for `a` coprime to `N`.
-* `DirichletCharacter.norm_gaussSum_mulShift_of_isPrimitive` (LMFDB
-  `portrait.character.dirichlet`): `|τ_a(χ)| = √N` for primitive `χ` and `a` coprime to `N`.
-* `DirichletCharacter.gaussSum_mulShift_eq_zero_of_isPrimitive`: `τ_a(χ) = 0` for primitive `χ`
-  and `a` not coprime to `N`.
+* `DirichletCharacter.norm_gaussSum_mulShift_of_isPrimitive` (LMFDB `portrait.character.dirichlet`):
+  `|τ_a(χ)| = √N` for primitive `χ` and `a` coprime to `N`.
+* `DirichletCharacter.gaussSum_mulShift_eq_zero_of_isPrimitive`: `τ_a(χ) = 0` for primitive `χ` and
+  `a` not coprime to `N`.
 * `DirichletCharacter.ncard_setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive`: for primitive
   `χ`, exactly `φ(N)` of the `τ_a(χ)` lie on the circle of radius `√N`.
 * `DirichletCharacter.range_gaussSum_mulShift_units`: the complete Gauss sums at the units are the
@@ -74,8 +74,7 @@ the standard additive character is proved here and should be replaced by it.
   radius `√N` are these points.
 * `DirichletCharacter.ncard_range_gaussSum_mulShift_units_of_isPrimitive`: for primitive `χ`, there
   are `n` of them.
-* `DirichletCharacter.sum_norm_sq_gaussSum_mulShift`: Parseval's identity
-  `∑_a |τ_a(χ)|² = N φ(N)`.
+* `DirichletCharacter.sum_norm_sq_gaussSum_mulShift`: Parseval's identity `∑_a |τ_a(χ)|² = N φ(N)`.
 * `DirichletCharacter.isPrimitive_iff_forall_norm_gaussSum_mulShift_eq_sqrt` (LMFDB
   `portrait.character.dirichlet`): `χ` is primitive if and only if `|τ_a(χ)| = √N` for every `a`
   coprime to `N`.
@@ -109,8 +108,8 @@ variable (χ : DirichletCharacter ℂ N) (a : ZMod N) (k : ℕ) (u : (ZMod N)ˣ)
   (ψ : DirichletCharacter ℂ 1) (b : ZMod 1)
 
 /-- The **partial Gauss sum** `S_a(k) = ∑_{n = 1}^{k} χ(n) e^{2πian/N}` (LMFDB
-`portrait.character.dirichlet`) of a Dirichlet character `χ` of modulus `N`, at a residue `a`
-modulo `N`. -/
+`portrait.character.dirichlet`) of a Dirichlet character `χ` of modulus `N`, at a residue `a` modulo
+`N`. -/
 noncomputable def partialGaussSum : ℂ :=
   ∑ n ∈ Icc 1 k, χ n * stdAddChar (a * (n : ZMod N))
 
@@ -255,8 +254,8 @@ lemma setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive (hχ : χ.IsPrimit
       Set.range ((↑) : (ZMod N)ˣ → ZMod N) :=
   Set.ext fun _ ↦ χ.norm_gaussSum_mulShift_eq_sqrt_iff_of_isPrimitive hχ
 
-/-- **The portrait of a primitive character has `φ(N)` dots on the circle**: exactly `φ(N)` of
-the complete Gauss sums `τ_a(χ)` have absolute value `√N`, those with `a` coprime to `N`. -/
+/-- **The portrait of a primitive character has `φ(N)` dots on the circle**: exactly `φ(N)` of the
+complete Gauss sums `τ_a(χ)` have absolute value `√N`, those with `a` coprime to `N`. -/
 lemma ncard_setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive (hχ : χ.IsPrimitive) :
     {a : ZMod N | ‖gaussSum χ (stdAddChar.mulShift a)‖ = √N}.ncard = N.totient := by
   rw [χ.setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive hχ,
@@ -302,8 +301,8 @@ lemma image_setOfPred_norm_gaussSum_mulShift_eq_sqrt_of_isPrimitive (hχ : χ.Is
     ← χ.range_gaussSum_mulShift_units_eq_image_exp]
   rfl
 
-/-- **For a primitive character, the regular `n`-gon has `n` distinct vertices**, `n` the order
-of `χ`. -/
+/-- **For a primitive character, the regular `n`-gon has `n` distinct vertices**, `n` the order of
+`χ`. -/
 lemma ncard_range_gaussSum_mulShift_units_of_isPrimitive (hχ : χ.IsPrimitive) :
     (Set.range fun u : (ZMod N)ˣ ↦ gaussSum χ (stdAddChar.mulShift (u : ZMod N))).ncard =
       orderOf χ := by
@@ -413,8 +412,8 @@ lemma isPrimitive_iff_forall_norm_gaussSum_mulShift_eq_sqrt :
   exact (χ.norm_gaussSum_lt_sqrt_of_not_isPrimitive hχ).ne h1
 
 variable {a} in
-/-- **The coprime dots of an imprimitive character lie strictly inside the circle**:
-`|τ_a(χ)| < √N` for every `a` coprime to `N`. -/
+/-- **The coprime dots of an imprimitive character lie strictly inside the circle**: `|τ_a(χ)| < √N`
+for every `a` coprime to `N`. -/
 lemma norm_gaussSum_mulShift_lt_sqrt_of_not_isPrimitive (hχ : ¬χ.IsPrimitive) (ha : IsUnit a) :
     ‖gaussSum χ (stdAddChar.mulShift a)‖ < √N := by
   rw [← ha.unit_spec, norm_gaussSum_mulShift_unit]

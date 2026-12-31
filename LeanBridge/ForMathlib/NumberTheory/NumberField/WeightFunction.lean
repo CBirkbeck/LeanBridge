@@ -7,8 +7,8 @@ import Mathlib.GroupTheory.OrderOfElement
 Inertial height functions, which order the Galois representations `Gal(ℚ̄/ℚ) → G` into a finite
 group `G` (equivalently, number fields with Galois group `G`) for counting, are built from a weight
 function on `G`: a function `G → ℝ≥0` vanishing exactly at the identity and invariant under
-conjugation and under powering by integers prime to the order of `G`. The weight function equal
-to `1` away from the identity gives the radical discriminant.
+conjugation and under powering by integers prime to the order of `G`. The weight function equal to
+`1` away from the identity gives the radical discriminant.
 
 ## Main definitions
 
@@ -33,8 +33,8 @@ variable (G : Type*) [Group G]
 for every natural number `n` prime to the order of `G`.
 
 The LMFDB knowl asks for the last condition for the `n` with `n ∤ #G`, which no function vanishing
-only at the identity satisfies for a nontrivial finite `G` (take `n` a multiple of `#G` not
-dividing `#G`); its gloss "invariant under invertible powering" is the condition imposed here. -/
+only at the identity satisfies for a nontrivial finite `G` (take `n` a multiple of `#G` not dividing
+`#G`); its gloss "invariant under invertible powering" is the condition imposed here. -/
 structure WeightFunction where
   /-- The function. -/
   toFun : G → ℝ≥0

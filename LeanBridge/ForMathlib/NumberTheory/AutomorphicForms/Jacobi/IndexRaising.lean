@@ -41,8 +41,8 @@ namespace ModularForm
 
 variable {k : ℤ} {φ : ℍ × ℂ → ℂ} (p q s : ℤ) (τ : ℍ) {m : ℕ} (t : ℕ × ℕ × ℕ) (x : ℍ × ℂ)
 
-/-- The point `(pτ + q)/s` of the upper half-plane, for integers `p, s > 0`, and the junk value
-`τ` otherwise. -/
+/-- The point `(pτ + q)/s` of the upper half-plane, for integers `p, s > 0`, and the junk value `τ`
+otherwise. -/
 noncomputable def affinePoint : ℍ :=
   if h : 0 < p ∧ 0 < s then UpperHalfPlane.mk ((p * τ + q) / s) <| by
     have h' : ((p * τ + q) / s : ℂ).im = p * τ.im / s := by
@@ -149,8 +149,8 @@ private lemma cosetS_cosetS (ha : 0 < a) (hg : 0 < g) (hcop : b₁.Coprime d₁)
     val_neg_inv_val_neg_inv hb₁ hcop]
 
 variable (k φ) in
-/-- The term `a^k φ((aτ + b)/d, az)` of the index raising operator for the coset of
-`(a, b; 0, d)`, `t = (a, b, d)`. -/
+/-- The term `a^k φ((aτ + b)/d, az)` of the index raising operator for the coset of `(a, b; 0, d)`,
+`t = (a, b, d)`. -/
 noncomputable def cosetTerm : ℂ :=
   (t.1 : ℂ) ^ k * φ (affinePoint t.1 t.2.1 t.2.2 x.1, t.1 * x.2)
 
@@ -203,11 +203,11 @@ private lemma eq_gcd_mul : t = (t.1, t.2.1.gcd t.2.2 * (t.2.1 / t.2.1.gcd t.2.2)
   rw [Nat.mul_div_cancel' (Nat.gcd_dvd_left _ _), Nat.mul_div_cancel' (Nat.gcd_dvd_right _ _)]
 
 variable (k φ m) in
-/-- The **index raising operator** `V_m` of Eichler and Zagier (§4) on functions `φ : ℍ × ℂ → ℂ`,
-in weight `k`: `(φ ∣ V_m)(τ, z) = m⁻¹ ∑ a^k φ((aτ + b)/d, az)` over the representatives
-`(a, b; 0, d)`, `ad = m`, `0 ≤ b < d`, of `SL(2, ℤ) \ M_m`, that is
-`m^{k-1} ∑ d^{-k} φ((aτ + b)/d, az)`. For `m ≥ 1` it maps Jacobi forms of weight `k` and index `1`
-to Jacobi forms of weight `k` and index `m`. -/
+/-- The **index raising operator** `V_m` of Eichler and Zagier (§4) on functions `φ : ℍ × ℂ → ℂ`, in
+weight `k`: `(φ ∣ V_m)(τ, z) = m⁻¹ ∑ a^k φ((aτ + b)/d, az)` over the representatives `(a, b; 0, d)`,
+`ad = m`, `0 ≤ b < d`, of `SL(2, ℤ) \ M_m`, that is `m^{k-1} ∑ d^{-k} φ((aτ + b)/d, az)`. For
+`m ≥ 1` it maps Jacobi forms of weight `k` and index `1` to Jacobi forms of weight `k` and index
+`m`. -/
 noncomputable def indexRaising : ℂ :=
   (m : ℂ)⁻¹ * ∑ t ∈ cosetReps m, cosetTerm k φ t x
 

@@ -13,9 +13,9 @@ elements `Nat.card (X.PointOver K L)` is the number of points of `X` over `L`, f
 `L = 𝔽_{q^n}`.
 
 Indeed `X` is quasi-compact, so finitely many affine charts `Spec Rⱼ ⟶ X` cover it, and the rings
-`Rⱼ` are finitely generated over `K`, hence as rings, `K` being finite. A morphism `Spec L ⟶ X`
-from the spectrum of a field has image a point, so it factors through one of these charts, where it
-is given by a ring homomorphism `Rⱼ → L`; and there are finitely many ring homomorphisms from a
+`Rⱼ` are finitely generated over `K`, hence as rings, `K` being finite. A morphism `Spec L ⟶ X` from
+the spectrum of a field has image a point, so it factors through one of these charts, where it is
+given by a ring homomorphism `Rⱼ → L`; and there are finitely many ring homomorphisms from a
 finitely generated ring to the finite ring `L`, determined by the images of the generators.
 
 ## Main results

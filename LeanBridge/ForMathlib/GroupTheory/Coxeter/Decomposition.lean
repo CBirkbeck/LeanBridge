@@ -83,9 +83,9 @@ lemma restrictMulEquivParabolic_simple (J : Set B) (i : J) :
     (cs.restrictMulEquivParabolic J ((M.restrict J).simple i) : W) = cs.simple i :=
   parabolicHom_simple (M.restrict J).toCoxeterSystem (M.restrict_apply J) i
 
-/-- **A Coxeter group is the direct product of the Coxeter groups of the connected components of
-its Coxeter graph** (LMFDB `group.coxeter`), when they are finitely many: the restriction of the
-Coxeter matrix to each component is irreducible. -/
+/-- **A Coxeter group is the direct product of the Coxeter groups of the connected components of its
+Coxeter graph** (LMFDB `group.coxeter`), when they are finitely many: the restriction of the Coxeter
+matrix to each component is irreducible. -/
 noncomputable def piRestrictMulEquiv [Finite M.graph.ConnectedComponent] :
     (∀ K : M.graph.ConnectedComponent, (M.restrict K.supp).Group) ≃* W :=
   letI : Fintype M.graph.ConnectedComponent := .ofFinite _

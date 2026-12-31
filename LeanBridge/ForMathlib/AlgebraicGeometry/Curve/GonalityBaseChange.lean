@@ -46,34 +46,34 @@ projective line, so that both minima exist and the inequality always holds: this
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.constantCompositum_eq_top_of_isPullback`: the function field of the
-  base change `X_L` is the compositum `K(X) · L`.
+* `AlgebraicGeometry.Scheme.constantCompositum_eq_top_of_isPullback`: the function field of the base
+  change `X_L` is the compositum `K(X) · L`.
 * `AlgebraicGeometry.Scheme.finrank_adjoin_functionFieldMap_of_isPullback`: the degree
   `[L(X_L) : L(t)]` over a rational function `t` on `X` is `[K(X) : K(t)]`.
-* `AlgebraicGeometry.Scheme.Hom.isDominant_baseChangeProjectiveLine` (LMFDB `ag.gonality`): the
-  base extension of a dominant morphism to the projective line is dominant.
+* `AlgebraicGeometry.Scheme.Hom.isDominant_baseChangeProjectiveLine` (LMFDB `ag.gonality`): the base
+  extension of a dominant morphism to the projective line is dominant.
 * `AlgebraicGeometry.Scheme.Hom.functionFieldDegree_baseChangeProjectiveLine`: it has the same
   degree.
-* `AlgebraicGeometry.Scheme.geometricGonality_le_gonality`: the function-field geometric gonality
-  of an algebraic curve is at most its function-field gonality.
+* `AlgebraicGeometry.Scheme.geometricGonality_le_gonality`: the function-field geometric gonality of
+  an algebraic curve is at most its function-field gonality.
 * `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_functionFieldDegree`: the geometric
   gonality is at most the degree of every dominant morphism to the projective line.
 * `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality`,
   `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_isNormalScheme` and
-  `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_smooth`
-  (LMFDB `ag.gonality`): the geometric gonality is at most the `K`-gonality.
+  `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_smooth` (LMFDB
+  `ag.gonality`): the geometric gonality is at most the `K`-gonality.
 * The instances `IsProper` and `Smooth` of `X_K̄ ↘ Spec K̄`: properness and smoothness over `K`
   carry over to the base change `X_K̄`.
 * The instance `IsDiscreteValuationRing` of the stalks of `X_K̄` at its codimension-one points, for
   a smooth variety `X` over `K`.
 * The instance `(X.geometricBaseChange K).left.IsAlgebraicCurveOver (AlgebraicClosure K)`: the base
   change `X_K̄` of an algebraic curve is an algebraic curve over `K̄`.
-* `AlgebraicGeometry.Scheme.exists_functionFieldDegree_eq_geometricMorphismGonality`
-  (LMFDB `ag.gonality_geom`): where `X_K̄` is normal, the geometric gonality is attained.
+* `AlgebraicGeometry.Scheme.exists_functionFieldDegree_eq_geometricMorphismGonality` (LMFDB
+  `ag.gonality_geom`): where `X_K̄` is normal, the geometric gonality is attained.
 * `AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality` and
-  `AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality_of_smooth`
-  (LMFDB `ag.gonality_geom`): where `X_K̄` is normal, for instance for smooth `X`, the geometric
-  gonality is the function-field gonality of `X_K̄`.
+  `AlgebraicGeometry.Scheme.geometricMorphismGonality_eq_geometricGonality_of_smooth` (LMFDB
+  `ag.gonality_geom`): where `X_K̄` is normal, for instance for smooth `X`, the geometric gonality
+  is the function-field gonality of `X_K̄`.
 
 ## References
 
@@ -127,10 +127,10 @@ lemma functionFieldMap_algebraMap_of_isPullback (H : IsPullback g (P ↘ Spec (.
       H.w, Category.assoc]
   exact congr($(Spec.map_injective h) c)
 
-/-- **The function field of a base change is the compositum**: for a base change
-`P = X ×_K Spec L` of an integral scheme `X` over `K` along a field extension `L / K`, with
-projection `g : P ⟶ X`, the function field of `P` is generated over `K(X)`, embedded by the pullback
-of rational functions `g^*`, by `L`. -/
+/-- **The function field of a base change is the compositum**: for a base change `P = X ×_K Spec L`
+of an integral scheme `X` over `K` along a field extension `L / K`, with projection `g : P ⟶ X`, the
+function field of `P` is generated over `K(X)`, embedded by the pullback of rational functions
+`g^*`, by `L`. -/
 lemma constantCompositum_eq_top_of_isPullback (H : IsPullback g (P ↘ Spec (.of L))
     (X ↘ Spec (.of K)) (Spec.map (CommRingCat.ofHom (algebraMap K L)))) :
     letI : Algebra X.functionField P.functionField := g.functionFieldMap.hom.toAlgebra
@@ -217,9 +217,9 @@ lemma finiteDimensional_adjoin_functionFieldMap_of_isPullback (H : IsPullback g
 variable [Algebra.IsAlgebraic K L] [GeometricallyIntegral (X ↘ Spec (.of K))]
 
 /-- **Degrees over a rational function under base change**: for a geometrically integral scheme `X`
-over `K`, an algebraic extension `L / K` and the projection `g : X_L ⟶ X`, the degree of
-`L(X_L)` over `L(g^* x)` is the degree of `K(X)` over `K(x)`, for every rational function `x` on `X`
-with `K(X) / K(x)` finite. -/
+over `K`, an algebraic extension `L / K` and the projection `g : X_L ⟶ X`, the degree of `L(X_L)`
+over `L(g^* x)` is the degree of `K(X)` over `K(x)`, for every rational function `x` on `X` with
+`K(X) / K(x)` finite. -/
 lemma finrank_adjoin_functionFieldMap_of_isPullback (H : IsPullback g (P ↘ Spec (.of L))
     (X ↘ Spec (.of K)) (Spec.map (CommRingCat.ofHom (algebraMap K L)))) (x : X.functionField)
     [FiniteDimensional K⟮x⟯ X.functionField] :
@@ -295,8 +295,8 @@ lemma isPullback_baseChangeProjectiveLine :
     (projectiveLine.isPullback_baseChangeProjection K L)
 
 /-- **The base extension of a dominant morphism is dominant** (LMFDB `ag.gonality`): if
-`f : X ⟶ ℙ¹_K` is dominant, so is its base extension `X_L ⟶ ℙ¹_L`, the base change of `f` along
-the open projection `ℙ¹_L ⟶ ℙ¹_K`. -/
+`f : X ⟶ ℙ¹_K` is dominant, so is its base extension `X_L ⟶ ℙ¹_L`, the base change of `f` along the
+open projection `ℙ¹_L ⟶ ℙ¹_K`. -/
 lemma isDominant_baseChangeProjectiveLine [IsDominant f] :
     IsDominant (baseChangeProjectiveLine H f) := by
   have : UniversallyOpen (projectiveLine.baseChangeProjection K L) :=
@@ -430,8 +430,8 @@ instance (y : CodimensionOnePoint (X.geometricBaseChange K).left) :
 variable (K X) [X.IsVarietyOver K] in
 /-- The **geometric gonality**, or **`K̄`-gonality** (LMFDB `ag.gonality_geom`), of a variety `X`
 over `K`, such as a geometrically integral curve: the gonality of its base change `X_K̄` to the
-algebraic closure `K̄` of `K`, the minimal degree of a dominant morphism `X_K̄ ⟶ ℙ¹_K̄` over
-`K̄`. -/
+algebraic closure `K̄` of `K`, the minimal degree of a dominant morphism `X_K̄ ⟶ ℙ¹_K̄` over `K̄`.
+-/
 noncomputable def geometricMorphismGonality : ℕ :=
   (X.geometricBaseChange K).left.morphismGonality (AlgebraicClosure K)
 
@@ -451,8 +451,8 @@ lemma geometricMorphismGonality_le_functionFieldDegree (f : X ⟶ projectiveLine
     Hom.isDominant_baseChangeProjectiveLine _ f, Module.finite_of_finrank_pos hpos, rfl⟩
 
 variable [IsIntegral X] [X.IsVarietyOver K] in
-/-- **The geometric gonality is at most the gonality** (LMFDB `ag.gonality`), for a variety `X`
-over `K` whose `K`-gonality is attained, that is positive. -/
+/-- **The geometric gonality is at most the gonality** (LMFDB `ag.gonality`), for a variety `X` over
+`K` whose `K`-gonality is attained, that is positive. -/
 lemma geometricMorphismGonality_le_morphismGonality (h : 0 < X.morphismGonality K) :
     X.geometricMorphismGonality K ≤ X.morphismGonality K := by
   rcases Nat.sInf_mem (Nat.nonempty_of_pos_sInf h) with ⟨f, _, _, hf, heq⟩

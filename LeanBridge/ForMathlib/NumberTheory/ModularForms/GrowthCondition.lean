@@ -8,14 +8,14 @@ import Mathlib.NumberTheory.ModularForms.QExpansion
 # The growth condition of modular forms
 
 A modular form `f` on the upper half-plane satisfies a growth condition which restricts the growth
-of `f(z)`, `z = x + iy`, as `y → ∞` (LMFDB `mf.growth_condition`), after moving any cusp to `∞`.
-The condition that covers both holomorphic forms and Maass forms is **moderate growth**:
-`f(z) = O(y^a)` as `y → ∞` for some real `a`. For a holomorphic periodic function it is equivalent
-to boundedness as `y → ∞`, the condition in Mathlib's definition of modular forms: in the
-coordinate `q = e^{2πiz/h}`, `q` times a power of `log |q|` tends to `0`, so the singularity of the
-cusp function at `q = 0` is removable. Hence the modular forms of weight `k` for an arithmetic
-subgroup `Γ` are exactly the holomorphic functions `f` with `f ∣[k] γ = f` for `γ ∈ Γ` whose
-translates `f ∣[k] γ`, `γ ∈ SL(2, ℤ)`, have moderate growth at `i∞`.
+of `f(z)`, `z = x + iy`, as `y → ∞` (LMFDB `mf.growth_condition`), after moving any cusp to `∞`. The
+condition that covers both holomorphic forms and Maass forms is **moderate growth**: `f(z) = O(y^a)`
+as `y → ∞` for some real `a`. For a holomorphic periodic function it is equivalent to boundedness as
+`y → ∞`, the condition in Mathlib's definition of modular forms: in the coordinate `q = e^{2πiz/h}`,
+`q` times a power of `log |q|` tends to `0`, so the singularity of the cusp function at `q = 0` is
+removable. Hence the modular forms of weight `k` for an arithmetic subgroup `Γ` are exactly the
+holomorphic functions `f` with `f ∣[k] γ = f` for `γ ∈ Γ` whose translates `f ∣[k] γ`,
+`γ ∈ SL(2, ℤ)`, have moderate growth at `i∞`.
 
 LeanBridge's `UpperHalfPlane.isBoundedAtImInfty_of_periodic_of_le_pow` (in the files on Weil's
 converse theorem) is the same removable singularity under a pointwise bound on a vertical strip;
@@ -24,13 +24,12 @@ here the hypothesis is the asymptotic bound along `atImInfty`, the filter of Mat
 
 ## Main definitions
 
-* `UpperHalfPlane.IsModerateGrowthAtImInfty` (LMFDB `mf.growth_condition`): moderate growth at
-  `i∞`.
+* `UpperHalfPlane.IsModerateGrowthAtImInfty` (LMFDB `mf.growth_condition`): moderate growth at `i∞`.
 
 ## Main results
 
-* `UpperHalfPlane.isBoundedAtImInfty_of_tendsto_mul_qParam`: a holomorphic `h`-periodic function
-  `f` with `f(z) e^{2πiz/h} → 0` at `i∞` is bounded there.
+* `UpperHalfPlane.isBoundedAtImInfty_of_tendsto_mul_qParam`: a holomorphic `h`-periodic function `f`
+  with `f(z) e^{2πiz/h} → 0` at `i∞` is bounded there.
 * `UpperHalfPlane.isBoundedAtImInfty_of_isModerateGrowthAtImInfty`: a holomorphic periodic function
   of moderate growth at `i∞` is bounded there.
 * `UpperHalfPlane.isModerateGrowthAtImInfty_iff_isBoundedAtImInfty` (LMFDB `mf.growth_condition`):
@@ -74,8 +73,8 @@ lemma tendsto_mul_qParam (hh : 0 < h) (hf : f =O[atImInfty] fun z ↦ z.im ^ a) 
     (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero a (2 * π / h) (by positivity)).comp
       (tendsto_comap : Tendsto im atImInfty atTop)
 
-/-- **A holomorphic periodic function `f` with `f(z) e^{2πiz/h} → 0` at `i∞` is bounded there**:
-if `f` is holomorphic on `ℍ` and `h`-periodic with `h > 0`, its cusp function `F`, with
+/-- **A holomorphic periodic function `f` with `f(z) e^{2πiz/h} → 0` at `i∞` is bounded there**: if
+`f` is holomorphic on `ℍ` and `h`-periodic with `h > 0`, its cusp function `F`, with
 `f(z) = F(e^{2πiz/h})`, then satisfies `q F(q) → 0` as `q → 0`, so `F` extends holomorphically to
 `0` (Riemann's removable singularity theorem), and `f` tends to `F(0)` at `i∞`. -/
 lemma isBoundedAtImInfty_of_tendsto_mul_qParam (hh : 0 < h) (hfper : Periodic (f ∘ ofComplex) h)
@@ -113,8 +112,7 @@ lemma isBoundedAtImInfty_of_tendsto_mul_qParam (hh : 0 < h) (hfper : Periodic (f
 
 /-- **A holomorphic periodic function of moderate growth at `i∞` is bounded there**: if `f` is
 holomorphic on `ℍ`, `h`-periodic with `h > 0` and `f(z) = O(y^a)` as `y → ∞`, then
-`f(z) e^{2πiz/h} → 0`, so `f` is bounded at `i∞` by
-`isBoundedAtImInfty_of_tendsto_mul_qParam`. -/
+`f(z) e^{2πiz/h} → 0`, so `f` is bounded at `i∞` by `isBoundedAtImInfty_of_tendsto_mul_qParam`. -/
 lemma isBoundedAtImInfty_of_isModerateGrowthAtImInfty (hh : 0 < h)
     (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDiff f) (hf : IsModerateGrowthAtImInfty f) :
     IsBoundedAtImInfty f :=
@@ -148,9 +146,9 @@ lemma isModerateGrowthAtImInfty_slash_iff (hf : ∀ g ∈ Γ, f ∣[k] g = f) (h
       (toConjAct (γ : GL (Fin 2) ℝ)⁻¹ • Γ).strictWidthInfty_mem_strictPeriods)
     (hfhol.slash k γ)
 
-/-- **Modular forms are the holomorphic invariant functions of moderate growth at the cusps**
-(LMFDB `mf.growth_condition`): for an arithmetic subgroup `Γ` of `GL(2, ℝ)`, a holomorphic function
-`f` with `f ∣[k] g = f` for every `g ∈ Γ` is a modular form of weight `k` for `Γ` exactly when
+/-- **Modular forms are the holomorphic invariant functions of moderate growth at the cusps** (LMFDB
+`mf.growth_condition`): for an arithmetic subgroup `Γ` of `GL(2, ℝ)`, a holomorphic function `f`
+with `f ∣[k] g = f` for every `g ∈ Γ` is a modular form of weight `k` for `Γ` exactly when
 `f ∣[k] γ` has moderate growth at `i∞` for every `γ ∈ SL(2, ℤ)`, that is, at every cusp. -/
 lemma exists_coe_eq_iff_forall_isModerateGrowthAtImInfty (hf : ∀ g ∈ Γ, f ∣[k] g = f)
     (hfhol : MDiff f) :

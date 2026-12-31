@@ -46,9 +46,9 @@ variety being unavailable.
 * `SatoTateGroup.diagonalTorus`: the diagonal torus `T` of `SU(2)`.
 * `SatoTateGroup.diagonalPairs`: the diagonal `{(P, P)}` of `SU(2) × SU(2)`.
 * `SatoTateGroup.ofPairBlock`: the Sato–Tate group of a closed subgroup of `SU(2) × SU(2)`.
-* `SatoTateGroup.AbelianSurfaceIdentityComponent` (LMFDB `g2c.st_group_identity_component`): the
-  six types of identity components, and
-  `SatoTateGroup.AbelianSurfaceIdentityComponent.toSatoTateGroup` their groups.
+* `SatoTateGroup.AbelianSurfaceIdentityComponent` (LMFDB `g2c.st_group_identity_component`): the six
+  types of identity components, and `SatoTateGroup.AbelianSurfaceIdentityComponent.toSatoTateGroup`
+  their groups.
 
 ## Main results
 
@@ -129,8 +129,8 @@ lemma transpose_pairBlock_mul_satoTateForm_mul (hP : P.det = 1) (hQ : Q.det = 1)
     transpose_mul_satoTateForm_two_mul, transpose_mul_satoTateForm_two_mul, hP, hQ, one_smul]
 
 /-- The embedding `SU(2) × SU(2) → USp(4)`, `(P, Q) ↦ pairBlock P Q`, acting as `P` on the span of
-`e₀, e₂` and as `Q` on the span of `e₁, e₃`, as a homomorphism to the unitary group `U(4)`; it
-takes values in `USp(4)` (`range_pairBlockHom_le`). -/
+`e₀, e₂` and as `Q` on the span of `e₁, e₃`, as a homomorphism to the unitary group `U(4)`; it takes
+values in `USp(4)` (`range_pairBlockHom_le`). -/
 noncomputable def pairBlockHom : SU₂ × SU₂ →* unitaryGroup (Fin 4) ℂ where
   toFun x := ⟨pairBlock x.1 x.2, pairBlock_mem_unitaryGroup (mem_specialUnitaryGroup_iff.mp x.1.2).1
     (mem_specialUnitaryGroup_iff.mp x.2.2).1⟩

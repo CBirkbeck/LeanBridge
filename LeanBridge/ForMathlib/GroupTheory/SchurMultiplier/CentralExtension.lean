@@ -6,11 +6,11 @@ import Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree
 # The Schur multiplier of the quotient of a central extension
 
 Let `π : C →* G` be a homomorphism whose kernel `N` lies in the centre of `C`, and let `σ : G → C`
-be a section of `π`. The factor set `α(g, h) = σ(g) σ(h) σ(gh)⁻¹` takes its values in `N ≤ Z(C)`
-and satisfies the cocycle identity, so pairing the inhomogeneous `2`-chains `Σ n_{g,h} [g, h]` of
-the trivial representation `ℤ` of `G` with `α` kills the boundaries. This gives a homomorphism
-`θ : H₂(G, ℤ) → Z(C)` from Mathlib's `groupHomology (Rep.trivial ℤ G ℤ) 2`, the Schur multiplier
-of `G` (LMFDB `group.schur_multiplier`).
+be a section of `π`. The factor set `α(g, h) = σ(g) σ(h) σ(gh)⁻¹` takes its values in `N ≤ Z(C)` and
+satisfies the cocycle identity, so pairing the inhomogeneous `2`-chains `Σ n_{g,h} [g, h]` of the
+trivial representation `ℤ` of `G` with `α` kills the boundaries. This gives a homomorphism
+`θ : H₂(G, ℤ) → Z(C)` from Mathlib's `groupHomology (Rep.trivial ℤ G ℤ) 2`, the Schur multiplier of
+`G` (LMFDB `group.schur_multiplier`).
 
 The image of `θ` is `N ∩ C'`. It lies in `N`, and in `C'` because the image of a cycle in the
 abelianization of `C` is the image of its boundary under `[g] ↦ σ(g) C'`. Conversely, if an element
@@ -30,15 +30,14 @@ extensions needs (LMFDB `group.stem_extension`), proved here from the chains alo
 
 ## Main results
 
-* `MonoidHom.mem_range_H2ToCenter_iff` (LMFDB `group.stem_extension`): the image of `θ` is
-  `N ∩ C'`.
+* `MonoidHom.mem_range_H2ToCenter_iff` (LMFDB `group.stem_extension`): the image of `θ` is `N ∩ C'`.
 * `MonoidHom.surjective_H2ToKerInfCommutator` (LMFDB `group.stem_extension`,
   `group.schur_multiplier`): `N ∩ C'` is a quotient of `H₂(G, ℤ)`.
 
 ## References
 
-* I. Schur, *Über die Darstellung der endlichen Gruppen durch gebrochene lineare Substitutionen*,
-  J. Reine Angew. Math. 127 (1904), 20–50.
+* I. Schur, *Über die Darstellung der endlichen Gruppen durch gebrochene lineare Substitutionen*, J.
+  Reine Angew. Math. 127 (1904), 20–50.
 * K. S. Brown, *Cohomology of Groups*, Graduate Texts in Mathematics 87, Springer (1982), §II.5.
 -/
 
@@ -51,8 +50,8 @@ namespace MonoidHom
 variable {G : Type} [Group G] {C : Type*} [Group C] (π : C →* G) (hπ : π.ker ≤ center C)
   (σ : G → C) (hσ : ∀ g, π (σ g) = g)
 
-/-- The factor set `(g, h) ↦ σ(g) σ(h) σ(gh)⁻¹` of a section `σ` of a homomorphism `π : C →* G`
-with central kernel, as a function to the centre of `C`. -/
+/-- The factor set `(g, h) ↦ σ(g) σ(h) σ(gh)⁻¹` of a section `σ` of a homomorphism `π : C →* G` with
+central kernel, as a function to the centre of `C`. -/
 def centralFactorSet (p : G × G) : center C :=
   ⟨σ p.1 * σ p.2 * (σ (p.1 * p.2))⁻¹, hπ <| by simp [hσ]⟩
 

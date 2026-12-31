@@ -13,9 +13,9 @@ Let `W` be a Weierstrass curve over a commutative ring `R`, and `projModel W` it
 `Y²Z + a₁XYZ + a₃YZ² = X³ + a₂X²Z + a₄XZ² + a₆Z³` (Tau Ceti's `WeierstrassCurve.projModel`). This
 file shows that `projModel W` is covered by two opens: the chart `D₊(Z)`, the affine cubic
 `R[x, y] ⧸ (f)`, and the part of the chart `D₊(Y)` where `∂W/∂Z` is invertible, which is standard
-smooth of relative dimension one over `R` by Tau Ceti. Indeed, in the chart `X = 1` the class of
-`Z` is a unit, since `W = Z q - X³`, and in the chart `Y = 1` the classes of `Z` and `∂W/∂Z`
-generate the unit ideal, since `∂W/∂Z ≡ 1 + a₁ x - a₂ x²` modulo `Z` and `x³ ≡ 0` there.
+smooth of relative dimension one over `R` by Tau Ceti. Indeed, in the chart `X = 1` the class of `Z`
+is a unit, since `W = Z q - X³`, and in the chart `Y = 1` the classes of `Z` and `∂W/∂Z` generate
+the unit ideal, since `∂W/∂Z ≡ 1 + a₁ x - a₂ x²` modulo `Z` and `x³ ≡ 0` there.
 
 Two consequences follow, with no hypothesis on `W`:
 
@@ -32,15 +32,15 @@ projective model of `V` (a `TauCeti.Model`), and at multiplicative reduction, Ma
 and `v(c₄) = 1`, its special fibre and its geometric special fibre are at worst nodal (LMFDB
 `g2c.semistable_reduction`, `ec.reduction_type`). Neither the conductor nor Tate's algorithm is
 used. So at multiplicative reduction the curve has semistable reduction as soon as each irreducible
-component of genus zero of the geometric special fibre has at least two singular points counted
-with multiplicity, the remaining condition of `AlgebraicGeometry.Scheme.IsSemistableOver`. That
+component of genus zero of the geometric special fibre has at least two singular points counted with
+multiplicity, the remaining condition of `AlgebraicGeometry.Scheme.IsSemistableOver`. That
 condition, which needs the normalisation of the nodal cubic (the projective line, with two points
 over the node), is not proved here.
 
 ## Main definitions
 
-* `WeierstrassCurve.chartRingTwoEquivPlaneCoordinateRing`: the chart `Z = 1` of the projective
-  cubic is the affine coordinate ring `R[x, y] ⧸ (f)`.
+* `WeierstrassCurve.chartRingTwoEquivPlaneCoordinateRing`: the chart `Z = 1` of the projective cubic
+  is the affine coordinate ring `R[x, y] ⧸ (f)`.
 * `WeierstrassCurve.chartPderivZ`: the class of `∂W/∂Z` in the chart `Y = 1`.
 * `WeierstrassCurve.nodalCover`: the open cover of the projective model by the chart `D₊(Z)` and the
   part of `D₊(Y)` where `∂W/∂Z` is invertible.
@@ -311,9 +311,9 @@ lemma affineAtWorstNodal_projModelOver {F : Type u} [Field F] {E : WeierstrassCu
     rw [chartι_projModelOver, h]
     exact (Affine.affineAtWorstNodal_planeCoordinateRing (E := E.toAffine) hΔ hc₄).comp_of_etale _
 
-/-- **The base change of the projective model to a field over which the curve has a node is at
-worst nodal**: for a ring homomorphism `φ : R → F` to a field with `Δ = 0` and `c₄ ≠ 0` for
-`W.map φ`, the base change of `projModel W` along `Spec φ` is at worst nodal over `F`. -/
+/-- **The base change of the projective model to a field over which the curve has a node is at worst
+nodal**: for a ring homomorphism `φ : R → F` to a field with `Δ = 0` and `c₄ ≠ 0` for `W.map φ`, the
+base change of `projModel W` along `Spec φ` is at worst nodal over `F`. -/
 lemma affineAtWorstNodal_pullback_projModelOver {F : Type u} [Field F] (φ : R →+* F)
     (hΔ : (W.map φ).Δ = 0) (hc₄ : (W.map φ).c₄ ≠ 0) : AffineAtWorstNodalOfRelativeDimensionOne
       (pullback.snd W.projModelOver (Spec.map (CommRingCat.ofHom φ))) := by

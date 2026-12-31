@@ -36,8 +36,8 @@ contrary to LMFDB `mf.bianchi.sign`.
 ## Main results
 
 * `HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank.eq`: the analytic rank is unique.
-* `HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank.sign_eq_neg_one_pow`: the sign of
-  the functional equation determines the parity of the analytic rank.
+* `HyperbolicThreeSpace.BianchiNewformOfWeight.IsAnalyticRank.sign_eq_neg_one_pow`: the sign of the
+  functional equation determines the parity of the analytic rank.
 * `HyperbolicThreeSpace.BianchiNewform.lCoeff_toBianchiNewformOfWeight` and
   `HyperbolicThreeSpace.BianchiNewform.isAnalyticRank_toBianchiNewformOfWeight_iff`: in weight `2`,
   the Dirichlet coefficients and the analytic rank are those of `BianchiNewform`.

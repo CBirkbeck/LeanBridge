@@ -17,10 +17,10 @@ undefined, `K_{ir}(0)` diverging.
 Every Maass cusp form with spectral parameter `r` (`λ = 1 + r²`) has the Fourier expansion
 `f(x, y) = ∑_{0 ≠ n ∈ ℤ[i]} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` of the knowl
 (`HyperbolicThreeSpace.HasPicardFourierExpansion`), with the coefficients `picardMaassCoeff f r`.
-The translations `x ↦ x + 1` and `x ↦ x + i` lie in `Γ`, so `f` is the sum of its Fourier series
-on `ℂ / ℤ[i]`, and its coefficients `a_n(y)` solve the differential equation of
-`HyperbolicThreeSpace.picardFourierCoeff_ode`. What is left is the growth condition that singles
-out the multiples of `y K_{ir}(2π|n|y)`, and square-integrability on `Γ \ ℋ₃` gives it: the set
+The translations `x ↦ x + 1` and `x ↦ x + i` lie in `Γ`, so `f` is the sum of its Fourier series on
+`ℂ / ℤ[i]`, and its coefficients `a_n(y)` solve the differential equation of
+`HyperbolicThreeSpace.picardFourierCoeff_ode`. What is left is the growth condition that singles out
+the multiples of `y K_{ir}(2π|n|y)`, and square-integrability on `Γ \ ℋ₃` gives it: the set
 `T = [0,1)² × (1, ∞)` meets every orbit of `Γ` in at most two points, as only the stabiliser
 `x ↦ ±x + β` of `∞` maps a point of height `> 1` to height `> 1`, so `∫_T |f|² ≤ 2 ∫_D |f|²` for a
 fundamental domain `D`; by Cauchy–Schwarz (in the form `|f| ≤ |f|² + 1`) and Fubini, `|a_n(y)| / y³`
@@ -60,8 +60,8 @@ namespace HyperbolicThreeSpace
 variable (f eigenvalue) in
 /-- A **Maass cusp form** (LMFDB `mf.maass.picard.fourierexpansion`) on the Picard group
 `PSL(2, ℤ[i])` with eigenvalue `λ`: a Maass form (`IsPicardMaassForm`) whose constant term
-`∫_{[0,1)²} f(x, y) dx` vanishes at every height `y > 0`. The Picard group has class number one,
-so `∞` is its only cusp up to equivalence and this is the cuspidality at every cusp. -/
+`∫_{[0,1)²} f(x, y) dx` vanishes at every height `y > 0`. The Picard group has class number one, so
+`∞` is its only cusp up to equivalence and this is the cuspidality at every cusp. -/
 def IsPicardMaassCuspForm : Prop :=
   IsPicardMaassForm f eigenvalue ∧
     ∀ y : ℝ, 0 < y → ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, f (s + t * I, y) = 0
@@ -195,8 +195,8 @@ lemma eq_one_of_coords_smul_eq {h : PSL(2, ℂ)}
     rw [hz, one_smul]
     simp
 
-/-- **The set `[0,1)² × (1, ∞)` meets every orbit of the Picard group at most twice**: given a
-point `w` of it, at most one element `h ≠ 1` of the Picard group maps `w` into it. -/
+/-- **The set `[0,1)² × (1, ∞)` meets every orbit of the Picard group at most twice**: given a point
+`w` of it, at most one element `h ≠ 1` of the Picard group maps `w` into it. -/
 lemma eq_of_smul_mem_of_smul_mem {h₁ h₂ : picardSubgroup}
     (hw : w ∈ {z : HyperbolicThreeSpace | z.coords.1 ∈ Ico (0 : ℝ) 1 ×ℂ Ico 0 1 ∧ 1 < z.coords.2})
     (h₁w : h₁ • w ∈
@@ -379,8 +379,8 @@ lemma IsPicardMaassForm.integrableOn_norm_div_pow (hf : IsPicardMaassForm f eige
   nlinarith [sq_nonneg (‖f p‖ - 1)]
 
 variable (n) in
-/-- **The Fourier coefficients of a Maass form on the Picard group are integrable against
-`y⁻³`**: for a Maass form `f` (`IsPicardMaassForm`), the `n`-th Fourier coefficient `a_n(y)`
+/-- **The Fourier coefficients of a Maass form on the Picard group are integrable against `y⁻³`**:
+for a Maass form `f` (`IsPicardMaassForm`), the `n`-th Fourier coefficient `a_n(y)`
 (`picardFourierCoeff`) satisfies `∫_1^∞ |a_n(y)| dy / y³ < ∞`, as
 `|a_n(y)| ≤ ∫_{[0,1)²} |f(x, y)| dx` and `|f|` is integrable on `[0,1)² × (1, ∞)` against
 `dx dy / y³`. -/

@@ -20,21 +20,21 @@ Let `X` be a regular proper curve over a field `k`, such as a smooth projective 
 finite group of automorphisms of `X`. The quotient curve `X / H` (LMFDB `ag.quotient_curve`) is
 constructed here as the regular proper curve whose function field is the fixed field `k(X)^H`,
 through Tau Ceti's anti-equivalence between regular proper curves and algebraic function fields
-(`TauCeti.AlgebraicGeometry.RegularProperCurveCat.equivFunctionFieldCat`): it is the two-chart
-model of `k(X)^H`, and the projection `X ⟶ X / H` is the morphism corresponding to the inclusion
+(`TauCeti.AlgebraicGeometry.RegularProperCurveCat.equivFunctionFieldCat`): it is the two-chart model
+of `k(X)^H`, and the projection `X ⟶ X / H` is the morphism corresponding to the inclusion
 `k(X)^H ⊆ k(X)`. The projection is invariant under `H`, surjective, and universal among the
 morphisms of regular proper curves (the dominant morphisms over `k`) invariant under `H`, and its
 fibres are the `H`-orbits, so that `X / H` is obtained from `X` by identifying the points of each
-`H`-orbit, as in the knowl. The fibres are computed through the dictionary between the closed
-points of a regular proper curve and the places of its function field: the places of `k(X)` over a
-place of `k(X)^H` form one orbit of the Galois group `Gal(k(X) / k(X)^H) = H`.
+`H`-orbit, as in the knowl. The fibres are computed through the dictionary between the closed points
+of a regular proper curve and the places of its function field: the places of `k(X)` over a place of
+`k(X)^H` form one orbit of the Galois group `Gal(k(X) / k(X)^H) = H`.
 
 The structure sheaf of `X / H` is the sheaf of `H`-invariant functions on `X`,
 `𝒪_{X/H} = (π_* 𝒪_X)^H`, and the projection is an epimorphism of schemes, which is the uniqueness
 half of the universal property of the quotient among all schemes over `k` by which
 `AlgebraicGeometry.Scheme.IsQuotientCurve` characterizes the quotient curve of an algebraic curve.
-Geometric irreducibility of `X / H` is proved here. The existence half of the universal property
-and the geometric reducedness of `X / H`, hence `AlgebraicGeometry.Scheme.IsQuotientCurve` for this
+Geometric irreducibility of `X / H` is proved here. The existence half of the universal property and
+the geometric reducedness of `X / H`, hence `AlgebraicGeometry.Scheme.IsQuotientCurve` for this
 construction, are proved in `LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RegularQuotientUniversal`
 and `LeanBridge.ForMathlib.AlgebraicGeometry.Curve.RegularQuotientIsQuotientCurve`. The quotient of
 an algebraic curve that is not proper or not regular is constructed by another method in
@@ -59,20 +59,20 @@ an algebraic curve that is not proper or not regular is constructed by another m
 
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.fieldRange_functionFieldAlgHom_toQuotient`: the
   pullback of rational functions along the projection identifies `k(X / H)` with `k(X)^H`.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.hom_comp_toQuotient`: the projection is
-  invariant under `H`.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.hom_comp_toQuotient`: the projection is invariant
+  under `H`.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.existsUnique_toQuotient_comp_eq`: every morphism
   of regular proper curves from `X` invariant under `H` factors uniquely through the projection.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.surjective_toQuotient`: the projection is
   surjective.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.toQuotient_apply_eq_iff`: the fibres of the
   projection are the `H`-orbits.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.range_germToFunctionField_quotient`: the
-  sections of `𝒪_{X/H}` over an open `V` are the `H`-invariant sections of `𝒪_X` over `π⁻¹ V`.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.epi_toQuotient`: the projection is an
-  epimorphism of schemes.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.geometricallyIrreducible_quotient`: the
-  quotient of a geometrically irreducible curve is geometrically irreducible.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.range_germToFunctionField_quotient`: the sections
+  of `𝒪_{X/H}` over an open `V` are the `H`-invariant sections of `𝒪_X` over `π⁻¹ V`.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.epi_toQuotient`: the projection is an epimorphism
+  of schemes.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.geometricallyIrreducible_quotient`: the quotient
+  of a geometrically irreducible curve is geometrically irreducible.
 -/
 
 open CategoryTheory Limits Opposite AlgebraicGeometry Scheme IntermediateField TopCat Presheaf
@@ -199,8 +199,8 @@ lemma hom_comp_toQuotient (hσ : σ ∈ H) : σ.asIso.hom ≫ toQuotient H = toQ
   exact (mem_fixedField_iff _ _).mp (quotientFunctionFieldEquiv H a).2 _ hmem
 
 /-- **The universal property of the quotient curve among regular proper curves**: a morphism of
-regular proper curves `f : X ⟶ Y`, that is a dominant morphism of schemes over `k`, invariant
-under `H` factors uniquely through the projection `X ⟶ X / H`. -/
+regular proper curves `f : X ⟶ Y`, that is a dominant morphism of schemes over `k`, invariant under
+`H` factors uniquely through the projection `X ⟶ X / H`. -/
 lemma existsUnique_toQuotient_comp_eq (hf : ∀ σ ∈ H, σ.asIso.hom ≫ f = f) :
     ∃! g : quotient H ⟶ Y, toQuotient H ≫ g = f := by
   let ψ : Y.toScheme.functionField →ₐ[k] (quotient H).toScheme.functionField :=
@@ -376,9 +376,9 @@ lemma functionFieldAlgHom_toQuotient_germToFunctionField (s : Γ((quotient H).to
 variable (H) in
 /-- **The sections of the quotient curve are the `H`-invariant sections**, `𝒪_{X/H} = (π_* 𝒪_X)^H`:
 for a nonempty open `V` of `X / H`, the rational functions on `X` pulled back from the sections of
-`𝒪_{X/H}` over `V` are the sections of `𝒪_X` over `π⁻¹ V` that lie in the fixed field `k(X)^H`.
-A rational function on `X / H` is regular at a point `y` as soon as its pullback is regular at a
-point over `y`, since the place of `y` is the restriction of the place of that point. -/
+`𝒪_{X/H}` over `V` are the sections of `𝒪_X` over `π⁻¹ V` that lie in the fixed field `k(X)^H`. A
+rational function on `X / H` is regular at a point `y` as soon as its pullback is regular at a point
+over `y`, since the place of `y` is the restriction of the place of that point. -/
 lemma range_germToFunctionField_quotient : Set.range (fun s : Γ((quotient H).toScheme, V) ↦
       (toQuotient H).hom.functionFieldAlgHom k ((quotient H).toScheme.germToFunctionField V s)) =
       Set.range (X.toScheme.germToFunctionField ((toQuotient H).hom ⁻¹ᵁ V)) ∩
@@ -432,9 +432,9 @@ lemma app_toQuotient_injective : Function.Injective ((toQuotient H).hom.app V) :
 
 variable (H) in
 /-- **The projection onto the quotient curve is an epimorphism of schemes**: two morphisms of
-schemes out of `X / H` that agree after the projection are equal, since the projection is
-surjective and injective on sections. This is the uniqueness half of the universal property of the
-quotient among all schemes (`AlgebraicGeometry.Scheme.IsQuotientCurve`). -/
+schemes out of `X / H` that agree after the projection are equal, since the projection is surjective
+and injective on sections. This is the uniqueness half of the universal property of the quotient
+among all schemes (`AlgebraicGeometry.Scheme.IsQuotientCurve`). -/
 lemma epi_toQuotient : Epi (toQuotient H).hom := by
   have hsurj : Surjective (toQuotient H).hom := surjective_toQuotient H
   refine (toQuotient H).hom.epi_of_surjective_of_app_injective fun U ↦ ?_

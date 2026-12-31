@@ -30,8 +30,8 @@ namespace Matrix.SpecialLinearGroup
 
 variable {F : Type*} [Field F] [CharP F 2]
 
-/-- **`SL(2, F)` has trivial centre in characteristic `2`**: its centre consists of the scalars
-`r` with `r² = 1`, and squaring is injective in characteristic `2`. -/
+/-- **`SL(2, F)` has trivial centre in characteristic `2`**: its centre consists of the scalars `r`
+with `r² = 1`, and squaring is injective in characteristic `2`. -/
 lemma center_eq_bot_two : center SL(2, F) = ⊥ := by
   rw [eq_bot_iff]
   intro A hA
@@ -41,8 +41,8 @@ lemma center_eq_bot_two : center SL(2, F) = ⊥ := by
   rw [mem_bot]
   exact Subtype.ext <| by rw [← hA', h, map_one, coe_one]
 
-/-- **`SL(2, F)` is simple in characteristic `2` when `|F| ≥ 4`** (LMFDB `group.chevalley`): it
-is isomorphic to `PSL(2, F)`, its centre being trivial. -/
+/-- **`SL(2, F)` is simple in characteristic `2` when `|F| ≥ 4`** (LMFDB `group.chevalley`): it is
+isomorphic to `PSL(2, F)`, its centre being trivial. -/
 lemma isSimpleGroup_two (hF : 4 ≤ Nat.card F) : IsSimpleGroup SL(2, F) := by
   have h : IsSimpleGroup PSL(2, F) := ProjectiveSpecialLinearGroup.rank_two_simple hF
   exact ((QuotientGroup.quotientMulEquivOfEq center_eq_bot_two).trans

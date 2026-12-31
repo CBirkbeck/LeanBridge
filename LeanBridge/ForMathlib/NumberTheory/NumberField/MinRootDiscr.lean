@@ -5,11 +5,11 @@ import TauCeti.FieldTheory.Kummer.Capelli
 /-!
 # The least root discriminant is a minimum
 
-Let `C_n` be the least root discriminant of a number field of degree `n`, defined as an infimum
-over the subfields of `ℚ̄` (`NumberField.minRootDiscr`). This file shows that `C_n` is the minimum
-of the root discriminants of the number fields of degree `n`, as the LMFDB knowl
-`nf.serre_odlyzko_bound` defines it: `C_n` is at most the root discriminant of every number field
-of degree `n`, and for `n ≥ 1` some subfield of `ℚ̄` of degree `n` attains it.
+Let `C_n` be the least root discriminant of a number field of degree `n`, defined as an infimum over
+the subfields of `ℚ̄` (`NumberField.minRootDiscr`). This file shows that `C_n` is the minimum of the
+root discriminants of the number fields of degree `n`, as the LMFDB knowl `nf.serre_odlyzko_bound`
+defines it: `C_n` is at most the root discriminant of every number field of degree `n`, and for
+`n ≥ 1` some subfield of `ℚ̄` of degree `n` attains it.
 
 A number field embeds into `ℚ̄`, and its image has the same degree and root discriminant. For
 `n ≥ 1`, a root of `Xⁿ - 2` generates a subfield of `ℚ̄` of degree `n`, as `Xⁿ - 2` is irreducible
@@ -22,8 +22,8 @@ degree `n` is `C_n`.
 
 * `NumberField.minRootDiscr_le` (LMFDB `nf.serre_odlyzko_bound`): `C_n` is at most the root
   discriminant of every number field of degree `n`.
-* `NumberField.exists_rootDiscr_eq_minRootDiscr` (LMFDB `nf.serre_odlyzko_bound`): for `n ≥ 1`,
-  some subfield of `ℚ̄` of degree `n` has root discriminant `C_n`.
+* `NumberField.exists_rootDiscr_eq_minRootDiscr` (LMFDB `nf.serre_odlyzko_bound`): for `n ≥ 1`, some
+  subfield of `ℚ̄` of degree `n` has root discriminant `C_n`.
 
 ## References
 
@@ -70,10 +70,10 @@ lemma minRootDiscr_le (K : Type*) [Field K] [NumberField K] :
     positivity
   · rw [rootDiscr_def, rootDiscr_def, hd, ← discr_eq_discr_of_algEquiv K e]
 
-/-- The least root discriminant `C_n` (LMFDB `nf.serre_odlyzko_bound`) is attained for `n ≥ 1`:
-some subfield of `ℚ̄` of degree `n` has root discriminant (LMFDB `nf.root_discriminant`) `C_n`, so
-that `C_n` is a minimum, by Hermite's theorem that only finitely many subfields of `ℚ̄` have a
-bounded discriminant. -/
+/-- The least root discriminant `C_n` (LMFDB `nf.serre_odlyzko_bound`) is attained for `n ≥ 1`: some
+subfield of `ℚ̄` of degree `n` has root discriminant (LMFDB `nf.root_discriminant`) `C_n`, so that
+`C_n` is a minimum, by Hermite's theorem that only finitely many subfields of `ℚ̄` have a bounded
+discriminant. -/
 lemma exists_rootDiscr_eq_minRootDiscr (hn : n ≠ 0) :
     ∃ (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (_ : NumberField K), finrank ℚ K = n ∧
       rootDiscr K = minRootDiscr n := by

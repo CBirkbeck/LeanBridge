@@ -12,12 +12,11 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.ModEllIma
 For an elliptic curve `W` over a field `F` and a separably closed extension `K` of `F` in which `ℓ`
 is invertible, the determinant of the mod-`ℓ` Galois representation is the mod-`ℓ` cyclotomic
 character: an `F`-automorphism `σ` of `K` acts on `E[ℓ]` with determinant `χ_ℓ(σ)`, where
-`σ(ζ) = ζ ^ χ_ℓ(σ)` for every `ℓ`-th root of unity `ζ` (Mathlib's
-`modularCyclotomicCharacter`). This is the Weil pairing: Tau Ceti's Weil pairing `e_ℓ` on `E[ℓ]`,
-on the same `ℓ`-torsion as LeanBridge's mod-`ℓ` representation, is an alternating left-separating
-`ZMod ℓ`-bilinear form with values in `μ_ℓ`, and it is Galois-equivariant,
-`e_ℓ(σ P, σ Q) = σ(e_ℓ(P, Q)) = χ_ℓ(σ) • e_ℓ(P, Q)`, while an endomorphism of a rank-two module
-scales an alternating form by its determinant.
+`σ(ζ) = ζ ^ χ_ℓ(σ)` for every `ℓ`-th root of unity `ζ` (Mathlib's `modularCyclotomicCharacter`).
+This is the Weil pairing: Tau Ceti's Weil pairing `e_ℓ` on `E[ℓ]`, on the same `ℓ`-torsion as
+LeanBridge's mod-`ℓ` representation, is an alternating left-separating `ZMod ℓ`-bilinear form with
+values in `μ_ℓ`, and it is Galois-equivariant, `e_ℓ(σ P, σ Q) = σ(e_ℓ(P, Q)) = χ_ℓ(σ) • e_ℓ(P, Q)`,
+while an endomorphism of a rank-two module scales an alternating form by its determinant.
 
 Over `ℚ`, with `K` a separable closure, the cyclotomic character is surjective, every primitive
 `ℓ`-th root of unity having the cyclotomic polynomial, irreducible over `ℚ`, as its minimal
@@ -31,9 +30,9 @@ the exceptional types `A4` and `A5` cannot occur, as the knowl states.
   the mod-`ℓ` cyclotomic character.
 * `WeierstrassCurve.modGaloisImageDetIndex_eq_one` (LMFDB `ec.galois_rep_modell_image`): over `ℚ`,
   the determinant of the mod-`ℓ` image is surjective.
-* `WeierstrassCurve.eq_S4_of_hasModGaloisImageExceptionalType_of_rat`
-  (LMFDB `ec.galois_rep_modell_image`): over `ℚ`, an exceptional mod-`ℓ` image has type `S4`, not
-  `A4` or `A5`.
+* `WeierstrassCurve.eq_S4_of_hasModGaloisImageExceptionalType_of_rat` (LMFDB
+  `ec.galois_rep_modell_image`): over `ℚ`, an exceptional mod-`ℓ` image has type `S4`, not `A4` or
+  `A5`.
 -/
 
 open Matrix TauCeti Isogeny
@@ -107,8 +106,8 @@ lemma modGaloisImageDetIndex_eq_one : W.modGaloisImageDetIndex K ℓ = 1 := by
     Units.ext ((W.det_modGaloisRepresentation hℓ hcard σ).trans (congrArg Units.val hχ))⟩
 
 /-- **The exceptional types `A4` and `A5` do not occur over `ℚ`** (LMFDB
-`ec.galois_rep_modell_image`): for an elliptic curve over `ℚ` and `K` a separable closure of `ℚ`,
-an exceptional mod-`ℓ` image has type `S4`, the determinant of the image being surjective. -/
+`ec.galois_rep_modell_image`): for an elliptic curve over `ℚ` and `K` a separable closure of `ℚ`, an
+exceptional mod-`ℓ` image has type `S4`, the determinant of the image being surjective. -/
 lemma eq_S4_of_hasModGaloisImageExceptionalType_of_rat {t : GeneralLinearGroup.ExceptionalType}
     (ht : W.HasModGaloisImageExceptionalType K ℓ t) : t = .S4 :=
   W.eq_S4_of_hasModGaloisImageExceptionalType K ℓ (W.modGaloisImageDetIndex_eq_one ℓ) ht

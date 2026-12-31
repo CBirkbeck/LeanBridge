@@ -6,9 +6,9 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.Units.MazurUllomModule
 
 Let `K` be a real biquadratic field, with units `U`. Its Galois group `Gal(K/ℚ)` is a Klein
 four-group and acts on the units modulo torsion `(𝓞 K)ˣ ⧸ torsion K`, which is `U/{±1}`; written
-additively, this is a `ℤ[Gal(K/ℚ)]`-module (`NumberField.Units.modTorsionRep`). Mazur and Ullom
-show that it has one of four isomorphism types, the basic types I–IV (Theorem 1 and Remark 1 of
-their paper). This file proves it, with the module `T.rep` of each basic type `T` defined in
+additively, this is a `ℤ[Gal(K/ℚ)]`-module (`NumberField.Units.modTorsionRep`). Mazur and Ullom show
+that it has one of four isomorphism types, the basic types I–IV (Theorem 1 and Remark 1 of their
+paper). This file proves it, with the module `T.rep` of each basic type `T` defined in
 `Units/MazurUllomModule.lean` over `V₄ = ℤˣ × ℤˣ`:
 * a field whose units have a subtype of basic type `T` (for instance I (ii), of basic type I) has
   `U/{±1}` isomorphic to `T.rep`, along an isomorphism `Gal(K/ℚ) ≃* V₄`
@@ -36,8 +36,8 @@ unit theorem says that `U/{±1}` has rank `3` (`NumberField.Units.finrank_modTor
 * `NumberField.Units.modTorsionRep`: the units modulo torsion of `K` as a `ℤ[Gal(K/ℚ)]`-module.
 * `NumberField.Units.IsMazurUllomBasicType`: the units of `K` have the basic type `T`.
 * `NumberField.Units.QuadraticUnitFrame.kleinEquiv`: the isomorphism `Gal(K/ℚ) ≃* V₄` of a frame.
-* `NumberField.Units.QuadraticUnitFrame.galoisModuleEquiv`: Theorem 1 of Mazur and Ullom for a
-  frame of quadratic units of subtype `t`.
+* `NumberField.Units.QuadraticUnitFrame.galoisModuleEquiv`: Theorem 1 of Mazur and Ullom for a frame
+  of quadratic units of subtype `t`.
 
 ## Main results
 
@@ -48,8 +48,8 @@ unit theorem says that `U/{±1}` has rank `3` (`NumberField.Units.finrank_modTor
 * `NumberField.Units.IsMazurUllomBasicType.exists_equiv`: **Theorem 1 of Mazur and Ullom.**
 * `NumberField.Units.isMazurUllomBasicType_iff`: **the basic type is the isomorphism class of the
   Galois module `U/{±1}`.**
-* `NumberField.Units.exists_equiv_iff`: **two real biquadratic fields have isomorphic Galois
-  modules iff they have the same basic type.**
+* `NumberField.Units.exists_equiv_iff`: **two real biquadratic fields have isomorphic Galois modules
+  iff they have the same basic type.**
 
 ## References
 
@@ -91,9 +91,9 @@ noncomputable abbrev modTorsionRep : Representation ℤ Gal(K/ℚ) (Additive ((�
   Representation.ofMulDistribMulAction Gal(K/ℚ) ((𝓞 K)ˣ ⧸ torsion K)
 
 variable (K) in
-/-- The units of `K` have the **basic type** `T` of Mazur and Ullom: they have a subtype whose
-roman numeral is `T`. Only meaningful for a real biquadratic field `K`, which has exactly one basic
-type, and then it is the isomorphism class of the Galois module `U/{±1}`. -/
+/-- The units of `K` have the **basic type** `T` of Mazur and Ullom: they have a subtype whose roman
+numeral is `T`. Only meaningful for a real biquadratic field `K`, which has exactly one basic type,
+and then it is the isomorphism class of the Galois module `U/{±1}`. -/
 def IsMazurUllomBasicType (T : MazurUllomBasicType) : Prop :=
   ∃ t : MazurUllomType, t.basicType = T ∧ IsMazurUllomType K t
 
@@ -185,9 +185,9 @@ lemma existsUnique_isMazurUllomBasicType : ∃! T, IsMazurUllomBasicType K T := 
   rcases existsUnique_isMazurUllomType (K := K) with ⟨t, ht, hu⟩
   exact ⟨t.basicType, ⟨t, rfl, ht⟩, fun T ⟨t', ht', h'⟩ ↦ ht'.symm.trans (congrArg _ (hu t' h'))⟩
 
-/-- **The basic type is the isomorphism class of the Galois module** (Mazur and Ullom, Theorem 1
-and Remark 1): a real biquadratic field `K` has the basic type `T` iff its units modulo torsion
-`U/{±1}` are isomorphic, as a `ℤ[Gal(K/ℚ)]`-module, to the module `T.rep` along some isomorphism
+/-- **The basic type is the isomorphism class of the Galois module** (Mazur and Ullom, Theorem 1 and
+Remark 1): a real biquadratic field `K` has the basic type `T` iff its units modulo torsion `U/{±1}`
+are isomorphic, as a `ℤ[Gal(K/ℚ)]`-module, to the module `T.rep` along some isomorphism
 `Gal(K/ℚ) ≃* V₄`. -/
 lemma isMazurUllomBasicType_iff : IsMazurUllomBasicType K T ↔
     ∃ φ : Gal(K/ℚ) ≃* ℤˣ × ℤˣ, Nonempty ((modTorsionRep K).Equiv (T.rep.comp φ.toMonoidHom)) := by

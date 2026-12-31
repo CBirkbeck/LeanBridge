@@ -7,15 +7,15 @@ The `n`-th Poincaré series of weight `k` and multiplier `v` on `G ≤ SL(2, ℤ
 `s = γ_s ∞` of width `w` (LMFDB `specialfunction.poincare`) is
 `P(z) = Σ_{g ∈ G_s \ G} conj(v(g)) e^{2πi (n/w) γ_s⁻¹ g z} j(γ_s⁻¹ g, z)^{-k}`
 (`ModularForm.poincareSeries`). For `k ≥ 3` it converges absolutely and locally uniformly, and is
-holomorphic on `ℍ`, for every `n ∈ ℤ`: `PoincareConvergence.lean` proves this for `n ≥ 0`, where
-the exponential factors have modulus at most `1`, and this file for every `n`. For `M ∈ SL(2, ℤ)`
-with bottom row `(c, d)`, `Im(M z) = y / |cz + d|²` is `y` when `c = 0` (then `d = ±1`) and at most
+holomorphic on `ℍ`, for every `n ∈ ℤ`: `PoincareConvergence.lean` proves this for `n ≥ 0`, where the
+exponential factors have modulus at most `1`, and this file for every `n`. For `M ∈ SL(2, ℤ)` with
+bottom row `(c, d)`, `Im(M z) = y / |cz + d|²` is `y` when `c = 0` (then `d = ±1`) and at most
 `1 / y` otherwise (`|cz + d| ≥ |c| y ≥ y`), so `Im(M z) ≤ y + y⁻¹`, and the exponential factor of
 each term has modulus at most `e^{2π |n| (y + y⁻¹) / w}`, a bound uniform on compact sets. The
-comparison with the Eisenstein series of weight `k` then goes through as for `n ≥ 0`. So the
-series is never a junk value of the unconditional sum, for any index `n`; for `n ≥ 1` it is a cusp
-form (`PoincareCuspForm.lean`), for `n = 0` the Eisenstein series at `s`, and for `n < 0` it grows
-like `e^{2π |n| y / w}` at `s`.
+comparison with the Eisenstein series of weight `k` then goes through as for `n ≥ 0`. So the series
+is never a junk value of the unconditional sum, for any index `n`; for `n ≥ 1` it is a cusp form
+(`PoincareCuspForm.lean`), for `n = 0` the Eisenstein series at `s`, and for `n < 0` it grows like
+`e^{2π |n| y / w}` at `s`.
 
 ## Main results
 
@@ -92,9 +92,9 @@ lemma norm_poincareTerm_le_exp_mul : ‖poincareTerm γ v k n w z g‖ ≤
     (norm_nonneg _)
 
 /-- **Poincaré series of weight `k ≥ 3` converge absolutely for every index `n ∈ ℤ`** (LMFDB
-`specialfunction.poincare`), by comparison with the Eisenstein series of weight `k`: the term at
-`g` is at most `e^{2π |n| (y + y⁻¹) / w}` times the Eisenstein term of the bottom row of
-`γ_s⁻¹ g`, and these rows are distinct over the cosets `G_s g`. -/
+`specialfunction.poincare`), by comparison with the Eisenstein series of weight `k`: the term at `g`
+is at most `e^{2π |n| (y + y⁻¹) / w}` times the Eisenstein term of the bottom row of `γ_s⁻¹ g`, and
+these rows are distinct over the cosets `G_s g`. -/
 lemma summable_norm_poincareTerm_of_three_le (hk : 3 ≤ k) : Summable
     fun q : Quotient (QuotientGroup.rightRel (cuspStabilizer G γ)) ↦
       ‖poincareTerm γ v k n w z q.out‖ :=
@@ -110,10 +110,10 @@ lemma hasSum_poincareSeries_of_three_le (hk : 3 ≤ k) : HasSum
       poincareTerm γ v k n w z q.out) (poincareSeries γ v k n w z) :=
   (summable_norm_poincareTerm_of_three_le γ v n w z hk).of_norm.hasSum
 
-/-- **Poincaré series of weight `k ≥ 3` converge locally uniformly on `ℍ` for every index
-`n ∈ ℤ`**, by the Weierstrass test: on a compact set `K`, inside a vertical strip
-`{|Re z| ≤ A, Im z ≥ B}` with `Im z ≤ Y`, the term at `g` is at most `e^{2π |n| (Y + B⁻¹) / w}`
-times the Eisenstein bound `r^{-k} ‖(c, d)‖^{-k}` of the bottom row of `γ_s⁻¹ g`. -/
+/-- **Poincaré series of weight `k ≥ 3` converge locally uniformly on `ℍ` for every index `n ∈ ℤ`**,
+by the Weierstrass test: on a compact set `K`, inside a vertical strip `{|Re z| ≤ A, Im z ≥ B}` with
+`Im z ≤ Y`, the term at `g` is at most `e^{2π |n| (Y + B⁻¹) / w}` times the Eisenstein bound
+`r^{-k} ‖(c, d)‖^{-k}` of the bottom row of `γ_s⁻¹ g`. -/
 lemma tendstoLocallyUniformly_poincareSeries_of_three_le (hk : 3 ≤ k) : TendstoLocallyUniformly
     (fun s : Finset (Quotient (QuotientGroup.rightRel (cuspStabilizer G γ))) ↦
       (∑ q ∈ s, poincareTerm γ v k n w · q.out)) (poincareSeries γ v k n w ·) Filter.atTop := by

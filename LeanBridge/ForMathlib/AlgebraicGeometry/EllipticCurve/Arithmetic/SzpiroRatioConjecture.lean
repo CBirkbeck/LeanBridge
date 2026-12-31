@@ -23,9 +23,9 @@ Conversely, as `N > 1` (`WeierstrassCurve.one_lt_absNorm_algorithmicConductor`),
 `σₘ ≤ 6 + ε` has `max (|c₄|³, c₆²) = N ^ σₘ ≤ N ^ (6 + ε)`, and the largest `max (|c₄|³, c₆²)` among
 the finitely many reduced minimal models of the other curves is a constant.
 
-The knowl's other conjecture, that only finitely many curves have Szpiro ratio
-`log |Δ_min| / log N` (`WeierstrassCurve.algorithmicSzpiroRatio`) greater than `6 + ε`, follows from
-the modified one, since that ratio is at most `σₘ`.
+The knowl's other conjecture, that only finitely many curves have Szpiro ratio `log |Δ_min| / log N`
+(`WeierstrassCurve.algorithmicSzpiroRatio`) greater than `6 + ε`, follows from the modified one,
+since that ratio is at most `σₘ`.
 
 ## Main definitions
 
@@ -88,8 +88,8 @@ namespace LeanBridge
 /-- **The modified Szpiro conjecture** in the form of LMFDB `ec.q.szpiro_ratio`, against the
 algorithmic conductor: for every `ε > 0`, only finitely many elliptic curves over `ℚ`, up to
 isomorphism, have modified Szpiro ratio `log max (|c₄|³, c₆²) / log N` greater than `6 + ε`. The
-isomorphism classes are the orbits of the changes of variables. It is equivalent to Tau Ceti's
-bound form `TauCeti.AlgorithmicModifiedSzpiroConjecture`
+isomorphism classes are the orbits of the changes of variables. It is equivalent to Tau Ceti's bound
+form `TauCeti.AlgorithmicModifiedSzpiroConjecture`
 (`LeanBridge.algorithmicModifiedSzpiroConjecture_iff_algorithmicModifiedSzpiroRatioConjecture`). -/
 def AlgorithmicModifiedSzpiroRatioConjecture : Prop :=
   ∀ ε : ℝ, 0 < ε → (Quotient.mk (orbitRel (VariableChange ℚ) (WeierstrassCurve ℚ)) ''

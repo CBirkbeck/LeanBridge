@@ -9,8 +9,8 @@ minimal. The trivial character modulo `3` is minimal, `3` not being a square div
 not primitive, its conductor being `1`. The trivial character modulo `N` is minimal exactly when the
 largest power `2 ^ e` of `2` dividing `N` does not have `e ≥ 4` even: when `2 ^ e` is a square
 divisible by `16`, the first condition for its factor at `2` asks for its conductor `1` to be
-`2 ^ (e / 2)` or `2 ^ e`. So the knowl's claim that the trivial character is minimal fails for
-these `N`, such as `N = 16`.
+`2 ^ (e / 2)` or `2 ^ e`. So the knowl's claim that the trivial character is minimal fails for these
+`N`, such as `N = 16`.
 
 ## Main results
 
@@ -33,10 +33,10 @@ lemma not_forall_isPrimitive_of_isMinimalOfPrimePowerModulus : ¬∀ N, IsPrimeP
   fun h ↦ absurd ((h 3 Nat.prime_three.isPrimePow 1 <| isMinimalOfPrimePowerModulus_one_iff.mpr
     fun h3 ↦ absurd h3.2 (by norm_num)).symm.trans conductor_one) (by norm_num)
 
-/-- **The trivial character modulo `N` is minimal exactly when `2 ^ e ∥ N` with `e` odd or
-`e < 4`** (LMFDB `character.dirichlet.minimal`). The knowl's claim that the trivial character is
-minimal fails for the `N` whose largest power of `2` dividing it is `2 ^ e` with `e ≥ 4` even, such
-as `N = 16`. -/
+/-- **The trivial character modulo `N` is minimal exactly when `2 ^ e ∥ N` with `e` odd or `e < 4`**
+(LMFDB `character.dirichlet.minimal`). The knowl's claim that the trivial character is minimal fails
+for the `N` whose largest power of `2` dividing it is `2 ^ e` with `e ≥ 4` even, such as `N = 16`.
+-/
 lemma isMinimal_one_iff :
     IsMinimal (1 : DirichletCharacter ℂ N) ↔ ¬(2 ∣ N.factorization 2 ∧ 4 ≤ N.factorization 2) := by
   refine ⟨fun h ⟨he, h4⟩ ↦ ?_, fun h p hp ↦ ?_⟩

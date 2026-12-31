@@ -80,8 +80,8 @@ end LinearMap.BilinForm
 
 namespace TauCeti.IntegralLattice
 
-/-- For a unimodular lattice `U`, the dual of `U + S` is `S^# ∩ U`, where `S^#` is the dual of
-`S`. -/
+/-- For a unimodular lattice `U`, the dual of `U + S` is `S^# ∩ U`, where `S^#` is the dual of `S`.
+-/
 lemma IsUnimodular.dualSubmodule_carrier_sup (hU : U.IsUnimodular) :
     U.form.dualSubmodule (U.carrier ⊔ S) = U.form.dualSubmodule S ⊓ U.carrier := by
   rw [BilinForm.dualSubmodule_sup, inf_comm, ← dualCarrier, ← hU]

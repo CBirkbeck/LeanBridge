@@ -6,13 +6,13 @@ import TauCeti.RepresentationTheory.Induction.Permutation
 /-!
 # Taketa's theorem: M-groups are solvable
 
-A finite group `G` all of whose irreducible complex representations are induced from
-one-dimensional representations of subgroups (an M-group, LMFDB `group.monomial`) is solvable.
+A finite group `G` all of whose irreducible complex representations are induced from one-dimensional
+representations of subgroups (an M-group, LMFDB `group.monomial`) is solvable.
 
 ## The argument
 
-Following Isaacs, Theorem 5.12, we show by induction on `n` that the `n`-th derived subgroup
-`G⁽ⁿ⁾` acts trivially on every irreducible representation of degree at most `n`, hence on every
+Following Isaacs, Theorem 5.12, we show by induction on `n` that the `n`-th derived subgroup `G⁽ⁿ⁾`
+acts trivially on every irreducible representation of degree at most `n`, hence on every
 representation of degree at most `n`, a sum of such. Let `W ≅ Ind_H^G χ` be irreducible of degree
 `n + 1 = [G : H]`.
 
@@ -117,8 +117,8 @@ lemma exists_index_eq_characterDegree [IsMGroup G] :
 end IsMGroup
 
 /-- **Taketa's theorem: M-groups are solvable** (LMFDB `group.monomial`). If every irreducible
-complex representation of the finite group `G` is induced from a one-dimensional representation
-of a subgroup, then `G` is solvable: its `n`-th derived subgroup acts trivially on the irreducible
+complex representation of the finite group `G` is induced from a one-dimensional representation of a
+subgroup, then `G` is solvable: its `n`-th derived subgroup acts trivially on the irreducible
 representations of degree at most `n`. -/
 lemma IsMGroup.isSolvable [IsMGroup G] : Group.IsSolvable G := by
   let _ : Invertible (Nat.card G : ℂ) :=

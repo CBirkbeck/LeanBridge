@@ -26,8 +26,8 @@ namespace SatoTateGroup
 
 variable (G : SatoTateGroup)
 
-/-- **A Sato–Tate group has finitely many connected components** (LMFDB `st_group.components`):
-they are the cosets of its identity component, which has finite index. -/
+/-- **A Sato–Tate group has finitely many connected components** (LMFDB `st_group.components`): they
+are the cosets of its identity component, which has finite index. -/
 lemma finite_connectedComponents : Finite (ConnectedComponents G.toSubgroup) :=
   .of_equiv _ (connectedComponentsEquivQuotient G.toSubgroup).symm
 

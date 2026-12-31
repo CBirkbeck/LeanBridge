@@ -20,9 +20,9 @@ line, so that the fixed points of the elements of `Γ̄₀(𝔑)` form a set of 
 (`hyperbolicVolume_setOfPred_smul_eq_self`). Hence `Γ̄₀(𝔑)` has a measurable fundamental domain
 (`exists_isFundamentalDomain_bianchiPSLGroup`), and the orthogonality relation of
 `IsBianchiPeterssonOrthogonal`, which runs over the fundamental domains of `Γ̄₀(𝔑)`, is not vacuous.
-Both arguments hold for every subgroup of `PSL(2, ℂ)` with finitely many elements of bounded
-entries (`properlyDiscontinuousSMul_of_finite`, `exists_isFundamentalDomain_of_finite`), which is
-how they are applied to `Γ̄₀(𝔑)`.
+Both arguments hold for every subgroup of `PSL(2, ℂ)` with finitely many elements of bounded entries
+(`properlyDiscontinuousSMul_of_finite`, `exists_isFundamentalDomain_of_finite`), which is how they
+are applied to `Γ̄₀(𝔑)`.
 
 As the pairing `y^k ⟨F(z), G(z)⟩_k` is invariant (`bianchiPairing_bianchiSlash`), positive definite,
 and the volume is invariant, a function of the old space which is orthogonal to the old space is
@@ -245,8 +245,8 @@ lemma norm_apply_eq_of_mk_eq {a : SL(2, ℂ)}
 variable {Γ : Subgroup PSL(2, ℂ)}
 
 /-- **A subgroup of `PSL(2, ℂ)` with finitely many elements of bounded entries acts properly
-discontinuously on `ℋ₃`**: the matrices moving a point of a compact set to a point of a compact
-set have bounded entries (`norm_apply_le_of_moebius`). -/
+discontinuously on `ℋ₃`**: the matrices moving a point of a compact set to a point of a compact set
+have bounded entries (`norm_apply_le_of_moebius`). -/
 lemma properlyDiscontinuousSMul_of_finite (hΓ : ∀ C : ℝ, {γ : PSL(2, ℂ) | γ ∈ Γ ∧ ∃ g : SL(2, ℂ),
     (QuotientGroup.mk g : PSL(2, ℂ)) = γ ∧ ∀ i j, ‖g i j‖ ≤ C}.Finite) :
     ProperlyDiscontinuousSMul Γ HyperbolicThreeSpace where
@@ -365,8 +365,8 @@ lemma bianchiGammaZero_le_range :
 
 variable [NumberField K]
 
-/-- **There are finitely many integers of bounded absolute value** in an imaginary quadratic
-field. -/
+/-- **There are finitely many integers of bounded absolute value** in an imaginary quadratic field.
+-/
 lemma finite_setOfPred_norm_apply_le (hK : finrank ℚ K = 2) (C : ℝ) :
     {a : 𝓞 K | ‖σ a‖ ≤ C}.Finite := by
   have : Subsingleton (InfinitePlace K) := subsingleton_infinitePlace hK

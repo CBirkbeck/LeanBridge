@@ -4,9 +4,9 @@ import Mathlib.NumberTheory.Divisors
 /-!
 # PoC: Computational q-expansion of the modular discriminant Δ
 
-This file provides truncated power-series operations on `List ℚ` and uses them to compute the
-first few coefficients of the q-expansion of `Δ = (E₄³ - E₆²) / 1728`. The bridge from this
-computation to the actual modular form `ModularForm.discriminant` lives in a separate file.
+This file provides truncated power-series operations on `List ℚ` and uses them to compute the first
+few coefficients of the q-expansion of `Δ = (E₄³ - E₆²) / 1728`. The bridge from this computation to
+the actual modular form `ModularForm.discriminant` lives in a separate file.
 -/
 
 namespace LeanBridge.QExpansion

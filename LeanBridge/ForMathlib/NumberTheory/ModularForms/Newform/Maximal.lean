@@ -42,8 +42,8 @@ open scoped Classical in
 variable (f) in
 /-- The newforms of the **ambient subspace** of a newform `f` (LMFDB `cmf.maximal`): if `f` has
 trivial nebentypus, the newforms of trivial nebentypus with the same Atkin–Lehner signs as `f` at
-every exact divisor `Q ∥ N`; otherwise, the newforms whose nebentypus is a Galois conjugate
-`σ ∘ χ` of the nebentypus `χ` of `f`. -/
+every exact divisor `Q ∥ N`; otherwise, the newforms whose nebentypus is a Galois conjugate `σ ∘ χ`
+of the nebentypus `χ` of `f`. -/
 noncomputable def ambientNewforms : Set (Newform N k) :=
   if hf : f.χ = 1 then
     {g | ∃ hg : g.χ = 1, ∀ (Q : ℕ) (hQ : Q ∥ N), g.atkinLehnerSign hg hQ = f.atkinLehnerSign hf hQ}
@@ -82,8 +82,8 @@ subspace**, newforms being linearly independent. -/
 lemma isMaximal_iff : f.IsMaximal ↔ f.galoisOrbit = f.ambientNewforms :=
   span_image_toCuspForm_inj
 
-/-- **A maximal newform is the largest in its ambient subspace**: there is no other newform
-there. -/
+/-- **A maximal newform is the largest in its ambient subspace**: there is no other newform there.
+-/
 lemma IsMaximal.isLargest (hf : f.IsMaximal) : f.IsLargest :=
   fun _ hg hfg ↦ (hfg ((isMaximal_iff.mp hf).symm.subset hg)).elim
 

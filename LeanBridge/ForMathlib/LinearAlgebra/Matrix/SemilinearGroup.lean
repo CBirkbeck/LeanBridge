@@ -17,14 +17,13 @@ of `𝔽_q` fixes `𝔽_p`, so `Aut(F/K)` is the group `Aut(𝔽_q/𝔽_p)` of f
 The scalar matrices of `GL_n(F)` form its centre
 (`Matrix.GeneralLinearGroup.center_eq_range_scalar`), and the scalar matrices of `SL_n(F)`, the
 `λ I` with `λ ^ n = 1`, form the centre of `SL_n(F)` (`Matrix.SpecialLinearGroup.mem_center_iff`).
-So the scalar subgroups of `ΓL_n(F)` and `ΣL_n(F)` are the images of these centres. They are
-normal, since the image of a characteristic subgroup of `N` in a semidirect product `N ⋊ G` is
-normal.
+So the scalar subgroups of `ΓL_n(F)` and `ΣL_n(F)` are the images of these centres. They are normal,
+since the image of a characteristic subgroup of `N` in a semidirect product `N ⋊ G` is normal.
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.entrywiseAut`, `Matrix.SpecialLinearGroup.entrywiseAut`: the
-  entrywise actions of `Aut(F/K)` on `GL_n(F)` and `SL_n(F)`.
+* `Matrix.GeneralLinearGroup.entrywiseAut`, `Matrix.SpecialLinearGroup.entrywiseAut`: the entrywise
+  actions of `Aut(F/K)` on `GL_n(F)` and `SL_n(F)`.
 * `Matrix.GeneralSemilinearGroup` (LMFDB `group.linear_automorphism`): `ΓL_n(F)`.
 * `Matrix.SpecialSemilinearGroup` (LMFDB `group.linear_automorphism`): `ΣL_n(F)`.
 * `Matrix.ProjectiveGeneralSemilinearGroup` (LMFDB `group.linear_automorphism`): `PΓL_n(F)`.
@@ -101,17 +100,17 @@ and `F = GaloisField p r` with `r ≠ 0`, it is `ΣL(n, q)` with `q = p ^ r`. -/
 abbrev SpecialSemilinearGroup : Type _ :=
   SpecialLinearGroup n F ⋊[SpecialLinearGroup.entrywiseAut] (F ≃ₐ[K] F)
 
-/-- The **projective general semilinear group** `PΓL_n(F)` (LMFDB `group.linear_automorphism`):
-the quotient of `ΓL_n(F)` by its subgroup of scalar matrices `(λ I, 1)`, the image of the centre of
+/-- The **projective general semilinear group** `PΓL_n(F)` (LMFDB `group.linear_automorphism`): the
+quotient of `ΓL_n(F)` by its subgroup of scalar matrices `(λ I, 1)`, the image of the centre of
 `GL_n(F)`. For `K = ZMod p` and `F = GaloisField p r` with `r ≠ 0`, it is `PΓL(n, q)` with
 `q = p ^ r`. -/
 abbrev ProjectiveGeneralSemilinearGroup : Type _ :=
   GeneralSemilinearGroup n K F ⧸ (Subgroup.center (GL n F)).map inl
 
-/-- The **projective special semilinear group** `PΣL_n(F)` (LMFDB `group.linear_automorphism`):
-the quotient of `ΣL_n(F)` by its subgroup of scalar matrices `(λ I, 1)` with `λ ^ n = 1`, the image
-of the centre of `SL_n(F)`. For `K = ZMod p` and `F = GaloisField p r` with `r ≠ 0`, it is
-`PΣL(n, q)` with `q = p ^ r`. -/
+/-- The **projective special semilinear group** `PΣL_n(F)` (LMFDB `group.linear_automorphism`): the
+quotient of `ΣL_n(F)` by its subgroup of scalar matrices `(λ I, 1)` with `λ ^ n = 1`, the image of
+the centre of `SL_n(F)`. For `K = ZMod p` and `F = GaloisField p r` with `r ≠ 0`, it is `PΣL(n, q)`
+with `q = p ^ r`. -/
 abbrev ProjectiveSpecialSemilinearGroup : Type _ :=
   SpecialSemilinearGroup n K F ⧸ (Subgroup.center (SpecialLinearGroup n F)).map inl
 

@@ -6,9 +6,9 @@ import TauCeti.RingTheory.Polynomial.RootEnumeration
 # The discriminant of a hyperelliptic equation under changes of variables
 
 A change of variables `x = (aX + b) / (cX + d)`, `y = (eY + t(X)) / (cX + d)^(g + 1)` turns a
-Weierstrass equation `y² + h(x)y = f(x)` of genus `g` into another one, whose binary form
-`4f + h²` of degree `2g + 2` is `e⁻²` times the form `(4f + h²)(ax + bz, cx + dz)`. This file
-proves the transformation law of the discriminant (LMFDB `g2c.discriminant`):
+Weierstrass equation `y² + h(x)y = f(x)` of genus `g` into another one, whose binary form `4f + h²`
+of degree `2g + 2` is `e⁻²` times the form `(4f + h²)(ax + bz, cx + dz)`. This file proves the
+transformation law of the discriminant (LMFDB `g2c.discriminant`):
 `Δ' = e^(-(8g + 4)) (ad - bc)^((2g + 2)(2g + 1)) Δ`, that is `Δ' = e⁻²⁰ (ad - bc)³⁰ Δ` for genus
 two, with LeanBridge's discriminant, which uses `lc(f + h²/4)` when `f + h²/4` has degree `2g + 1`.
 The factor is a square, so two minimal equations related by a change of variables have the same
@@ -19,10 +19,10 @@ The law rests on the transformation of the discriminant of a binary form `F` of 
 closed field, `F` is a product of `n` linear forms `uᵢx + vᵢz`, roots at infinity included, and its
 discriminant is `∏_{i < j} (uᵢvⱼ - uⱼvᵢ)²`, which scales by `(ad - bc)²` in each factor.
 
-That two equations with isomorphic function fields are related by such a change of variables,
-which makes the discriminant an invariant of the curve, and the converse, that a change of
-variables with `ad - bc ≠ 0` and `e ≠ 0` gives an equation with an isomorphic function field, are
-proved in `LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IsomorphicEquations`
+That two equations with isomorphic function fields are related by such a change of variables, which
+makes the discriminant an invariant of the curve, and the converse, that a change of variables with
+`ad - bc ≠ 0` and `e ≠ 0` gives an equation with an isomorphic function field, are proved in
+`LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IsomorphicEquations`
 (`HyperellipticEquation.nonempty_algEquiv_iff_exists_changeOfVariables`), from the uniqueness of the
 rational subfield of index `2` and the description of the generators of `K(x)`.
 
@@ -35,17 +35,17 @@ rational subfield of index `2` and the description of the generators of `K(x)`.
 
 ## Main results
 
-* `Polynomial.binaryDiscr_prod`: the discriminant of a product of `n` linear forms, as a binary
-  form of degree `n`.
-* `Polynomial.binaryDiscr_binaryComp`: the discriminant of a binary form of degree `n` is
-  multiplied by `(ad - bc)^(n(n - 1))` under `(x, z) ↦ (ax + bz, cx + dz)`.
+* `Polynomial.binaryDiscr_prod`: the discriminant of a product of `n` linear forms, as a binary form
+  of degree `n`.
+* `Polynomial.binaryDiscr_binaryComp`: the discriminant of a binary form of degree `n` is multiplied
+  by `(ad - bc)^(n(n - 1))` under `(x, z) ↦ (ax + bz, cx + dz)`.
 * `HyperellipticEquation.simplifiedPolynomial_changeOfVariables`: under a change of variables,
   `4f + h²` becomes `e⁻²` times the substituted binary form.
 * `HyperellipticEquation.discriminant_changeOfVariables` (LMFDB `g2c.discriminant`): the
   transformation law of the discriminant of a Weierstrass equation.
-* `HyperellipticEquation.IsMinimal.discriminant_eq_of_changeOfVariables` (LMFDB
-  `g2c.discriminant`): two minimal equations of the same curve related by a change of variables
-  have the same discriminant.
+* `HyperellipticEquation.IsMinimal.discriminant_eq_of_changeOfVariables` (LMFDB `g2c.discriminant`):
+  two minimal equations of the same curve related by a change of variables have the same
+  discriminant.
 -/
 
 open Finset Polynomial
@@ -373,8 +373,8 @@ noncomputable def changeOfVariables : HyperellipticEquation g K where
   natDegree_h_le := natDegree_h_changeOfVariables_le a b c d e ht
   natDegree_f_le := natDegree_f_changeOfVariables_le a b c d e ht
 
-/-- **The simplified polynomial under a change of variables**: `4f' + h'²` is `e⁻²` times the
-binary form `(4f + h²)(aX + b, cX + d)` of degree `2g + 2`. -/
+/-- **The simplified polynomial under a change of variables**: `4f' + h'²` is `e⁻²` times the binary
+form `(4f + h²)(aX + b, cX + d)` of degree `2g + 2`. -/
 lemma simplifiedPolynomial_changeOfVariables :
     (E.changeOfVariables a b c d e t ht).simplifiedPolynomial =
       C (e⁻¹ ^ 2) * E.simplifiedPolynomial.binaryComp (2 * g + 2) a b c d := by
@@ -409,8 +409,8 @@ lemma rhs_changeOfVariables : (E.changeOfVariables a b c d e t ht).rhs =
 variable {e} in
 /-- **The discriminant under a change of variables** (LMFDB `g2c.discriminant`): the change of
 variables `x = (aX + b) / (cX + d)`, `y = (eY + t(X)) / (cX + d)^(g + 1)` multiplies the
-discriminant by `e^(-(8g + 4)) (ad - bc)^((2g + 2)(2g + 1))`, that is by `e⁻²⁰ (ad - bc)³⁰` in
-genus two. -/
+discriminant by `e^(-(8g + 4)) (ad - bc)^((2g + 2)(2g + 1))`, that is by `e⁻²⁰ (ad - bc)³⁰` in genus
+two. -/
 lemma discriminant_changeOfVariables (he : e ≠ 0) :
     (E.changeOfVariables a b c d e t ht).discriminant =
       e⁻¹ ^ (8 * g + 4) * (a * d - b * c) ^ ((2 * g + 2) * (2 * g + 1)) * E.discriminant := by

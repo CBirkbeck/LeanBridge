@@ -14,17 +14,17 @@ basis of `S_k^{new}(N, χ)` of simultaneous eigenvectors of the `Tₙ`, so the i
 kernels of the `gₙ(Tₙ)` for `n` in a nonempty set `X` is spanned by the newforms `h` whose
 coefficients `aₙ(h)`, `n ∈ X`, are roots of the `gₙ`, i.e. are conjugate to the `aₙ(f)`.
 
-The LMFDB states that for a set `X` of distinguishing primes (LMFDB `cmf.distinguishing_primes`)
-the intersection of the kernels of the `g_p(T_p)`, `p ∈ X`, is the span of the Galois orbit of `f`
-(the newform subspace `V_f`). As stated this can fail: distinguishing primes separate the Galois
-orbits by the characteristic polynomials of the `T_p` on the `V_h`, whose degrees are the
-dimensions of the orbits, while the Hecke kernels only see their minimal polynomials, so an orbit
-of another dimension whose `a_p`, `p ∈ X`, are conjugate to those of `f` also lies in the
-intersection. The characterisation holds when the minimal polynomials of the `a_p`, `p ∈ X`,
-separate the orbit of `f` from the other newforms of nebentypus `χ`
+The LMFDB states that for a set `X` of distinguishing primes (LMFDB `cmf.distinguishing_primes`) the
+intersection of the kernels of the `g_p(T_p)`, `p ∈ X`, is the span of the Galois orbit of `f` (the
+newform subspace `V_f`). As stated this can fail: distinguishing primes separate the Galois orbits
+by the characteristic polynomials of the `T_p` on the `V_h`, whose degrees are the dimensions of the
+orbits, while the Hecke kernels only see their minimal polynomials, so an orbit of another dimension
+whose `a_p`, `p ∈ X`, are conjugate to those of `f` also lies in the intersection. The
+characterisation holds when the minimal polynomials of the `a_p`, `p ∈ X`, separate the orbit of `f`
+from the other newforms of nebentypus `χ`
 (`HeckeRing.GL2.Newform.map_iInf_heckeKernel_eq_newformSubspace_inf`). In `S_k^{new}(N, χ)` for a
-fixed `χ` the span of the orbit is its `χ`-part `V_f ∩ S_k(N, χ)`, spanned by the Galois
-conjugates of `f` of nebentypus `χ`.
+fixed `χ` the span of the orbit is its `χ`-part `V_f ∩ S_k(N, χ)`, spanned by the Galois conjugates
+of `f` of nebentypus `χ`.
 
 ## Main definitions
 
@@ -37,14 +37,14 @@ conjugates of `f` of nebentypus `χ`.
 ## Main results
 
 * `HeckeRing.GL2.Newform.mem_heckeKernel`: a newform lies in its Hecke kernels.
-* `HeckeRing.GL2.Newform.map_iInf_heckeKernel`: the intersection of the Hecke kernels of `f` over
-  a nonempty set `X` is spanned by the newforms `h` of nebentypus `χ` such that every `aₙ(h)`,
+* `HeckeRing.GL2.Newform.map_iInf_heckeKernel`: the intersection of the Hecke kernels of `f` over a
+  nonempty set `X` is spanned by the newforms `h` of nebentypus `χ` such that every `aₙ(h)`,
   `n ∈ X`, is a root of `gₙ`.
-* `HeckeRing.GL2.Newform.newformSubspace_inf_le_map_heckeKernel`: the Galois conjugates of `f`
-  of nebentypus `χ` lie in its Hecke kernels.
-* `HeckeRing.GL2.Newform.map_iInf_heckeKernel_eq_newformSubspace_inf`: if the minimal polynomials
-  of the `a_p(f)`, `p ∈ X`, separate the Galois orbit of `f`, the intersection of the Hecke kernels
-  is `V_f ∩ S_k(N, χ)`.
+* `HeckeRing.GL2.Newform.newformSubspace_inf_le_map_heckeKernel`: the Galois conjugates of `f` of
+  nebentypus `χ` lie in its Hecke kernels.
+* `HeckeRing.GL2.Newform.map_iInf_heckeKernel_eq_newformSubspace_inf`: if the minimal polynomials of
+  the `a_p(f)`, `p ∈ X`, separate the Galois orbit of `f`, the intersection of the Hecke kernels is
+  `V_f ∩ S_k(N, χ)`.
 -/
 
 open UpperHalfPlane TauCeti Polynomial Module
@@ -60,14 +60,13 @@ noncomputable def coeffMinpoly : ℚ[X] :=
   minpoly ℚ ((qExpansion 1 f.toCuspForm).coeff n)
 
 variable (f) in
-/-- The **Hecke kernel** (LMFDB `cmf.hecke_kernels`) of a newform `f = ∑ aₙ qⁿ` of nebentypus `χ`
-at `n ≥ 1`: the kernel of the operator `gₙ(Tₙ)` on the newspace `S_k^{new}(N, χ)`, where `gₙ` is
-the minimal polynomial of `aₙ` over `ℚ` and `Tₙ` is the `n`-th Hecke operator, the action of Tau
-Ceti's `heckeTCompositeGamma0 N n` on `S_k(N, χ)`. It is taken as the subspace of the kernel of
-`gₙ(Tₙ)` on `S_k(N, χ)` of the forms in the new subspace, which is the kernel on
-`S_k^{new}(N, χ)` since `Tₙ` preserves the new subspace. The LMFDB takes the primitive
-`gₙ ∈ ℤ[X]`, a rational multiple of the minimal polynomial over `ℚ`, which has the same
-kernel. -/
+/-- The **Hecke kernel** (LMFDB `cmf.hecke_kernels`) of a newform `f = ∑ aₙ qⁿ` of nebentypus `χ` at
+`n ≥ 1`: the kernel of the operator `gₙ(Tₙ)` on the newspace `S_k^{new}(N, χ)`, where `gₙ` is the
+minimal polynomial of `aₙ` over `ℚ` and `Tₙ` is the `n`-th Hecke operator, the action of Tau Ceti's
+`heckeTCompositeGamma0 N n` on `S_k(N, χ)`. It is taken as the subspace of the kernel of `gₙ(Tₙ)` on
+`S_k(N, χ)` of the forms in the new subspace, which is the kernel on `S_k^{new}(N, χ)` since `Tₙ`
+preserves the new subspace. The LMFDB takes the primitive `gₙ ∈ ℤ[X]`, a rational multiple of the
+minimal polynomial over `ℚ`, which has the same kernel. -/
 noncomputable def heckeKernel : Submodule ℂ (cuspFormCharSpace k f.χ) :=
   LinearMap.ker (aeval (heckeRingHomCuspCharSpace k f.χ (heckeTCompositeGamma0 N n))
     ((f.coeffMinpoly n).map (algebraMap ℚ ℂ))) ⊓
@@ -176,9 +175,9 @@ lemma map_iInf_heckeKernel (hX : X.Nonempty) :
     simp only [SetLike.mem_coe, Submodule.mem_iInf]
     exact fun n hn ↦ (mem_heckeKernel_iff n hχ).mpr (hh n hn)
 
-/-- **The Galois conjugates of `f` of nebentypus `χ` lie in its Hecke kernels**: if `g = σ(f)`,
-then `aₙ(g) = σ(aₙ(f))` is a root of the minimal polynomial of `aₙ(f)`. So the `χ`-part
-`V_f ∩ S_k(N, χ)` of the newform subspace of `f` lies in each Hecke kernel of `f`. -/
+/-- **The Galois conjugates of `f` of nebentypus `χ` lie in its Hecke kernels**: if `g = σ(f)`, then
+`aₙ(g) = σ(aₙ(f))` is a root of the minimal polynomial of `aₙ(f)`. So the `χ`-part `V_f ∩ S_k(N, χ)`
+of the newform subspace of `f` lies in each Hecke kernel of `f`. -/
 lemma newformSubspace_inf_le_map_heckeKernel : f.newformSubspace ⊓ cuspFormCharSpace k f.χ ≤
     (f.heckeKernel n).map (cuspFormCharSpace k f.χ).subtype := by
   rw [newformSubspace, span_image_toCuspForm_inf_cuspFormCharSpace]

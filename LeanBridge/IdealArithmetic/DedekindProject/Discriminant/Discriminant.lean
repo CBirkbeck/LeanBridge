@@ -11,8 +11,8 @@ import Mathlib.RingTheory.Polynomial.Resultant.Basic
 /-!
 # Relation between the polynomial discriminant and algebra discriminant
 
-We prove that the discriminant of the power basis `1, α, α^2, .., α^(n-1)` of `ℚ[α]`, where
-`α` is a root of the monic polynomial `f`, is given by the discriminant polynomial of `f`.
+We prove that the discriminant of the power basis `1, α, α^2, .., α^(n-1)` of `ℚ[α]`, where `α` is a
+root of the monic polynomial `f`, is given by the discriminant polynomial of `f`.
 
 ## Main results.
 - `Algebra.discr_of_isAdjoinRootMonic` : the discriminant of a a power basis
@@ -20,12 +20,11 @@ We prove that the discriminant of the power basis `1, α, α^2, .., α^(n-1)` of
   the discriminant of `f`.
 
 ## Note
-This file was originally written by Anne Baanen and included an implementation of
-discriminant of polynomials based on the Sylvester Matrix, described in
-`https://dl.acm.org/doi/10.1145/3703595.3705874`.
-The current version of this file is a refactor using the definition and results of
-resultants and discriminant of polynomials that are now in `Mathlib` and authored by
-Kenny Lau, Anne Baanen and Andrew Yang.
+This file was originally written by Anne Baanen and included an implementation of discriminant of
+polynomials based on the Sylvester Matrix, described in
+`https://dl.acm.org/doi/10.1145/3703595.3705874`. The current version of this file is a refactor
+using the definition and results of resultants and discriminant of polynomials that are now in
+`Mathlib` and authored by Kenny Lau, Anne Baanen and Andrew Yang.
 
 -/
 

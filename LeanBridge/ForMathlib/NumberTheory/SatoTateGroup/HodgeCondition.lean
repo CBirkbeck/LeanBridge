@@ -149,8 +149,8 @@ lemma eq_zero_of_trace_eq (hG : G.HodgeCondition) (hw : Odd G.weight) {t : ℂ}
   exact G.eq_zero_of_trace_eq_of_hasHodgeEigenvalues c hw h₀ hh hpq ht
 
 /-- **On each connected component of a Sato–Tate group of odd weight, the trace is either constant
-and equal to zero or takes each value with probability zero** (LMFDB
-`st_group.trace_zero_density`). -/
+and equal to zero or takes each value with probability zero** (LMFDB `st_group.trace_zero_density`).
+-/
 lemma trace_eq_zero_or_forall_measure_eq_zero (hG : G.HodgeCondition) (hw : Odd G.weight) :
     (∀ g, ConnectedComponents.mk g = c → G.trace g = 0) ∨ ∀ t, haarProb G.toSubgroup
       ({g | G.trace g = t} ∩ ConnectedComponents.mk ⁻¹' {c}) = 0 :=

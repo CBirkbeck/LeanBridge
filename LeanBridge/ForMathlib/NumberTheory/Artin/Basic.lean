@@ -15,8 +15,8 @@ the representation factors through the Galois group of a finite Galois extension
 continuous for the usual topology of the general linear group. The fixed field of the kernel, the
 Artin field, is the smallest such extension.
 
-The definitions make sense over any field `K` (the LMFDB takes `K = ℚ`); the results assume that
-`K` has characteristic zero, so that its algebraic closure is a Galois extension and the Galois
+The definitions make sense over any field `K` (the LMFDB takes `K = ℚ`); the results assume that `K`
+has characteristic zero, so that its algebraic closure is a Galois extension and the Galois
 correspondence for open subgroups applies.
 
 ## Main definitions
@@ -29,11 +29,11 @@ correspondence for open subgroups applies.
 * `Representation.isArtin_iff_exists_finiteGaloisIntermediateField`: a representation on a
   finite-dimensional space is an Artin representation if and only if it factors through the Galois
   group of a finite Galois extension.
-* `Representation.isArtin_iff_continuous`: a representation on a finite-dimensional normed space
-  is an Artin representation if and only if it is continuous for the norm topology.
-* `Representation.IsArtin.fixingSubgroup_artinField`, `Representation.IsArtin.finiteDimensional`
-  and `Representation.IsArtin.isGalois`: an Artin representation factors through the Galois group
-  of its Artin field, which is a finite Galois extension.
+* `Representation.isArtin_iff_continuous`: a representation on a finite-dimensional normed space is
+  an Artin representation if and only if it is continuous for the norm topology.
+* `Representation.IsArtin.fixingSubgroup_artinField`, `Representation.IsArtin.finiteDimensional` and
+  `Representation.IsArtin.isGalois`: an Artin representation factors through the Galois group of its
+  Artin field, which is a finite Galois extension.
 * `Representation.IsArtin.artinField_le_iff`: the Artin field is the smallest extension through
   whose Galois group an Artin representation factors.
 -/
@@ -76,8 +76,8 @@ variable {K V : Type*} [Field K] [AddCommGroup V] [Module ℂ V]
 /-- A representation `ρ` of the absolute Galois group `Gal(K̄/K)` of a field `K` (Mathlib's
 `Field.absoluteGaloisGroup K`) on a complex vector space `V` is an **Artin representation** (LMFDB
 `artin`, where `K = ℚ`) if `V` is finite-dimensional and `ρ` is continuous, which means that its
-kernel is open in the Krull topology: equivalently, `ρ` factors through the Galois group of a
-finite Galois extension of `K` (`Representation.isArtin_iff_exists_finiteGaloisIntermediateField`).
+kernel is open in the Krull topology: equivalently, `ρ` factors through the Galois group of a finite
+Galois extension of `K` (`Representation.isArtin_iff_exists_finiteGaloisIntermediateField`).
 -/
 structure IsArtin : Prop where
   /-- An Artin representation is finite-dimensional. -/
@@ -85,17 +85,17 @@ structure IsArtin : Prop where
   /-- An Artin representation is continuous: its kernel is open. -/
   isOpen_ker : IsOpen (ρ.ker : Set Gal(AlgebraicClosure K/K))
 
-/-- The **Artin field** of a representation `ρ` of `Gal(K̄/K)` (LMFDB `artin`): the subfield of
-`K̄` fixed by the kernel of `ρ`. For an Artin representation, it is the smallest extension of `K`
-in `K̄` through whose Galois group `ρ` factors (`Representation.IsArtin.artinField_le_iff`). -/
+/-- The **Artin field** of a representation `ρ` of `Gal(K̄/K)` (LMFDB `artin`): the subfield of `K̄`
+fixed by the kernel of `ρ`. For an Artin representation, it is the smallest extension of `K` in `K̄`
+through whose Galois group `ρ` factors (`Representation.IsArtin.artinField_le_iff`). -/
 noncomputable def artinField : IntermediateField K (AlgebraicClosure K) :=
   fixedField ρ.ker
 
 variable {ρ} [CharZero K]
 
-/-- **An Artin representation is a representation factoring through a finite Galois quotient**:
-a representation on a finite-dimensional space is an Artin representation if and only if it is
-trivial on `Gal(K̄/L)` for a finite Galois extension `L` of `K`. -/
+/-- **An Artin representation is a representation factoring through a finite Galois quotient**: a
+representation on a finite-dimensional space is an Artin representation if and only if it is trivial
+on `Gal(K̄/L)` for a finite Galois extension `L` of `K`. -/
 lemma isArtin_iff_exists_finiteGaloisIntermediateField : ρ.IsArtin ↔ FiniteDimensional ℂ V ∧
     ∃ L : FiniteGaloisIntermediateField K (AlgebraicClosure K), L.fixingSubgroup ≤ ρ.ker := by
   refine ⟨fun h ↦ ⟨h.1, ?_⟩, fun ⟨hV, L, hL⟩ ↦ ⟨hV, Subgroup.isOpen_mono hL ?_⟩⟩

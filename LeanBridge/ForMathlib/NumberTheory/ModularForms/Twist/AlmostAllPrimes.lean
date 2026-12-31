@@ -7,9 +7,9 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Multiplicity
 
 The LMFDB defines self twists and inner twists through the condition `a_p(g) = ψ(p) a_p(f)` at all
 but finitely many primes `p` (LMFDB `cmf.self_twist`, `cmf.inner_twist`), and the twist `f ⊗ ψ`
-through `a_n(g) = ψ(n) a_n(f)` at all `n` prime to the level of `f` and the conductor of `ψ`
-(LMFDB `cmf.twist`). This file shows that, for a primitive `ψ` of positive modulus, the first
-condition implies the second when `g` has the level and weight of `f`, with its consequences for the
+through `a_n(g) = ψ(n) a_n(f)` at all `n` prime to the level of `f` and the conductor of `ψ` (LMFDB
+`cmf.twist`). This file shows that, for a primitive `ψ` of positive modulus, the first condition
+implies the second when `g` has the level and weight of `f`, with its consequences for the
 multiplicity of `[f]` as a twist of itself (LMFDB `cmf.twist_multiplicity`) and for the coefficients
 of a newform with a self twist (LMFDB `cmf.self_twist`).
 

@@ -5,15 +5,14 @@ import LeanBridge.ForMathlib.RepresentationTheory.QuaternionRationalDegree
 # Two copies of the two-dimensional character of `Q₈` are afforded over `ℚ`
 
 The two-dimensional irreducible character `χ` of the quaternion group `Q₈` takes rational values
-(`QuaternionGroup.isRational_two`), so it is its own Galois-orbit sum, a `ℚ`-valued character. It
-is not the character of a representation with matrix entries in `ℚ`: such a representation would
-have degree `χ(1) = 2` and be faithful, as `χ` is, while `Q₈` has no faithful representation of
-degree `2` over `ℚ` (`QuaternionGroup.three_le_linearDegree_rat`). Two copies of `χ` are afforded
-over `ℚ`, by the rational quaternions: `Q₈ = {±1, ±i, ±j, ±k}` acts on `ℍ_ℚ = ℚ⁴` by left
-multiplication, and the trace of left multiplication by a quaternion `q` is `4 Re q`, which is
-`2 χ`. This is the example behind the Schur-index sentence of LMFDB `group.min_faithful_linear`:
-multiple copies of a `k`-valued character may be needed to produce a representation with matrix
-entries in `k`.
+(`QuaternionGroup.isRational_two`), so it is its own Galois-orbit sum, a `ℚ`-valued character. It is
+not the character of a representation with matrix entries in `ℚ`: such a representation would have
+degree `χ(1) = 2` and be faithful, as `χ` is, while `Q₈` has no faithful representation of degree
+`2` over `ℚ` (`QuaternionGroup.three_le_linearDegree_rat`). Two copies of `χ` are afforded over `ℚ`,
+by the rational quaternions: `Q₈ = {±1, ±i, ±j, ±k}` acts on `ℍ_ℚ = ℚ⁴` by left multiplication, and
+the trace of left multiplication by a quaternion `q` is `4 Re q`, which is `2 χ`. This is the
+example behind the Schur-index sentence of LMFDB `group.min_faithful_linear`: multiple copies of a
+`k`-valued character may be needed to produce a representation with matrix entries in `k`.
 
 ## Main definitions
 
@@ -95,9 +94,8 @@ lemma lift_relators_rat : ∀ w ∈ relators 2, FreeGroup.lift ![ratMatrixI, rat
   · simp [ratMatrixI_sq_eq_ratMatrixJ_sq]
   · simpa using ratMatrixJ_mul_ratMatrixI_mul_inv
 
-/-- The **representation of `Q₈` on the rational quaternions** `ℍ_ℚ = ℚ⁴` by left
-multiplication, sending `a 1` to `i` and `xa 0` to `j`, defined through the presentation of
-`Dic₂`. -/
+/-- The **representation of `Q₈` on the rational quaternions** `ℍ_ℚ = ℚ⁴` by left multiplication,
+sending `a 1` to `i` and `xa 0` to `j`, defined through the presentation of `Dic₂`. -/
 noncomputable def ratQuaternionHom : QuaternionGroup 2 →* GL (Fin 4) ℚ :=
   (toGroup lift_relators_rat).comp (presentedGroupMulEquiv 2).symm.toMonoidHom
 

@@ -4,9 +4,9 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.IgusaIntegrality
 # The integrality of the Igusa invariants `J₆` and `J₈` at the prime `2`
 
 For a genus two Weierstrass equation `y² + h(x)y = f(x)` with integer coefficients, the Igusa
-invariants `J₆` and `J₈` (LMFDB `g2c.igusa_invariants`) are the numerators `P₆` and `4P₂P₆ - P₄²`
-of the sextic `4f + h²` divided by `2¹⁰` and `2¹⁶` (`HyperellipticEquation.igusa_toRat`). This
-file shows that these divisions are exact, so that `J₆` and `J₈`, like `J₂`, `J₄` and `J₁₀`, are
+invariants `J₆` and `J₈` (LMFDB `g2c.igusa_invariants`) are the numerators `P₆` and `4P₂P₆ - P₄²` of
+the sextic `4f + h²` divided by `2¹⁰` and `2¹⁶` (`HyperellipticEquation.igusa_toRat`). This file
+shows that these divisions are exact, so that `J₆` and `J₈`, like `J₂`, `J₄` and `J₁₀`, are
 integers.
 
 The proof is a computation modulo `2¹⁰` and `2¹⁶`, with no quotient written out. Writing

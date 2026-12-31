@@ -11,12 +11,12 @@ nonzero ideal of `𝒪_K`. The space `S_k(Γ₀(𝔑))` of Bianchi cusp forms ca
 analogous to the Petersson inner product (LMFDB `mf.bianchi.spaces`):
 `⟨F, G⟩ = ∫_{Γ₀(𝔑) \ ℋ₃} y^k ⟨F(z), G(z)⟩_k dx₁ dx₂ dy / y³`, where `⟨v, w⟩_k = ∑ᵢ C(k, i) vᵢ w̄ᵢ`
 is the Hermitian form on `ℂ^{k+1} = Sym^k(ℂ²)` invariant under `Sym^k(SU(2))`, and the integral is
-over a fundamental domain of the image of `Γ₀(𝔑)` in `PSL(2, ℂ)`, which acts faithfully on `ℋ₃`.
-The integrand is invariant, as `F(γ z) = Sym^k(J(γ, z)) F(z)` with `J(γ, z)` a multiple of a matrix
-of `SU(2)` of determinant `y / y(γ z)`.
+over a fundamental domain of the image of `Γ₀(𝔑)` in `PSL(2, ℂ)`, which acts faithfully on `ℋ₃`. The
+integrand is invariant, as `F(γ z) = Sym^k(J(γ, z)) F(z)` with `J(γ, z)` a multiple of a matrix of
+`SU(2)` of determinant `y / y(γ z)`.
 
-The **oldforms** of level `𝔑` are the forms `G ∣_k diag(δ, 1)`, `G(δ z)` up to a factor, of the
-cusp forms `G` of the levels `𝔐 ⊋ 𝔑` (`N(𝔐) < N(𝔑)`) and the `δ` with `δ𝔐 ⊇ 𝔑`; the **newspace**
+The **oldforms** of level `𝔑` are the forms `G ∣_k diag(δ, 1)`, `G(δ z)` up to a factor, of the cusp
+forms `G` of the levels `𝔐 ⊋ 𝔑` (`N(𝔐) < N(𝔑)`) and the `δ` with `δ𝔐 ⊇ 𝔑`; the **newspace**
 `S_k(𝔑)^new` is the orthogonal complement of the oldforms in `S_k(Γ₀(𝔑))`. A **Bianchi newform**
 (LMFDB `mf.bianchi.newform`) is a form of the newspace which is an eigenform of the Hecke operators
 `T_𝔭` (`bianchiHeckeTPrime`), normalised by its Fourier–Bessel coefficient at `(1)`; its **Hecke
@@ -44,8 +44,8 @@ The LMFDB also calls the Hecke field a Galois extension of `ℚ`, which is not t
   `GL₂(K)`.
 * `HyperbolicThreeSpace.bianchiPSLGroup`: the image of `Γ₀(𝔑)` in `PSL(2, ℂ)`.
 * `HyperbolicThreeSpace.symPowInner`: the `SU(2)`-invariant Hermitian form on `ℂ^{k+1}`.
-* `HyperbolicThreeSpace.IsBianchiPeterssonOrthogonal` (LMFDB `mf.bianchi.spaces`): orthogonality
-  for the Petersson-type inner product.
+* `HyperbolicThreeSpace.IsBianchiPeterssonOrthogonal` (LMFDB `mf.bianchi.spaces`): orthogonality for
+  the Petersson-type inner product.
 * `HyperbolicThreeSpace.bianchiOldforms` (LMFDB `mf.bianchi.spaces`): the oldforms.
 * `HyperbolicThreeSpace.bianchiNewSubspace` (LMFDB `mf.bianchi.spaces`, `mf.bianchi.newform`): the
   newspace `S_k(𝔑)^new`.
@@ -91,8 +91,8 @@ lemma mk_smul_eq (g : SL(2, ℂ)) :
     (QuotientGroup.mk g : ProjectiveSpecialLinearGroup (Fin 2) ℂ) • z = g • z :=
   rfl
 
-/-- The subgroup of `SL(2, ℂ)` of the representatives of the elements of a subgroup `Γ` of
-`GL₂(K)`, for `K` embedded in `ℂ` by `σ`. -/
+/-- The subgroup of `SL(2, ℂ)` of the representatives of the elements of a subgroup `Γ` of `GL₂(K)`,
+for `K` embedded in `ℂ` by `σ`. -/
 def slRepresentatives : Subgroup SL(2, ℂ) where
   carrier := {g | ∃ γ ∈ Γ, IsSLRepresentative σ γ g}
   mul_mem' := fun ⟨γ, hγ, hg⟩ ⟨γ', hγ', hg'⟩ ↦ ⟨γ * γ', mul_mem hγ hγ', hg.mul hg'⟩
@@ -105,8 +105,8 @@ faithfully. -/
 def bianchiPSLGroup : Subgroup (ProjectiveSpecialLinearGroup (Fin 2) ℂ) :=
   (slRepresentatives σ Γ).map (QuotientGroup.mk' _)
 
-/-- The Hermitian form `⟨v, w⟩_k = ∑ᵢ C(k, i) vᵢ w̄ᵢ` on `ℂ^{k+1}`, the symmetric power
-`Sym^k(ℂ²)` in the basis `X^{k-i} Y^i`: it is invariant under `Sym^k(U)` for `U ∈ SU(2)`, as
+/-- The Hermitian form `⟨v, w⟩_k = ∑ᵢ C(k, i) vᵢ w̄ᵢ` on `ℂ^{k+1}`, the symmetric power `Sym^k(ℂ²)`
+in the basis `X^{k-i} Y^i`: it is invariant under `Sym^k(U)` for `U ∈ SU(2)`, as
 `⟨(x^{k-i} y^i)_i, (x'^{k-i} y'^i)_i⟩_k = (x x̄' + y ȳ')^k`. -/
 def symPowInner : ℂ :=
   ∑ i : Fin (k + 1), (k.choose i : ℂ) * v i * conj (w i)
@@ -120,12 +120,11 @@ lemma symPowInner_smul_left (c : ℂ) : symPowInner k (c • v) w = c * symPowIn
   simp only [symPowInner, Pi.smul_apply, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ ↦ by ring1
 
-/-- `F` and `G` are **orthogonal** for the Petersson-type inner product (LMFDB
-`mf.bianchi.spaces`) of the level `Γ ≤ GL₂(K)` in weight `k`:
-`∫_{Γ \ ℋ₃} y^k ⟨F(z), G(z)⟩_k dμ = 0`, the integrand being integrable, on every fundamental domain
-of the image `Γ̄` of `Γ` in `PSL(2, ℂ)` for the hyperbolic volume `dμ = dx₁ dx₂ dy / y³`. For an
-imaginary quadratic `K` and a congruence subgroup `Γ`, `Γ̄` is discrete, as for every subgroup of
-`GL₂(𝒪_K)` (`discreteTopology_bianchiPSLGroup`, in
+/-- `F` and `G` are **orthogonal** for the Petersson-type inner product (LMFDB `mf.bianchi.spaces`)
+of the level `Γ ≤ GL₂(K)` in weight `k`: `∫_{Γ \ ℋ₃} y^k ⟨F(z), G(z)⟩_k dμ = 0`, the integrand being
+integrable, on every fundamental domain of the image `Γ̄` of `Γ` in `PSL(2, ℂ)` for the hyperbolic
+volume `dμ = dx₁ dx₂ dy / y³`. For an imaginary quadratic `K` and a congruence subgroup `Γ`, `Γ̄` is
+discrete, as for every subgroup of `GL₂(𝒪_K)` (`discreteTopology_bianchiPSLGroup`, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.LevelDiscrete`), so that fundamental
 domains exist and the condition is not vacuous; for cusp forms the integrand is integrable and
 `Γ`-invariant, so that the integral does not depend on the fundamental domain. These facts are
@@ -148,9 +147,9 @@ def bianchiOldforms : Submodule ℂ (HyperbolicThreeSpace → Fin (k + 1) → �
       G' = bianchiSlash k (slRepresentative σ (GeneralLinearGroup.rowScale 0 (Units.mk0
         (algebraMap (𝓞 K) K δ) ((map_ne_zero_iff _ RingOfIntegers.coe_injective).mpr hδ)))) G}
 
-/-- The **newspace** `S_k(𝔑)^new` (LMFDB `mf.bianchi.spaces`, `mf.bianchi.newform`) of level `𝔑`
-and weight `k`: the cusp forms of level `Γ₀(𝔑)` orthogonal to all oldforms for the Petersson-type
-inner product. -/
+/-- The **newspace** `S_k(𝔑)^new` (LMFDB `mf.bianchi.spaces`, `mf.bianchi.newform`) of level `𝔑` and
+weight `k`: the cusp forms of level `Γ₀(𝔑)` orthogonal to all oldforms for the Petersson-type inner
+product. -/
 def bianchiNewSubspace : Submodule ℂ (HyperbolicThreeSpace → Fin (k + 1) → ℂ) where
   carrier := {F | F ∈ bianchiCuspForms σ 𝔑.gamma0GL k ∧
     ∀ G ∈ bianchiOldforms σ k 𝔑, IsBianchiPeterssonOrthogonal σ k (bianchiGammaZero 𝔑) F G}
@@ -178,11 +177,11 @@ variable [NumberField K] [IsTotallyComplex K] [IsPrincipalIdealRing (𝓞 K)] [N
 totally complex field `K` (imaginary quadratic for the LMFDB) whose ring of integers is a principal
 ideal domain, embedded in `ℂ` by `σ`: a form `F : ℋ₃ → ℂ³` of the newspace `S_2(𝔑)^new` which is an
 eigenform of every Hecke operator `T_𝔭` (`bianchiHeckeTPrime`), `𝔭` a nonzero prime of `𝒪_K`, with
-eigenvalue `a_𝔭`, normalised so that the coefficient of `(1)` in its Fourier–Bessel expansion
-(LMFDB `mf.bianchi.fourierbessell`) is `1`. As `F` follows the convention of `bianchiSlash`, the
-function with the knowl's Fourier–Bessel expansion is `y F(x, y)`. The expansion is taken with the
-principal square root `√Δ` of the discriminant `Δ` of `K`; the other square root gives the
-coefficients `α ↦ c(-α)`, which are the same since `diag(-1, 1) ∈ Γ₀(𝔑)`
+eigenvalue `a_𝔭`, normalised so that the coefficient of `(1)` in its Fourier–Bessel expansion (LMFDB
+`mf.bianchi.fourierbessell`) is `1`. As `F` follows the convention of `bianchiSlash`, the function
+with the knowl's Fourier–Bessel expansion is `y F(x, y)`. The expansion is taken with the principal
+square root `√Δ` of the discriminant `Δ` of `K`; the other square root gives the coefficients
+`α ↦ c(-α)`, which are the same since `diag(-1, 1) ∈ Γ₀(𝔑)`
 (`BianchiNewformOfWeight.coeff_unit_mul`).
 
 Newforms are only defined here in weight `2`, the weight of the LMFDB's Bianchi newforms, as the
@@ -218,8 +217,8 @@ noncomputable def heckeField : IntermediateField ℚ ℂ :=
   IntermediateField.adjoin ℚ (F.eigenvalue '' {𝔭 | ¬𝔑 ≤ 𝔭.1})
 
 /-- The **dimension** (LMFDB `mf.bianchi.newform`) of a Bianchi newform: the degree over `ℚ` of its
-Hecke field, which is the dimension of the irreducible component of the rational newspace
-containing `F` (a theorem, not proved here). -/
+Hecke field, which is the dimension of the irreducible component of the rational newspace containing
+`F` (a theorem, not proved here). -/
 noncomputable def dimension : ℕ :=
   Module.finrank ℚ F.heckeField
 

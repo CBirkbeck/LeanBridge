@@ -32,14 +32,14 @@ it when `6` is invertible (Igusa's theorem), in
 
 ## Main definitions
 
-* `Polynomial.sexticOrbitSum`: the sum over the `S₆`-orbit of a graph of the products of the
-  squared brackets along its edges.
+* `Polynomial.sexticOrbitSum`: the sum over the `S₆`-orbit of a graph of the products of the squared
+  brackets along its edges.
 * `Polynomial.igusaClebsch` (LMFDB `g2c.igusa_clebsch_invariants`): the Igusa–Clebsch invariants
   `I₂, I₄, I₆, I₁₀` of a binary sextic.
 * `Polynomial.igusa` (LMFDB `g2c.igusa_invariants`): the Igusa invariants `J₂, …, J₁₀`.
 * `Polynomial.g2Invariants` (LMFDB `g2c.g2_invariants`): the G2-invariants `g₁, g₂, g₃`.
-* `Polynomial.normalizeWeighted` (LMFDB `g2c.igusa_clebsch_invariants`, `g2c.igusa_invariants`):
-  the LMFDB normalisation of integral weighted projective invariants.
+* `Polynomial.normalizeWeighted` (LMFDB `g2c.igusa_clebsch_invariants`, `g2c.igusa_invariants`): the
+  LMFDB normalisation of integral weighted projective invariants.
 * `HyperellipticEquation.igusaClebsch`, `HyperellipticEquation.igusa` and
   `HyperellipticEquation.g2Invariants`: the invariants of a genus two Weierstrass equation.
 
@@ -121,8 +121,8 @@ the roots in the splitting field of `p`, independently of their ordering
 noncomputable def igusaClebsch (k : Fin 4) : p.SplittingField :=
   sexticOrbitSum p.sexticRoots <| igusaClebschGraph k
 
-/-- The **Igusa invariants** `J₂, J₄, J₆, J₈, J₁₀` (LMFDB `g2c.igusa_invariants`) of a polynomial
-of degree at most `6` read as a binary sextic, computed from its Igusa–Clebsch invariants by the
+/-- The **Igusa invariants** `J₂, J₄, J₆, J₈, J₁₀` (LMFDB `g2c.igusa_invariants`) of a polynomial of
+degree at most `6` read as a binary sextic, computed from its Igusa–Clebsch invariants by the
 LMFDB's formulas `J₂ = I₂/8`, `J₄ = (4J₂² - I₄)/96`, `J₆ = (8J₂³ - 160J₂J₄ - I₆)/576`,
 `J₈ = (J₂J₆ - J₄²)/4` and `J₁₀ = I₁₀/4096`. These divide by `2` and `3`, so they are only meaningful
 in characteristic not `2` or `3`, such as for the LMFDB's curves over `ℚ`. The factors `3` cancel:
@@ -139,8 +139,8 @@ noncomputable def igusa : Fin 5 → p.SplittingField :=
 open scoped Classical in
 /-- The **G2-invariants** `g₁, g₂, g₃` (LMFDB `g2c.g2_invariants`) of a polynomial of degree at most
 `6` read as a binary sextic, from its Igusa invariants `J₂, …, J₁₀`: they are
-`(J₂⁵/J₁₀, J₂³J₄/J₁₀, J₂²J₆/J₁₀)` if `J₂ ≠ 0`, `(0, J₄⁵/J₁₀², J₄J₆/J₁₀)` if `J₂ = 0` and
-`J₄ ≠ 0`, and `(0, 0, J₆⁵/J₁₀³)` if `J₂ = J₄ = 0`. -/
+`(J₂⁵/J₁₀, J₂³J₄/J₁₀, J₂²J₆/J₁₀)` if `J₂ ≠ 0`, `(0, J₄⁵/J₁₀², J₄J₆/J₁₀)` if `J₂ = 0` and `J₄ ≠ 0`,
+and `(0, 0, J₆⁵/J₁₀³)` if `J₂ = J₄ = 0`. -/
 noncomputable def g2Invariants : Fin 3 → p.SplittingField :=
   if p.igusa 0 ≠ 0 then
     ![p.igusa 0 ^ 5 / p.igusa 4, p.igusa 0 ^ 3 * p.igusa 1 / p.igusa 4,
@@ -151,10 +151,10 @@ noncomputable def g2Invariants : Fin 3 → p.SplittingField :=
 
 /-- The **LMFDB normalisation** (LMFDB `g2c.igusa_clebsch_invariants`, `g2c.igusa_invariants`) of
 integral invariants `I j` of positive weights `w j` (`1, 2, 3, 5` for `I₂, I₄, I₆, I₁₀` and
-`1, 2, 3, 4, 5` for `J₂, …, J₁₀`): divide each `I j` by `d ^ w j`, for the largest positive
-integer `d` keeping them integral, then multiply each by `(-1) ^ w j` if the first nonzero
-invariant of odd weight is negative. This is the action of `λ = i` on weighted projective space,
-where the knowl's text says "multiplying each `I_{2k}` by `(-i)^k`", which is not `i^(2k)`. -/
+`1, 2, 3, 4, 5` for `J₂, …, J₁₀`): divide each `I j` by `d ^ w j`, for the largest positive integer
+`d` keeping them integral, then multiply each by `(-1) ^ w j` if the first nonzero invariant of odd
+weight is negative. This is the action of `λ = i` on weighted projective space, where the knowl's
+text says "multiplying each `I_{2k}` by `(-i)^k`", which is not `i^(2k)`. -/
 def normalizeWeighted {n : ℕ} (w : Fin n → ℕ) (I : Fin n → ℤ) : Fin n → ℤ :=
   letI d : ℕ := Nat.findGreatest (fun d ↦ ∀ j, (d : ℤ) ^ w j ∣ I j) (∑ j, (I j).natAbs)
   letI s : ℤ := match (List.finRange n).find? fun j ↦ Odd (w j) ∧ I j ≠ 0 with

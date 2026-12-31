@@ -7,12 +7,11 @@ import Mathlib.RingTheory.Polynomial.GaussLemma
 The LMFDB (`lf.eisenstein_polynomial`) calls a polynomial `a_n x^n + ⋯ + a_0` over a domain `D`
 Eisenstein at a prime ideal `P` if `a_n ∉ P`, `a_i ∈ P` for `i < n` and `a_0 ∉ P²`, which is
 Mathlib's `Polynomial.IsEisensteinAt`, and states that it is then irreducible over the fraction
-field `F` of `D`. This needs a positive degree, since a constant outside `P` is Eisenstein of
-degree `0`, and a hypothesis on `D`: over `D = k[t², t³]`, with `P = (t², t³)`, the polynomial
-`x² - t²` is Eisenstein but is `(x - t)(x + t)` over `k(t)`. Mathlib proves the irreducibility in
-`D[x]` of a primitive Eisenstein polynomial of positive degree,
-`Polynomial.IsEisensteinAt.irreducible`. This file proves the two standard correct versions over
-`F`.
+field `F` of `D`. This needs a positive degree, since a constant outside `P` is Eisenstein of degree
+`0`, and a hypothesis on `D`: over `D = k[t², t³]`, with `P = (t², t³)`, the polynomial `x² - t²` is
+Eisenstein but is `(x - t)(x + t)` over `k(t)`. Mathlib proves the irreducibility in `D[x]` of a
+primitive Eisenstein polynomial of positive degree, `Polynomial.IsEisensteinAt.irreducible`. This
+file proves the two standard correct versions over `F`.
 
 Over a GCD domain, such as a unique factorization domain, an Eisenstein polynomial of positive
 degree is irreducible over `F`, whatever its content: the content divides the leading coefficient,
@@ -24,8 +23,8 @@ Over an integrally closed domain, a monic Eisenstein polynomial of positive degr
 over `F`, by Gauss's lemma for monic polynomials,
 `Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map`. Monicity cannot be dropped: over
 the normal domain `k[x, y, z]/(xy - z²)`, for `k` of characteristic not `2`, the polynomial
-`yT² + 2zT + x` is primitive and Eisenstein at the prime `(x, z)`, but it is `y (T + z/y)²` over
-the fraction field.
+`yT² + 2zT + x` is primitive and Eisenstein at the prime `(x, z)`, but it is `y (T + z/y)²` over the
+fraction field.
 
 ## Main results
 
@@ -33,8 +32,8 @@ the fraction field.
   over a GCD domain, an Eisenstein polynomial of positive degree is irreducible over the fraction
   field.
 * `Polynomial.IsEisensteinAt.irreducible_map_of_monic` (LMFDB `lf.eisenstein_polynomial`): over an
-  integrally closed domain, a monic Eisenstein polynomial of positive degree is irreducible over
-  the fraction field.
+  integrally closed domain, a monic Eisenstein polynomial of positive degree is irreducible over the
+  fraction field.
 -/
 
 namespace Polynomial
@@ -50,8 +49,8 @@ lemma isEisensteinAt_C {a : R} (ha : a ∉ P) : (C a).IsEisensteinAt P where
 
 variable [IsDomain R] (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **An Eisenstein polynomial over a GCD domain is irreducible over the fraction field**
-(LMFDB `lf.eisenstein_polynomial`): over a GCD domain `R` with fraction field `K`, such as a unique
+/-- **An Eisenstein polynomial over a GCD domain is irreducible over the fraction field** (LMFDB
+`lf.eisenstein_polynomial`): over a GCD domain `R` with fraction field `K`, such as a unique
 factorization domain, a polynomial of positive degree that is Eisenstein at a prime ideal is
 irreducible over `K`, whatever its content. -/
 lemma IsEisensteinAt.irreducible_map_of_isGCDMonoid [IsGCDMonoid R] (hf : f.IsEisensteinAt P)

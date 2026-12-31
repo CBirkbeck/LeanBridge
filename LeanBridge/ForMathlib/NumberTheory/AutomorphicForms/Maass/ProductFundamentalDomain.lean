@@ -94,8 +94,8 @@ lemma IsFundamentalDomain.integral_prod_swap_eq (hD : IsFundamentalDomain G D μ
   rw [integral_prod_swap, prod_restrict_univ_left, prod_restrict_univ_right]
   exact hD.prod_univ.setIntegral_eq hD.univ_prod hΨ
 
-/-- **The swap of an invariant function, for the lower integral**: for `Ψ` on `α × α` with values
-in `[0, ∞]`, invariant under the diagonal action of `G`, and a fundamental domain `D` of `G`,
+/-- **The swap of an invariant function, for the lower integral**: for `Ψ` on `α × α` with values in
+`[0, ∞]`, invariant under the diagonal action of `G`, and a fundamental domain `D` of `G`,
 `∫⁻_{D × α} Ψ(z, w) = ∫⁻_{D × α} Ψ(w, z)`. -/
 lemma IsFundamentalDomain.lintegral_prod_swap_eq (hD : IsFundamentalDomain G D μ) {Ψ : α × α → ℝ≥0∞}
     (hΨ : ∀ (g : G) (p : α × α), Ψ (g • p) = Ψ p) :

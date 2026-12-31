@@ -34,15 +34,15 @@ is the Schur multiplier.
 
 ## Main results
 
-* `SchurCover.isStem_extension` (LMFDB `group.stem_extension`, `group.schur_multiplier`): the
-  Schur multiplier is the kernel of a stem extension of `G`.
+* `SchurCover.isStem_extension` (LMFDB `group.stem_extension`, `group.schur_multiplier`): the Schur
+  multiplier is the kernel of a stem extension of `G`.
 * `SchurCover.finite_H2` (LMFDB `group.schur_multiplier`): the Schur multiplier of a finite group is
   finite.
 
 ## References
 
-* I. Schur, *Über die Darstellung der endlichen Gruppen durch gebrochene lineare Substitutionen*,
-  J. Reine Angew. Math. 127 (1904), 20–50.
+* I. Schur, *Über die Darstellung der endlichen Gruppen durch gebrochene lineare Substitutionen*, J.
+  Reine Angew. Math. 127 (1904), 20–50.
 * G. Karpilovsky, *The Schur Multiplier*, London Mathematical Society Monographs 2, Oxford
   University Press (1987), Ch. 2.
 -/

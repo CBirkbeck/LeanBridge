@@ -12,19 +12,19 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 
 For a nonzero integer `n`, the only rational points of finite order of the congruent number curve
 `E_n : y² = x³ - n² x` are the point at infinity and the three points `(0, 0)` and `(± n, 0)` of
-order `2` (LMFDB `ec.congruent_number_curve`). Hence a positive integer `n` is congruent if and
-only if `E_n(ℚ)` is infinite, that is, if and only if the rank of `E_n(ℚ)` is positive: a triangle
-gives a point with `y ≠ 0`, which has infinite order.
+order `2` (LMFDB `ec.congruent_number_curve`). Hence a positive integer `n` is congruent if and only
+if `E_n(ℚ)` is infinite, that is, if and only if the rank of `E_n(ℚ)` is positive: a triangle gives
+a point with `y ≠ 0`, which has infinite order.
 
 The proof is the classical one by reduction. Over a finite field `F` of odd characteristic in which
 `-1` is not a square, the curve `y² = f(x)` with `f(x) = x³ - m² x` odd has `#F + 1` points: for
 every `x` exactly two of the `y` with `y² = f(x)` or `y² = f(-x) = -f(x)` exist. For a prime
 `p ≡ 3 mod 4` not dividing `n`, `E_n` has good reduction at `p`, and reduction is injective on the
-torsion of `E_n(ℚ)` (Tau Ceti's `WeierstrassCurve.Affine.Point.card_torsion_dvd_card_reduction`),
-so that its order divides `p + 1`. By Dirichlet's theorem there are such primes `p ≡ 3 mod 8`,
-which bound the `2`-part of the order by `4`, and such primes `p ≡ 2 q + 1 mod 4 q` for every odd
-prime `q`, which exclude `q`. So the torsion has at most `4` points, and the four points of order
-dividing `2` are all of them.
+torsion of `E_n(ℚ)` (Tau Ceti's `WeierstrassCurve.Affine.Point.card_torsion_dvd_card_reduction`), so
+that its order divides `p + 1`. By Dirichlet's theorem there are such primes `p ≡ 3 mod 8`, which
+bound the `2`-part of the order by `4`, and such primes `p ≡ 2 q + 1 mod 4 q` for every odd prime
+`q`, which exclude `q`. So the torsion has at most `4` points, and the four points of order dividing
+`2` are all of them.
 
 Lower bounds on the rank, from the generators that the LMFDB lists (rank at least `1` for `E_6`, for
 instance), are proved in `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankCertificate` and the
@@ -41,8 +41,8 @@ files generated with it, and upper bounds by 2-descent in
 * `WeierstrassCurve.card_torsion_congruentNumberCurve_dvd_four`: it divides `4`.
 * `WeierstrassCurve.isOfFinAddOrder_congruentNumberCurve_iff`: the points of finite order of
   `E_n(ℚ)` are the point at infinity and the points `(x, 0)`.
-* `Rat.isCongruentNumber_iff_infinite`: a positive integer `n` is congruent if and only if
-  `E_n(ℚ)` is infinite.
+* `Rat.isCongruentNumber_iff_infinite`: a positive integer `n` is congruent if and only if `E_n(ℚ)`
+  is infinite.
 * `WeierstrassCurve.finrank_congruentNumberCurve_mul_sq`: `E_{q t²}` and `E_q` have the same rank,
   for rationals `q` and `t ≠ 0`.
 * `Rat.isCongruentNumber_iff_finrank_pos`: a positive rational `n` is congruent if and only if the
@@ -83,8 +83,8 @@ end FiniteField
 namespace WeierstrassCurve
 
 /-- **The congruent number curve has `#F + 1` points over a finite field `F` in which `-1` is not a
-square**, of characteristic other than `2`, when `m ≠ 0`: the polynomial `x³ - m² x` is odd, so
-that for each `x` there are exactly two solutions `y` of `y² = x³ - m² x` or `y² = (-x)³ - m² (-x)`.
+square**, of characteristic other than `2`, when `m ≠ 0`: the polynomial `x³ - m² x` is odd, so that
+for each `x` there are exactly two solutions `y` of `y² = x³ - m² x` or `y² = (-x)³ - m² (-x)`.
 -/
 lemma card_point_congruentNumberCurve (hF : ringChar F ≠ 2) (h : ¬IsSquare (-1 : F)) {m : F}
     (hm : m ≠ 0) : Nat.card (congruentNumberCurve m).toAffine.Point = Fintype.card F + 1 := by
@@ -111,8 +111,8 @@ lemma isOfFinAddOrder_some_congruentNumberCurve {K : Type*} [Field K] [Decidable
 variable {n : ℤ}
 
 /-- **The torsion of `E_n(ℚ)` has order dividing `p + 1`** for every prime `p ≡ 3 mod 4` not
-dividing `n`: `E_n` has good reduction at `p`, reduction is injective on the torsion, as `p` is
-odd, and the reduced curve has `p + 1` points. -/
+dividing `n`: `E_n` has good reduction at `p`, reduction is injective on the torsion, as `p` is odd,
+and the reduced curve has `p + 1` points. -/
 lemma card_torsion_congruentNumberCurve_dvd_add_one {p : ℕ} (hp : p.Prime) (hp4 : p % 4 = 3)
     (hpn : ¬(p : ℤ) ∣ n) :
     Nat.card (AddCommGroup.torsion (congruentNumberCurve (n : ℚ)).toAffine.Point) ∣ p + 1 := by

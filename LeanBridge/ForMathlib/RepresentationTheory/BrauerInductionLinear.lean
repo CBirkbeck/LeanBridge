@@ -26,8 +26,8 @@ primes can be taken to divide `|G|`.
 * `LeanBridge.isPElementary_iff_exists_mulEquiv_prod` (LMFDB `group.elementary`): a group is
   `p`-elementary in Tau Ceti's sense if and only if it is isomorphic to `C × P` for a cyclic group
   `C` of order prime to `p` and a `p`-group `P`.
-* `FDRep.character_mem_closure_indClassFun_linear_isElementary` (LMFDB `group.elementary`):
-  Brauer's induction theorem with linear characters of elementary subgroups.
+* `FDRep.character_mem_closure_indClassFun_linear_isElementary` (LMFDB `group.elementary`): Brauer's
+  induction theorem with linear characters of elementary subgroups.
 * `FDRep.character_mem_closure_indClassFun_linear_isPElementary` (LMFDB `group.elementary`): the
   same with `p`-elementary subgroups for primes `p` dividing `|G|`, for nontrivial `G`.
 -/
@@ -88,8 +88,8 @@ variable {k G : Type u} [Field k] [Group G] [Finite G] [CharZero k] [IsAlgClosed
 
 /-- **Brauer's induction theorem with linear characters** (LMFDB `group.elementary`): over an
 algebraically closed field of characteristic zero, every character of a finite group `G` is an
-integer linear combination of characters `Ind_H^G χ` induced from linear characters `χ : H →* kˣ`
-of elementary subgroups `H` of `G`. -/
+integer linear combination of characters `Ind_H^G χ` induced from linear characters `χ : H →* kˣ` of
+elementary subgroups `H` of `G`. -/
 lemma character_mem_closure_indClassFun_linear_isElementary :
     V.character ∈ AddSubgroup.closure {f | ∃ (H : Subgroup G) (χ : H →* kˣ),
       IsElementary H ∧ Subgroup.indClassFun H (fun h ↦ (χ h : k)) = f} := by
@@ -120,9 +120,9 @@ lemma character_mem_closure_indClassFun_linear_isElementary :
     simp [ψ]
 
 /-- **Brauer's induction theorem with linear characters and primes dividing `|G|`** (LMFDB
-`group.elementary`): for a nontrivial finite group `G`, the elementary subgroups in Brauer's
-theorem can be taken `p`-elementary for primes `p` dividing `|G|`, since an elementary subgroup
-that is `q`-elementary for a prime `q ∤ |G|` is cyclic, hence `p`-elementary for every `p`. -/
+`group.elementary`): for a nontrivial finite group `G`, the elementary subgroups in Brauer's theorem
+can be taken `p`-elementary for primes `p` dividing `|G|`, since an elementary subgroup that is
+`q`-elementary for a prime `q ∤ |G|` is cyclic, hence `p`-elementary for every `p`. -/
 lemma character_mem_closure_indClassFun_linear_isPElementary [Nontrivial G] :
     V.character ∈ AddSubgroup.closure {f | ∃ (p : ℕ) (H : Subgroup G) (χ : H →* kˣ), p.Prime ∧
       p ∣ Nat.card G ∧ IsPElementary p H ∧ Subgroup.indClassFun H (fun h ↦ (χ h : k)) = f} := by

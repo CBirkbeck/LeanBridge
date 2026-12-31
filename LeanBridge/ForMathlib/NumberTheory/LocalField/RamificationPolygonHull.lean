@@ -19,15 +19,14 @@ For a Herbrand invariant `I = (r_1, …, r_w)_ε^f` with `e = ε p ^ w`, means `
 (`IsNonarchimedeanLocalField.HerbrandInvariant.ramificationPolygon`) is the polygon over `[1, e]`
 with the vertices `(p ^ (w - k), e m_k)` for `0 ≤ k ≤ w` and `(e, 0)`: on
 `[p ^ (w - k), p ^ (w - k + 1)]` it is the line `x ↦ e s_k - r_k x` of slope `-r_k`, and on
-`[p ^ w, e]` it is `0`. So its slopes are the negatives of the rams, together with the slope `0`
-on `[p ^ w, e]` when `ε > 1`, which is not a ram: the nonzero slopes of the LMFDB's reflected
-polygon are the rams, and LMFDB `lf.family_diagrams` and `lf.ramification_polygon` need the word
-"nonzero".
+`[p ^ w, e]` it is `0`. So its slopes are the negatives of the rams, together with the slope `0` on
+`[p ^ w, e]` when `ε > 1`, which is not a ram: the nonzero slopes of the LMFDB's reflected polygon
+are the rams, and LMFDB `lf.family_diagrams` and `lf.ramification_polygon` need the word "nonzero".
 
-The main theorem says that when the ramification polygon of `g` at `π` is the polygon of `I` in
-the sense of `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon` (the points lie
-above the lines, and the vertices are attained: Monge's Proposition 1 and Lemma 1), the lower
-convex hull of the points `(i, v_S(ρ_i))` is the ramification polygon of `I`.
+The main theorem says that when the ramification polygon of `g` at `π` is the polygon of `I` in the
+sense of `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon` (the points lie above
+the lines, and the vertices are attained: Monge's Proposition 1 and Lemma 1), the lower convex hull
+of the points `(i, v_S(ρ_i))` is the ramification polygon of `I`.
 
 ## Main definitions
 
@@ -41,8 +40,8 @@ convex hull of the points `(i, v_S(ρ_i))` is the ramification polygon of `I`.
 
 * `IsNonarchimedeanLocalField.HerbrandInvariant.ramificationHeight_eq_map_addVal_coeff`: the heights
   are the valuations of the coefficients of the ramification polynomial.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon.C_pow_dvd_mongeShift`:
-  the ramification polynomial has coefficients in `S`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon.C_pow_dvd_mongeShift`: the
+  ramification polynomial has coefficients in `S`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.ramificationPolygon_pow`: the vertices
   `(p ^ (w - k), e m_k)` of the ramification polygon of `I`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon`: its slope on
@@ -51,16 +50,16 @@ convex hull of the points `(i, v_S(ρ_i))` is the ramification polygon of `I`.
   on `[p ^ w, e]` is `0`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon_pow_of_one_lt`: for
   `ε > 1` it has the slope `0` at `p ^ w`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.map_neg_unitSlope_ramificationPolygon`: the rams
-  are the negatives of its slopes between the consecutive powers of `p`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.map_neg_unitSlope_ramificationPolygon`: the rams are
+  the negatives of its slopes between the consecutive powers of `p`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon_eq_neg_ram`: each of
   its slopes is the negative of a ram, or `0`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon_eq_zero_iff`: its
   slope is `0` exactly on `[p ^ w, e]`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.setOfPred_neg_unitSlope_ramificationPolygon_ne_zero`
   (LMFDB `lf.ramification_polygon`): the nonzero slopes of its reflection are the rams.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon.lowerConvexEnvelope_eq`
-  (LMFDB `lf.ramification_polygon`): the lower convex hull of the points `(i, v_S(ρ_i))` is the
+* `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon.lowerConvexEnvelope_eq` (LMFDB
+  `lf.ramification_polygon`): the lower convex hull of the points `(i, v_S(ρ_i))` is the
   ramification polygon of `I`.
 
 ## References
@@ -78,10 +77,10 @@ variable {p : ℕ} (I : HerbrandInvariant p) {R S : Type*} [CommRing R] [CommRin
   [IsDiscreteValuationRing S] [Algebra R S] {g : R[X]} {π : S} {j k n : ℕ} {x : ℚ}
 
 variable (k x) in
-/-- The `k`-th **line of the ramification polygon** of a Herbrand invariant
-`I = (r_1, …, r_w)_ε^f`: the line `x ↦ e s_k - r_k x` of slope `-r_k`, for `e = ε p ^ w` and the
-Swan slope `s_k`. It passes through `(p ^ (w - k), e m_k)` and, for `k ≥ 1`, through
-`(p ^ (w - k + 1), e m_{k - 1})`, and it is `0` for `k = 0`. -/
+/-- The `k`-th **line of the ramification polygon** of a Herbrand invariant `I = (r_1, …, r_w)_ε^f`:
+the line `x ↦ e s_k - r_k x` of slope `-r_k`, for `e = ε p ^ w` and the Swan slope `s_k`. It passes
+through `(p ^ (w - k), e m_k)` and, for `k ≥ 1`, through `(p ^ (w - k + 1), e m_{k - 1})`, and it is
+`0` for `k = 0`. -/
 def ramificationLine : ℚ :=
   I.ramificationIndex * I.swanSlope k - I.ram k * x
 
@@ -99,10 +98,10 @@ lemma cast_ramificationLine : ((I.ramificationLine k x : ℚ) : ℝ) =
 variable (n) in
 /-- The **ramification polygon of a Herbrand invariant** `I = (r_1, …, r_w)_ε^f` (LMFDB
 `lf.ramification_polygon`, for a family `I / K`), as a height sequence: for `1 ≤ n ≤ e = ε p ^ w`
-its height at `n` is `e s_k - r_k n`, where `k = w - ⌊log_p n⌋` (and `k = 0` for `n ≥ p ^ w`) is
-the index with `p ^ (w - k) ≤ n < p ^ (w - k + 1)`, and it is `⊤` outside `[1, e]`. It is the
-polygon with the vertices `(p ^ (w - k), e m_k)`, `0 ≤ k ≤ w`, and `(e, 0)`, which the LMFDB draws
-reflected through the vertical axis. -/
+its height at `n` is `e s_k - r_k n`, where `k = w - ⌊log_p n⌋` (and `k = 0` for `n ≥ p ^ w`) is the
+index with `p ^ (w - k) ≤ n < p ^ (w - k + 1)`, and it is `⊤` outside `[1, e]`. It is the polygon
+with the vertices `(p ^ (w - k), e m_k)`, `0 ≤ k ≤ w`, and `(e, 0)`, which the LMFDB draws reflected
+through the vertical axis. -/
 noncomputable def ramificationPolygon : WithTop ℝ :=
   if n ∈ Set.Icc 1 I.ramificationIndex then
     (((I.ramificationLine (I.w - Nat.log p n) n : ℚ) : ℝ) : WithTop ℝ)
@@ -220,8 +219,8 @@ lemma IsRamificationPolygon.lowerConvexEnvelope_pow_le (hP : I.IsRamificationPol
     hP.ramificationHeight_pow hπ hk hv
 
 variable {I} in
-/-- **The ramification polynomial has integral coefficients**: if the ramification polygon of `g`
-at a uniformiser `π`, a root of `g`, is the polygon of a Herbrand invariant, then `π ^ e` divides
+/-- **The ramification polynomial has integral coefficients**: if the ramification polygon of `g` at
+a uniformiser `π`, a root of `g`, is the polygon of a Herbrand invariant, then `π ^ e` divides
 `g(π x + π)` in `S[X]`, so that the ramification polynomial `ρ(x) = π ^ (-e) g(π x + π)` lies in
 `S[X]`. -/
 lemma IsRamificationPolygon.C_pow_dvd_mongeShift (hP : I.IsRamificationPolygon g π)
@@ -405,9 +404,9 @@ lemma unitSlope_ramificationPolygon_of_pow_le (hn : p ^ I.w ≤ n) (hn' : n < I.
   rw [unitSlope_def, I.ramificationPolygon_of_pow_le (hn.trans <| Nat.le_add_right n 1)
     (Nat.add_one_le_iff.mpr hn'), I.ramificationPolygon_of_pow_le hn hn'.le, sub_self]
 
-/-- **For `ε > 1` the ramification polygon of a Herbrand invariant has the slope `0`**, at
-`p ^ w`: so its slopes are not all negatives of rams, which are positive, and LMFDB
-`lf.family_diagrams` and `lf.ramification_polygon` need "nonzero slopes" for "slopes". -/
+/-- **For `ε > 1` the ramification polygon of a Herbrand invariant has the slope `0`**, at `p ^ w`:
+so its slopes are not all negatives of rams, which are positive, and LMFDB `lf.family_diagrams` and
+`lf.ramification_polygon` need "nonzero slopes" for "slopes". -/
 lemma unitSlope_ramificationPolygon_pow_of_one_lt (hε : 1 < I.ε) :
     unitSlope I.ramificationPolygon (p ^ I.w) = 0 :=
   I.unitSlope_ramificationPolygon_of_pow_le le_rfl <|
@@ -446,8 +445,8 @@ lemma unitSlope_ramificationPolygon_eq_neg_ram (hn : n ≠ 0) (hn' : n < I.ramif
       Rat.cast_zero, neg_zero]
 
 /-- **The slope `0` of the ramification polygon of a Herbrand invariant is its tame part**: for
-`1 ≤ n < e`, the slope at `n` is `0` exactly when `p ^ w ≤ n`. So the polygon has a segment of
-slope `0`, from `p ^ w` to `e`, exactly when `ε > 1`. -/
+`1 ≤ n < e`, the slope at `n` is `0` exactly when `p ^ w ≤ n`. So the polygon has a segment of slope
+`0`, from `p ^ w` to `e`, exactly when `ε > 1`. -/
 lemma unitSlope_ramificationPolygon_eq_zero_iff (hn : n ≠ 0) (hn' : n < I.ramificationIndex) :
     unitSlope I.ramificationPolygon n = 0 ↔ p ^ I.w ≤ n := by
   refine ⟨fun h ↦ ?_, fun h ↦ I.unitSlope_ramificationPolygon_of_pow_le h hn'⟩
@@ -514,13 +513,12 @@ lemma IsRamificationPolygon.lowerConvexEnvelope_eq_of_le_of_le (hP : I.IsRamific
     exact hP.lowerConvexEnvelope_pow_le hπ hk₀.le hv₀
 
 /-- **The ramification polygon is the polygon of the Herbrand invariant** (LMFDB
-`lf.ramification_polygon`): let `g` be a monic polynomial over `R` with a root `π`, a uniformiser
-of the discrete valuation ring `S`, whose ramification polygon is the polygon of the Herbrand
-invariant `I` in the sense of `IsRamificationPolygon` (Monge's Proposition 1 and Lemma 1). Then
-the lower convex hull of the points `(n, v_S(ρ_n))`, for the coefficients `ρ_n ≠ 0` of the
-ramification polynomial `ρ(x) = π ^ (-e) g(π x + π)`, is the ramification polygon of `I`: it has
-the vertices `(p ^ (w - k), e m_k)` and `(e, 0)`, and its slopes are the `-r_k` and, on
-`[p ^ w, e]`, `0`. -/
+`lf.ramification_polygon`): let `g` be a monic polynomial over `R` with a root `π`, a uniformiser of
+the discrete valuation ring `S`, whose ramification polygon is the polygon of the Herbrand invariant
+`I` in the sense of `IsRamificationPolygon` (Monge's Proposition 1 and Lemma 1). Then the lower
+convex hull of the points `(n, v_S(ρ_n))`, for the coefficients `ρ_n ≠ 0` of the ramification
+polynomial `ρ(x) = π ^ (-e) g(π x + π)`, is the ramification polygon of `I`: it has the vertices
+`(p ^ (w - k), e m_k)` and `(e, 0)`, and its slopes are the `-r_k` and, on `[p ^ w, e]`, `0`. -/
 lemma IsRamificationPolygon.lowerConvexEnvelope_eq (hP : I.IsRamificationPolygon g π)
     (hπ : Irreducible π) (hg : g.Monic) (hroot : aeval π g = 0) :
     lowerConvexEnvelope (ramificationHeight g π) = I.ramificationPolygon := by

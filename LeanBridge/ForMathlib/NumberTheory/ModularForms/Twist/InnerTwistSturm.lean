@@ -11,14 +11,14 @@ character `φ` (LMFDB `cmf.inner_twist`) by comparing coefficients with a Galois
 `L = lcm(N, cond(φ)², cond(φ) cond(χ))` (LMFDB `cmf.inner_twist_proved`).
 
 This file proves the criterion in the following form. Let `g` be a Galois conjugate of `f` with
-character `χφ²`, i.e. `χ_g(n) = χ(n) φ(n)²` for `n` prime to `cond(φ)`. If
-`a_p(g) = φ(p) a_p(f)` for every prime `p ≤ B` not dividing `cond(φ)`, then
-`aₙ(g) = φ(n) aₙ(f)` for every `n` prime to `cond(φ)`, so that `f` admits an inner twist by `φ`.
-Indeed `f ⊗ φ` and `g ⊗ 1`, the twist of `g` by the trivial character modulo `cond(φ)`, both lie in
-`M_k(Γ₁(L), χφ²)`, by the level of Atkin and Li (`ModularForm.twistOfFactorsThrough`). Their
-coefficients up to `B` agree, by the multiplicativity of the coefficients of newforms and their
-recursion at the powers of every prime, the primes dividing `N` included (where `χ(p) = 0`). So
-they are equal, by Sturm's theorem (`ModularForm.eq_of_sturmBoundGamma0`).
+character `χφ²`, i.e. `χ_g(n) = χ(n) φ(n)²` for `n` prime to `cond(φ)`. If `a_p(g) = φ(p) a_p(f)`
+for every prime `p ≤ B` not dividing `cond(φ)`, then `aₙ(g) = φ(n) aₙ(f)` for every `n` prime to
+`cond(φ)`, so that `f` admits an inner twist by `φ`. Indeed `f ⊗ φ` and `g ⊗ 1`, the twist of `g` by
+the trivial character modulo `cond(φ)`, both lie in `M_k(Γ₁(L), χφ²)`, by the level of Atkin and Li
+(`ModularForm.twistOfFactorsThrough`). Their coefficients up to `B` agree, by the multiplicativity
+of the coefficients of newforms and their recursion at the powers of every prime, the primes
+dividing `N` included (where `χ(p) = 0`). So they are equal, by Sturm's theorem
+(`ModularForm.eq_of_sturmBoundGamma0`).
 
 The character condition is necessary: the Galois conjugate `g` through which `f` admits an inner
 twist by `φ` always has character `χφ²` (Ribet). The criterion holds more generally with any
@@ -47,15 +47,15 @@ for `m = lcm(cond(φ), rad(N))`.
 * `HeckeRing.GL2.Newform.hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBoundGamma0` (LMFDB
   `cmf.inner_twist_proved`): the criterion with the primes not dividing `N cond(φ)`, for a multiple
   `m` of `cond(φ)` divisible by every prime factor of `N`, such as `lcm(cond(φ), rad(N))`.
-* `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq`: the Galois conjugate
-  `g` through which `f` admits an inner twist by `φ` has character `χφ²`.
+* `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq`: the Galois conjugate `g`
+  through which `f` admits an inner twist by `φ` has character `χφ²`.
 
 ## References
 
-* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*,
-  Invent. Math. 48 (1978), 221–243.
-* K. Ribet, *Twists of modular forms and endomorphisms of abelian varieties*, Math. Ann. 253
-  (1980), §3.
+* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*, Invent.
+  Math. 48 (1978), 221–243.
+* K. Ribet, *Twists of modular forms and endomorphisms of abelian varieties*, Math. Ann. 253 (1980),
+  §3.
 * W. Stein, *Modular forms, a computational approach*, Graduate Studies in Mathematics 79, AMS,
   2007, Corollary 9.20.
 -/
@@ -177,10 +177,10 @@ lemma qExpansion_coeff_eq_apply_mul_of_forall_prime_le_sturmBoundGamma0
     (((dvd_of_eq (sq m).symm).trans (Nat.dvd_lcm_right N _)).trans (Nat.dvd_lcm_left _ _))
     (Nat.dvd_lcm_right _ _) hfg hχ h hn
 
-/-- **Proving an inner twist with the Sturm bound, through a multiple of the conductor.** Let `φ`
-be a primitive Dirichlet character modulo `M`, `m` a multiple of `M`, and `g` a Galois conjugate of
-the newform `f ∈ S_k(N, χ)` of character `χφ²`: `χ_g(n) = χ(n) φ(n)²` for every `n` prime to `M`.
-If `a_p(g) = φ(p) a_p(f)` for every prime `p ∤ m` up to the Sturm bound of the level
+/-- **Proving an inner twist with the Sturm bound, through a multiple of the conductor.** Let `φ` be
+a primitive Dirichlet character modulo `M`, `m` a multiple of `M`, and `g` a Galois conjugate of the
+newform `f ∈ S_k(N, χ)` of character `χφ²`: `χ_g(n) = χ(n) φ(n)²` for every `n` prime to `M`. If
+`a_p(g) = φ(p) a_p(f)` for every prime `p ∤ m` up to the Sturm bound of the level
 `lcm(N, m², m cond(χ))`, then `f` admits an inner twist by `φ`. -/
 lemma hasInnerTwist_of_dvd_of_forall_prime_le_sturmBoundGamma0 (hφ : φ.IsPrimitive) (hMm : M ∣ m)
     (hχ : ∀ j : ℕ, j.Coprime M → g.dirichletLift j = φ j ^ 2 * f.dirichletLift j)
@@ -228,8 +228,8 @@ lemma hasInnerTwist_of_forall_prime_not_dvd_mul_le_sturmBoundGamma0 (hφ : φ.Is
     h p hp hpp fun hpNM ↦ hpm <| (hpp.dvd_mul.mp hpNM).elim (hNm p hpp) fun hpM ↦ hpM.trans hMm
 
 /-- **The character of an inner twist** (Ribet): if `a_p(g) = φ(p) a_p(f)` for almost all primes
-`p`, for a Galois conjugate `g` of the newform `f ∈ S_k(N, χ)` and a primitive character `φ`
-modulo `M`, then `g` has character `χφ²`: `χ_g(n) = χ(n) φ(n)²` for every `n` prime to `M`. So the
+`p`, for a Galois conjugate `g` of the newform `f ∈ S_k(N, χ)` and a primitive character `φ` modulo
+`M`, then `g` has character `χφ²`: `χ_g(n) = χ(n) φ(n)²` for every `n` prime to `M`. So the
 character condition of `hasInnerTwist_of_forall_prime_le_sturmBoundGamma0` is necessary. -/
 lemma IsTwistAtAlmostAllPrimes.dirichletLift_apply_eq (hfg : f.IsTwistAtAlmostAllPrimes φ g)
     (hg : g ∈ f.galoisOrbit) (hφ : φ.IsPrimitive) (hn : n.Coprime M) :

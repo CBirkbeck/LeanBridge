@@ -15,8 +15,8 @@ import Mathlib.GroupTheory.Subgroup.Center
 
 ## Main results
 
-* `Subgroup.IsStem.le_center` (LMFDB `group.subgroup_properties_interdependencies`): a stem
-  subgroup is central.
+* `Subgroup.IsStem.le_center` (LMFDB `group.subgroup_properties_interdependencies`): a stem subgroup
+  is central.
 -/
 
 variable {N E G : Type*} [Group N] [Group E] [Group G]

@@ -5,10 +5,10 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.HeckeOperator
 
 For a prime `𝔭 = (π)` of `𝒪_F` not dividing the level `𝔑`, with `π` totally positive, the Hecke
 operator `T_𝔭` acts on each component of a Hilbert modular form (LMFDB `mf.hilbert`). A Hecke
-eigenform `f` satisfies `T_𝔭 f = a_𝔭 f` for a unique `a_𝔭 ∈ ℂ`, its Hecke eigenvalue
-(LMFDB `mf.hilbert.eigenvalue`). The Hecke orbit of `f` (LMFDB `mf.hilbert.hecke_orbit`) is the
-subspace spanned by the images of `f` under the products of these `T_𝔭`; for an eigenform it is the
-line `ℂ f`.
+eigenform `f` satisfies `T_𝔭 f = a_𝔭 f` for a unique `a_𝔭 ∈ ℂ`, its Hecke eigenvalue (LMFDB
+`mf.hilbert.eigenvalue`). The Hecke orbit of `f` (LMFDB `mf.hilbert.hecke_orbit`) is the subspace
+spanned by the images of `f` under the products of these `T_𝔭`; for an eigenform it is the line
+`ℂ f`.
 
 Only the primes that are trivial in the narrow class group are covered, for which `T_𝔭` maps each
 component to itself: the general `T_𝔭`, which permutes the components by `𝔟 ↦ 𝔟𝔭⁻¹`, and the
@@ -82,9 +82,9 @@ noncomputable def heckeTEnd (c : NarrowClassGroup F) (hπ : IsTotallyPositive (�
 
 /-- The **Hecke orbit** (LMFDB `mf.hilbert.hecke_orbit`) of a Hilbert modular form `f`: the subspace
 spanned by the images `(T_{𝔭₁} ⋯ T_{𝔭ᵣ} f_c)_c` of `f` under the products of the Hecke operators
-`T_𝔭` for primes `𝔭 = (π) ∤ 𝔑` with `π` totally positive, which generate the algebra of these
-Hecke operators coprime to the level. Only the primes trivial in the narrow class group are covered,
-and the orbit is a subspace of the tuples of functions on `ℍⁿ`. -/
+`T_𝔭` for primes `𝔭 = (π) ∤ 𝔑` with `π` totally positive, which generate the algebra of these Hecke
+operators coprime to the level. Only the primes trivial in the narrow class group are covered, and
+the orbit is a subspace of the tuples of functions on `ℍⁿ`. -/
 noncomputable def heckeOrbit :
     Submodule ℂ (NarrowClassGroup F → ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ) :=
   Submodule.span ℂ <| Set.range fun l : List {π : Fˣ // IsHeckePrimeGenerator 𝔑 π} ↦ fun c ↦

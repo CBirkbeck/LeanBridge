@@ -5,8 +5,8 @@ import Mathlib.Order.RelSeries
 # Subnormal and normal series of a group
 
 A subnormal series of a group `G` is a chain of subgroups `⊥ = H₀ ⊴ H₁ ⊴ ⋯ ⊴ Hₖ = ⊤` in which each
-term is normal in the next, and a normal series is a subnormal series whose terms are all normal
-in `G`. Both are relation series (`RelSeries`) from `⊥` to `⊤`, for the relation `H ≤ K` with `H`
+term is normal in the next, and a normal series is a subnormal series whose terms are all normal in
+`G`. Both are relation series (`RelSeries`) from `⊥` to `⊤`, for the relation `H ≤ K` with `H`
 normal in `K`; the inclusions need not be strict.
 
 ## Main definitions
@@ -36,8 +36,8 @@ structure SubnormalSeries extends RelSeries {p : Subgroup G × Subgroup G | p.1 
   /-- A subnormal series ends at the whole group. -/
   last_eq_top : toRelSeries.last = ⊤
 
-/-- A **normal series** of `G` (LMFDB `group.normal_series`): a subnormal series all of whose
-terms are normal in `G`. -/
+/-- A **normal series** of `G` (LMFDB `group.normal_series`): a subnormal series all of whose terms
+are normal in `G`. -/
 structure NormalSeries extends SubnormalSeries G where
   /-- Every term of a normal series is normal in the whole group. -/
   normal (i : Fin (length + 1)) : (toFun i).Normal

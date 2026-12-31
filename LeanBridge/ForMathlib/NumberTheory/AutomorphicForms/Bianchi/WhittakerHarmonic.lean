@@ -13,8 +13,8 @@ vector `bianchiWhittakerVector` of the weight `k` Fourier–Bessel expansion (LM
 `IsBianchiHarmonic k`: `Ψ` and `Ψ'` act on its lift `Φ_F` to `SL(2, ℂ)` by `(k² - 4) / 8`.
 
 The proof is a computation with the holomorphic Lie derivatives `H₁, E₁, F₁` (`lieDerivOne`), which
-are derivations: on the entries of `g ∈ SL(2, ℂ)` they act by right multiplication by `H, E, F`,
-and they kill the conjugate entries. The Casimir operator satisfies the Leibniz rule
+are derivations: on the entries of `g ∈ SL(2, ℂ)` they act by right multiplication by `H, E, F`, and
+they kill the conjugate entries. The Casimir operator satisfies the Leibniz rule
 `Ψ(f₁f₂) = (Ψf₁)f₂ + f₁(Ψf₂) + [f₁, f₂]` (`casimirOneBracket`) and the chain rules for holomorphic
 and real functions. Pairing `Φ_F(g)` with `(C(k, i) w₁^{k-i} w₂^i)_i`
 (`sum_choose_mul_symPowMatrix`) gives `∑_j C(k, j) (iu)^{⌊k/2⌋-j} Q^j P^{k-j} ρ_j(y) e^θ`, where
@@ -22,12 +22,11 @@ and real functions. Pairing `Φ_F(g)` with `(C(k, i) w₁^{k-i} w₂^i)_i`
 `y = 1 / (|c|² + |d|²)`, `θ = 2πi(μx + conj(μx))` at `g j = (x, y)` and
 `ρ_j(y) = y^{k+1} K_{j-k/2}(4π|μ|y)`. Then `ΨQ^j = j(j + 2)/2 Q^j`, `Ψy = -y/2`, `[y, y] = y²`,
 `Ψθ = 0`, `[θ, θ] = -16π²|μ|²y²`, `[Q, y] = -yQ`, `[Q, θ] = 4πiμyP` and `[y, θ] = 0`, so that the
-Casimir equation is, coefficient by coefficient, the radial equation
-`j(j + 2)/2 ρ_j - y ρ_j'/2 + y² ρ_j''/2 - 8π²|μ|²y² ρ_j - j y ρ_j' + 4π|μ|(k - j) y ρ_{j+1} =
-(k² - 4)/8 ρ_j`, a consequence of the recurrences of the `K`-Bessel functions
-(`Complex.hasDerivAt_besselK_eq_add`, `Complex.hasDerivAt_besselK_eq_sub`). Complex conjugation of
-`SL(2, ℂ)` exchanges `Ψ` and `Ψ'` and turns the pairings into those of the frequency `μ̄`, which
-gives the second equation.
+Casimir equation is, coefficient by coefficient, the radial equation `j(j + 2)/2 ρ_j - y ρ_j'/2 + y²
+ρ_j''/2 - 8π²|μ|²y² ρ_j - j y ρ_j' + 4π|μ|(k - j) y ρ_{j+1} = (k² - 4)/8 ρ_j`, a consequence of the
+recurrences of the `K`-Bessel functions (`Complex.hasDerivAt_besselK_eq_add`,
+`Complex.hasDerivAt_besselK_eq_sub`). Complex conjugation of `SL(2, ℂ)` exchanges `Ψ` and `Ψ'` and
+turns the pairings into those of the frequency `μ̄`, which gives the second equation.
 
 That `y W_k ψ(μx)` is, up to a scalar, the only harmonic function `ψ(μx) φ(y)` with `φ` of class
 `C²` and of moderate growth is proved in every weight in
@@ -1232,10 +1231,10 @@ lemma eq_zero_of_sum_choose_mul {v : Fin (k + 1) → ℂ}
     Nat.cast_ne_zero.mpr (Nat.choose_pos (Nat.lt_succ_iff.mp j.2)).ne'
   exact (mul_eq_zero.mp hc).resolve_left hj
 
-/-- The **Fourier–Bessel (Whittaker) function** `y W_k(u, 4π|μ|y) ψ(μx)` of weight `k` and
-frequency `μ ∈ ℂ` on `ℋ₃`, where `ψ(z) = e^{2πi(z + z̄)}`, `u = μ / |μ|` and
-`W_k(u, t) = ((iu)^{k/2-j} K_{j-k/2}(t))_j` (`bianchiWhittakerVector`): the function of the terms
-of the Fourier–Bessel expansion of weight `k` (`bianchiWhittakerTerm`, with `μ = α / √Δ`). -/
+/-- The **Fourier–Bessel (Whittaker) function** `y W_k(u, 4π|μ|y) ψ(μx)` of weight `k` and frequency
+`μ ∈ ℂ` on `ℋ₃`, where `ψ(z) = e^{2πi(z + z̄)}`, `u = μ / |μ|` and
+`W_k(u, t) = ((iu)^{k/2-j} K_{j-k/2}(t))_j` (`bianchiWhittakerVector`): the function of the terms of
+the Fourier–Bessel expansion of weight `k` (`bianchiWhittakerTerm`, with `μ = α / √Δ`). -/
 noncomputable def bianchiWhittakerFunction : HyperbolicThreeSpace → Fin (k + 1) → ℂ :=
   fun z ↦ ((z.coords.2 : ℂ) * cexp (2 * π * I * (μ * z.coords.1 + conj (μ * z.coords.1)))) •
     bianchiWhittakerVector k (μ / ‖μ‖) (4 * π * ‖μ‖ * z.coords.2)
@@ -1425,10 +1424,10 @@ private lemma whittakerCoeff_reflect (c : ℕ → ℂ) (hc : ∀ i < k,
       (c (k - i) * ((k : ℂ) - i) * (-1) ^ i * 16 * π ^ 2) * hn -
         (16 * π ^ 2 * μ * conj μ * c (k - i) * (-1) ^ i * ((k : ℂ) - i)) * I_sq
 
-/-- **The second Casimir equation for the Fourier–Bessel vector**: for `μ ≠ 0`, the Casimir
-operator `Ψ'` acts on the lift of `y W_k(u, 4π|μ|y) ψ(μx)` (`bianchiWhittakerFunction`) by
-`(k² - 4) / 8`. Complex conjugation `g ↦ ḡ` of `SL(2, ℂ)` turns `Ψ'` into `Ψ`, and the lift into
-one whose pairings are again generating functions of the first Casimir equation, for `μ̄`. -/
+/-- **The second Casimir equation for the Fourier–Bessel vector**: for `μ ≠ 0`, the Casimir operator
+`Ψ'` acts on the lift of `y W_k(u, 4π|μ|y) ψ(μx)` (`bianchiWhittakerFunction`) by `(k² - 4) / 8`.
+Complex conjugation `g ↦ ḡ` of `SL(2, ℂ)` turns `Ψ'` into `Ψ`, and the lift into one whose pairings
+are again generating functions of the first Casimir equation, for `μ̄`. -/
 lemma casimirTwo_bianchiLift_bianchiWhittakerFunction (hμ : μ ≠ 0) :
     casimirTwo (bianchiLift k (bianchiWhittakerFunction μ k)) =
       harmonicEigenvalue k • bianchiLift k (bianchiWhittakerFunction μ k) := by

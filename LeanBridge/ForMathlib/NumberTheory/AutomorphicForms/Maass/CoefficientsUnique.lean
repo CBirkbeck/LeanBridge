@@ -27,8 +27,8 @@ parameter `R`, the coefficients are real exactly when `f` is real-valued on `ℍ
   `UpperHalfPlane.HasMaassSineExpansion.maassCoefficients_eq`: the coefficients of a cosine or sine
   expansion of `f` are `maassCoefficients R f`.
 * `UpperHalfPlane.HasMaassCosineExpansion.forall_conj_eq_iff`,
-  `UpperHalfPlane.HasMaassSineExpansion.forall_conj_eq_iff`: for real `R`, the coefficients are
-  real if and only if `f` is real on `ℍ`.
+  `UpperHalfPlane.HasMaassSineExpansion.forall_conj_eq_iff`: for real `R`, the coefficients are real
+  if and only if `f` is real on `ℍ`.
 -/
 
 open Real
@@ -85,8 +85,8 @@ lemma HasMaassSineExpansion.unique (h : HasMaassSineExpansion f r c)
   rw [he, sin_pi_div_two, Complex.ofReal_one] at key
   linear_combination key / 2
 
-/-- **A function with a cosine expansion is even** (LMFDB `mf.maass.mwf.symmetry`):
-`f(-z̄) = f(z)` on `ℍ`, as `cos` is even. -/
+/-- **A function with a cosine expansion is even** (LMFDB `mf.maass.mwf.symmetry`): `f(-z̄) = f(z)`
+on `ℍ`, as `cos` is even. -/
 lemma HasMaassCosineExpansion.isEvenMaassForm (h : HasMaassCosineExpansion f r c) :
     IsEvenMaassForm f := by
   intro z
@@ -94,8 +94,8 @@ lemma HasMaassCosineExpansion.isEvenMaassForm (h : HasMaassCosineExpansion f r c
   convert h z using 2 with n
   rw [re_maassReflection_smul, im_maassReflection_smul, mul_neg, cos_neg]
 
-/-- **A function with a sine expansion is odd** (LMFDB `mf.maass.mwf.symmetry`):
-`f(-z̄) = -f(z)` on `ℍ`, as `sin` is odd. -/
+/-- **A function with a sine expansion is odd** (LMFDB `mf.maass.mwf.symmetry`): `f(-z̄) = -f(z)` on
+`ℍ`, as `sin` is odd. -/
 lemma HasMaassSineExpansion.isOddMaassForm (h : HasMaassSineExpansion f r c) :
     IsOddMaassForm f := by
   intro z
@@ -117,8 +117,8 @@ lemma HasMaassCosineExpansion.maassCoefficients_eq (h : HasMaassCosineExpansion 
   exact maassCoefficients_eq_of_hasMaassCosineExpansion h hx hK
 
 /-- **The coefficients of a sine expansion are `maassCoefficients`**: if `f` has the sine expansion
-`f(x + iy) = ∑ c(n) √y K_{iR}(2πny) sin(2πnx)`, then `maassCoefficients R f = c`. If `f` also has
-a cosine expansion, it vanishes on `ℍ`, being even and odd, and both coefficients are `0`. -/
+`f(x + iy) = ∑ c(n) √y K_{iR}(2πny) sin(2πnx)`, then `maassCoefficients R f = c`. If `f` also has a
+cosine expansion, it vanishes on `ℍ`, being even and odd, and both coefficients are `0`. -/
 lemma HasMaassSineExpansion.maassCoefficients_eq (h : HasMaassSineExpansion f r c) :
     maassCoefficients r f = c := by
   by_cases hc : ∃ c', HasMaassCosineExpansion f r c'
@@ -166,8 +166,8 @@ lemma HasMaassSineExpansion.conj (h : HasMaassSineExpansion f R c) :
 
 /-- **The coefficients of a cosine expansion are real exactly when the function is**: for a real
 spectral parameter `R` (for which `K_{iR}` is real), the coefficients of a cosine expansion of `f`
-are real if and only if `f` is real on `ℍ`, the conjugate coefficients being those of the
-conjugate function. -/
+are real if and only if `f` is real on `ℍ`, the conjugate coefficients being those of the conjugate
+function. -/
 lemma HasMaassCosineExpansion.forall_conj_eq_iff (h : HasMaassCosineExpansion f R c) :
     (∀ n, conj (c n) = c n) ↔ ∀ z : ℍ, conj (f z) = f z := by
   refine ⟨fun hc z ↦ ?_, fun hf ↦ ?_⟩

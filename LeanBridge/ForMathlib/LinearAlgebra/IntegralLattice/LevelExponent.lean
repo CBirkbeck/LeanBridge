@@ -7,8 +7,8 @@ The level `N` of a nondegenerate integral lattice `L` is the least positive inte
 `N · B(v, v)` is even for every `v` in the dual lattice `Lᵛ` (Tau Ceti's
 `TauCeti.IntegralLattice.level`), and Tau Ceti proves that the exponent `e` of the discriminant
 group `Lᵛ/L` divides `N`. This file proves that `N` divides `2e`, so that either `N = e` or `N = 2e`
-(LMFDB `lattice.level`): for `v ∈ Lᵛ` the vector `e v` lies in `L`, so `e B(v, v) = B(e v, v)` is
-an integer.
+(LMFDB `lattice.level`): for `v ∈ Lᵛ` the vector `e v` lies in `L`, so `e B(v, v) = B(e v, v)` is an
+integer.
 
 ## Main results
 

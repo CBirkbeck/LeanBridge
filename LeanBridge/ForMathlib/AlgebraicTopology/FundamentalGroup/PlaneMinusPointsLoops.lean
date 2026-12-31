@@ -45,8 +45,8 @@ the large rectangle, traversed clockwise, is conjugate to every circle `t ↦ (�
 * `LeanBridge.PlaneLoops.eventually_homotopic_loop`: the loop around a puncture is conjugate to
   every small counterclockwise circle about the puncture.
 * `LeanBridge.PlaneLoops.eventually_homotopic_bigLoop_symm`: the boundary of the large rectangle
-  about all the punctures, traversed clockwise, is conjugate to every circle
-  `t ↦ (ρ exp (2πit))⁻¹` with `ρ > 0` small, when `0` is a puncture.
+  about all the punctures, traversed clockwise, is conjugate to every circle `t ↦ (ρ exp (2πit))⁻¹`
+  with `ρ > 0` small, when `0` is a puncture.
 -/
 
 open Complex Filter Metric Path Homotopic Set TauCeti Topology
@@ -157,8 +157,8 @@ lemma xi_le (hc : StrictMono fun i ↦ (c i).re) {j k : ℕ} (hjk : j ≤ k) : x
       · rw [xi_succ_of_le (by omega), xi_succ_of_le (by omega)]
 
 variable (c) in
-/-- The real parts of the vertical sides of the rectangles: `sep c k` lies strictly between the
-real parts of the `(k - 1)`-th and the `k`-th puncture. -/
+/-- The real parts of the vertical sides of the rectangles: `sep c k` lies strictly between the real
+parts of the `(k - 1)`-th and the `k`-th puncture. -/
 noncomputable def sep (k : ℕ) : ℝ :=
   (xi c k + xi c (k + 1)) / 2
 
@@ -355,8 +355,8 @@ lemma sub_mul_I_mem_piece {i : Fin n} {z : ℂ} (hz : z ∈ piece c i) {s : ℝ}
 /-! ### Corners and sides of the rectangles -/
 
 variable (c) in
-/-- The bottom band `{z | im z = low c, |re z| ≤ 3 bound c}`, which contains the bottom sides of
-the rectangles and lies in every cone. -/
+/-- The bottom band `{z | im z = low c, |re z| ≤ 3 bound c}`, which contains the bottom sides of the
+rectangles and lies in every cone. -/
 def lowBand : Set ℂ :=
   {z | z.im = low c} ∩ ({z | -(3 * bound c) ≤ z.re} ∩ {z | z.re ≤ 3 * bound c})
 
@@ -523,8 +523,8 @@ lemma homotopic_bigLoop_succ (hc : StrictMono fun i ↦ (c i).re) (k : ℕ) :
     Quotient.refl_trans, ← Quotient.trans_assoc (Quotient.symm (.mk (vertSeg hc k))),
     Quotient.symm_trans, Quotient.refl_trans]
 
-/-- **The loops telescope**: the product of the classes of the loops around the first `k`
-punctures is the class of the boundary of the large rectangle about them. -/
+/-- **The loops telescope**: the product of the classes of the loops around the first `k` punctures
+is the class of the boundary of the large rectangle about them. -/
 lemma fromPath_bigLoop (hc : StrictMono fun i ↦ (c i).re) (k : ℕ) :
     FundamentalGroup.fromPath (.mk (bigLoop hc k)) =
       (List.ofFn fun i : Fin k ↦ FundamentalGroup.fromPath (.mk (loop hc i))).prod := by

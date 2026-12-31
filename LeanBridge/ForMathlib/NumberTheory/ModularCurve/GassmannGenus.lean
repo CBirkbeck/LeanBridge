@@ -386,9 +386,9 @@ lemma adelicGenus_eq_of_isAdelicGassmannEquivalent
     h).adjoinNegOne.modularGenusFormula_comap_subtype_eq (exists_conjNormal_S_inv ·)
     (exists_conjNormal_sl2zOrderThree ·) (exists_zpowers_conjNormal_T ·)).symm
 
-/-- **Gassmann equivalent open subgroups have the same genus** (LMFDB `modcurve.gassmann_class`):
-an open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgroup `H` has the genus of
-`H`. -/
+/-- **Gassmann equivalent open subgroups have the same genus** (LMFDB `modcurve.gassmann_class`): an
+open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgroup `H` has the genus of `H`.
+-/
 lemma adelicGenus_eq_of_mem_gassmannClass
     (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))) (hH' : H' ∈ gassmannClass H) :
     adelicGenus H' = adelicGenus H :=

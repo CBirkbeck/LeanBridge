@@ -19,10 +19,10 @@ through `Additive G`.
 
 * `AddCommGroup.exists_addEquiv_pi_zmod_isPrimePow` (LMFDB `group.primary_decomposition`): a finite
   abelian group is a finite product of cyclic groups of prime-power order.
-* `AddCommGroup.exists_equiv_of_addEquiv_pi_zmod` (LMFDB `group.primary_decomposition`): the
-  orders of the factors are unique up to reordering.
-* `AddCommGroup.nonempty_addEquiv_of_card_ker_nsmul_eq`: two finite abelian groups whose
-  `n`-torsion subgroups have the same number of elements for every `n` are isomorphic.
+* `AddCommGroup.exists_equiv_of_addEquiv_pi_zmod` (LMFDB `group.primary_decomposition`): the orders
+  of the factors are unique up to reordering.
+* `AddCommGroup.nonempty_addEquiv_of_card_ker_nsmul_eq`: two finite abelian groups whose `n`-torsion
+  subgroups have the same number of elements for every `n` are isomorphic.
 -/
 
 open Finset

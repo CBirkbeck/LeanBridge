@@ -51,8 +51,8 @@ noncomputable def sl2zToAdelic : SL(2, ℤ) →* ∀ ℓ : Nat.Primes, GL (Fin 2
   MonoidHom.pi fun _ ↦ SpecialLinearGroup.mapGL _
 
 /-- The **congruence subgroup** `Γ_H = H ∩ SL₂(ℤ)` (LMFDB `modcurve.sl2level`) of a subgroup `H` of
-`GL₂(ℤ̂)`: the inverse image of `H` under the embedding `SL₂(ℤ) → GL₂(ℤ̂)`. For an open subgroup
-`H` it contains `Γ(N)` for the level `N` of `H` (`Gamma_adelicLevel_le_modularGamma`). -/
+`GL₂(ℤ̂)`: the inverse image of `H` under the embedding `SL₂(ℤ) → GL₂(ℤ̂)`. For an open subgroup `H`
+it contains `Γ(N)` for the level `N` of `H` (`Gamma_adelicLevel_le_modularGamma`). -/
 noncomputable def modularGamma : Subgroup SL(2, ℤ) :=
   H.comap sl2zToAdelic
 

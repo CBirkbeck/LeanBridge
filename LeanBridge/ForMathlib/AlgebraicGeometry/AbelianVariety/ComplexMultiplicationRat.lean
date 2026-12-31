@@ -20,8 +20,8 @@ imaginary quadratic field, have complex multiplication in another sense.
 
 ## References
 
-* K. A. Ribet, *Abelian varieties over `ℚ` and modular forms*, Algebra and Topology 1992
-  (Taejon), §2.
+* K. A. Ribet, *Abelian varieties over `ℚ` and modular forms*, Algebra and Topology 1992 (Taejon),
+  §2.
 -/
 
 open Module TauCeti AlgebraicGeometry AbelianVariety

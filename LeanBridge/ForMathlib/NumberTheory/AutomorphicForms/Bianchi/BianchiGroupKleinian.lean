@@ -10,9 +10,9 @@ image `bianchiSubgroup σ` is
 * **discrete**, and acts **properly discontinuously** on `ℋ₃` with a measurable fundamental domain:
   there are finitely many integers of `K` of bounded absolute value, and the representatives in
   `SL(2, ℂ)` of an element of `PSL(2, 𝒪_K)` are `±` a matrix of `SL(2, 𝒪_K)`;
-* **not cocompact**: `PSL(2, 𝒪_K) \ ℋ₃` is not compact, as `(a, b; c, d) ∈ SL(2, 𝒪_K)` sends a
-  point of height `y` to a height `y / (|cx + d|² + |c|²y²)`, which is `y` if `c = 0` (then `d` is
-  a unit, of absolute value `1`) and at most `1 / y` otherwise (then `|c| ≥ 1`);
+* **not cocompact**: `PSL(2, 𝒪_K) \ ℋ₃` is not compact, as `(a, b; c, d) ∈ SL(2, 𝒪_K)` sends a point
+  of height `y` to a height `y / (|cx + d|² + |c|²y²)`, which is `y` if `c = 0` (then `d` is a unit,
+  of absolute value `1`) and at most `1 / y` otherwise (then `|c| ≥ 1`);
 * of **finite covolume** when `𝒪_K` is a principal ideal domain: by reduction theory every point of
   `ℋ₃` is moved by `SL(2, 𝒪_K)` above a fixed height, and then by a translation by `𝒪_K` into a
   Siegel set of finite volume.
@@ -31,18 +31,18 @@ is `HyperbolicThreeSpace.covolume_bianchiSubgroup_lt_top_of_finrank` (`BianchiOr
 
 ## Main results
 
-* `HyperbolicThreeSpace.bianchiToPSL_injective` (LMFDB `mf.bianchi.bianchigroup`): the Bianchi
-  group is a subgroup of `PSL(2, ℂ)`.
+* `HyperbolicThreeSpace.bianchiToPSL_injective` (LMFDB `mf.bianchi.bianchigroup`): the Bianchi group
+  is a subgroup of `PSL(2, ℂ)`.
 * `HyperbolicThreeSpace.discreteTopology_bianchiSubgroup` (LMFDB `mf.bianchi.bianchigroup`): it is
   discrete.
 * `HyperbolicThreeSpace.properlyDiscontinuousSMul_bianchiSubgroup` (LMFDB
   `mf.bianchi.bianchigroup`): it acts properly discontinuously on `ℋ₃`.
-* `HyperbolicThreeSpace.exists_isFundamentalDomain_bianchiSubgroup`: it has a measurable
-  fundamental domain.
+* `HyperbolicThreeSpace.exists_isFundamentalDomain_bianchiSubgroup`: it has a measurable fundamental
+  domain.
 * `HyperbolicThreeSpace.not_compactSpace_quotient_bianchiSubgroup` (LMFDB
   `mf.bianchi.bianchigroup`): the quotient `PSL(2, 𝒪_K) \ ℋ₃` is not compact.
-* `HyperbolicThreeSpace.not_compactSpace_quotientGroup_bianchiSubgroup`: the Bianchi group is not
-  a cocompact subgroup of `PSL(2, ℂ)`.
+* `HyperbolicThreeSpace.not_compactSpace_quotientGroup_bianchiSubgroup`: the Bianchi group is not a
+  cocompact subgroup of `PSL(2, ℂ)`.
 * `HyperbolicThreeSpace.covolume_bianchiSubgroup_lt_top` (LMFDB `mf.bianchi.bianchigroup`): it has
   finite volume when `𝒪_K` is a principal ideal domain.
 -/

@@ -13,16 +13,16 @@ nonzero on the critical line, so `t ↦ |γ(1 / 2 + i t)|` is real analytic, and
 where `L(s) = (s - s₀) ^ m g(s)` with `s₀ = 1 / 2 + i t₀`, `g` holomorphic and `g(s₀) ≠ 0`, the
 Z-function is `Z(t) = (t - t₀) ^ m q(t)` with `q` real analytic and `q(t₀) ≠ 0`: the complex
 function `q` is real away from `t₀`, as `Z` is, hence also at `t₀`. So the Z-function is a real
-analytic, in particular smooth, real-valued function, its zeros are the `t` such that
-`1 / 2 + i t` is a zero of `L`, with the same multiplicities, and it changes sign at the zeros of
-odd multiplicity (LMFDB `lfunction.zfunction`).
+analytic, in particular smooth, real-valued function, its zeros are the `t` such that `1 / 2 + i t`
+is a zero of `L`, with the same multiplicities, and it changes sign at the zeros of odd multiplicity
+(LMFDB `lfunction.zfunction`).
 
 ## Main results
 
 * `AnalyticLFunction.analyticAt_zFunction`: the Z-function is real analytic.
 * `AnalyticLFunction.contDiff_zFunction` (LMFDB `lfunction.zfunction`): the Z-function is smooth.
-* `AnalyticLFunction.analyticOrderAt_zFunction` (LMFDB `lfunction.zfunction`): the order of the
-  zero of `Z` at `t` is the order of the zero of `L` at `1 / 2 + i t`.
+* `AnalyticLFunction.analyticOrderAt_zFunction` (LMFDB `lfunction.zfunction`): the order of the zero
+  of `Z` at `t` is the order of the zero of `L` at `1 / 2 + i t`.
 * `AnalyticLFunction.eventually_zFunction_mul_zFunction_neg` (LMFDB `lfunction.zfunction`): the
   Z-function changes sign at the zeros of `L(1 / 2 + i t)` of odd multiplicity.
 -/
@@ -122,9 +122,9 @@ lemma analyticAt_zFunction : AnalyticAt ℝ L.zFunction t₀ := by
 lemma contDiff_zFunction : ContDiff ℝ ∞ L.zFunction :=
   AnalyticOnNhd.contDiff fun t _ ↦ L.analyticAt_zFunction t
 
-/-- **The zeros of the Z-function have the multiplicities of the zeros of `L(1 / 2 + i t)`**
-(LMFDB `lfunction.zfunction`): the order of vanishing of `Z` at `t` is the order of vanishing of
-`L` at `1 / 2 + i t`. -/
+/-- **The zeros of the Z-function have the multiplicities of the zeros of `L(1 / 2 + i t)`** (LMFDB
+`lfunction.zfunction`): the order of vanishing of `Z` at `t` is the order of vanishing of `L` at
+`1 / 2 + i t`. -/
 lemma analyticOrderAt_zFunction :
     analyticOrderAt L.zFunction t₀ = analyticOrderAt L.toFun (centralPoint + t₀ * I) := by
   rcases L.exists_zFunction_eq_pow_mul t₀ with ⟨q, hq, hq₀, h⟩

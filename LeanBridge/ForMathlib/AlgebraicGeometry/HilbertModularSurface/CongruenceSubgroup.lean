@@ -7,12 +7,12 @@ import TauCeti.NumberTheory.NumberField.TotallyPositive
 Let `F` be a number field, real quadratic for the LMFDB, with ring of integers `𝒪_F`, and let `𝔟` be
 a nonzero fractional ideal of `F`, the component ideal of a Hilbert modular surface. The
 `𝒪_F`-module `𝒪_F ⊕ 𝔟` is the lattice of the column vectors `(x, y)` of `F²` with `x ∈ 𝒪_F` and
-`y ∈ 𝔟`, and its automorphism group `GL(𝒪_F ⊕ 𝔟)` is the stabilizer of this lattice in `GL₂(F)`.
-The Hilbert modular groups `GL⁺(𝒪_F ⊕ 𝔟)` and `SL(𝒪_F ⊕ 𝔟)` are its elements with totally positive
+`y ∈ 𝔟`, and its automorphism group `GL(𝒪_F ⊕ 𝔟)` is the stabilizer of this lattice in `GL₂(F)`. The
+Hilbert modular groups `GL⁺(𝒪_F ⊕ 𝔟)` and `SL(𝒪_F ⊕ 𝔟)` are its elements with totally positive
 determinant, respectively with determinant `1`. For a nonzero ideal `𝔑` of `𝒪_F`, an element of
-`GL(𝒪_F ⊕ 𝔟)` acts on `(𝒪_F ⊕ 𝔟)/𝔑(𝒪_F ⊕ 𝔟) = 𝒪_F/𝔑 ⊕ 𝔟/𝔑𝔟`, and the elements acting trivially
-form the kernel of reduction modulo `𝔑`. Its intersection with `GL⁺(𝒪_F ⊕ 𝔟)` or `SL(𝒪_F ⊕ 𝔟)` is
-a **principal congruence subgroup** `Γ_𝔟(𝔑)`; a **congruence subgroup** is a subgroup of
+`GL(𝒪_F ⊕ 𝔟)` acts on `(𝒪_F ⊕ 𝔟)/𝔑(𝒪_F ⊕ 𝔟) = 𝒪_F/𝔑 ⊕ 𝔟/𝔑𝔟`, and the elements acting trivially form
+the kernel of reduction modulo `𝔑`. Its intersection with `GL⁺(𝒪_F ⊕ 𝔟)` or `SL(𝒪_F ⊕ 𝔟)` is a
+**principal congruence subgroup** `Γ_𝔟(𝔑)`; a **congruence subgroup** is a subgroup of
 `GL⁺(𝒪_F ⊕ 𝔟)` or `SL(𝒪_F ⊕ 𝔟)` containing a principal congruence subgroup of the same group, and
 its **level** is the least such `𝔑` for divisibility, that is, the largest such ideal.
 
@@ -21,13 +21,13 @@ nonzero ideals `𝔑` with `Γ_𝔟(𝔑) ≤ Γ`, which is the level when there
 always exists, as `Γ_𝔟(𝔐) Γ_𝔟(𝔑) = Γ_𝔟(𝔐 + 𝔑)` there
 (`HilbertModularGroup.principalCongruenceSubgroup_sup` and `HilbertModularGroup.isLevel_level`, in
 `LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.StrongApproximation`). In
-`GL⁺(𝒪_F ⊕ 𝔟)` it need not: for `F = ℚ(√2)` and `𝔟 = 𝒪_F`, the totally positive units are the
-powers of `ε = 3 + 2√2`, which has order `4` modulo `3` and `6` modulo `5`, so the elements of
-`GL⁺(𝒪_F ⊕ 𝒪_F)` with determinant in `⟨ε²⟩` form a subgroup containing `Γ_𝔟(3)` and `Γ_𝔟(5)` but
-not `Γ_𝔟(1)`. Reading "minimal" as "of least norm" does not help: `ε` has order `3` modulo both
-prime ideals above `7`, and `1` modulo `√2` and `2`, so the elements with determinant in `⟨ε³⟩`
-form a subgroup containing the principal congruence subgroups of these two ideals of norm `7`, but
-that of no ideal of smaller norm.
+`GL⁺(𝒪_F ⊕ 𝔟)` it need not: for `F = ℚ(√2)` and `𝔟 = 𝒪_F`, the totally positive units are the powers
+of `ε = 3 + 2√2`, which has order `4` modulo `3` and `6` modulo `5`, so the elements of
+`GL⁺(𝒪_F ⊕ 𝒪_F)` with determinant in `⟨ε²⟩` form a subgroup containing `Γ_𝔟(3)` and `Γ_𝔟(5)` but not
+`Γ_𝔟(1)`. Reading "minimal" as "of least norm" does not help: `ε` has order `3` modulo both prime
+ideals above `7`, and `1` modulo `√2` and `2`, so the elements with determinant in `⟨ε³⟩` form a
+subgroup containing the principal congruence subgroups of these two ideals of norm `7`, but that of
+no ideal of smaller norm.
 
 The definitions make sense for any field `F`, `𝒪_F` being the integral closure of `ℤ` in `F`.
 
@@ -103,8 +103,8 @@ lemma mulVec_mem_smul_lattice (hg : g ∈ gl 𝔟) (hx : x ∈ 𝔑 • lattice 
 
 variable (𝔑) in
 /-- The **kernel of reduction modulo `𝔑`** on `GL(𝒪_F ⊕ 𝔟)`: the elements acting trivially on
-`(𝒪_F ⊕ 𝔟)/𝔑(𝒪_F ⊕ 𝔟) = 𝒪_F/𝔑 ⊕ 𝔟/𝔑𝔟`, that is, moving every vector of `𝒪_F ⊕ 𝔟` by a vector
-of `𝔑(𝒪_F ⊕ 𝔟)`. -/
+`(𝒪_F ⊕ 𝔟)/𝔑(𝒪_F ⊕ 𝔟) = 𝒪_F/𝔑 ⊕ 𝔟/𝔑𝔟`, that is, moving every vector of `𝒪_F ⊕ 𝔟` by a vector of
+`𝔑(𝒪_F ⊕ 𝔟)`. -/
 noncomputable def reductionKernel : Subgroup (GL (Fin 2) F) where
   carrier := {g | g ∈ gl 𝔟 ∧ ∀ v ∈ lattice 𝔟, g.val *ᵥ v - v ∈ 𝔑 • lattice 𝔟}
   one_mem' := ⟨one_mem _, fun v _ ↦ by simp⟩
@@ -127,15 +127,15 @@ of reduction modulo `𝔑` on `G`. -/
 noncomputable def principalCongruenceSubgroup : Subgroup (GL (Fin 2) F) :=
   G ⊓ reductionKernel 𝔟 𝔑
 
-/-- **Principal congruence subgroups shrink as the level grows for divisibility**:
-`Γ_𝔟(𝔐) ≤ Γ_𝔟(𝔑)` when `𝔑` divides `𝔐`, that is, when `𝔐 ≤ 𝔑`. -/
+/-- **Principal congruence subgroups shrink as the level grows for divisibility**: `Γ_𝔟(𝔐) ≤ Γ_𝔟(𝔑)`
+when `𝔑` divides `𝔐`, that is, when `𝔐 ≤ 𝔑`. -/
 lemma principalCongruenceSubgroup_mono (h : 𝔐 ≤ 𝔑) :
     principalCongruenceSubgroup 𝔟 G 𝔐 ≤ principalCongruenceSubgroup 𝔟 G 𝔑 :=
   inf_le_inf_left _ fun _ hg ↦ ⟨hg.1, fun v hv ↦ Submodule.smul_mono_left h (hg.2 v hv)⟩
 
 /-- A subgroup `Γ` of `GL₂(F)` is a **congruence subgroup** (LMFDB `hmsurface.congruence_subgroup`)
-if it is a subgroup of one of the Hilbert modular groups `GL⁺(𝒪_F ⊕ 𝔟)` and `SL(𝒪_F ⊕ 𝔟)`
-containing a principal congruence subgroup `Γ_𝔟(𝔑)` of that group, for a nonzero ideal `𝔑`. -/
+if it is a subgroup of one of the Hilbert modular groups `GL⁺(𝒪_F ⊕ 𝔟)` and `SL(𝒪_F ⊕ 𝔟)` containing
+a principal congruence subgroup `Γ_𝔟(𝔑)` of that group, for a nonzero ideal `𝔑`. -/
 def IsCongruenceSubgroup : Prop :=
   ∃ H ∈ ({glPlus 𝔟, sl 𝔟} : Set (Subgroup (GL (Fin 2) F))), Γ ≤ H ∧
     ∃ 𝔑 ≠ ⊥, principalCongruenceSubgroup 𝔟 H 𝔑 ≤ Γ
@@ -151,9 +151,9 @@ def IsLevel : Prop :=
 
 /-- The **level** (LMFDB `hmsurface.congruence_subgroup`) of a subgroup `Γ` of a Hilbert modular
 group `G`: the sum of the nonzero ideals `𝔑` with `Γ_𝔟(𝔑) ≤ Γ`, which is the largest of them, that
-is, the least for divisibility, when there is one (`level_eq_of_isLevel`). This is the case for
-the congruence subgroups of `SL(𝒪_F ⊕ 𝔟)`, but not always for those of `GL⁺(𝒪_F ⊕ 𝔟)`; see the
-module docstring. -/
+is, the least for divisibility, when there is one (`level_eq_of_isLevel`). This is the case for the
+congruence subgroups of `SL(𝒪_F ⊕ 𝔟)`, but not always for those of `GL⁺(𝒪_F ⊕ 𝔟)`; see the module
+docstring. -/
 noncomputable def level : Ideal (𝓞 F) :=
   sSup {𝔑 | 𝔑 ≠ ⊥ ∧ principalCongruenceSubgroup 𝔟 G 𝔑 ≤ Γ}
 

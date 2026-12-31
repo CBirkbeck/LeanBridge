@@ -3,10 +3,10 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.QExpansion.Eisenstein
 /-!
 # Generic q-expansion certificates for polynomials in `E₄` and `E₆`
 
-This file provides the generic machinery for certifying q-expansion coefficients of any
-level-1 modular form expressible as a polynomial in `E₄` and `E₆`. A polynomial is encoded
-as a list of triples `(a, b, c) : ℕ × ℕ × ℚ`, representing the monomial `c · X₀^a · X₁^b`
-(with `X₀ ↦ E₄`, `X₁ ↦ E₆`).
+This file provides the generic machinery for certifying q-expansion coefficients of any level-1
+modular form expressible as a polynomial in `E₄` and `E₆`. A polynomial is encoded as a list of
+triples `(a, b, c) : ℕ × ℕ × ℚ`, representing the monomial `c · X₀^a · X₁^b` (with `X₀ ↦ E₄`,
+`X₁ ↦ E₆`).
 
 Top-level user-facing theorem: `qexp_coeff_via_E4E6`.
 -/
@@ -56,9 +56,9 @@ lemma approxTo_evalEisList (P : List (ℕ × ℕ × ℚ)) (N : ℕ) :
 
 /-! ## User-facing theorem -/
 
-/-- If `f`'s q-expansion equals `evalEisPS P` (the symbolic E₄/E₆ polynomial expression),
-then for any `n < N`, the `n`-th coefficient of `qExpansion 1 f` equals the `n`-th entry of
-`evalEisList P N` (cast to `ℂ`). -/
+/-- If `f`'s q-expansion equals `evalEisPS P` (the symbolic E₄/E₆ polynomial expression), then for
+any `n < N`, the `n`-th coefficient of `qExpansion 1 f` equals the `n`-th entry of `evalEisList P N`
+(cast to `ℂ`). -/
 lemma qexp_coeff_via_E4E6 (P : List (ℕ × ℕ × ℚ)) (f : ℍ → ℂ) (heq : qExpansion 1 f = evalEisPS P)
     (N n : ℕ) (hn : n < N) :
     (PowerSeries.coeff (R := ℂ) n) (qExpansion 1 f) = ((evalEisList P N).getD n 0 : ℚ) := by

@@ -25,15 +25,14 @@ Steps 1 to 3 minimise the conductor, then the `L`-series, then the absolute valu
 discriminant: they minimise these three invariants ordered lexicographically.
 
 The minimal twist of `E` is its minimal quadratic twist, except when `j(E) = 1728`, where it is the
-curve `32.a3`, `y² = x³ - x`, and when `j(E) = 0`, where it is the curve `27.a4`, `y² + y = x³`:
-all the curves over `ℚ` with `j`-invariant `1728`, respectively `0`, are quartic, respectively
-sextic, twists of each other.
+curve `32.a3`, `y² = x³ - x`, and when `j(E) = 0`, where it is the curve `27.a4`, `y² + y = x³`: all
+the curves over `ℚ` with `j`-invariant `1728`, respectively `0`, are quartic, respectively sextic,
+twists of each other.
 
 The minimal quadratic twist and the minimal twist are defined here as properties of a curve `E'`,
-with the steps above. Their existence and their uniqueness up to isomorphism rest on theorems
-that are not proved here: the quadratic twists of minimal conductor lie in finitely many isogeny
-classes, and the facts on curves with the same `j`-invariant in an isogeny class quoted in steps 2
-and 3.
+with the steps above. Their existence and their uniqueness up to isomorphism rest on theorems that
+are not proved here: the quadratic twists of minimal conductor lie in finitely many isogeny classes,
+and the facts on curves with the same `j`-invariant in an isogeny class quoted in steps 2 and 3.
 
 ## Main definitions
 
@@ -91,13 +90,13 @@ noncomputable def minimalTwistKey : ℕ ×ₗ Lex (ℕ → ℤ) ×ₗ ℕ :=
     Ideal.absNorm (minimalDiscriminantIdeal ℤ E)))
 
 variable (E E') in
-/-- An elliptic curve `E'` over `ℚ` is a **minimal quadratic twist** (LMFDB `ec.q.minimal_twist`)
-of an elliptic curve `E` over `ℚ` if it is a quadratic twist of `E` whose sorting key
-`minimalTwistKey` is least among the quadratic twists of `E`: its conductor is minimal, then among
-those of the same conductor its sequence `(aₙ)` of `L`-series coefficients is lexicographically
-minimal, then among those of the same conductor and `L`-series the absolute value of its minimal
-discriminant is minimal. Moreover, when `j(E) = 66³`, it is isomorphic to the curve `32.a1`,
-`y² = x³ - 11x - 14`, which settles the only tie that the sorting key leaves. -/
+/-- An elliptic curve `E'` over `ℚ` is a **minimal quadratic twist** (LMFDB `ec.q.minimal_twist`) of
+an elliptic curve `E` over `ℚ` if it is a quadratic twist of `E` whose sorting key `minimalTwistKey`
+is least among the quadratic twists of `E`: its conductor is minimal, then among those of the same
+conductor its sequence `(aₙ)` of `L`-series coefficients is lexicographically minimal, then among
+those of the same conductor and `L`-series the absolute value of its minimal discriminant is
+minimal. Moreover, when `j(E) = 66³`, it is isomorphic to the curve `32.a1`, `y² = x³ - 11x - 14`,
+which settles the only tie that the sorting key leaves. -/
 def IsMinimalQuadraticTwist : Prop :=
   ∃ _ : E'.IsElliptic, E.IsQuadraticTwist E' ∧ (∀ (E'' : WeierstrassCurve ℚ) (_ : E''.IsElliptic),
     E.IsQuadraticTwist E'' → E'.minimalTwistKey ≤ E''.minimalTwistKey) ∧

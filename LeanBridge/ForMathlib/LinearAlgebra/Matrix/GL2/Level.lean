@@ -9,12 +9,12 @@ import TauCeti.Data.Nat.Prime.Basic
 # The level of an open subgroup of a matrix group over `ℤ_ℓ` or `ℤ̂`
 
 Let `G` be a matrix group over `ℤ_ℓ` or `ℤ̂`, that is, a subgroup of `GL_n(ℤ_ℓ)` or `GL_n(ℤ̂)`; the
-LMFDB's main case is `G = GL₂` itself, here `G = ⊤`. The level of an open subgroup `H` of `G` is
-the least positive integer `N` such that `H` is the inverse image in `G` of its reduction modulo
-`N`, that is, `H = G ∩ π_N⁻¹(π_N(H))` for the reduction `π_N` modulo `N`. Reduction modulo `N` of
-`ℤ_ℓ` is reduction modulo `ℓ ^ v_ℓ(N)`, since `ℤ_ℓ / N ℤ_ℓ = ℤ / ℓ ^ v_ℓ(N) ℤ`, so the level of a
-subgroup over `ℤ_ℓ` is a power of `ℓ`. Mathlib has no ring `ℤ̂`; we use the product `∏_ℓ ℤ_ℓ` over
-the primes, to which it is canonically isomorphic, so that `GL_n(ℤ̂) = ∏_ℓ GL_n(ℤ_ℓ)`. Its reduction
+LMFDB's main case is `G = GL₂` itself, here `G = ⊤`. The level of an open subgroup `H` of `G` is the
+least positive integer `N` such that `H` is the inverse image in `G` of its reduction modulo `N`,
+that is, `H = G ∩ π_N⁻¹(π_N(H))` for the reduction `π_N` modulo `N`. Reduction modulo `N` of `ℤ_ℓ`
+is reduction modulo `ℓ ^ v_ℓ(N)`, since `ℤ_ℓ / N ℤ_ℓ = ℤ / ℓ ^ v_ℓ(N) ℤ`, so the level of a subgroup
+over `ℤ_ℓ` is a power of `ℓ`. Mathlib has no ring `ℤ̂`; we use the product `∏_ℓ ℤ_ℓ` over the
+primes, to which it is canonically isomorphic, so that `GL_n(ℤ̂) = ∏_ℓ GL_n(ℤ_ℓ)`. Its reduction
 modulo `N` is then reduction modulo `ℓ ^ v_ℓ(N)` at each prime `ℓ`, with values in
 `∏_ℓ GL_n(ℤ / ℓ ^ v_ℓ(N) ℤ)`, which is `GL_n(ℤ / N ℤ)` by the Chinese remainder theorem.
 
@@ -150,8 +150,8 @@ variable (H) in
 /-- The **level** (LMFDB `gl2.level`) of a subgroup `H` of a matrix group `G ≤ GL_n(ℤ_ℓ)`: the least
 positive integer `N` such that `H` is the inverse image in `G` of its reduction modulo `N`, that is,
 `H = G ∩ π_N⁻¹(π_N(H))`; for a subgroup of `GL_n(ℤ_ℓ)` itself, `G = ⊤`. It is a power of `ℓ`
-(`exists_padicLevel_eq_pow`), and positive for an open subgroup of `G` (`padicLevel_pos`). It is
-`0` when there is no such `N`, as for a subgroup that is not open in `G`. -/
+(`exists_padicLevel_eq_pow`), and positive for an open subgroup of `G` (`padicLevel_pos`). It is `0`
+when there is no such `N`, as for a subgroup that is not open in `G`. -/
 noncomputable def padicLevel : ℕ :=
   sInf {N : ℕ | 0 < N ∧ G ⊓ (H.map (padicReduction ℓ N)).comap (padicReduction ℓ N) = H}
 
@@ -181,8 +181,8 @@ lemma exists_inf_comap_map_padicReduction_eq (hHG : H ≤ G) (hH : IsOpen (H.sub
 lemma padicLevel_pos (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G)) : 0 < padicLevel ℓ G H :=
   (Nat.sInf_mem (exists_inf_comap_map_padicReduction_eq ℓ G hHG hH) : padicLevel ℓ G H ∈ _).1
 
-/-- **An open subgroup of a matrix group over `ℤ_ℓ` is the inverse image of its reduction modulo
-its level.** -/
+/-- **An open subgroup of a matrix group over `ℤ_ℓ` is the inverse image of its reduction modulo its
+level.** -/
 lemma inf_comap_map_padicReduction_padicLevel (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G)) :
     G ⊓ (H.map (padicReduction ℓ (padicLevel ℓ G H))).comap (padicReduction ℓ (padicLevel ℓ G H)) =
       H :=
@@ -226,8 +226,8 @@ lemma exists_adelicReduction_eq_one_imp_mem {U : Set (∀ ℓ : Nat.Primes, GL n
   exact ker_map_toZModPow_mono ℓ ((ℓ.prop.pow_dvd_iff_le_factorization hN.ne').mp
     (Finset.dvd_prod_of_mem _ hℓ)) hgℓ
 
-/-- **An open subgroup of a matrix group `G ≤ GL_n(ℤ̂)` is the inverse image in `G` of its
-reduction modulo some positive integer**, so it has a level. -/
+/-- **An open subgroup of a matrix group `G ≤ GL_n(ℤ̂)` is the inverse image in `G` of its reduction
+modulo some positive integer**, so it has a level. -/
 lemma exists_inf_comap_map_adelicReduction_eq (hHG : H ≤ G) (hH : IsOpen (H.subgroupOf G : Set G)) :
     ∃ N, 0 < N ∧ G ⊓ (H.map (adelicReduction N)).comap (adelicReduction N) = H :=
   exists_inf_comap_map_eq _ (fun _ ↦ exists_adelicReduction_eq_one_imp_mem) hHG hH

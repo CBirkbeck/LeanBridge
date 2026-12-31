@@ -13,8 +13,8 @@ and `L` is strongly well-rounded if `S(L)` contains a basis of `L`. Each conditi
 previous one. The converse implications fail in every rank from `5` and from `10` on respectively,
 as the knowl says (`WellRoundedHalfGlue.lean`, `WellRoundedMartinetSchurmann.lean`).
 
-The minimum is Tau Ceti's `TauCeti.IntegralLattice.minimum`, defined for every integral lattice,
-so these predicates are defined for every integral lattice too, but they are only meaningful for
+The minimum is Tau Ceti's `TauCeti.IntegralLattice.minimum`, defined for every integral lattice, so
+these predicates are defined for every integral lattice too, but they are only meaningful for
 positive definite ones.
 
 ## Main definitions
@@ -55,8 +55,8 @@ def IsGeneratedByMinimalVectors : Prop :=
 def IsStronglyWellRounded : Prop :=
   ∃ b : Basis (Fin (finrank ℤ L)) ℤ L, ∀ i, b i ∈ L.minimalVectors
 
-/-- **A lattice is well-rounded exactly when its minimal vectors span a sublattice of full
-rank.** -/
+/-- **A lattice is well-rounded exactly when its minimal vectors span a sublattice of full rank.**
+-/
 lemma isWellRounded_iff_finrank_eq :
     L.IsWellRounded ↔ finrank ℤ L.minimalVectorSubmodule = finrank ℤ L :=
   Submodule.finiteQuotient_iff _

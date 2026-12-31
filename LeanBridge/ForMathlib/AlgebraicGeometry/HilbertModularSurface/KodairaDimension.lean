@@ -19,8 +19,8 @@ global sections of the tensor powers of `K`. The **Kodaira dimension** of `X` (L
 `m → ∞`, that is, such that `h⁰(X, K^{⊗m}) / m^d` is bounded, and `-1` if there is no least such
 integer. When the plurigenera vanish for all large `m`, every integer qualifies, and `-1` is the
 LMFDB's convention for the Kodaira dimension `-∞`. Otherwise, for a smooth projective variety of
-Kodaira dimension `κ`, Iitaka's theorem gives constants `0 < c ≤ C` with `h⁰(X, K^{⊗m}) ≤ C m^κ`
-for all large `m`, and `c m^κ ≤ h⁰(X, K^{⊗m})` for infinitely many `m`, so `κ` is the least such
+Kodaira dimension `κ`, Iitaka's theorem gives constants `0 < c ≤ C` with `h⁰(X, K^{⊗m}) ≤ C m^κ` for
+all large `m`, and `c m^κ ≤ h⁰(X, K^{⊗m})` for infinitely many `m`, so `κ` is the least such
 integer. This is the usual definition of the Kodaira dimension by the growth order of the
 plurigenera.
 
@@ -50,10 +50,10 @@ sections, and the tensor product is Tau Ceti's monoidal structure on `𝒪_X`-mo
   `h⁰(X, K^{⊗m}) = O(m^d)` but not `O(m^{d - 1})`.
 * `AlgebraicGeometry.Scheme.kodairaDimension_eq_of_frequently_le`: it is `d` when
   `h⁰(X, K^{⊗m}) = O(m^d)` and `c m^d ≤ h⁰(X, K^{⊗m})` for infinitely many `m`, for some `c > 0`.
-* `AlgebraicGeometry.Scheme.kodairaDimension_eq_of_tendsto`: it is `d` when
-  `h⁰(X, K^{⊗m}) / m^d` has a nonzero limit, as in the knowl.
-* `AlgebraicGeometry.Scheme.kodairaDimension_eq_neg_one`: it is `-1` when the plurigenera vanish
-  for all large `m`.
+* `AlgebraicGeometry.Scheme.kodairaDimension_eq_of_tendsto`: it is `d` when `h⁰(X, K^{⊗m}) / m^d`
+  has a nonzero limit, as in the knowl.
+* `AlgebraicGeometry.Scheme.kodairaDimension_eq_neg_one`: it is `-1` when the plurigenera vanish for
+  all large `m`.
 -/
 
 open CategoryTheory MonoidalCategory Filter Asymptotics Topology TauCeti AlgebraicGeometry Scheme
@@ -66,8 +66,8 @@ universe u
 variable (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))] {d d' : ℤ} {c : ℝ}
 
 variable {X} in
-/-- The **tensor powers** `M^{⊗m}` of an `𝒪_X`-module `M`, for the tensor product of
-`𝒪_X`-modules, with `M^{⊗0} = 𝒪_X`. -/
+/-- The **tensor powers** `M^{⊗m}` of an `𝒪_X`-module `M`, for the tensor product of `𝒪_X`-modules,
+with `M^{⊗0} = 𝒪_X`. -/
 noncomputable def Modules.tensorPow (M : X.Modules) : ℕ → X.Modules
   | 0 => 𝟙_ X.Modules
   | m + 1 => tensorPow M m ⊗ M
@@ -97,8 +97,8 @@ typically a smooth projective variety with canonical bundle `K`: the least integ
 convention for the Kodaira dimension `-∞` of the varieties whose plurigenera all vanish. This is the
 usual growth-order definition. The knowl asks instead for the least `d` such that
 `h⁰(X, K^{⊗m}) / m^d` has a nonzero limit; the two agree when that limit exists
-(`kodairaDimension_eq_of_tendsto`), but for an Enriques or a bielliptic surface it does not, and
-the knowl's definition gives `-1` instead of `0`. -/
+(`kodairaDimension_eq_of_tendsto`), but for an Enriques or a bielliptic surface it does not, and the
+knowl's definition gives `-1` instead of `0`. -/
 noncomputable def kodairaDimension : ℤ :=
   if ∃ d, IsLeast {d | X.PlurigenusIsBigO k d} d then sInf {d | X.PlurigenusIsBigO k d} else -1
 

@@ -12,20 +12,20 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 
 A lattice `L` in `ℝⁿ` is perfect (LMFDB `lattice.perfect`) if the matrices `x xᵀ`, for the minimal
 vectors `x` of `L`, span the symmetric `n × n` real matrices. Pairing a symmetric matrix `A` with
-`x xᵀ` by the trace form gives `xᵀ A x`, and the trace form is nondegenerate on symmetric
-matrices, so perfection says exactly that a symmetric bilinear form `B` on `ℝⁿ` with `B(x, x) = 0`
-for every minimal vector `x` is zero. Hence the Gram matrix of a perfect lattice in a basis is the
-unique solution of the linear equations `aᵀ A a = m`, where `a` runs over the coordinate vectors of
-the minimal vectors and `m` is the minimal norm. This has three consequences, proved here.
+`x xᵀ` by the trace form gives `xᵀ A x`, and the trace form is nondegenerate on symmetric matrices,
+so perfection says exactly that a symmetric bilinear form `B` on `ℝⁿ` with `B(x, x) = 0` for every
+minimal vector `x` is zero. Hence the Gram matrix of a perfect lattice in a basis is the unique
+solution of the linear equations `aᵀ A a = m`, where `a` runs over the coordinate vectors of the
+minimal vectors and `m` is the minimal norm. This has three consequences, proved here.
 
 * A perfect `ℤ`-submodule of `ℝⁿ` is a lattice: discrete and of full rank.
 * A perfect lattice is determined by its minimal vectors (Voronoi): a symmetric bilinear form is
   determined by its values `B(x, x)` on them, so a linear map scaling the norms of the minimal
   vectors by `c` is a similitude of ratio `c`, and a lattice `M` whose minimal vectors contain the
-  image of those of `L` under a linear bijection `L → M` is similar to `L`, isometric if the
-  minima agree. The knowl's "uniquely determined by its minimal vectors" has to be read in this
-  way: as subsets of `ℝⁿ`, the lattices `D₁₂` and `D₁₂⁺` are distinct perfect lattices with the
-  same minimal vectors.
+  image of those of `L` under a linear bijection `L → M` is similar to `L`, isometric if the minima
+  agree. The knowl's "uniquely determined by its minimal vectors" has to be read in this way: as
+  subsets of `ℝⁿ`, the lattices `D₁₂` and `D₁₂⁺` are distinct perfect lattices with the same minimal
+  vectors.
 * A perfect lattice is arithmetic (LMFDB `lattice.arithmetic`). The linear equations have integer
   coefficients, so for every `ℚ`-linear `f : ℝ → ℚ` with `f(m) = 0` the form with Gram matrix
   `f(⟪bᵢ, bⱼ⟫)` vanishes at the minimal vectors, hence is zero; so the inner products of `L` are
@@ -35,12 +35,12 @@ the minimal vectors and `m` is the minimal norm. This has three consequences, pr
 
 * `ZLattice.IsPerfect.eq_of_apply_self_eq` (LMFDB `lattice.perfect`): a symmetric bilinear form on
   `ℝⁿ` is determined by its values `B(x, x)` at the minimal vectors `x` of a perfect lattice.
-* `ZLattice.IsPerfect.eq_zero_of_isSelfAdjoint` (LMFDB `lattice.perfect`): a self-adjoint map `H`
-  of `ℝⁿ` with `⟪H x, x⟫ = 0` at the minimal vectors `x` of a perfect lattice is zero.
-* `ZLattice.IsPerfect.discreteTopology` and `ZLattice.IsPerfect.isZLattice`: a perfect
-  `ℤ`-submodule of `ℝⁿ` is discrete and spans `ℝⁿ`.
-* `ZLattice.relIndex_span_minimalVectors_ne_zero`: a lattice whose minimal vectors span the space
-  is well-rounded (LMFDB `lattice.well_rounded`): they span a sublattice of finite index.
+* `ZLattice.IsPerfect.eq_zero_of_isSelfAdjoint` (LMFDB `lattice.perfect`): a self-adjoint map `H` of
+  `ℝⁿ` with `⟪H x, x⟫ = 0` at the minimal vectors `x` of a perfect lattice is zero.
+* `ZLattice.IsPerfect.discreteTopology` and `ZLattice.IsPerfect.isZLattice`: a perfect `ℤ`-submodule
+  of `ℝⁿ` is discrete and spans `ℝⁿ`.
+* `ZLattice.relIndex_span_minimalVectors_ne_zero`: a lattice whose minimal vectors span the space is
+  well-rounded (LMFDB `lattice.well_rounded`): they span a sublattice of finite index.
 * `ZLattice.IsPerfect.relIndex_span_minimalVectors_ne_zero` (LMFDB `lattice.perfect`): a perfect
   lattice is well-rounded.
 * `ZLattice.IsPerfect.inner_map_eq`: a linear map that multiplies the norms of the minimal vectors
@@ -57,8 +57,8 @@ the minimal vectors and `m` is the minimal norm. This has three consequences, pr
 
 ## References
 
-* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes
-  quadratiques. Premier mémoire*, J. Reine Angew. Math. 133 (1908), 97–178.
+* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes quadratiques.
+  Premier mémoire*, J. Reine Angew. Math. 133 (1908), 97–178.
 * J. Martinet, *Perfect Lattices in Euclidean Spaces*, Springer, 2003, Chapter 3.
 -/
 
@@ -76,8 +76,8 @@ variable {E : Type*} [NormedAddCommGroup E] {L : Submodule ℤ E} [NormedSpace �
   [FiniteDimensional ℝ E] [DiscreteTopology L] [IsZLattice ℝ L]
 
 /-- **A lattice whose minimal vectors span the space is well-rounded** (LMFDB
-`lattice.well_rounded`): if the minimal vectors of a lattice `L` of full rank span the ambient
-real space, the sublattice they span has finite index in `L`, both having the rank of the space. -/
+`lattice.well_rounded`): if the minimal vectors of a lattice `L` of full rank span the ambient real
+space, the sublattice they span has finite index in `L`, both having the rank of the space. -/
 lemma relIndex_span_minimalVectors_ne_zero (h : Submodule.span ℝ (minimalVectors L) = ⊤) :
     (Submodule.span ℤ (minimalVectors L)).toAddSubgroup.relIndex L.toAddSubgroup ≠ 0 := by
   have hle : Submodule.span ℤ (minimalVectors L) ≤ L := Submodule.span_le.mpr fun x hx ↦ hx.1
@@ -149,8 +149,8 @@ lemma IsPerfect.nonempty_minimalVectors [Nonempty ι] (h : IsPerfect L) :
 lemma IsPerfect.minimum_pos [Nonempty ι] (h : IsPerfect L) : 0 < minimum L :=
   h.nonempty_minimalVectors.elim fun _ hx ↦ minimum_pos_of_mem_minimalVectors hx
 
-/-- **A perfect `ℤ`-submodule of `ℝⁿ` is discrete**: its nonzero vectors have norm at least that
-of a minimal vector, which exists because the matrices `x xᵀ` span. -/
+/-- **A perfect `ℤ`-submodule of `ℝⁿ` is discrete**: its nonzero vectors have norm at least that of
+a minimal vector, which exists because the matrices `x xᵀ` span. -/
 lemma IsPerfect.discreteTopology (h : IsPerfect L) : DiscreteTopology L := by
   rcases isEmpty_or_nonempty ι with _ | _
   · infer_instance
@@ -192,12 +192,12 @@ lemma IsPerfect.inner_map_eq_of_mapsTo (h : IsPerfect L) (ψ : EuclideanSpace �
     one_mul]
 
 /-- **A perfect lattice is determined up to similarity by its minimal vectors** (LMFDB
-`lattice.perfect`): if `L` is a perfect lattice of `ℝⁿ`, and a linear bijection `ψ` carries `L`
-onto a lattice `M` and the minimal vectors of `L` to minimal vectors of `M`, then `M` is similar to
-`L`; `ψ` is a similitude of ratio `m(M) / m(L)`, an isometry if the minima agree
-(`ZLattice.IsPerfect.inner_map_eq_of_mapsTo`). So the Gram matrix of `M` in the basis `ψ(bᵢ)` is
-the multiple by `(m(M) / m(L))²` of that of `L` in a basis `bᵢ`: the quadratic form of a perfect
-lattice is determined, up to scaling, by the coordinates of its minimal vectors. -/
+`lattice.perfect`): if `L` is a perfect lattice of `ℝⁿ`, and a linear bijection `ψ` carries `L` onto
+a lattice `M` and the minimal vectors of `L` to minimal vectors of `M`, then `M` is similar to `L`;
+`ψ` is a similitude of ratio `m(M) / m(L)`, an isometry if the minima agree
+(`ZLattice.IsPerfect.inner_map_eq_of_mapsTo`). So the Gram matrix of `M` in the basis `ψ(bᵢ)` is the
+multiple by `(m(M) / m(L))²` of that of `L` in a basis `bᵢ`: the quadratic form of a perfect lattice
+is determined, up to scaling, by the coordinates of its minimal vectors. -/
 lemma IsPerfect.isSimilarLattice_of_mapsTo (h : IsPerfect L) (ψ : EuclideanSpace ℝ ι ≃ₗ[ℝ] F)
     (hLM : L.map (ψ.restrictScalars ℤ).toLinearMap = M)
     (hS : Set.MapsTo ψ (minimalVectors L) (minimalVectors M)) :
@@ -263,9 +263,9 @@ lemma IsPerfect.inner_mem_span_minimum_sq (h : IsPerfect L) (hx : x ∈ L) (hy :
   rfl
 
 /-- **A perfect lattice is arithmetic** (LMFDB `lattice.perfect`, `lattice.arithmetic`): for some
-real `c > 0`, the inner products of the vectors of `L`, multiplied by `c`, are integers. Indeed
-they are rational multiples of the minimal norm `m(L)`
-(`ZLattice.IsPerfect.inner_mem_span_minimum_sq`), and `L` is finitely generated. -/
+real `c > 0`, the inner products of the vectors of `L`, multiplied by `c`, are integers. Indeed they
+are rational multiples of the minimal norm `m(L)` (`ZLattice.IsPerfect.inner_mem_span_minimum_sq`),
+and `L` is finitely generated. -/
 lemma IsPerfect.isArithmetic (h : IsPerfect L) : IsArithmetic L := by
   classical
   have hd : DiscreteTopology L := h.discreteTopology

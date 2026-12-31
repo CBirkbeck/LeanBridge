@@ -5,8 +5,8 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EichlerOrderLevel
 # A quaternion algebra over `ℚ` has more than one maximal order
 
 Let `B` be a quaternion algebra over `ℚ`, a central simple `ℚ`-algebra of dimension `4`. Unlike a
-number field, whose ring of integers is its only maximal order, `B` never has a unique maximal
-order (LMFDB `shimcurve.order`): every quaternion algebra over `ℚ` has two different maximal orders.
+number field, whose ring of integers is its only maximal order, `B` never has a unique maximal order
+(LMFDB `shimcurve.order`): every quaternion algebra over `ℚ` has two different maximal orders.
 
 An isomorphism of `ℚ`-algebras maps orders to orders and maximal orders to maximal orders; so does
 the conjugation `x ↦ γ x γ⁻¹` by a unit `γ` of `B`. No order `O` is normalised by every unit of `B`:

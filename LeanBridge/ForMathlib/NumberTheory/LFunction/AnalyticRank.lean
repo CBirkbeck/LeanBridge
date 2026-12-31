@@ -4,10 +4,10 @@ import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 /-!
 # The analytic rank and the leading coefficient of an analytic L-function
 
-The analytic rank of an analytic L-function is its order of vanishing at its central point, and
-its leading coefficient is the first nonzero coefficient of its Taylor expansion there. In the
-analytic normalisation the central point is `s = 1 / 2`; both invariants are unchanged by passing
-to the arithmetic normalisation of any weight `w`, whose central point is `(w + 1) / 2`.
+The analytic rank of an analytic L-function is its order of vanishing at its central point, and its
+leading coefficient is the first nonzero coefficient of its Taylor expansion there. In the analytic
+normalisation the central point is `s = 1 / 2`; both invariants are unchanged by passing to the
+arithmetic normalisation of any weight `w`, whose central point is `(w + 1) / 2`.
 
 ## Main definitions
 
@@ -16,14 +16,14 @@ to the arithmetic normalisation of any weight `w`, whose central point is `(w + 
 
 ## Main results
 
-* `AnalyticAt.meromorphicTrailingCoeffAt_eq_iteratedDeriv_div_factorial`: the trailing
-  coefficient of an analytic function of finite order `n` is its `n`-th Taylor coefficient.
+* `AnalyticAt.meromorphicTrailingCoeffAt_eq_iteratedDeriv_div_factorial`: the trailing coefficient
+  of an analytic function of finite order `n` is its `n`-th Taylor coefficient.
 * `AnalyticLFunction.natCast_analyticRank`: the order of vanishing at the central point is finite.
 * `AnalyticLFunction.iteratedDeriv_eq_zero_of_lt_analyticRank` and
   `AnalyticLFunction.iteratedDeriv_analyticRank_ne_zero`: the analytic rank is the least `r` with
   `L⁽ʳ⁾(1 / 2) ≠ 0`.
-* `AnalyticLFunction.leadingCoeff_eq_iteratedDeriv`: the leading coefficient is
-  `L⁽ʳ⁾(1 / 2) / r!`, where `r` is the analytic rank.
+* `AnalyticLFunction.leadingCoeff_eq_iteratedDeriv`: the leading coefficient is `L⁽ʳ⁾(1 / 2) / r!`,
+  where `r` is the analytic rank.
 * `AnalyticLFunction.analyticOrderNatAt_arithmeticNormalization` and
   `AnalyticLFunction.meromorphicTrailingCoeffAt_arithmeticNormalization`: the analytic rank and the
   leading coefficient do not depend on the normalisation.
@@ -72,11 +72,11 @@ lemma analyticOrderAt_toFun_ne_top (hs : s ≠ 1) : analyticOrderAt L.toFun s �
     (isConnected_compl_singleton_of_one_lt_rank (by simp) 1).isPreconnected hxU hs ?_
   exact (L.analyticOnNhd_toFun x hxU).analyticOrderAt_eq_zero.mpr hx ▸ ENat.zero_ne_top
 
-/-- The **analytic rank** (LMFDB `lfunction.analytic_rank`) of an analytic L-function: the order
-of vanishing of its continuation at its central point `s = 1 / 2` (LMFDB
-`lfunction.central_point`). It is also the order of vanishing at `(w + 1) / 2` of the arithmetic
-normalisation of any weight `w` (`analyticOrderNatAt_arithmeticNormalization`). The LMFDB's stored
-values are typically upper bounds believed to be tight, a convention of its data. -/
+/-- The **analytic rank** (LMFDB `lfunction.analytic_rank`) of an analytic L-function: the order of
+vanishing of its continuation at its central point `s = 1 / 2` (LMFDB `lfunction.central_point`). It
+is also the order of vanishing at `(w + 1) / 2` of the arithmetic normalisation of any weight `w`
+(`analyticOrderNatAt_arithmeticNormalization`). The LMFDB's stored values are typically upper bounds
+believed to be tight, a convention of its data. -/
 noncomputable def analyticRank : ℕ :=
   analyticOrderNatAt L.toFun (1 / 2)
 
@@ -118,8 +118,8 @@ lemma analyticRank_eq_zero_iff : L.analyticRank = 0 ↔ L.toFun (1 / 2) ≠ 0 :=
   rw [← Nat.cast_inj (R := ℕ∞), natCast_analyticRank, Nat.cast_zero,
     (L.analyticAt_toFun (by norm_num)).analyticOrderAt_eq_zero]
 
-/-- The analytic rank is the order of vanishing of the arithmetic normalisation of weight `w` at
-its central point `(w + 1) / 2`. -/
+/-- The analytic rank is the order of vanishing of the arithmetic normalisation of weight `w` at its
+central point `(w + 1) / 2`. -/
 lemma analyticOrderNatAt_arithmeticNormalization :
     analyticOrderNatAt (L.arithmeticNormalization w) ((w + 1) / 2) = L.analyticRank := by
   rw [analyticOrderNatAt, arithmeticNormalization_def, ← Function.comp_def,
@@ -127,8 +127,8 @@ lemma analyticOrderNatAt_arithmeticNormalization :
   congr 2
   ring1
 
-/-- The leading coefficient is the leading coefficient of the arithmetic normalisation of weight
-`w` at its central point `(w + 1) / 2`. -/
+/-- The leading coefficient is the leading coefficient of the arithmetic normalisation of weight `w`
+at its central point `(w + 1) / 2`. -/
 lemma meromorphicTrailingCoeffAt_arithmeticNormalization :
     meromorphicTrailingCoeffAt (L.arithmeticNormalization w) ((w + 1) / 2) = L.leadingCoeff := by
   rw [arithmeticNormalization_def,

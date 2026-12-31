@@ -68,8 +68,8 @@ lemma isPrimitive_iff_forall_isInducedBy :
   subst hd
   exact congrArg (Sigma.mk d) ψ.changeLevel_self.symm
 
-/-- **Every Dirichlet character of modulus `q ≥ 1` is induced by a unique primitive character**,
-the primitive character `χ.primitiveCharacter` of modulus the conductor of `χ`. -/
+/-- **Every Dirichlet character of modulus `q ≥ 1` is induced by a unique primitive character**, the
+primitive character `χ.primitiveCharacter` of modulus the conductor of `χ`. -/
 lemma isPrimitive_and_isInducedBy_iff (x : Σ d, DirichletCharacter R d) :
     x.2.IsPrimitive ∧ χ.IsInducedBy x.2 ↔ x = ⟨χ.conductor, χ.primitiveCharacter⟩ := by
   refine ⟨fun ⟨hx, hχ⟩ ↦ ?_, ?_⟩

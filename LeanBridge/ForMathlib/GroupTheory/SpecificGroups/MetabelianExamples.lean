@@ -7,10 +7,10 @@ import TauCeti.GroupTheory.SpecificGroups.Quaternion.Basic
 # Metacyclic, dihedral, dicyclic and nilpotent of class two groups are metabelian
 
 Metabelian groups include the metacyclic groups, among them the dihedral groups and the
-(generalised) quaternion groups, and the groups whose commutator subgroup is central, among them
-the extraspecial groups (LMFDB `group.metabelian`). The converse of 'metacyclic implies
-metabelian' fails: the elementary abelian group `C₂³` is abelian, hence metabelian, but not
-metacyclic, since a metacyclic group of exponent `2` has order at most `4`.
+(generalised) quaternion groups, and the groups whose commutator subgroup is central, among them the
+extraspecial groups (LMFDB `group.metabelian`). The converse of 'metacyclic implies metabelian'
+fails: the elementary abelian group `C₂³` is abelian, hence metabelian, but not metacyclic, since a
+metacyclic group of exponent `2` has order at most `4`.
 
 ## Main results
 
@@ -21,10 +21,10 @@ metacyclic, since a metacyclic group of exponent `2` has order at most `4`.
   dicyclic groups, the generalised quaternion groups among them, are metacyclic, hence metabelian.
 * `isMetabelian_of_commutator_le_center` (LMFDB `group.metabelian`): a group whose commutator
   subgroup is central, such as an extraspecial group, is metabelian.
-* `IsMetacyclic.nat_card_le_four_of_forall_sq_eq_one` (LMFDB `group.metabelian`): a metacyclic
-  group of exponent dividing `2` has order at most `4`.
-* `not_isMetacyclic_elementaryAbelian_two_three` (LMFDB `group.metabelian`): `C₂³` is metabelian
-  but not metacyclic.
+* `IsMetacyclic.nat_card_le_four_of_forall_sq_eq_one` (LMFDB `group.metabelian`): a metacyclic group
+  of exponent dividing `2` has order at most `4`.
+* `not_isMetacyclic_elementaryAbelian_two_three` (LMFDB `group.metabelian`): `C₂³` is metabelian but
+  not metacyclic.
 -/
 
 open Subgroup TauCeti
@@ -77,8 +77,8 @@ private lemma nat_card_le_two_of_isCyclic {H : Type*} [Group H] [IsCyclic H]
   exact Nat.le_of_dvd two_pos (Monoid.exponent_dvd_of_forall_pow_eq_one h)
 
 /-- **A metacyclic group of exponent dividing `2` has order at most `4`** (LMFDB
-`group.metabelian`): both the cyclic normal subgroup and the cyclic quotient have order at most
-`2`. -/
+`group.metabelian`): both the cyclic normal subgroup and the cyclic quotient have order at most `2`.
+-/
 lemma IsMetacyclic.nat_card_le_four_of_forall_sq_eq_one [h : IsMetacyclic G]
     (h2 : ∀ g : G, g ^ 2 = 1) : Nat.card G ≤ 4 := by
   rcases h.exists_normal with ⟨N, hN, hNc, hQc⟩

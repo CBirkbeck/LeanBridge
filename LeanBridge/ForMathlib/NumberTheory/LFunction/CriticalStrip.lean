@@ -10,30 +10,30 @@ import TauCeti.NumberTheory.LSeries.EulerProduct
 
 In its analytic normalisation, the functional equation `Λ(s) = ε conj (Λ (1 - conj s))` of an
 analytic L-function relates `s` and `1 - conj s`, the reflection in the line `re s = 1 / 2`: this
-line of symmetry is its critical line, and the critical strip is the open strip `0 < re s < 1`.
-To the right of the critical strip the Dirichlet series and the Euler product converge absolutely,
-so the L-function does not vanish there, and its zeros `ρ` with `re ρ > 0` lie in the closure of
-the critical strip. By the functional equation the completed L-function `Λ`, in which the trivial
-zeros at the poles of the gamma factor are cancelled, does not vanish to the left of the critical
-strip either, so its zeros lie in the closure of the critical strip. In the arithmetic
-normalisation of weight `w`, whose functional equation relates `s` and `1 + w - conj s`, the
-critical line is `re s = (1 + w) / 2` and the critical strip is `w / 2 < re s < w / 2 + 1`: the
-translates by `w / 2`.
+line of symmetry is its critical line, and the critical strip is the open strip `0 < re s < 1`. To
+the right of the critical strip the Dirichlet series and the Euler product converge absolutely, so
+the L-function does not vanish there, and its zeros `ρ` with `re ρ > 0` lie in the closure of the
+critical strip. By the functional equation the completed L-function `Λ`, in which the trivial zeros
+at the poles of the gamma factor are cancelled, does not vanish to the left of the critical strip
+either, so its zeros lie in the closure of the critical strip. In the arithmetic normalisation of
+weight `w`, whose functional equation relates `s` and `1 + w - conj s`, the critical line is
+`re s = (1 + w) / 2` and the critical strip is `w / 2 < re s < w / 2 + 1`: the translates by
+`w / 2`.
 
 ## Main definitions
 
 * `AnalyticLFunction.criticalLine` and `AnalyticLFunction.arithmeticCriticalLine` (LMFDB
-  `lfunction.critical_line`): the critical line in the analytic normalisation and in the
-  arithmetic normalisation of weight `w`.
+  `lfunction.critical_line`): the critical line in the analytic normalisation and in the arithmetic
+  normalisation of weight `w`.
 * `AnalyticLFunction.criticalStrip` and `AnalyticLFunction.arithmeticCriticalStrip` (LMFDB
   `lfunction.critical_strip`): the critical strip in both normalisations.
 
 ## Main results
 
 * `AnalyticLFunction.mem_criticalLine_iff_one_sub_conj_eq` and
-  `AnalyticLFunction.mem_arithmeticCriticalLine_iff_add_sub_conj_eq`: the critical line is the
-  line of symmetry of the functional equation, the set of fixed points of `s ↦ 1 - conj s`, and
-  of `s ↦ 1 + w - conj s` in the arithmetic normalisation of weight `w`.
+  `AnalyticLFunction.mem_arithmeticCriticalLine_iff_add_sub_conj_eq`: the critical line is the line
+  of symmetry of the functional equation, the set of fixed points of `s ↦ 1 - conj s`, and of
+  `s ↦ 1 + w - conj s` in the arithmetic normalisation of weight `w`.
 * `AnalyticLFunction.completed_eq_sign_mul_conj_of_mem_criticalLine`: on the critical line, the
   functional equation reads `Λ(s) = ε conj (Λ s)`.
 * `AnalyticLFunction.riemannHypothesis_iff_mem_criticalLine`: the Riemann hypothesis says that the
@@ -41,12 +41,12 @@ translates by `w / 2`.
 * `AnalyticLFunction.LSeriesSummable_arithmeticCoeff`: the Dirichlet series of the arithmetic
   normalisation of weight `w` converges absolutely to the right of its critical strip.
 * `AnalyticLFunction.hasProd_tsum_term_prime_pow` and
-  `AnalyticLFunction.summable_norm_tsum_term_prime_pow_sub_one`: to the right of the critical
-  strip, an analytic L-function is the product of its Euler factors, which converges absolutely.
+  `AnalyticLFunction.summable_norm_tsum_term_prime_pow_sub_one`: to the right of the critical strip,
+  an analytic L-function is the product of its Euler factors, which converges absolutely.
 * `AnalyticLFunction.toFun_ne_zero` and `AnalyticLFunction.arithmeticNormalization_ne_zero`: an
   analytic L-function does not vanish to the right of its critical strip, in both normalisations.
-* `AnalyticLFunction.mem_closure_criticalStrip`: the zeros `ρ` with `re ρ > 0` lie in the closure
-  of the critical strip.
+* `AnalyticLFunction.mem_closure_criticalStrip`: the zeros `ρ` with `re ρ > 0` lie in the closure of
+  the critical strip.
 * `AnalyticLFunction.mem_closure_criticalStrip_of_completed_eq_zero`: the zeros of the completed
   L-function (the nontrivial zeros of the L-function) lie in the closure of the critical strip.
 -/
@@ -77,10 +77,10 @@ namespace AnalyticLFunction
 
 variable (L : AnalyticLFunction) {w : ℕ} {s ρ : ℂ}
 
-/-- The **critical line** (LMFDB `lfunction.critical_line`) `re s = 1 / 2` of an analytic
-L-function in its analytic normalisation: the line of symmetry of its functional equation, which
-relates `s` and `1 - conj s` (`mem_criticalLine_iff_one_sub_conj_eq`). It is the same line for
-every analytic L-function. -/
+/-- The **critical line** (LMFDB `lfunction.critical_line`) `re s = 1 / 2` of an analytic L-function
+in its analytic normalisation: the line of symmetry of its functional equation, which relates `s`
+and `1 - conj s` (`mem_criticalLine_iff_one_sub_conj_eq`). It is the same line for every analytic
+L-function. -/
 noncomputable def criticalLine : Set ℂ :=
   re ⁻¹' {1 / 2}
 
@@ -94,8 +94,8 @@ noncomputable def arithmeticCriticalLine : Set ℂ :=
   re ⁻¹' {(1 + w : ℝ) / 2}
 
 /-- The **critical strip** (LMFDB `lfunction.critical_strip`) `0 < re s < 1` of an analytic
-L-function in its analytic normalisation, whose functional equation relates `s` and `1 - conj s`.
-To its right the Dirichlet series and the Euler product converge absolutely
+L-function in its analytic normalisation, whose functional equation relates `s` and `1 - conj s`. To
+its right the Dirichlet series and the Euler product converge absolutely
 (`AnalyticLFunction.LSeriesSummable_coeff`, `summable_norm_tsum_term_prime_pow_sub_one`) and the
 L-function does not vanish (`toFun_ne_zero`), so the zeros `ρ` with `re ρ > 0` lie in its closure
 (`mem_closure_criticalStrip`), and so do the zeros of the completed L-function, which by the
@@ -189,8 +189,8 @@ lemma completed_sub_eq_sign_mul_conj_of_mem_arithmeticCriticalLine
     L.completed (s - w / 2) = L.sign * conj (L.completed (s - w / 2)) :=
   L.completed_eq_sign_mul_conj_of_mem_criticalLine <| sub_mem_criticalLine_iff.mpr hs
 
-/-- The Riemann hypothesis for an analytic L-function says that its zeros `ρ` with `re ρ > 0` lie
-on the critical line. -/
+/-- The Riemann hypothesis for an analytic L-function says that its zeros `ρ` with `re ρ > 0` lie on
+the critical line. -/
 lemma riemannHypothesis_iff_mem_criticalLine :
     L.RiemannHypothesis ↔ ∀ ρ ∈ L.zeros, 0 < ρ.re → ρ ∈ criticalLine :=
   Iff.rfl
@@ -213,8 +213,8 @@ lemma tsum_term_prime_pow_ne_zero (hs : 1 < s.re) (p : Nat.Primes) :
   simp_rw [term_pow _ p.prop.ne_zero] at hsum ⊢
   exact right_ne_zero_of_mul_eq_one (Polynomial.eval_mul_tsum_eq_one hF hsum)
 
-/-- To the right of its critical strip, an analytic L-function is the product of its Euler
-factors `∑ₖ a_{pᵏ} p ^ (-k s)`. -/
+/-- To the right of its critical strip, an analytic L-function is the product of its Euler factors
+`∑ₖ a_{pᵏ} p ^ (-k s)`. -/
 lemma hasProd_tsum_term_prime_pow (hs : 1 < s.re) :
     HasProd (fun p : Nat.Primes ↦ ∑' e : ℕ, term L.coeff s (p ^ e)) (L.toFun s) :=
   L.toFun_eq_LSeries hs ▸ EulerProduct.eulerProduct_hasProd (by simp [L.coeff_one])
@@ -229,8 +229,8 @@ lemma tsum_term_prime_pow_eq_one_add (hs : 1 < s.re) (p : Nat.Primes) :
   simp [L.coeff_one]
 
 /-- To the right of its critical strip, the Euler product of an analytic L-function converges
-absolutely: the series `∑ₚ |Lₚ(s) - 1|` over the primes converges, where `Lₚ(s)` is the Euler
-factor `∑ₖ a_{pᵏ} p ^ (-k s)`. -/
+absolutely: the series `∑ₚ |Lₚ(s) - 1|` over the primes converges, where `Lₚ(s)` is the Euler factor
+`∑ₖ a_{pᵏ} p ^ (-k s)`. -/
 lemma summable_norm_tsum_term_prime_pow_sub_one (hs : 1 < s.re) :
     Summable fun p : Nat.Primes ↦ ‖∑' e : ℕ, term L.coeff s (p ^ e) - 1‖ := by
   have hinj : Function.Injective fun pe : Nat.Primes × ℕ ↦ (pe.1 : ℕ) ^ (pe.2 + 1) := by
@@ -279,8 +279,8 @@ lemma mem_closure_criticalStrip (hρ : ρ ∈ L.zeros) (hre : 0 < ρ.re) : ρ �
   closure_criticalStrip ▸ ⟨hre.le, L.re_le_one_of_mem_zeros hρ⟩
 
 /-- The zeros of the completed L-function `Λ(s) = N ^ (s / 2) γ(s) L(s)`, in which the trivial zeros
-of `L` at the poles of the gamma factor `γ` are cancelled, lie in the closure of the critical
-strip: `Λ` does not vanish for `re s > 1`, nor, by the functional equation, for `re s < 0`. -/
+of `L` at the poles of the gamma factor `γ` are cancelled, lie in the closure of the critical strip:
+`Λ` does not vanish for `re s > 1`, nor, by the functional equation, for `re s < 0`. -/
 lemma mem_closure_criticalStrip_of_completed_eq_zero (hρ : L.completed ρ = 0) :
     ρ ∈ closure criticalStrip :=
   closure_criticalStrip ▸ ⟨not_lt.mp fun h ↦ L.completed_ne_zero_of_re_neg h hρ,

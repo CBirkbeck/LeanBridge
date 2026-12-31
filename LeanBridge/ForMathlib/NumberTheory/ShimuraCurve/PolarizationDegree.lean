@@ -9,12 +9,12 @@ Let `(O, μ)` be a polarized order of an indefinite division quaternion algebra 
 `shimcurve.polarized_order`): `μ ∈ B^×` with `μ² ∈ ℤ_{<0}` and `trd(μ x) ∈ ℤ` for all `x ∈ O`. The
 LMFDB defines its polarization degree `deg(μ)` (LMFDB `shimcurve.nrdmu`) as the square-free part of
 "the integer" `nrd(μ) / discrd(O)`. That quotient need not be an integer: in `B = (-1, 3 / ℚ)` the
-order `O = ℤ + ℤi + ℤj + ℤij` has `discrd(O) = 12` and `μ = i` is a polarization with
-`nrd(μ) = 1`. It is always a positive rational number, since `nrd(μ) = (trd(μ)² - trd(μ²)) / 2`
-is at least `-μ² > 0`, and the corrected definition takes the square-free part of that rational
-number: the unique square-free positive integer `d` such that `nrd(μ) / (discrd(O) d)` is the
-square of a rational number. When the quotient is an integer this is the square-free part of the
-integer, `PolarizedQuaternionOrder.degree`.
+order `O = ℤ + ℤi + ℤj + ℤij` has `discrd(O) = 12` and `μ = i` is a polarization with `nrd(μ) = 1`.
+It is always a positive rational number, since `nrd(μ) = (trd(μ)² - trd(μ²)) / 2` is at least
+`-μ² > 0`, and the corrected definition takes the square-free part of that rational number: the
+unique square-free positive integer `d` such that `nrd(μ) / (discrd(O) d)` is the square of a
+rational number. When the quotient is an integer this is the square-free part of the integer,
+`PolarizedQuaternionOrder.degree`.
 
 The square-free part of a natural number `n` is `∏_p p ^ (v_p(n) mod 2)`, and that of a rational
 number `q` is the square-free part of `|num(q)| den(q)`, which lies in the square class of
@@ -34,9 +34,8 @@ number `q` is the square-free part of `|num(q)| den(q)`, which lies in the squar
   `|q| / d` is a square.
 * `PolarizedQuaternionOrder.reducedNorm_pos`: the reduced norm of a polarization is positive.
 * `PolarizedQuaternionOrder.isSquare_div_polarizationDegree`,
-  `PolarizedQuaternionOrder.eq_polarizationDegree_of_isSquare` (LMFDB `shimcurve.nrdmu`):
-  `deg(μ)` is the unique square-free natural number `d` such that `nrd(μ) / (discrd(O) d)` is a
-  square.
+  `PolarizedQuaternionOrder.eq_polarizationDegree_of_isSquare` (LMFDB `shimcurve.nrdmu`): `deg(μ)`
+  is the unique square-free natural number `d` such that `nrd(μ) / (discrd(O) d)` is a square.
 * `PolarizedQuaternionOrder.polarizationDegree_eq_degree` (LMFDB `shimcurve.nrdmu`): when
   `nrd(μ) / discrd(O)` is an integer, `deg(μ)` is the square-free part of that integer.
 -/

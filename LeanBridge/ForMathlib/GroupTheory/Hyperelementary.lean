@@ -37,8 +37,8 @@ and its index in `N` is prime to `p`.
   `p` is cyclic.
 * `isPHyperelementary_pHyperelementaryOfSylow`: `⟨y⟩ P` is `p`-hyperelementary when `y` has order
   prime to `p`.
-* `mem_zpowers_of_mem_pHyperelementaryOfSylow`: the elements of `⟨y⟩ P` of order prime to `p` lie
-  in `⟨y⟩`.
+* `mem_zpowers_of_mem_pHyperelementaryOfSylow`: the elements of `⟨y⟩ P` of order prime to `p` lie in
+  `⟨y⟩`.
 * `not_dvd_relIndex_pHyperelementaryOfSylow`: the index of `⟨y⟩ P` in the normalizer of `⟨y⟩` is
   prime to `p`.
 

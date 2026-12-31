@@ -12,15 +12,15 @@ coefficients of a Bianchi modular form of weight `k` are of this form, and so ar
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.WhittakerHarmonic`, where
 `g = (a, b; c, d)`, `Q = c w₁ + d w₂`, `P = d̄ w₁ - c̄ w₂`, `y = 1 / (|c|² + |d|²)` and `θ` is the
 phase of `ψ(μx)` at `g j = (x, y)` (the functions of the namespace
-`HyperbolicThreeSpace.WhittakerCasimir`). The computation of the Casimir operator `Ψ` made there
-for the `K`-Bessel functions holds for all radial functions of class `C²`: `Ψ - (k² - 4) / 8` maps
-the generating function to `∑_j C(k, j) Q^j P^{k-j} e^θ D_j(y)`, where
-`D_j = j(j + 2)/2 R_j - (j + 1/2) y R_j' + y²/2 R_j'' - 8π²|μ|²y² R_j - (k² - 4)/8 R_j +
-4πiμ(k - j) y R_{j+1}` (`bianchiRadialOperator`). At `g = diag(√y, 1/√y)`, the polynomial
-`Q^j P^{k-j}` is a multiple of `w₁^{k-j} w₂^j`, so the first Casimir equation of `F` gives the
-**radial equations** `D_j = 0`, `0 ≤ j ≤ k`. Complex conjugation of `SL(2, ℂ)` turns the second
-Casimir equation into the first one for the frequency `μ̄` and the radial functions
-`(-1)^j R_{k-j}`, so it gives the radial equations of these.
+`HyperbolicThreeSpace.WhittakerCasimir`). The computation of the Casimir operator `Ψ` made there for
+the `K`-Bessel functions holds for all radial functions of class `C²`: `Ψ - (k² - 4) / 8` maps the
+generating function to `∑_j C(k, j) Q^j P^{k-j} e^θ D_j(y)`, where `D_j = j(j + 2)/2 R_j - (j + 1/2)
+y R_j' + y²/2 R_j'' - 8π²|μ|²y² R_j - (k² - 4)/8 R_j + 4πiμ(k - j) y R_{j+1}`
+(`bianchiRadialOperator`). At `g = diag(√y, 1/√y)`, the polynomial `Q^j P^{k-j}` is a multiple of
+`w₁^{k-j} w₂^j`, so the first Casimir equation of `F` gives the **radial equations** `D_j = 0`,
+`0 ≤ j ≤ k`. Complex conjugation of `SL(2, ℂ)` turns the second Casimir equation into the first one
+for the frequency `μ̄` and the radial functions `(-1)^j R_{k-j}`, so it gives the radial equations
+of these.
 
 ## Main definitions
 
@@ -331,9 +331,9 @@ variable {μ} in
 /-- **The first Casimir equation of a Fourier mode gives the radial equations**: if the Casimir
 operator `Ψ` acts by `(k² - 4) / 8` on the lift of the Fourier mode `ψ(μx) φ(y)` of weight `k`
 (`bianchiFourierMode`), with `φ` of class `C²` on `(0, ∞)`, then its radial functions
-`R_j(y) = y^k φ_j(y)` (`fourierModeRadial`) satisfy the radial equations
-`j(j + 2)/2 R_j - (j + 1/2) y R_j' + y²/2 R_j'' - 8π²|μ|²y² R_j - (k² - 4)/8 R_j +
-4πiμ(k - j) y R_{j+1} = 0` (`bianchiRadialOperator`) for `0 ≤ j ≤ k` and `y > 0`. -/
+`R_j(y) = y^k φ_j(y)` (`fourierModeRadial`) satisfy the radial equations `j(j + 2)/2 R_j - (j + 1/2)
+y R_j' + y²/2 R_j'' - 8π²|μ|²y² R_j - (k² - 4)/8 R_j + 4πiμ(k - j) y R_{j+1} = 0`
+(`bianchiRadialOperator`) for `0 ≤ j ≤ k` and `y > 0`. -/
 lemma bianchiRadialOperator_eq_zero_of_casimirOne (hφ : ContDiffOn ℝ 2 φ (Set.Ioi 0))
     (h : casimirOne (bianchiLift k (bianchiFourierMode μ φ)) =
       harmonicEigenvalue k • bianchiLift k (bianchiFourierMode μ φ)) {j : ℕ} (hj : j ≤ k) {y : ℝ}
@@ -381,11 +381,11 @@ private lemma radialGen_conjSL (g : SL(2, ℂ)) : radialGen w₁ w₂ μ k R (co
 
 variable {μ} in
 /-- **The second Casimir equation of a Fourier mode gives the reflected radial equations**: if the
-Casimir operator `Ψ'` acts by `(k² - 4) / 8` on the lift of the Fourier mode `ψ(μx) φ(y)` of
-weight `k` (`bianchiFourierMode`), with `φ` of class `C²` on `(0, ∞)`, then the reflected radial
-functions `(-1)^j R_{k-j}`, `R_j(y) = y^k φ_j(y)`, satisfy the radial equations
-(`bianchiRadialOperator`) of the frequency `μ̄`, for `0 ≤ j ≤ k` and `y > 0`. Complex conjugation
-of `SL(2, ℂ)` exchanges `Ψ` and `Ψ'`. At `j = k` this is the equation
+Casimir operator `Ψ'` acts by `(k² - 4) / 8` on the lift of the Fourier mode `ψ(μx) φ(y)` of weight
+`k` (`bianchiFourierMode`), with `φ` of class `C²` on `(0, ∞)`, then the reflected radial functions
+`(-1)^j R_{k-j}`, `R_j(y) = y^k φ_j(y)`, satisfy the radial equations (`bianchiRadialOperator`) of
+the frequency `μ̄`, for `0 ≤ j ≤ k` and `y > 0`. Complex conjugation of `SL(2, ℂ)` exchanges `Ψ` and
+`Ψ'`. At `j = k` this is the equation
 `k(k + 2)/2 R₀ - (k + 1/2) y R₀' + y²/2 R₀'' - 8π²|μ|²y² R₀ - (k² - 4)/8 R₀ = 0`, which only
 involves `R₀`. -/
 lemma bianchiRadialOperator_eq_zero_of_casimirTwo (hφ : ContDiffOn ℝ 2 φ (Set.Ioi 0))

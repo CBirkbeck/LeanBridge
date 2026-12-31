@@ -27,20 +27,19 @@ constants has `deg h = g + 1` or `deg f ≥ 2g + 1`.
 * `HyperellipticEquation.natDegree_h_eq_or_le_natDegree_f_of_genus_eq` (LMFDB `g2c.g2curve`): an
   equation whose function field has genus `g` and exact constants has `deg h = g + 1` or
   `deg f ≥ 2g + 1`, in every characteristic.
-* `GenusTwoCurve.exists_algEquiv_functionField` (LMFDB `g2c.g2curve`): over a perfect field in
-  which `2` is invertible, every genus two function field with exact constants is the function
-  field of a `GenusTwoCurve`.
+* `GenusTwoCurve.exists_algEquiv_functionField` (LMFDB `g2c.g2curve`): over a perfect field in which
+  `2` is invertible, every genus two function field with exact constants is the function field of a
+  `GenusTwoCurve`.
 * `AlgebraicGeometry.Scheme.exists_hyperellipticEquation_algEquiv_functionField` (LMFDB
   `g2c.g2curve`): every smooth proper geometrically integral curve of genus two is defined by a
   Weierstrass equation, in every characteristic.
-* `AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField` (LMFDB `g2c.g2curve`):
-  over a perfect field in which `2` is invertible, the equation can be taken with nonzero
-  discriminant.
+* `AlgebraicGeometry.Scheme.exists_genusTwoCurve_algEquiv_functionField` (LMFDB `g2c.g2curve`): over
+  a perfect field in which `2` is invertible, the equation can be taken with nonzero discriminant.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Section 6.2.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Section
+  6.2.
 -/
 
 open Polynomial TauCeti AlgebraicGeometry Scheme
@@ -56,9 +55,9 @@ variable {g : ℕ} {K : Type u} {F : Type*} [Field K] [Field F] [Algebra K F]
 
 namespace HyperellipticEquation
 
-/-- **The coordinates of the function field of an equation are Weierstrass coordinates for it**:
-for an irreducible equation polynomial, `x` is transcendental with `[K(x, y) : K(x)] = 2`, and `y`
-is a root of `Y² + h(x)Y - f(x)` outside `K(x)`. -/
+/-- **The coordinates of the function field of an equation are Weierstrass coordinates for it**: for
+an irreducible equation polynomial, `x` is transcendental with `[K(x, y) : K(x)] = 2`, and `y` is a
+root of `Y² + h(x)Y - f(x)` outside `K(x)`. -/
 lemma isWeierstrassCoordinates :
     E.IsWeierstrassCoordinates (algebraMap (RatFunc K) E.FunctionField RatFunc.X) E.y :=
   ⟨E.transcendental_algebraMap_X, E.finrank_adjoin_algebraMap_X, fun hy ↦
@@ -76,9 +75,9 @@ lemma natDegree_h_eq_or_le_natDegree_f_of_genus_eq (hex : IsIntegrallyClosedIn K
 end HyperellipticEquation
 
 variable [PerfectField K] [Invertible (2 : K)] in
-/-- **Every genus two function field over a perfect field in which `2` is invertible is the
-function field of a genus two curve** `y² + h(x)y = f(x)` with nonzero discriminant (LMFDB
-`g2c.g2curve`), when its constant field is exact. -/
+/-- **Every genus two function field over a perfect field in which `2` is invertible is the function
+field of a genus two curve** `y² + h(x)y = f(x)` with nonzero discriminant (LMFDB `g2c.g2curve`),
+when its constant field is exact. -/
 lemma GenusTwoCurve.exists_algEquiv_functionField (hF : IsFunctionField K F)
     (hex : IsIntegrallyClosedIn K F) (hg : genus K F = 2) :
     ∃ C : GenusTwoCurve K, Nonempty (C.FunctionField ≃ₐ[K] F) := by
@@ -89,8 +88,8 @@ lemma GenusTwoCurve.exists_algEquiv_functionField (hF : IsFunctionField K F)
 namespace AlgebraicGeometry.Scheme
 
 /-- **Every smooth proper geometrically integral curve of genus two is defined by a Weierstrass
-equation** (LMFDB `g2c.g2curve`), in every characteristic: its function field is isomorphic over
-`K` to that of an equation `y² + h(x)y = f(x)` with `deg h = 3` or `deg f ∈ {5, 6}`. The genus is
+equation** (LMFDB `g2c.g2curve`), in every characteristic: its function field is isomorphic over `K`
+to that of an equation `y² + h(x)y = f(x)` with `deg h = 3` or `deg f ∈ {5, 6}`. The genus is
 `dim_K H¹(X, 𝒪_X)`. -/
 lemma exists_hyperellipticEquation_algEquiv_functionField
     (hg : Module.finrank K (Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 2) :

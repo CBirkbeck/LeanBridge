@@ -9,8 +9,8 @@ import LeanBridge.ForMathlib.RingTheory.Polynomial.GaussNorm
 Let `L / K` be a totally ramified extension of nonarchimedean local fields, `α` and `α'` two
 uniformisers of `L`, with minimal polynomials `φ` and `φ'` over `K` and ramification polynomials
 `ρ(x) = α ^ (-n) φ(α x + α)` and `ρ'(x) = α' ^ (-n) φ'(α' x + α')`, and `α' = u α` with `u` a unit
-of `𝒪_L`. This file proves that the equivalence class `𝒜` of the list of residual polynomials of
-the segments of the ramification polygon (LMFDB `lf.residual_polynomials`) does not depend on the
+of `𝒪_L`. This file proves that the equivalence class `𝒜` of the list of residual polynomials of the
+segments of the ramification polygon (LMFDB `lf.residual_polynomials`) does not depend on the
 uniformiser, which is the knowl's "Then `𝒜` is an invariant of the extension `K[x]/(φ)`" (Pauli and
 Sinclair, Theorem 4.8), and that the list itself changes as
 `A_i' (x) = u̲ ^ (-v_L(ρ_{k_i})) A_i(u̲ ^ h_i x)`, for the right end `(-k_i, v_L(ρ_{k_i}))` of the
@@ -45,12 +45,11 @@ for a separable `L / K`, which covers every extension of `p`-adic fields.
   uniformiser.
 * `IsNonarchimedeanLocalField.residualAct_residualPairs`: the constants `γ_{δ,i}` of the knowl are
   `δ ^ (-v_L(ρ_{k_i}))`.
-* `IsNonarchimedeanLocalField.exists_coeffVal_sub_lt`: the points of `ρ' - ρ` lie strictly above
-  the supporting lines of the points of `ρ`.
+* `IsNonarchimedeanLocalField.exists_coeffVal_sub_lt`: the points of `ρ' - ρ` lie strictly above the
+  supporting lines of the points of `ρ`.
 * `IsNonarchimedeanLocalField.coeffEnvelope_eq_of_irreducible` and
-  `IsNonarchimedeanLocalField.residualSegments_eq_of_irreducible` (LMFDB
-  `lf.residual_polynomials`): the Newton polygon and the segments of the ramification polygon do
-  not depend on the uniformiser.
+  `IsNonarchimedeanLocalField.residualSegments_eq_of_irreducible` (LMFDB `lf.residual_polynomials`):
+  the Newton polygon and the segments of the ramification polygon do not depend on the uniformiser.
 * `IsNonarchimedeanLocalField.residualPolynomial_eq_of_irreducible` (LMFDB
   `lf.residual_polynomials`): the change of the residual polynomial of a segment under a change of
   uniformiser.
@@ -63,8 +62,8 @@ for a separable `L / K`, which covers every extension of `p`-adic fields.
 
 ## References
 
-* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*,
-  Int. J. Number Theory 13 (2017); arXiv:1504.06671, Lemma 4.7 and Theorem 4.8.
+* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*, Int.
+  J. Number Theory 13 (2017); arXiv:1504.06671, Lemma 4.7 and Theorem 4.8.
 * M. Monge, *A family of Eisenstein polynomials generating totally ramified extensions,
   identification of extensions and construction of class fields*, Int. J. Number Theory 10 (2014),
   doi:10.1142/S1793042114500511; arXiv:1109.4617v2, p. 6 and Theorem 2 (p. 15).
@@ -288,10 +287,10 @@ lemma residualSlope_eq_of_coeffEnvelope_eq (h : coeffEnvelope ρ' = coeffEnvelop
   rw [residualSlope, residualSlope, coeffVal_fst_eq_of_coeffEnvelope_eq h hkl,
     coeffVal_add_eq_of_coeffEnvelope_eq h hkl]
 
-/-- **The change of a residual polynomial under the comparison property**: let `ρ'` have the
-Newton polygon of `ρ`, every point of `ρ' - ρ` lying strictly above the supporting lines of `ρ`,
-and let `ϖ` be a uniformiser of `L` and `u` a unit of `𝒪_L`. Then the residual polynomial at `u ϖ`
-of the segment `(k, l)` of slope `h / m` of the ramification polygon of `ρ'` is
+/-- **The change of a residual polynomial under the comparison property**: let `ρ'` have the Newton
+polygon of `ρ`, every point of `ρ' - ρ` lying strictly above the supporting lines of `ρ`, and let
+`ϖ` be a uniformiser of `L` and `u` a unit of `𝒪_L`. Then the residual polynomial at `u ϖ` of the
+segment `(k, l)` of slope `h / m` of the ramification polygon of `ρ'` is
 `u̲ ^ (-v_L(ρ_k)) A(u̲ ^ h x)`, for the residual polynomial `A` at `ϖ` of the segment of `ρ`. -/
 lemma residualPolynomial_mul_eq (hϖ : Irreducible ϖ) (u : 𝒪[L]ˣ)
     (hkey : ∀ (t : ℝ) (i : ℕ), (ρ' - ρ).coeff i ≠ 0 →
@@ -440,9 +439,9 @@ lemma add_eq_natDegree_of_mem_getLast? (hρ : ρ ≠ 0) (hkl : kl ∈ (residualS
 
 /-- **The constants `γ_{δ,i}` of the equivalence of residual polynomials**: for a monic `ρ` and a
 uniformiser `ϖ`, the knowl's `γ_{δ,i}`, defined by `γ_{δ,ℓ} = δ ^ (-h_ℓ deg A_ℓ)` and
-`γ_{δ,i} = γ_{δ,i+1} δ ^ (-h_i deg A_i)`, is `δ ^ (-v_L(ρ_k))` for the right end `(-k, v_L(ρ_k))`
-of the segment `S_i`, since `h_i deg A_i = v_L(ρ_k) - v_L(ρ_{k + l})`, the segments are consecutive
-and the last one ends at the point `(-n, 0)` of the leading coefficient. So the action of `δ` on the
+`γ_{δ,i} = γ_{δ,i+1} δ ^ (-h_i deg A_i)`, is `δ ^ (-v_L(ρ_k))` for the right end `(-k, v_L(ρ_k))` of
+the segment `S_i`, since `h_i deg A_i = v_L(ρ_k) - v_L(ρ_{k + l})`, the segments are consecutive and
+the last one ends at the point `(-n, 0)` of the leading coefficient. So the action of `δ` on the
 list of residual polynomials is `A_i ↦ δ ^ (-v_L(ρ_k)) A_i(δ ^ h_i x)`. -/
 lemma residualAct_residualPairs (hρ : ρ.Monic) (hϖ : Irreducible ϖ) {δ : 𝓀[L]} (hδ : δ ≠ 0) :
     residualAct δ (residualPairs ρ ϖ) = (residualSegments ρ).map fun kl ↦
@@ -772,10 +771,10 @@ lemma exists_coeffVal_sub_lt_of_isSeparable (hKL : IsTotallyRamified K L) (hα :
           ramificationPolynomial (minpoly K (α : L)) (α : L)) i : ℝ) - t * i :=
   exists_coeffVal_sub_lt (NormalClosure K L) hKL hα hα' t hi
 
-/-- **The Newton polygon of the ramification polynomial does not depend on the uniformiser**: for
-a totally ramified separable extension `L / K` of nonarchimedean local fields and two uniformisers
-`α`, `α'` of `L`, the ramification polynomials `ρ`, `ρ'` of their minimal polynomials over `K`
-have the same Newton polygon, the lower convex envelope of the heights of their coefficients. -/
+/-- **The Newton polygon of the ramification polynomial does not depend on the uniformiser**: for a
+totally ramified separable extension `L / K` of nonarchimedean local fields and two uniformisers
+`α`, `α'` of `L`, the ramification polynomials `ρ`, `ρ'` of their minimal polynomials over `K` have
+the same Newton polygon, the lower convex envelope of the heights of their coefficients. -/
 lemma coeffEnvelope_eq_of_irreducible (hKL : IsTotallyRamified K L) (hα : Irreducible α)
     (hα' : Irreducible α') :
     coeffEnvelope (ramificationPolynomial (minpoly K (α' : L)) (α' : L)) =
@@ -795,9 +794,9 @@ lemma residualSegments_eq_of_irreducible (hKL : IsTotallyRamified K L) (hα : Ir
 
 /-- **The change of a residual polynomial under a change of uniformiser** (LMFDB
 `lf.residual_polynomials`, Pauli and Sinclair's Lemma 4.7): for a totally ramified separable
-extension `L / K` of nonarchimedean local fields and two uniformisers `α` and `α' = u α` of `L`,
-`u` a unit, the residual polynomial at `α'` of the segment `(k, l)` of slope `h / m` of the
-ramification polygon is `u̲ ^ (-v_L(ρ_k)) A(u̲ ^ h x)`, for its residual polynomial `A` at `α`. -/
+extension `L / K` of nonarchimedean local fields and two uniformisers `α` and `α' = u α` of `L`, `u`
+a unit, the residual polynomial at `α'` of the segment `(k, l)` of slope `h / m` of the ramification
+polygon is `u̲ ^ (-v_L(ρ_k)) A(u̲ ^ h x)`, for its residual polynomial `A` at `α`. -/
 lemma residualPolynomial_eq_of_irreducible (hKL : IsTotallyRamified K L) (hα : Irreducible α)
     (hα' : Irreducible α') (u : 𝒪[L]ˣ) (hu : α' = u * α) {kl : ℕ × ℕ}
     (hkl : kl ∈ residualSegments (ramificationPolynomial (minpoly K (α : L)) (α : L))) :
@@ -831,10 +830,9 @@ lemma residualAct_residualPairs_eq (hKL : IsTotallyRamified K L) (hα : Irreduci
 
 /-- **The list of residual polynomials at a uniformiser lies in the class at any other** (LMFDB
 `lf.residual_polynomials`): for a totally ramified separable extension `L / K` of nonarchimedean
-local fields and two uniformisers `α`, `α'` of `L`, the list of residual polynomials of the
-segments of the ramification polygon at `α'` is
-`(γ_{δ,1} A_1(δ ^ h_1 x), …, γ_{δ,ℓ} A_ℓ(δ ^ h_ℓ x))` for the residual polynomials `A_i` at `α`
-and the residue `δ ∈ K̲ ^ ×` of `α' / α`. -/
+local fields and two uniformisers `α`, `α'` of `L`, the list of residual polynomials of the segments
+of the ramification polygon at `α'` is `(γ_{δ,1} A_1(δ ^ h_1 x), …, γ_{δ,ℓ} A_ℓ(δ ^ h_ℓ x))` for the
+residual polynomials `A_i` at `α` and the residue `δ ∈ K̲ ^ ×` of `α' / α`. -/
 lemma residualPolynomials_mem_residualPolynomialClass (hKL : IsTotallyRamified K L)
     (hα : Irreducible α) (hα' : Irreducible α') :
     residualPolynomials (ramificationPolynomial (minpoly K (α' : L)) (α' : L)) α' ∈

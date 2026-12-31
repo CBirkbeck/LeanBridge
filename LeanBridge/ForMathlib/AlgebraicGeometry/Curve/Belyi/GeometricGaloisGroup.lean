@@ -5,15 +5,15 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Invariants
 # The geometric Galois group of a Belyi map
 
 The monodromy group of a Belyi map `φ : X → ℙ¹` over a number field `K` is the geometric Galois
-group of the extension of function fields `K(X) ⊇ K(φ)` (LMFDB `belyi.group`): the Galois group of
-a normal closure `L` of `K̄(X)` over `K̄(t)`, for an algebraic closure `K̄` of `K`, acting on the
+group of the extension of function fields `K(X) ⊇ K(φ)` (LMFDB `belyi.group`): the Galois group of a
+normal closure `L` of `K̄(X)` over `K̄(t)`, for an algebraic closure `K̄` of `K`, acting on the
 embeddings of `K̄(X)` into `L`. Over `ℂ` this is
 `TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_mk_iff`. This file proves it over an
-algebraically closed field `k` embedded in `ℂ` by `j`, for the monodromy group of the base change
-to `ℂ`: the base change of a Galois closure of `X` over `k(t)` is a Galois extension of `ℂ(t)`
-containing the base change of `X`, as its automorphisms over `ℂ(t)` are those of the Galois
-closure over `k(t)` (Tau Ceti `TauCeti.constantExtensionAutMulEquiv`), and the embeddings and the
-Galois action on them are the base changes of those over `k(t)` (Tau Ceti
+algebraically closed field `k` embedded in `ℂ` by `j`, for the monodromy group of the base change to
+`ℂ`: the base change of a Galois closure of `X` over `k(t)` is a Galois extension of `ℂ(t)`
+containing the base change of `X`, as its automorphisms over `ℂ(t)` are those of the Galois closure
+over `k(t)` (Tau Ceti `TauCeti.constantExtensionAutMulEquiv`), and the embeddings and the Galois
+action on them are the base changes of those over `k(t)` (Tau Ceti
 `TauCeti.constantExtensionAlgHomEquiv`). For a Belyi map over a field `K` with embeddings
 `i : K → k` and `j : k → ℂ`, this is the geometric Galois group of the base change to `k`; when `k`
 is an algebraic closure of `K`, every embedding `ι : K → ℂ` is of the form `j ∘ i`, so the monodromy
@@ -28,13 +28,13 @@ isomorphic to its image.
 * `TauCeti.AlgebraicBelyiPair.exists_equiv_range_permutationRepresentation_eq_baseChange`: the
   embeddings of `X` into a normal closure over `k(t)` can be numbered so that the image of the
   Galois group is the monodromy group of a given permutation triple of the base change to `ℂ`.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_baseChange_mk_iff`: the monodromy groups
-  of the base change to `ℂ` of a Belyi map over an algebraically closed field are the images of its
+* `TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_baseChange_mk_iff`: the monodromy groups of
+  the base change to `ℂ` of a Belyi map over an algebraically closed field are the images of its
   geometric Galois group (LMFDB `belyi.group`).
 * `TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_baseChange_comp_mk_iff`: the same for a
   Belyi map over a number field, through its base change to an algebraically closed field.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_baseChange_mk_iff_of_isAlgebraic`: the
-  same along any embedding into `ℂ`, through the base change to an algebraic closure.
+* `TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyGroup_baseChange_mk_iff_of_isAlgebraic`: the same
+  along any embedding into `ℂ`, through the base change to an algebraic closure.
 
 ## References
 

@@ -13,8 +13,8 @@ By `TauCeti.GaloisAction.exists_cuspForm_Gamma1_qExpansion_eq_map`, `σ(f)` is a
 `T_p` with eigenvalue `σ(a_p)`. The conjugation by `σ⁻¹` preserves the old subspace, as it commutes
 with the level-raising operators, and `f` is not old. So `σ(f)` is not old, and its new component is
 a nonzero eigenform of the `T_p` with the same eigenvalues. The newforms being a basis of the new
-subspace, there is a newform `g` with `a_p(g) = σ(a_p)` and nebentypus `σ ∘ χ`, and so `g = σ(f)`
-by the Hecke recurrence.
+subspace, there is a newform `g` with `a_p(g) = σ(a_p)` and nebentypus `σ ∘ χ`, and so `g = σ(f)` by
+the Hecke recurrence.
 
 ## Main results
 

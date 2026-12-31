@@ -10,8 +10,8 @@ import Mathlib.Data.Rat.Lemmas
 The defining parameters `(A, B)` of a hypergeometric family `H(A, B)` give two lists `α` and `β` of
 rational numbers in `(0, 1]`: each entry `a` of `A` (or of `B`) is replaced by the fractions in
 `(0, 1]` with denominator `a`, and the result is sorted. The zigzag procedure orders the entries of
-`α` (red) and `β` (blue) together and draws them from left to right, moving up after a red point
-and down after a blue one; the numbers of red points on the horizontal lines form the Hodge vector
+`α` (red) and `β` (blue) together and draws them from left to right, moving up after a red point and
+down after a blue one; the numbers of red points on the horizontal lines form the Hodge vector
 `(h^{0,w}, …, h^{w,0})` of the family, and its number of commas is the weight `w`.
 
 Everything here is the combinatorial recipe by which the LMFDB computes these invariants from
@@ -31,11 +31,11 @@ not available.
 
 ## Main results
 
-* `Hypergeometric.mem_fractionsWithDen`, `Hypergeometric.card_fractionsWithDen`: the fractions
-  with denominator `n` are the elements of `ℚ ∩ (0, 1]` with denominator `n`, and there are `φ(n)`
-  of them.
-* `Hypergeometric.CuspIndex.length_fractions`: the list `α` of a cusp-index of degree `d` has
-  length `d`.
+* `Hypergeometric.mem_fractionsWithDen`, `Hypergeometric.card_fractionsWithDen`: the fractions with
+  denominator `n` are the elements of `ℚ ∩ (0, 1]` with denominator `n`, and there are `φ(n)` of
+  them.
+* `Hypergeometric.CuspIndex.length_fractions`: the list `α` of a cusp-index of degree `d` has length
+  `d`.
 * `Hypergeometric.Parameters.sum_hodgeVector`: the Hodge numbers add up to the degree.
 -/
 
@@ -82,9 +82,9 @@ lemma card_fractionsWithDen : #(fractionsWithDen n) = n.totient := by
 variable {d : ℕ} (c : CuspIndex d) (P : Parameters d)
 
 /-- The list `α` of a cusp-index `A` (LMFDB `hgm.defining_parameters`): every entry `a` of `A` is
-replaced by the elements of `ℚ ∩ (0, 1]` with denominator `a`, and the result is sorted in
-ascending order. For the defining parameters `(A, B)` of a hypergeometric family these are the
-lists `α` and `β`. -/
+replaced by the elements of `ℚ ∩ (0, 1]` with denominator `a`, and the result is sorted in ascending
+order. For the defining parameters `(A, B)` of a hypergeometric family these are the lists `α` and
+`β`. -/
 def CuspIndex.fractions : List ℚ :=
   ((c.toList : Multiset ℕ).bind fun a ↦ (fractionsWithDen a).val).sort (· ≤ ·)
 
@@ -95,20 +95,20 @@ lemma CuspIndex.length_fractions : c.fractions.length = d := by
 
 /-- The heights of the red points in the **zigzag plot** of a hypergeometric family `H(A, B)` (LMFDB
 `hgm.zigzagplot`). The entries of `α` (red) and `β` (blue) are ordered increasingly, which is
-unambiguous as `A` and `B` have no common entries, so that no entry of `α` is one of `β`; the
-lowest is drawn at height `0`, and one moves up after each red point and down after each blue
-one. The `j`-th entry `α_j` of `α`, counting from `0`, is preceded by `j` entries of `α` and by the
-entries of `β` below it, so it is drawn at height `j - #{b ∈ β | b < α_j}`. -/
+unambiguous as `A` and `B` have no common entries, so that no entry of `α` is one of `β`; the lowest
+is drawn at height `0`, and one moves up after each red point and down after each blue one. The
+`j`-th entry `α_j` of `α`, counting from `0`, is preceded by `j` entries of `α` and by the entries
+of `β` below it, so it is drawn at height `j - #{b ∈ β | b < α_j}`. -/
 def Parameters.zigzagHeights : List ℤ :=
   P.A.fractions.zipIdx.map fun x ↦ (x.2 : ℤ) - ((P.B.fractions.filter (· < x.1)).length : ℤ)
 
 /-- The **Hodge vector** `(h^{0,w}, …, h^{w,0})` of a hypergeometric family `H(A, B)` (LMFDB
 `hgm.hodge_vector`), read from the zigzag plot (LMFDB `hgm.zigzagplot`): the numbers of red points
 on its horizontal lines, from bottom to top. Only the lines carrying red points are counted; they
-form an interval, as the plot climbs one step at a time (cyclically, from the last point back to
-the first), so no line in between is skipped, though this is not proved here. This is the LMFDB's
-combinatorial recipe from `α` and `β`; the Hodge numbers of the motive itself are not available,
-as hypergeometric motives are not formalised. -/
+form an interval, as the plot climbs one step at a time (cyclically, from the last point back to the
+first), so no line in between is skipped, though this is not proved here. This is the LMFDB's
+combinatorial recipe from `α` and `β`; the Hodge numbers of the motive itself are not available, as
+hypergeometric motives are not formalised. -/
 def Parameters.hodgeVector : List ℕ :=
   (P.zigzagHeights.toFinset.sort (· ≤ ·)).map P.zigzagHeights.count
 

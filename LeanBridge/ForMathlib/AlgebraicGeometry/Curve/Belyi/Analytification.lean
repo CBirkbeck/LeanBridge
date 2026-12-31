@@ -6,15 +6,15 @@ import TauCeti.AlgebraicTopology.ThricePuncturedSphere.FilledCover.AnalyticBelyi
 # Algebraic Belyi pairs over `ℂ` and their permutation triples
 
 Every algebraic Belyi pair `X` over `ℂ` comes from an analytic one: the Riemann surface of its
-function field (`TauCeti.IsFunctionField.riemannSurface`), with the function `t` as Belyi map, is
-an analytic Belyi pair whose field of meromorphic functions is `X` over `ℂ(t)`. Tau Ceti's
+function field (`TauCeti.IsFunctionField.riemannSurface`), with the function `t` as Belyi map, is an
+analytic Belyi pair whose field of meromorphic functions is `X` over `ℂ(t)`. Tau Ceti's
 algebraization of analytic Belyi pairs is injective on isomorphism classes, so it is a bijection
 onto the isomorphism classes of algebraic Belyi pairs over `ℂ`. Composed with Tau Ceti's Riemann
 existence theorem for the covers of `ℂ ∖ {0, 1}`, this identifies the isomorphism classes of
 algebraic Belyi pairs of degree `n` over `ℂ` with the isomorphism classes of connected permutation
 triples of degree `n` (LMFDB `belyi.permutation_triple`). A permutation triple is thus a model of a
-Belyi map, linked to it by a proved bijection, and the invariants which the LMFDB reads off a
-triple are invariants of the map.
+Belyi map, linked to it by a proved bijection, and the invariants which the LMFDB reads off a triple
+are invariants of the map.
 
 ## Main definitions
 
@@ -22,8 +22,8 @@ triple are invariants of the map.
   pair over `ℂ`.
 * `TauCeti.AlgebraicBelyiPair.toAnalyticBelyiPairAlgEquiv`: its field of meromorphic functions is
   the algebraic Belyi pair.
-* `TauCeti.AnalyticBelyiPair.isoClassEquivAlgebraicIsoClass`: isomorphism classes of analytic and
-  of algebraic Belyi pairs of degree `n` correspond.
+* `TauCeti.AnalyticBelyiPair.isoClassEquivAlgebraicIsoClass`: isomorphism classes of analytic and of
+  algebraic Belyi pairs of degree `n` correspond.
 * `TauCeti.AlgebraicBelyiPair.IsoClass.connectedIsoClassEquiv`: isomorphism classes of algebraic
   Belyi pairs of degree `n` over `ℂ` correspond to isomorphism classes of connected permutation
   triples of degree `n`.
@@ -43,13 +43,13 @@ triple are invariants of the map.
 * `TauCeti.AlgebraicBelyiPair.IsoClass.isMonodromyTriple_connectedIsoClassEquiv_symm_mk` and
   `TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.eq`: every connected triple is the
   permutation triple of exactly one class.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.exists_analytic`: a permutation triple of
-  a class is the monodromy triple of an analytic Belyi pair whose function field is in the class.
+* `TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.exists_analytic`: a permutation triple of a
+  class is the monodromy triple of an analytic Belyi pair whose function field is in the class.
 
 ## References
 
-* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
-  d'Enfants*, LMS Student Texts 79, Cambridge University Press, 2012, §1.3 and §4.
+* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+  LMS Student Texts 79, Cambridge University Press, 2012, §1.3 and §4.
 -/
 
 open TauCeti AlgebraicBelyiPair RiemannSurface ThricePuncturedSphere
@@ -129,8 +129,8 @@ noncomputable def connectedIsoClassEquiv : {c : IsoClass ℂ // c.degree = n} �
   (AnalyticBelyiPair.isoClassEquivAlgebraicIsoClass n).symm.trans
     (AnalyticBelyiPair.isoClassEquivConnectedIsoClass n)
 
-/-- The class of permutation triples of the function field of an analytic Belyi pair is the class
-of its monodromy triple. -/
+/-- The class of permutation triples of the function field of an analytic Belyi pair is the class of
+its monodromy triple. -/
 lemma connectedIsoClassEquiv_mk_toAlgebraicBelyiPair (h : (mk P.toAlgebraicBelyiPair).degree = n) :
     connectedIsoClassEquiv n ⟨mk P.toAlgebraicBelyiPair, h⟩ =
       .mk ⟨P.isCoveringMap_restrict.monodromyTriple ν,

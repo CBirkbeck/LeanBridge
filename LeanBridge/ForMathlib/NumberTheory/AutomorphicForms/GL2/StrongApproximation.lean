@@ -344,8 +344,8 @@ lemma map_mapGL_apply_mem : GeneralLinearGroup.map (algebraMap ℚ 𝔸ᶠ[ℚ])
   rw [map_mapGL_apply]
   exact (algebraMap_mem_integralAdeles_iff _).mpr ⟨(g i j : 𝓞 ℚ), map_intCast _ _⟩
 
-/-- **`Γ₁(N)` lies in `K₁(N)`**: the image in `GL₂(𝔸_ℚ^f)` of a matrix of `Γ₁(N)` lies in
-`K₁(N)`. -/
+/-- **`Γ₁(N)` lies in `K₁(N)`**: the image in `GL₂(𝔸_ℚ^f)` of a matrix of `Γ₁(N)` lies in `K₁(N)`.
+-/
 lemma map_mem_levelOne_of_mem_gamma1 (hg : g ∈ CongruenceSubgroup.Gamma1 N) :
     GeneralLinearGroup.map (algebraMap ℚ 𝔸ᶠ[ℚ]) (SpecialLinearGroup.mapGL ℚ g) ∈
       levelOne (Ideal.span {(N : 𝓞 ℚ)}) := by

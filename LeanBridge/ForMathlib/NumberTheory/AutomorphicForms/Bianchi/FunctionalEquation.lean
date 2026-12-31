@@ -759,11 +759,10 @@ variable (N : BianchiNewformOfWeight σ k (Ideal.span {n})) {ε : ℂ}
 
 /-- The **completed L-function** `Λ(F, s) = |n|^s ∫₀^∞ ψ(y) y^{2s - k/2 - 1} dy / y` of a Bianchi
 newform `F` of level `(n)`, for the central function `ψ` of `F`. It is entire
-(`differentiable_completedL`), it satisfies the functional equation
-(`completedL_add_one_sub`), and for `Re s` large, it is
-`|n|^s (4π / √|Δ|)^{-2s} 2^{2s-2} Γ(s)² ∑_{α ≠ 0} c(α) |α|^{-2s}`, where `|α|² = N(α)`
-(`completedL_eq_tsum`), that is `w` times the sum `∑_𝔞 c(𝔞) N(𝔞)^{-s}` over the nonzero ideals `𝔞`,
-for `w` the number of units of `𝒪_K`. -/
+(`differentiable_completedL`), it satisfies the functional equation (`completedL_add_one_sub`), and
+for `Re s` large, it is `|n|^s (4π / √|Δ|)^{-2s} 2^{2s-2} Γ(s)² ∑_{α ≠ 0} c(α) |α|^{-2s}`, where
+`|α|² = N(α)` (`completedL_eq_tsum`), that is `w` times the sum `∑_𝔞 c(𝔞) N(𝔞)^{-s}` over the
+nonzero ideals `𝔞`, for `w` the number of units of `𝒪_K`. -/
 noncomputable def completedL (s : ℂ) : ℂ :=
   ((‖σ (n : K)‖ : ℝ) : ℂ) ^ s * mellin (bianchiCentralFunction k N.toFun) (2 * s - (k / 2 : ℕ) - 1)
 

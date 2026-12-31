@@ -66,9 +66,9 @@ noncomputable def jacobiPlusForm : ℂ :=
   expSum (jacobiDiscrCoeff φ) τ
 
 variable (φ) in
-/-- The component `h₀(τ) = ∑_{n ≥ 0} c(4n) e^{2πinτ}` of the theta decomposition
-`φ = h₀ ϑ₀ + h₁ ϑ₁` of a Jacobi form `φ` of index `1` with the coefficients `c(N)` by discriminant
-(Eichler and Zagier, §5). -/
+/-- The component `h₀(τ) = ∑_{n ≥ 0} c(4n) e^{2πinτ}` of the theta decomposition `φ = h₀ ϑ₀ + h₁ ϑ₁`
+of a Jacobi form `φ` of index `1` with the coefficients `c(N)` by discriminant (Eichler and Zagier,
+§5). -/
 noncomputable def jacobiEvenComponent : ℂ :=
   expSum (fun n ↦ jacobiDiscrCoeff φ (4 * n)) τ
 
@@ -254,8 +254,8 @@ lemma jacobiPlusForm_mul_thetaSeries (hφ : φ ∈ jacobiCuspFormSpace k 1) (hτ
 
 /-! ### The inversion -/
 
-/-- **The law of a Jacobi form under `S = (0, -1; 1, 0)`**:
-`φ(-1/τ, z/τ) = τ^k e(Nz²/τ) φ(τ, z)` for `φ` of weight `k` and index `N`. -/
+/-- **The law of a Jacobi form under `S = (0, -1; 1, 0)`**: `φ(-1/τ, z/τ) = τ^k e(Nz²/τ) φ(τ, z)`
+for `φ` of weight `k` and index `N`. -/
 lemma apply_S_smul_of_mem_jacobiFormSpace {N : ℕ} (hφ : φ ∈ jacobiFormSpace k N) :
     φ (S • τ, z / τ) = (τ : ℂ) ^ k * cexp (2 * π * I * N * z ^ 2 / τ) * φ (τ, z) := by
   simpa [jacobiFactor] using hφ.2.1 S (τ, z)

@@ -21,26 +21,25 @@ by `F ↦ ∑ᵢ F ∣_k gᵢ`, `gᵢ` representing `αᵢ`, which does not depe
 invariant; linearly, the Hecke ring acts. For the level `Γ₀(𝔑)` (`Ideal.gamma0GL`, LMFDB
 `mf.bianchi.level`) of an imaginary quadratic field, the Hecke pair is `(Γ₀(𝔑), GL₂(K))`: viewed in
 `GL₂(K)`, `Γ₀(𝔑)` is the group `HilbertModularGroup.gammaZero 1 (glPlus 1) 𝔑` of the matrices
-stabilising the lattices `𝒪_K ⊕ 𝒪_K` and `𝒪_K ⊕ 𝔑` (`mem_bianchiGammaZero_iff`), every
-element of `GL₂(K)` commensurates it (`HilbertModularGroup.mem_commensurator_gammaZero`), and the
-total positivity of `HilbertModularGroup.glTotallyPositive` is vacuous for a totally complex `K`.
-For `π ∈ Kˣ`, the double coset `Γ₀(𝔑) diag(1, π) Γ₀(𝔑)` (`HilbertModularGroup.heckeT`) gives the
-Hecke operator `T_𝔭` of the prime `𝔭 = (π)`; it is `U_𝔭` when `𝔭 ∣ 𝔑`.
+stabilising the lattices `𝒪_K ⊕ 𝒪_K` and `𝒪_K ⊕ 𝔑` (`mem_bianchiGammaZero_iff`), every element of
+`GL₂(K)` commensurates it (`HilbertModularGroup.mem_commensurator_gammaZero`), and the total
+positivity of `HilbertModularGroup.glTotallyPositive` is vacuous for a totally complex `K`. For
+`π ∈ Kˣ`, the double coset `Γ₀(𝔑) diag(1, π) Γ₀(𝔑)` (`HilbertModularGroup.heckeT`) gives the Hecke
+operator `T_𝔭` of the prime `𝔭 = (π)`; it is `U_𝔭` when `𝔭 ∣ 𝔑`.
 
-The matrices act through `PSL(2, ℂ)`, without a determinant factor. In weight `2`, the weight of
-the LMFDB's Bianchi newforms, this is the usual normalisation, in which `T_𝔭` acts on harmonic
-`1`-forms as on the cohomology of `Γ₀(𝔑)` and has algebraic integer eigenvalues. In the knowl's
-weight `k > 2` (values in `ℂ^{k+1}`), the arithmetic normalisation, with algebraic integer
-eigenvalues, differs from this one by a power of `N𝔭`; the algebra the operators generate is the
-same.
+The matrices act through `PSL(2, ℂ)`, without a determinant factor. In weight `2`, the weight of the
+LMFDB's Bianchi newforms, this is the usual normalisation, in which `T_𝔭` acts on harmonic `1`-forms
+as on the cohomology of `Γ₀(𝔑)` and has algebraic integer eigenvalues. In the knowl's weight `k > 2`
+(values in `ℂ^{k+1}`), the arithmetic normalisation, with algebraic integer eigenvalues, differs
+from this one by a power of `N𝔭`; the algebra the operators generate is the same.
 
 ## Main definitions
 
 * `HyperbolicThreeSpace.IsSLRepresentative`: `g ∈ SL(2, ℂ)` represents `α ∈ GL₂(K)`.
 * `HyperbolicThreeSpace.slRepresentative`: a chosen representative.
 * `HyperbolicThreeSpace.bianchiSlashInvariants`: the functions invariant under `Γ ≤ GL₂(K)`.
-* `HyperbolicThreeSpace.bianchiHeckeOperator` (LMFDB `mf.bianchi.hecke_algebra`): the Hecke
-  operator `F ↦ ∑ᵢ F ∣_k gᵢ` of a double coset.
+* `HyperbolicThreeSpace.bianchiHeckeOperator` (LMFDB `mf.bianchi.hecke_algebra`): the Hecke operator
+  `F ↦ ∑ᵢ F ∣_k gᵢ` of a double coset.
 * `HyperbolicThreeSpace.bianchiHeckeRingAction` (LMFDB `mf.bianchi.hecke_algebra`): the linear
   extension of the Hecke operators to the Hecke ring.
 * `HyperbolicThreeSpace.bianchiGammaZero`: the level `Γ₀(𝔑)` as a subgroup of `GL₂(K)`.
@@ -51,12 +50,12 @@ same.
 
 * `HyperbolicThreeSpace.bianchiSlash_eq_of_mul_inv_mem`: for an invariant `F`, `F ∣_k g` only
   depends on the right coset of the matrix that `g` represents.
-* `HyperbolicThreeSpace.bianchiHeckeOperator_eq_sum`: the Hecke operator is the sum over any
-  family of representatives of the right cosets.
+* `HyperbolicThreeSpace.bianchiHeckeOperator_eq_sum`: the Hecke operator is the sum over any family
+  of representatives of the right cosets.
 * `HyperbolicThreeSpace.mem_bianchiGammaZero_iff`: for totally complex `K`, the group
   `bianchiGammaZero 𝔑` is the image of the level `Γ₀(𝔑)` of `GL₂(𝒪_K)`.
-* `HyperbolicThreeSpace.isBianchiSlashInvariant_iff_mem`: invariance under the level `Γ₀(𝔑)` in
-  the sense of LMFDB `mf.bianchi` is invariance under `bianchiGammaZero 𝔑`.
+* `HyperbolicThreeSpace.isBianchiSlashInvariant_iff_mem`: invariance under the level `Γ₀(𝔑)` in the
+  sense of LMFDB `mf.bianchi` is invariance under `bianchiGammaZero 𝔑`.
 * `HyperbolicThreeSpace.bianchiHeckeT_mul_unit`: `T_π` only depends on the ideal `(π)`.
 -/
 
@@ -73,8 +72,8 @@ variable {K : Type*} [Field K] (σ : K →+* ℂ) (k : ℕ) {α β : GL (Fin 2) 
 
 variable (α g) in
 /-- `g ∈ SL(2, ℂ)` **represents** `α ∈ GL₂(K)`, for `K` embedded in `ℂ` by `σ`: `g = s⁻¹ σ(α)` for
-some `s ∈ ℂ`, necessarily a square root of `det σ(α)`. The two representatives `±g` are the lifts
-to `SL(2, ℂ)` of the image of `σ(α)` in `PGL₂(ℂ) ≅ PSL₂(ℂ)`, through which `α` acts on `ℋ₃`. -/
+some `s ∈ ℂ`, necessarily a square root of `det σ(α)`. The two representatives `±g` are the lifts to
+`SL(2, ℂ)` of the image of `σ(α)` in `PGL₂(ℂ) ≅ PSL₂(ℂ)`, through which `α` acts on `ℋ₃`. -/
 def IsSLRepresentative : Prop :=
   ∃ s : ℂ, (g : Matrix (Fin 2) (Fin 2) ℂ) = s⁻¹ • (α : Matrix (Fin 2) (Fin 2) K).map σ
 
@@ -132,8 +131,8 @@ lemma bianchiSlash_sum {ι : Type*} (s : Finset ι) (G : ι → HyperbolicThreeS
 variable (σ) (Γ : Subgroup (GL (Fin 2) K))
 
 /-- The space of functions `F : ℋ₃ → ℂ^{k+1}` **invariant** under a subgroup `Γ` of `GL₂(K)` in
-weight `k`, for `K` embedded in `ℂ` by `σ`: `F ∣_k g = F` for every `SL(2, ℂ)`-representative `g`
-of every `γ ∈ Γ`, both signs included, as in LMFDB `mf.bianchi`. -/
+weight `k`, for `K` embedded in `ℂ` by `σ`: `F ∣_k g = F` for every `SL(2, ℂ)`-representative `g` of
+every `γ ∈ Γ`, both signs included, as in LMFDB `mf.bianchi`. -/
 def bianchiSlashInvariants : Submodule ℂ (HyperbolicThreeSpace → Fin (k + 1) → ℂ) where
   carrier := {F | ∀ γ ∈ Γ, ∀ g, IsSLRepresentative σ γ g → bianchiSlash k g F = F}
   add_mem' hF hG γ hγ g hg := by
@@ -157,18 +156,17 @@ variable (σ k Γ) (Δ : Submonoid (GL (Fin 2) K)) [IsHeckeTriple Δ Γ Γ] (D :
 
 attribute [local instance] Fintype.ofFinite
 
-/-- The **Hecke operator** (LMFDB `mf.bianchi.hecke_algebra`) of a double coset
-`D = ΓαΓ = ⊔ᵢ Γαᵢ`, `α ∈ Δ`, of a Hecke pair `(Γ, Δ)` in `GL₂(K)`, such as
-`(Γ₀(𝔑), GL₂(K))`, on the functions invariant under `Γ` in weight `k`: `F ↦ ∑ᵢ F ∣_k gᵢ`, with
-`gᵢ ∈ SL(2, ℂ)` representing `αᵢ`. It is defined with chosen representatives but does not depend on
-them (`bianchiHeckeOperator_eq_sum`), and its value is again invariant, since right
-multiplication by `γ ∈ Γ` permutes the right cosets `Γαᵢ`.
+/-- The **Hecke operator** (LMFDB `mf.bianchi.hecke_algebra`) of a double coset `D = ΓαΓ = ⊔ᵢ Γαᵢ`,
+`α ∈ Δ`, of a Hecke pair `(Γ, Δ)` in `GL₂(K)`, such as `(Γ₀(𝔑), GL₂(K))`, on the functions invariant
+under `Γ` in weight `k`: `F ↦ ∑ᵢ F ∣_k gᵢ`, with `gᵢ ∈ SL(2, ℂ)` representing `αᵢ`. It is defined
+with chosen representatives but does not depend on them (`bianchiHeckeOperator_eq_sum`), and its
+value is again invariant, since right multiplication by `γ ∈ Γ` permutes the right cosets `Γαᵢ`.
 
 The matrices act through `PSL(2, ℂ)`, without a determinant factor: this is the normalisation of
-LMFDB `mf.bianchi.weight2` in weight `2`, the weight of the LMFDB's Bianchi newforms, in which
-`T_𝔭` acts on the harmonic `1`-forms, as on the cohomology of `Γ₀(𝔑)`. In the knowl's weight
-`k > 2`, the arithmetic normalisation of a double coset `ΓαΓ` differs from this one by a power of
-`|N(det α)|`. -/
+LMFDB `mf.bianchi.weight2` in weight `2`, the weight of the LMFDB's Bianchi newforms, in which `T_𝔭`
+acts on the harmonic `1`-forms, as on the cohomology of `Γ₀(𝔑)`. In the knowl's weight `k > 2`, the
+arithmetic normalisation of a double coset `ΓαΓ` differs from this one by a power of `|N(det α)|`.
+-/
 noncomputable def bianchiHeckeOperator : Module.End ℂ (bianchiSlashInvariants σ k Γ) where
   toFun F := ⟨∑ v, bianchiSlash k (slRepresentative σ (rightCosetRep D v)) F, fun γ hγ g hg ↦ by
     rw [bianchiSlash_sum]
@@ -194,9 +192,9 @@ lemma coe_bianchiHeckeOperator :
       ∑ v, bianchiSlash k (slRepresentative σ (rightCosetRep D v)) Φ :=
   rfl
 
-/-- **The Hecke operator does not depend on the representatives**: for any family `(aᵢ)` in
-`GL₂(K)` whose right cosets `Γaᵢ` are pairwise distinct and cover `D = ΓαΓ`, and any
-representatives `gᵢ ∈ SL(2, ℂ)` of the `aᵢ`, `F ∣_k D = ∑ᵢ F ∣_k gᵢ`. -/
+/-- **The Hecke operator does not depend on the representatives**: for any family `(aᵢ)` in `GL₂(K)`
+whose right cosets `Γaᵢ` are pairwise distinct and cover `D = ΓαΓ`, and any representatives
+`gᵢ ∈ SL(2, ℂ)` of the `aᵢ`, `F ∣_k D = ∑ᵢ F ∣_k gᵢ`. -/
 lemma bianchiHeckeOperator_eq_sum {ι : Type*} [Fintype ι] (a : ι → GL (Fin 2) K)
     (hcover : doubleCoset (D.out : GL (Fin 2) K) (Γ : Set (GL (Fin 2) K)) Γ =
       ⋃ i, MulOpposite.op (a i) • (Γ : Set (GL (Fin 2) K)))
@@ -208,10 +206,10 @@ lemma bianchiHeckeOperator_eq_sum {ι : Type*} [Fintype ι] (a : ι → GL (Fin 
   exact (Fintype.sum_bijective e he _ _ fun i ↦ (bianchiSlash_eq_of_mul_inv_mem Φ.2
     ((rightCoset_eq_iff _).mp (h i)) (hr i) (isSLRepresentative_slRepresentative _)).symm).symm
 
-/-- The action of the **Hecke ring** (LMFDB `mf.bianchi.hecke_algebra`) of a Hecke pair `(Γ, Δ)`
-in `GL₂(K)`, such as `(Γ₀(𝔑), GL₂(K))`, on the functions invariant under `Γ` in weight `k`: the
-linear extension of the Hecke operators of the double cosets. That it is compatible with the
-product of the Hecke ring is not proved here. -/
+/-- The action of the **Hecke ring** (LMFDB `mf.bianchi.hecke_algebra`) of a Hecke pair `(Γ, Δ)` in
+`GL₂(K)`, such as `(Γ₀(𝔑), GL₂(K))`, on the functions invariant under `Γ` in weight `k`: the linear
+extension of the Hecke operators of the double cosets. That it is compatible with the product of the
+Hecke ring is not proved here. -/
 noncomputable def bianchiHeckeRingAction :
     (HeckeCoset Δ Γ Γ →₀ ℂ) →ₗ[ℂ] Module.End ℂ (bianchiSlashInvariants σ k Γ) :=
   Finsupp.linearCombination ℂ (bianchiHeckeOperator σ k Γ Δ)
@@ -278,9 +276,9 @@ variable [IsTotallyComplex K]
 lemma isTotallyPositive_of_isTotallyComplex (x : K) : IsTotallyPositive x :=
   fun _ hw ↦ absurd hw (by simp)
 
-/-- **`bianchiGammaZero 𝔑` is the level `Γ₀(𝔑)` of `GL₂(𝒪_K)`**: for a totally complex number
-field `K`, the elements of `GL₂(K)` stabilising `𝒪_K ⊕ 𝒪_K` and `𝒪_K ⊕ 𝔑` are the images of the
-matrices `(a, b; c, d) ∈ GL₂(𝒪_K)` with `c ∈ 𝔑`. -/
+/-- **`bianchiGammaZero 𝔑` is the level `Γ₀(𝔑)` of `GL₂(𝒪_K)`**: for a totally complex number field
+`K`, the elements of `GL₂(K)` stabilising `𝒪_K ⊕ 𝒪_K` and `𝒪_K ⊕ 𝔑` are the images of the matrices
+`(a, b; c, d) ∈ GL₂(𝒪_K)` with `c ∈ 𝔑`. -/
 lemma mem_bianchiGammaZero_iff (x : GL (Fin 2) K) : x ∈ bianchiGammaZero 𝔑 ↔
     ∃ γ ∈ 𝔑.gamma0GL, GeneralLinearGroup.map (algebraMap (𝓞 K) K) γ = x := by
   refine ⟨fun hx ↦ ?_, ?_⟩

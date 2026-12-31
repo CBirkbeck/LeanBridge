@@ -17,8 +17,8 @@ field `K` of characteristic zero, with residue characteristic `p`, is a finite e
 whose valuation extends the `p`-adic one, a `TauCeti.FinitePadicExtension K p`.
 
 The construction is algebraic. As `p` lies in the maximal ideal `𝓂_K`, the reductions
-`ℤ_p → ℤ / p ^ n → 𝒪_K / 𝓂_K ^ n` are compatible, and `𝒪_K` is `𝓂_K`-adically complete, so they
-lift to a ring map `ℤ_p → 𝒪_K` (Mathlib's `IsAdicComplete.liftRingHom`). It is injective because
+`ℤ_p → ℤ / p ^ n → 𝒪_K / 𝓂_K ^ n` are compatible, and `𝒪_K` is `𝓂_K`-adically complete, so they lift
+to a ring map `ℤ_p → 𝒪_K` (Mathlib's `IsAdicComplete.liftRingHom`). It is injective because
 `p ^ n ≠ 0` in `K`, so it extends to the fraction field `ℚ_p`, and an element of `ℚ_p` is integral
 exactly when its image is: the inverse of a non-integral element lies in `p ℤ_p`, which maps into
 `𝓂_K`. Finiteness of `K` over `ℚ_p` is then Tau Ceti's `TauCeti.finite_of_valuativeExtension`.
@@ -71,8 +71,8 @@ lemma factorPow_comp_padicIntToQuotient {m n : ℕ} (hle : m ≤ n) :
   exact RingHom.ext_zmod _ _
 
 /-- The ring map `ℤ_p → 𝒪_K` into the ring of integers of a nonarchimedean local field `K` whose
-maximal ideal contains `p`: the lift of the reductions `ℤ_p → 𝒪_K / 𝓂_K ^ n` through the
-`𝓂_K`-adic completeness of `𝒪_K`. -/
+maximal ideal contains `p`: the lift of the reductions `ℤ_p → 𝒪_K / 𝓂_K ^ n` through the `𝓂_K`-adic
+completeness of `𝒪_K`. -/
 noncomputable def padicIntToIntegerRing : ℤ_[p] →+* 𝒪[K] :=
   haveI : IsAdicComplete 𝓂[K] 𝒪[K] := isAdicComplete_maximalIdeal K
   IsAdicComplete.liftRingHom 𝓂[K] (padicIntToQuotient K p hp)

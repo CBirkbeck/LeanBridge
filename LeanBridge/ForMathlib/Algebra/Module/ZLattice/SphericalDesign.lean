@@ -8,12 +8,12 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 /-!
 # Spherical designs and strongly perfect lattices
 
-A finite nonempty set of points on the sphere of radius `r > 0` of `ℝⁿ` is a spherical `t`-design
-if the average over the points of every real polynomial of degree at most `t` equals its average
-over the sphere. A lattice is a spherical `t`-design lattice if its minimal vectors form a
-spherical `t`-design, and strongly perfect if they form a spherical `4`-design. That `2`-design
-lattices are the strongly eutactic ones, and that strongly perfect lattices are perfect (Venkov),
-are proved in `SphericalDesignEutactic.lean`.
+A finite nonempty set of points on the sphere of radius `r > 0` of `ℝⁿ` is a spherical `t`-design if
+the average over the points of every real polynomial of degree at most `t` equals its average over
+the sphere. A lattice is a spherical `t`-design lattice if its minimal vectors form a spherical
+`t`-design, and strongly perfect if they form a spherical `4`-design. That `2`-design lattices are
+the strongly eutactic ones, and that strongly perfect lattices are perfect (Venkov), are proved in
+`SphericalDesignEutactic.lean`.
 
 ## Main definitions
 
@@ -34,10 +34,10 @@ namespace EuclideanSpace
 variable {ι : Type*} [Fintype ι] {s t : ℕ} {r : ℝ} {S : Set (EuclideanSpace ℝ ι)}
 
 variable (t r S) in
-/-- A set `S` of points of `ℝⁿ` is a **spherical `t`-design** (LMFDB `lattice.spherical_design`)
-on the sphere of radius `r > 0` centred at `0` if it is finite and nonempty, lies on that sphere,
-and for every real polynomial `f` in `n` variables of degree at most `t`, the average of `f` over
-the sphere, for the rotation-invariant measure normalised to total mass `1`, equals the average
+/-- A set `S` of points of `ℝⁿ` is a **spherical `t`-design** (LMFDB `lattice.spherical_design`) on
+the sphere of radius `r > 0` centred at `0` if it is finite and nonempty, lies on that sphere, and
+for every real polynomial `f` in `n` variables of degree at most `t`, the average of `f` over the
+sphere, for the rotation-invariant measure normalised to total mass `1`, equals the average
 `(1/m) Σᵢ f(vᵢ)` over the `m` points of `S`. The sphere of radius `r` is parametrised by the unit
 sphere via `x ↦ r x`, with the normalised surface measure `Measure.toSphere` of the Lebesgue
 measure. -/

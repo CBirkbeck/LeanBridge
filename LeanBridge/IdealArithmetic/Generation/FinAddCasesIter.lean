@@ -12,10 +12,10 @@ import Mathlib.SetTheory.Cardinal.Finite
 API to concatenate tuples.
 
 ## Main definition
-- `Fin.addCasesIter`: concatenates a family of tuples `g : ∀ i, Fin (e i) → α` into a
-tuple `Fin (∑ i, e i) → α`
-- `indexPairEquiv` : computable bijection between `Fin (∑ i, e i)`, the global index,
-  and `Σ (i : Fin r), Fin (e i)`, the pairs of local indices.
+- `Fin.addCasesIter`: concatenates a family of tuples `g : ∀ i, Fin (e i) → α` into a tuple
+`Fin (∑ i, e i) → α`
+- `indexPairEquiv` : computable bijection between `Fin (∑ i, e i)`, the global index, and
+  `Σ (i : Fin r), Fin (e i)`, the pairs of local indices.
 
 ## Main results
 - `addCasesIter_apply` : describes the evaluation of `Fin.addCasesIter` in terms of the pair of
@@ -58,8 +58,8 @@ lemma List.ofFn_addCasesIter {α : Type*} {r : ℕ} (e : Fin (r + 1) → ℕ) (g
     unfold Fin.addCasesIter
     simp_rw [List.addCases_comp, List.ofFn_addCases]
 
-/-- Send `j : Fin (∑ i, e i)` to `⟨k, t⟩`, where `k` and `t : Fin (e k)` are
-such that `j = t + ∑ i<k, e i` . -/
+/-- Send `j : Fin (∑ i, e i)` to `⟨k, t⟩`, where `k` and `t : Fin (e k)` are such that
+`j = t + ∑ i<k, e i` . -/
 def indexPair {r : ℕ} (e : Fin r → ℕ) (j : Fin (∑ i, e i)) : Σ (i : Fin r), Fin (e i) := by
   revert e
   induction r with
@@ -181,9 +181,9 @@ lemma addCasesIter_apply {α : Type*} {r : ℕ} (e : Fin r → ℕ) (g : ∀ i, 
 
 section
 
-/-- If the `g i : Fin (e i) → A` are a family of tuples,`f : Fin (∑ i, s i) → List A`, and
-if the flattening of `f` restricted to `[sᵢ₋₁, sᵢ)` is contained in `gᵢ`, then the
-flattening of `f` is contained in the tuple obtained by concatenating the `gᵢ`. -/
+/-- If the `g i : Fin (e i) → A` are a family of tuples,`f : Fin (∑ i, s i) → List A`, and if the
+flattening of `f` restricted to `[sᵢ₋₁, sᵢ)` is contained in `gᵢ`, then the flattening of `f` is
+contained in the tuple obtained by concatenating the `gᵢ`. -/
 lemma list_flatten_le_list_addCasesIter {A : Type*} {r : ℕ} {e : Fin r → ℕ}
     (g : ∀ (i : Fin r), Fin (e i) → A) {s : Fin r → ℕ} (f : Fin (∑ i, s i) → List A)
     (h : ∀ i : Fin r, List.flatten (List.ofFn (fun (x : Fin (s i)) =>
@@ -204,8 +204,8 @@ lemma list_flatten_le_list_addCasesIter {A : Type*} {r : ℕ} {e : Fin r → ℕ
   use indexPair_inv e ⟨(indexPair s a).fst, j⟩
   rw [addCasesIter_apply, ← hj, indexPair_right_inverse]
 
-/-- If the `g i : Fin (e i) → A` are a family of tuples,`f : Fin (∑ i, s i) → List A`, and
-  `gᵢ` is contained in the flattening of `f` restricted to `[sᵢ₋₁, sᵢ)`, then the
+/-- If the `g i : Fin (e i) → A` are a family of tuples,`f : Fin (∑ i, s i) → List A`, and `gᵢ` is
+  contained in the flattening of `f` restricted to `[sᵢ₋₁, sᵢ)`, then the
 the tuple obtained by concatenating the `gᵢ`is contained in the flattening of `f`. -/
 lemma list_addCasesIter_le_list_flatten {A : Type*} {r : ℕ} {e : Fin r → ℕ}
     (g : ∀ (i : Fin r), Fin (e i) → A)
@@ -227,8 +227,8 @@ lemma list_addCasesIter_le_list_flatten {A : Type*} {r : ℕ} {e : Fin r → ℕ
   obtain ⟨b, hb⟩ := aux
   use (indexPair_inv s ⟨(indexPair e i).fst, b⟩)
 
-/-- If the `g i : Fin (e i) → A` are a family of tuples,`f : Fin (∑ i, s i) → List A`, and
-if the flattening of `f` restricted to `[sᵢ₋₁, sᵢ)` containes the same elements as `gᵢ`, then the
+/-- If the `g i : Fin (e i) → A` are a family of tuples,`f : Fin (∑ i, s i) → List A`, and if the
+flattening of `f` restricted to `[sᵢ₋₁, sᵢ)` containes the same elements as `gᵢ`, then the
 flattening of `f` contains the same elements as the tuple obtained by concatenating the `gᵢ`. -/
 lemma list_flatten_eq_list_addCasesIter {A : Type*} {r : ℕ} {e : Fin r → ℕ}
     (g : ∀ (i : Fin r), Fin (e i) → A)

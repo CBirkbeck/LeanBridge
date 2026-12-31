@@ -22,10 +22,10 @@ The genus is computed from `Γ_H = ±H_N ∩ SL₂(ℤ/Nℤ)` in `SL₂(ℤ/Nℤ
 class, `-1 ∈ K` exactly when `-1 ∈ K'`, and `±K` and `±K'` are Gassmann equivalent. When
 `det(H) = ℤ̂ˣ`, the group `GL₂(ℤ/Nℤ)` is `H_N · SL₂(ℤ/Nℤ)`, so the cosets of `±H_N` in `GL₂(ℤ/Nℤ)`
 are those of `Γ_H` in `SL₂(ℤ/Nℤ)`, as sets with an action of `SL₂(ℤ/Nℤ)`, and the same holds for
-`H'`: `Γ_H` and `Γ_{H'}` are then Gassmann equivalent in `SL₂(ℤ/Nℤ)`. Gassmann equivalent
-subgroups have the same index, every element fixes as many of their cosets, and, by Burnside's
-lemma, they have as many double cosets `Γ \ G / D` for every subgroup `D`, so the genus formula
-gives the same value.
+`H'`: `Γ_H` and `Γ_{H'}` are then Gassmann equivalent in `SL₂(ℤ/Nℤ)`. Gassmann equivalent subgroups
+have the same index, every element fixes as many of their cosets, and, by Burnside's lemma, they
+have as many double cosets `Γ \ G / D` for every subgroup `D`, so the genus formula gives the same
+value.
 
 Without the condition on the determinant, the cosets of `±H_N` fall into several orbits of
 `SL₂(ℤ/Nℤ)`, permuted by the matrices `diag(1, a)`, and Gassmann equivalence only controls sums over
@@ -39,8 +39,8 @@ formula into their conjugacy classes in `SL₂(ℤ/Nℤ)` up to inverse: this is
 * `Subgroup.IsGassmannEquivalent.neg_one_mem_iff`, `Subgroup.IsGassmannEquivalent.adjoinNegOne`:
   Gassmann equivalent subgroups both contain `-1` or both do not, and `±K` and `±K'` are Gassmann
   equivalent.
-* `Subgroup.IsGassmannEquivalent.comap_subtype`: Gassmann equivalence restricts to a normal
-  subgroup `S` with `K ⊔ S = ⊤`.
+* `Subgroup.IsGassmannEquivalent.comap_subtype`: Gassmann equivalence restricts to a normal subgroup
+  `S` with `K ⊔ S = ⊤`.
 * `Subgroup.IsGassmannEquivalent.modularGenusFormula_eq`,
   `Matrix.GeneralLinearGroup.reductionGenus_eq_of_isGassmannEquivalent`: Gassmann equivalent
   subgroups give the same value of the genus formula.
@@ -253,8 +253,8 @@ lemma isAdelicGassmannEquivalent_iff (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes
     (Subgroup.isRepGassmannEquivalent_iff_isGassmannEquivalent_map (adelicReduction_surjective N)
       (ker_adelicReduction_le hH hN hHN) (ker_adelicReduction_le hH' hN hH'N))
 
-/-- **The Gassmann classes partition the open subgroups** (LMFDB `modcurve.gassmann_class`): an
-open subgroup `H'` in the Gassmann class of an open subgroup `H` has the same Gassmann class. -/
+/-- **The Gassmann classes partition the open subgroups** (LMFDB `modcurve.gassmann_class`): an open
+subgroup `H'` in the Gassmann class of an open subgroup `H` has the same Gassmann class. -/
 lemma gassmannClass_eq_of_mem (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ])))
     (hH' : H' ∈ gassmannClass H) : gassmannClass H' = gassmannClass H := by
   have h : H.IsRepGassmannEquivalent H' :=
@@ -282,9 +282,9 @@ private lemma adelicLevel_le_of_isGassmannEquivalent
   exact Nat.sInf_le ⟨Nat.pos_of_ne_zero (adelicLevel_ne_zero_of_isOpen hH),
     (Subgroup.inf_comap_map_eq_iff le_top).mpr (inf_le_right.trans hker)⟩
 
-/-- **Gassmann equivalent open subgroups have the same level** (LMFDB `modcurve.gassmann_class`):
-an open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgroup `H` has the level of
-`H`. -/
+/-- **Gassmann equivalent open subgroups have the same level** (LMFDB `modcurve.gassmann_class`): an
+open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgroup `H` has the level of `H`.
+-/
 lemma adelicLevel_eq_of_mem_gassmannClass
     (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))) (hH' : H' ∈ gassmannClass H) :
     adelicLevel ⊤ H' = adelicLevel ⊤ H := by
@@ -293,9 +293,9 @@ lemma adelicLevel_eq_of_mem_gassmannClass
   exact (adelicLevel_le_of_isGassmannEquivalent hH hH'.1 hN (Nat.dvd_lcm_right _ _) hH'.2).antisymm
     (adelicLevel_le_of_isGassmannEquivalent hH'.1 hH hN (Nat.dvd_lcm_left _ _) hH'.2.symm)
 
-/-- **Gassmann equivalent open subgroups have the same index** (LMFDB `modcurve.gassmann_class`):
-an open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgroup `H` has the index of
-`H`. -/
+/-- **Gassmann equivalent open subgroups have the same index** (LMFDB `modcurve.gassmann_class`): an
+open subgroup `H'` of `GL₂(ℤ̂)` in the Gassmann class of an open subgroup `H` has the index of `H`.
+-/
 lemma index_eq_of_mem_gassmannClass (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ])))
     (hH' : H' ∈ gassmannClass H) : H'.index = H.index :=
   ((isAdelicGassmannEquivalent_iff_isRepGassmannEquivalent hH hH'.1).mp hH'.2).index_eq.symm

@@ -15,8 +15,8 @@ groups are those with `Finite W`.
 
 ## Main results
 
-* `CoxeterMatrix.coxeterGraph_adj_iff`: two distinct generators are adjacent exactly when
-  `m ≥ 3`, or `m = ∞`.
+* `CoxeterMatrix.coxeterGraph_adj_iff`: two distinct generators are adjacent exactly when `m ≥ 3`,
+  or `m = ∞`.
 -/
 
 universe u
@@ -24,15 +24,15 @@ universe u
 variable {B : Type*} (M : CoxeterMatrix B)
 
 /-- The **Coxeter graph** (LMFDB `group.coxeter`) of a Coxeter matrix `M`, with an edge between
-distinct `i` and `j` when `m_ij ≠ 2`, that is when `m_ij ≥ 3` or `m_ij = ∞`. An edge with
-`m_ij ≥ 4` carries the label `M i j`, read off from `M`. -/
+distinct `i` and `j` when `m_ij ≠ 2`, that is when `m_ij ≥ 3` or `m_ij = ∞`. An edge with `m_ij ≥ 4`
+carries the label `M i j`, read off from `M`. -/
 def CoxeterMatrix.coxeterGraph : SimpleGraph B where
   Adj i j := i ≠ j ∧ M i j ≠ 2
   symm := ⟨fun i j h ↦ ⟨h.1.symm, M.symmetric j i ▸ h.2⟩⟩
   loopless := ⟨fun _ h ↦ h.1 rfl⟩
 
-/-- Two distinct generators are adjacent in the Coxeter graph exactly when `m_ij ≥ 3` or
-`m_ij = ∞`. -/
+/-- Two distinct generators are adjacent in the Coxeter graph exactly when `m_ij ≥ 3` or `m_ij = ∞`.
+-/
 lemma CoxeterMatrix.coxeterGraph_adj_iff (i j : B) :
     M.coxeterGraph.Adj i j ↔ i ≠ j ∧ (M i j = 0 ∨ 3 ≤ M i j) := by
   refine and_congr_right fun h ↦ ?_

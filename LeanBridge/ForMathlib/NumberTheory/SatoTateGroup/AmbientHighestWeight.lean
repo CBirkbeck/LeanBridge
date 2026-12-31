@@ -9,11 +9,11 @@ The LMFDB orders the irreducible characters of the ambient group of a Sato–Tat
 highest weights, "which can be written as a monomial in the elementary symmetric functions" (LMFDB
 `st_group.moment_matrix`).
 
-For `USp(2g)`, the odd weight case, the weights of a representation are the joint eigencharacters
-of the diagonal torus `diag(t₁, …, t_g, t₁⁻¹, …, t_g⁻¹)`, the highest weight is the
-lexicographically largest one, and the highest weight `λ = c₁ ω₁ + ⋯ + c_g ω_g`, with
-`ω_k = e₁ + ⋯ + e_k` the fundamental weights, is the monomial `e₁^{c₁} ⋯ e_g^{c_g}`, whose leading
-term on the torus is `t^λ`.
+For `USp(2g)`, the odd weight case, the weights of a representation are the joint eigencharacters of
+the diagonal torus `diag(t₁, …, t_g, t₁⁻¹, …, t_g⁻¹)`, the highest weight is the lexicographically
+largest one, and the highest weight `λ = c₁ ω₁ + ⋯ + c_g ω_g`, with `ω_k = e₁ + ⋯ + e_k` the
+fundamental weights, is the monomial `e₁^{c₁} ⋯ e_g^{c_g}`, whose leading term on the torus is
+`t^λ`.
 
 For `O(d)`, the even weight case, the highest weight of the identity component does not determine
 the character: the trivial character and the determinant have the same one. The knowl does not say
@@ -279,8 +279,8 @@ representation. -/
 noncomputable def ambientMonomial (c : Fin d → ℕ) (a : ambientGroup w d) : ℂ :=
   ∏ k : Fin d, (a : Matrix (Fin d) (Fin d) ℂ).charpoly.roots.esymm ((k : ℕ) + 1) ^ c k
 
-/-- The irreducible character `χ` of the ambient group occurs in the monomial with exponent
-vector `c`. -/
+/-- The irreducible character `χ` of the ambient group occurs in the monomial with exponent vector
+`c`. -/
 def OccursInMonomial (c : Fin d → ℕ) : Prop :=
   ∫ a, ambientMonomial c a * conj (ambientCharacter w d χ a) ∂haarProb (ambientGroup w d) ≠ 0
 

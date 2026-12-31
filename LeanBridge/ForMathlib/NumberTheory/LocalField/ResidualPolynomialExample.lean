@@ -4,9 +4,9 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.ResidualPolynomialInvarianc
 /-!
 # The residual polynomials of `ℚ₃(∛3)`
 
-The knowl LMFDB `lf.residual_polynomials` says that the list of residual polynomials of the
-minimal polynomial `φ` of a uniformiser is not an invariant of the extension, only its equivalence
-class is. This file checks it on the totally ramified cubic extension `L = ℚ₃(∛3)`, the field
+The knowl LMFDB `lf.residual_polynomials` says that the list of residual polynomials of the minimal
+polynomial `φ` of a uniformiser is not an invariant of the extension, only its equivalence class is.
+This file checks it on the totally ramified cubic extension `L = ℚ₃(∛3)`, the field
 `LeanBridge.PadicRadical 3 3` obtained by adjoining a root `α` of the Eisenstein polynomial `X³ - 3`
 to `ℚ₃`. The ramification polynomial of `X³ - 3` at `α` is `ρ(x) = (x + 1)³ - 1 = x³ + 3 x² + 3 x`,
 with the points `(-1, 3)`, `(-2, 3)` and `(-3, 0)`, so the ramification polygon has the single
@@ -17,8 +17,8 @@ segment from `(-3, 0)` to `(-1, 3)`, of slope `3 / 2`, and its residual polynomi
 
 ## Main results
 
-* `IsNonarchimedeanLocalField.PadicCbrtThree.residualSegments_eq` (LMFDB
-  `lf.residual_polynomials`): the ramification polygon has the single segment `(k, l) = (1, 2)`.
+* `IsNonarchimedeanLocalField.PadicCbrtThree.residualSegments_eq` (LMFDB `lf.residual_polynomials`):
+  the ramification polygon has the single segment `(k, l) = (1, 2)`.
 * `IsNonarchimedeanLocalField.PadicCbrtThree.residualPolynomials_cbrtThree` and
   `IsNonarchimedeanLocalField.PadicCbrtThree.residualPolynomials_neg_cbrtThree` (LMFDB
   `lf.residual_polynomials`): the lists of residual polynomials at `α` and `-α` are `[1 + x]` and
@@ -175,8 +175,8 @@ lemma residualUnitSlopes_cbrtThree : residualUnitSlopes
   · rintro rfl
     exact ⟨1, (mem_finiteEdges_cbrtThree 1).mpr (.inl rfl), unitSlope_cbrtThree (.inl rfl)⟩
 
-/-- **The ramification polygon of `ℚ₃(∛3)` has a single segment** (LMFDB
-`lf.residual_polynomials`): the segment `(k, l) = (1, 2)` from `(-3, 0)` to `(-1, 3)`. -/
+/-- **The ramification polygon of `ℚ₃(∛3)` has a single segment** (LMFDB `lf.residual_polynomials`):
+the segment `(k, l) = (1, 2)` from `(-3, 0)` to `(-1, 3)`. -/
 lemma residualSegments_eq :
     residualSegments (ramificationPolynomial (minpoly ℚ_[3] (root 3 3)) (root 3 3)) = [(1, 2)] := by
   rw [residualSegments, residualSlopeList, residualUnitSlopes_cbrtThree, Finset.sort_singleton,
@@ -236,8 +236,8 @@ lemma three_eq_zero_residueField : (3 : 𝓀[PadicRadical 3 3]) = 0 := by
 
 /-- **The list of residual polynomials of `ℚ₃(∛3)` at `-α = -∛3` is `[2 + x]`** (LMFDB
 `lf.residual_polynomials`): by the change of the residual polynomials under the change of
-uniformiser `α ↦ -α`, it is `[(-1) ^ (-3) (1 + (-1) ^ 3 x)] = [-1 + x]`, and `-1 = 2` in
-`L̲ = 𝔽₃`. -/
+uniformiser `α ↦ -α`, it is `[(-1) ^ (-3) (1 + (-1) ^ 3 x)] = [-1 + x]`, and `-1 = 2` in `L̲ = 𝔽₃`.
+-/
 lemma residualPolynomials_neg_cbrtThree :
     residualPolynomials (ramificationPolynomial (minpoly ℚ_[3] (-root 3 3)) (-root 3 3))
       (-root 3 3) = [C 2 + X] := by
@@ -270,8 +270,8 @@ lemma residualPolynomials_neg_cbrtThree :
     zpow_ofNat, Odd.neg_one_pow (by decide), inv_neg, inv_one, mul_add, mul_one, ← mul_assoc,
     ← C_mul, neg_one_mul, neg_neg, C_1, one_mul, h₂]
 
-/-- **The list of residual polynomials is not an invariant** (LMFDB `lf.residual_polynomials`):
-the lists of residual polynomials of `ℚ₃(∛3) / ℚ₃` at the uniformisers `∛3` and `-∛3`, `[1 + x]` and
+/-- **The list of residual polynomials is not an invariant** (LMFDB `lf.residual_polynomials`): the
+lists of residual polynomials of `ℚ₃(∛3) / ℚ₃` at the uniformisers `∛3` and `-∛3`, `[1 + x]` and
 `[2 + x]`, differ. They lie in the same class `𝒜`, by the invariance theorem. -/
 lemma residualPolynomials_neg_cbrtThree_ne :
     residualPolynomials (ramificationPolynomial (minpoly ℚ_[3] (-root 3 3)) (-root 3 3))

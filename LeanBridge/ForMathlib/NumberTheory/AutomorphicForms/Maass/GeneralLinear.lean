@@ -21,8 +21,8 @@ Lie module, hence a `U(gl_n)`-module. Functions on `GL_n(ℝ)` are given on all 
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.smoothFunctions`: the smooth functions on `GL_n(ℝ)`, a Lie module
-  over `gl_n(ℝ)` through `Matrix.GeneralLinearGroup.leftInvariantDeriv`.
+* `Matrix.GeneralLinearGroup.smoothFunctions`: the smooth functions on `GL_n(ℝ)`, a Lie module over
+  `gl_n(ℝ)` through `Matrix.GeneralLinearGroup.leftInvariantDeriv`.
 * `Matrix.GeneralLinearGroup.casimirOperator`: the action of the Casimir element of `U(gl_n)`.
 * `Matrix.GeneralLinearGroup.IsMaassForm` (LMFDB `mf.maass`).
 
@@ -187,12 +187,12 @@ lemma casimirOperator_apply : casimirOperator F = ∑ i, ∑ j,
 variable (Γ : Subgroup (GL n ℤ))
 
 /-- A function `φ` on `GL_n(ℝ)`, given on all square real matrices, is a **Maass form** (LMFDB
-`mf.maass`) for a subgroup `Γ` of `GL_n(ℤ)` (such as `SL_n(ℤ)`) with Casimir eigenvalue `λ` if it
-is smooth on `GL_n(ℝ)`, left `Γ`-invariant, right invariant under the orthogonal group `O(n)` and
-under the positive scalars (a function on the symmetric space `GL_n(ℝ) / O(n) ℝ_{>0}`, hence not
-holomorphic), of moderate growth (bounded by a power of `‖g‖ + ‖g⁻¹‖`), and an eigenfunction of
-the Casimir element of `U(gl_n)` with eigenvalue `λ`. These are the spherical Maass forms: the
-LMFDB's term also covers non-spherical ones, such as Maass forms of nonzero weight on `GL(2)`. -/
+`mf.maass`) for a subgroup `Γ` of `GL_n(ℤ)` (such as `SL_n(ℤ)`) with Casimir eigenvalue `λ` if it is
+smooth on `GL_n(ℝ)`, left `Γ`-invariant, right invariant under the orthogonal group `O(n)` and under
+the positive scalars (a function on the symmetric space `GL_n(ℝ) / O(n) ℝ_{>0}`, hence not
+holomorphic), of moderate growth (bounded by a power of `‖g‖ + ‖g⁻¹‖`), and an eigenfunction of the
+Casimir element of `U(gl_n)` with eigenvalue `λ`. These are the spherical Maass forms: the LMFDB's
+term also covers non-spherical ones, such as Maass forms of nonzero weight on `GL(2)`. -/
 def IsMaassForm (φ : (n → n → ℝ) → ℂ) (eigenvalue : ℂ) : Prop :=
   ∃ hφ : φ ∈ smoothFunctions n,
     (∀ γ ∈ Γ, ∀ g, φ (of.symm ((γ : Matrix n n ℤ).map (↑) * of g)) = φ g) ∧

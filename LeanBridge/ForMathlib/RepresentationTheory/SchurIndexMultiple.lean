@@ -7,18 +7,18 @@ import TauCeti.LinearAlgebra.Trace.RestrictScalars
 /-!
 # Schur index many copies of the rational orbit sum are afforded over `ℚ`
 
-Let `χ` be the character of an irreducible complex representation `V` of a finite group, `ℚ(χ)`
-its field of values and `ψ = ∑ σ ∘ χ` the sum of its distinct Galois conjugates, the irreducible
+Let `χ` be the character of an irreducible complex representation `V` of a finite group, `ℚ(χ)` its
+field of values and `ψ = ∑ σ ∘ χ` the sum of its distinct Galois conjugates, the irreducible
 rational character `FDRep.rationalCharacter`. The Schur index `m` of `χ` over `ℚ`
-(`FDRep.schurIndex`, LMFDB `group.representation.schur_index`) is the least degree `[E : ℚ(χ)]` of
-a field `ℚ(χ) ⊆ E ⊆ ℂ` over which `V` is realized, `V ≅ ℂ ⊗_E W`. Restricting the scalars of `W`
-to `ℚ` gives a representation over `ℚ` whose character is `Tr_{E/ℚ} ∘ χ`. For `x ∈ ℚ(χ)`,
-`Tr_{E/ℚ}(x) = [E : ℚ(χ)] Tr_{ℚ(χ)/ℚ}(x)`, by transitivity of the trace in the tower
-`ℚ ⊆ ℚ(χ) ⊆ E`, and `Tr_{ℚ(χ)/ℚ}(χ(g)) = ∑ τ(χ(g))` over the embeddings `τ` of `ℚ(χ)` into `ℂ`,
-which are the restrictions of the automorphisms of `ℂ` and correspond to the Galois conjugates of
-`χ`. So `m ψ` is the character of a representation with matrix entries in `ℚ`: `m` copies of the
-`ℚ`-valued character `ψ` produce an actual representation over `ℚ`, which is how the Schur index
-enters LMFDB `group.min_faithful_linear`.
+(`FDRep.schurIndex`, LMFDB `group.representation.schur_index`) is the least degree `[E : ℚ(χ)]` of a
+field `ℚ(χ) ⊆ E ⊆ ℂ` over which `V` is realized, `V ≅ ℂ ⊗_E W`. Restricting the scalars of `W` to
+`ℚ` gives a representation over `ℚ` whose character is `Tr_{E/ℚ} ∘ χ`. For `x ∈ ℚ(χ)`,
+`Tr_{E/ℚ}(x) = [E : ℚ(χ)] Tr_{ℚ(χ)/ℚ}(x)`, by transitivity of the trace in the tower `ℚ ⊆ ℚ(χ) ⊆ E`,
+and `Tr_{ℚ(χ)/ℚ}(χ(g)) = ∑ τ(χ(g))` over the embeddings `τ` of `ℚ(χ)` into `ℂ`, which are the
+restrictions of the automorphisms of `ℂ` and correspond to the Galois conjugates of `χ`. So `m ψ` is
+the character of a representation with matrix entries in `ℚ`: `m` copies of the `ℚ`-valued character
+`ψ` produce an actual representation over `ℚ`, which is how the Schur index enters LMFDB
+`group.min_faithful_linear`.
 
 That no fewer copies suffice is the other half of the classical theorem (Isaacs, Corollary 10.2),
 proved in `SchurIndexMultiplicity.lean` (`FDRep.isLeast_schurIndex_rationalCharacter`) without the
@@ -26,15 +26,15 @@ simple components of `ℚ[G]`.
 
 ## Main results
 
-* `FDRep.exists_character_eq_trace`: restriction of scalars along a finite field extension
-  `E / k`, with character `Tr_{E/k} ∘ χ`.
+* `FDRep.exists_character_eq_trace`: restriction of scalars along a finite field extension `E / k`,
+  with character `Tr_{E/k} ∘ χ`.
 * `IntermediateField.trace_inclusion`: for intermediate fields `K ≤ E` of `L / F` of finite degree
   over `F` and `x ∈ K`, `Tr_{E/F}(x) = [E : K] Tr_{K/F}(x)`.
 * `FDRep.sum_algHom_characterField_eq_rationalCharacter`: the sum of the embeddings of `ℚ(χ)`
   applied to `χ(g)` is the irreducible rational character at `g`.
 * `FDRep.exists_character_eq_schurIndex_mul_rationalCharacter` (LMFDB `group.min_faithful_linear`,
-  `group.representation.schur_index`): `m ψ` is the character of a representation over `ℚ`, for
-  `m` the Schur index of `χ` over `ℚ`.
+  `group.representation.schur_index`): `m ψ` is the character of a representation over `ℚ`, for `m`
+  the Schur index of `χ` over `ℚ`.
 
 ## References
 
@@ -87,9 +87,9 @@ namespace FDRep
 variable [Finite G] (V : FDRep ℂ G)
 
 /-- **The trace of a character value from its field of values is the irreducible rational
-character**: the embeddings `τ` of `ℚ(χ)` into `ℂ` are the restrictions of the automorphisms of
-`ℂ`, two of them agreeing on the values of `χ` only if they are equal, so the functions `τ ∘ χ` are
-the distinct Galois conjugates of `χ`, and `∑ τ(χ(g))` is their sum at `g`. -/
+character**: the embeddings `τ` of `ℚ(χ)` into `ℂ` are the restrictions of the automorphisms of `ℂ`,
+two of them agreeing on the values of `χ` only if they are equal, so the functions `τ ∘ χ` are the
+distinct Galois conjugates of `χ`, and `∑ τ(χ(g))` is their sum at `g`. -/
 lemma sum_algHom_characterField_eq_rationalCharacter (g : G) :
     ∑ τ : V.characterField ℚ →ₐ[ℚ] ℂ, τ ⟨V.character g, V.character_mem_characterField ℚ g⟩ =
       V.rationalCharacter g := by
@@ -113,8 +113,8 @@ lemma sum_algHom_characterField_eq_rationalCharacter (g : G) :
 
 variable [CategoryTheory.Simple V]
 
-/-- **Schur index many copies of the irreducible rational character are afforded over `ℚ`**
-(LMFDB `group.min_faithful_linear`, `group.representation.schur_index`): for an irreducible complex
+/-- **Schur index many copies of the irreducible rational character are afforded over `ℚ`** (LMFDB
+`group.min_faithful_linear`, `group.representation.schur_index`): for an irreducible complex
 representation `V` with character `χ` and Schur index `m` over `ℚ`, the multiple `m ψ` of the sum
 `ψ` of the Galois conjugates of `χ` is the character of a representation over `ℚ`, obtained by
 restricting the scalars of a realization of `V` over a field of degree `m` over `ℚ(χ)`. -/

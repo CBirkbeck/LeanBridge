@@ -10,14 +10,14 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 The moment statistics of a Sato–Tate group `G ⊆ U(d)` (LMFDB `st_group.moments`) are the moments
 `E[Xⁿ]`, for the Haar probability measure of `G`, of the coefficients `aᵢ` of the characteristic
 polynomial, of the elementary symmetric functions `eᵢ = (-1)ⁱ aᵢ` of the eigenvalues and of their
-power sums `sᵢ`. The knowl says that these moment sequences are integer sequences. This file
-proves it for every Sato–Tate group, a closed subgroup of `U(d)`, with no further hypothesis.
+power sums `sᵢ`. The knowl says that these moment sequences are integer sequences. This file proves
+it for every Sato–Tate group, a closed subgroup of `U(d)`, with no further hypothesis.
 
 The function `eᵢ` is the character of the `i`th exterior power `⋀ⁱ ℂ^d` of the standard
 representation: in the basis of the wedges of the standard basis vectors, `g` acts on it by its
 `i`th compound matrix `Cᵢ(g)`, whose trace is the coefficient of `Xⁱ` in `det(1 + X g)`
-(`Matrix.trace_compoundMonoidHom`). Hence `eᵢⁿ` is the character of `(⋀ⁱ ℂ^d)^{⊗n}`, and `E[eᵢⁿ]`
-is the dimension of the invariants of `G` in that representation, the multiplicity of the trivial
+(`Matrix.trace_compoundMonoidHom`). Hence `eᵢⁿ` is the character of `(⋀ⁱ ℂ^d)^{⊗n}`, and `E[eᵢⁿ]` is
+the dimension of the invariants of `G` in that representation, the multiplicity of the trivial
 representation (Tau Ceti's `ContRepresentation.integral_character_eq_finrank_invariants`), while
 `E[aᵢⁿ] = (-1)^{in} E[eᵢⁿ]`. Here `aᵢ` is the coefficient of `x^{d-i}`, as in the LMFDB's data; the
 coefficient of `xⁱ`, the knowl's `aᵢ`, is `a_{d-i}`, so its moments are integers as well.
@@ -28,9 +28,9 @@ characters, form a ring on which the Haar integral takes integer values. The `a�
 virtual characters, and so is each power sum `sᵢ`, an integer polynomial in the `eⱼ` by Newton's
 identities, as the knowl says. Hence every integer polynomial in the `aᵢ` has an integer
 expectation: the moments of the `sᵢ` and the mixed moments of the moment simplex are integers too.
-The knowl's "(or any random variable)" cannot extend the integrality to every random variable,
-which fails already for `|a₁|` on `SU(2)`: the integer moment sequences are those of the `aᵢ`, `eᵢ`
-and `sᵢ`, and of the integer polynomials in them.
+The knowl's "(or any random variable)" cannot extend the integrality to every random variable, which
+fails already for `|a₁|` on `SU(2)`: the integer moment sequences are those of the `aᵢ`, `eᵢ` and
+`sᵢ`, and of the integer polynomials in them.
 
 ## Main definitions
 
@@ -62,8 +62,8 @@ and `sᵢ`, and of the integer polynomials in them.
   integer.
 * `SatoTateGroup.exists_expectation_aeval_eq_intCast`: the expectation of an integer polynomial in
   the `aᵢ` is an integer.
-* `SatoTateGroup.exists_mixedMoment_eq_intCast` (LMFDB `st_group.moment_simplex`): the mixed
-  moments `E[a₁^{e₁} ⋯ a_g^{e_g}]` are integers.
+* `SatoTateGroup.exists_mixedMoment_eq_intCast` (LMFDB `st_group.moment_simplex`): the mixed moments
+  `E[a₁^{e₁} ⋯ a_g^{e_g}]` are integers.
 -/
 
 open Matrix MeasureTheory Module MvPolynomial Set TauCeti ContRepresentation
@@ -97,9 +97,9 @@ lemma character_ofMatrix (hρ : Continuous ρ) (g : K) :
 
 variable (K) in
 /-- The **characters of the continuous matrix representations** of a topological group `K`: the
-functions `g ↦ tr σ(g)` for the continuous homomorphisms `σ` from `K` to the square complex
-matrices indexed by a finite type. They form a submonoid of the functions on `K`, the character of
-a Kronecker product of representations being the product of their characters. -/
+functions `g ↦ tr σ(g)` for the continuous homomorphisms `σ` from `K` to the square complex matrices
+indexed by a finite type. They form a submonoid of the functions on `K`, the character of a
+Kronecker product of representations being the product of their characters. -/
 def matrixCharacters : Submonoid (K → ℂ) where
   carrier := {f | ∃ (κ : Type) (_ : Fintype κ) (_ : DecidableEq κ) (σ : K →* Matrix κ κ ℂ),
     Continuous σ ∧ ∀ g, (σ g).trace = f g}
@@ -122,8 +122,8 @@ def virtualCharacterRing : Subring (K → ℂ) :=
 
 variable [IsTopologicalGroup K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
 
-/-- **The Haar integral of the trace of a continuous matrix representation of a compact group is
-the dimension of its invariants**, the multiplicity of the trivial representation in it. -/
+/-- **The Haar integral of the trace of a continuous matrix representation of a compact group is the
+dimension of its invariants**, the multiplicity of the trivial representation in it. -/
 lemma integral_trace_eq_finrank_invariants (hρ : Continuous ρ) :
     ∫ g, (ρ g).trace ∂haarProb K = Module.finrank ℂ (ofMatrix ρ).invariants := by
   rw [← integral_character_eq_finrank_invariants _ (continuous_ofMatrix hρ)]
@@ -231,8 +231,8 @@ lemma continuous_exteriorTensorHom : Continuous (G.exteriorTensorHom i n) := by
     (G.continuous_matrixHom.matrix_compoundMonoidHom i).matrix_elem (a p) (b p)
 
 /-- **The moment `E[eᵢⁿ]` is the dimension of the invariants of `G` in `(⋀ⁱ ℂ^d)^{⊗n}`** (LMFDB
-`st_group.moments`), the multiplicity of the trivial representation, a nonnegative integer: `eᵢⁿ`
-is the character of that representation. -/
+`st_group.moments`), the multiplicity of the trivial representation, a nonnegative integer: `eᵢⁿ` is
+the character of that representation. -/
 lemma moment_esymmEigen_eq_finrank_invariants :
     G.moment (G.esymmEigen i) n = finrank ℂ (ofMatrix (G.exteriorTensorHom i n)).invariants := by
   rw [← integral_trace_eq_finrank_invariants (G.continuous_exteriorTensorHom i n), moment,

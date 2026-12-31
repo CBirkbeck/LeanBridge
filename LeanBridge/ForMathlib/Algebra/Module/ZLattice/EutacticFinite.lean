@@ -15,12 +15,12 @@ they are well-rounded, and a eutactic lattice is determined up to similarity by 
 among the eutactic lattices (`ZLattice.IsEutactic.isSimilarLattice_of_image_eq`). So the same
 argument applies. Choose a basis `b` of `ℝⁿ` consisting of minimal vectors of `L`; the coordinate
 vectors in `b` of the minimal vectors of `L`, and of the vectors of `L` with coordinates in
-`[0, 1)`, lie in the finite set `ZLattice.coordBox` of dimension `n`, and they determine `L` and
-its minimal vectors in the basis `b`. Two eutactic lattices with the same two sets of coordinate
-vectors are carried onto each other, with their minimal vectors, by the linear map taking one basis
-to the other, so they are similar. Hence there are at most as many similarity classes as pairs of
-subsets of that finite set. No volume, Hermite constant or critical point of the Hermite function
-is needed. Both theorems are cases of `ZLattice.finite_quotient_similaritySetoid`.
+`[0, 1)`, lie in the finite set `ZLattice.coordBox` of dimension `n`, and they determine `L` and its
+minimal vectors in the basis `b`. Two eutactic lattices with the same two sets of coordinate vectors
+are carried onto each other, with their minimal vectors, by the linear map taking one basis to the
+other, so they are similar. Hence there are at most as many similarity classes as pairs of subsets
+of that finite set. No volume, Hermite constant or critical point of the Hermite function is needed.
+Both theorems are cases of `ZLattice.finite_quotient_similaritySetoid`.
 
 ## Main definitions
 
@@ -65,13 +65,13 @@ lemma IsEutactic.isSimilarLattice_of_coord_eq (h : IsEutactic L) (h' : IsEutacti
 variable (ι) in
 /-- **Similarity of eutactic lattices**: the equivalence relation of similarity (LMFDB
 `lattice.similarity`, `LinearMap.BilinForm.IsSimilarLattice`) on the eutactic lattices of `ℝⁿ`
-(LMFDB `lattice.eutactic`). Its classes are the similarity classes of eutactic lattices of
-dimension `n`. -/
+(LMFDB `lattice.eutactic`). Its classes are the similarity classes of eutactic lattices of dimension
+`n`. -/
 def eutacticSimilaritySetoid : Setoid {L : Submodule ℤ (EuclideanSpace ℝ ι) // IsEutactic L} :=
   similaritySetoid ι fun L ↦ IsEutactic L
 
-/-- **Ash's finiteness theorem** (LMFDB `lattice.eutactic`): there are only finitely many
-similarity classes of eutactic lattices of `ℝⁿ`, for every `n`. -/
+/-- **Ash's finiteness theorem** (LMFDB `lattice.eutactic`): there are only finitely many similarity
+classes of eutactic lattices of `ℝⁿ`, for every `n`. -/
 lemma finite_quotient_eutacticSimilaritySetoid : Finite (Quotient (eutacticSimilaritySetoid ι)) :=
   finite_quotient_similaritySetoid (fun _ h ↦ h.span_minimalVectors) fun h h' ↦
     h.isSimilarLattice_of_coord_eq h'

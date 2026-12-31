@@ -7,14 +7,13 @@ import TauCeti.NumberTheory.NumberField.FiniteGaloisIntermediateField
 # Mod-`ℓ` Galois representations and their Frobenius invariants
 
 A mod-`ℓ` Galois representation of a number field `K` is a continuous homomorphism
-`ρ : Gal(K̄/K) → G(𝔽_ℓ)` to the `𝔽_ℓ`-points of an algebraic group `G`. This file takes
-`G = GL_n`, as the LMFDB's data do; for an algebraic group `G` with an embedding `ι : G ⟶ GL_n`,
-the invariants of `ρ` are those of `ι ∘ ρ` (`MonoidHom.mapGL`, `MonoidHom.frobeniusCharpolyIn`,
-`MonoidHom.frobeniusTraceIn` and `MonoidHom.frobeniusDetIn`).
-Continuity for the discrete topology on the finite group `GL_n(𝔽_ℓ)` means that the kernel of `ρ`
-is open, so that `ρ` factors through the Galois group `Gal(L/K)` of the splitting field `L` of
-`ρ`, the fixed field of its kernel, a finite Galois extension of `K` (LeanBridge's
-`MonoidHom.isGalois_fixedField_ker`).
+`ρ : Gal(K̄/K) → G(𝔽_ℓ)` to the `𝔽_ℓ`-points of an algebraic group `G`. This file takes `G = GL_n`,
+as the LMFDB's data do; for an algebraic group `G` with an embedding `ι : G ⟶ GL_n`, the invariants
+of `ρ` are those of `ι ∘ ρ` (`MonoidHom.mapGL`, `MonoidHom.frobeniusCharpolyIn`,
+`MonoidHom.frobeniusTraceIn` and `MonoidHom.frobeniusDetIn`). Continuity for the discrete topology
+on the finite group `GL_n(𝔽_ℓ)` means that the kernel of `ρ` is open, so that `ρ` factors through
+the Galois group `Gal(L/K)` of the splitting field `L` of `ρ`, the fixed field of its kernel, a
+finite Galois extension of `K` (LeanBridge's `MonoidHom.isGalois_fixedField_ker`).
 
 At a prime `𝔭` of `K` at which `ρ` is unramified, that is, which is unramified in `L`, the Frobenius
 elements of the primes of `L` above `𝔭` form a conjugacy class of `Gal(L/K)`, Tau Ceti's
@@ -40,8 +39,8 @@ that generality; the notions for `GL_n(𝔽_ℓ)` are their case `H = GL_n(𝔽_
 * `MonoidHom.frobeniusClass` (LMFDB `modlgal.frobenius_matrix`): the conjugacy class of the
   Frobenius matrices at an unramified prime.
 * `MonoidHom.IsFrobeniusMatrix` (LMFDB `modlgal.frobenius_matrix`): Frobenius matrices.
-* `MonoidHom.frobeniusCharpoly` (LMFDB `modlgal.frobenius_charpoly`): the characteristic
-  polynomial of Frobenius.
+* `MonoidHom.frobeniusCharpoly` (LMFDB `modlgal.frobenius_charpoly`): the characteristic polynomial
+  of Frobenius.
 * `MonoidHom.frobeniusTrace` (LMFDB `modlgal.frobenius_trace`): the Frobenius trace.
 * `MonoidHom.frobeniusDet` (LMFDB `modlgal.frobenius_determinant`): the Frobenius determinant.
 * `MonoidHom.frobeniusOrder` (LMFDB `modlgal.frobenius_order`): the Frobenius order.
@@ -87,8 +86,8 @@ lemma kerGaloisFactor_restrictNormalHom (σ : Gal(AlgebraicClosure K/K)) :
 variable (𝔭 : Ideal (𝓞 K)) [𝔭.IsMaximal] (hur : ∀ (Q : Ideal (𝓞 (kerSplittingField ρ hρ)))
   [Q.IsPrime] [Q.LiesOver 𝔭], Algebra.IsUnramifiedAt (𝓞 K) Q)
 
-/-- The **Frobenius class** of a homomorphism `ρ : Gal(K̄/K) → H` with open kernel at a prime `𝔭`
-of `K` unramified in its splitting field `L`: the image under `ρ` of the conjugacy class of the
+/-- The **Frobenius class** of a homomorphism `ρ : Gal(K̄/K) → H` with open kernel at a prime `𝔭` of
+`K` unramified in its splitting field `L`: the image under `ρ` of the conjugacy class of the
 Frobenius elements of `Gal(L/K)` at the primes above `𝔭`, Tau Ceti's `NumberField.artinSymbol`. -/
 noncomputable def frobeniusConjClass : ConjClasses H :=
   (artinSymbol 𝔭 hur).map (kerGaloisFactor hρ)
@@ -117,9 +116,9 @@ variable {K : Type*} [Field K] [NumberField K] {n ℓ : ℕ}
 /-- A homomorphism `ρ : Gal(K̄/K) → GL_n(𝔽_ℓ)` from the absolute Galois group of a number field `K`
 (Mathlib's `Field.absoluteGaloisGroup K`) is a **mod-`ℓ` Galois representation** (LMFDB `modlgal`)
 if `ℓ` is prime and `ρ` is continuous for the discrete topology on `GL_n(𝔽_ℓ)`, that is, its kernel
-is open in the Krull topology. This is the case `G = GL_n` of `MonoidHom.IsModEllGaloisRepIn`,
-which allows values in the `𝔽_ℓ`-points of any algebraic group `G`; through an embedding
-`ι : G ⟶ GL_n`, such a representation gives one into `GL_n(𝔽_ℓ)`
+is open in the Krull topology. This is the case `G = GL_n` of `MonoidHom.IsModEllGaloisRepIn`, which
+allows values in the `𝔽_ℓ`-points of any algebraic group `G`; through an embedding `ι : G ⟶ GL_n`,
+such a representation gives one into `GL_n(𝔽_ℓ)`
 (`MonoidHom.IsModEllGaloisRepIn.isModEllGaloisRep_mapGL`). -/
 structure IsModEllGaloisRep : Prop where
   /-- The characteristic `ℓ` is prime. -/
@@ -153,14 +152,14 @@ variable (𝔭 : Ideal (𝓞 K)) [𝔭.IsMaximal] (hur : ∀ (Q : Ideal (𝓞 (s
 /-- The **conjugacy class of the Frobenius matrices** (LMFDB `modlgal.frobenius_matrix`) of a
 mod-`ℓ` Galois representation `ρ` at a prime `𝔭` of `K` at which `ρ` is unramified, that is, which
 is unramified in the splitting field `L` of `ρ`: the image under `ρ` of the conjugacy class of the
-Frobenius elements of `Gal(L/K)` at the primes above `𝔭`, Tau Ceti's `NumberField.artinSymbol`,
-that is, `MonoidHom.frobeniusConjClass` for `H = GL_n(𝔽_ℓ)`. -/
+Frobenius elements of `Gal(L/K)` at the primes above `𝔭`, Tau Ceti's `NumberField.artinSymbol`, that
+is, `MonoidHom.frobeniusConjClass` for `H = GL_n(𝔽_ℓ)`. -/
 noncomputable def frobeniusClass : ConjClasses (GL (Fin n) (ZMod ℓ)) :=
   frobeniusConjClass hρ 𝔭 hur
 
 /-- A **Frobenius matrix** (LMFDB `modlgal.frobenius_matrix`) of a mod-`ℓ` Galois representation `ρ`
-at a prime `𝔭` of `K` at which `ρ` is unramified: an element of the conjugacy class
-`frobeniusClass` of the images of the Frobenius elements at `𝔭`. -/
+at a prime `𝔭` of `K` at which `ρ` is unramified: an element of the conjugacy class `frobeniusClass`
+of the images of the Frobenius elements at `𝔭`. -/
 def IsFrobeniusMatrix (A : GL (Fin n) (ZMod ℓ)) : Prop :=
   ConjClasses.mk A = frobeniusClass hρ 𝔭 hur
 
@@ -191,9 +190,9 @@ noncomputable def frobeniusDet : (ZMod ℓ)ˣ :=
   Quotient.lift (s := IsConj.setoid _) GeneralLinearGroup.det
     (fun _ _ h ↦ isConj_iff_eq.mp (GeneralLinearGroup.det.map_isConj h)) (frobeniusClass hρ 𝔭 hur)
 
-/-- The **Frobenius order** (LMFDB `modlgal.frobenius_order`) of a mod-`ℓ` Galois representation
-`ρ` at a prime `𝔭` at which `ρ` is unramified: the order of `ρ(Frob_𝔭)` in `GL_n(𝔽_ℓ)`, which does
-not depend on the Frobenius matrix (`MonoidHom.frobeniusOrder_eq`), that is,
+/-- The **Frobenius order** (LMFDB `modlgal.frobenius_order`) of a mod-`ℓ` Galois representation `ρ`
+at a prime `𝔭` at which `ρ` is unramified: the order of `ρ(Frob_𝔭)` in `GL_n(𝔽_ℓ)`, which does not
+depend on the Frobenius matrix (`MonoidHom.frobeniusOrder_eq`), that is,
 `MonoidHom.frobeniusElementOrder` for `H = GL_n(𝔽_ℓ)`. -/
 noncomputable def frobeniusOrder : ℕ :=
   frobeniusElementOrder hρ 𝔭 hur

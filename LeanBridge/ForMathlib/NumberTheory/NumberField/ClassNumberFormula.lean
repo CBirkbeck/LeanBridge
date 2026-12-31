@@ -6,17 +6,17 @@ import TauCeti.NumberTheory.NumberField.DedekindZeta
 Mathlib's `NumberField.dedekindZeta_residue K` is the quantity `2 ^ r₁ (2π) ^ r₂ R h / (w √|D|)`,
 and `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT` is the limit of `(s - 1) ζ_K(s)` as the
 real number `s` tends to `1` from above. Tau Ceti continues `ζ_K(s) - ρ / (s - 1)` holomorphically
-to the half-plane `Re s > 1 - 1 / [K : ℚ]`. Together they give the analytic class number formula
-as a statement about the residue of the meromorphic continuation of `ζ_K` at `s = 1`.
+to the half-plane `Re s > 1 - 1 / [K : ℚ]`. Together they give the analytic class number formula as
+a statement about the residue of the meromorphic continuation of `ζ_K` at `s = 1`.
 
 ## Main results
 
 * `NumberField.exists_tendsto_sub_one_mul_dedekindZeta` (LMFDB `nf.class_number_formula`): `ζ_K`
-  continues holomorphically to `Re s > 1 - 1 / [K : ℚ]` minus `s = 1`, and `(s - 1) ζ_K(s)` tends
-  to `2 ^ r₁ (2π) ^ r₂ R h / (w √|D|)` as the complex number `s` tends to `1`.
+  continues holomorphically to `Re s > 1 - 1 / [K : ℚ]` minus `s = 1`, and `(s - 1) ζ_K(s)` tends to
+  `2 ^ r₁ (2π) ^ r₂ R h / (w √|D|)` as the complex number `s` tends to `1`.
 
-The continuation of `ζ_K` to the whole complex plane, which the LMFDB knowl also asserts, is
-Hecke's theorem, proved as `LeanBridge.classNumberFormula` in
+The continuation of `ζ_K` to the whole complex plane, which the LMFDB knowl also asserts, is Hecke's
+theorem, proved as `LeanBridge.classNumberFormula` in
 `LeanBridge.ForMathlib.NumberTheory.NumberField.DedekindZetaHecke`.
 -/
 

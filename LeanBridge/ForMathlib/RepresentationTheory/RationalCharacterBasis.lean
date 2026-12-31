@@ -10,10 +10,10 @@ complex character with values in `ℚ`, and the irreducible rational character a
 irreducible complex character `χ` is the sum `∑ σ ∘ χ` of its distinct Galois conjugates
 (`FDRep.rationalCharacter`). We prove the facts that the knowl states: the irreducible rational
 characters are rational characters, they form a `ℚ`-basis of the `ℚ`-vector space spanned by the
-rational characters, and rational characters are constant on the rational conjugacy classes. For
-the rational character table (LMFDB `group.rational_character_table`), the values of the
-irreducible rational characters on the rational classes, we prove that its entries do not depend on
-the representatives of the classes and that it is square.
+rational characters, and rational characters are constant on the rational conjugacy classes. For the
+rational character table (LMFDB `group.rational_character_table`), the values of the irreducible
+rational characters on the rational classes, we prove that its entries do not depend on the
+representatives of the classes and that it is square.
 
 The values of a character `χ` at `g` and at `g ^ k`, for `k` prime to the order of `g`, are
 conjugate by an automorphism of `ℂ` raising the roots of unity to the `k`-th power, which exists
@@ -22,13 +22,13 @@ because the cyclotomic polynomials are irreducible over `ℚ` and embeddings of 
 `ℂ` is rational. Writing a rational valued function `f` constant on the rational classes in the
 basis of irreducible characters, its coefficients `⟨χ, f⟩` are then rational and constant on the
 Galois orbits, so `f` is a `ℚ`-combination of the irreducible rational characters; with the
-`ℚ`-linear independence of the irreducible rational characters, this identifies their `ℚ`-span
-with the functions on the rational classes, whence both the basis and the squareness.
+`ℚ`-linear independence of the irreducible rational characters, this identifies their `ℚ`-span with
+the functions on the rational classes, whence both the basis and the squareness.
 
 ## Main definitions
 
-* `FDRep.rationalCharacterSpace` (LMFDB `group.representation.rational_character`): the
-  `ℚ`-vector space spanned by the rational characters.
+* `FDRep.rationalCharacterSpace` (LMFDB `group.representation.rational_character`): the `ℚ`-vector
+  space spanned by the rational characters.
 * `FDRep.irreducibleRationalCharacterBasis` (LMFDB `group.representation.rational_character`): the
   irreducible rational characters, as a `ℚ`-basis of the rational characters.
 
@@ -51,8 +51,8 @@ with the functions on the rational classes, whence both the basis and the square
   independent over `ℚ` and span the rational characters.
 * `FDRep.rationalCharacterTable_mk`: the entries of the rational character table do not depend on
   the representatives of the rational classes.
-* `FDRep.card_irreducibleRationalCharacters`: the rational character table is square, there being
-  as many irreducible rational characters as rational conjugacy classes.
+* `FDRep.card_irreducibleRationalCharacters`: the rational character table is square, there being as
+  many irreducible rational characters as rational conjugacy classes.
 -/
 
 open CategoryTheory IntermediateField Limits Module TauCeti
@@ -82,8 +82,8 @@ lemma IsPrimitiveRoot.exists_algEquiv_complex_apply_eq_pow (hζ : IsPrimitiveRoo
   exact ⟨σ, (hσ (AdjoinSimple.gen ℚ ζ)).trans (algHomAdjoinIntegralEquiv_symm_apply_gen ℚ hint _)⟩
 
 /-- **An algebraic number fixed by every automorphism of `ℂ` is rational**: every embedding of
-`ℚ(z)` into `ℂ` extends to an automorphism of `ℂ`, which fixes `z`, so `ℚ(z)` has a single
-embedding and degree `1`. -/
+`ℚ(z)` into `ℂ` extends to an automorphism of `ℂ`, which fixes `z`, so `ℚ(z)` has a single embedding
+and degree `1`. -/
 lemma Complex.exists_eq_ratCast_of_forall_algEquiv_apply_eq (hz : IsIntegral ℚ z)
     (h : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, σ z = z) : ∃ q : ℚ, z = q := by
   have : Countable ℚ⟮z⟯ := Complex.countable_adjoin_simple z
@@ -144,8 +144,8 @@ lemma exists_character_eq_rationalCharacter :
 
 variable [Simple X] in
 /-- **The irreducible rational character attached to an irreducible representation is a rational
-character** (LMFDB `group.representation.rational_character`): it is the character of the direct
-sum of representations affording the Galois conjugates of the character, and it is rational valued,
+character** (LMFDB `group.representation.rational_character`): it is the character of the direct sum
+of representations affording the Galois conjugates of the character, and it is rational valued,
 being fixed by the automorphisms of `ℂ`. -/
 lemma exists_isRationalCharacter_character_eq_rationalCharacter :
     ∃ Y : FDRep ℂ G, Y.IsRationalCharacter ∧ Y.character = X.rationalCharacter := by
@@ -226,10 +226,10 @@ lemma sum_algEquiv_character_mul_eq {V : Type} [AddCommGroup V] [Module ℂ V] [
   exact congrArg (· * _) <| Representation.map_character_eq_character_pow ρ pow_card_eq_one'
     σ.toRingEquiv.toRingHom fun μ hμ ↦ hζ.map_eq_pow _ (hζ.autToPow_spec ℚ σ).symm hμ
 
-/-- **A rational valued function constant on the rational classes is a `ℚ`-linear combination of
-the irreducible rational characters**: its coefficients `⟨χ, f⟩` in the basis of irreducible
-characters are algebraic numbers fixed by the automorphisms of `ℂ`, hence rational, and they are
-constant on the Galois orbits of the irreducible characters. -/
+/-- **A rational valued function constant on the rational classes is a `ℚ`-linear combination of the
+irreducible rational characters**: its coefficients `⟨χ, f⟩` in the basis of irreducible characters
+are algebraic numbers fixed by the automorphisms of `ℂ`, hence rational, and they are constant on
+the Galois orbits of the irreducible characters. -/
 lemma mem_span_irreducibleRationalCharacters (hf : ∀ g, ∃ q : ℚ, f g = q)
     (hfc : ∀ x y, IsRationallyConj x y → f x = f y) :
     f ∈ Submodule.span ℚ (irreducibleRationalCharacters G) := by
@@ -304,9 +304,9 @@ lemma mem_span_irreducibleRationalCharacters (hf : ∀ g, ∃ q : ℚ, f g = q)
     exact zero_mem _
 
 /-- **The irreducible rational characters are linearly independent over `ℚ`** (LMFDB
-`group.representation.rational_character`): they are the sums of the irreducible characters over
-the distinct Galois orbits, which are disjoint, and the irreducible characters are linearly
-independent. -/
+`group.representation.rational_character`): they are the sums of the irreducible characters over the
+distinct Galois orbits, which are disjoint, and the irreducible characters are linearly independent.
+-/
 lemma linearIndepOn_irreducibleRationalCharacters :
     LinearIndepOn ℚ id (irreducibleRationalCharacters G) := by
   classical
@@ -383,10 +383,10 @@ lemma rationalCharacterTable_mk (g : G) :
   exact hY.character_eq_of_isRationallyConj (Quotient.mk_out (s := IsRationallyConj.setoid G) g)
 
 variable (G) in
-/-- **The rational character table is square** (LMFDB `group.rational_character_table`): there
-are as many irreducible rational characters as rational conjugacy classes. Their `ℚ`-span is the
-space of rational valued functions constant on the rational classes, whose dimension is the number
-of rational classes. -/
+/-- **The rational character table is square** (LMFDB `group.rational_character_table`): there are
+as many irreducible rational characters as rational conjugacy classes. Their `ℚ`-span is the space
+of rational valued functions constant on the rational classes, whose dimension is the number of
+rational classes. -/
 lemma card_irreducibleRationalCharacters :
     Nat.card (irreducibleRationalCharacters G) = Nat.card (RatConjClasses G) := by
   classical

@@ -7,26 +7,26 @@ import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 /-!
 # Cusp forms with a multiplier decay exponentially at the cusps
 
-Let `G` be a subgroup of finite index of `SL(2, ℤ)` and `v : G → S¹` any multiplier, of finite
-or infinite order. A cusp form `f` of weight `k` and multiplier `v` on `G` vanishes at every cusp,
-but its translates `F = f ∣[k] γ`, `γ ∈ SL(2, ℤ)`, are in general not periodic: a translation
-`z ↦ z + h` of the conjugate group `γ⁻¹ G γ` only multiplies `F` by a number `c` of absolute
-value `1`. Writing `c = e^{2πiκ}` with `0 < κ ≤ 1`, the function `e^{-2πiκz/h} F(z)` is periodic,
-and `e^{-2πiκz/h} F(z) e^{2πiz/h} → 0` at `i∞`, so it is bounded there by the removable
-singularity of `UpperHalfPlane.isBoundedAtImInfty_of_tendsto_mul_qParam`. Hence
-`F(z) = O(e^{-2πκy/h})`: cusp forms with a multiplier decay exponentially at every cusp. With the
-invariance of `y^k |f(z)|²` under `G` (as `|v| = 1`), Mathlib's
-`ModularGroup.exists_bound_of_subgroup_invariant` then bounds `y^k |f(z)|²` on all of `ℍ`, as
-Mathlib's `CuspFormClass.petersson_bounded_left` does for the trivial multiplier.
+Let `G` be a subgroup of finite index of `SL(2, ℤ)` and `v : G → S¹` any multiplier, of finite or
+infinite order. A cusp form `f` of weight `k` and multiplier `v` on `G` vanishes at every cusp, but
+its translates `F = f ∣[k] γ`, `γ ∈ SL(2, ℤ)`, are in general not periodic: a translation
+`z ↦ z + h` of the conjugate group `γ⁻¹ G γ` only multiplies `F` by a number `c` of absolute value
+`1`. Writing `c = e^{2πiκ}` with `0 < κ ≤ 1`, the function `e^{-2πiκz/h} F(z)` is periodic, and
+`e^{-2πiκz/h} F(z) e^{2πiz/h} → 0` at `i∞`, so it is bounded there by the removable singularity of
+`UpperHalfPlane.isBoundedAtImInfty_of_tendsto_mul_qParam`. Hence `F(z) = O(e^{-2πκy/h})`: cusp forms
+with a multiplier decay exponentially at every cusp. With the invariance of `y^k |f(z)|²` under `G`
+(as `|v| = 1`), Mathlib's `ModularGroup.exists_bound_of_subgroup_invariant` then bounds
+`y^k |f(z)|²` on all of `ℍ`, as Mathlib's `CuspFormClass.petersson_bounded_left` does for the
+trivial multiplier.
 
 ## Main results
 
-* `UpperHalfPlane.isBigO_exp_of_vadd_eq_mul`: a holomorphic `F` with `F(z + h) = c F(z)`,
-  `|c| = 1` and `h > 0`, tending to `0` at `i∞`, is `O(e^{-2πκy/h})` for some `κ > 0`.
+* `UpperHalfPlane.isBigO_exp_of_vadd_eq_mul`: a holomorphic `F` with `F(z + h) = c F(z)`, `|c| = 1`
+  and `h > 0`, tending to `0` at `i∞`, is `O(e^{-2πκy/h})` for some `κ > 0`.
 * `ModularForm.exists_slash_vadd_eq_mul`: the translates of a cusp form with a multiplier are
   quasi-periodic.
-* `ModularForm.exists_norm_petersson_le`: for a cusp form `f` of weight `k` and multiplier `v` on
-  a subgroup of finite index of `SL(2, ℤ)`, `y^k |f(z)|²` is bounded on `ℍ`.
+* `ModularForm.exists_norm_petersson_le`: for a cusp form `f` of weight `k` and multiplier `v` on a
+  subgroup of finite index of `SL(2, ℤ)`, `y^k |f(z)|²` is bounded on `ℍ`.
 -/
 
 open UpperHalfPlane hiding I
@@ -125,9 +125,9 @@ lemma isZeroAtImInfty_slash_of_mem_multiplierCuspSpace
   exact ⟨γ, by simp [mapGL]⟩
 
 /-- **The translates of a cusp form with a multiplier are quasi-periodic**: for `f` of weight `k`
-and multiplier `v` on a subgroup `G` of finite index of `SL(2, ℤ)` and `γ ∈ SL(2, ℤ)`, some
-`h > 0` and `c` with `|c| = 1` give `(f ∣[k] γ)(z + h) = c (f ∣[k] γ)(z)`: `h` is the width at
-`∞` of `γ⁻¹ G γ` and `c` the value of `v` at `γ (1, h; 0, 1) γ⁻¹ ∈ G`. -/
+and multiplier `v` on a subgroup `G` of finite index of `SL(2, ℤ)` and `γ ∈ SL(2, ℤ)`, some `h > 0`
+and `c` with `|c| = 1` give `(f ∣[k] γ)(z + h) = c (f ∣[k] γ)(z)`: `h` is the width at `∞` of
+`γ⁻¹ G γ` and `c` the value of `v` at `γ (1, h; 0, 1) γ⁻¹ ∈ G`. -/
 lemma exists_slash_vadd_eq_mul (hf : f ∈ multiplierCuspSpace k (multiplierMapGL v)) :
     ∃ h : ℝ, 0 < h ∧ ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ τ : ℍ, (f ∣[k] γ) (h +ᵥ τ) = c * (f ∣[k] γ) τ := by
   have : (toConjAct (γ : GL (Fin 2) ℝ)⁻¹ • (G : Subgroup (GL (Fin 2) ℝ))).IsArithmetic := by
@@ -168,10 +168,10 @@ lemma isBoundedAtImInfty_norm_petersson_smul (hf : f ∈ multiplierCuspSpace k (
   exact (hO2.trans_tendsto <| (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero k _
     (by positivity)).comp (tendsto_comap : Tendsto UpperHalfPlane.im atImInfty atTop)).isBigO_one ℝ
 
-/-- **Cusp forms with a multiplier are bounded in the Petersson norm** (any multiplier, of finite
-or infinite order): for `f` of weight `k` and multiplier `v` on a subgroup `G` of finite index of
-`SL(2, ℤ)`, `y^k |f(z)|²` is bounded on `ℍ`. It is invariant under `G`, since `|v| = 1`, and
-bounded at every cusp by the exponential decay of the translates of `f`. -/
+/-- **Cusp forms with a multiplier are bounded in the Petersson norm** (any multiplier, of finite or
+infinite order): for `f` of weight `k` and multiplier `v` on a subgroup `G` of finite index of
+`SL(2, ℤ)`, `y^k |f(z)|²` is bounded on `ℍ`. It is invariant under `G`, since `|v| = 1`, and bounded
+at every cusp by the exponential decay of the translates of `f`. -/
 lemma exists_norm_petersson_le (hf : f ∈ multiplierCuspSpace k (multiplierMapGL v)) :
     ∃ C, ∀ τ, ‖petersson k f f τ‖ ≤ C := by
   have hcont : Continuous f := hf.1.1.continuous

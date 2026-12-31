@@ -7,20 +7,20 @@ import TauCeti.Topology.NoetherianSpace.ConnectedComponents
 # Geometric components
 
 A geometric component (LMFDB `ag.geom_component`) of a smooth scheme `X` of finite type over a field
-`K` is an irreducible component of its base change `X_K̄ = X ×_K K̄` to an algebraic closure `K̄`
-of `K` (`AlgebraicGeometry.Scheme.geometricBaseChangeScheme`, the scheme underlying LeanBridge's
+`K` is an irreducible component of its base change `X_K̄ = X ×_K K̄` to an algebraic closure `K̄` of
+`K` (`AlgebraicGeometry.Scheme.geometricBaseChangeScheme`, the scheme underlying LeanBridge's
 `AlgebraicGeometry.Scheme.geometricBaseChange`).
 
 A scheme `Y` smooth over a field has regular local rings, so a connected open subscheme of `Y` is
-irreducible (Tau Ceti's `TauCeti.AlgebraicGeometry.Smooth.irreducibleSpace_of_connectedSpace`).
-When `Y` is Noetherian its connected components are open, so they are irreducible, and they are
-then exactly its irreducible components. As `X_K̄` is smooth and of finite type over `K̄`, hence
+irreducible (Tau Ceti's `TauCeti.AlgebraicGeometry.Smooth.irreducibleSpace_of_connectedSpace`). When
+`Y` is Noetherian its connected components are open, so they are irreducible, and they are then
+exactly its irreducible components. As `X_K̄` is smooth and of finite type over `K̄`, hence
 Noetherian, its irreducible components are its connected components, and they are finitely many.
 
-An element `σ` of the absolute Galois group `Gal(K̄/K)` (Mathlib's `Field.absoluteGaloisGroup K`,
-by definition `K̄ ≃ₐ[K] K̄`) acts on `X_K̄ = X ×_K K̄` through the second factor, by the
-automorphism `id × Spec(σ)` of the fibre product. Pulling back irreducible components along these
-homeomorphisms gives an action of `Gal(K̄/K)` on the set of geometric components.
+An element `σ` of the absolute Galois group `Gal(K̄/K)` (Mathlib's `Field.absoluteGaloisGroup K`, by
+definition `K̄ ≃ₐ[K] K̄`) acts on `X_K̄ = X ×_K K̄` through the second factor, by the automorphism
+`id × Spec(σ)` of the fibre product. Pulling back irreducible components along these homeomorphisms
+gives an action of `Gal(K̄/K)` on the set of geometric components.
 
 ## Main definitions
 
@@ -38,8 +38,8 @@ homeomorphisms gives an action of `Gal(K̄/K)` on the set of geometric component
 * `AlgebraicGeometry.Scheme.irreducibleComponents_eq_range_connectedComponent`: the irreducible
   components of a Noetherian scheme smooth over a field are its connected components.
 * `AlgebraicGeometry.Scheme.geometricComponents_eq_range_connectedComponent` (LMFDB
-  `ag.geom_component`): the geometric components of a smooth scheme of finite type over a field
-  are the connected components of `X_K̄`.
+  `ag.geom_component`): the geometric components of a smooth scheme of finite type over a field are
+  the connected components of `X_K̄`.
 * `AlgebraicGeometry.Scheme.finite_geometricComponents` (LMFDB `ag.geom_component`): there are
   finitely many geometric components.
 -/
@@ -81,8 +81,8 @@ variable (X : Scheme.{u}) [X.Over (Spec (.of K))]
 
 variable (K) in
 /-- The base change `X_K̄ = X ×_K K̄` of a scheme `X` over a field `K` to the algebraic closure `K̄`
-of `K`, as a scheme: the fibre product of `X ⟶ Spec K` and `Spec K̄ ⟶ Spec K`, the scheme
-underlying LeanBridge's `AlgebraicGeometry.Scheme.geometricBaseChange`. -/
+of `K`, as a scheme: the fibre product of `X ⟶ Spec K` and `Spec K̄ ⟶ Spec K`, the scheme underlying
+LeanBridge's `AlgebraicGeometry.Scheme.geometricBaseChange`. -/
 noncomputable abbrev geometricBaseChangeScheme : Scheme.{u} :=
   pullback (X ↘ Spec (.of K)) (Spec.map (CommRingCat.ofHom (algebraMap K (AlgebraicClosure K))))
 

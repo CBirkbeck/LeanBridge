@@ -15,11 +15,11 @@ differed from `1`. At a prime `ℓ ∤ #G` the local height is `1` as soon as th
 `φ` to `Gal(ℚ̄_ℓ/ℚ_ℓ)` kills the inertia subgroup. This holds at all but finitely many primes, so
 the product has finitely many factors different from `1`.
 
-The kernel of `φ` is open, so it contains the subgroup fixing `ℚ(α)` for some algebraic integer
-`α`. Let `g` be the minimal polynomial of `α` over `ℤ`. Then `g'(α) ≠ 0`, and the constant
-coefficient of the minimal polynomial of `g'(α)` over `ℤ` gives a nonzero integer `N` with
-`g'(α) h(α) = N` for some `h ∈ ℤ[X]`. At a prime `ℓ ∤ N`, the image `x` of `α` in `ℚ̄_ℓ` is a root
-of `g` at which `g'` is a unit, so `ℚ_ℓ(x)` is unramified over `ℚ_ℓ` (Tau Ceti's
+The kernel of `φ` is open, so it contains the subgroup fixing `ℚ(α)` for some algebraic integer `α`.
+Let `g` be the minimal polynomial of `α` over `ℤ`. Then `g'(α) ≠ 0`, and the constant coefficient of
+the minimal polynomial of `g'(α)` over `ℤ` gives a nonzero integer `N` with `g'(α) h(α) = N` for
+some `h ∈ ℤ[X]`. At a prime `ℓ ∤ N`, the image `x` of `α` in `ℚ̄_ℓ` is a root of `g` at which `g'`
+is a unit, so `ℚ_ℓ(x)` is unramified over `ℚ_ℓ` (Tau Ceti's
 `TauCeti.isUnramified_of_adjoin_eq_top_of_isUnit_aeval_derivative`) and `x` lies in the maximal
 unramified extension of `ℚ_ℓ`, which inertia fixes. So the image of inertia in `Gal(ℚ̄/ℚ)` fixes
 `α`, hence lies in the kernel of `φ`.
@@ -33,8 +33,8 @@ unramified extension of `ℚ_ℓ`, which inertia fixes. So the image of inertia 
   `Gal(ℚ̄/ℚ)` to a discrete group kills the inertia subgroups at all the primes outside a finite
   set.
 * `NumberField.WeightFunction.finite_mulSupport_inertialHeight` (LMFDB
-  `nf.inertial_height_function`): the product defining the inertial height has finitely many
-  factors different from `1`.
+  `nf.inertial_height_function`): the product defining the inertial height has finitely many factors
+  different from `1`.
 -/
 
 open Field IntermediateField Polynomial TauCeti ValuativeRel
@@ -183,11 +183,11 @@ lemma localHeight_eq_one {p : ℕ} [Fact p.Prime] {ψ : absoluteGaloisGroup ℚ_
   rw [localHeight, h, NNReal.coe_zero, NNReal.rpow_zero]
 
 variable [DiscreteTopology G] in
-/-- **The product defining the inertial height has finitely many factors different from `1`**
-(LMFDB `nf.inertial_height_function`): for a finite group `G`, the inertial height of a continuous
-homomorphism `φ : Gal(ℚ̄/ℚ) → G` is the `finprod` over the primes `ℓ` of `H ℓ (φ_ℓ)` if `ℓ ∣ #G`
-and of the local height `H_{w,ℓ}(φ_ℓ)` if `ℓ ∤ #G`, and these factors are `1` outside a finite set
-of primes, since `φ` is unramified outside a finite set of primes. -/
+/-- **The product defining the inertial height has finitely many factors different from `1`** (LMFDB
+`nf.inertial_height_function`): for a finite group `G`, the inertial height of a continuous
+homomorphism `φ : Gal(ℚ̄/ℚ) → G` is the `finprod` over the primes `ℓ` of `H ℓ (φ_ℓ)` if `ℓ ∣ #G` and
+of the local height `H_{w,ℓ}(φ_ℓ)` if `ℓ ∤ #G`, and these factors are `1` outside a finite set of
+primes, since `φ` is unramified outside a finite set of primes. -/
 lemma finite_mulSupport_inertialHeight [Finite G]
     (H : ∀ (ℓ : ℕ) [Fact ℓ.Prime], (absoluteGaloisGroup ℚ_[ℓ] →ₜ* G) → ℝ≥0)
     (φ : absoluteGaloisGroup ℚ →ₜ* G) :

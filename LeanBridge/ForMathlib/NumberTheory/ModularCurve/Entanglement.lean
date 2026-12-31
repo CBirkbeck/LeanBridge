@@ -5,10 +5,10 @@ import Mathlib.GroupTheory.Index
 # The entanglement index of a subgroup of `GL₂(ℤ̂)`
 
 As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL₂(ℤ̂)` is the product
-`∏_ℓ GL₂(ℤ_ℓ)`, so the projections of a subgroup `H` to the factors `GL₂(ℤ_ℓ)` are its images
-under the coordinate projections. The entanglement index of `H` is its index in the direct product
-`G = ∏_ℓ H_ℓ` of these projections, and the entanglement quotient is `G / H` when `H` is normal
-in `G`.
+`∏_ℓ GL₂(ℤ_ℓ)`, so the projections of a subgroup `H` to the factors `GL₂(ℤ_ℓ)` are its images under
+the coordinate projections. The entanglement index of `H` is its index in the direct product
+`G = ∏_ℓ H_ℓ` of these projections, and the entanglement quotient is `G / H` when `H` is normal in
+`G`.
 
 ## Main definitions
 

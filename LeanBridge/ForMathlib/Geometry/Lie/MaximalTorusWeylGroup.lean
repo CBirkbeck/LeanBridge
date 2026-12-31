@@ -22,8 +22,8 @@ finite index in its normalizer, by Tau Ceti's
 `TauCeti.Lie.IsMaximalTorus.finite_normalizerQuotient`, so its Weyl group is the finite group
 `N_G(T) / T`, and conjugate maximal tori have isomorphic Weyl groups: one may speak of the Weyl
 group of `G`. Compactness and connectedness are needed, although the knowl says only "a Lie group":
-for `G = ℝ × U(1)`, or the disconnected `U(1) × C₂`, the centralizer of the maximal torus
-`T = U(1)` is `G ≠ T`.
+for `G = ℝ × U(1)`, or the disconnected `U(1) × C₂`, the centralizer of the maximal torus `T = U(1)`
+is `G ≠ T`.
 
 ## Main definitions
 
@@ -35,8 +35,8 @@ for `G = ℝ × U(1)`, or the disconnected `U(1) × C₂`, the centralizer of th
 ## Main results
 
 * `Subgroup.weylGroupToMulAut_injective`: the Weyl group embeds into `Aut(H)`.
-* `Subgroup.mem_range_weylGroupToMulAut_iff`: its image consists of the automorphisms of `H`
-  induced by conjugation within `G`.
+* `Subgroup.mem_range_weylGroupToMulAut_iff`: its image consists of the automorphisms of `H` induced
+  by conjugation within `G`.
 * `TauCeti.Lie.IsMaximalTorus.setOfPred_isMaximalTorus_eq`: the maximal tori of a compact Lie group
   are the conjugates of any one of them.
 * `TauCeti.Lie.IsMaximalTorus.finiteIndex_subgroupOf_normalizer`: a maximal torus has finite index

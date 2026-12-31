@@ -85,9 +85,9 @@ lemma HasSelfTwist.exists_kroneckerChar_of_ne_one (hf : f.HasSelfTwist ψ) (hψ 
   hf.exists_kroneckerChar_of_isQuadratic hf.isQuadratic_character hψ
 
 /-- **The self twists of a newform** (LMFDB `cmf.self_twist_field`): an inner twist `(χ, f)` of `f`
-that is a self twist arises either from the trivial character (of modulus `1`) or from the
-Kronecker character of a quadratic field `ℚ(√D)`, by which `f` has complex multiplication if
-`D < 0` and real multiplication if `D > 1`. -/
+that is a self twist arises either from the trivial character (of modulus `1`) or from the Kronecker
+character of a quadratic field `ℚ(√D)`, by which `f` has complex multiplication if `D < 0` and real
+multiplication if `D > 1`. -/
 lemma eq_one_or_exists_kroneckerChar_of_mk_self_mem_innerTwists
     {x : Σ M : ℕ+, DirichletCharacter ℂ M} (hx : (x, f) ∈ f.innerTwists) : x = ⟨1, 1⟩ ∨
       ∃ (D : ℤ) (hD : D.IsFundamentalDiscr),
@@ -102,9 +102,9 @@ lemma eq_one_or_exists_kroneckerChar_of_mk_self_mem_innerTwists
     exact Or.inl rfl
   · exact Or.inr <| hf.exists_kroneckerChar_of_ne_one hχ
 
-/-- The **discriminant of the self twist field** of `f` for a self twist `ψ`
-(LMFDB `cmf.self_twist_field`): the unique fundamental discriminant `D` with `ψ = (D/·)`, by which
-the LMFDB identifies the field `K = ℚ(√D)`; it is `1` for the trivial character. -/
+/-- The **discriminant of the self twist field** of `f` for a self twist `ψ` (LMFDB
+`cmf.self_twist_field`): the unique fundamental discriminant `D` with `ψ = (D/·)`, by which the
+LMFDB identifies the field `K = ℚ(√D)`; it is `1` for the trivial character. -/
 noncomputable def HasSelfTwist.discr (hf : f.HasSelfTwist ψ) : ℤ :=
   haveI : NeZero M := ⟨hf.1⟩
   ψ.quadraticDiscr hf.2.1 hf.isQuadratic_character

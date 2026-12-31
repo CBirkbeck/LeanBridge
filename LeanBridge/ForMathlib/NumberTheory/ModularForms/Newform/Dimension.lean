@@ -9,8 +9,8 @@ nebentypus `χ`, this is also the dimension of the vector space spanned by its e
 or over any subfield of `ℂ`: the newforms are linearly independent over `ℂ`. Over the character
 field `ℚ(χ)`, this is the relative dimension of `S_k^{new}(N, χ)`.
 
-The dimension of a newform `f` is the dimension of its newform subspace `V_f`, equivalently the
-size of its Galois orbit, and its relative dimension is the dimension of the `χ`-part of `V_f`,
+The dimension of a newform `f` is the dimension of its newform subspace `V_f`, equivalently the size
+of its Galois orbit, and its relative dimension is the dimension of the `χ`-part of `V_f`,
 equivalently the number of Galois conjugates of `f` with the nebentypus `χ` of `f`. The LMFDB states
 that the dimension is the degree `[ℚ(f) : ℚ]` of the coefficient field, and that the relative
 dimension is `[ℚ(f) : ℚ(χ)]` (LMFDB `cmf.relative_dimension`). Both hold in every weight: the first
@@ -20,8 +20,8 @@ is `HeckeRing.GL2.Newform.dimension_eq_finrank`, and the second is
 ## Main definitions
 
 * `HeckeRing.GL2.Newform.dimension`: the dimension of a newform (LMFDB `cmf.dimension`).
-* `HeckeRing.GL2.Newform.relativeDimension`: the relative dimension of a newform
-  (LMFDB `cmf.dimension`).
+* `HeckeRing.GL2.Newform.relativeDimension`: the relative dimension of a newform (LMFDB
+  `cmf.dimension`).
 
 ## Main results
 
@@ -43,8 +43,8 @@ namespace HeckeRing.GL2.Newform
 variable {N : ℕ} [NeZero N] {k : ℤ} {f g : Newform N k}
 
 /-- **The eigenforms of `S_k^{new}(N, χ)` span a space of its dimension over any subfield of `ℂ`**:
-over `ℚ` (`K = ⊥`) this is the dimension of the space of newforms of nebentypus `χ`
-(LMFDB `cmf.dimension`), and over the character field `ℚ(χ)` its relative dimension. -/
+over `ℚ` (`K = ⊥`) this is the dimension of the space of newforms of nebentypus `χ` (LMFDB
+`cmf.dimension`), and over the character field `ℚ(χ)` its relative dimension. -/
 lemma finrank_span_toCuspForm_eq_finrank (K : IntermediateField ℚ ℂ) (χ : (ZMod N)ˣ →* ℂˣ) :
     Module.finrank K (Submodule.span K ((fun g : Newform N k ↦ g.toCuspForm) '' {g | g.χ = χ})) =
     Module.finrank ℂ ↥(cuspFormsNew N k ⊓ cuspFormCharSpace k χ) := by
@@ -74,16 +74,16 @@ lemma IsGaloisConjugate.dimension_eq (hfg : f.IsGaloisConjugate g) : f.dimension
   rw [dimension, dimension, hfg.newformSubspace_eq]
 
 variable (f) in
-/-- **The dimension of a newform is the degree of its coefficient field**, in every weight
-(LMFDB `cmf.decomposition.new.gamma0chi`, `cmf.dimension`). -/
+/-- **The dimension of a newform is the degree of its coefficient field**, in every weight (LMFDB
+`cmf.decomposition.new.gamma0chi`, `cmf.dimension`). -/
 lemma dimension_eq_finrank : f.dimension = Module.finrank ℚ (CoefficientField f) :=
   f.dimension_eq_ncard_galoisOrbit.trans f.ncard_galoisOrbit_eq
 
 variable (f) in
 /-- The **relative dimension** of a newform `f` of nebentypus `χ` (LMFDB `cmf.dimension`): the
 dimension of the `χ`-part `V_f ∩ S_k(N, χ)` of its newform subspace, equivalently the number of
-Galois conjugates of `f` with nebentypus `χ` (`relativeDimension_eq_ncard`). The LMFDB defines it
-as the dimension over the character field `ℚ(χ)` of the rational structure of `V_f`; both are the
+Galois conjugates of `f` with nebentypus `χ` (`relativeDimension_eq_ncard`). The LMFDB defines it as
+the dimension over the character field `ℚ(χ)` of the rational structure of `V_f`; both are the
 degree `[ℚ(f) : ℚ(χ)]` (LMFDB `cmf.relative_dimension`), by `relativeDimension_eq_finrank` and
 `finrank_rationalPiece`, in `Newform/RationalStructure.lean`. -/
 noncomputable def relativeDimension : ℕ :=

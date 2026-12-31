@@ -25,10 +25,10 @@ namespace Group
 
 variable (G : Type*) [Group G]
 
-/-- The **minimal permutation degree** of a finite group `G` (LMFDB `group.permutation_degree`):
-the least positive integer `n` such that `G` embeds in the symmetric group `S_n`, i.e. has a
-faithful permutation representation of degree `n`. For an infinite group there is no such `n`, and
-the value is the junk `0`. -/
+/-- The **minimal permutation degree** of a finite group `G` (LMFDB `group.permutation_degree`): the
+least positive integer `n` such that `G` embeds in the symmetric group `S_n`, i.e. has a faithful
+permutation representation of degree `n`. For an infinite group there is no such `n`, and the value
+is the junk `0`. -/
 noncomputable def minPermDegree : ℕ :=
   sInf {n | 0 < n ∧ ∃ f : G →* Perm (Fin n), Injective f}
 

@@ -8,8 +8,8 @@ A Sato–Tate group is a compact subgroup `G` of its ambient group, `USp(d)` or 
 `st_group.definition`), and its moments and other invariants are computed from the distribution of
 the characteristic polynomials of its elements, the pushforward of its Haar probability measure
 (`SatoTateGroup.charpolyDistribution`): the moment sequences of the coefficients `aᵢ` are the
-moments of this distribution. It depends on how `G` is embedded in its ambient group, but only up
-to conjugacy (LMFDB `st_group.embedding`).
+moments of this distribution. It depends on how `G` is embedded in its ambient group, but only up to
+conjugacy (LMFDB `st_group.embedding`).
 
 * Conjugate groups have the same distribution, hence the same moment sequences: the characteristic
   polynomial is invariant under conjugation, and the conjugation is an isomorphism of compact
@@ -43,8 +43,8 @@ to conjugacy (LMFDB `st_group.embedding`).
 
 * `SatoTateGroup.moment_charpolyCoeff_eq_integral`: the moment sequence of `aᵢ` is the sequence of
   moments of the distribution of the characteristic polynomials.
-* `SatoTateGroup.charpolyDistribution_conj` (LMFDB `st_group.embedding`): conjugate Sato–Tate
-  groups have the same distribution of characteristic polynomials.
+* `SatoTateGroup.charpolyDistribution_conj` (LMFDB `st_group.embedding`): conjugate Sato–Tate groups
+  have the same distribution of characteristic polynomials.
 * `SatoTateGroup.moment_charpolyCoeff_conj`: conjugate Sato–Tate groups have the same moment
   sequences.
 * `SatoTateGroup.charpolyDistribution_regularCubeRoots_ne` (LMFDB `st_group.embedding`): the

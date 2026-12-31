@@ -13,8 +13,8 @@ containing `6`. For suitable `a₄`, `a₆ ∈ O`, chosen by the Chinese remaind
 (`WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_of_six_notMem`):
 
 * its invariant `c₄ = 1 - 48a₄` is a unit at every prime containing `2` or `3`;
-* `2c₆ + 3c₄ = 1 - 1728a₆`, so once `a₆` lies in every prime other than `𝔭` containing `c₄`, no
-  such prime contains `c₆`, hence none contains both `c₄` and the discriminant, and the equation is
+* `2c₆ + 3c₄ = 1 - 1728a₆`, so once `a₆` lies in every prime other than `𝔭` containing `c₄`, no such
+  prime contains `c₆`, hence none contains both `c₄` and the discriminant, and the equation is
   minimal at every prime other than `𝔭`;
 * at `𝔭` it has `v(c₄) = 4` and `v(c₆) ≥ 7`, so its discriminant is nonzero, and the scaling of its
   short form by a uniformiser is integral with a unit `c₄`, so that its obstruction exponent at `𝔭`
@@ -29,8 +29,8 @@ greater than one some elliptic curve has no global minimal model
 
 ## Main results
 
-* `WeierstrassCurve.obstructionExponentAt_baseChange_eq_one`: an integral equation with
-  `v(c₄) = 4` and `v(c₆) ≥ 6` at a prime not containing `6` has obstruction exponent one there.
+* `WeierstrassCurve.obstructionExponentAt_baseChange_eq_one`: an integral equation with `v(c₄) = 4`
+  and `v(c₆) ≥ 6` at a prime not containing `6` has obstruction exponent one there.
 * `WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_of_six_notMem`: every height-one prime not
   containing `6` is the exceptional prime of a semi-global minimal model of some elliptic curve.
 * `WeierstrassCurve.exists_globalMinimalityClass_eq` (LMFDB `ec.global_minimal_model`): every ideal

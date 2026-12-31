@@ -19,12 +19,11 @@ conjugates over `F`, over the embeddings `σ : F(χ) → ℂ` over `F` (`FDRep.g
   being positive by Brauer's theorem;
 * some irreducible representation over `F` contains `χ`, exactly `m` times, with character `m ψ`;
 * the characters afforded over `F` are the `ℕ`-combinations of the `m ψ` over the rows `χ` of the
-  character table, so that `lin_F(G)` is the least degree `θ(1)` of a faithful such combination
-  `θ`, and `irr_F(G)` is the least `m ψ(1)` over the faithful rows `χ`, or `-1` if no row is
-  faithful.
+  character table, so that `lin_F(G)` is the least degree `θ(1)` of a faithful such combination `θ`,
+  and `irr_F(G)` is the least `m ψ(1)` over the faithful rows `χ`, or `-1` if no row is faithful.
 
-Over `ℚ`, `ψ` is the irreducible rational character `FDRep.rationalCharacter`, and over `ℝ` the
-real orbit sum `FDRep.realCharacter`.
+Over `ℚ`, `ψ` is the irreducible rational character `FDRep.rationalCharacter`, and over `ℝ` the real
+orbit sum `FDRep.realCharacter`.
 
 ## Main results
 
@@ -32,13 +31,13 @@ real orbit sum `FDRep.realCharacter`.
   Galois conjugates over `F` of an irreducible character is a character with values in `F`.
 * `FDRep.galoisOrbitSum_faithful_iff_forall`, `FDRep.galoisOrbitSum_faithful_iff` (LMFDB
   `group.min_faithful_linear`): it is faithful exactly when each summand is, that is when `χ` is.
-* `FDRep.isLeast_schurIndex_galoisOrbitSum` (LMFDB `group.min_faithful_linear`): exactly Schur
-  index many copies of `ψ` are needed over `F`.
+* `FDRep.isLeast_schurIndex_galoisOrbitSum` (LMFDB `group.min_faithful_linear`): exactly Schur index
+  many copies of `ψ` are needed over `F`.
 * `FDRep.exists_simple_finrank_hom_baseChange_eq_schurIndex`: some irreducible representation over
   `F` contains `χ`, exactly Schur index many times.
 * `FDRep.exists_character_eq_iff_mem_closure_range` (LMFDB `group.min_faithful_linear`): the
-  characters afforded over `F` are the `ℕ`-combinations of the `m ψ` over the rows of the
-  character table.
+  characters afforded over `F` are the `ℕ`-combinations of the `m ψ` over the rows of the character
+  table.
 * `linearDegree_eq`, `irreducibleDegree_eq` (LMFDB `group.min_faithful_linear`): `lin_F(G)` and
   `irr_F(G)` from the character table and the Schur indices over `F`.
 * `linearDegree_rat_eq`, `linearDegree_real_eq`, `irreducibleDegree_rat_eq`,
@@ -109,8 +108,8 @@ lemma galoisOrbitSum_faithful_iff [Simple V] :
     exact funext fun g ↦ univ.sum_apply g Φ
   exact hsum ▸ V.sum_faithful_iff hs ⟨(V.characterField F).val, rfl⟩
 
-/-- **The sum of the Galois conjugates over `F` of an irreducible character is faithful exactly
-when each of the summands is** (LMFDB `group.min_faithful_linear`): each summand `σ ∘ χ` is faithful
+/-- **The sum of the Galois conjugates over `F` of an irreducible character is faithful exactly when
+each of the summands is** (LMFDB `group.min_faithful_linear`): each summand `σ ∘ χ` is faithful
 exactly when `χ` is, the embedding `σ` being injective. -/
 lemma galoisOrbitSum_faithful_iff_forall [Simple V] :
     (∀ g, V.galoisOrbitSum F g = V.galoisOrbitSum F 1 → g = 1) ↔ ∀ σ : V.characterField F →ₐ[F] ℂ,
@@ -161,8 +160,8 @@ instance (i : Fin (Nat.card (ConjClasses G))) : Simple (FDRep.of (irreducibleRep
   (simple_iff_isIrreducible _).mpr (inferInstanceAs (irreducibleRepresentation ℂ i).IsIrreducible)
 
 /-- **An irreducible representation over `F` contains a row of the character table**: its scalar
-extension to `ℂ` contains an irreducible complex representation, isomorphic to the representation
-of a row of Tau Ceti's character table. -/
+extension to `ℂ` contains an irreducible complex representation, isomorphic to the representation of
+a row of Tau Ceti's character table. -/
 lemma exists_finrank_hom_baseChange_pos_irreducibleRepresentation (U : FDRep F G) [Simple U] : ∃ i,
     0 < finrank ℂ (FDRep.of (irreducibleRepresentation ℂ i) ⟶
       FDRep.of (Representation.baseChange ℂ U.ρ)) := by
@@ -173,9 +172,9 @@ lemma exists_finrank_hom_baseChange_pos_irreducibleRepresentation (U : FDRep F G
   exact ⟨i, hpos.trans_eq (Linear.homCongr ℂ e.symm (Iso.refl _)).finrank_eq⟩
 
 /-- **The characters afforded over `F` are the `ℕ`-combinations of the `m ψ` over the rows of the
-character table** (Isaacs, Chapter 10; LMFDB `group.min_faithful_linear`): a function `θ : G → ℂ`
-is the character of a representation over `F` exactly when it is a sum of functions `m ψ`, for `χ`
-a row of the character table, `m` its Schur index over `F` and `ψ` the sum of its Galois conjugates
+character table** (Isaacs, Chapter 10; LMFDB `group.min_faithful_linear`): a function `θ : G → ℂ` is
+the character of a representation over `F` exactly when it is a sum of functions `m ψ`, for `χ` a
+row of the character table, `m` its Schur index over `F` and `ψ` the sum of its Galois conjugates
 over `F`. An irreducible representation over `F` has character `m ψ` for a row `χ` it contains, and
 each `m ψ` is afforded over `F`. -/
 lemma exists_character_eq_iff_mem_closure_range (θ : G → ℂ) :

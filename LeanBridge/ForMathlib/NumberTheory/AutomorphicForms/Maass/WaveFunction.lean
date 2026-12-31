@@ -7,8 +7,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ModerateGrowth
 Maass's automorphic wave functions on `Γ₀(N)` with character `χ` and eigenvalue `λ` (LMFDB
 `lfunction.history.maass`) are the smooth functions `f` on the upper half-plane with
 `f(γz) = χ(d) f(z)` for `γ = [a, b; c, d]` in `Γ₀(N)` and `(Δ + λ) f = 0`, where
-`Δ = y² (∂²/∂x² + ∂²/∂y²)` is the hyperbolic Laplacian, such that `z ↦ f(σz)` has moderate growth
-at `i∞` for every `σ ∈ SL(2, ℤ)`. Unlike the Maass forms of the LMFDB
+`Δ = y² (∂²/∂x² + ∂²/∂y²)` is the hyperbolic Laplacian, such that `z ↦ f(σz)` has moderate growth at
+`i∞` for every `σ ∈ SL(2, ℤ)`. Unlike the Maass forms of the LMFDB
 (`UpperHalfPlane.IsMaassFormWithCharacter`), they need not be square-integrable: the function that
 Maass attached to a real quadratic field (`UpperHalfPlane.eisensteinHalf`) has a constant term
 `c √y`. A function whose difference with `c √y` is a cosine series
@@ -18,8 +18,8 @@ as it transforms under `Γ₀(N)` with the character `χ`.
 
 ## Main definitions
 
-* `UpperHalfPlane.IsMaassWaveFunction`: Maass's automorphic wave functions on `Γ₀(N)` with
-  character `χ` and eigenvalue `λ`.
+* `UpperHalfPlane.IsMaassWaveFunction`: Maass's automorphic wave functions on `Γ₀(N)` with character
+  `χ` and eigenvalue `λ`.
 
 ## Main results
 

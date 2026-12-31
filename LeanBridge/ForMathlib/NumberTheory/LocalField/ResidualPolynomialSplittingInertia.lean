@@ -12,10 +12,10 @@ associated inertias of the segments of the ramification polygon of `φ`, the lea
 of the degrees of the irreducible factors of their residual polynomials, "are divisors of the
 inertia degree of `φ`". This file proves it for the residue degree `f(N / L^un)` of the splitting
 field `N` of `φ` over `L^un`, when `L / K` is separable, as every extension of `p`-adic fields is:
-for the normal closure of `L / L^un` (`IsNonarchimedeanLocalField.NormalClosure`), a splitting
-field of `φ`, by Ore's theorem, since the residual polynomials split over its residue field, whose
-degree over that of `L` is `f(N / L) = f(N / L^un)`; and then for every splitting field of `φ`
-over `L^un`, which is isomorphic to it.
+for the normal closure of `L / L^un` (`IsNonarchimedeanLocalField.NormalClosure`), a splitting field
+of `φ`, by Ore's theorem, since the residual polynomials split over its residue field, whose degree
+over that of `L` is `f(N / L) = f(N / L^un)`; and then for every splitting field of `φ` over `L^un`,
+which is isomorphic to it.
 
 Every other reading of "the inertia degree of `φ`" is a multiple of `f(N / L^un)`, and is proved
 too: the residue degree `f(M / K)` of every finite extension `M` of `L` that is Galois over `L^un`,
@@ -24,14 +24,14 @@ Galois unramified degree (LMFDB `lf.unramified_degree`).
 
 ## Main results
 
-* `IsNonarchimedeanLocalField.isSplittingField_normalClosure`: the normal closure of `L / L^un` is
-  a splitting field of `φ` over `L^un`.
+* `IsNonarchimedeanLocalField.isSplittingField_normalClosure`: the normal closure of `L / L^un` is a
+  splitting field of `φ` over `L^un`.
 * `IsNonarchimedeanLocalField.dvd_inertiaDegree_of_mem_associatedInertias` (LMFDB
-  `lf.associated_inertia`): the associated inertias divide `f(M / K)` for every finite extension
-  `M` of `L` that is Galois over `L^un`.
+  `lf.associated_inertia`): the associated inertias divide `f(M / K)` for every finite extension `M`
+  of `L` that is Galois over `L^un`.
 * `IsNonarchimedeanLocalField.dvd_inertiaDegree_normalClosure_of_mem_associatedInertias` (LMFDB
-  `lf.associated_inertia`): the associated inertias divide `f(N / L^un)` for the normal closure
-  `N` of `L / L^un`.
+  `lf.associated_inertia`): the associated inertias divide `f(N / L^un)` for the normal closure `N`
+  of `L / L^un`.
 * `IsNonarchimedeanLocalField.dvd_inertiaDegree_of_isSplittingField` (LMFDB
   `lf.associated_inertia`): the associated inertias divide `f(N / L^un)` for every splitting field
   `N` of `φ` over `L^un`.
@@ -42,8 +42,8 @@ Galois unramified degree (LMFDB `lf.unramified_degree`).
 ## References
 
 * O. Ore, *Newtonsche Polygone in der Theorie der algebraischen Körper*, Math. Ann. 99 (1928).
-* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*,
-  Int. J. Number Theory 13 (2017); arXiv:1504.06671, Section 4.
+* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*, Int.
+  J. Number Theory 13 (2017); arXiv:1504.06671, Section 4.
 -/
 
 open IntermediateField Polynomial TauCeti ValuativeRel
@@ -58,9 +58,9 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] {α : 𝒪[L]} {a : ℕ}
 
 /-- **The normal closure of `L / L^un` is the splitting field of `φ`**: for a finite extension
-`L / K` of nonarchimedean local fields with maximal unramified subextension `L^un` and a
-uniformiser `α` of `L`, the normal closure of `L / L^un` is a splitting field over `L^un` of the
-minimal polynomial `φ` of `α` over `L^un`, as `L = L^un(α)`. -/
+`L / K` of nonarchimedean local fields with maximal unramified subextension `L^un` and a uniformiser
+`α` of `L`, the normal closure of `L / L^un` is a splitting field over `L^un` of the minimal
+polynomial `φ` of `α` over `L^un`, as `L = L^un(α)`. -/
 lemma isSplittingField_normalClosure (hα : Irreducible α) :
     IsSplittingField (unramifiedExtension K L (inertiaDegree K L))
       (NormalClosure (unramifiedExtension K L (inertiaDegree K L)) L)
@@ -95,12 +95,12 @@ lemma isSplittingField_normalClosure (hα : Irreducible α) :
 variable (M : Type*) [Field M] [ValuativeRel M] [TopologicalSpace M] [IsNonarchimedeanLocalField M]
   [Algebra L M] [ValuativeExtension L M] [Module.Finite L M] [Algebra K M] [ValuativeExtension K M]
   [IsScalarTower K L M] [IsGalois (unramifiedExtension K L (inertiaDegree K L)) M] in
-/-- **The associated inertias divide the residue degree of every Galois extension of `L^un`**
-(LMFDB `lf.associated_inertia`): for a finite extension `L / K` of nonarchimedean local fields with
-maximal unramified subextension `L^un`, the minimal polynomial `φ` over `L^un` of a uniformiser of
-`L`, and a finite extension `M` of `L` that is Galois over `L^un`, such as the splitting field of
-`φ` over `L^un`, every associated inertia of the ramification polygon of `φ` divides `f(M / L)`
-and so the residue degree `f(M / K) = f(L / K) f(M / L)`. -/
+/-- **The associated inertias divide the residue degree of every Galois extension of `L^un`** (LMFDB
+`lf.associated_inertia`): for a finite extension `L / K` of nonarchimedean local fields with maximal
+unramified subextension `L^un`, the minimal polynomial `φ` over `L^un` of a uniformiser of `L`, and
+a finite extension `M` of `L` that is Galois over `L^un`, such as the splitting field of `φ` over
+`L^un`, every associated inertia of the ramification polygon of `φ` divides `f(M / L)` and so the
+residue degree `f(M / K) = f(L / K) f(M / L)`. -/
 lemma dvd_inertiaDegree_of_mem_associatedInertias (hα : Irreducible α)
     (ha : a ∈ associatedInertias (ramificationPolynomial
       (minpoly (unramifiedExtension K L (inertiaDegree K L)) (α : L)) (α : L)) (α : L)) :

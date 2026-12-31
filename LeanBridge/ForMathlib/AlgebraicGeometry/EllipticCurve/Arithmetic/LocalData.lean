@@ -7,10 +7,10 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Conductor
 
 The local data of an elliptic curve `E` over a number field `K` at a prime `𝔭` (LMFDB
 `ec.local_data`) consists of the Tamagawa number `c_𝔭`, the Kodaira symbol, the reduction type, the
-local root number, the conductor valuation `ord_𝔭(𝔑)`, the discriminant valuation `ord_𝔭(𝔇)` and
-the valuation `ord_𝔭(j)₋` of the denominator of the `j`-invariant. This file bundles all of them
-but the local root number, the sign of the local functional equation, whose definition (the
-`ε`-factor of the local Galois representation) is out of reach.
+local root number, the conductor valuation `ord_𝔭(𝔑)`, the discriminant valuation `ord_𝔭(𝔇)` and the
+valuation `ord_𝔭(j)₋` of the denominator of the `j`-invariant. This file bundles all of them but the
+local root number, the sign of the local functional equation, whose definition (the `ε`-factor of
+the local Galois representation) is out of reach.
 
 The Tamagawa number is `WeierstrassCurve.numberFieldTamagawaNumber`, read on the completion at `𝔭`.
 The other data are read over the localisation `O_𝔭` of the ring of integers at `𝔭`, as for Tau
@@ -25,8 +25,8 @@ split good reduction into ordinary and supersingular reduction, which are Tau Ce
 
 ## Main definitions
 
-* `WeierstrassCurve.reductionType`: the reduction type over a discrete valuation ring
-  (LMFDB `ec.reduction_type`).
+* `WeierstrassCurve.reductionType`: the reduction type over a discrete valuation ring (LMFDB
+  `ec.reduction_type`).
 * `WeierstrassCurve.LocalData`: the local data of an elliptic curve at a prime, without the local
   root number (LMFDB `ec.local_data`).
 * `WeierstrassCurve.localData`: the local data of an elliptic curve over a number field at a prime
@@ -37,11 +37,11 @@ split good reduction into ordinary and supersingular reduction, which are Tau Ce
 * `WeierstrassCurve.reductionType_eq_good_iff`,
   `WeierstrassCurve.reductionType_eq_multiplicative_iff` and
   `WeierstrassCurve.reductionType_eq_additive_iff`: the reduction type is good, multiplicative
-  (split or not) or additive exactly when a minimal equation has good, multiplicative (split or
-  not) or additive reduction.
+  (split or not) or additive exactly when a minimal equation has good, multiplicative (split or not)
+  or additive reduction.
 * `WeierstrassCurve.localData_conductorValuation` and
-  `WeierstrassCurve.localData_discriminantValuation`: the conductor and discriminant valuations
-  are the exponents of `𝔭` in the algorithmic conductor and in the minimal discriminant ideal.
+  `WeierstrassCurve.localData_discriminantValuation`: the conductor and discriminant valuations are
+  the exponents of `𝔭` in the algorithmic conductor and in the minimal discriminant ideal.
 -/
 
 open IsDedekindDomain NumberField

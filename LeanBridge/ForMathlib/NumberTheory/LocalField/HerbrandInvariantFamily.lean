@@ -3,11 +3,11 @@ import TauCeti.NumberTheory.LocalField.InertiaDegree
 /-!
 # Herbrand functions and ambiguities of families of extensions of local fields
 
-The LMFDB groups the extensions of a `p`-adic field `K` into families `I / K`, indexed by a
-Herbrand invariant `I = (r_1, …, r_w)_ε^f`: the rams `r_1 ≤ ⋯ ≤ r_w`, the tame part `ε` of the
-ramification index `ε p ^ w` and the residue degree `f`. The Swan slopes `s_k` of `I` are
-determined by the rams, and the Herbrand function and the ambiguity of `I / K` depend only on `I`
-and `K`, so we define them on the Herbrand invariant, given as data.
+The LMFDB groups the extensions of a `p`-adic field `K` into families `I / K`, indexed by a Herbrand
+invariant `I = (r_1, …, r_w)_ε^f`: the rams `r_1 ≤ ⋯ ≤ r_w`, the tame part `ε` of the ramification
+index `ε p ^ w` and the residue degree `f`. The Swan slopes `s_k` of `I` are determined by the rams,
+and the Herbrand function and the ambiguity of `I / K` depend only on `I` and `K`, so we define them
+on the Herbrand invariant, given as data.
 
 ## Main definitions
 
@@ -66,8 +66,8 @@ def swanSlope (k : ℕ) : ℚ :=
 /-- The **Herbrand function** `φ_{I/K}` of a family `I / K` (LMFDB `lf.herbrand_function`): the
 piecewise linear function on `[0, ∞)` joining `(0, 0), (r_1, s_1), …, (r_w, s_w)`, followed by the
 ray of slope `1 / (ε p ^ w)` from `(r_w, s_w)`. Its segment ending at `(r_k, s_k)` has slope
-`1 / (ε p ^ (k - 1))`, so it is `x ↦ ∑_{j < w} (min x r_{j + 1} - min x r_j) / (ε p ^ j) +
-max (x - r_w) 0 / (ε p ^ w)`. -/
+`1 / (ε p ^ (k - 1))`, so it is
+`x ↦ ∑_{j < w} (min x r_{j + 1} - min x r_j) / (ε p ^ j) + max (x - r_w) 0 / (ε p ^ w)`. -/
 noncomputable def herbrandFunction (x : ℝ) : ℝ :=
   ∑ j ∈ range I.w, (min x (I.ram (j + 1)) - min x (I.ram j)) / (I.ε * p ^ j) +
     max (x - I.ram I.w) 0 / (I.ε * p ^ I.w)
@@ -123,8 +123,8 @@ open Classical in
 /-- The **ambiguity** `Amb(I / K)` (LMFDB `lf.family_ambiguity`) of a Herbrand invariant
 `I = (r_1, …, r_w)_ε^f` over a nonarchimedean local field `K` of residue characteristic `p`:
 `f · gcd(ε, q - 1) · ∏_j gcd(p ^ ρ_j, q)`, where `q = #𝓀[K] ^ f` (which is `p ^ (f₀ f)` for the
-residue degree `f₀` of `K / ℚ_p`) and the product runs over the distinct integral rams of `I`,
-with multiplicities `ρ_j`. The LMFDB defines it for `I` compatible with `K`. -/
+residue degree `f₀` of `K / ℚ_p`) and the product runs over the distinct integral rams of `I`, with
+multiplicities `ρ_j`. The LMFDB defines it for `I` compatible with `K`. -/
 noncomputable def ambiguity : ℕ :=
   I.f * I.ε.gcd (Nat.card 𝓀[K] ^ I.f - 1) *
     ∏ b ∈ ((Icc 1 I.w).image I.ram).filter (fun b : ℚ ↦ b.den = 1),

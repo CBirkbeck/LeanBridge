@@ -6,20 +6,20 @@ import TauCeti.FieldTheory.Normal.Embeddings
 /-!
 # The monodromy group of a Belyi map is the Galois group of its Galois closure
 
-Let `X` be an algebraic Belyi pair over `ℂ` of degree `n`, a finite extension of `ℂ(t)`, and let
-`L` be a Galois closure of `X / ℂ(t)`. The Galois group `Gal(L / ℂ(t))` permutes the `n`
-embeddings of `X` into `L`, faithfully. This file shows that, once these embeddings are numbered
-suitably, its image in `Perm (Fin n)` is the monodromy group of any permutation triple of `X`
-(LMFDB `belyi.group`): the geometric monodromy group of a Belyi map is the Galois group of the
+Let `X` be an algebraic Belyi pair over `ℂ` of degree `n`, a finite extension of `ℂ(t)`, and let `L`
+be a Galois closure of `X / ℂ(t)`. The Galois group `Gal(L / ℂ(t))` permutes the `n` embeddings of
+`X` into `L`, faithfully. This file shows that, once these embeddings are numbered suitably, its
+image in `Perm (Fin n)` is the monodromy group of any permutation triple of `X` (LMFDB
+`belyi.group`): the geometric monodromy group of a Belyi map is the Galois group of the
 corresponding extension of function fields.
 
-The proof goes through the analytic Belyi pairs of `X` and of a Galois Belyi pair `Y` containing
-`X` (`LeanBridge/ForMathlib/AlgebraicGeometry/Curve/Belyi/Analytification.lean`). Embeddings
-`X → Y` are morphisms from the analytic pair of `Y` to that of `X`, and `Gal(Y / ℂ(t))` acts on
-them by precomposition with automorphisms of the analytic pair of `Y`, which is regular. The
-topological comparison of `LeanBridge/ForMathlib/AlgebraicGeometry/Curve/Belyi/MonodromyGroup.lean`
-identifies the resulting permutations with the monodromy permutations of `X`. The Galois closure
-itself is an algebraic Belyi pair (`TauCeti.IsAlgebraicBelyiPair.normalClosure`).
+The proof goes through the analytic Belyi pairs of `X` and of a Galois Belyi pair `Y` containing `X`
+(`LeanBridge/ForMathlib/AlgebraicGeometry/Curve/Belyi/Analytification.lean`). Embeddings `X → Y` are
+morphisms from the analytic pair of `Y` to that of `X`, and `Gal(Y / ℂ(t))` acts on them by
+precomposition with automorphisms of the analytic pair of `Y`, which is regular. The topological
+comparison of `LeanBridge/ForMathlib/AlgebraicGeometry/Curve/Belyi/MonodromyGroup.lean` identifies
+the resulting permutations with the monodromy permutations of `X`. The Galois closure itself is an
+algebraic Belyi pair (`TauCeti.IsAlgebraicBelyiPair.normalClosure`).
 
 ## Main definitions
 
@@ -40,16 +40,16 @@ itself is an algebraic Belyi pair (`TauCeti.IsAlgebraicBelyiPair.normalClosure`)
   pair is regular.
 * `TauCeti.AlgebraicBelyiPair.exists_equiv_range_permutationRepresentation_eq` and
   `TauCeti.AlgebraicBelyiPair.exists_equiv_range_permutationRepresentation_eq_monodromyGroup`: the
-  Galois group of a Galois Belyi pair containing `X` permutes the embeddings of `X` as the
-  monodromy group of a permutation triple of `X`.
+  Galois group of a Galois Belyi pair containing `X` permutes the embeddings of `X` as the monodromy
+  group of a permutation triple of `X`.
 * `TauCeti.AlgebraicBelyiPair.exists_equiv_range_permutationRepresentation_eq_of_isNormalClosure`:
   the Galois group of a Galois closure of `X` permutes the embeddings of `X` as the monodromy group
   of `X`, a permutation group of degree `n` (LMFDB `belyi.group`).
 
 ## References
 
-* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
-  d'Enfants*, LMS Student Texts 79, Cambridge University Press, 2012, §2.8 and §4.3.
+* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+  LMS Student Texts 79, Cambridge University Press, 2012, §2.8 and §4.3.
 * H. Völklein, *Groups as Galois Groups*, Cambridge Studies in Advanced Mathematics 53, Cambridge
   University Press, 1996, Chapter 5.
 -/
@@ -57,8 +57,8 @@ itself is an algebraic Belyi pair (`TauCeti.IsAlgebraicBelyiPair.normalClosure`)
 open Algebra Function TauCeti AnalyticBelyiPair RiemannSurface ThricePuncturedSphere
 
 /-- Numbering through an equivariant bijection does not change the image of a group in the
-permutations: for `ψ : G ≃* H` and `φ : α ≃ β` with `φ (g • a) = ψ g • φ a`, the image of `G`
-acting on `α`, numbered by `φ.trans e`, is the image of `H` acting on `β`, numbered by `e`. -/
+permutations: for `ψ : G ≃* H` and `φ : α ≃ β` with `φ (g • a) = ψ g • φ a`, the image of `G` acting
+on `α`, numbered by `φ.trans e`, is the image of `H` acting on `β`, numbered by `e`. -/
 lemma Equiv.range_permutationRepresentation_trans {G H α β γ : Type*} [Group G] [Group H]
     [MulAction G α] [MulAction H β] (φ : α ≃ β) (ψ : G ≃* H) (h : ∀ g a, φ (g • a) = ψ g • φ a)
     (e : β ≃ γ) : ((φ.trans e).permutationRepresentation (G := G)).range =
@@ -134,8 +134,8 @@ lemma natCard_hom [Normal (RatFunc ℂ) Y] :
 
 variable [IsGalois (RatFunc ℂ) Y] [Nonempty (X →ₐ[RatFunc ℂ] Y)] in
 /-- **The Galois group of a Galois Belyi pair `Y` containing `X` permutes the embeddings of `X` as
-the monodromy group of `X`**: for a numbering `ν` of the fibre over `1/2` of the analytic Belyi
-pair of `X`, the embeddings `X → Y` can be numbered so that the image of `Gal(Y / ℂ(t))` in
+the monodromy group of `X`**: for a numbering `ν` of the fibre over `1/2` of the analytic Belyi pair
+of `X`, the embeddings `X → Y` can be numbered so that the image of `Gal(Y / ℂ(t))` in
 `Perm (Fin n)` is the monodromy group of the monodromy triple. -/
 lemma exists_equiv_range_permutationRepresentation_eq
     (ν : X.toAnalyticBelyiPair.restrict ⁻¹' {basePt} ≃ Fin n) : ∃ e : (X →ₐ[RatFunc ℂ] Y) ≃ Fin n,
@@ -175,9 +175,8 @@ lemma exists_equiv_range_permutationRepresentation_eq
 
 variable [IsGalois (RatFunc ℂ) Y] [Nonempty (X →ₐ[RatFunc ℂ] Y)] in
 /-- **The Galois group of a Galois Belyi pair `Y` containing `X` permutes the embeddings of `X` as
-the monodromy group of `X`**: for every permutation triple `t` of `X`, the embeddings `X → Y` can
-be numbered so that the image of `Gal(Y / ℂ(t))` in `Perm (Fin n)` is the monodromy group of
-`t`. -/
+the monodromy group of `X`**: for every permutation triple `t` of `X`, the embeddings `X → Y` can be
+numbered so that the image of `Gal(Y / ℂ(t))` in `Perm (Fin n)` is the monodromy group of `t`. -/
 lemma exists_equiv_range_permutationRepresentation_eq_monodromyGroup
     (ht : (IsoClass.mk X).IsMonodromyTriple t) : ∃ e : (X →ₐ[RatFunc ℂ] Y) ≃ Fin n,
       (e.permutationRepresentation (G := Y ≃ₐ[RatFunc ℂ] Y)).range = t.monodromyGroup := by
@@ -215,12 +214,11 @@ instance : IsGalois (RatFunc k) Z.galoisClosure where
 instance : Nonempty (Z →ₐ[RatFunc k] Z.galoisClosure) :=
   IntermediateField.nonempty_algHom_of_splits fun x ↦ ⟨.of_finite _ x, IsNormalClosure.splits x⟩
 
-/-- **The Galois group of a Galois closure of a Belyi map over `ℂ` is its monodromy group**
-(LMFDB `belyi.group`). Let `L` be a normal closure of the function field `X` of a Belyi map of
-degree `n` over `ℂ(t)` and `t` a permutation triple of the map. The Galois group `Gal(L / ℂ(t))`
-acts faithfully on the `n` embeddings `X → L`
-(`IsNormalClosure.injective_permutationRepresentation`), and these can be numbered so that its image
-in `Perm (Fin n)` is the monodromy group of `t`. -/
+/-- **The Galois group of a Galois closure of a Belyi map over `ℂ` is its monodromy group** (LMFDB
+`belyi.group`). Let `L` be a normal closure of the function field `X` of a Belyi map of degree `n`
+over `ℂ(t)` and `t` a permutation triple of the map. The Galois group `Gal(L / ℂ(t))` acts
+faithfully on the `n` embeddings `X → L` (`IsNormalClosure.injective_permutationRepresentation`),
+and these can be numbered so that its image in `Perm (Fin n)` is the monodromy group of `t`. -/
 lemma exists_equiv_range_permutationRepresentation_eq_of_isNormalClosure
     (ht : (IsoClass.mk X).IsMonodromyTriple t) : ∃ e : (X →ₐ[RatFunc ℂ] L) ≃ Fin n,
       (e.permutationRepresentation (G := L ≃ₐ[RatFunc ℂ] L)).range = t.monodromyGroup := by

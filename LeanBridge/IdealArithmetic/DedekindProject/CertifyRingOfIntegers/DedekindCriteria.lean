@@ -16,19 +16,18 @@ We prove a version of the Pohst-Zassenhaus theorem and Dedekind criterion.
 - `satisfiesDedekindCriterion` : the conditions to satisfy Dedekind criterion.
 
 ## Main results
-- `order_piMaximal_of_order_eq_multiplierRing` : the Pohst-Zassenhaus theorem.
-  If a subalgebra `O` is equal to the  multiplier ring of the radical of `π`,
-  then `O` is `π`-maximal.
-- `piMaximal_of_satisfiesDedekindCriteria` : if `T` satisfies Dedekind criterion at
-  the prime `π`, then the subalgebra `R[X]/(T)` is `π`-maximal.   -/
+- `order_piMaximal_of_order_eq_multiplierRing` : the Pohst-Zassenhaus theorem. If a subalgebra `O`
+  is equal to the multiplier ring of the radical of `π`, then `O` is `π`-maximal.
+- `piMaximal_of_satisfiesDedekindCriteria` : if `T` satisfies Dedekind criterion at the prime `π`,
+  then the subalgebra `R[X]/(T)` is `π`-maximal. -/
 
 open BigOperators Polynomial Module
 
 ---------------------------------------------------------------------------------------
 /- Definition and results on piMaximality · -/
 
-/-- If `P(0)` is false and there is a natural number `m` such that `P(m)` is true,
-then there exists `n` such that `P(n)` is false and `P(n + 1)` is true·  -/
+/-- If `P(0)` is false and there is a natural number `m` such that `P(m)` is true, then there exists
+`n` such that `P(n)` is false and `P(n + 1)` is true· -/
 lemma exists_min_nat_prop_true (m : ℕ) (P : ℕ → Prop) (h1 : ¬ P 0) (h2 : P m) :
     ∃ (n : ℕ), ¬ P n ∧ P (n + 1) := by
   by_contra h
@@ -40,8 +39,8 @@ lemma exists_min_nat_prop_true (m : ℕ) (P : ℕ → Prop) (h1 : ¬ P 0) (h2 : 
     · case _ n hn => exact h n hn
   exact this m h2
 
-/-- If `M` is an `R`-module, and `N` is an `R`-Submodule of `M`, then `N` is `π`-maximal
-  if `π` does not divide `[M : N]`·  -/
+/-- If `M` is an `R`-module, and `N` is an `R`-Submodule of `M`, then `N` is `π`-maximal if `π` does
+  not divide `[M : N]`· -/
 def piMaximal {R M : Type _} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
     [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M] (π : R)
     (N : Submodule R M) : Prop := ¬ (π ∣ Submodule.indexPID N)
@@ -98,8 +97,8 @@ lemma piMaximal_of_piMaximal_lt {R M : Type _} [CommRing R] [IsDomain R] [IsPrin
   intro h
   exact dvd_trans h (Submodule.indexPID_dvd_of_le N₁ N₂ hlt)
 
-/-- If `O` and `Om` are `R`-subalgebras of `M` with `O` ≤ `Om`, and
-  `O` is `π`-maximal with respect to `Om`for every prime `π`, then `O` and `Om` are equal· -/
+/-- If `O` and `Om` are `R`-subalgebras of `M` with `O` ≤ `Om`, and `O` is `π`-maximal with respect
+  to `Om`for every prime `π`, then `O` and `Om` are equal· -/
 lemma eq_of_piMaximal_at_all_primes {R M : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
     [CommRing M] [Algebra R M] (O Om : Subalgebra R M) (hm : O ≤ Om) [Module.Free R Om]
     [Module.Finite R Om] (hp : ∃ (q : R), Prime q) (hq : ∀ (π : R), Prime π →
@@ -136,8 +135,8 @@ section PartI
 variable {R : Type _} [CommRing R]
 variable {K : Type _} [CommRing K]  [Algebra R K]
 
-/-- If `I` is an `O`-ideal, then the multiplier ring of `I` is an `R`-subalgebra
-consisting of all the elements `x` in `K` such that `x I ⊆ I `· -/
+/-- If `I` is an `O`-ideal, then the multiplier ring of `I` is an `R`-subalgebra consisting of all
+the elements `x` in `K` such that `x I ⊆ I `· -/
 def multiplierRing {O : Subalgebra R K} (I : Ideal O) : Subalgebra R K where
   carrier := { x : K | ∀ i ∈ I , ∃ (j : O), j ∈ I ∧ i * x = j }
   mul_mem':= by
@@ -195,8 +194,8 @@ lemma subalgebra_le_multiplierRing {O : Subalgebra R K} (I : Ideal O) :
   refine Ideal.mul_mem_right ⟨ x, hx ⟩ I hi
   rfl
 
-/-- The over ring of `O` in `Om` with respect to `α ∈ R` is an
-`R`-subalgebra consisting of the elements `x` in `Om` such that
+/-- The over ring of `O` in `Om` with respect to `α ∈ R` is an `R`-subalgebra consisting of the
+elements `x` in `Om` such that
    `α ^ j • x` is in `O` for some nonnegative integer `j`· -/
 def overRing {O : Subalgebra R K} (α : R) {Om : Subalgebra R K} (_ : O ≤ Om) : Subalgebra R K where
   carrier := {x : K | x ∈ Om ∧ ∃ (j : ℕ) , α ^ j • x ∈ O}
@@ -262,8 +261,8 @@ lemma overRing_le {O : Subalgebra R K} (α : R) {Om: Subalgebra R K}
 variable [IsDomain R] [IsPrincipalIdealRing R]
 variable {ι : Type _ } [Fintype ι]
 
-/-- If `Oₐ` is the over ring of `O` in `Om` with respect to `α`, and `Om` is finite
- and free as an `R`-module, then there is `r ∈ ℕ` such that `α ^ r Oₐ ⊆ O`· -/
+/-- If `Oₐ` is the over ring of `O` in `Om` with respect to `α`, and `Om` is finite and free as an
+ `R`-module, then there is `r ∈ ℕ` such that `α ^ r Oₐ ⊆ O`· -/
  lemma pow_mul_overRing_in_order {O : Subalgebra R K} (α : R) {Om : Subalgebra R K}
     (hm : O ≤ Om) (hb : Basis ι R Om) :
     ∃ (r : ℕ), ∀ (x : K), x ∈ overRing α hm → α  ^ r • x ∈ O := by
@@ -307,8 +306,8 @@ variable {ι : Type _ } [Fintype ι]
 -- Shortcut instance that avoids a slow path via `IsScalarTower O O O → SMul O O`
 instance : Pow (Ideal R) ℕ := inferInstanceAs (Pow (Submodule R R) ℕ)
 
-/-- If `Oₐ` is the over ring of `O` in `Om` with respect to `α`, `Iₐ ` is the radical of `αO`,
- and `Om` is a finite free `R`-module, then there is `n ∈ ℕ` such that `Oₐ ⬝ (Iₐ ^ n) ⊆ O `.-/
+/-- If `Oₐ` is the over ring of `O` in `Om` with respect to `α`, `Iₐ ` is the radical of `αO`, and
+ `Om` is a finite free `R`-module, then there is `n ∈ ℕ` such that `Oₐ ⬝ (Iₐ ^ n) ⊆ O `.-/
 lemma overRing_mul_radical_pow_in_order {O : Subalgebra R K} {Om : Subalgebra R K}
     (α : R) (hm : O ≤ Om) (hb : Basis ι R Om)  :
       ∃ (n : ℕ), ∀ (x : K) (y : O), x ∈ overRing α hm →
@@ -336,8 +335,8 @@ lemma overRing_mul_radical_pow_in_order {O : Subalgebra R K} {Om : Subalgebra R 
   rw [hzeq, ← mul_assoc, mul_comm x _, ← map_pow,  ← Algebra.smul_def]
   refine O.mul_mem (hr x hx) hz
 
-/-- If `Oₐ` is the over ring of `O` in `Om` with respect to `α`, `Iₐ ` is the radical of `αO`,
- `Om` is finite free as an `R`-module, and `O ≠ Om`, then there is `n ∈ ℕ`
+/-- If `Oₐ` is the over ring of `O` in `Om` with respect to `α`, `Iₐ ` is the radical of `αO`, `Om`
+ is finite free as an `R`-module, and `O ≠ Om`, then there is `n ∈ ℕ`
   such that `Oₐ ⬝ (Iₐ ^ n) ⊈ O ` and `Oₐ ⬝ (Iₐ ^ (n + 1)) ⊆ O `· -/
 lemma exists_radical_pow_not_in_order {O : Subalgebra R K}  {Om : Subalgebra R K} (α : R)
     (hm : O ≤ Om) (hb : Basis ι R Om)
@@ -363,8 +362,8 @@ lemma exists_radical_pow_not_in_order {O : Subalgebra R K}  {Om : Subalgebra R K
   push Not at this
   exact this
 
-/-- If `α ∈ O` and `O` is equal to the multiplier ring of the radical of `α`, then
-  `O` is equal to the over ring with respect to `α`· -/
+/-- If `α ∈ O` and `O` is equal to the multiplier ring of the radical of `α`, then `O` is equal to
+  the over ring with respect to `α`· -/
 lemma order_eq_overRing_of_multiplierRing_eq_order {O : Subalgebra R K}
     {Om : Subalgebra R K} (α : R) (hm: O ≤ Om) (hb : Basis ι R Om)
     (heq: O = multiplierRing (Ideal.span ({(algebraMap R O α)}: Set O)).radical) :
@@ -442,8 +441,8 @@ variable {π : R} (hp : Prime π)
 local notation "Op" => AlgHom.range (Subalgebra.inclusion (overRing_le (π : R) hm))
 local notation "O*" => Subalgebra.toSubmodule (AlgHom.range (Subalgebra.inclusion hm))
 
-/-- If `O` and `Om` have equal rank, then the over ring with respect to `π`
-  is `π`-maximal in `Om`. -/
+/-- If `O` and `Om` have equal rank, then the over ring with respect to `π` is `π`-maximal in `Om`.
+  -/
 lemma overRing_piMaximal [Module.Free R Om] [Module.Finite R Om]
     (heq : Module.rank R O = Module.rank R Om) (hp : Prime π) :
     piMaximal π (Subalgebra.toSubmodule Op) := by
@@ -486,9 +485,8 @@ lemma overRing_piMaximal [Module.Free R Om] [Module.Finite R Om]
   rfl
 
 include hp in
-/-- Pohst-Zassenhaus theorem:
-  If `O` and `Om` have equal rank and `O` is equal to the multiplier ring of the radical of `πO`,
-  then `O` is `π`-maximal· -/
+/-- Pohst-Zassenhaus theorem: If `O` and `Om` have equal rank and `O` is equal to the multiplier
+  ring of the radical of `πO`, then `O` is `π`-maximal· -/
 theorem order_piMaximal_of_order_eq_multiplierRing [Module.Free R Om] [Module.Finite R Om]
     (heqr : Module.rank R O = Module.rank R Om)
     (heq : O = multiplierRing (Ideal.span {algebraMap R O π}).radical) :
@@ -534,8 +532,8 @@ variable {K : Type*} [Field K] (q : R →+* K )
 
 local notation f:70 " mod " _π  :70 => (map q f)
 
-/-- If `T` and `A` are a polynomials with coefficients in `R` and `θ` is a root of `T`,
- then `A(θ) ∈ πR[θ]` if and only if `T mod π ∣ A mod π`·  -/
+/-- If `T` and `A` are a polynomials with coefficients in `R` and `θ` is a root of `T`, then
+ `A(θ) ∈ πR[θ]` if and only if `T mod π ∣ A mod π`· -/
 lemma in_span_iff_minpoly_dvd_polynomial' (hqsurj : Function.Surjective q)
     (hqker : RingHom.ker q = Ideal.span {π}) (A : Polynomial R) :
     j.map A ∈ Ideal.span ({(algebraMap R O π)}) ↔  (T mod π ) ∣ (A mod π) := by
@@ -598,9 +596,9 @@ lemma in_radical_span_iff_radical_minpoly_dvd_polynomial (hqsurj : Function.Surj
       Polynomial.map_pow] at hn
     exact isRadicalPart_dvd_of_dvd_pow hg hn
 
-/-- If `T` is a monic polynomial with coefficients in `R` and `θ` is a root of `T`, then
-the radical of `πR[θ]` is generated by `π` and `g(θ)`, where `g` is an integral lift of the
-radical of `(T mod π)`· -/
+/-- If `T` is a monic polynomial with coefficients in `R` and `θ` is a root of `T`, then the radical
+of `πR[θ]` is generated by `π` and `g(θ)`, where `g` is an integral lift of the radical of
+`(T mod π)`· -/
 lemma radical_span_eq_span_radical_minpoly (hqsurj : Function.Surjective q)
     (hqker : RingHom.ker q = Ideal.span {π}) (hm : T.Monic) {g : Polynomial R}
     (hg : IsRadicalPart (g mod π ) (T mod π )) :
@@ -736,9 +734,9 @@ lemma mul_dvd_polynomial_of_mem_radical_span (hqsurj : Function.Surjective q)
   rw [ht]
   ring
 
-/-- This lemma proves the other direction:
-If the product of `(T mod π)/(g mod π)` with `(g mod π) / gcd (((g * h-T)/π mod π), (g mod π) )`
-divides `(A mod π)` then `A(θ)g(θ)/π` is in the radical of `πR[θ]`· -/
+/-- This lemma proves the other direction: If the product of `(T mod π)/(g mod π)` with
+`(g mod π) / gcd (((g * h-T)/π mod π), (g mod π) )` divides `(A mod π)` then `A(θ)g(θ)/π` is in the
+radical of `πR[θ]`· -/
 lemma exists_mem_radical_span_of_mul_dvd_polynomial (hqsurj : Function.Surjective q)
     (hqker : RingHom.ker q = Ideal.span {π}) (hm: T.Monic)(hp : Prime T) {g h f A k : Polynomial R }
     (hg : IsRadicalPart (g mod π ) (T mod π )) (hf: f * (C π)  = g * h - T)
@@ -922,11 +920,11 @@ lemma order_eq_multiplierRing_of_dedekindCriterion' (hqsurj : Function.Surjectiv
   rw [hz]
   simp only [SetLike.coe_mem]
 
-/-- Let `T` be a monic polynomial in `R[X]` with root `θ` and `O = R[θ]`· Let
-`g`,`h` and `f` be polynomials in `R[X]`, and `a`, `b` and `c` polynomials
-with coefficients in `R / πR`· If  `f * π = g * h - T`, `g mod π` is the radical of `T mod p`, and
-`a * (f mod π) + b * (g mod π) + c * (h mod π) = 1`, then
-`O` is equal to the multiplier ring of the radical of `πO`· -/
+/-- Let `T` be a monic polynomial in `R[X]` with root `θ` and `O = R[θ]`· Let `g`,`h` and `f` be
+polynomials in `R[X]`, and `a`, `b` and `c` polynomials with coefficients in `R / πR`· If
+`f * π = g * h - T`, `g mod π` is the radical of `T mod p`, and
+`a * (f mod π) + b * (g mod π) + c * (h mod π) = 1`, then `O` is equal to the multiplier ring of the
+radical of `πO`· -/
 lemma order_eq_multiplierRing_of_dedekindCriterion (hqsurj : Function.Surjective q)
     (hqker : RingHom.ker q = Ideal.span {π}) (j : IsAdjoinRoot O T)
     (hm : T.Monic) {g h f : Polynomial R}{a b c : Polynomial F}
@@ -951,12 +949,12 @@ A polynomial `T` with coefficients in `R` satisfies Dedekind's criterion for the
 We formally define the Dedekind criterion in an equivalent but more convenient way, which avoids
 divisions and is more suitable for computation· -/
 
-/-- A polynomial `T` with coefficients in `R` satisfies the Dedekind criterion for the prime `π`
-if there exist polynomials `f`, `g` and `h` with coefficients in `R` and polynomials
-`a`, `b` and `c` with coefficients in the field `R/πR` such that :
-  1·  `g mod π` is the radical of `T mod π`.
-  2·  `f * π = g * h - T `.
-  3·  `a * (f mod π) + b * (g mod π) + c * (h mod π) = 1`.
+/-- A polynomial `T` with coefficients in `R` satisfies the Dedekind criterion for the prime `π` if
+there exist polynomials `f`, `g` and `h` with coefficients in `R` and polynomials `a`, `b` and `c`
+with coefficients in the field `R/πR` such that :
+1. `g mod π` is the radical of `T mod π`.
+2. `f * π = g * h - T `.
+3. `a * (f mod π) + b * (g mod π) + c * (h mod π) = 1`.
 -/
 
 def satisfiesDedekindCriterion (π : R)( T : Polynomial R) : Prop :=
@@ -968,9 +966,9 @@ def satisfiesDedekindCriterion (π : R)( T : Polynomial R) : Prop :=
 variable (hqsurj : Function.Surjective q) (hqker : RingHom.ker q = Ideal.span {π})
 include hqsurj hqker
 
-/--  Let `T` be a monic prime polynomial in `R[X]` with root `θ` and `O = R[θ]`· If `T`
-satisifes Dedekind criterion for the prime `π`, then `O` is equal to the
-multiplier ring of the radical of `πO`· -/
+/--  Let `T` be a monic prime polynomial in `R[X]` with root `θ` and `O = R[θ]`· If `T` satisifes
+Dedekind criterion for the prime `π`, then `O` is equal to the multiplier ring of the radical of
+`πO`· -/
 lemma order_eq_of_satisfiesDedekindCriterion (j : IsAdjoinRoot O T) (hm : T.Monic) (hpinz : π ≠ 0):
     satisfiesDedekindCriterion q π T →
       O = multiplierRing (Ideal.span ({(algebraMap R O π)}: Set O)).radical :=
@@ -982,9 +980,8 @@ local notation "O'" => AlgHom.range (Subalgebra.inclusion hmc)
 
 variable [IsPrincipalIdealRing R]
 
-/--  Let `T` be a monic prime polynomial in `R[X]` with root `θ` and `O = R[θ]`·
- If `O ⊆ Om`, both of equal rank, and `T` satisifes Dedekind criterion for
- the prime `π`, then `O` is `π`-maximal. -/
+/--  Let `T` be a monic prime polynomial in `R[X]` with root `θ` and `O = R[θ]`· If `O ⊆ Om`, both
+ of equal rank, and `T` satisifes Dedekind criterion for the prime `π`, then `O` is `π`-maximal. -/
 theorem piMaximal_of_satisfiesDedekindCriteria [Module.Free R Om] [Module.Finite R Om]
     (j: IsAdjoinRoot O T) (hp : Prime π )
     (hm: T.Monic)
@@ -1010,9 +1007,9 @@ lemma satisfiesDedekindCriterion_of_poly_self_radical (T : Polynomial R)
     all_goals { norm_num }
 
 omit [IsDomain R] hqsurj [IsPrincipalIdealRing R] in
-/-- Let `a` and `b` be polynomials over `R` such that `a * T + b * T' = n`
-with `n` a non-zero element in `R` (i.e· `T` is separable)· Then for every prime `π` such that
-`π` is coprime with `n`, we have that `T` satisfies the Dedekind's criterion at `π`· -/
+/-- Let `a` and `b` be polynomials over `R` such that `a * T + b * T' = n` with `n` a non-zero
+element in `R` (i.e· `T` is separable)· Then for every prime `π` such that `π` is coprime with `n`,
+we have that `T` satisfies the Dedekind's criterion at `π`· -/
 lemma satisfiesDedekindCriterion_of_coprime {n : R} (T a b : Polynomial R)
     (hgcd : a * T + b * (derivative T) = C n)
     (hndvd : IsCoprime n π) : satisfiesDedekindCriterion q π T := by
@@ -1039,10 +1036,9 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] {π : R}
   (hqker : RingHom.ker q = Ideal.span {π})
 
 include hm hp hqsurj hqker in
-/-- Consider subalgebras `O, Oₖ, Om` with `O ⊆ Oₖ ⊆ Om`.
-  Suppose that `O = R[θ]` with `θ` a root of `T`, and that `Om` has equal rank to
-  the degree of `T`, then if `T` satisfies Dedekind criterion at `π`, then
-  `Oₖ` is `π`-maximal (in `Om`).  -/
+/-- Consider subalgebras `O, Oₖ, Om` with `O ⊆ Oₖ ⊆ Om`. Suppose that `O = R[θ]` with `θ` a root of
+  `T`, and that `Om` has equal rank to the degree of `T`, then if `T` satisfies Dedekind criterion
+  at `π`, then `Oₖ` is `π`-maximal (in `Om`). -/
 lemma piMaximal_of_gt_adjoinRoot_of_satisfiesDedekindCriterion [IsTorsionFree R K]
     (Om : Subalgebra R K) [Module.Free R Om] [Module.Finite R Om](j : IsAdjoinRoot O T)
     (hmc' : O ≤ Oₖ ) (hmc : Oₖ ≤ Om) (heqr : T.natDegree  = Module.rank R Om)
@@ -1071,9 +1067,8 @@ variable {Q : Type*} [Field Q] [Algebra R Q] [Algebra Q K]
 local notation " θ " => A.root
 
 include hm hp hqsurj hqker in
-/-- Let `K = Q(θ)`. Consider subalgebras `O ⊆ Om`. If `θ ∈ O`, `Om` has
-  rank equal to the degree of `T`, and `T` satisfies Dedekind critetion at `π`,
-  then `O` is `π`-maximal.  -/
+/-- Let `K = Q(θ)`. Consider subalgebras `O ⊆ Om`. If `θ ∈ O`, `Om` has rank equal to the degree of
+  `T`, and `T` satisfies Dedekind critetion at `π`, then `O` is `π`-maximal. -/
 lemma piMaximal_of_root_in_subalgebra_of_satisfiesDedekindCriterion
     (Om : Subalgebra R K) [Module.Free R Om] [Module.Finite R Om]
     (hmc : O ≤ Om) (heqr : T.natDegree  = Module.rank R Om) (hroot : θ ∈ O)
@@ -1125,9 +1120,9 @@ lemma satisfiesDedekindCriterion_int_of_satisifesDedekindCriterion ( T : Polynom
 
 variable [IsTorsionFree ℤ K]
 
-/--  Let `T` be a monic prime polynomial in `ℤ[X]` with root `θ` and `O = ℤ[θ]`· If `T`
-satisifes the Dedekind criteria for the prime number `p`, then `O` is equal to the
-multiplier ring of the radical of `pO`· -/
+/--  Let `T` be a monic prime polynomial in `ℤ[X]` with root `θ` and `O = ℤ[θ]`· If `T` satisifes
+the Dedekind criteria for the prime number `p`, then `O` is equal to the multiplier ring of the
+radical of `pO`· -/
 lemma order_eq_of_satisfiesDedekindCriteria {T : ℤ[X]} (j : IsAdjoinRoot O T) (p : ℕ)
     [hpr : Fact $ Nat.Prime p] (hm : T.Monic) :
     satisfiesDedekindCriterionInt T p →
@@ -1143,8 +1138,8 @@ lemma order_eq_of_satisfiesDedekindCriteria {T : ℤ[X]} (j : IsAdjoinRoot O T) 
     exact ⟨ hg, hf, hgcd⟩
   exact order_eq_of_satisfiesDedekindCriterion O q hqsurj hqker j hm hpinz this
 
-/-- Let `T` be a monic prime polynomial in `ℤ[X]` with root `θ`· Assume
- `O = ℤ[θ]` has equal rank as `Om`, with `Om` a `ℤ`-subalgebra, free and finite
+/-- Let `T` be a monic prime polynomial in `ℤ[X]` with root `θ`· Assume `O = ℤ[θ]` has equal rank as
+ `Om`, with `Om` a `ℤ`-subalgebra, free and finite
   as `ℤ`-module. If `T` satisfies the Dedekind
 criteria at the prime `p`, then `O` is `p`-maximal in `Om`·  -/
 theorem piMaximal_of_satisfiesDedekindCriteria_int {T : ℤ[X]} (j: IsAdjoinRoot O T)(p : ℕ)
@@ -1155,10 +1150,9 @@ theorem piMaximal_of_satisfiesDedekindCriteria_int {T : ℤ[X]} (j: IsAdjoinRoot
   heqr (order_eq_of_satisfiesDedekindCriteria O j p hm h)
 
 include hmc in
-/-- Let `T` be a monic polynomial in `ℤ[X]` with root `θ`· Assume
- `O = ℤ[θ]` has equal rank as `Om`, with `Om` a `ℤ`-subalgebra, free and finite
-  as `ℤ`-module. If `T` satisfies the Dedekind
-  criteria at every prime `p`, then `O = Om`· -/
+/-- Let `T` be a monic polynomial in `ℤ[X]` with root `θ`· Assume `O = ℤ[θ]` has equal rank as `Om`,
+with `Om` a `ℤ`-subalgebra, free and finite as `ℤ`-module. If `T` satisfies the Dedekind criteria at
+every prime `p`, then `O = Om`· -/
 theorem maximal_of_satisfiesDedekindCriteria_all_primes {T : ℤ[X]} (j: IsAdjoinRoot O T)(p : ℕ)
     [Fact $ Nat.Prime p] (hm: T.Monic) [Module.Free ℤ Om] [Module.Finite ℤ Om]
     (heqr : Module.rank ℤ O = Module.rank ℤ Om)
@@ -1169,9 +1163,9 @@ theorem maximal_of_satisfiesDedekindCriteria_all_primes {T : ℤ[X]} (j: IsAdjoi
   have : Fact (Nat.Prime q) := fact_iff.2 hq
   apply piMaximal_of_satisfiesDedekindCriteria_int O hmc j q hm heqr (h q hq)
 
-/-- Let `a` and `b` be polynomials over `ℤ` such that `a * T + b * T' = n`
-with `n` a non-zero integer (i.e· `T` is separable)· Then for every prime `p` such that
-`p` does not divide `n`, we have that `T` satisfies the Dedekind criteria at `p`· -/
+/-- Let `a` and `b` be polynomials over `ℤ` such that `a * T + b * T' = n` with `n` a non-zero
+integer (i.e· `T` is separable)· Then for every prime `p` such that `p` does not divide `n`, we have
+that `T` satisfies the Dedekind criteria at `p`· -/
 lemma satisfiesDedekindCriterion_of_coprime_int ( T a b : Polynomial ℤ) (p n : ℕ)
     [hp : Fact (Nat.Prime p)] (hgcd : a * T + b * (derivative T) = n) (hdvd : ¬ (p ∣ n) ) :
     satisfiesDedekindCriterionInt T p := by
@@ -1195,8 +1189,8 @@ variable {T : Polynomial ℤ} (hm : T.Monic) (hpr : Prime T)
 
 local notation " ℚ[θ] " => AdjoinRoot (map (algebraMap ℤ ℚ) T)
 
-/-- A basis for the ring of integers of a number field `ℚ(θ)`, with `θ` a root of
-  the monic prime polynomial `T`, indexed by `(Fin (T.natDegree))`.  -/
+/-- A basis for the ring of integers of a number field `ℚ(θ)`, with `θ` a root of the monic prime
+  polynomial `T`, indexed by `(Fin (T.natDegree))`. -/
 noncomputable def AdjoinRoot.basisIntegralClosure  :
     Basis (Fin (T.natDegree)) ℤ (integralClosure ℤ (ℚ[θ])) := by
   haveI hirr : Irreducible (T.map (algebraMap ℤ ℚ)) :=
@@ -1220,9 +1214,8 @@ variable [Algebra ℚ K]
 local notation "θ" => A.root
 
 omit [IsTorsionFree ℤ K] in
-/-- Let `K = ℚ(θ)`. Consider subalgebras `O ⊆ Om`. If `θ ∈ O`, `Om` has
-  rank equal to the degree of `T`, and `T` satisfies Dedekind critetion at `p`,
-  then `O` is `p`-maximal.  -/
+/-- Let `K = ℚ(θ)`. Consider subalgebras `O ⊆ Om`. If `θ ∈ O`, `Om` has rank equal to the degree of
+  `T`, and `T` satisfies Dedekind critetion at `p`, then `O` is `p`-maximal. -/
 lemma piMaximal_of_root_in_order_of_satisfiesDedekindCriterion_int {p : ℕ } {O Om: Subalgebra ℤ K}
     (hm : T.Monic) [hp : Fact $ Nat.Prime p] [Module.Free ℤ Om] [Module.Finite ℤ Om] (hmc : O ≤ Om)
     (heqr : T.natDegree  = Module.rank ℤ Om) (hroot : θ ∈ O)

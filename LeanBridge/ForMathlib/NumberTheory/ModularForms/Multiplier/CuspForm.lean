@@ -13,8 +13,8 @@ live.
 
 * `ModularForm.multiplierCuspSpace`: the space of cusp forms of weight `k` and multiplier `v` on
   `Γ`.
-* `ModularForm.multiplierMapGL`: a multiplier on `G ≤ SL(2, ℤ)`, as a multiplier on the image of
-  `G` in `GL(2, ℝ)`.
+* `ModularForm.multiplierMapGL`: a multiplier on `G ≤ SL(2, ℤ)`, as a multiplier on the image of `G`
+  in `GL(2, ℝ)`.
 
 ## Main results
 
@@ -33,9 +33,9 @@ variable {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetOne] {k : ℤ} {f : ℍ → 
 variable (k) in
 /-- The space of **cusp forms** (LMFDB `cmf.cusp_form`, here with a multiplier system) of weight
 `k ∈ ℤ` and multiplier system `v` on a subgroup `Γ` of `SL(2, ℝ)`: the modular forms of weight `k`
-and multiplier `v` on `Γ` (`ModularForm.multiplierSpace`) that vanish at every cusp of `Γ`, that
-is, `f ∣[k] g → 0` as `Im z → ∞` for every `g ∈ GL(2, ℝ)` mapping `∞` to a cusp, as a complex
-vector space. For `v = 1` this is Mathlib's `CuspForm Γ k` (`mem_multiplierCuspSpace_one_iff`). -/
+and multiplier `v` on `Γ` (`ModularForm.multiplierSpace`) that vanish at every cusp of `Γ`, that is,
+`f ∣[k] g → 0` as `Im z → ∞` for every `g ∈ GL(2, ℝ)` mapping `∞` to a cusp, as a complex vector
+space. For `v = 1` this is Mathlib's `CuspForm Γ k` (`mem_multiplierCuspSpace_one_iff`). -/
 def multiplierCuspSpace (v : Γ →* Circle) : Submodule ℂ (ℍ → ℂ) where
   carrier := {f | f ∈ multiplierSpace k v ∧ ∀ {c : OnePoint ℝ}, IsCusp c Γ → c.IsZeroAt f k}
   add_mem' hf hg := ⟨add_mem hf.1 hg.1, fun hc ↦ (hf.2 hc).add (hg.2 hc)⟩

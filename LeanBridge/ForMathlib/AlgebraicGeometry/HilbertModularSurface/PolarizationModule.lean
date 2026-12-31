@@ -15,8 +15,8 @@ The knowl says that the polarization module is **isomorphic** to a fractional id
 there is an orientation preserving isomorphism of `𝒪_F`-modules `φ : PM(A) → J`, that is, one with
 `φ(PM⁺(A)) = J⁺`, the totally positive elements of `J`. This is formalised for any `𝒪_F`-module `P`
 with a subset `P⁺`, in the roles of `PM(A)` and `PM⁺(A)`. The fractional ideal `𝒪_F`, with the
-totally positive integers, is isomorphic in this sense to `J` exactly when the narrow ideal class
-of `J` is trivial: this is how the narrow class group enters the moduli interpretation of Hilbert
+totally positive integers, is isomorphic in this sense to `J` exactly when the narrow ideal class of
+`J` is trivial: this is how the narrow class group enters the moduli interpretation of Hilbert
 modular surfaces (LMFDB `hmsurface.component_ideal`), a principal polarization generating the
 polarization module.
 
@@ -57,9 +57,9 @@ def IsOrientedIsomorphic (Pplus : Set P) : Prop :=
 
 variable [NumberField F]
 
-/-- **A fractional ideal `J` is isomorphic to `𝒪_F`, with the totally positive integers as
-positive cone, if and only if its narrow ideal class is trivial**: an orientation preserving
-isomorphism `𝒪_F → J` is the multiplication by a totally positive generator of `J`. -/
+/-- **A fractional ideal `J` is isomorphic to `𝒪_F`, with the totally positive integers as positive
+cone, if and only if its narrow ideal class is trivial**: an orientation preserving isomorphism
+`𝒪_F → J` is the multiplication by a totally positive generator of `J`. -/
 lemma isOrientedIsomorphic_iff_mk_eq_one (I : (FractionalIdeal (𝓞 F)⁰ F)ˣ) :
     I.val.IsOrientedIsomorphic {x : 𝓞 F | IsTotallyPositive (x : F)} ↔
       NarrowClassGroup.mk I = 1 := by

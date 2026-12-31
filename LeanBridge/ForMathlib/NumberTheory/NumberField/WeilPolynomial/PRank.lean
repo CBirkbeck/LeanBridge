@@ -5,21 +5,20 @@ import Mathlib.RingTheory.Valuation.Integral
 # The `p`-rank of a Weil polynomial
 
 The `p`-rank of an abelian variety `A` over `𝔽_q`, `q = p ^ r`, is the dimension of its geometric
-`p`-torsion (LMFDB `av.fq.p_rank`, `TauCeti.AlgebraicGeometry.AbelianVariety.pRank`). By the
-theory of Dieudonné modules (Manin; not formalised here) it is the number of roots of the Weil
-polynomial of `A` that are `p`-adic units, which is how the LMFDB computes it from the Weil
-polynomial indexing the isogeny class of `A`. This file defines the `p`-rank of a polynomial
-`h ∈ ℤ[x]` as the number of roots of `h` in the algebraic closure `ℚ̄_p` of `ℚ_p`, counted with
-multiplicity, of `p`-adic absolute value `1`, and computes it from the reduction of `h` modulo
-`p`: for monic `h` it is `deg h - ord_x (h mod p)`, the length of the horizontal segment of the
-Newton polygon of `h` at `p`.
+`p`-torsion (LMFDB `av.fq.p_rank`, `TauCeti.AlgebraicGeometry.AbelianVariety.pRank`). By the theory
+of Dieudonné modules (Manin; not formalised here) it is the number of roots of the Weil polynomial
+of `A` that are `p`-adic units, which is how the LMFDB computes it from the Weil polynomial indexing
+the isogeny class of `A`. This file defines the `p`-rank of a polynomial `h ∈ ℤ[x]` as the number of
+roots of `h` in the algebraic closure `ℚ̄_p` of `ℚ_p`, counted with multiplicity, of `p`-adic
+absolute value `1`, and computes it from the reduction of `h` modulo `p`: for monic `h` it is
+`deg h - ord_x (h mod p)`, the length of the horizontal segment of the Newton polygon of `h` at `p`.
 
 ## Main definitions
 
-* `Polynomial.pRank` (LMFDB `av.fq.p_rank`, as the LMFDB computes it): the number of roots of `h`
-  in `ℚ̄_p` that are `p`-adic units.
-* `Polynomial.pCorank` (LMFDB `av.fq.p_rank`, as the LMFDB computes it): `g` minus the `p`-rank,
-  for `deg h = 2 g`.
+* `Polynomial.pRank` (LMFDB `av.fq.p_rank`, as the LMFDB computes it): the number of roots of `h` in
+  `ℚ̄_p` that are `p`-adic units.
+* `Polynomial.pCorank` (LMFDB `av.fq.p_rank`, as the LMFDB computes it): `g` minus the `p`-rank, for
+  `deg h = 2 g`.
 
 ## Main results
 
@@ -85,8 +84,8 @@ lemma norm_le_one_of_mem_roots (hh : h.Monic)
   NNReal.coe_le_one.mpr <| mem_integer_of_mem_roots hh hx
 
 /-- The `p`-rank of a monic polynomial `h ∈ ℤ[x]` is `deg h - ord_x (h mod p)`: the number of
-nonzero roots of `h mod p` in an algebraic closure of `𝔽_p`, or the length of the horizontal
-segment of the Newton polygon of `h` at `p`. -/
+nonzero roots of `h mod p` in an algebraic closure of `𝔽_p`, or the length of the horizontal segment
+of the Newton polygon of `h` at `p`. -/
 lemma pRank_eq (hh : h.Monic) :
     h.pRank p = h.natDegree - (h.map (Int.castRingHom (ZMod p))).natTrailingDegree := by
   classical

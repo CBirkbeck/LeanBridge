@@ -5,8 +5,8 @@ import Mathlib.Tactic.Ring
 # The index of a subgroup in its product with a normal subgroup
 
 For subgroups `A` and `N` of a group, with `N` normal, Mathlib proves `[A N : N] = [A : A ∩ N]`.
-This file adds the product formula `#(A N) #(A ∩ N) = #A #N` and, for a finite group, the other
-half of the second isomorphism theorem, `[A N : A] = [N : A ∩ N]`.
+This file adds the product formula `#(A N) #(A ∩ N) = #A #N` and, for a finite group, the other half
+of the second isomorphism theorem, `[A N : A] = [N : A ∩ N]`.
 -/
 
 namespace Subgroup

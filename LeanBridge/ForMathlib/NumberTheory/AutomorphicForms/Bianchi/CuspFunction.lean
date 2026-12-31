@@ -120,8 +120,8 @@ lemma bianchiGLSlash_of_eq_smul_one (hk : Even k) {a : K}
     fin_cases i <;> fin_cases j <;> simp [hα, hσa]⟩
   rw [bianchiGLSlash_eq hk h₁, bianchiSlash_one]
 
-/-- **Invariance under a subgroup of `GL₂(K)`, in even weight**: a function is invariant under
-`Γ` when `F ∣_k γ = F` for `γ ∈ Γ`, for the chosen representatives. -/
+/-- **Invariance under a subgroup of `GL₂(K)`, in even weight**: a function is invariant under `Γ`
+when `F ∣_k γ = F` for `γ ∈ Γ`, for the chosen representatives. -/
 lemma mem_bianchiSlashInvariants_iff (hk : Even k) {Γ : Subgroup (GL (Fin 2) K)} :
     F ∈ bianchiSlashInvariants σ k Γ ↔ ∀ γ ∈ Γ, bianchiGLSlash σ k γ F = F :=
   ⟨fun hF γ hγ ↦ hF γ hγ _ (isSLRepresentative_slRepresentative γ), fun hF γ hγ _ hM ↦
@@ -154,17 +154,17 @@ lemma extend_bianchiGLSlash_heckeUpper (hp : 0 < p.2) :
     inv_pow, hs, ← norm_pow, inv_pow, hs]
 
 variable (σ k F y) in
-/-- The function `x ↦ (F ∣_k g)(x, y)` on `ℂ`, of `F : ℋ₃ → ℂ^{k+1}`, for `g ∈ SL₂(K)` and
-`y ∈ ℝ`, whose mean over a lattice of periods is the constant term of `F` at the cusp `g ∞`. -/
+/-- The function `x ↦ (F ∣_k g)(x, y)` on `ℂ`, of `F : ℋ₃ → ℂ^{k+1}`, for `g ∈ SL₂(K)` and `y ∈ ℝ`,
+whose mean over a lattice of periods is the constant term of `F` at the cusp `g ∞`. -/
 noncomputable def bianchiCuspSection : Fin (k + 1) → ℂ :=
   extend (bianchiSlash k (SpecialLinearGroup.map σ g) F) (x, y)
 
 variable (σ k F) in
 /-- A **cuspidal function** of weight `k` on `ℋ₃`, for an imaginary quadratic field `K` embedded in
 `ℂ` by `σ`: a real analytic harmonic function `F : ℋ₃ → ℂ^{k+1}`, of moderate growth at the cusps,
-such that for each `g ∈ SL₂(K)` the function `F ∣_k g` is periodic, in `x`, for a lattice
-`σ(t𝒪_K)`, on which its mean vanishes. No invariance is required: this class is stable under the
-slash operators of `GL₂(K)` in even weight (`IsBianchiCuspFunction.bianchiSlash`), and the invariant
+such that for each `g ∈ SL₂(K)` the function `F ∣_k g` is periodic, in `x`, for a lattice `σ(t𝒪_K)`,
+on which its mean vanishes. No invariance is required: this class is stable under the slash
+operators of `GL₂(K)` in even weight (`IsBianchiCuspFunction.bianchiSlash`), and the invariant
 functions in it are the cusp forms (`mem_bianchiCuspForms_iff`). -/
 structure IsBianchiCuspFunction : Prop where
   /-- `F` is real analytic. -/

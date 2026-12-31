@@ -19,17 +19,17 @@ the definition.
 The automorphism `x ↦ ζx` of the rational function field `K(x)` has order three and fixed field
 `K(x³)`: the fixed field contains `x³`, and both have degree three under `K(x)` (Tau Ceti's
 `Subgroup.finrank_fixedField_eq_card` and Mathlib's `RatFunc.finrank_eq_max_natDegree`), while
-`K(x³) ≅ K(x)` since `x³` is transcendental. Through Tau Ceti's anti-equivalence between
-regular proper curves and function fields, `x ↦ ζx` comes from an automorphism `σ` of `ℙ¹_K`, and
-the quotient of `ℙ¹_K` by `⟨σ⟩`, the regular proper curve with function field
-`K(x)^⟨σ⟩ = K(x³)` (`TauCeti.AlgebraicGeometry.RegularProperCurveCat.quotient`), is a quotient curve
-(`TauCeti.AlgebraicGeometry.RegularProperCurveCat.isQuotientCurve_toQuotient`) isomorphic to
-`ℙ¹_K`, since `ℙ¹_K` is a geometrically integral regular proper curve.
+`K(x³) ≅ K(x)` since `x³` is transcendental. Through Tau Ceti's anti-equivalence between regular
+proper curves and function fields, `x ↦ ζx` comes from an automorphism `σ` of `ℙ¹_K`, and the
+quotient of `ℙ¹_K` by `⟨σ⟩`, the regular proper curve with function field `K(x)^⟨σ⟩ = K(x³)`
+(`TauCeti.AlgebraicGeometry.RegularProperCurveCat.quotient`), is a quotient curve
+(`TauCeti.AlgebraicGeometry.RegularProperCurveCat.isQuotientCurve_toQuotient`) isomorphic to `ℙ¹_K`,
+since `ℙ¹_K` is a geometrically integral regular proper curve.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.isoOfAlgEquiv`: the isomorphism of regular
-  proper curves induced by an isomorphism of their function fields.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.isoOfAlgEquiv`: the isomorphism of regular proper
+  curves induced by an isomorphism of their function fields.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.autOfAlgEquiv`: the automorphism of a regular
   proper curve induced by an automorphism of its function field.
 * `RatFunc.smulXAlgEquiv`: the automorphism `x ↦ ζx` of `K(x)`.
@@ -38,11 +38,10 @@ the quotient of `ℙ¹_K` by `⟨σ⟩`, the regular proper curve with function 
 
 * `RatFunc.fixedField_zpowers_smulXAlgEquiv`: for a primitive cube root of unity `ζ`, the fixed
   field of `x ↦ ζx` is `K(x³)`.
-* `AlgebraicGeometry.Scheme.isCyclicTrigonalCurve_projectiveLineOver` (LMFDB
-  `ag.cyclic_trigonal`): over a field with a primitive cube root of unity, `ℙ¹` is a cyclic trigonal
-  curve.
-* `AlgebraicGeometry.Scheme.isCyclicTrigonalCurve_projectiveLineOver_zmod_seven`: in particular
-  `ℙ¹` over `𝔽₇` is a cyclic trigonal curve.
+* `AlgebraicGeometry.Scheme.isCyclicTrigonalCurve_projectiveLineOver` (LMFDB `ag.cyclic_trigonal`):
+  over a field with a primitive cube root of unity, `ℙ¹` is a cyclic trigonal curve.
+* `AlgebraicGeometry.Scheme.isCyclicTrigonalCurve_projectiveLineOver_zmod_seven`: in particular `ℙ¹`
+  over `𝔽₇` is a cyclic trigonal curve.
 -/
 
 open CategoryTheory IntermediateField TauCeti AlgebraicGeometry RegularProperCurveCat
@@ -71,8 +70,8 @@ noncomputable def isoOfAlgEquiv (e : Y.toScheme.functionField ≃ₐ[k] X.toSche
     rw [functionFieldAlgHom_comp_hom, functionFieldAlgHom_homOfAlgHom,
       functionFieldAlgHom_homOfAlgHom, functionFieldAlgHom_id_hom, AlgEquiv.symm_comp]
 
-/-- The **automorphism of a regular proper curve** `X` over `k` acting on its function field
-`k(X)` by a given `k`-automorphism `e`, through
+/-- The **automorphism of a regular proper curve** `X` over `k` acting on its function field `k(X)`
+by a given `k`-automorphism `e`, through
 `TauCeti.AlgebraicGeometry.RegularProperCurveCat.autToAlgEquiv`. -/
 noncomputable def autOfAlgEquiv (e : X.toScheme.functionField ≃ₐ[k] X.toScheme.functionField) :
     Aut X :=
@@ -182,8 +181,8 @@ lemma isCyclicTrigonalCurve_projectiveLineOver (hζ : IsPrimitiveRoot ζ 3) :
   exact (Subgroup.card_map_of_injective mapAut_toOver_injective).trans
     ((Nat.card_zpowers σ).trans hσ)
 
-/-- **The projective line over `𝔽₇` is a cyclic trigonal curve** (LMFDB `ag.cyclic_trigonal`):
-`2` is a primitive cube root of unity modulo `7`. -/
+/-- **The projective line over `𝔽₇` is a cyclic trigonal curve** (LMFDB `ag.cyclic_trigonal`): `2`
+is a primitive cube root of unity modulo `7`. -/
 lemma isCyclicTrigonalCurve_projectiveLineOver_zmod_seven :
     haveI : Fact (Nat.Prime 7) := ⟨Nat.prime_seven⟩
     IsCyclicTrigonalCurve (projectiveLineOver (ZMod 7)) :=

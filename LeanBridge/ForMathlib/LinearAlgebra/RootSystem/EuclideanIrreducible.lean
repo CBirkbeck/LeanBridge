@@ -6,10 +6,10 @@ import TauCeti.LinearAlgebra.RootSystem.Component.Basic
 # Products and irreducible root systems in Euclidean spaces
 
 LMFDB `lattice.root_lattice` says that the product of two root systems is again a root system, and
-classifies the root systems that are irreducible for this product. The product of root systems
-`Φ₁` in `E₁` and `Φ₂` in `E₂` is `Φ₁ × {0} ∪ {0} × Φ₂` in the orthogonal sum `E₁ ⊕ E₂`, the `L²`
-product `WithLp 2 (E₁ × E₂)`; a root system is irreducible for the product when it is nonempty and
-not isomorphic to the product of two nonempty root systems.
+classifies the root systems that are irreducible for this product. The product of root systems `Φ₁`
+in `E₁` and `Φ₂` in `E₂` is `Φ₁ × {0} ∪ {0} × Φ₂` in the orthogonal sum `E₁ ⊕ E₂`, the `L²` product
+`WithLp 2 (E₁ × E₂)`; a root system is irreducible for the product when it is nonempty and not
+isomorphic to the product of two nonempty root systems.
 
 Mathlib calls a root pairing irreducible (`RootPairing.IsIrreducible`) when its weight and coweight
 spaces have no nonzero proper subspaces invariant under all reflections, and Tau Ceti proves that a
@@ -18,8 +18,8 @@ root system is irreducible in this sense exactly when its non-orthogonality grap
 notions agree. A product of nonempty root systems has a disconnected graph, since its two factors
 are orthogonal, and the graph is an isomorphism invariant. Conversely, when the graph is
 disconnected, the roots of one connected component and the other roots are orthogonal, each is a
-root system in its span, and the two spans are complementary, so that the root system is the
-product of the two.
+root system in its span, and the two spans are complementary, so that the root system is the product
+of the two.
 
 ## Main definitions
 
@@ -29,14 +29,14 @@ product of the two.
 
 ## Main results
 
-* `IsEuclideanRootSystem.prod` (LMFDB `lattice.root_lattice`): the product of two root systems is
-  a root system.
+* `IsEuclideanRootSystem.prod` (LMFDB `lattice.root_lattice`): the product of two root systems is a
+  root system.
 * `IsEuclideanRootSystem.restrict`: roots closed under their own reflections form a root system in
   their span.
 * `IsEuclideanRootSystem.not_connected_prod`: a product of two nonempty root systems has a
   disconnected non-orthogonality graph.
-* `IsEuclideanRootSystem.not_isProdIrreducible_of_not_connected`: a root system with a
-  disconnected non-orthogonality graph is a product of two nonempty root systems.
+* `IsEuclideanRootSystem.not_isProdIrreducible_of_not_connected`: a root system with a disconnected
+  non-orthogonality graph is a product of two nonempty root systems.
 * `IsEuclideanRootSystem.isProdIrreducible_iff` (LMFDB `lattice.root_lattice`): a root system is
   irreducible for the product exactly when its root pairing is irreducible.
 

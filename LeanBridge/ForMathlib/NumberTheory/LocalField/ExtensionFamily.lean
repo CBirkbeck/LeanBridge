@@ -44,8 +44,8 @@ are invariant under `K`-isomorphism, and the masses of `I / K` are their sums ov
 The knowl states that the mass is `f` times the absolute mass when `K = ℚ_p`. This is false for
 these sums over the `ℚ_p`-isomorphism classes, the elements of `I / ℚ_p`: for `p ≡ 2 mod 3` and
 `I = ()_3^2`, `I / ℚ_p` consists of the classes of `K_2(p^{1/3})`, Galois over `ℚ_p`, and of
-`K_2((u p)^{1/3})` for a unit `u` of `K_2` that is not a cube, no automorphism of which moves
-`K_2`, of masses `1/3` and `1/3` and absolute masses `1/6` and `1/3`. It holds for the sums over the
+`K_2((u p)^{1/3})` for a unit `u` of `K_2` that is not a cube, no automorphism of which moves `K_2`,
+of masses `1/3` and `1/3` and absolute masses `1/6` and `1/3`. It holds for the sums over the
 `K_f`-isomorphism classes, which count `K_2((u p)^{1/3})` and `K_2((u² p)^{1/3})` apart
 (`IsNonarchimedeanLocalField.HerbrandInvariant.massOverUnramified_padic_eq`, in
 `LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionFamilyUnramifiedMass`).
@@ -66,8 +66,8 @@ these sums over the `ℚ_p`-isomorphism classes, the elements of `I / ℚ_p`: fo
 * `IsNonarchimedeanLocalField.extensionMass` and `IsNonarchimedeanLocalField.absoluteExtensionMass`
   (LMFDB `lf.family_mass`): the mass and absolute mass of an extension.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.mass` and
-  `IsNonarchimedeanLocalField.HerbrandInvariant.absoluteMass` (LMFDB `lf.family_mass`): the mass
-  and absolute mass of a family.
+  `IsNonarchimedeanLocalField.HerbrandInvariant.absoluteMass` (LMFDB `lf.family_mass`): the mass and
+  absolute mass of a family.
 
 ## Main results
 
@@ -100,8 +100,8 @@ abbrev ExtensionClass : Type _ :=
   Quotient (finiteExtensionSetoid K)
 
 /-- A **family of extensions** of a field `K` (LMFDB `lf.family_base`), whose **base field** is `K`:
-a set of `K`-isomorphism classes of finite extensions `L / K`. The LMFDB takes `K` a `p`-adic
-field. -/
+a set of `K`-isomorphism classes of finite extensions `L / K`. The LMFDB takes `K` a `p`-adic field.
+-/
 abbrev ExtensionFamily : Type _ :=
   Set (ExtensionClass K)
 
@@ -161,8 +161,8 @@ variable (L) in
 ramification breaks, in the sense of Deligne. With `M` the Galois closure of `L` in `K̄`, `G_i` the
 lower ramification groups of `M / K`, `φ` its Herbrand function and `H = Gal(M / L)`, they are the
 `φ(i)` for the integers `i ≥ 1`, each repeated `log_p (n_i / n_{i + 1})` times, where
-`n_i = [G_i : G_i ∩ H]` is the size of the orbits of `G_i = G^{φ(i)}` on `Hom_K(L, M) ≅ G / H`.
-The Galois closure carries Tau Ceti's spectral-norm local-field structure. -/
+`n_i = [G_i : G_i ∩ H]` is the size of the orbits of `G_i = G^{φ(i)}` on `Hom_K(L, M) ≅ G / H`. The
+Galois closure carries Tau Ceti's spectral-norm local-field structure. -/
 noncomputable def visibleSwanSlopes [FiniteDimensional K L] [Algebra.IsSeparable K L] :
     Multiset ℝ :=
   letI : ValuativeRel (Algebra.galoisClosure K L) := finiteIntermediateFieldValuativeRel K _ _
@@ -212,9 +212,9 @@ in `LeanBridge.ForMathlib.NumberTheory.LocalField.ExtensionFamilyFinite`). -/
 noncomputable def fieldCount : ℕ :=
   (I.family K).ncard
 
-/-- The **mass of the family** `I / K` (LMFDB `lf.family_mass`), `I = (r_1, …, r_w)_ε^f`: the sum
-of the masses `1 / |Aut(L / K_f)|` of the extensions `L` in `I / K`, well defined on
-`K`-isomorphism classes by `extensionMass_eq_of_algEquiv`, and `0` if `I / K` were infinite. -/
+/-- The **mass of the family** `I / K` (LMFDB `lf.family_mass`), `I = (r_1, …, r_w)_ε^f`: the sum of
+the masses `1 / |Aut(L / K_f)|` of the extensions `L` in `I / K`, well defined on `K`-isomorphism
+classes by `extensionMass_eq_of_algEquiv`, and `0` if `I / K` were infinite. -/
 noncomputable def mass : ℚ :=
   ∑ᶠ c ∈ I.family K, c.liftOn (fun E ↦ extensionMass E.1 I.f) fun _ _ ⟨φ⟩ ↦
     extensionMass_eq_of_algEquiv I.f φ

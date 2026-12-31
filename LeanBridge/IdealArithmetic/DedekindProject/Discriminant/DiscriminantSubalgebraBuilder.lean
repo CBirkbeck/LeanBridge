@@ -13,10 +13,10 @@ import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 # Discriminant of SubalgebraBuilder
 
 ## Main results.
-- `algebraBuilder_discr_eq_mul_polynomial_discr'` : the discriminant of a basis coming from
-  the `SubalgebraBuilder` .
-- `discr_numberField_eq_discrSubalgebraBuilder` : the discriminant of a number field using the
-  ring of integers constructed using the `SubalgebraBuilder`.
+- `algebraBuilder_discr_eq_mul_polynomial_discr'` : the discriminant of a basis coming from the
+  `SubalgebraBuilder` .
+- `discr_numberField_eq_discrSubalgebraBuilder` : the discriminant of a number field using the ring
+  of integers constructed using the `SubalgebraBuilder`.
 
 -/
 

@@ -8,9 +8,9 @@ import TauCeti.LinearAlgebra.End.FiniteOrder
 # The character criterion for faithfulness in characteristic zero
 
 A representation `ρ` of a finite group `G` on a finite-dimensional vector space over a field of
-characteristic `0` is faithful exactly when its character `χ` satisfies `χ(g) = χ(1) → g = 1`
-(LMFDB `group.representation.faithful`). Tau Ceti proves this over `ℂ`
-(`FDRep.ker_eq_bot_iff`); here it is proved over every field `k` of characteristic `0`.
+characteristic `0` is faithful exactly when its character `χ` satisfies `χ(g) = χ(1) → g = 1` (LMFDB
+`group.representation.faithful`). Tau Ceti proves this over `ℂ` (`FDRep.ker_eq_bot_iff`); here it is
+proved over every field `k` of characteristic `0`.
 
 The key step is that an endomorphism `f` with `fⁿ = 1` and trace `dim V` is the identity. Over an
 algebraically closed field `K` of characteristic `0`, `f` is diagonalizable with eigenvalues `μ`
@@ -23,9 +23,9 @@ characteristic `0` the matrix of `f` is mapped to the algebraic closure of `k`.
 
 * `Module.End.eq_one_of_trace_eq_finrank_of_charZero`: over a field of characteristic `0`, an
   endomorphism of finite order whose trace is the dimension is the identity.
-* `Representation.injective_iff_character_eq_character_one` (LMFDB
-  `group.representation.faithful`): a representation of a finite group over a field of
-  characteristic `0` is faithful exactly when `χ(g) = χ(1)` implies `g = 1`.
+* `Representation.injective_iff_character_eq_character_one` (LMFDB `group.representation.faithful`):
+  a representation of a finite group over a field of characteristic `0` is faithful exactly when
+  `χ(g) = χ(1)` implies `g = 1`.
 -/
 
 open Module End
@@ -117,8 +117,8 @@ lemma eq_one_of_trace_eq_finrank_of_isAlgClosed (hn : n ≠ 0) (hf : f ^ n = 1)
 
 variable {k V : Type*} [Field k] [CharZero k] [AddCommGroup V] [Module k V] [FiniteDimensional k V]
 
-/-- **An endomorphism of finite order whose trace is the dimension is the identity**, over any
-field of characteristic `0`: its matrix, mapped to the algebraic closure, is the identity there. -/
+/-- **An endomorphism of finite order whose trace is the dimension is the identity**, over any field
+of characteristic `0`: its matrix, mapped to the algebraic closure, is the identity there. -/
 lemma eq_one_of_trace_eq_finrank_of_charZero {g : End k V} (hn : n ≠ 0) (hg : g ^ n = 1)
     (htr : LinearMap.trace k V g = finrank k V) : g = 1 := by
   let b : Basis (Fin (finrank k V)) k V := Module.finBasis k V

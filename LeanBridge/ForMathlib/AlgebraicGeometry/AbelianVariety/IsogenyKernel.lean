@@ -34,9 +34,9 @@ of the cube, which is not formalised.
 
 * `TauCeti.AlgebraicGeometry.AbelianVariety.isFinite_toSchemeHom_of_surjective`: a surjective
   homomorphism of abelian varieties with finite kernel is finite.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel`
-  (LMFDB `av.isogeny`): a homomorphism of abelian varieties is an isogeny if and only if it is
-  surjective with finite kernel.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff_surjective_and_isFinite_kernel` (LMFDB
+  `av.isogeny`): a homomorphism of abelian varieties is an isogeny if and only if it is surjective
+  with finite kernel.
 -/
 
 open CategoryTheory Limits CartesianMonoidalCategory AlgebraicGeometry Scheme Pullback

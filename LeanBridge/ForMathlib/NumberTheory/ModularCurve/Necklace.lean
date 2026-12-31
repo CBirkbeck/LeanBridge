@@ -132,8 +132,8 @@ def IsNecklace : Prop :=
   ∃ d, W.IsOrientedNecklace p d ∧ s = {d, d⁻¹}
 
 /-- An **`F`-rational necklace** on `E[p]` (LMFDB `modcurve.xns_plus.remarks`): a necklace
-`{d, d⁻¹}` stable under the action of `Gal(F^s/F)` by conjugation, so that every Galois
-automorphism conjugates `d` to `d` or to `d⁻¹`. -/
+`{d, d⁻¹}` stable under the action of `Gal(F^s/F)` by conjugation, so that every Galois automorphism
+conjugates `d` to `d` or to `d⁻¹`. -/
 def IsRationalNecklace : Prop :=
   W.IsNecklace p s ∧ ∀ σ, ∀ d ∈ s, W.lineGaloisAction p σ * d * (W.lineGaloisAction p σ)⁻¹ ∈ s
 

@@ -12,14 +12,14 @@ semidirect product `F ⋊ Fˣ`, acting faithfully on `F` by `x ↦ b + a x`
 permutations of `F` given by its elements are exactly the knowl's maps, so the action identifies it
 with the knowl's group of these maps under composition.
 
-The knowl says that `F_q` is a Z-group, hence metacyclic and solvable. It is solvable for every
-`q`, as an extension of the abelian group `Fˣ` by the abelian group of translations. It is a
-Z-group, and metacyclic, only for prime `q`. For prime `q` it is an extension of the cyclic group
-`Fˣ` of order `q - 1` by the cyclic group of translations of order `q`, of coprime orders. For
-`q = p ^ k` with `k ≥ 2` the translations form a group isomorphic to `(𝔽_q, +)`, of exponent `p`,
-so not cyclic; it would be cyclic in a Z-group. Since `Fˣ` has an element `a ≠ 1`, every
-translation `x ↦ x + (a - 1) c` is a commutator, so a normal subgroup with cyclic quotient
-contains the translations, and cannot be cyclic.
+The knowl says that `F_q` is a Z-group, hence metacyclic and solvable. It is solvable for every `q`,
+as an extension of the abelian group `Fˣ` by the abelian group of translations. It is a Z-group, and
+metacyclic, only for prime `q`. For prime `q` it is an extension of the cyclic group `Fˣ` of order
+`q - 1` by the cyclic group of translations of order `q`, of coprime orders. For `q = p ^ k` with
+`k ≥ 2` the translations form a group isomorphic to `(𝔽_q, +)`, of exponent `p`, so not cyclic; it
+would be cyclic in a Z-group. Since `Fˣ` has an element `a ≠ 1`, every translation
+`x ↦ x + (a - 1) c` is a commutator, so a normal subgroup with cyclic quotient contains the
+translations, and cannot be cyclic.
 
 ## Main definitions
 
@@ -108,9 +108,8 @@ lemma isZGroup_of_prime (hF : (Nat.card F).Prime) : IsZGroup (AffineGroup F) := 
 
 /-- **The Frobenius group `F_q` is a Z-group if and only if `q` is prime** (LMFDB
 `group.frobenius`). For prime `q` it is an extension of the cyclic group `Fˣ` of order `q - 1` by
-the cyclic group of translations of order `q`. Otherwise the translations, isomorphic to
-`(𝔽_q, +)` of exponent `p < q`, are not cyclic, while every abelian subgroup of a Z-group is
-cyclic. -/
+the cyclic group of translations of order `q`. Otherwise the translations, isomorphic to `(𝔽_q, +)`
+of exponent `p < q`, are not cyclic, while every abelian subgroup of a Z-group is cyclic. -/
 lemma isZGroup_iff : IsZGroup (AffineGroup F) ↔ (Nat.card F).Prime := by
   refine ⟨fun h ↦ ?_, isZGroup_of_prime⟩
   have : IsZGroup (Multiplicative F) :=
@@ -120,8 +119,8 @@ lemma isZGroup_iff : IsZGroup (AffineGroup F) ↔ (Nat.card F).Prime := by
 /-- **The Frobenius group `F_q` is metacyclic if and only if `q` is prime** (LMFDB
 `group.frobenius`). For prime `q` it is a Z-group. Otherwise `q ≥ 4`, and a normal subgroup with
 cyclic quotient contains every translation, since the translation by `(a - 1) c` is the commutator
-of the multiplication by a unit `a ≠ 1` and the translation by `c`; but the translations do not
-form a cyclic group. -/
+of the multiplication by a unit `a ≠ 1` and the translation by `c`; but the translations do not form
+a cyclic group. -/
 lemma isMetacyclic_iff : IsMetacyclic (AffineGroup F) ↔ (Nat.card F).Prime := by
   refine ⟨fun ⟨N, hN, hNc, hQc⟩ ↦ ?_, fun hF ↦ ?_⟩
   · by_cases h2 : Nat.card F = 2

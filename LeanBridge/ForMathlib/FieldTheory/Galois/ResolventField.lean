@@ -9,8 +9,8 @@ Let `L / K` be a finite Galois extension with Galois group `G`, for the LMFDB th
 a finite separable extension. Every intermediate field of `L / K` is a resolvent field, and these
 fields correspond to the subgroups of `G`. The LMFDB groups them by their Galois closures: the
 Galois closure of the fixed field of a subgroup `H` is the fixed field of the normal core of `H`
-(`IntermediateField.normalClosure_fixedField`), so the groups correspond to the normal subgroups
-`N` of `G`, that is, to the quotients `G / N`, the **resolvents** of `G` (LMFDB `gg.resolvents`).
+(`IntermediateField.normalClosure_fixedField`), so the groups correspond to the normal subgroups `N`
+of `G`, that is, to the quotients `G / N`, the **resolvents** of `G` (LMFDB `gg.resolvents`).
 
 As representative of the resolvent `G / N` the LMFDB takes a subgroup `H` of least index `m` among
 the subgroups with normal core `N` (`Subgroup.IsResolventSubgroup`), which exist
@@ -123,9 +123,9 @@ lemma IsResolventSubgroup.index_le_minTransitiveDegree (h : N.IsResolventSubgrou
   · rw [mem_stabilizer_iff, mul_smul, mul_smul, (hx x).mp hx', smul_inv_smul]
   · rw [index_stabilizer_of_transitive, Nat.card_fin]
 
-/-- **The index of a resolvent subgroup for `N` is the minimal transitive degree of `G ⧸ N`**
-(LMFDB `group.transitive_degree`): the least index of a subgroup with normal core `N` is the least
-degree of a faithful transitive permutation representation of `G ⧸ N`. -/
+/-- **The index of a resolvent subgroup for `N` is the minimal transitive degree of `G ⧸ N`** (LMFDB
+`group.transitive_degree`): the least index of a subgroup with normal core `N` is the least degree
+of a faithful transitive permutation representation of `G ⧸ N`. -/
 lemma IsResolventSubgroup.index_eq_minTransitiveDegree (h : N.IsResolventSubgroup H) :
     H.index = Group.minTransitiveDegree (G ⧸ N) :=
   h.index_le_minTransitiveDegree.antisymm <| h.1 ▸ minTransitiveDegree_le_index H

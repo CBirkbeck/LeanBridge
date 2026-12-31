@@ -6,14 +6,14 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.DiscriminantBasis
 Let `K / F` be a finite extension and `f, f'` irreducible polynomials over `F` with roots `x, x'`
 generating `K` (LMFDB `nf.discriminant_root_field`). Then `disc f · disc f'` is a square in `F`:
 `disc f` is `lc(f) ^ (2n - 2)` times the discriminant of the power basis of `x` (Tau Ceti), and two
-bases of `K` over `F` have discriminants differing by the square of the determinant of the change
-of basis. So the polynomial discriminant is well defined up to a nonzero square factor, and the
+bases of `K` over `F` have discriminants differing by the square of the determinant of the change of
+basis. So the polynomial discriminant is well defined up to a nonzero square factor, and the
 discriminant root field `F(√disc f)` (Tau Ceti's `TauCeti.discrField`) does not depend on `f`.
 
 ## Main theorems
 
-* `Polynomial.isSquare_discr_mul_discr` (LMFDB `nf.discriminant_root_field`): `disc f · disc f'`
-  is a square in `F`.
+* `Polynomial.isSquare_discr_mul_discr` (LMFDB `nf.discriminant_root_field`): `disc f · disc f'` is
+  a square in `F`.
 * `Polynomial.discrField_eq_discrField` (LMFDB `nf.discriminant_root_field`): the discriminant root
   fields of `f` and `f'` in an algebraically closed field agree.
 -/

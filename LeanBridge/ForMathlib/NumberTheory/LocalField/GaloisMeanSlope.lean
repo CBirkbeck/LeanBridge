@@ -12,12 +12,11 @@ The **Galois mean slope** (LMFDB `lf.galois_mean_slope`, for `K = ℚ_p`) is the
 
 Since `δ = f d` with `d = ∑_{j ≥ 0} (g_j - 1)` the different exponent (Hilbert's formula, Tau Ceti),
 `α = d / e`, and an Abel summation with `φ(j) - φ(j - 1) = g_j / g_0` gives
-`α = ∑_{j = 1}^{T} (1 / g_{j + 1} - 1 / g_j) (1 + φ(j)) + (1 / g_1 - 1 / g_0)`,
-for `T` the largest lower jump. The `1 + φ(j)` are the wild Artin slopes, with multiplicity
-`log_p (g_j / g_{j + 1})`, and `1 / g_1 - 1 / g_0 = p ^ (-k) (t - 1) / t` for the tame degree `t`
-and the number `k` of wild slopes. The weights `1 / g_{j + 1} - 1 / g_j` and `1 / g_1 = p ^ (-k)`
-are nonnegative and sum to `1`, so `α` is a weighted average of the wild Artin slopes and of
-`(t - 1) / t`.
+`α = ∑_{j = 1}^{T} (1 / g_{j + 1} - 1 / g_j) (1 + φ(j)) + (1 / g_1 - 1 / g_0)`, for `T` the largest
+lower jump. The `1 + φ(j)` are the wild Artin slopes, with multiplicity `log_p (g_j / g_{j + 1})`,
+and `1 / g_1 - 1 / g_0 = p ^ (-k) (t - 1) / t` for the tame degree `t` and the number `k` of wild
+slopes. The weights `1 / g_{j + 1} - 1 / g_j` and `1 / g_1 = p ^ (-k)` are nonnegative and sum to
+`1`, so `α` is a weighted average of the wild Artin slopes and of `(t - 1) / t`.
 
 ## Main definitions
 
@@ -30,8 +29,8 @@ are nonnegative and sum to `1`, so `α` is a weighted average of the wild Artin 
 * `IsNonarchimedeanLocalField.one_div_sub_one_div_nonneg` and
   `IsNonarchimedeanLocalField.sum_one_div_sub_one_div_add_one_div` (LMFDB `lf.galois_mean_slope`):
   its weights are nonnegative and sum to `1`.
-* `IsNonarchimedeanLocalField.one_div_sub_one_div_eq_tameDegree` (LMFDB `lf.galois_mean_slope`):
-  its tame term is `p ^ (-k) (t - 1) / t`.
+* `IsNonarchimedeanLocalField.one_div_sub_one_div_eq_tameDegree` (LMFDB `lf.galois_mean_slope`): its
+  tame term is `p ^ (-k) (t - 1) / t`.
 -/
 
 open ValuativeRel TauCeti LocalFieldsRamification Finset
@@ -43,8 +42,8 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
   [Algebra K L] [ValuativeExtension K L]
 
 variable [IsGalois K L] in
-/-- The **Galois mean slope** (LMFDB `lf.galois_mean_slope`) of a finite Galois extension `L / K`
-of nonarchimedean local fields: `δ / [L : K]`, for `δ` the discriminant exponent, so that the
+/-- The **Galois mean slope** (LMFDB `lf.galois_mean_slope`) of a finite Galois extension `L / K` of
+nonarchimedean local fields: `δ / [L : K]`, for `δ` the discriminant exponent, so that the
 discriminant ideal of `L / K` is `𝓂_K ^ ([L : K] α)` (`(p ^ ([L : K] α))` for `K = ℚ_p`). -/
 noncomputable def galoisMeanSlope : ℚ :=
   (discriminantExponent K L : ℚ) / Module.finrank K L
@@ -76,8 +75,8 @@ lemma one_div_sub_one_div_nonneg (j : ℕ) : 0 ≤ 1 / (g (j + 1)) - 1 / (g j) :
 
 /-- **The weights of the Galois mean slope sum to `1`** (LMFDB `lf.galois_mean_slope`): with `g_j`
 the order of the `j`-th lower ramification group and `T` the largest lower jump, the weights
-`1 / g_{j + 1} - 1 / g_j` of the wild Artin slopes `1 + φ(j)`, `1 ≤ j ≤ T`, and the weight
-`1 / g_1` of the tame term sum to `1`. -/
+`1 / g_{j + 1} - 1 / g_j` of the wild Artin slopes `1 + φ(j)`, `1 ≤ j ≤ T`, and the weight `1 / g_1`
+of the tame term sum to `1`. -/
 lemma sum_one_div_sub_one_div_add_one_div :
     ∑ i ∈ range (largestLowerJump K L).toNat, (1 / (g (i + 2)) - 1 / (g (i + 1))) +
       1 / (g 1) = 1 := by
@@ -138,8 +137,8 @@ lemma sum_Icc_one_eq_sum_range (f : ℕ → ℝ) (T : ℕ) :
 order of the `j`-th lower ramification group, `T` the largest lower jump and `φ` the Herbrand
 function, `α = ∑_{j = 1}^{T} (1 / g_{j + 1} - 1 / g_j) (1 + φ(j)) + (1 / g_1 - 1 / g_0)`. The
 `1 + φ(j)` are the wild Artin slopes (`IsNonarchimedeanLocalField.wildArtinSlopesOfIsGalois`, with
-multiplicity `log_p (g_j / g_{j + 1})`), and `1 / g_1 - 1 / g_0 = p ^ (-k) (t - 1) / t` for the
-tame degree `t` and the number `k` of wild slopes, with `1 / g_1 = p ^ (-k)`. The weights
+multiplicity `log_p (g_j / g_{j + 1})`), and `1 / g_1 - 1 / g_0 = p ^ (-k) (t - 1) / t` for the tame
+degree `t` and the number `k` of wild slopes, with `1 / g_1 = p ^ (-k)`. The weights
 `1 / g_{j + 1} - 1 / g_j` and `1 / g_1` are nonnegative with sum `1`, so `α` is a weighted average
 of the wild Artin slopes and of `(t - 1) / t`. -/
 lemma galoisMeanSlope_eq : (galoisMeanSlope K L : ℝ) =

@@ -77,8 +77,8 @@ the image of `f`, that is, of the image under any partial map representing `f`
 noncomputable def imageClosure [IrreducibleSpace X] (f : X ⤏ Y) : Set Y :=
   closure (Set.range f.fromFunctionField)
 
-/-- **The image of a rational map is the closure of the image of any partial map representing
-it.** -/
+/-- **The image of a rational map is the closure of the image of any partial map representing it.**
+-/
 lemma imageClosure_toRationalMap [IrreducibleSpace X] (g : X.PartialMap Y) :
     g.toRationalMap.imageClosure = closure (Set.range g.hom) := by
   have hη : genericPoint X ∈ g.domain :=

@@ -90,9 +90,8 @@ lemma galoisClosure_congr (e : A ≃ₐ[F] B) : galoisClosure F A = galoisClosur
   exact ⟨fun ⟨f, a, ha⟩ ↦ ⟨f.comp e.symm.toAlgHom, e a, by simp [ha]⟩,
     fun ⟨f, b, hb⟩ ↦ ⟨f.comp e.toAlgHom, e.symm b, by simp [hb]⟩⟩
 
-/-- **The Galois closure of a finite product of fields is the compositum of the Galois closures
-of the factors**, since every `F`-algebra map from the product to `F̄` factors through a
-projection. -/
+/-- **The Galois closure of a finite product of fields is the compositum of the Galois closures of
+the factors**, since every `F`-algebra map from the product to `F̄` factors through a projection. -/
 lemma galoisClosure_pi : galoisClosure F (Π i, K i) = ⨆ i, galoisClosure F (K i) := by
   refine le_antisymm (IntermediateField.adjoin_le_iff.mpr ?_) (iSup_le fun i ↦ ?_)
   · rintro - ⟨-, ⟨f, rfl⟩, x, rfl⟩

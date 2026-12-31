@@ -41,8 +41,8 @@ noncomputable def linearDegree : ℕ :=
 
 open scoped Classical in
 /-- The **irreducible degree** `irr_R(G)` (LMFDB `group.min_faithful_linear`), the least `n` with a
-faithful irreducible matrix representation `G ↪ GL_n(R)` over a field `R`, and `-1` when there is
-no faithful irreducible representation, following the LMFDB's convention. -/
+faithful irreducible matrix representation `G ↪ GL_n(R)` over a field `R`, and `-1` when there is no
+faithful irreducible representation, following the LMFDB's convention. -/
 noncomputable def irreducibleDegree (R G : Type*) [Field R] [Group G] : ℤ :=
   if h : ∃ n : ℕ, ∃ ρ : G →* GL (Fin n) R, Function.Injective ρ ∧
       (GeneralLinearGroup.representation ρ).IsIrreducible then

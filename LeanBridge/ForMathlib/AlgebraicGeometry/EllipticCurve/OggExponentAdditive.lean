@@ -11,17 +11,17 @@ nor `3` (Silverman, *Advanced Topics*, IV.9 and the table of IV.9.4): at every a
 discriminant of the equation on which the algorithm stops has valuation exactly `m + 1`.
 
 Writing `ϖ` for the uniformiser, the stopping conditions express the discriminant
-`Δ = -b₂² b₈ - 8 b₄³ - 27 b₆² + 9 b₂ b₄ b₆` as `ϖ ^ (m + 1) (u + ϖ y)` with `u` a unit times a
-power of `2` or `3`: `u = -27 · 16 a₆'²` at `II`, `-8 b₄'³` at `III` and `III*`, `-27 b₆'²` at `IV`,
-`IV*` and `II*`, sixteen times the discriminant of the residue cubic at `I₀*`, and, at `Iₙ*`,
-`-b₂'³ b₆'` at an odd stage (for `4 Δ`) and `b₂'² (a₄'² - 4 a₂' a₆')` at an even stage, the primes
-denoting the coefficients divided by the powers of `ϖ` the stopping conditions provide.
+`Δ = -b₂² b₈ - 8 b₄³ - 27 b₆² + 9 b₂ b₄ b₆` as `ϖ ^ (m + 1) (u + ϖ y)` with `u` a unit times a power
+of `2` or `3`: `u = -27 · 16 a₆'²` at `II`, `-8 b₄'³` at `III` and `III*`, `-27 b₆'²` at `IV`, `IV*`
+and `II*`, sixteen times the discriminant of the residue cubic at `I₀*`, and, at `Iₙ*`, `-b₂'³ b₆'`
+at an odd stage (for `4 Δ`) and `b₂'² (a₄'² - 4 a₂' a₆')` at an even stage, the primes denoting the
+coefficients divided by the powers of `ϖ` the stopping conditions provide.
 
 ## Main results
 
-* `WeierstrassCurve.IsTateTerminal.not_pow_componentCount_add_two_dvd_Δ`: at an additive symbol
-  with `m` components, `ϖ ^ (m + 2)` does not divide the discriminant when `ϖ` divides neither `2`
-  nor `3`.
+* `WeierstrassCurve.IsTateTerminal.not_pow_componentCount_add_two_dvd_Δ`: at an additive symbol with
+  `m` components, `ϖ ^ (m + 2)` does not divide the discriminant when `ϖ` divides neither `2` nor
+  `3`.
 * `WeierstrassCurve.algorithmicOggExponent_eq_two`: the algorithmic Ogg exponent is `2` at additive
   reduction when `2` and `3` are units.
 * `WeierstrassCurve.count_algorithmicConductor_eq_two` (LMFDB `ec.conductor_valuation`,
@@ -53,8 +53,8 @@ lemma not_pow_succ_dvd_of_pow_succ_dvd_sub {x u : R} (hϖ : Prime ϖ) (k : ℕ)
   exact hu ⟨z - y, mul_left_cancel₀ (pow_ne_zero k hϖ.ne_zero) <| by linear_combination -hy⟩
 
 /-- **At an additive symbol the discriminant has valuation exactly `m + 1` away from `2` and `3`**:
-if Tate's algorithm stops on `W` at a symbol other than `Iₙ`, with `m` components, and the prime
-`ϖ` divides neither `2` nor `3`, then `ϖ ^ (m + 2)` does not divide `Δ`. Together with
+if Tate's algorithm stops on `W` at a symbol other than `Iₙ`, with `m` components, and the prime `ϖ`
+divides neither `2` nor `3`, then `ϖ ^ (m + 2)` does not divide `Δ`. Together with
 `WeierstrassCurve.IsTateTerminal.pow_componentCount_add_one_dvd_Δ` this is the table
 `v(Δ) = 2, 3, 4, 6, 6 + n, 8, 9, 10` at `II, III, IV, I₀*, Iₙ*, IV*, III*, II*`. -/
 lemma IsTateTerminal.not_pow_componentCount_add_two_dvd_Δ {W : WeierstrassCurve R} (hϖ : Prime ϖ)
@@ -228,8 +228,8 @@ lemma algorithmicOggExponent_eq_two [IsDiscreteValuationRing R] [PerfectField (R
 /-- **The exponent of a prime not above `2` or `3` in the conductor is `2` at additive reduction**
 (LMFDB `ec.conductor_valuation`, `ec.conductor`): for an elliptic curve over the fraction field of a
 Dedekind domain `O`, such as a number field, and a height-one prime `v` of `O` containing neither
-`2` nor `3`, at which a minimal equation has additive reduction, `v` occurs with exponent `2` in
-Tau Ceti's algorithmic conductor `∏ᵥ 𝔭ᵥ ^ fᵥ`. -/
+`2` nor `3`, at which a minimal equation has additive reduction, `v` occurs with exponent `2` in Tau
+Ceti's algorithmic conductor `∏ᵥ 𝔭ᵥ ^ fᵥ`. -/
 lemma count_algorithmicConductor_eq_two (O : Type*) [CommRing O] [IsDedekindDomain O]
     [∀ v : HeightOneSpectrum O, PerfectField (ResidueField (Localization.AtPrime v.asIdeal))]
     {F : Type*} [Field F] [Algebra O F] [IsFractionRing O F] (E : WeierstrassCurve F) [E.IsElliptic]

@@ -11,8 +11,8 @@ of `PGL₂(ℂ)`. By the classification of the finite subgroups of `PGL₂(ℂ)`
 Deligne–Serre theorem asserts: an eigenvector of a lift of a generator of a cyclic projective image
 spans a stable line, and conversely a stable line is a point of the projective line fixed by the
 projective image, whose stabiliser is cyclic. So the projective image has exactly one of the four
-types `D_n` (`n ≥ 2`), `A₄`, `S₄`, `A₅` of `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType`
-if and only if `ρ` is irreducible, and the type is then a function of `ρ`.
+types `D_n` (`n ≥ 2`), `A₄`, `S₄`, `A₅` of `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType` if
+and only if `ρ` is irreducible, and the type is then a function of `ρ`.
 
 The structure `HeckeRing.GL2.Newform.GaloisRep` does not record that `ρ` is irreducible, which is
 part of the Deligne–Serre theorem: it enters as the hypothesis `[ρ.toRepresentation.IsIrreducible]`,
@@ -140,12 +140,11 @@ lemma exists_isTypeOf_projectiveImage_iff :
 
 variable [ρ.toRepresentation.IsIrreducible]
 
-/-- The **type** of the projective image of a weight-one newform (LMFDB `cmf.projective_image`),
-for an irreducible Galois representation `ρ`, as the Deligne–Serre representation is: the type `t`
-such that the projective image is isomorphic to the dihedral group `D_n` of order `2n` for some
-`n ≥ 2` (with `D₂ = C₂ × C₂`), to `A₄`, to `S₄` or to `A₅`, as `t` says. It exists by the
-classification of the finite subgroups of `PGL₂(ℂ)` and is unique
-(`ProjectiveImageType.IsTypeOf.eq`). -/
+/-- The **type** of the projective image of a weight-one newform (LMFDB `cmf.projective_image`), for
+an irreducible Galois representation `ρ`, as the Deligne–Serre representation is: the type `t` such
+that the projective image is isomorphic to the dihedral group `D_n` of order `2n` for some `n ≥ 2`
+(with `D₂ = C₂ × C₂`), to `A₄`, to `S₄` or to `A₅`, as `t` says. It exists by the classification of
+the finite subgroups of `PGL₂(ℂ)` and is unique (`ProjectiveImageType.IsTypeOf.eq`). -/
 noncomputable def typeOfProjectiveImage : ProjectiveImageType :=
   ρ.projectiveImageType <| ρ.exists_isTypeOf_projectiveImage_iff.mpr inferInstance
 

@@ -4,17 +4,17 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionTraceNorm
 /-!
 # The group `Aut_{±μ}(O)` of a polarized quaternion order is finite
 
-Let `O` be an order of a quaternion algebra `B` over `ℚ` and let `μ ∈ B` have a square `μ² = m`
-that is a negative rational number, for instance a polarization of `O` (LMFDB
+Let `O` be an order of a quaternion algebra `B` over `ℚ` and let `μ ∈ B` have a square `μ² = m` that
+is a negative rational number, for instance a polarization of `O` (LMFDB
 `shimcurve.polarized_order`). Then `Aut_{±μ}(O) = {γ ∈ N_{B^×}(O)/ℚ^× : γ⁻¹ μ γ = ±μ}` (LMFDB
 `shimcurve.aut_pm_mu_o`, `Subalgebra.autPmMu`) is a finite group.
 
 An element `γ` of the normalizer `N_{B^×}(O)` that commutes with `μ` lies in `ℚ + ℚ μ`, the
-centraliser of `μ`: `γ = s + t μ`. Conjugation by `γ` maps the lattice `O` onto itself, so its
-trace on `B`, which is `trd(γ) trd(γ⁻¹) = trd(γ)² / nrd(γ) = 4 s² / (s² - m t²)`, is an integer
-`c`; it lies in `[0, 4)` when `t ≠ 0`, and then `(4 - c) (s / t)² = -c m` leaves finitely many
-values for `s / t`, which determines the class of `γ` modulo `ℚ^×`. The elements with
-`γ⁻¹ μ γ = -μ` form at most one coset of those commuting with `μ`.
+centraliser of `μ`: `γ = s + t μ`. Conjugation by `γ` maps the lattice `O` onto itself, so its trace
+on `B`, which is `trd(γ) trd(γ⁻¹) = trd(γ)² / nrd(γ) = 4 s² / (s² - m t²)`, is an integer `c`; it
+lies in `[0, 4)` when `t ≠ 0`, and then `(4 - c) (s / t)² = -c m` leaves finitely many values for
+`s / t`, which determines the class of `γ` modulo `ℚ^×`. The elements with `γ⁻¹ μ γ = -μ` form at
+most one coset of those commuting with `μ`.
 
 So the enhanced group `Aut_{±μ}(O) ⋉ Ô^×` of a polarized order of a quaternion algebra over `ℚ` is
 compact for its topology (`Subalgebra.enhancedGroupTopology`): its open subgroups are its open
@@ -27,8 +27,8 @@ compact subgroups, the subgroups `H` defining the Shimura curves `X_H`, and they
   the normalizer of an order.
 * `Subalgebra.finite_autPmMu` (LMFDB `shimcurve.aut_pm_mu_o`): `Aut_{±μ}(O)` is finite for an order
   `O` of a quaternion algebra over `ℚ` and `μ` with `μ²` a negative rational number.
-* `PolarizedQuaternionOrder.finite_autPmMu` (LMFDB `shimcurve.aut_pm_mu_o`): `Aut_{±μ}(O)` is
-  finite for a polarized order `(O, μ)`.
+* `PolarizedQuaternionOrder.finite_autPmMu` (LMFDB `shimcurve.aut_pm_mu_o`): `Aut_{±μ}(O)` is finite
+  for a polarized order `(O, μ)`.
 * `PolarizedQuaternionOrder.compactSpace_enhancedGroup` (LMFDB `shimcurve.enhanced_group`): the
   enhanced group of a polarized order is compact.
 * `PolarizedQuaternionOrder.isCompact_of_isOpen` (LMFDB `shimcurve.level`, `shimcurve.index`): its
@@ -177,9 +177,9 @@ lemma finite_autPmMu (h4 : finrank ℚ B = 4) : Finite (P.order.autPmMu (P.polar
   exact Subalgebra.finite_autPmMu h4 P.isQuaternionOrder (Int.cast_lt_zero.mpr hm) <| by
     rw [← sq, hμ, map_intCast]
 
-/-- **The enhanced group of a polarized order is compact** (LMFDB `shimcurve.enhanced_group`), for
-a quaternion algebra over `ℚ`: it is the semidirect product of the profinite group `Ô^×` by the
-finite group `Aut_{±μ}(O)`. -/
+/-- **The enhanced group of a polarized order is compact** (LMFDB `shimcurve.enhanced_group`), for a
+quaternion algebra over `ℚ`: it is the semidirect product of the profinite group `Ô^×` by the finite
+group `Aut_{±μ}(O)`. -/
 lemma compactSpace_enhancedGroup (h4 : finrank ℚ B = 4) :
     letI _ : TopologicalSpace (P.order.EnhancedGroup (P.polarization : B)) :=
       P.order.enhancedGroupTopology (P.polarization : B)

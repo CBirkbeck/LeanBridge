@@ -50,8 +50,8 @@ private lemma smul_sub_coe (hM : M.det.val = 1) (hz : M • z₀ = z₀) {w : �
   simp only [num, denom]
   linear_combination (w - z₀) * hdet
 
-/-- **A holomorphic function invariant under an elliptic element of infinite order vanishes.**
-Let `M` have determinant `1` and fix `z₀ ∈ ℍ`, and suppose that `λ = c z₀ + d` satisfies
+/-- **A holomorphic function invariant under an elliptic element of infinite order vanishes.** Let
+`M` have determinant `1` and fix `z₀ ∈ ℍ`, and suppose that `λ = c z₀ + d` satisfies
 `λ ^ (2 n + k) ≠ 1` for every `n : ℕ`. A holomorphic `h` with `h ∣[k] M = h` is then `0`: if `h` has
 order `n` at `z₀`, the leading terms of `h(M z) = (c z + d) ^ k h(z)` give `λ ^ (2 n + k) = 1`. -/
 lemma eq_zero_of_slash_eq_of_smul_eq (hh : MDiff h) (hM : M.det.val = 1) (hz : M • z₀ = z₀)

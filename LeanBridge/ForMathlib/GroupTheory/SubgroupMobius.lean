@@ -25,17 +25,17 @@ namespace Subgroup
 lemma finite_subgroup : Finite (Subgroup G) :=
   .of_injective _ SetLike.coe_injective
 
-/-- The **Möbius subgroup function** (LMFDB `group.mobius_function`) `μ_G(H)` of a finite group,
-the Möbius function `μ(H, G)` of the lattice of subgroups of `G`. It is determined by
-`μ_G(G) = 1` and `μ_G(H) = -∑_{H' > H} μ_G(H')`. -/
+/-- The **Möbius subgroup function** (LMFDB `group.mobius_function`) `μ_G(H)` of a finite group, the
+Möbius function `μ(H, G)` of the lattice of subgroups of `G`. It is determined by `μ_G(G) = 1` and
+`μ_G(H) = -∑_{H' > H} μ_G(H')`. -/
 noncomputable def mobius (H : Subgroup G) : ℤ :=
   haveI : Finite (Subgroup G) := finite_subgroup
   letI : LocallyFiniteOrder (Subgroup G) := .ofFiniteIcc fun _ _ ↦ Set.toFinite _
   letI : DecidableEq (Subgroup G) := Classical.decEq _
   mu ℤ H ⊤
 
-/-- The **Möbius quotient function** (LMFDB `group.mobius_function`) `ν_G(N)` of a finite group,
-the Möbius function `μ(1, N)` of the lattice of normal subgroups of `G`. It is determined by
+/-- The **Möbius quotient function** (LMFDB `group.mobius_function`) `ν_G(N)` of a finite group, the
+Möbius function `μ(1, N)` of the lattice of normal subgroups of `G`. It is determined by
 `ν_G(1) = 1` and `ν_G(N) = -∑_{N' < N} ν_G(N')`. -/
 noncomputable def normalMobius (N : {N : Subgroup G // N.Normal}) : ℤ :=
   haveI : Finite (Subgroup G) := finite_subgroup

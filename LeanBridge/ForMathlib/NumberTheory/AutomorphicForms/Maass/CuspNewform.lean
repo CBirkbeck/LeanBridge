@@ -8,10 +8,9 @@ that contains the constant `1` of level `1` (`UpperHalfPlane.isMaassNewform_cons
 no cosine or sine expansion; the forms of the database, and those of the knowl
 `mf.maass.mwf.coefficients`, are cusp forms. A Maass cusp newform of weight `0` on `Γ₀(N)` with
 trivial character and spectral parameter `R` is a Maass newform (`UpperHalfPlane.IsMaassNewform`)
-whose constant term vanishes at every cusp: `∫_0^N F(γ(t + iy)) dt = 0` for every
-`γ ∈ SL(2, ℤ)` and `y > 0`. Here `N` is a common period: `F ∘ γ` is invariant under `z ↦ z + N`,
-as `γ T^N γ⁻¹ ∈ Γ(N) ≤ Γ₀(N)`, so the integral is a multiple of the constant term at the cusp
-`γ ∞`.
+whose constant term vanishes at every cusp: `∫_0^N F(γ(t + iy)) dt = 0` for every `γ ∈ SL(2, ℤ)` and
+`y > 0`. Here `N` is a common period: `F ∘ γ` is invariant under `z ↦ z + N`, as
+`γ T^N γ⁻¹ ∈ Γ(N) ≤ Γ₀(N)`, so the integral is a multiple of the constant term at the cusp `γ ∞`.
 
 At the cusp `∞` this gives the vanishing constant term `∫_0^1 F(t + iy) dt = 0` of the existence
 theorems of the cosine and sine expansions
@@ -43,9 +42,9 @@ variable (N : ℕ) (R : ℂ) (F : ℍ → ℂ)
 /-- A **Maass cusp newform** (LMFDB `mf.maass.mwf.coefficients`) of weight `0` on `Γ₀(N)` with
 trivial character and spectral parameter `R`: a Maass newform (`IsMaassNewform`) with eigenvalue
 `1/4 + R²` whose constant term vanishes at every cusp, `∫_0^N F(γ(t + iy)) dt = 0` for every
-`γ ∈ SL(2, ℤ)` and `y > 0` (`N` is a period of `F ∘ γ`). This is the class of the LMFDB's data,
-on which the cosine and sine expansions of the knowl hold; without the cuspidality the constant
-`1` of level `1` is a newform without expansion (`isMaassNewform_const_one`). -/
+`γ ∈ SL(2, ℤ)` and `y > 0` (`N` is a period of `F ∘ γ`). This is the class of the LMFDB's data, on
+which the cosine and sine expansions of the knowl hold; without the cuspidality the constant `1` of
+level `1` is a newform without expansion (`isMaassNewform_const_one`). -/
 def IsMaassCuspNewform : Prop :=
   IsMaassNewform N 1 (maassEigenvalue R) F ∧ ∀ γ : SL(2, ℤ), ∀ y : ℝ, 0 < y →
     ∫ t in (0 : ℝ)..N, F (γ • ofComplex (t + y * Complex.I)) = 0
@@ -53,9 +52,9 @@ def IsMaassCuspNewform : Prop :=
 variable {N R F} [NeZero N]
 
 variable (N R) in
-/-- **The constant function `1` is not a Maass cusp newform**, its constant term
-`∫_0^N 1 dt = N` at `∞` being nonzero: the cuspidality excludes the newform
-`isMaassNewform_const_one` that has no cosine or sine expansion. -/
+/-- **The constant function `1` is not a Maass cusp newform**, its constant term `∫_0^N 1 dt = N` at
+`∞` being nonzero: the cuspidality excludes the newform `isMaassNewform_const_one` that has no
+cosine or sine expansion. -/
 lemma not_isMaassCuspNewform_const_one : ¬IsMaassCuspNewform N R fun _ ↦ 1 := fun h ↦
   NeZero.ne N <| by simpa using h.2 1 1 one_pos
 

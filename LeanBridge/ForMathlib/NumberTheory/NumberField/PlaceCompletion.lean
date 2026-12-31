@@ -17,10 +17,10 @@ complete topological field (indeed a normed field).
 
 ## Main definitions
 
-* `AbsoluteValue.IsEquiv.uniformEquiv`: equivalent absolute values define the same uniform
-  structure on `K`.
-* `AbsoluteValue.IsEquiv.completionRingEquiv`: the isomorphism between the completions at
-  equivalent absolute values that extends the identity of `K`.
+* `AbsoluteValue.IsEquiv.uniformEquiv`: equivalent absolute values define the same uniform structure
+  on `K`.
+* `AbsoluteValue.IsEquiv.completionRingEquiv`: the isomorphism between the completions at equivalent
+  absolute values that extends the identity of `K`.
 * `AbsoluteValue.QuotientPlace.absoluteValue`: a chosen absolute value in a place.
 * `AbsoluteValue.QuotientPlace.Completion` (LMFDB `nf.place`): the completion `K_v` of `K` at a
   place `v`.
@@ -44,8 +44,8 @@ variable {K : Type*} [Field K] {v w : AbsoluteValue K ℝ}
 lemma IsEquiv.continuous_congr (h : v.IsEquiv w) : Continuous (WithAbs.congr v w (.refl K)) :=
   ((isEquiv_iff_isHomeomorph v w).mp h).continuous
 
-/-- **Equivalent absolute values define the same uniform structure** on `K`: the identity of `K`
-is a uniform equivalence between `K` with the metric of `v` and `K` with the metric of `w`. -/
+/-- **Equivalent absolute values define the same uniform structure** on `K`: the identity of `K` is
+a uniform equivalence between `K` with the metric of `v` and `K` with the metric of `w`. -/
 noncomputable def IsEquiv.uniformEquiv (h : v.IsEquiv w) : WithAbs v ≃ᵤ WithAbs w where
   toEquiv := (WithAbs.congr v w (.refl K)).toEquiv
   uniformContinuous_toFun := uniformContinuous_addMonoidHom_of_continuous h.continuous_congr
@@ -111,8 +111,8 @@ lemma completionRingEquiv_coe (hp : mk v hv = p) (x : K) :
     completionRingEquiv hp (WithAbs.toAbs p.absoluteValue x) = WithAbs.toAbs v x :=
   IsEquiv.completionRingEquiv_coe _ x
 
-/-- **The completion at a place does not depend on the absolute value, as a topological field**:
-the isomorphism between `K_v` and the completion at an absolute value in `v` is a homeomorphism. -/
+/-- **The completion at a place does not depend on the absolute value, as a topological field**: the
+isomorphism between `K_v` and the completion at an absolute value in `v` is a homeomorphism. -/
 lemma isHomeomorph_completionRingEquiv (hp : mk v hv = p) : IsHomeomorph (completionRingEquiv hp) :=
   IsEquiv.isHomeomorph_completionRingEquiv _
 

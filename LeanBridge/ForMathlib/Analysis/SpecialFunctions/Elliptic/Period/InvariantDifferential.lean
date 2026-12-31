@@ -14,19 +14,19 @@ Let `E` be an elliptic curve over `ℂ`, given by a Weierstrass equation with co
 its integrals over the loops of `E(ℂ)`, or over the classes of the first homology group
 `H₁(E(ℂ); ℤ)`. This file proves that they form Tau Ceti's period lattice
 `WeierstrassCurve.periodLattice` (LMFDB `ec.q.period_lattice`), which is defined instead as the
-lattice `Λ` whose Weierstrass curve `y² = x³ - (g₂ / 4) x - g₃ / 4` is carried to `E` by a change
-of variables with `u = 1`. The lattice is discrete and has rank `2`.
+lattice `Λ` whose Weierstrass curve `y² = x³ - (g₂ / 4) x - g₃ / 4` is carried to `E` by a change of
+variables with `u = 1`. The lattice is discrete and has rank `2`.
 
-The proof lifts loops along the exponential map `exp : ℂ → E(ℂ)`, a covering map whose kernel is
-the period lattice (`WeierstrassCurve.Projective.isCoveringMap_exp`,
+The proof lifts loops along the exponential map `exp : ℂ → E(ℂ)`, a covering map whose kernel is the
+period lattice (`WeierstrassCurve.Projective.isCoveringMap_exp`,
 `WeierstrassCurve.Projective.ker_exp`). Since `exp^* ω = dz`, the identity of `ℂ` is a primitive of
 the pullback of `ω`, so the integral of `ω` along a path is the difference of the ends of any lift
 of the path to `ℂ`. The lift of a loop at `exp z` ends at a point `w` with `exp w = exp z`, so the
 integral `w - z` is a period; conversely, a period `λ` is the integral along the image of the
 segment from `z` to `z + λ`. The integrals are Tau Ceti's `TauCeti.monodromyIntegral` along
 continuous paths, which are the line integrals along `C¹` curves
-(`TauCeti.monodromyIntegral_eq_pathIntegral`), and its period homomorphisms on the fundamental
-group (`TauCeti.periodHom`) and on `H₁(E(ℂ); ℤ)` (`TauCeti.homologyPeriodHom`).
+(`TauCeti.monodromyIntegral_eq_pathIntegral`), and its period homomorphisms on the fundamental group
+(`TauCeti.periodHom`) and on `H₁(E(ℂ); ℤ)` (`TauCeti.homologyPeriodHom`).
 
 The exponential map induces Tau Ceti's isomorphism of complex Lie groups `ℂ / Λ ≃ E(ℂ)`
 (`WeierstrassCurve.Projective.expQuotientKerDiffeomorph`), which sends the class of `z ∉ Λ` to the
@@ -67,8 +67,8 @@ real period `Ω` of the curve (`WeierstrassCurve.realPeriod`), defined as an int
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
-  106, Springer, 2009, §VI.1, §VI.3 and §VI.5.
+* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics 106,
+  Springer, 2009, §VI.1, §VI.3 and §VI.5.
 * J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., Cambridge University Press,
   1997, §3.7.
 -/
@@ -109,8 +109,8 @@ lemma isPrimitiveOn_mpullback_exp_invariantDifferential : IsPrimitiveOn
     ((W.mdifferentiable_exp z).mfderiv_modelWithCornersSelf_restrictScalars_apply ℝ (v 0))).trans
       (W.invariantDifferential_apply_mfderiv_exp z (v 0))).symm
 
-/-- **Integrals of `ω` through lifts to `ℂ`**: if a path `Γ` from `z` to `w` in `ℂ` lifts a path
-`γ` of `E(ℂ)` along `exp`, the integral of the invariant differential `ω` along `γ` is `w - z`. -/
+/-- **Integrals of `ω` through lifts to `ℂ`**: if a path `Γ` from `z` to `w` in `ℂ` lifts a path `γ`
+of `E(ℂ)` along `exp`, the integral of the invariant differential `ω` along `γ` is `w - z`. -/
 lemma monodromyIntegral_invariantDifferential_eq_sub {P Q : W.Point} (γ : Path P Q) {z w : ℂ}
     (Γ : Path z w) (h : ∀ t, W.exp (Γ t) = γ t) :
     monodromyIntegral W.invariantDifferential.toRoughForm γ = w - z := by
@@ -125,9 +125,9 @@ lemma monodromyIntegral_invariantDifferential_eq_sub {P Q : W.Point} (γ : Path 
     (fun x ↦ ⟨id, univ, mem_univ x, W.isPrimitiveOn_mpullback_exp_invariantDifferential⟩)
     fun _ ↦ mem_univ _
 
-/-- **The period lattice is the lattice of periods of `ω`** (LMFDB `ec.q.period_lattice`): for
-every point `P` of `E(ℂ)`, the integrals of the invariant differential `ω = dx / (2y + a₁x + a₃)`
-along the loops at `P` are the elements of the period lattice of `E`. -/
+/-- **The period lattice is the lattice of periods of `ω`** (LMFDB `ec.q.period_lattice`): for every
+point `P` of `E(ℂ)`, the integrals of the invariant differential `ω = dx / (2y + a₁x + a₃)` along
+the loops at `P` are the elements of the period lattice of `E`. -/
 lemma range_monodromyIntegral_invariantDifferential (P : W.Point) : range
     (monodromyIntegral W.invariantDifferential.toRoughForm : Path P P → ℂ) = W.periodLattice := by
   rcases W.exp_surjective P with ⟨z, rfl⟩
@@ -165,8 +165,8 @@ lemma range_periodHom_invariantDifferential (P : W.Point) :
     exact ⟨.ofMul (.fromPath (.mk γ)), (h γ).symm⟩
 
 /-- **The periods of `ω` on `H₁(E(ℂ); ℤ)`** (LMFDB `ec.q.period_lattice`, `ec.q.faltings_height`):
-the integrals of the invariant differential `ω = dx / (2y + a₁x + a₃)` over the classes of the
-first singular homology group `H₁(E(ℂ); ℤ)` are the elements of the period lattice of `E`. -/
+the integrals of the invariant differential `ω = dx / (2y + a₁x + a₃)` over the classes of the first
+singular homology group `H₁(E(ℂ); ℤ)` are the elements of the period lattice of `E`. -/
 lemma range_homologyPeriodHom_invariantDifferential :
     range (homologyPeriodHom W.invariantDifferential.toRoughForm) = W.periodLattice := by
   -- `E(ℂ)` is a connected manifold, so it is path connected and the Hurewicz map from the
@@ -185,12 +185,12 @@ lemma range_homologyPeriodHom_invariantDifferential :
     induction g using Additive.rec with | ofMul g => ?_
     exact ⟨_, homologyPeriodHom_hurewiczHomologyAddEquiv g⟩
 
-/-- **The exponential map in terms of the Weierstrass `℘`-function**
-(LMFDB `ec.q.period_lattice`): if a period pair `L` spans the period lattice `Λ` of `E`, the
-exponential map, which induces the isomorphism of complex Lie groups `ℂ / Λ ≃ E(ℂ)`, sends `z ∉ Λ`
-to the affine point `(x, y)` with `x = ℘(z) - b₂ / 12` and `y = (℘'(z) - a₁ x - a₃) / 2`, where
-`℘` is the Weierstrass function of `Λ`; it sends the periods to the point at infinity
-(`WeierstrassCurve.Projective.exp_eq_zero_iff`). -/
+/-- **The exponential map in terms of the Weierstrass `℘`-function** (LMFDB `ec.q.period_lattice`):
+if a period pair `L` spans the period lattice `Λ` of `E`, the exponential map, which induces the
+isomorphism of complex Lie groups `ℂ / Λ ≃ E(ℂ)`, sends `z ∉ Λ` to the affine point `(x, y)` with
+`x = ℘(z) - b₂ / 12` and `y = (℘'(z) - a₁ x - a₃) / 2`, where `℘` is the Weierstrass function of
+`Λ`; it sends the periods to the point at infinity (`WeierstrassCurve.Projective.exp_eq_zero_iff`).
+-/
 lemma exists_exp_eq_some_weierstrassP {L : PeriodPair} (hL : W.periodLattice = L.lattice) {z : ℂ}
     (hz : z ∉ W.periodLattice) : ∃ h, Point.toAffineAddEquiv W (W.exp z) =
       .some (℘[L] z - W.b₂ / 12) ((℘'[L] z - W.a₁ * (℘[L] z - W.b₂ / 12) - W.a₃) / 2) h := by
@@ -218,9 +218,9 @@ lemma exists_exp_eq_some_weierstrassP {L : PeriodPair} (hL : W.periodLattice = L
   rw [hx, hy]
   exact ⟨h, rfl⟩
 
-/-- **The isomorphism `ℂ / Λ ≃ E(ℂ)` in terms of the Weierstrass `℘`-function**
-(LMFDB `ec.q.period_lattice`): if a period pair `L` spans the period lattice `Λ` of `E`, the
-isomorphism of complex Lie groups `ℂ / Λ ≃ E(ℂ)` induced by `exp`, whose kernel is `Λ`
+/-- **The isomorphism `ℂ / Λ ≃ E(ℂ)` in terms of the Weierstrass `℘`-function** (LMFDB
+`ec.q.period_lattice`): if a period pair `L` spans the period lattice `Λ` of `E`, the isomorphism of
+complex Lie groups `ℂ / Λ ≃ E(ℂ)` induced by `exp`, whose kernel is `Λ`
 (`WeierstrassCurve.Projective.ker_exp`), sends the class of `z ∉ Λ` to the affine point `(x, y)`
 with `x = ℘(z) - b₂ / 12` and `y = (℘'(z) - a₁ x - a₃) / 2`, where `℘` is the Weierstrass function
 of `Λ`. -/

@@ -34,9 +34,9 @@ in any `k`-basis of `H` (`LeanBridge.torusCharacterField_le_iff`); it is finite 
 The field `F` is separable over `k` (`LeanBridge.isSeparable_torusCharacterField`), the
 infinitesimal form of the theorem that tori split over separable extensions (`Hom(T, 𝔾ₐ) = 0`). For
 a `k`-derivation `D` of `F`, the automorphism `a + bε ↦ a + (D a + b)ε` of the dual numbers `F[ε]`
-over `k` moves each character `χ`, defined over `F`, to a character of `T` over `F[ε]`; since `T`
-is split over `F` and `F[ε]` has a connected spectrum, the characters over `F[ε]` are those over
-`F`, so this one is `χ` itself, and its `ε`-part shows that `D` kills the coordinates of `χ`
+over `k` moves each character `χ`, defined over `F`, to a character of `T` over `F[ε]`; since `T` is
+split over `F` and `F[ε]` has a connected spectrum, the characters over `F[ε]` are those over `F`,
+so this one is `χ` itself, and its `ε`-part shows that `D` kills the coordinates of `χ`
 (`LeanBridge.rTensor_val_eq_zero_of_derivation`). Hence every `k`-derivation of `F` vanishes, the
 Kähler differentials `Ω[F⁄k]` vanish, and the finite extension `F / k`, being formally unramified,
 is separable. The least Galois extension of `k` containing `F` is then its normal closure in `k̄`
@@ -141,9 +141,9 @@ lemma snd_dualNumberDerivationAut (x : F[ε]) :
 
 /-- **The characters of a group split over a field `F` are killed by the derivations of `F`**: if
 `F ⊗[k] A` is spanned by its group-like elements, then for every `k`-derivation `D` of `F` and every
-group-like element `χ` of `F ⊗[k] A`, `(D ⊗ id) χ = 0`. The automorphism
-`a + bε ↦ a + (D a + b)ε` of `F[ε]` sends the character `χ` to a character of `A` over `F[ε]`,
-which comes from `F` and reduces to `χ` modulo `ε`, so it is `χ`; its `ε`-part is `(D ⊗ id) χ`. -/
+group-like element `χ` of `F ⊗[k] A`, `(D ⊗ id) χ = 0`. The automorphism `a + bε ↦ a + (D a + b)ε`
+of `F[ε]` sends the character `χ` to a character of `A` over `F[ε]`, which comes from `F` and
+reduces to `χ` modulo `ε`, so it is `χ`; its `ε`-part is `(D ⊗ id) χ`. -/
 lemma rTensor_val_eq_zero_of_derivation
     (hspan : Submodule.span F (Set.range (GroupLike.val (R := F) (A := F ⊗[k] A))) = ⊤)
     (χ : GroupLike F (F ⊗[k] A)) : D.toLinearMap.rTensor A χ.val = 0 := by
@@ -391,10 +391,10 @@ lemma isSeparable_torusCharacterField (hH : torusCommHopfAlgProperty k H) :
   have : Algebra.FormallyUnramified k (torusCharacterField H) := ⟨this⟩
   exact FormallyUnramified.isSeparable k _
 
-/-- **The normal closure of the field of definition of the characters of a torus is the least
-Galois extension of `k` splitting the torus**: it is Galois since that field is separable, it splits
-the torus since it contains that field, and a Galois extension splitting the torus contains that
-field, hence its normal closure. -/
+/-- **The normal closure of the field of definition of the characters of a torus is the least Galois
+extension of `k` splitting the torus**: it is Galois since that field is separable, it splits the
+torus since it contains that field, and a Galois extension splitting the torus contains that field,
+hence its normal closure. -/
 lemma isTorusSplittingField_normalClosure (hH : torusCommHopfAlgProperty k H) :
     IsTorusSplittingField H
       (IntermediateField.normalClosure k (torusCharacterField H) (AlgebraicClosure k)) := by

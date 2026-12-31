@@ -9,9 +9,9 @@ import TauCeti.NumberTheory.NumberField.Units.Basic
 
 Let `K` be a real biquadratic field: a totally real Galois extension of `ℚ` with Galois group the
 Klein four-group. Each of its three quadratic subfields `kᵢ` is the fixed field of exactly one
-nontrivial automorphism `σᵢ` (`QuadraticUnitFrame.aut`), and the three are related by
-`σ₂ = σ₀ σ₁`. The automorphisms act on the units modulo torsion `L = (𝓞 K)ˣ ⧸ torsion K`, which is
-`U/{±1}` (`Units.modTorsionMap`), and for a frame of quadratic units with classes `ē₀, ē₁, ē₂`:
+nontrivial automorphism `σᵢ` (`QuadraticUnitFrame.aut`), and the three are related by `σ₂ = σ₀ σ₁`.
+The automorphisms act on the units modulo torsion `L = (𝓞 K)ˣ ⧸ torsion K`, which is `U/{±1}`
+(`Units.modTorsionMap`), and for a frame of quadratic units with classes `ē₀, ē₁, ē₂`:
 
 * `σᵢ` fixes `ēᵢ` and inverts the other two;
 * `w * σᵢ w`, the class of a norm to `kᵢ`, is a power of `ēᵢ`, and `w * σ₀ w * σ₁ w * σ₂ w`, the
@@ -157,8 +157,8 @@ end Frame
 variable [IsGalois ℚ K] [IsKleinFour Gal(K/ℚ)] (f : QuadraticUnitFrame K) (i : Fin 3)
   (w : (𝓞 K)ˣ ⧸ torsion K)
 
-/-- The nontrivial automorphism of `K` fixing the `i`-th quadratic subfield `kᵢ` of a frame:
-`kᵢ` is its fixed field. -/
+/-- The nontrivial automorphism of `K` fixing the `i`-th quadratic subfield `kᵢ` of a frame: `kᵢ` is
+its fixed field. -/
 noncomputable def aut : Gal(K/ℚ) :=
   (exists_ne_one_forall_mem_iff (f.subfield i).1 (f.subfield i).2).choose
 

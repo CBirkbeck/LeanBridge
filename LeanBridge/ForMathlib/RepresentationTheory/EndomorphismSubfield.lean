@@ -8,11 +8,11 @@ import TauCeti.RepresentationTheory.Simple.Basic
 # Absolutely irreducible descent along a maximal subfield of the endomorphisms
 
 Let `U` be an irreducible representation of a group `G` over a field `F`. Its equivariant
-endomorphisms form a division algebra `D` over `F` (Schur's lemma). A maximal commutative
-subalgebra `L` of `D` is a field, equal to its own centralizer in `D`, and `U` becomes a
-representation over `L` whose equivariant endomorphisms are exactly the scalars of `L`: an
-absolutely irreducible representation. Its character `χ_L` takes values in `L`, and the character
-of `U` is the trace `Tr_{L/F} ∘ χ_L` (restriction of scalars from `L` to `F`).
+endomorphisms form a division algebra `D` over `F` (Schur's lemma). A maximal commutative subalgebra
+`L` of `D` is a field, equal to its own centralizer in `D`, and `U` becomes a representation over
+`L` whose equivariant endomorphisms are exactly the scalars of `L`: an absolutely irreducible
+representation. Its character `χ_L` takes values in `L`, and the character of `U` is the trace
+`Tr_{L/F} ∘ χ_L` (restriction of scalars from `L` to `F`).
 
 This is the step of the classical theory of the Schur index (Isaacs, *Character Theory of Finite
 Groups*, Chapter 10) that produces a field of the right degree over which an irreducible complex
@@ -40,11 +40,11 @@ namespace FDRep
 
 variable {F G : Type u} [Field F] [Group G] (U : FDRep F G)
 
-/-- **Descent of an irreducible representation to a self-centralizing field of endomorphisms.**
-If a field `L` acts on `U` by equivariant `F`-linear endomorphisms through `f : L →ₐ[F] End_F(U)`,
-and every equivariant endomorphism commuting with `f(L)` lies in `f(L)`, then `U` is a
-representation `X` over `L` whose equivariant endomorphisms are the scalars, and the character of
-`U` is `Tr_{L/F}` of the character of `X`. -/
+/-- **Descent of an irreducible representation to a self-centralizing field of endomorphisms.** If a
+field `L` acts on `U` by equivariant `F`-linear endomorphisms through `f : L →ₐ[F] End_F(U)`, and
+every equivariant endomorphism commuting with `f(L)` lies in `f(L)`, then `U` is a representation
+`X` over `L` whose equivariant endomorphisms are the scalars, and the character of `U` is `Tr_{L/F}`
+of the character of `X`. -/
 lemma exists_finrank_hom_self_eq_one_of_algHom [Nontrivial U] {L : Type u} [Field L] [Algebra F L]
     (f : L →ₐ[F] Module.End F U) (hf : ∀ l g, Commute (f l) (U.ρ g))
     (hcent : ∀ d : Module.End F U, (∀ g, Commute d (U.ρ g)) → (∀ l, Commute d (f l)) →
@@ -72,12 +72,12 @@ lemma exists_finrank_hom_self_eq_one_of_algHom [Nontrivial U] {L : Type u} [Fiel
   · rw [character_of]
     exact LinearMap.trace_restrictScalars (ρ g)
 
-/-- **A maximal subfield of the endomorphisms of an irreducible representation** (Isaacs,
-Chapter 10; Serre, §12.2). For an irreducible representation `U` over `F`, a commutative
-subalgebra `L` of maximal dimension among the commutative subalgebras of equivariant endomorphisms
-is a field of finite degree over `F`, equal to its own centralizer among the equivariant
-endomorphisms, so `U` is a representation over `L` whose equivariant endomorphisms are the scalars,
-and the character of `U` is `Tr_{L/F}` of its character over `L`. -/
+/-- **A maximal subfield of the endomorphisms of an irreducible representation** (Isaacs, Chapter
+10; Serre, §12.2). For an irreducible representation `U` over `F`, a commutative subalgebra `L` of
+maximal dimension among the commutative subalgebras of equivariant endomorphisms is a field of
+finite degree over `F`, equal to its own centralizer among the equivariant endomorphisms, so `U` is
+a representation over `L` whose equivariant endomorphisms are the scalars, and the character of `U`
+is `Tr_{L/F}` of its character over `L`. -/
 lemma exists_finrank_hom_self_eq_one_character_eq_trace [Simple U] : ∃ (L : Type u) (_ : Field L)
     (_ : Algebra F L) (_ : FiniteDimensional F L) (X : FDRep L G), finrank L (X ⟶ X) = 1 ∧
       ∀ g, U.character g = Algebra.trace F L (X.character g) := by

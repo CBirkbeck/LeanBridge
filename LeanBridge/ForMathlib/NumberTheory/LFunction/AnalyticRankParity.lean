@@ -6,8 +6,8 @@ import Mathlib.Analysis.Calculus.Deriv.Star
 # The parity of the analytic rank of a self-dual L-function
 
 An analytic L-function `L(s) = ∑ aₙ n^{-s}` is self-dual (LMFDB `lfunction.self-dual`) if its
-Dirichlet coefficients `aₙ` are real. Then `L(conj s) = conj L(s)`, first for `re s > 1` and then
-on `ℂ ∖ {1}` by the identity theorem. If moreover its gamma factor is real at the central point
+Dirichlet coefficients `aₙ` are real. Then `L(conj s) = conj L(s)`, first for `re s > 1` and then on
+`ℂ ∖ {1}` by the identity theorem. If moreover its gamma factor is real at the central point
 `s = 1 / 2`, as for real spectral parameters, then comparing the leading terms at `s = 1 / 2` of
 both sides of the functional equation `Λ(s) = ε conj (Λ (1 - conj s))`, with
 `Λ(s) = N ^ (s / 2) L_∞(s) L(s)` and `L(1 / 2 + t) ∼ c tʳ`, gives `ε = (-1)ʳ`: the sign of the

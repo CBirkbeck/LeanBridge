@@ -5,9 +5,9 @@ import Lean.Elab.Tactic
 /-!
 # `qexp_certify_pieces` tactic
 
-A general-purpose tactic for the multi-piece q-coefficient certification pattern:
-proves `(qExp ↑f).coeff n = some-algebraic-value` where `f = f_0 + α · f_1 + α² · f_2 + …`
-by chaining the per-piece coefficient theorems and `decide +kernel` on the rational lists.
+A general-purpose tactic for the multi-piece q-coefficient certification pattern: proves
+`(qExp ↑f).coeff n = some-algebraic-value` where `f = f_0 + α · f_1 + α² · f_2 + …` by chaining the
+per-piece coefficient theorems and `decide +kernel` on the rational lists.
 
 ## Usage
 
@@ -25,9 +25,9 @@ namespace LeanBridge.QExpansion
 
 open Lean Elab Tactic Meta Parser
 
-/-- Multi-piece q-coefficient certification.
-For `f = f_0 + α · f_1 + ... + α^(d-1) · f_(d-1)` with each `f_i` having rational E₄/E₆
-coefficients, this tactic proves `(qExp ↑f).coeff n = sum α^i · val_i`. -/
+/-- Multi-piece q-coefficient certification. For `f = f_0 + α · f_1 + ... + α^(d-1) · f_(d-1)` with
+each `f_i` having rational E₄/E₆ coefficients, this tactic proves
+`(qExp ↑f).coeff n = sum α^i · val_i`. -/
 syntax "qexp_certify_pieces"
   term:max
   "[" term,* "]"

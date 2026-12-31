@@ -8,8 +8,8 @@ import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 The LMFDB label of a number field `K` has the form `d.r.D.i` (LMFDB `nf.label`), where `d` is the
 degree of `K`, `r` its number of real places (its real signature; the signature of `K` is then
 `[r, (d - r) / 2]`), `D` the absolute value of its discriminant, and `i` an index, counting from
-`1`, that tells apart the fields with the same degree, signature and absolute discriminant, such
-as `4.0.1008.1` and `4.0.1008.2`.
+`1`, that tells apart the fields with the same degree, signature and absolute discriminant, such as
+`4.0.1008.1` and `4.0.1008.2`.
 
 The prefix `d.r.D` is a function of `K`, invariant under isomorphism, and it determines the three
 invariants. By Hermite's theorem (`NumberField.finite_of_discr_bdd`) only finitely many number
@@ -26,8 +26,8 @@ optional factored form `a₁ e ε₁ _ ⋯ _ aₖ e εₖ` of the part `D`, a di
 
 * `NumberField.nrComplexPlaces_eq_finrank_sub_nrRealPlaces_div_two`: the signature is
   `[r, (d - r) / 2]`.
-* `NumberField.labelPrefix_eq_iff`: the prefix determines the degree, the number of real places
-  and the absolute discriminant.
+* `NumberField.labelPrefix_eq_iff`: the prefix determines the degree, the number of real places and
+  the absolute discriminant.
 * `NumberField.labelPrefix_eq_of_algEquiv`: isomorphic number fields have the same prefix.
 * `NumberField.finite_setOfPred_labelPrefix_eq`: finitely many number fields have a given prefix.
 * `NumberField.labelPrefix_rat`: the prefix of `ℚ` is `1.1.1`, as in its label `1.1.1.1`.
@@ -47,8 +47,8 @@ does not specify and that is not formalised. -/
 noncomputable def labelPrefix : String :=
   toString (finrank ℚ K) ++ "." ++ toString (nrRealPlaces K) ++ "." ++ toString (discr K).natAbs
 
-/-- **The signature of a number field of degree `d` with `r` real places is `[r, (d - r) / 2]`**:
-it has `(d - r) / 2` complex places. -/
+/-- **The signature of a number field of degree `d` with `r` real places is `[r, (d - r) / 2]`**: it
+has `(d - r) / 2` complex places. -/
 lemma nrComplexPlaces_eq_finrank_sub_nrRealPlaces_div_two :
     nrComplexPlaces K = (finrank ℚ K - nrRealPlaces K) / 2 := by
   have h : nrRealPlaces K + 2 * nrComplexPlaces K = finrank ℚ K := card_add_two_mul_card_eq_rank K
@@ -90,8 +90,8 @@ private lemma toString_append_dot_inj {a b : ℕ} {s t : String} :
     String.toList_inj, String.toList_inj, toString_injective.eq_iff]
 
 /-- **The label prefix determines the degree, the number of real places and the absolute
-discriminant**: two number fields have the same prefix `d.r.D` exactly when these invariants
-agree. -/
+discriminant**: two number fields have the same prefix `d.r.D` exactly when these invariants agree.
+-/
 lemma labelPrefix_eq_iff : labelPrefix K = labelPrefix L ↔ finrank ℚ K = finrank ℚ L ∧
     nrRealPlaces K = nrRealPlaces L ∧ (discr K).natAbs = (discr L).natAbs := by
   simp only [labelPrefix, String.append_assoc, toString_append_dot_inj, toString_injective.eq_iff]
@@ -120,8 +120,8 @@ lemma labelPrefix_eq_of_algEquiv (e : K ≃ₐ[ℚ] L) : labelPrefix K = labelPr
 zero, the subfields of finite degree over `ℚ` with label prefix `s` all have the same absolute
 discriminant, and there are finitely many of them by Hermite's theorem
 (`NumberField.finite_of_discr_bdd`). As every number field embeds into an algebraic closure of `ℚ`,
-there are finitely many isomorphism classes of number fields with a given prefix, which the index
-of the label numbers. -/
+there are finitely many isomorphism classes of number fields with a given prefix, which the index of
+the label numbers. -/
 lemma finite_setOfPred_labelPrefix_eq (A : Type*) [Field A] [CharZero A] (s : String) :
     {F : {F : IntermediateField ℚ A // FiniteDimensional ℚ F} |
       haveI : NumberField F := { to_finiteDimensional := F.prop }
@@ -135,8 +135,8 @@ lemma finite_setOfPred_labelPrefix_eq (A : Type*) [Field A] [CharZero A] (s : St
     ((labelPrefix_eq_iff F F₀).mp (hF.trans hF₀.symm)).2.2
   rw [Set.mem_ofPred_eq, ← Int.natCast_natAbs, hD]
 
-/-- **The label prefix of `ℚ` is `1.1.1`**, as in its LMFDB label `1.1.1.1`: `ℚ` has degree `1`,
-one real place and discriminant `1`. -/
+/-- **The label prefix of `ℚ` is `1.1.1`**, as in its LMFDB label `1.1.1.1`: `ℚ` has degree `1`, one
+real place and discriminant `1`. -/
 lemma labelPrefix_rat : labelPrefix ℚ = "1.1.1" := by
   rw [labelPrefix, ← IsTotallyReal.finrank, finrank_self, Rat.numberField_discr]
   rfl

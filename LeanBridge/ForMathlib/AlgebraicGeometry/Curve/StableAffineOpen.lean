@@ -7,17 +7,17 @@ import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.UniversalProperty
 # Invariant quotients of stable affine opens
 
 Let a group `G` act on a scheme `X`. An affine open subset `W` of `X` stable under the action has
-the invariant quotient `Spec Γ(X, W)ᴳ`, Tau Ceti's `TauCeti.AffineInvariantQuotient.quotient`. For
-a finite group, an inclusion `V ≤ W` of stable affine opens induces an open immersion
+the invariant quotient `Spec Γ(X, W)ᴳ`, Tau Ceti's `TauCeti.AffineInvariantQuotient.quotient`. For a
+finite group, an inclusion `V ≤ W` of stable affine opens induces an open immersion
 `Spec Γ(X, V)ᴳ ⟶ Spec Γ(X, W)ᴳ`, even though `V` need not be a basic open subset of `W`, so that the
 invariant quotients of a stable affine cover can be glued. This is the local input of the quotient
 curve (LMFDB `ag.quotient_curve`).
 
-The orbits of `G` on `W` are the fibres of the projection `Spec Γ(X, W) ⟶ Spec Γ(X, W)ᴳ`, which is
-a closed map, and `G` acts on `Γ(X, W)` by `g • a = a ∘ g⁻¹`. Around a point of `Spec Γ(X, V)ᴳ`,
-there is a basic open subset `D(r)` of `W` inside `V` for an invariant section `r`, by these two
-facts, and `Spec Γ(X, D(r))ᴳ` is a basic open subset of both `Spec Γ(X, V)ᴳ` and `Spec Γ(X, W)ᴳ`, as
-taking invariants commutes with localisation (Tau Ceti's `TauCeti.FixedPoints.isLocalization`).
+The orbits of `G` on `W` are the fibres of the projection `Spec Γ(X, W) ⟶ Spec Γ(X, W)ᴳ`, which is a
+closed map, and `G` acts on `Γ(X, W)` by `g • a = a ∘ g⁻¹`. Around a point of `Spec Γ(X, V)ᴳ`, there
+is a basic open subset `D(r)` of `W` inside `V` for an invariant section `r`, by these two facts,
+and `Spec Γ(X, D(r))ᴳ` is a basic open subset of both `Spec Γ(X, V)ᴳ` and `Spec Γ(X, W)ᴳ`, as taking
+invariants commutes with localisation (Tau Ceti's `TauCeti.FixedPoints.isLocalization`).
 
 ## Main definitions
 

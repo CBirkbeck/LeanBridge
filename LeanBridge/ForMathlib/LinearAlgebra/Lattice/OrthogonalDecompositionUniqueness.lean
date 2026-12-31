@@ -24,8 +24,8 @@ For an indefinite lattice the decomposition need not be unique. On the odd unimo
 `!![0, 1; 1, 0]`) and `g` of `⟨1⟩`, the vectors `e - f + g`, `e + g` and `g - f` are pairwise
 orthogonal of norms `-1`, `1` and `1` and form a basis, so `U ⊕ ⟨1⟩ = ⟨-1⟩ ⊕ ⟨1⟩ ⊕ ⟨1⟩`. The
 hyperbolic plane is indecomposable: a splitting into two summands, both of rank one and even since
-`U` is, would make `B(e, f) = 1` even. So this lattice, which is nondegenerate with `n₊ ≥ n₋` as
-the LMFDB's lattices are (LMFDB `lattice.definition`), has decompositions into two and into three
+`U` is, would make `B(e, f) = 1` even. So this lattice, which is nondegenerate with `n₊ ≥ n₋` as the
+LMFDB's lattices are (LMFDB `lattice.definition`), has decompositions into two and into three
 indecomposable summands.
 
 ## Main definitions
@@ -58,8 +58,8 @@ indecomposable summands.
   `TauCeti.IntegralLattice.isOrthogonallyIndecomposable_hyperbolicSumOneSplit₃` and
   `TauCeti.IntegralLattice.not_exists_equiv_isometry_hyperbolicSumOne` (LMFDB
   `lattice.orthogonal_decomposition`): the indefinite lattice `U ⊕ ⟨1⟩` of signature `(2, 1)` has
-  decompositions into two and into three indecomposable summands, so its decomposition is not
-  unique up to order and isometry of the summands.
+  decompositions into two and into three indecomposable summands, so its decomposition is not unique
+  up to order and isometry of the summands.
 
 ## References
 
@@ -118,9 +118,9 @@ lemma isOrthogonallyIndecomposable_restrict_iff_isOrthIndecomposable (hB : B.IsR
     · exact Submodule.map_injective_of_injective N.injective_subtype
         (h'.trans (Submodule.map_bot _).symm)
 
-/-- **A form on a module of rank one is indecomposable**: for a nonzero vector `x` of a
-torsion-free `ℤ`-module, the restriction of any form to `ℤ x` is indecomposable, since two nonzero
-submodules of `ℤ x` meet. -/
+/-- **A form on a module of rank one is indecomposable**: for a nonzero vector `x` of a torsion-free
+`ℤ`-module, the restriction of any form to `ℤ x` is indecomposable, since two nonzero submodules of
+`ℤ x` meet. -/
 lemma isOrthogonallyIndecomposable_restrict_span_singleton [Module.IsTorsionFree ℤ M] {x : M}
     (hx : x ≠ 0) : (B.restrict (ℤ ∙ x)).IsOrthogonallyIndecomposable := by
   refine ⟨Submodule.nontrivial_iff_ne_bot.mpr (Submodule.span_singleton_eq_bot.not.mpr hx),
@@ -239,8 +239,8 @@ lemma IsOrthogonalDecomposition.exists_equiv_eq (hL : L.IsPosDef ∨ L.IsNegDef)
 
 /-- **A basis split into mutually orthogonal blocks spans an orthogonal decomposition**: if the
 vectors `c i` and `c j` of a basis `c` of `L` are orthogonal whenever `f i ≠ f j`, for a map
-`f : ι → Fin r`, then the spans of the blocks `c (f⁻¹ {k})` form an orthogonal decomposition of
-`L`. -/
+`f : ι → Fin r`, then the spans of the blocks `c (f⁻¹ {k})` form an orthogonal decomposition of `L`.
+-/
 lemma isOrthogonalDecomposition_span_image_preimage {ι : Type*} (c : Basis ι ℤ L) (f : ι → Fin r)
     (hc : ∀ i j, f i ≠ f j → L.integralForm (c i) (c j) = 0) :
     L.IsOrthogonalDecomposition fun k ↦ Submodule.span ℤ (c '' (f ⁻¹' {k})) := by
@@ -282,8 +282,8 @@ private lemma integralForm_hyperbolicSumOneBasis (i j : Fin 3) :
   integralForm_ofGramMatrix_apply (Pi.basisFun ℚ (Fin 3)) hyperbolicSumOneMatrix
     hyperbolicSumOneMatrix_isSymm i j
 
-/-- The decomposition `U ⊕ ⟨1⟩` of `hyperbolicSumOne`: the span `U` of `e` and `f`, and the span
-of `g`. -/
+/-- The decomposition `U ⊕ ⟨1⟩` of `hyperbolicSumOne`: the span `U` of `e` and `f`, and the span of
+`g`. -/
 noncomputable def hyperbolicSumOneSplit₂ : Fin 2 → Submodule ℤ hyperbolicSumOne :=
   ![Submodule.span ℤ {𝔟 0, 𝔟 1}, ℤ ∙ 𝔟 2]
 
@@ -328,8 +328,8 @@ lemma signature_hyperbolicSumOne : hyperbolicSumOne.signature = (2, 0, 1) := by
   simp only [Prod.mk.injEq]
   omega
 
-/-- **`U ⊕ ⟨1⟩` is indefinite** (LMFDB `lattice.orthogonal_decomposition`), of signature
-`(2, 1)`. -/
+/-- **`U ⊕ ⟨1⟩` is indefinite** (LMFDB `lattice.orthogonal_decomposition`), of signature `(2, 1)`.
+-/
 lemma isIndefinite_hyperbolicSumOne : hyperbolicSumOne.IsIndefinite := by
   have h : hyperbolicSumOne.signature = (2, 0, 1) := signature_hyperbolicSumOne
   simp only [Prod.mk.injEq] at h
@@ -425,8 +425,8 @@ private lemma isOrthogonallyIndecomposable_hyperbolicPlane :
   rw [hB] at h2
   exact Int.not_even_one h2
 
-/-- **The summands of `U ⊕ ⟨1⟩` are indecomposable** (LMFDB `lattice.orthogonal_decomposition`):
-the hyperbolic plane `U` is, and `⟨1⟩` has rank one. -/
+/-- **The summands of `U ⊕ ⟨1⟩` are indecomposable** (LMFDB `lattice.orthogonal_decomposition`): the
+hyperbolic plane `U` is, and `⟨1⟩` has rank one. -/
 lemma isOrthogonallyIndecomposable_hyperbolicSumOneSplit₂ (i : Fin 2) :
     (hyperbolicSumOne.restrict (hyperbolicSumOneSplit₂ i)).IsOrthogonallyIndecomposable := by
   fin_cases i
@@ -442,11 +442,11 @@ lemma isOrthogonallyIndecomposable_hyperbolicSumOneSplit₃ (i : Fin 3) :
     (BilinForm.isOrthogonallyIndecomposable_restrict_span_singleton
       (hyperbolicSumOneDiagonalBasis_apply i ▸ hyperbolicSumOneDiagonalBasis.ne_zero i))
 
-/-- **The decomposition of an indefinite lattice into indecomposable summands is not unique**
-(LMFDB `lattice.orthogonal_decomposition`): the decompositions `U ⊕ ⟨1⟩` and
-`⟨-1⟩ ⊕ ⟨1⟩ ⊕ ⟨1⟩` of the indefinite lattice `hyperbolicSumOne` into indecomposable summands do
-not correspond under any bijection of their summands, let alone one matching isometric summands:
-they have two and three summands. -/
+/-- **The decomposition of an indefinite lattice into indecomposable summands is not unique** (LMFDB
+`lattice.orthogonal_decomposition`): the decompositions `U ⊕ ⟨1⟩` and `⟨-1⟩ ⊕ ⟨1⟩ ⊕ ⟨1⟩` of the
+indefinite lattice `hyperbolicSumOne` into indecomposable summands do not correspond under any
+bijection of their summands, let alone one matching isometric summands: they have two and three
+summands. -/
 lemma not_exists_equiv_isometry_hyperbolicSumOne : ¬∃ σ : Fin 2 ≃ Fin 3, ∀ i,
     Nonempty (Isometry (hyperbolicSumOne.restrict (hyperbolicSumOneSplit₂ i))
       (hyperbolicSumOne.restrict (hyperbolicSumOneSplit₃ (σ i)))) := by

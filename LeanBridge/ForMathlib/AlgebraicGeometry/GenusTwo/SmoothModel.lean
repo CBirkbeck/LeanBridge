@@ -45,10 +45,10 @@ Weierstrass equation with nonzero discriminant, over every field `K`
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford Graduate Texts in Mathematics 6,
-  Oxford University Press, 2002, Section 7.4.3.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Section 6.2.
+* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford Graduate Texts in Mathematics 6, Oxford
+  University Press, 2002, Section 7.4.3.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Section
+  6.2.
 -/
 
 open TauCeti AlgebraicGeometry Scheme

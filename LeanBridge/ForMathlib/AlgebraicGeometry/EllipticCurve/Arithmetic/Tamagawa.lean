@@ -24,13 +24,13 @@ product.
 
 * `WeierstrassCurve.numberFieldTamagawaNumber`: the Tamagawa number `c_𝔭(E)` (LMFDB
   `ec.tamagawa_number`).
-* `WeierstrassCurve.numberFieldTamagawaProduct`: the Tamagawa product `∏_𝔭 c_𝔭(E)`
-  (LMFDB `ec.tamagawa_number`).
+* `WeierstrassCurve.numberFieldTamagawaProduct`: the Tamagawa product `∏_𝔭 c_𝔭(E)` (LMFDB
+  `ec.tamagawa_number`).
 
 ## Main results
 
-* `WeierstrassCurve.numberFieldTamagawaNumber_eq_one_of_hasGoodReduction`: `c_𝔭(E) = 1` when `E`
-  has good reduction at `𝔭`.
+* `WeierstrassCurve.numberFieldTamagawaNumber_eq_one_of_hasGoodReduction`: `c_𝔭(E) = 1` when `E` has
+  good reduction at `𝔭`.
 * `WeierstrassCurve.numberFieldTamagawaNumber_eq_one_of_Δ_notMem`: `c_𝔭(E) = 1` when `E` has an
   integral equation over the ring of integers whose discriminant is not in `𝔭`.
 * `WeierstrassCurve.hasFiniteMulSupport_numberFieldTamagawaNumber`: `c_𝔭(E) = 1` for all but
@@ -59,9 +59,9 @@ noncomputable def numberFieldTamagawaNumber : ℕ :=
   (((W⁄(p.adicCompletion K)).minimal (p.adicCompletionIntegers K)).toAffine.nonsingularReduction
     Valued.v).index
 
-/-- The **Tamagawa product** `∏_𝔭 c_𝔭(E)` (LMFDB `ec.tamagawa_number`) of a Weierstrass curve over
-a number field: the product of its Tamagawa numbers over all primes, a finite product for an
-elliptic curve (`WeierstrassCurve.hasFiniteMulSupport_numberFieldTamagawaNumber`). -/
+/-- The **Tamagawa product** `∏_𝔭 c_𝔭(E)` (LMFDB `ec.tamagawa_number`) of a Weierstrass curve over a
+number field: the product of its Tamagawa numbers over all primes, a finite product for an elliptic
+curve (`WeierstrassCurve.hasFiniteMulSupport_numberFieldTamagawaNumber`). -/
 noncomputable def numberFieldTamagawaProduct : ℕ :=
   ∏ᶠ p : HeightOneSpectrum (𝓞 K), W.numberFieldTamagawaNumber p
 
@@ -78,8 +78,8 @@ lemma numberFieldTamagawaNumber_eq_one_of_hasGoodReduction (h : ((W⁄(p.adicCom
   rw [numberFieldTamagawaNumber, Affine.nonsingularReduction_eq_top, AddSubgroup.index_top]
 
 /-- **The Tamagawa number is `1` at a prime not dividing an integral discriminant**: if `C • W` is
-the base change of an equation `W₀` over the ring of integers whose discriminant is not in `𝔭`,
-then `W` has good reduction at `𝔭` and `c_𝔭(E) = 1`. -/
+the base change of an equation `W₀` over the ring of integers whose discriminant is not in `𝔭`, then
+`W` has good reduction at `𝔭` and `c_𝔭(E) = 1`. -/
 lemma numberFieldTamagawaNumber_eq_one_of_Δ_notMem {W₀ : WeierstrassCurve (𝓞 K)}
     (C : VariableChange K) (hC : C • W = W₀⁄K) (hΔ : W₀.Δ ∉ p.asIdeal) :
     W.numberFieldTamagawaNumber p = 1 := by

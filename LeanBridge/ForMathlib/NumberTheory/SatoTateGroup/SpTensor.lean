@@ -59,8 +59,8 @@ section Young
 
 variable (c : Fin g → ℕ)
 
-/-- The columns of the Young diagram of the partition `∑ c_k ω_k`: `c_k` columns of length
-`k + 1`. -/
+/-- The columns of the Young diagram of the partition `∑ c_k ω_k`: `c_k` columns of length `k + 1`.
+-/
 abbrev YoungColumn : Type :=
   Σ k : Fin g, Fin (c k)
 

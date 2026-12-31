@@ -12,21 +12,21 @@ periods satisfy the hypergeometric differential equation
 `(z ∏_{i=1}^d (θ + α_i) - ∏_{j=1}^d (θ + β_j - 1)) y = 0`, `θ = z d/dz`, where `α` and `β` are the
 lists of fractions of `A` and `B` (`Hypergeometric.CuspIndex.fractions`). For every entry `β_k` of
 `β`, a solution is the hypergeometric series
-`z^{1-β_k} ∑_{n ≥ 0} ∏_i (α_i - β_k + 1)_n / ∏_j (β_j - β_k + 1)_n z^n`, with `(x)_n` the
-Pochhammer symbol (`Hypergeometric.Parameters.hypergeometricOperator_hypergeometricSeries`); its
-leading coefficient `c_0` is `1`, so it is not zero. The solutions are formal: they are Hahn series
+`z^{1-β_k} ∑_{n ≥ 0} ∏_i (α_i - β_k + 1)_n / ∏_j (β_j - β_k + 1)_n z^n`, with `(x)_n` the Pochhammer
+symbol (`Hypergeometric.Parameters.hypergeometricOperator_hypergeometricSeries`); its leading
+coefficient `c_0` is `1`, so it is not zero. The solutions are formal: they are Hahn series
 `∑_q c_q z^q` with rational exponents `q`, the exponents of `z^{1-β_k} ∑ c_n z^n` being
 `1 - β_k + n`, on which `θ` acts by `z^q ↦ q z^q`.
 
 The knowls write the factors of the first product as `θ - α_i`; with these the series are not
 solutions: for `(A, B) = ([2], [1])`, so that `α = (1/2)` and `β = (1)`, the series is
 `∑ (1/2)_n / n! z^n = (1 - z)^{-1/2}`, and `(z (θ - 1/2) - θ) (1 - z)^{-1/2} = -z (1 - z)^{-1/2}`.
-The equation is that of Beukers and Heckman (*Monodromy for the hypergeometric function
-`nFn-1`*, §2), whose solutions near `0` are these series, the local exponents at `0` being the
-`1 - β_j`. The knowls also write the equation in `t` and the series in `z`.
+The equation is that of Beukers and Heckman (*Monodromy for the hypergeometric function `nFn-1`*,
+§2), whose solutions near `0` are these series, the local exponents at `0` being the `1 - β_j`. The
+knowls also write the equation in `t` and the series in `z`.
 
-The family itself, a motive over `ℚ(t)` (or a hypergeometric local system on `ℙ¹ ∖ {0, 1, ∞}`),
-and the identification of its periods with solutions of the equation are not formalised.
+The family itself, a motive over `ℚ(t)` (or a hypergeometric local system on `ℙ¹ ∖ {0, 1, ∞}`), and
+the identification of its periods with solutions of the equation are not formalised.
 
 ## Main definitions
 
@@ -40,8 +40,8 @@ and the identification of its periods with solutions of the equation are not for
 
 ## Main results
 
-* `Hypergeometric.Parameters.hypergeometricOperator_hypergeometricSeries`: the hypergeometric
-  series are solutions of the hypergeometric differential equation.
+* `Hypergeometric.Parameters.hypergeometricOperator_hypergeometricSeries`: the hypergeometric series
+  are solutions of the hypergeometric differential equation.
 -/
 
 open HahnSeries Module
@@ -90,8 +90,8 @@ lemma CuspIndex.le_one_of_mem_fractions (hx : x ∈ c.fractions) : x ≤ 1 := by
 is the Euler operator `z d/dz` (`Hypergeometric.eulerOperator`) and `α`, `β` are the lists of
 fractions of `A` and `B`, acting on formal series with rational exponents. The knowls write
 `θ - α_i` for `θ + α_i`, which is inconsistent with the solutions they give (see the module
-docstring); this is the equation of Beukers and Heckman, of which the knowls' series are
-solutions (`hypergeometricOperator_hypergeometricSeries`). -/
+docstring); this is the equation of Beukers and Heckman, of which the knowls' series are solutions
+(`hypergeometricOperator_hypergeometricSeries`). -/
 noncomputable def Parameters.hypergeometricOperator : End ℚ (HahnSeries ℚ ℚ) :=
   LinearMap.mulLeft ℚ (single 1 1) * (P.A.fractions.map fun α ↦ eulerOperator + α • 1).prod -
     (P.B.fractions.map fun β ↦ eulerOperator + (β - 1) • 1).prod
@@ -112,12 +112,12 @@ noncomputable def Parameters.hypergeometricCoeff : ℚ :=
   (P.A.fractions.map fun α ↦ (ascPochhammer ℚ n).eval (α - b + 1)).prod /
     (P.B.fractions.map fun β ↦ (ascPochhammer ℚ n).eval (β - b + 1)).prod
 
-/-- The **hypergeometric series** `z^{1-b} ∑_{n ≥ 0} c_n z^n` (LMFDB `hgm.families`,
-`hgm.familes`) of a hypergeometric family `H(A, B)` at an entry `b = β_k` of `β`, with
+/-- The **hypergeometric series** `z^{1-b} ∑_{n ≥ 0} c_n z^n` (LMFDB `hgm.families`, `hgm.familes`)
+of a hypergeometric family `H(A, B)` at an entry `b = β_k` of `β`, with
 `c_n = ∏_i (α_i - b + 1)_n / ∏_j (β_j - b + 1)_n` (`Hypergeometric.Parameters.hypergeometricCoeff`):
 the product of the monomial `z^{1-b}` and the power series `∑ c_n z^n`, a formal series with
-rational exponents whose coefficient of `z^{n+1-b}` is `c_n` for `n ∈ ℕ`, all its other
-coefficients vanishing. For `b ∈ β` it is a solution of the hypergeometric differential equation
+rational exponents whose coefficient of `z^{n+1-b}` is `c_n` for `n ∈ ℕ`, all its other coefficients
+vanishing. For `b ∈ β` it is a solution of the hypergeometric differential equation
 (`hypergeometricOperator_hypergeometricSeries`), and it is not zero, as `c_0 = 1`. -/
 noncomputable def Parameters.hypergeometricSeries : HahnSeries ℚ ℚ :=
   single (1 - b) 1 * embDomain Nat.castOrderEmbedding ⟨P.hypergeometricCoeff b, .of_linearOrder _⟩

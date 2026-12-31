@@ -231,9 +231,9 @@ lemma coe_mem_span_image_iff {s : Set (Newform N k)} : (v : CuspForm ((Gamma1 N)
 
 variable (f F) in
 /-- The **irreducible piece of the rational structure** attached to a newform `f`: the forms of the
-newspace with coefficients in `F` in the complex span of the orbit of `f` under the automorphisms
-of `ℂ` fixing `F`. It is an irreducible module under the rational Hecke algebra when `F ⊆ ℚ(f)`,
-by `exists_apply_eq_of_mem_rationalPiece`. -/
+newspace with coefficients in `F` in the complex span of the orbit of `f` under the automorphisms of
+`ℂ` fixing `F`. It is an irreducible module under the rational Hecke algebra when `F ⊆ ℚ(f)`, by
+`exists_apply_eq_of_mem_rationalPiece`. -/
 def rationalPiece : Submodule F (cuspFormsNew N k) where
   carrier := {v | v ∈ rationalNewspace N k F ∧
     (v : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) ∈ f.newformSubspaceOver F}
@@ -283,9 +283,9 @@ lemma eq_zero_of_repr_self_eq_zero (hv : v ∈ f.rationalPiece F) (h : (basis N 
   · exact (mem_rationalPiece_iff.mp hv).2 g hg
 
 /-- **The pieces are irreducible under the rational Hecke algebra**: for a newform `f` with
-`F ⊆ ℚ(f)`, every element of the piece of `f` is the image of any nonzero element of the piece by
-an operator of the rational Hecke algebra (LMFDB `cmf.decomposition.new.gamma0chi`,
-`cmf.newspaces`). -/
+`F ⊆ ℚ(f)`, every element of the piece of `f` is the image of any nonzero element of the piece by an
+operator of the rational Hecke algebra (LMFDB `cmf.decomposition.new.gamma0chi`, `cmf.newspaces`).
+-/
 lemma exists_apply_eq_of_mem_rationalPiece (hF : F ≤ CoefficientField f)
     (hv : v ∈ f.rationalPiece F) (hv₀ : v ≠ 0) (hw : w ∈ f.rationalPiece F) :
     ∃ t : heckeCuspNewRationalAlgebra N k, (t : Module.End ℂ (cuspFormsNew N k)) v = w := by
@@ -602,8 +602,8 @@ lemma newformSubspaceOver_characterField :
     span_image_toCuspForm_inf_cuspFormCharSpace]
 
 variable (f) in
-/-- **The relative dimension of a newform is the relative degree of its coefficient field**
-(LMFDB `cmf.decomposition.new.gamma0chi`): the `χ`-part of the newform subspace of `f` has dimension
+/-- **The relative dimension of a newform is the relative degree of its coefficient field** (LMFDB
+`cmf.decomposition.new.gamma0chi`): the `χ`-part of the newform subspace of `f` has dimension
 `[ℚ(f) : ℚ(χ)]`. -/
 lemma relativeDimension_eq_finrank : f.relativeDimension = finrank (CharacterField f.χ)
     (IntermediateField.extendScalars (CharacterField_le_CoefficientField f)) := by

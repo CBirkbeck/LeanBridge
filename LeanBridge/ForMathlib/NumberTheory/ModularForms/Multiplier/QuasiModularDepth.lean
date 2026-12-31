@@ -18,14 +18,14 @@ gives the transformation law of the knowl, `E₂(γz) = (cz + d)² E₂(z) - (6i
 
 * `ModularForm.E2_smul` (LMFDB `mf.quasi_modular`): the transformation law
   `E₂(γz) = (cz + d)² E₂(z) - (6i/π) c (cz + d)` on `SL(2, ℤ)`.
-* `ModularForm.not_isQuasiModularForm_E2_zero`: `E₂` is not quasi-modular of depth `0`, that is,
-  not invariant in weight `2` under `SL(2, ℤ)`.
+* `ModularForm.not_isQuasiModularForm_E2_zero`: `E₂` is not quasi-modular of depth `0`, that is, not
+  invariant in weight `2` under `SL(2, ℤ)`.
 * `ModularForm.hasQuasiModularDepth_E2` (LMFDB `mf.quasi_modular`): `E₂` has depth `1`.
 
 ## References
 
-* M. Kaneko and D. Zagier, *A generalized Jacobi theta function and quasimodular forms*, in
-  *The Moduli Space of Curves*, Progr. Math. 129, Birkhäuser, 1995, 165–172.
+* M. Kaneko and D. Zagier, *A generalized Jacobi theta function and quasimodular forms*, in *The
+  Moduli Space of Curves*, Progr. Math. 129, Birkhäuser, 1995, 165–172.
 * D. Zagier, *Elliptic modular forms and their applications*, in *The 1-2-3 of Modular Forms*,
   Universitext, Springer, 2008, §2.3 and §5.
 -/

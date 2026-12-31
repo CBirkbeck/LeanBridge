@@ -9,13 +9,13 @@ import Mathlib.Tactic.Module
 /-!
 # The Mazur–Ullom subtypes of three elements of an abelian group
 
-Let `K` be a real biquadratic field with units `U`, and let `e₀, e₁, e₂` be fundamental units of
-its three quadratic subfields. Their classes generate a subgroup of `U/{±1}` that contains every
-square, and Kubota's list, as Mazur and Ullom quote it, sorts the ways in which square roots of
-products of the `eᵢ` generate `U/{±1}` into the subtypes I (i), I (ii), I (iii), II (i), II (ii),
-III and IV (LMFDB `nf.galois_group.gmodule_v4_type_i_i` to `nf.galois_group.gmodule_v4_type_iv`;
-Mazur and Ullom split type IV further by the norms of the `eᵢ`, the LMFDB does not). This file
-isolates the group theory behind the classification.
+Let `K` be a real biquadratic field with units `U`, and let `e₀, e₁, e₂` be fundamental units of its
+three quadratic subfields. Their classes generate a subgroup of `U/{±1}` that contains every square,
+and Kubota's list, as Mazur and Ullom quote it, sorts the ways in which square roots of products of
+the `eᵢ` generate `U/{±1}` into the subtypes I (i), I (ii), I (iii), II (i), II (ii), III and IV
+(LMFDB `nf.galois_group.gmodule_v4_type_i_i` to `nf.galois_group.gmodule_v4_type_iv`; Mazur and
+Ullom split type IV further by the norms of the `eᵢ`, the LMFDB does not). This file isolates the
+group theory behind the classification.
 
 Let `e : Fin 3 → G` be a family of a torsion-free commutative group `G` whose monomials
 `∏ i, e i ^ v i` (`v : Fin 3 → ℤ`) are pairwise distinct and contain every square of `G`
@@ -24,8 +24,8 @@ Let `e : Fin 3 → G` be a family of a torsion-free commutative group `G` whose 
 square for the exponent vectors `v` of the parity pattern `t.Parity` and for no others. Hence two
 relabellings of `e`, even with some `eᵢ` inverted, never have different subtypes
 (`IsSquareBasis.eq_of_isTypeOf`), and some relabelling of `e` has a subtype unless all of
-`e₀, e₁, e₂` are squares (`IsSquareBasis.exists_isTypeOf_comp`). The finitely many parity
-patterns are compared by `decide`.
+`e₀, e₁, e₂` are squares (`IsSquareBasis.exists_isTypeOf_comp`). The finitely many parity patterns
+are compared by `decide`.
 
 ## Main definitions
 
@@ -44,10 +44,10 @@ patterns are compared by `decide`.
 
 * `NumberField.Units.MazurUllomType.IsSquareBasis.isTypeOf_iff`: `e` has subtype `t` iff its
   monomials that are squares are those of the parity pattern of `t`.
-* `NumberField.Units.MazurUllomType.IsSquareBasis.eq_of_isTypeOf`: relabellings of `e`, with some
-  of its elements inverted, have the same subtype.
-* `NumberField.Units.MazurUllomType.IsSquareBasis.exists_isTypeOf_comp`: unless `e₀, e₁, e₂` are
-  all squares, some relabelling of `e` has a subtype.
+* `NumberField.Units.MazurUllomType.IsSquareBasis.eq_of_isTypeOf`: relabellings of `e`, with some of
+  its elements inverted, have the same subtype.
+* `NumberField.Units.MazurUllomType.IsSquareBasis.exists_isTypeOf_comp`: unless `e₀, e₁, e₂` are all
+  squares, some relabelling of `e` has a subtype.
 * `NumberField.Units.MazurUllomType.IsSquareBasis.of_monoidHom`: a criterion for `IsSquareBasis`
   through three endomorphisms, which the Galois group of a real biquadratic field provides.
 
@@ -64,10 +64,10 @@ open Additive (ofMul)
 
 namespace NumberField.Units
 
-/-- The seven subtypes of the units of a real biquadratic field in the LMFDB's notation, after
-Mazur and Ullom (who split type IV further by the norms of the `eᵢ`): they describe how square
-roots of products of fundamental units `e₀, e₁, e₂` of the three quadratic subfields generate the
-units modulo `±1` (the knowls' `e₁, e₂, e₃`). -/
+/-- The seven subtypes of the units of a real biquadratic field in the LMFDB's notation, after Mazur
+and Ullom (who split type IV further by the norms of the `eᵢ`): they describe how square roots of
+products of fundamental units `e₀, e₁, e₂` of the three quadratic subfields generate the units
+modulo `±1` (the knowls' `e₁, e₂, e₃`). -/
 inductive MazurUllomType
   /-- Type I (i): `e₀, e₁, e₂` generate. -/
   | I₁
@@ -113,9 +113,9 @@ lemma parity_congr (h : ∀ i, 2 ∣ v i - w i) : t.Parity v ↔ t.Parity w := b
   have h₂ : 2 ∣ v 2 - w 2 := h 2
   cases t <;> simp only [Parity] <;> omega
 
-/-- The exponent vectors of the squares of the three generators of the subtype `t`, in the order
-of `IsTypeOf`: for type II (i), the generators `√(e₀e₁), e₁, e₂` have squares with exponent
-vectors `(1, 1, 0), (0, 2, 0), (0, 0, 2)`. -/
+/-- The exponent vectors of the squares of the three generators of the subtype `t`, in the order of
+`IsTypeOf`: for type II (i), the generators `√(e₀e₁), e₁, e₂` have squares with exponent vectors
+`(1, 1, 0), (0, 2, 0), (0, 0, 2)`. -/
 def sqExponents : MazurUllomType → Fin 3 → Fin 3 → ℤ
   | I₁ => ![![2, 0, 0], ![0, 2, 0], ![0, 0, 2]]
   | I₂ => ![![1, 0, 0], ![0, 2, 0], ![0, 0, 2]]
@@ -174,8 +174,8 @@ lemma exists_parity_iff_of_closed : ∀ B : Fin 8 → Bool, B 0 = true → (∀ 
 variable {G : Type*} [CommGroup G]
 
 /-- A family `e₀, e₁, e₂` of a commutative group has the subtype `t` of Mazur and Ullom: the
-elements that `t` names (for type II (i) an element `x` with `x ^ 2 = e₀ * e₁`, with `e₁` and
-`e₂`) generate the group. These are the conditions of the predicates `IsMazurUllomTypeI₁` to
+elements that `t` names (for type II (i) an element `x` with `x ^ 2 = e₀ * e₁`, with `e₁` and `e₂`)
+generate the group. These are the conditions of the predicates `IsMazurUllomTypeI₁` to
 `IsMazurUllomTypeIV` on the classes of a frame of quadratic units. -/
 def IsTypeOf : MazurUllomType → (Fin 3 → G) → Prop
   | I₁, e => Subgroup.closure {e 0, e 1, e 2} = ⊤
@@ -187,10 +187,10 @@ def IsTypeOf : MazurUllomType → (Fin 3 → G) → Prop
       Subgroup.closure {x, y, z} = ⊤
   | IV, e => ∃ x, x ^ 2 = e 0 * e 1 * e 2 ∧ Subgroup.closure {x, e 1, e 2} = ⊤
 
-/-- The monomials `∏ i, e i ^ v i` of a family `e₀, e₁, e₂` are pairwise distinct and contain
-every square: `e` is a basis of a subgroup that contains the squares of `G`, which then has index
-dividing `8` if `G` is torsion-free. Fundamental units of the quadratic subfields of a real
-biquadratic field have this property in the units modulo `±1`. -/
+/-- The monomials `∏ i, e i ^ v i` of a family `e₀, e₁, e₂` are pairwise distinct and contain every
+square: `e` is a basis of a subgroup that contains the squares of `G`, which then has index dividing
+`8` if `G` is torsion-free. Fundamental units of the quadratic subfields of a real biquadratic field
+have this property in the units modulo `±1`. -/
 structure IsSquareBasis (e : Fin 3 → G) : Prop where
   /-- Every square is a monomial in `e₀, e₁, e₂`. -/
   exists_sq_eq (x : G) : ∃ u : Fin 3 → ℤ, x ^ 2 = ∏ i, e i ^ u i
@@ -257,11 +257,10 @@ lemma comp_perm (he : IsSquareBasis e) : IsSquareBasis (e ∘ π) where
     simpa using congrFun h' (π i)
 
 /-- **A criterion for a square basis**: let `φ₀, φ₁, φ₂` be endomorphisms of `G` such that `φᵢ`
-fixes `eᵢ` and inverts the other two, `w * φᵢ w` is a power of `eᵢ` and
-`w * φ₀ w * φ₁ w * φ₂ w = 1` for every `w`, and no `eᵢ` has finite order. Then `e` is a square
-basis. For the units of a real biquadratic field, `φᵢ` is the automorphism fixing the `i`-th
-quadratic subfield, `w * φᵢ w` the norm to that subfield and `w * φ₀ w * φ₁ w * φ₂ w` the norm to
-`ℚ`. -/
+fixes `eᵢ` and inverts the other two, `w * φᵢ w` is a power of `eᵢ` and `w * φ₀ w * φ₁ w * φ₂ w = 1`
+for every `w`, and no `eᵢ` has finite order. Then `e` is a square basis. For the units of a real
+biquadratic field, `φᵢ` is the automorphism fixing the `i`-th quadratic subfield, `w * φᵢ w` the
+norm to that subfield and `w * φ₀ w * φ₁ w * φ₂ w` the norm to `ℚ`. -/
 lemma of_monoidHom (φ : Fin 3 → G →* G) (hfix : ∀ i, φ i (e i) = e i)
     (hinv : ∀ i j, i ≠ j → e j * φ i (e j) = 1) (hne : ∀ i (n : ℤ), e i ^ n = 1 → n = 0)
     (hnorm : ∀ i w, ∃ n : ℤ, w * φ i w = e i ^ n) (hprod : ∀ w, w * φ 0 w * φ 1 w * φ 2 w = 1) :
@@ -317,8 +316,8 @@ lemma sqVec_map {τ : G →* G} {s : Fin 3 → ℤ} (hτ : ∀ i, τ (e i) = e i
 
 variable {P : Submodule ℤ (Fin 3 → ℤ)} (hP : ∀ v, IsSquare (∏ i, e i ^ v i) ↔ v ∈ P)
 
-/-- The map `x ↦ he.sqVec x` into a lattice `P` whose vectors are those of the products of the
-`e i` that are squares. -/
+/-- The map `x ↦ he.sqVec x` into a lattice `P` whose vectors are those of the products of the `e i`
+that are squares. -/
 noncomputable def sqVecHom : Additive G →+ P where
   toFun a := ⟨he.sqVec a.toMul, (hP _).mp ⟨a.toMul, (he.sq_eq_prod_sqVec _).symm.trans (sq _)⟩⟩
   map_zero' := Subtype.ext he.sqVec_one
@@ -430,8 +429,8 @@ lemma isTypeOf_iff (he : IsSquareBasis e) :
       (he.closure_eq_top_iff (hsq hx) h₁ h₂ (parity_iff_exists IV)).mpr h⟩
 
 variable {t} in
-/-- **Relabellings of a square basis have the same subtype**: if `e'ᵢ` is `e_{π i}` or its
-inverse for every `i`, and `e` has subtype `t` and `e'` has subtype `t'`, then `t = t'`. -/
+/-- **Relabellings of a square basis have the same subtype**: if `e'ᵢ` is `e_{π i}` or its inverse
+for every `i`, and `e` has subtype `t` and `e'` has subtype `t'`, then `t = t'`. -/
 lemma eq_of_isTypeOf (he : IsSquareBasis e) (he' : IsSquareBasis e')
     (hπ : ∀ i, e' i = e (π i) ∨ e' i = (e (π i))⁻¹) {t' : MazurUllomType} (ht : t.IsTypeOf e)
     (ht' : t'.IsTypeOf e') : t = t' := by

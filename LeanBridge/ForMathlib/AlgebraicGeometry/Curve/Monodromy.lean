@@ -10,8 +10,8 @@ be the natural projection and `B ⊆ Y` its set of branch points. Over `Y - B` t
 freely, and the restriction `X - φ⁻¹(B) → Y - B` of `φ` is a covering map, with fibres of `|G|`
 points. For a base point `y₀ ∈ Y - B`, lifting loops at `y₀` gives the monodromy action of
 `π₁(Y - B, y₀)` on the fibre `φ⁻¹(y₀)`, and the monodromy group (LMFDB
-`curve.highergenus.aut.monodromy`) is the image of `π₁(Y - B, y₀)` in the permutations of
-`φ⁻¹(y₀)`, a permutation group of degree `d = |G|`.
+`curve.highergenus.aut.monodromy`) is the image of `π₁(Y - B, y₀)` in the permutations of `φ⁻¹(y₀)`,
+a permutation group of degree `d = |G|`.
 
 The definitions only use the topology: `X` is any locally compact Hausdorff space with a continuous
 action of a finite group `G`, and `Y` carries the quotient topology. The monodromy group is
@@ -20,8 +20,8 @@ transitive when `X - φ⁻¹(B)` is path-connected
 group acting by holomorphic maps on a compact connected Riemann surface; there it is also
 independent of `y₀` up to conjugation
 (`LeanBridge.ForMathlib.AlgebraicGeometry.Curve.MonodromyRiemannSurface`). Note that
-`FundamentalGroup` composes loops in the order opposite to path concatenation, so the monodromy is
-a left action, while the knowl writes a right action; the image is the same group.
+`FundamentalGroup` composes loops in the order opposite to path concatenation, so the monodromy is a
+left action, while the knowl writes a right action; the image is the same group.
 
 ## Main definitions
 
@@ -40,8 +40,8 @@ namespace MulAction
 
 variable (G X : Type*) [Group G] [MulAction G X]
 
-/-- The restriction `X - φ⁻¹(B) → Y - B` of the natural projection `φ : X → Y = X/G` of a space
-with an action of a group `G` to the complement of the set `B` of its branch points. -/
+/-- The restriction `X - φ⁻¹(B) → Y - B` of the natural projection `φ : X → Y = X/G` of a space with
+an action of a group `G` to the complement of the set `B` of its branch points. -/
 def unbranchedProjection : (Quotient.mk'' ⁻¹' (branchPoints G X)ᶜ : Set X) → ↥(branchPoints G X)ᶜ :=
   (branchPoints G X)ᶜ.restrictPreimage Quotient.mk''
 
@@ -76,10 +76,10 @@ lemma isCoveringMap_unbranchedProjection : IsCoveringMap (unbranchedProjection G
 
 /-- The **(geometric) monodromy group** (LMFDB `curve.highergenus.aut.monodromy`) of a finite group
 `G` acting on a space `X`, such as a group of automorphisms of a compact Riemann surface, at a base
-point `y₀` of `Y - B`, where `Y = X/G` and `B` is the set of branch points of `φ : X → Y`: the
-image of the monodromy action of `π₁(Y - B, y₀)` on the fibre `φ⁻¹(y₀)`, a group of permutations
-of a set of `|G|` points (`MulAction.card_fiber_unbranchedProjection`), obtained by lifting loops
-to `X - φ⁻¹(B)`. -/
+point `y₀` of `Y - B`, where `Y = X/G` and `B` is the set of branch points of `φ : X → Y`: the image
+of the monodromy action of `π₁(Y - B, y₀)` on the fibre `φ⁻¹(y₀)`, a group of permutations of a set
+of `|G|` points (`MulAction.card_fiber_unbranchedProjection`), obtained by lifting loops to
+`X - φ⁻¹(B)`. -/
 noncomputable def monodromyGroup (y₀ : ↥(branchPoints G X)ᶜ) :
     Subgroup (Equiv.Perm (unbranchedProjection G X ⁻¹' {y₀})) :=
   ((isCoveringMap_unbranchedProjection G X).monodromyPerm y₀).range

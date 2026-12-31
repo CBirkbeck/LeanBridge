@@ -7,9 +7,9 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.AbelianVariety.Jacobian
 A simple abelian variety `A` over a field `K` is of `GL₂`-type if its endomorphism algebra
 `End(A) ⊗ ℚ` is commutative of dimension `dim A` over `ℚ`; then it is a number field `E`, and the
 rational Tate module `V_ℓ(A)` is free of rank `2` over `E ⊗ ℚ_ℓ` for `ℓ` different from the
-characteristic, so that the `ℓ`-adic Galois representation of `A` takes values in
-`GL₂(E ⊗ ℚ_ℓ)` (this is not formalised). An abelian variety is of `GL₂`-type if it is isogenous over
-`K` to a product of pairwise non-isogenous simple abelian varieties of `GL₂`-type, and a curve is of
+characteristic, so that the `ℓ`-adic Galois representation of `A` takes values in `GL₂(E ⊗ ℚ_ℓ)`
+(this is not formalised). An abelian variety is of `GL₂`-type if it is isogenous over `K` to a
+product of pairwise non-isogenous simple abelian varieties of `GL₂`-type, and a curve is of
 `GL₂`-type if its Jacobian is.
 
 ## Main definitions

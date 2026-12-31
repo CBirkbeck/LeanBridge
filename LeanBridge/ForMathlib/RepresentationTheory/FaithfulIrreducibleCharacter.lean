@@ -5,23 +5,23 @@ import TauCeti.RepresentationTheory.CharacterTable.Table
 /-!
 # The irreducible degree `irr_ℂ(G)` from the character table
 
-The irreducible degree `irr_ℂ(G)` of a finite group (LMFDB `group.min_faithful_linear`,
-LeanBridge's `irreducibleDegree`) is the least `n` with a faithful irreducible matrix
-representation `G ↪ GL_n(ℂ)`, or `-1` if there is none. It can be read off the character table:
-a faithful irreducible representation of degree `n` exists exactly when some row `χ` of the
-character table (Tau Ceti's `TauCeti.irreducibleCharacter ℂ i`) has degree `χ(1) = n` and is
-faithful, `χ(g) = n` only for `g = 1`. The character of an irreducible matrix representation is a
-row of the table, the row `χ` is afforded by Tau Ceti's irreducible representation on `ℂ^{χ(1)}`,
-and a representation in characteristic `0` is faithful exactly when its character is
+The irreducible degree `irr_ℂ(G)` of a finite group (LMFDB `group.min_faithful_linear`, LeanBridge's
+`irreducibleDegree`) is the least `n` with a faithful irreducible matrix representation
+`G ↪ GL_n(ℂ)`, or `-1` if there is none. It can be read off the character table: a faithful
+irreducible representation of degree `n` exists exactly when some row `χ` of the character table
+(Tau Ceti's `TauCeti.irreducibleCharacter ℂ i`) has degree `χ(1) = n` and is faithful, `χ(g) = n`
+only for `g = 1`. The character of an irreducible matrix representation is a row of the table, the
+row `χ` is afforded by Tau Ceti's irreducible representation on `ℂ^{χ(1)}`, and a representation in
+characteristic `0` is faithful exactly when its character is
 (`Representation.injective_iff_character_eq_character_one`).
 
 ## Main results
 
 * `exists_injective_isIrreducible_iff` (LMFDB `group.min_faithful_linear`): `G` has a faithful
-  irreducible representation of degree `n` over `ℂ` exactly when the character table has a
-  faithful row of degree `n`.
-* `irreducibleDegree_complex_eq` (LMFDB `group.min_faithful_linear`): `irr_ℂ(G)` is the least
-  degree of a faithful row of the character table, or `-1` if there is none.
+  irreducible representation of degree `n` over `ℂ` exactly when the character table has a faithful
+  row of degree `n`.
+* `irreducibleDegree_complex_eq` (LMFDB `group.min_faithful_linear`): `irr_ℂ(G)` is the least degree
+  of a faithful row of the character table, or `-1` if there is none.
 -/
 
 open Matrix TauCeti

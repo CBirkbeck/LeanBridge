@@ -6,9 +6,9 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.Basic
 Over a field `K` of characteristic not `2` or `3`, an elliptic curve `W` with invariants `c₄` and
 `c₆` has the model `y² = x³ - 27 c₄ x - 54 c₆`. When `j(W) = 1728`, that is `c₆ = 0`, the twists of
 `W` are its quartic twists `y² = x³ - 27 c₄ D x` by `D ∈ K*`, and two of them are isomorphic over
-`K` exactly when the ratio of their parameters is a fourth power: the twists of `W` are
-parametrised by `K*/(K*)⁴`. When `j(W) = 0`, that is `c₄ = 0`, the twists of `W` are its sextic
-twists `y² = x³ - 54 c₆ D`, parametrised by `K*/(K*)⁶` in the same way.
+`K` exactly when the ratio of their parameters is a fourth power: the twists of `W` are parametrised
+by `K*/(K*)⁴`. When `j(W) = 0`, that is `c₄ = 0`, the twists of `W` are its sextic twists
+`y² = x³ - 54 c₆ D`, parametrised by `K*/(K*)⁶` in the same way.
 
 ## Main definitions
 
@@ -17,15 +17,15 @@ twists `y² = x³ - 54 c₆ D`, parametrised by `K*/(K*)⁶` in the same way.
 
 ## Main results
 
-* `WeierstrassCurve.isTwist_quarticTwist` and `WeierstrassCurve.isTwist_sexticTwist`: for
-  `D ≠ 0`, the quartic twists of a curve with `j`-invariant `1728` and the sextic twists of a curve
-  with `j`-invariant `0` are twists of it.
+* `WeierstrassCurve.isTwist_quarticTwist` and `WeierstrassCurve.isTwist_sexticTwist`: for `D ≠ 0`,
+  the quartic twists of a curve with `j`-invariant `1728` and the sextic twists of a curve with
+  `j`-invariant `0` are twists of it.
 * `WeierstrassCurve.exists_smul_eq_quarticTwist_of_isTwist` and
   `WeierstrassCurve.exists_smul_eq_sexticTwist_of_isTwist`: conversely, every twist of such a curve
   is isomorphic over `K` to one of them.
 * `WeierstrassCurve.exists_smul_quarticTwist_eq_quarticTwist_iff` and
-  `WeierstrassCurve.exists_smul_sexticTwist_eq_sexticTwist_iff`: two of them are isomorphic over
-  `K` exactly when the ratio of their parameters is a fourth, respectively sixth, power.
+  `WeierstrassCurve.exists_smul_sexticTwist_eq_sexticTwist_iff`: two of them are isomorphic over `K`
+  exactly when the ratio of their parameters is a fourth, respectively sixth, power.
 -/
 
 namespace WeierstrassCurve
@@ -141,8 +141,8 @@ lemma isTwist_quarticTwist (h₁₇₂₈ : W.j = 1728) (hD : D ≠ 0) : W.IsTwi
   rw [isTwist_iff_j_eq, h₁₇₂₈, eq_comm, j_eq_1728_iff, c₆_quarticTwist]
 
 variable [NeZero (2 : K)] in
-/-- **Every twist of a curve with `j`-invariant `1728` is isomorphic to one of its quartic
-twists**: a twist `W'` has `j`-invariant `1728`, so `c₆(W') = 0` and `W'` has the model
+/-- **Every twist of a curve with `j`-invariant `1728` is isomorphic to one of its quartic twists**:
+a twist `W'` has `j`-invariant `1728`, so `c₆(W') = 0` and `W'` has the model
 `y² = x³ - 27 c₄(W') x`, the quartic twist of `W` by `c₄(W') / c₄(W)`. -/
 lemma exists_smul_eq_quarticTwist_of_isTwist (h₁₇₂₈ : W.j = 1728) (h : W.IsTwist W') :
     ∃ D : K, D ≠ 0 ∧ ∃ C : VariableChange K, C • W' = W.quarticTwist D := by
@@ -177,16 +177,16 @@ lemma isElliptic_sexticTwist (h₀ : W.j = 0) (hD : D ≠ 0) : (W.sexticTwist D)
     mul_ne_zero (mul_ne_zero (neg_ne_zero.mpr ne_zero_54) (c₆_ne_zero_of_j_eq_zero h₀)) hD
 
 variable [NeZero (2 : K)] in
-/-- **The sextic twists of a curve with `j`-invariant `0` are twists of it**: they are elliptic
-with `j`-invariant `0`. -/
+/-- **The sextic twists of a curve with `j`-invariant `0` are twists of it**: they are elliptic with
+`j`-invariant `0`. -/
 lemma isTwist_sexticTwist (h₀ : W.j = 0) (hD : D ≠ 0) : W.IsTwist (W.sexticTwist D) := by
   have : (W.sexticTwist D).IsElliptic := isElliptic_sexticTwist h₀ hD
   rw [isTwist_iff_j_eq, h₀, eq_comm, j_eq_zero_iff, c₄_sexticTwist]
 
 variable [NeZero (2 : K)] in
 /-- **Every twist of a curve with `j`-invariant `0` is isomorphic to one of its sextic twists**: a
-twist `W'` has `j`-invariant `0`, so `c₄(W') = 0` and `W'` has the model `y² = x³ - 54 c₆(W')`,
-the sextic twist of `W` by `c₆(W') / c₆(W)`. -/
+twist `W'` has `j`-invariant `0`, so `c₄(W') = 0` and `W'` has the model `y² = x³ - 54 c₆(W')`, the
+sextic twist of `W` by `c₆(W') / c₆(W)`. -/
 lemma exists_smul_eq_sexticTwist_of_isTwist (h₀ : W.j = 0) (h : W.IsTwist W') :
     ∃ D : K, D ≠ 0 ∧ ∃ C : VariableChange K, C • W' = W.sexticTwist D := by
   have hW' : W'.j = 0 := (isTwist_iff_j_eq.mp h).symm.trans h₀

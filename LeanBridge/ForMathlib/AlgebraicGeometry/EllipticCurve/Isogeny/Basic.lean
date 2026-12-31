@@ -10,10 +10,10 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 /-!
 # Isogenies of elliptic curves
 
-LMFDB isogeny vocabulary (`ec.isogeny`) on top of Tau Ceti's isogenies `TauCeti.Isogeny`. A Tau
-Ceti isogeny `W₁ → W₂` of Weierstrass curves over a field `K` is a nonconstant morphism defined
-over `K` sending the point at infinity of `W₁` to that of `W₂`, given by its pullback of functions.
-Its degree is `TauCeti.Isogeny.degree`, its dual `TauCeti.Isogeny.dual`, and isogenies compose by
+LMFDB isogeny vocabulary (`ec.isogeny`) on top of Tau Ceti's isogenies `TauCeti.Isogeny`. A Tau Ceti
+isogeny `W₁ → W₂` of Weierstrass curves over a field `K` is a nonconstant morphism defined over `K`
+sending the point at infinity of `W₁` to that of `W₂`, given by its pullback of functions. Its
+degree is `TauCeti.Isogeny.degree`, its dual `TauCeti.Isogeny.dual`, and isogenies compose by
 `TauCeti.Isogeny.comp`.
 
 ## Main definitions
@@ -54,9 +54,9 @@ namespace WeierstrassCurve
 variable {K : Type*} [Field K] {W W₁ W₂ W₃ : WeierstrassCurve K} (C : VariableChange K)
 
 variable (W₁ W₂) in
-/-- Two Weierstrass curves `W₁` and `W₂` over a field `K` are **isogenous** (LMFDB `ec.isogeny`)
-if there is an isogeny `W₁ → W₂` over `K`: a nonconstant morphism defined over `K` sending the
-point at infinity of `W₁` to that of `W₂` (`TauCeti.Isogeny`). -/
+/-- Two Weierstrass curves `W₁` and `W₂` over a field `K` are **isogenous** (LMFDB `ec.isogeny`) if
+there is an isogeny `W₁ → W₂` over `K`: a nonconstant morphism defined over `K` sending the point at
+infinity of `W₁` to that of `W₂` (`TauCeti.Isogeny`). -/
 def IsIsogenous : Prop :=
   Nonempty (Isogeny W₁.toAffine W₂.toAffine)
 
@@ -94,8 +94,8 @@ lemma isIsogenous_comm : W₁.IsIsogenous W₂ ↔ W₂.IsIsogenous W₁ :=
   ⟨IsIsogenous.symm, IsIsogenous.symm⟩
 
 variable (K) in
-/-- **Isogeny** (LMFDB `ec.isogeny`) as an equivalence relation on the elliptic curves over `K`.
-Its equivalence classes are the isogeny classes. -/
+/-- **Isogeny** (LMFDB `ec.isogeny`) as an equivalence relation on the elliptic curves over `K`. Its
+equivalence classes are the isogeny classes. -/
 def isogenySetoid : Setoid {W : WeierstrassCurve K // W.IsElliptic} where
   r W₁ W₂ := W₁.1.IsIsogenous W₂.1
   iseqv := ⟨fun W ↦ .refl W.1, fun {W₁ W₂} h ↦ by
@@ -161,8 +161,8 @@ lemma geometricKer_comp_of_comp_eq_id (hψ : ψ'.comp ψ = id W₂) :
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, Hom.pointMap_zero]⟩
   rw [← leftInverse_pointMap_map hψ ((Hom.ofIsogeny _).pointMap P), h, Hom.pointMap_zero]
 
-/-- **Composing with an isomorphism after an isogeny keeps it cyclic**, the kernel being the
-same. -/
+/-- **Composing with an isomorphism after an isogeny keeps it cyclic**, the kernel being the same.
+-/
 lemma isCyclic_comp_iff_of_comp_eq_id (hψ : ψ'.comp ψ = id W₂) :
     (ψ.comp φ).IsCyclic ↔ φ.IsCyclic := by
   rw [IsCyclic, IsCyclic, geometricKer_comp_of_comp_eq_id φ hψ]

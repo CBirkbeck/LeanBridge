@@ -27,8 +27,8 @@ of `𝔽_q^×` is an `n`-th power (Mathlib's `Matrix.ProjectiveSpecialLinearGrou
 
 ## Main results
 
-* `Matrix.ProjectiveSpecialLinearGroup.centralizer_range_toPGL` (LMFDB `group.linear`): the image
-  of `PSL(n, F)` in `PGL(n, F)` has trivial centraliser.
+* `Matrix.ProjectiveSpecialLinearGroup.centralizer_range_toPGL` (LMFDB `group.linear`): the image of
+  `PSL(n, F)` in `PGL(n, F)` has trivial centraliser.
 * `Matrix.ProjGenLinGroup.isAlmostSimple_of_isSimpleGroup` (LMFDB `group.linear`): `PGL(n, F)` is
   almost simple when `PSL(n, F)` is simple.
 * `Matrix.ProjGenLinGroup.isAlmostSimple_fin` (LMFDB `group.linear`): `PGL(n, F)` is almost simple
@@ -139,10 +139,10 @@ lemma isAlmostSimple_of_isSimpleGroup [IsSimpleGroup (ProjectiveSpecialLinearGro
     (MonoidHom.ofInjective toPGL_injective).symm.isSimpleGroup
   IsAlmostSimple.of_centralizer_eq_bot centralizer_range_toPGL
 
-/-- **`PGL(n, F)` is almost simple for `n ≥ 3`, and for `n = 2` when `F` has at least `4`
-elements** (LMFDB `group.linear`): it lies between the simple group `PSL(n, F)` and its
-automorphism group. The bound is on `Nat.card F`, so for `n = 2` the field is finite. Over
-`F = 𝔽_q` this covers every `PGL(n, q)` with `n ≥ 2` other than `PGL(2, 2)` and `PGL(2, 3)`. -/
+/-- **`PGL(n, F)` is almost simple for `n ≥ 3`, and for `n = 2` when `F` has at least `4` elements**
+(LMFDB `group.linear`): it lies between the simple group `PSL(n, F)` and its automorphism group. The
+bound is on `Nat.card F`, so for `n = 2` the field is finite. Over `F = 𝔽_q` this covers every
+`PGL(n, q)` with `n ≥ 2` other than `PGL(2, 2)` and `PGL(2, 3)`. -/
 lemma isAlmostSimple_fin (hn : 2 ≤ n) (hF : n = 2 → 4 ≤ Nat.card F) : IsAlmostSimple PGL(n, F) :=
   have : IsSimpleGroup PSL(n, F) := ProjectiveSpecialLinearGroup.isSimpleGroup_fin hn hF
   isAlmostSimple_of_isSimpleGroup
@@ -151,8 +151,8 @@ variable [Finite F]
 
 /-- **`PGL(n, q)` is simple exactly when `gcd(n, q - 1) = 1`**, when `PSL(n, q)` is simple (LMFDB
 `group.linear`). The image of `PSL(n, q)` is a nontrivial normal subgroup, the whole group exactly
-when every element of `𝔽_q^×` is an `n`-th power, which is the case exactly when the order
-`q - 1` of `𝔽_q^×` is prime to `n`. -/
+when every element of `𝔽_q^×` is an `n`-th power, which is the case exactly when the order `q - 1`
+of `𝔽_q^×` is prime to `n`. -/
 lemma isSimpleGroup_iff_coprime [Nontrivial ι] [IsSimpleGroup (ProjectiveSpecialLinearGroup ι F)] :
     IsSimpleGroup PGL(ι, F) ↔ (Nat.card F - 1).Coprime (Fintype.card ι) := by
   rw [← Nat.card_units]

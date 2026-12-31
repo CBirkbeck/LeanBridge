@@ -4,31 +4,30 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.SexticTwin.Resolvent
 /-!
 # Twin sextic algebras with a factor `F`
 
-Let `B` be a twin of a sextic algebra `A` over a field `F` (LMFDB `nf.sextic_twin`): once the
-Galois sets of `A` and `B` are labelled by `{0, …, 5}`, an element `τ` of `Gal(F^sep/F)` permutes
-the Galois set of `B` by `θ(ρ_A(τ))`, where `ρ_A(τ)` is the permutation of the Galois set of `A` by
-`τ` and `θ` is the outer automorphism of `S₆`. By Galois descent the factors of a finite separable
-`B` correspond to the orbits of `Gal(F^sep/F)` on its Galois set, each factor being the fixed field
-of the stabilizer of a point of its orbit, of degree the size of the orbit
-(`Algebra.galoisSetAlgebraEquivPi`), so the factorization of `B` reflects the Galois action on
-`A`.
+Let `B` be a twin of a sextic algebra `A` over a field `F` (LMFDB `nf.sextic_twin`): once the Galois
+sets of `A` and `B` are labelled by `{0, …, 5}`, an element `τ` of `Gal(F^sep/F)` permutes the
+Galois set of `B` by `θ(ρ_A(τ))`, where `ρ_A(τ)` is the permutation of the Galois set of `A` by `τ`
+and `θ` is the outer automorphism of `S₆`. By Galois descent the factors of a finite separable `B`
+correspond to the orbits of `Gal(F^sep/F)` on its Galois set, each factor being the fixed field of
+the stabilizer of a point of its orbit, of degree the size of the orbit
+(`Algebra.galoisSetAlgebraEquivPi`), so the factorization of `B` reflects the Galois action on `A`.
 
 The simplest instance: `B` has `F` as a factor, that is an `F`-algebra map `B → F`, if and only if
-the Galois action on `A`, for a suitable labelling of its Galois set, lies in the copy of
-`PGL₂(𝔽₅)` in `S₆` given by its action on the projective line `ℙ¹(𝔽₅)`
-(`Equiv.Perm.pglTwoFiveToPerm`), the image of the stabilizer `S₅` of a point under `θ`. Indeed an
-`F`-algebra map `B → F` is a point of the Galois set of `B` fixed by `Gal(F^sep/F)`, as the field
-fixed by `Gal(F^sep/F)` is `F`, and `θ(σ)` fixes the point `5` exactly when `σ` lies in the image of
-`PGL₂(𝔽₅)`. Such a twin is not a field: a field `B` with an `F`-algebra map to `F` is `F` itself,
-which has one `F`-algebra map to `F^sep`, not six.
+the Galois action on `A`, for a suitable labelling of its Galois set, lies in the copy of `PGL₂(𝔽₅)`
+in `S₆` given by its action on the projective line `ℙ¹(𝔽₅)` (`Equiv.Perm.pglTwoFiveToPerm`), the
+image of the stabilizer `S₅` of a point under `θ`. Indeed an `F`-algebra map `B → F` is a point of
+the Galois set of `B` fixed by `Gal(F^sep/F)`, as the field fixed by `Gal(F^sep/F)` is `F`, and
+`θ(σ)` fixes the point `5` exactly when `σ` lies in the image of `PGL₂(𝔽₅)`. Such a twin is not a
+field: a field `B` with an `F`-algebra map to `F` is `F` itself, which has one `F`-algebra map to
+`F^sep`, not six.
 
 ## Main results
 
 * `Algebra.IsSexticTwin.nonempty_algHom_iff` (LMFDB `nf.sextic_twin`): a twin `B` of `A` has an
   `F`-algebra map to `F` if and only if the Galois action on `A` lies in `PGL₂(𝔽₅)` for some
   labelling of its Galois set.
-* `Algebra.IsSexticTwin.not_isField_of_algHom` (LMFDB `nf.sextic_twin`): a twin with an
-  `F`-algebra map to `F` is not a field.
+* `Algebra.IsSexticTwin.not_isField_of_algHom` (LMFDB `nf.sextic_twin`): a twin with an `F`-algebra
+  map to `F` is not a field.
 -/
 
 open Equiv Perm
@@ -62,9 +61,9 @@ lemma nonempty_algHom_of_forall_galoisSetPerm_eq {ψ : B →ₐ[F] SeparableClos
 `PGL₂(𝔽₅)`** (LMFDB `nf.sextic_twin`): `B` has an `F`-algebra map to `F` exactly when, for some
 labelling of the Galois set of `A` by `{0, …, 5}`, every `τ ∈ Gal(F^sep/F)` permutes it by an
 element of the image of `PGL₂(𝔽₅)` acting on `ℙ¹(𝔽₅)` (`Equiv.Perm.pglTwoFiveToPerm`). The
-`F`-algebra maps `B → F` are the points of the Galois set of `B` fixed by `Gal(F^sep/F)`, that is
-by `θ ∘ ρ_A`, which a relabelling moves to the point `5`, and `θ(σ)` fixes `5` exactly when `σ`
-lies in the image of `PGL₂(𝔽₅)`, since `θ` sends the stabilizer of `5` onto that image
+`F`-algebra maps `B → F` are the points of the Galois set of `B` fixed by `Gal(F^sep/F)`, that is by
+`θ ∘ ρ_A`, which a relabelling moves to the point `5`, and `θ(σ)` fixes `5` exactly when `σ` lies in
+the image of `PGL₂(𝔽₅)`, since `θ` sends the stabilizer of `5` onto that image
 (`Equiv.Perm.map_stabilizer_outerAutFinSix`) and is an involution. -/
 lemma IsSexticTwin.nonempty_algHom_iff (h : IsSexticTwin F A B) : Nonempty (B →ₐ[F] F) ↔
     ∃ e : (A →ₐ[F] SeparableClosure F) ≃ Fin 6, ∀ τ, e.permCongr (galoisSetPerm F _ A τ) ∈

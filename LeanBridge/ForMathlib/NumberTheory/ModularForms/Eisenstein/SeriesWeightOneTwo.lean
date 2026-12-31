@@ -27,8 +27,8 @@ in generalized Bernoulli numbers: `-(δ_{N₂ = 1} B_{1,χ₁} + δ_{N₁ = 1} B
 and `-δ_{N₁ = 1} B_{2,χ₂} / 4` in weight `2`. These are the LMFDB's constant terms by
 `L(0, χ) = -B_{1,χ}` and `L(-1, χ) = -B_{2,χ} / 2`
 (`DirichletCharacter.IsPrimitive.LFunction_zero_eq_generalizedBernoulli`,
-`DirichletCharacter.LFunction_neg_one_eq_generalizedBernoulli`), a primitive character being
-trivial exactly when its modulus is `1`.
+`DirichletCharacter.LFunction_neg_one_eq_generalizedBernoulli`), a primitive character being trivial
+exactly when its modulus is `1`.
 
 ## Main results
 
@@ -56,8 +56,8 @@ variable {N₁ N₂ N : ℕ} [NeZero N₁] [NeZero N₂] [NeZero N] {χ₁ : Dir
 
 /-- **Tau Ceti's weight-one Eisenstein series has the `q`-expansion of `E₁^{χ₁, χ₂}`**, for
 primitive characters `χ₁` and `χ₂` with `χ₁(-1) χ₂(-1) = -1`: all its Fourier coefficients,
-including the constant term `½ (δ_{χ₁ = 1} L(0, χ₂) + δ_{χ₂ = 1} L(0, χ₁))`, are those of the
-LMFDB. -/
+including the constant term `½ (δ_{χ₁ = 1} L(0, χ₂) + δ_{χ₂ = 1} L(0, χ₁))`, are those of the LMFDB.
+-/
 lemma qExpansion_normalizedCharE1MF (hχ₁ : χ₁.IsPrimitive) (hχ₂ : χ₂.IsPrimitive)
     (hpar : χ₁ (-1) * χ₂ (-1) = -1) :
     qExpansion 1 (normalizedCharE1MF χ₁ χ₂ huv) = PowerSeries.mk (charEisensteinCoeff 1 χ₁ χ₂) := by
@@ -110,9 +110,9 @@ lemma charEisensteinSeries_two_eq_normalizedCharG2MF (hχ₁ : χ₁.IsPrimitive
   simpa [qExpansion_normalizedCharG2MF huv hχ₁ hχ₂ hpar h] using
     hasSum_qExpansion (normalizedCharG2MF χ₁ χ₂ huv) one_pos (one_mem_strictPeriods_Gamma1_map N) τ
 
-/-- **`E₂^{1, 1}` is `-E₂ / 24`**: for the characters modulo `1`, which are trivial, the
-Eisenstein series of weight `2` is `-1/24 + ∑ σ₁(n) qⁿ = -E₂ / 24`, for Mathlib's quasi-modular
-Eisenstein series `E₂ = 1 - 24 ∑ σ₁(n) qⁿ`. -/
+/-- **`E₂^{1, 1}` is `-E₂ / 24`**: for the characters modulo `1`, which are trivial, the Eisenstein
+series of weight `2` is `-1/24 + ∑ σ₁(n) qⁿ = -E₂ / 24`, for Mathlib's quasi-modular Eisenstein
+series `E₂ = 1 - 24 ∑ σ₁(n) qⁿ`. -/
 lemma charEisensteinSeries_two_one_one (τ : ℍ) : charEisensteinSeries 2 ψ φ τ = -E2 τ / 24 := by
   refine (hasSum_charEisensteinSeries 2 ψ φ τ).unique ?_
   convert (hasSum_qExpansion_E2 τ).div_const (-24) using 1

@@ -16,8 +16,8 @@ The value `h(γ_{c,d} τ)` depends only on `(c, d)` modulo `L`, and a nontrivial
 values have mean zero, so the lattice sums of
 `LeanBridge.ForMathlib.NumberTheory.ModularForms.RankinSelberg.LatticeSum` give no pole at `σ = 1`.
 For `h ≥ 0` with `ω = 1`, the term of the identity coset gives a pole. Only the qualitative
-behaviour as `σ → 1⁺` is obtained: no analytic continuation, functional equation or Euler product
-is used.
+behaviour as `σ → 1⁺` is obtained: no analytic continuation, functional equation or Euler product is
+used.
 
 ## Main definitions
 
@@ -189,8 +189,8 @@ lemma tsum_stripFun_smul : ∑' γ : SL(2, ℤ), stripFun h σ (γ • τ) =
 
 variable (h ω) in
 /-- The function `h` on `ℍ` **transforms under `Γ₀(L)` through the character `ω`**:
-`h(γ τ) = ω(d) h(τ)` for every `γ` in `SL₂(ℤ)` with `L ∣ c`, for `d` the lower right entry of
-`γ`. -/
+`h(γ τ) = ω(d) h(τ)` for every `γ` in `SL₂(ℤ)` with `L ∣ c`, for `d` the lower right entry of `γ`.
+-/
 def HasNebentypus : Prop :=
   ∀ (γ : SL(2, ℤ)) (w : (ZMod L)ˣ), ((γ 1 0 : ℤ) : ZMod L) = 0 → ((γ 1 1 : ℤ) : ZMod L) = w →
     ∀ τ : ℍ, h (γ • τ) = (ω w : ℂ) * h τ

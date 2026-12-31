@@ -5,27 +5,27 @@ import TauCeti.NumberTheory.Zsqrtd.GaussianInt
 /-!
 # The Hecke operators of the Picard group preserve Maass cusp forms
 
-For a Gaussian prime `ϖ`, the Hecke operator `T_ϖ` (`picardHeckeOperator`) maps a Maass form on
-the Picard group `Γ = PSL(2, ℤ[i])` with eigenvalue `λ` to a Maass form with eigenvalue `λ`, and a
-Maass cusp form to a Maass cusp form. Its invariance under `Γ`, its smoothness, the eigen-equation
-and the vanishing of its constant terms are proved in `Bianchi/MaassPicardHeckeInvariance.lean`;
-this file proves the square-integrability of `T_ϖ f` on a fundamental domain `D` of `Γ`.
+For a Gaussian prime `ϖ`, the Hecke operator `T_ϖ` (`picardHeckeOperator`) maps a Maass form on the
+Picard group `Γ = PSL(2, ℤ[i])` with eigenvalue `λ` to a Maass form with eigenvalue `λ`, and a Maass
+cusp form to a Maass cusp form. Its invariance under `Γ`, its smoothness, the eigen-equation and the
+vanishing of its constant terms are proved in `Bianchi/MaassPicardHeckeInvariance.lean`; this file
+proves the square-integrability of `T_ϖ f` on a fundamental domain `D` of `Γ`.
 
-A Maass form is square-integrable on every Siegel set `{(x, y) : |x| ≤ R, y ≥ c}`, `c > 0`: its
-part of height at most `1` is relatively compact in `ℋ₃`, where `f` is bounded, and its part of
-height `> 1` is covered by finitely many translates of `[0,1)² × (1, ∞)` by `ℤ[i]`, on which `|f|²`
-is integrable (`HyperbolicThreeSpace.IsPicardMaassForm.integrableOn_sq_norm`). The function `T_ϖ f`
-is `|ϖ|⁻¹` times the sum of the `f ∘ g` over the `N(ϖ) + 1` elements `g = ϖ^{-1/2} M` of `SL(2, ℂ)`
+A Maass form is square-integrable on every Siegel set `{(x, y) : |x| ≤ R, y ≥ c}`, `c > 0`: its part
+of height at most `1` is relatively compact in `ℋ₃`, where `f` is bounded, and its part of height
+`> 1` is covered by finitely many translates of `[0,1)² × (1, ∞)` by `ℤ[i]`, on which `|f|²` is
+integrable (`HyperbolicThreeSpace.IsPicardMaassForm.integrableOn_sq_norm`). The function `T_ϖ f` is
+`|ϖ|⁻¹` times the sum of the `f ∘ g` over the `N(ϖ) + 1` elements `g = ϖ^{-1/2} M` of `SL(2, ℂ)`
 (`picardHeckeSL`), which preserve the hyperbolic volume and map the Siegel set
-`S = {|x| ≤ 1, y ≥ 1/2}` into Siegel sets, so `T_ϖ f` is square-integrable on `S`. Finally `S`
-meets every orbit of `Γ` by reduction theory (`exists_norm_le_one_and_le_height`), so the
-invariant function `|T_ϖ f|²` is integrable on `D`
+`S = {|x| ≤ 1, y ≥ 1/2}` into Siegel sets, so `T_ϖ f` is square-integrable on `S`. Finally `S` meets
+every orbit of `Γ` by reduction theory (`exists_norm_le_one_and_le_height`), so the invariant
+function `|T_ϖ f|²` is integrable on `D`
 (`MeasureTheory.IsFundamentalDomain.integrableOn_of_setLIntegral_lt_top`).
 
 ## Main results
 
-* `HyperbolicThreeSpace.IsPicardMaassForm.integrableOn_siegelSet`: a Maass form is
-  square-integrable on the Siegel sets.
+* `HyperbolicThreeSpace.IsPicardMaassForm.integrableOn_siegelSet`: a Maass form is square-integrable
+  on the Siegel sets.
 * `HyperbolicThreeSpace.isPicardMaassForm_picardHeckeOperator`: `T_ϖ` maps Maass forms to Maass
   forms.
 * `HyperbolicThreeSpace.isPicardMaassCuspForm_picardHeckeOperator` (LMFDB

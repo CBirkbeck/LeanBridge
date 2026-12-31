@@ -5,13 +5,13 @@ import TauCeti.NumberTheory.ModularForms.SturmBound
 /-!
 # Poincaré series span the cusp forms of trivial multiplier
 
-Let `G` be a subgroup of finite index of `SL(2, ℤ)`, `k ≥ 3` an integral weight, and
-`s = γ_s ∞` a cusp of `G` of width `w`: some `t ∈ G` has `γ_s⁻¹ t γ_s = ±T^w`, and `w` divides
-the translation of every `γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`. For the trivial multiplier, with
-`(±1)^k = 1` on `G_s` (`k` even at an irregular cusp, or when `-I ∈ G`), the `m`-th Poincaré
-series `P_m` at `s` (LMFDB `specialfunction.poincare`) is a cusp form of weight `k` on `G` for
-`m ≥ 1` (`ModularForm.poincareCuspForm`), and this file proves, with no further hypothesis, that
-these Poincaré series span the space `S_k(G)` of cusp forms. The general spanning theorem
+Let `G` be a subgroup of finite index of `SL(2, ℤ)`, `k ≥ 3` an integral weight, and `s = γ_s ∞` a
+cusp of `G` of width `w`: some `t ∈ G` has `γ_s⁻¹ t γ_s = ±T^w`, and `w` divides the translation of
+every `γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`. For the trivial multiplier, with `(±1)^k = 1` on `G_s` (`k`
+even at an irregular cusp, or when `-I ∈ G`), the `m`-th Poincaré series `P_m` at `s` (LMFDB
+`specialfunction.poincare`) is a cusp form of weight `k` on `G` for `m ≥ 1`
+(`ModularForm.poincareCuspForm`), and this file proves, with no further hypothesis, that these
+Poincaré series span the space `S_k(G)` of cusp forms. The general spanning theorem
 `ModularForm.span_poincareSeries_eq_multiplierCuspSpace` needs three facts about the cusp forms,
 which hold for the trivial multiplier:
 
@@ -20,19 +20,17 @@ which hold for the trivial multiplier:
 * every `f ∈ S_k(G)` has a Fourier expansion `(f ∣[k] γ_s)(z) = Σ_{j ≥ 0} a_j e^{2πi j z / w}`
   without constant term: `f ∣[k] γ_s` is holomorphic, tends to `0` at `i∞` (Mathlib's
   `CuspFormClass.zero_at_infty_slash`) and has period `w`, since `f ∣[k] t = (±1)^k f` for
-  `γ_s⁻¹ t γ_s = ±T^w`, so Mathlib's `q`-expansion in `q = e^{2πi z / w}` applies; the `a_j` are
-  the coefficients of `UpperHalfPlane.qExpansion w (f ∣[k] γ_s)`. This holds for any function
-  with these three properties, also with a multiplier `v` with `v(t) = (±1)^k`
-  (`PoincareSpanMultiplier.lean`);
-* the Petersson integrands are integrable: on the strip `{0 ≤ Re z < w}`, against
-  `e^{2πi m z / w}`, since `y^{k/2} |(f ∣[k] γ_s)(z)|` is bounded (Mathlib's
-  `CuspFormClass.petersson_bounded_left`) and `y^{k/2 - 2} e^{-2π m y / w}` is integrable on
-  `(0, ∞)` for `k ≥ 3`; and on Tau Ceti's fundamental domain
-  `⋃_{q ∈ SL(2, ℤ) / ±G} q⁻¹ 𝒟ᵒ`, which has finite measure, by Tau Ceti's
+  `γ_s⁻¹ t γ_s = ±T^w`, so Mathlib's `q`-expansion in `q = e^{2πi z / w}` applies; the `a_j` are the
+  coefficients of `UpperHalfPlane.qExpansion w (f ∣[k] γ_s)`. This holds for any function with these
+  three properties, also with a multiplier `v` with `v(t) = (±1)^k` (`PoincareSpanMultiplier.lean`);
+* the Petersson integrands are integrable: on the strip `{0 ≤ Re z < w}`, against `e^{2πi m z / w}`,
+  since `y^{k/2} |(f ∣[k] γ_s)(z)|` is bounded (Mathlib's `CuspFormClass.petersson_bounded_left`)
+  and `y^{k/2 - 2} e^{-2π m y / w}` is integrable on `(0, ∞)` for `k ≥ 3`; and on Tau Ceti's
+  fundamental domain `⋃_{q ∈ SL(2, ℤ) / ±G} q⁻¹ 𝒟ᵒ`, which has finite measure, by Tau Ceti's
   `UpperHalfPlane.integrableOn_petersson_of_measure_lt_top`.
 
-With them, the unfolding of `PoincareUnfolding.lean` computes the Petersson product of `P_m`
-with a cusp form as a multiple of its `m`-th Fourier coefficient at `s`.
+With them, the unfolding of `PoincareUnfolding.lean` computes the Petersson product of `P_m` with a
+cusp form as a multiple of its `m`-th Fourier coefficient at `s`.
 
 ## Main results
 
@@ -57,8 +55,8 @@ namespace UpperHalfPlane
 
 variable {w n : ℕ} {k : ℤ} {F : ℍ → ℂ} {C : ℝ}
 
-/-- **Petersson integrands of slowly growing functions are integrable on a vertical strip**: if
-`F` is continuous with `|F(z)| ≤ C y^{-k/2}` on `ℍ`, `k ≥ 3`, `n ≥ 1` and `w ≥ 1`, then
+/-- **Petersson integrands of slowly growing functions are integrable on a vertical strip**: if `F`
+is continuous with `|F(z)| ≤ C y^{-k/2}` on `ℍ`, `k ≥ 3`, `n ≥ 1` and `w ≥ 1`, then
 `conj(e^{2πi n z / w}) F(z) y^k` is integrable on `{0 ≤ Re z < w}` for the invariant measure, being
 bounded by `C e^{-2π n y / w} y^{k/2}` there, and `y^{k/2 - 2} e^{-2π n y / w}` is integrable on
 `(0, ∞)`. Cusp forms satisfy the bound (`CuspFormClass.exists_bound`). -/
@@ -175,8 +173,8 @@ lemma hasSum_qExpansion_slash (hw₀ : 0 < w)
     (periodic_slash_comp_ofComplex γ hF ht) hFhol hFzero.isBoundedAtImInfty z
 
 /-- **No constant term at a cusp** (LMFDB `specialfunction.poincare`): under the hypotheses of
-`hasSum_qExpansion_slash`, the constant coefficient `a_0` of the expansion of `F ∣[k] γ_s`
-vanishes, its value at `i∞`. -/
+`hasSum_qExpansion_slash`, the constant coefficient `a_0` of the expansion of `F ∣[k] γ_s` vanishes,
+its value at `i∞`. -/
 lemma qExpansion_slash_coeff_zero (hw₀ : 0 < w)
     (hF : F ∣[k] (t : SL(2, ℤ)) = ((γ⁻¹ * (t : SL(2, ℤ)) * γ) 1 1 : ℂ) ^ k • F)
     (ht : γ⁻¹ * (t : SL(2, ℤ)) * γ = T ^ (w : ℤ) ∨ γ⁻¹ * (t : SL(2, ℤ)) * γ = -T ^ (w : ℤ))
@@ -251,8 +249,8 @@ lemma peterssonInner_poincareSeries_one_eq (hw₀ : 0 < w) (hm : 0 < m) (hk : 3 
 /-- **Poincaré series span the cusp forms** (LMFDB `specialfunction.poincare`), for the trivial
 multiplier: for `G` of finite index in `SL(2, ℤ)`, `k ≥ 3`, and `s = γ_s ∞` a cusp of width `w`
 (some `t ∈ G` has `γ_s⁻¹ t γ_s = ±T^w`, and `w` divides the translations of the
-`γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`) with `(±1)^k = 1` on `G_s`, the Poincaré series `P_m`, `m ≥ 1`,
-at `s` span the space `S_k(G)` of cusp forms of weight `k` on `G`, as functions on `ℍ`. -/
+`γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`) with `(±1)^k = 1` on `G_s`, the Poincaré series `P_m`, `m ≥ 1`, at
+`s` span the space `S_k(G)` of cusp forms of weight `k` on `G`, as functions on `ℍ`. -/
 lemma span_poincareSeries_one_eq_multiplierCuspSpace (hw₀ : 0 < w) (hk : 3 ≤ k)
     (ht : γ⁻¹ * (t : SL(2, ℤ)) * γ = T ^ (w : ℤ) ∨ γ⁻¹ * (t : SL(2, ℤ)) * γ = -T ^ (w : ℤ))
     (hw : ∀ h ∈ cuspStabilizer G γ, (w : ℤ) ∣ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 0 1)
@@ -275,9 +273,9 @@ lemma span_poincareSeries_one_eq_multiplierCuspSpace (hw₀ : 0 < w) (hk : 3 ≤
       (volume_iUnion_out_inv_smul_fdo_lt_top G)
 
 /-- **Poincaré series span the cusp forms** (LMFDB `specialfunction.poincare`), as Mathlib cusp
-forms: under the hypotheses of `span_poincareSeries_one_eq_multiplierCuspSpace`, the Poincaré
-series `P_m`, `m ≥ 1`, at `s`, as cusp forms of weight `k` on `G` (`ModularForm.poincareCuspForm`),
-span the space `CuspForm (G.map (mapGL ℝ)) k` of these cusp forms. -/
+forms: under the hypotheses of `span_poincareSeries_one_eq_multiplierCuspSpace`, the Poincaré series
+`P_m`, `m ≥ 1`, at `s`, as cusp forms of weight `k` on `G` (`ModularForm.poincareCuspForm`), span
+the space `CuspForm (G.map (mapGL ℝ)) k` of these cusp forms. -/
 lemma span_range_poincareCuspForm_eq_top (hk : 3 ≤ k) (hw₀ : 0 < w)
     (ht : γ⁻¹ * (t : SL(2, ℤ)) * γ = T ^ (w : ℤ) ∨ γ⁻¹ * (t : SL(2, ℤ)) * γ = -T ^ (w : ℤ))
     (hw : ∀ h ∈ cuspStabilizer G γ, (w : ℤ) ∣ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 0 1)

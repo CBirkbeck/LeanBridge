@@ -106,8 +106,8 @@ lemma card_ker_pointMapHom_map [Algebra.IsSeparable φ.fieldPullback.fieldRange 
 variable (φ) in
 /-- **The points in the kernel of a separable isogeny are defined over a finite Galois extension of
 `K`** (LMFDB `ec.isogeny`), namely over `K(ker φ)`. The kernel of `φ` has `deg φ` points over the
-separable closure of `K` and no more over an algebraic closure, so `K(ker φ)` is separable over
-`K`. -/
+separable closure of `K` and no more over an algebraic closure, so `K(ker φ)` is separable over `K`.
+-/
 lemma isGalois_kernelField [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField] :
     IsGalois K φ.kernelField := by
   let S : IntermediateField K (AlgebraicClosure K) := separableClosure K (AlgebraicClosure K)

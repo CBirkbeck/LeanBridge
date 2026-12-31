@@ -88,9 +88,9 @@ lemma tsum_eq_zero_of_hasSum_jacobiFourierExp {c : ℤ × ℤ → ℂ}
     · simpa [Function.comp_def] using h1
   simpa using congrFun hd (n, 0)
 
-/-- **The coefficients of the restriction to `z = 0`**: if a Jacobi form `φ` of index `1`
-vanishes on `z = 0`, then `∑_r c(n, r) = 0` for every `n`, these being the coefficients of the
-`q`-expansion `φ(τ, 0) = ∑_n (∑_r c(n, r)) qⁿ`. -/
+/-- **The coefficients of the restriction to `z = 0`**: if a Jacobi form `φ` of index `1` vanishes
+on `z = 0`, then `∑_r c(n, r) = 0` for every `n`, these being the coefficients of the `q`-expansion
+`φ(τ, 0) = ∑_n (∑_r c(n, r)) qⁿ`. -/
 lemma tsum_jacobiCoeff_eq_zero (hφ : φ ∈ jacobiFormSpace k 1) (h : ∀ τ : ℍ, φ (τ, 0) = 0) (n : ℤ) :
     ∑' r : ℤ, jacobiCoeff φ (n, r) = 0 :=
   tsum_eq_zero_of_hasSum_jacobiFourierExp (fun τ ↦ by

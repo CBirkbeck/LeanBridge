@@ -4,10 +4,10 @@ import Mathlib.NumberTheory.ModularForms.Basic
 /-!
 # Modular forms with a multiplier system
 
-A modular form of weight `k ∈ ℤ` and multiplier system `v : Γ → S¹` on a subgroup `Γ` of
-`SL(2, ℝ)` (inside `GL(2, ℝ)`) is a holomorphic function `f : ℍ → ℂ` satisfying the functional
-equation `f ∣[k] γ = v(γ) f` for `γ ∈ Γ` and the growth condition of being bounded at every cusp of
-`Γ`. These form a complex vector space. For `v = 1` they are Mathlib's modular forms.
+A modular form of weight `k ∈ ℤ` and multiplier system `v : Γ → S¹` on a subgroup `Γ` of `SL(2, ℝ)`
+(inside `GL(2, ℝ)`) is a holomorphic function `f : ℍ → ℂ` satisfying the functional equation
+`f ∣[k] γ = v(γ) f` for `γ ∈ Γ` and the growth condition of being bounded at every cusp of `Γ`.
+These form a complex vector space. For `v = 1` they are Mathlib's modular forms.
 
 ## Main definitions
 
@@ -16,8 +16,8 @@ equation `f ∣[k] γ = v(γ) f` for `γ ∈ Γ` and the growth condition of bei
 
 ## Main results
 
-* `ModularForm.mem_multiplierSpace_one_iff`: for the trivial multiplier, these are Mathlib's
-  modular forms.
+* `ModularForm.mem_multiplierSpace_one_iff`: for the trivial multiplier, these are Mathlib's modular
+  forms.
 -/
 
 open UpperHalfPlane OnePoint Subgroup

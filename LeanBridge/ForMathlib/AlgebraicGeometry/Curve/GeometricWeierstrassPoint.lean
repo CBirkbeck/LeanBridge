@@ -9,9 +9,9 @@ A hyperelliptic curve over a field `k` (LMFDB `ag.hyperelliptic_curve`) is a smo
 algebraic curve over `k`, and the LMFDB counts its rational Weierstrass points among its Weierstrass
 points over an algebraic closure `k̄` (LMFDB `g2c.num_rat_wpts`). Here `X` is a smooth proper
 algebraic curve over `k`: an algebraic curve in the sense of
-`AlgebraicGeometry.Scheme.IsAlgebraicCurveOver` (LMFDB `ag.curve`, geometrically integral,
-separated and of finite type over `k`, of dimension one), smooth and proper over `k`, properness
-being projectivity for curves. These are the conditions of
+`AlgebraicGeometry.Scheme.IsAlgebraicCurveOver` (LMFDB `ag.curve`, geometrically integral, separated
+and of finite type over `k`, of dimension one), smooth and proper over `k`, properness being
+projectivity for curves. These are the conditions of
 `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver` other than the 2-to-1 map, which the statements
 below do not need. The function field `k(X)` is geometrically reduced with exact constants, since
 `X` is geometrically integral, and its genus does not drop under any algebraic extension `k' / k`,
@@ -51,8 +51,8 @@ points `(α, 0)`, for the roots `α ∈ k̄` of `f`, of every model `y² = f(x)`
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Theorem 3.6.3 and Section 6.2.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Theorem
+  3.6.3 and Section 6.2.
 * R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition III.9.3.
 -/
 

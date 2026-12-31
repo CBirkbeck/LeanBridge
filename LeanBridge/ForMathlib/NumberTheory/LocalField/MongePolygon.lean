@@ -5,16 +5,16 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolygon
 
 Let `g` be a monic polynomial of degree `e = ε p ^ w` over a discrete valuation ring `R`, `π` a root
 of `g` in a discrete valuation ring `S` over `R`, and `c_r` the coefficient of `T ^ r` in
-`g(π + T)`. This file introduces what it means for the Newton polygon of the ramification
-polynomial of Monge (arXiv:1109.4617, Int. J. Number Theory 10 (2014), p. 3) to be the polygon given
-by the rams of a Herbrand invariant `I`
+`g(π + T)`. This file introduces what it means for the Newton polygon of the ramification polynomial
+of Monge (arXiv:1109.4617, Int. J. Number Theory 10 (2014), p. 3) to be the polygon given by the
+rams of a Herbrand invariant `I`
 (`IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon`): the points
-`(r, v_S(c_r) + r - e)` lie above the lines through `(p ^ (w - k), e m_k)` of slope `-r_k`,
-and the points `(p ^ (w - k), e m_k)` belong to the polygon when `p ^ (w - k)` is the abscissa of a
-vertex. This is proved for an Eisenstein polynomial with a root generating an extension `L / K` and
-for the Herbrand invariant of `L / K`, which need not be normal, computed in a finite Galois
-extension `M / K` containing `L`. That the lower convex hull of these points is then the polygon
-of `I` is proved in `LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolygonHull`.
+`(r, v_S(c_r) + r - e)` lie above the lines through `(p ^ (w - k), e m_k)` of slope `-r_k`, and the
+points `(p ^ (w - k), e m_k)` belong to the polygon when `p ^ (w - k)` is the abscissa of a vertex.
+This is proved for an Eisenstein polynomial with a root generating an extension `L / K` and for the
+Herbrand invariant of `L / K`, which need not be normal, computed in a finite Galois extension
+`M / K` containing `L`. That the lower convex hull of these points is then the polygon of `I` is
+proved in `LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolygonHull`.
 
 The lower bound is Monge's Proposition 1, already proved in
 `LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolygon`. The vertices need more: over
@@ -91,8 +91,8 @@ lemma exists_C_add_C_mul_X_eq (hϖ : Irreducible ϖ) (d : T) {ρ l : ℕ}
         natDegree_C, ite_eq_right h]
 
 /-- **The top coefficient of a product of linear polynomials**: over a discrete valuation ring with
-uniformiser `ϖ`, the coefficient of `X ^ R` in `∏_i (d_i + ϖ ^ ρ X)`, where `R` is the number of
-`i` with `v(d_i) ≥ ρ`, has valuation `∑_i min(v(d_i), ρ)`, the Gauss level of the product. -/
+uniformiser `ϖ`, the coefficient of `X ^ R` in `∏_i (d_i + ϖ ^ ρ X)`, where `R` is the number of `i`
+with `v(d_i) ≥ ρ`, has valuation `∑_i min(v(d_i), ρ)`, the Gauss level of the product. -/
 lemma addVal_coeff_prod_C_add_C_mul_X (hϖ : Irreducible ϖ) (A : Finset ι) (d : ι → T) (l : ι → ℕ)
     {ρ : ℕ} (hl : ∀ i ∈ A, (l i : ℕ∞) = min (addVal T (d i)) ρ) :
     addVal T ((∏ i ∈ A, (C (d i) + C (ϖ ^ ρ) * X)).coeff #{i ∈ A | (ρ : ℕ∞) ≤ addVal T (d i)}) =
@@ -348,10 +348,10 @@ lemma ramMultiplicity_ram_of_ram_lt {k : ℕ} (hI : ∀ j < I.w, I.ram j < I.ram
 `π` in a discrete valuation ring `S` over `R` is the polygon of the Herbrand invariant `I`, for the
 coefficients `c_r` of `T ^ r` in `g(π + T)`: `g` has degree `e = ε p ^ w`, for all `0 ≤ k ≤ w` and
 `r ≥ 1`, `e (s_k + 1) ≤ v_S(c_r) + r + r r_k`, and at the vertices `k`,
-`v_S(c_{p ^ (w - k)}) + p ^ (w - k) = e (m_k + 1)`. Dividing the polynomial `g(π + π T)` by
-`π ^ e`, the ramification polynomial `Φ` of Monge (arXiv:1109.4617, p. 3), these say that the points
-of the Newton polygon of `Φ` lie above the lines of slope `-r_k` through `(p ^ (w - k), e m_k)`, and
-the points `(p ^ (w - k), e m_k)` at the vertices belong to it. -/
+`v_S(c_{p ^ (w - k)}) + p ^ (w - k) = e (m_k + 1)`. Dividing the polynomial `g(π + π T)` by `π ^ e`,
+the ramification polynomial `Φ` of Monge (arXiv:1109.4617, p. 3), these say that the points of the
+Newton polygon of `Φ` lie above the lines of slope `-r_k` through `(p ^ (w - k), e m_k)`, and the
+points `(p ^ (w - k), e m_k)` at the vertices belong to it. -/
 structure IsRamificationPolygon (g : R[X]) (π : S) : Prop where
   natDegree_eq : g.natDegree = I.ramificationIndex
   le_addVal {k r v : ℕ} (hk : k ≤ I.w) (hr : r ≠ 0)

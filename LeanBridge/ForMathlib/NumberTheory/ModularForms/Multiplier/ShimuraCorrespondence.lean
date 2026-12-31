@@ -17,20 +17,20 @@ defined by the identity of Dirichlet series
 for `g = ∑ aₙ qⁿ`, where `χ_t(m) = χ(m) (-1/m) ^ λ (t/m)`. That the right-hand side is the L-series
 of a modular form of weight `k - 1`, level `N/2` and character `χ²`, a cusp form when `k ≥ 5`, is
 Shimura's theorem (1973), proved for `k ≥ 3` as `ModularForm.shimuraCorrespondence` and
-`ModularForm.shimuraCorrespondenceCusp`. The Hecke equivariance of `Sh_t` on coefficients
-is `ModularForm.shimuraCoeff_halfIntegralHeckeCoeff`. This file defines the relation `F = Sh_t(g)`
-by the coefficients of `F`: its `n`-th Fourier coefficient is
+`ModularForm.shimuraCorrespondenceCusp`. The Hecke equivariance of `Sh_t` on coefficients is
+`ModularForm.shimuraCoeff_halfIntegralHeckeCoeff`. This file defines the relation `F = Sh_t(g)` by
+the coefficients of `F`: its `n`-th Fourier coefficient is
 `∑_{d ∣ n} χ_t(d) d ^ (λ - 1) a_{t(n/d)²}`, the Dirichlet convolution that the identity expresses.
 The relation is linear in `g`, and it determines a cusp form `F`.
 
-The knowl writes `χ_t(m) = χ(m) (-1/m) (t/m)`, without the exponent `λ`; that is Shimura's
-character only for odd `λ`, and the character `χ(m) ((-1) ^ λ t / m)` of Shimura's theorem is used
-here. As in Shimura's theorem `t` is positive: for `t < 0` the coefficients `a_{tn²}` of a
-holomorphic form vanish. The definitions accept every natural number `t`, squarefree or not; only
-Shimura's theorem needs `t` squarefree. The Fourier coefficients of `g`, which is `1`-periodic
-since the multiplier of `(1, 1; 0, 1) ∈ Γ₀(N)` is trivial, are the coefficients of Mathlib's
-`q`-expansion `UpperHalfPlane.qExpansion 1 g`. The symbols `(-1/m)` and `(t/m)` are Jacobi symbols,
-which are only evaluated at odd `m` since `χ(m) = 0` for even `m`.
+The knowl writes `χ_t(m) = χ(m) (-1/m) (t/m)`, without the exponent `λ`; that is Shimura's character
+only for odd `λ`, and the character `χ(m) ((-1) ^ λ t / m)` of Shimura's theorem is used here. As in
+Shimura's theorem `t` is positive: for `t < 0` the coefficients `a_{tn²}` of a holomorphic form
+vanish. The definitions accept every natural number `t`, squarefree or not; only Shimura's theorem
+needs `t` squarefree. The Fourier coefficients of `g`, which is `1`-periodic since the multiplier of
+`(1, 1; 0, 1) ∈ Γ₀(N)` is trivial, are the coefficients of Mathlib's `q`-expansion
+`UpperHalfPlane.qExpansion 1 g`. The symbols `(-1/m)` and `(t/m)` are Jacobi symbols, which are only
+evaluated at odd `m` since `χ(m) = 0` for even `m`.
 
 ## Main definitions
 
@@ -59,8 +59,8 @@ variable {N : ℕ} (χ : DirichletCharacter ℂ N) (k : ℤ) (t : ℕ)
 
 /-- The **character** `χ_t(m) = χ(m) (-1/m) ^ λ (t/m)` (LMFDB `cmf.shimura_correspondence`) of the
 Shimura correspondence `Sh_t` on forms of weight `k/2` and character `χ`, where `λ = (k - 1) / 2`
-and `(-1/m)`, `(t/m)` are Jacobi symbols. The knowl omits the exponent `λ`, which Shimura's
-theorem requires. -/
+and `(-1/m)`, `(t/m)` are Jacobi symbols. The knowl omits the exponent `λ`, which Shimura's theorem
+requires. -/
 noncomputable def shimuraCharacter (m : ℕ) : ℂ :=
   χ m * (jacobiSym (-1) m : ℂ) ^ ((k - 1) / 2) * jacobiSym t m
 
@@ -73,14 +73,14 @@ noncomputable def shimuraCoeff (a : ℕ → ℂ) : ℕ → ℂ :=
   convolution (fun d ↦ shimuraCharacter χ k t d * (d : ℂ) ^ ((((k - 1) / 2 : ℤ) : ℂ) - 1))
     fun m ↦ a (t * m ^ 2)
 
-/-- A function `F` on `ℍ` is the **Shimura lift** `Sh_t(g)` (LMFDB `cmf.shimura_correspondence`)
-of a cusp form `g ∈ S_{k/2}(N, χ)` of half-integral weight if its Fourier coefficients `bₙ`,
-`n ≥ 1`, are those of the Dirichlet series `L(χ_t, s + 1 - λ) ∑ a_{tm²} m ^ (-s)`, where `aₙ` are
-the Fourier coefficients of `g` and `λ = (k - 1) / 2`, that is,
+/-- A function `F` on `ℍ` is the **Shimura lift** `Sh_t(g)` (LMFDB `cmf.shimura_correspondence`) of
+a cusp form `g ∈ S_{k/2}(N, χ)` of half-integral weight if its Fourier coefficients `bₙ`, `n ≥ 1`,
+are those of the Dirichlet series `L(χ_t, s + 1 - λ) ∑ a_{tm²} m ^ (-s)`, where `aₙ` are the Fourier
+coefficients of `g` and `λ = (k - 1) / 2`, that is,
 `L(s, F) = L(χ_t, s + 1 - λ) ∑ a_{tm²} m ^ (-s)`. By Shimura's theorem
 (`ModularForm.isShimuraLift_shimuraLift`, for `k ≥ 3`), `g` has a Shimura lift of weight `k - 1`,
-level `N/2` and character `χ²`, a cusp form if `k ≥ 5`;
-a cusp form is determined as a Shimura lift (`IsShimuraLift.eq`). -/
+level `N/2` and character `χ²`, a cusp form if `k ≥ 5`; a cusp form is determined as a Shimura lift
+(`IsShimuraLift.eq`). -/
 def IsShimuraLift (g : halfIntegralWeightCuspSpace χ k) (F : ℍ → ℂ) : Prop :=
   ∀ n ≠ 0, (qExpansion 1 F).coeff n =
     shimuraCoeff χ k t (fun m ↦ (qExpansion 1 (g : ℍ → ℂ)).coeff m) n
@@ -96,8 +96,8 @@ lemma shimuraCoeff_apply : shimuraCoeff χ k t a n = ∑ d ∈ n.divisors,
     shimuraCharacter χ k t x * (x : ℂ) ^ ((((k - 1) / 2 : ℤ) : ℂ) - 1) * a (t * y ^ 2)
 
 /-- **The identity defining the Shimura correspondence**: where both series on the right converge
-absolutely, the L-series of the coefficients of `Sh_t(g)` is
-`L(χ_t, s + 1 - λ) ∑ a_{tm²} m ^ (-s)`, with `λ = (k - 1) / 2`. -/
+absolutely, the L-series of the coefficients of `Sh_t(g)` is `L(χ_t, s + 1 - λ) ∑ a_{tm²} m ^ (-s)`,
+with `λ = (k - 1) / 2`. -/
 lemma LSeries_shimuraCoeff {s : ℂ}
     (h₁ : LSeriesSummable (shimuraCharacter χ k t) (s + 1 - ((k - 1) / 2 : ℤ)))
     (h₂ : LSeriesSummable (fun m ↦ a (t * m ^ 2)) s) : LSeries (shimuraCoeff χ k t a) s =
@@ -131,8 +131,8 @@ lemma shimuraCoeff_smul (c : ℂ) : shimuraCoeff χ k t (c • a) = c • shimur
     ring1
 
 /-- **A cusp form is determined as a Shimura lift**: two cusp forms of the same weight and level
-that are Shimura lifts of the same `g` are equal, as their Fourier coefficients agree, the
-constant ones being `0`. -/
+that are Shimura lifts of the same `g` are equal, as their Fourier coefficients agree, the constant
+ones being `0`. -/
 lemma IsShimuraLift.eq {g : halfIntegralWeightCuspSpace χ k} {Γ : Subgroup (GL (Fin 2) ℝ)}
     [Γ.HasDetOne] (hΓ : 1 ∈ Γ.strictPeriods) {w : ℤ} {F F' : CuspForm Γ w}
     (hF : IsShimuraLift χ k t g F) (hF' : IsShimuraLift χ k t g F') : F = F' :=

@@ -11,14 +11,14 @@ The Laplace–Beltrami operator of the hyperbolic upper half-plane `ℍ` (LMFDB
 `mf.maass.mwf.laplacian`), with its Poincaré metric `(dx² + dy²) / y²`
 (`TauCeti.UpperHalfPlane.poincareRiemannianMetric`), is `Δ = y² (∂²/∂x² + ∂²/∂y²)` for the sign
 convention `Δ = div ∘ grad` of `TauCeti.Manifold.laplaceBeltrami`. The knowl writes the operator
-with a minus sign in front, the convention of the nonnegative operator `-div ∘ grad`, and notes
-that it is sometimes defined without it; both forms are proved here.
+with a minus sign in front, the convention of the nonnegative operator `-div ∘ grad`, and notes that
+it is sometimes defined without it; both forms are proved here.
 
 The Poincaré metric is the Euclidean metric rescaled by `y⁻²`, so its rescaling by `y²` is the flat
-metric `UpperHalfPlane.flatRiemannianMetric`, for which the inclusion `ℍ → ℂ` is a local
-Riemannian isometry. In real dimension two the conformal change of the Laplace–Beltrami operator
-has no gradient term (`Bundle.ContMDiffRiemannianMetric.laplaceBeltrami_rescale`), so the operator
-of the Poincaré metric is `y²` times that of the flat metric, which is Mathlib's Laplacian
+metric `UpperHalfPlane.flatRiemannianMetric`, for which the inclusion `ℍ → ℂ` is a local Riemannian
+isometry. In real dimension two the conformal change of the Laplace–Beltrami operator has no
+gradient term (`Bundle.ContMDiffRiemannianMetric.laplaceBeltrami_rescale`), so the operator of the
+Poincaré metric is `y²` times that of the flat metric, which is Mathlib's Laplacian
 `∂²/∂x² + ∂²/∂y²` of `ℂ`.
 
 The operator is real, and acts on complex-valued functions, such as Maass forms, through their real
@@ -41,8 +41,8 @@ Laplace–Beltrami operator applied componentwise.
 * `UpperHalfPlane.neg_laplaceBeltrami_eq_neg_im_sq_mul` (LMFDB `mf.maass.mwf.laplacian`): the
   knowl's form `-Δ = -y² (∂²/∂x² + ∂²/∂y²)`.
 * `UpperHalfPlane.hyperbolicLaplacian_eq_laplaceBeltrami` (LMFDB `mf.maass.mwf.laplacian`): the
-  hyperbolic Laplacian of a complex-valued function is the Laplace–Beltrami operator of its real
-  and imaginary parts.
+  hyperbolic Laplacian of a complex-valued function is the Laplace–Beltrami operator of its real and
+  imaginary parts.
 
 ## References
 
@@ -71,8 +71,8 @@ namespace UpperHalfPlane
 
 variable {U : ℂ → ℝ} {u : ℍ → ℝ} {z : ℍ}
 
-/-- The **flat metric** on the upper half-plane `ℍ`: the Poincaré metric `(dx² + dy²) / y²`
-rescaled by `y²`, that is, the Euclidean inner product of `ℂ` read through the inclusion chart. -/
+/-- The **flat metric** on the upper half-plane `ℍ`: the Poincaré metric `(dx² + dy²) / y²` rescaled
+by `y²`, that is, the Euclidean inner product of `ℂ` read through the inclusion chart. -/
 noncomputable def flatRiemannianMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, ℂ) ∞ ℂ (fun z : ℍ ↦ TangentSpace 𝓘(ℝ, ℂ) z) :=
   poincareRiemannianMetric.rescale (fun z ↦ z.im ^ 2) (contMDiff_im.pow 2)
@@ -152,8 +152,8 @@ lemma laplaceBeltrami_eq_im_sq_mul_laplacian (hu : ContMDiffAt 𝓘(ℝ, ℂ) �
 
 /-- **The Laplace–Beltrami operator of the hyperbolic upper half-plane in coordinates** (LMFDB
 `mf.maass.mwf.laplacian`): for the Poincaré metric, `Δ = y² (∂²/∂x² + ∂²/∂y²)` on functions on `ℍ`
-that are `C²` at `z = x + iy`, with `Δ = div ∘ grad`, the knowl's operator without the minus
-sign. -/
+that are `C²` at `z = x + iy`, with `Δ = div ∘ grad`, the knowl's operator without the minus sign.
+-/
 lemma laplaceBeltrami_eq_im_sq_mul (hu : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ) 2 u z) :
     laplaceBeltrami 𝓘(ℝ, ℂ) u z = z.im ^ 2 *
         (fderiv ℝ (fun w ↦ fderiv ℝ (u ∘ ofComplex) w 1) z 1 +

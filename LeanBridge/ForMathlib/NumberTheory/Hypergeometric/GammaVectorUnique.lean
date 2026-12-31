@@ -17,9 +17,9 @@ is reduced.
 The proof rests on the multiplicative independence of the polynomials `x^n - 1`, `n ≥ 1`, in the
 field `ℚ(x)` of rational functions over `ℤ`. If `∏_n (x^n - 1)^{e(n)} = 1` and `n` is the largest
 index with `e(n) ≠ 0`, say `e(n) > 0`, then after clearing denominators a primitive `n`-th root of
-unity is a root of the side containing `x^n - 1` but not of the other side, whose factors
-`x^m - 1` all have `0 < m < n`. Hence the rational function of a list `γ` determines the
-differences `count n γ - count (-n) γ` for `n ≥ 1`, and these determine a reduced list up to order.
+unity is a root of the side containing `x^n - 1` but not of the other side, whose factors `x^m - 1`
+all have `0 < m < n`. Hence the rational function of a list `γ` determines the differences
+`count n γ - count (-n) γ` for `n ≥ 1`, and these determine a reduced list up to order.
 
 ## Main definitions
 
@@ -47,10 +47,10 @@ namespace Hypergeometric
 variable {S : Finset ℕ} {e : ℕ → ℤ} {n : ℕ} {g : ℤ} {γ γ' : List ℤ}
 
 variable (γ) in
-/-- The rational function `∏_{g ∈ γ, g > 0} (x^g - 1) / ∏_{g ∈ γ, g < 0} (x^{-g} - 1)` of a list
-`γ` of integers (LMFDB `hgm.defining_parameters`), in the field `ℚ(x)` of rational functions over
-`ℤ`. The gamma vector of defining parameters `(A, B)` is the only reduced list in ascending order
-whose rational function is `Φ_A / Φ_B` (`Hypergeometric.Parameters.eq_gammaVector`). -/
+/-- The rational function `∏_{g ∈ γ, g > 0} (x^g - 1) / ∏_{g ∈ γ, g < 0} (x^{-g} - 1)` of a list `γ`
+of integers (LMFDB `hgm.defining_parameters`), in the field `ℚ(x)` of rational functions over `ℤ`.
+The gamma vector of defining parameters `(A, B)` is the only reduced list in ascending order whose
+rational function is `Φ_A / Φ_B` (`Hypergeometric.Parameters.eq_gammaVector`). -/
 noncomputable def gammaRatFunc : RatFunc ℤ :=
   algebraMap ℤ[X] (RatFunc ℤ) ((γ.filter (0 < ·)).map fun g ↦ X ^ g.natAbs - 1).prod /
     algebraMap ℤ[X] (RatFunc ℤ) ((γ.filter (· < 0)).map fun g ↦ X ^ g.natAbs - 1).prod
@@ -142,9 +142,9 @@ private lemma nonpos_of_prod_zpow_eq_one (hS : ∀ n ∈ S, 0 < n)
   · rw [hζ.pow_eq_one, sub_self, zero_pow]
     omega
 
-/-- **The polynomials `x^n - 1`, `n ≥ 1`, are multiplicatively independent** in the field `ℚ(x)`
-of rational functions over `ℤ`: if `∏_{n ∈ S} (x^n - 1)^{e(n)} = 1` for a finite set `S` of
-positive integers, then `e(n) = 0` for every `n ∈ S`. -/
+/-- **The polynomials `x^n - 1`, `n ≥ 1`, are multiplicatively independent** in the field `ℚ(x)` of
+rational functions over `ℤ`: if `∏_{n ∈ S} (x^n - 1)^{e(n)} = 1` for a finite set `S` of positive
+integers, then `e(n) = 0` for every `n ∈ S`. -/
 lemma eq_zero_of_prod_zpow_eq_one (hS : ∀ n ∈ S, 0 < n)
     (h : ∏ n ∈ S, algebraMap ℤ[X] (RatFunc ℤ) (X ^ n - 1) ^ e n = 1) (hn : n ∈ S) : e n = 0 := by
   by_contra hen
@@ -157,8 +157,8 @@ lemma eq_zero_of_prod_zpow_eq_one (hS : ∀ n ∈ S, 0 < n)
       (by simp_rw [zpow_neg, prod_inv_distrib, h, inv_one]) hm fun k hk hek ↦
         hmax k hk (neg_ne_zero.mp hek)
 
-/-- **Two reduced lists with the same rational function are equal up to order**: if neither `γ`
-nor `γ'` contains both `g` and `-g` (in particular `0`), and
+/-- **Two reduced lists with the same rational function are equal up to order**: if neither `γ` nor
+`γ'` contains both `g` and `-g` (in particular `0`), and
 `∏_{g ∈ γ, g > 0} (x^g - 1) / ∏_{g ∈ γ, g < 0} (x^{-g} - 1)` is the same for `γ` and `γ'`, then `γ`
 is a permutation of `γ'`. -/
 lemma perm_of_gammaRatFunc_eq (hγ : ∀ g ∈ γ, -g ∉ γ) (hγ' : ∀ g ∈ γ', -g ∉ γ')
@@ -240,8 +240,8 @@ private lemma Parameters.natAbs_mem_gammaSupport (hg : g ∈ P.gammaVector) (hg0
 
 /-- **The gamma vector satisfies the LMFDB's identity** (LMFDB `hgm.defining_parameters`): in the
 field `ℚ(x)` of rational functions over `ℤ`,
-`∏_{g ∈ γ, g > 0} (x^g - 1) / ∏_{g ∈ γ, g < 0} (x^{-g} - 1) = Φ_A / Φ_B` for the gamma vector `γ`
-of defining parameters `(A, B)`, where `Φ_C = ∏_{c ∈ C} Φ_c` is
+`∏_{g ∈ γ, g > 0} (x^g - 1) / ∏_{g ∈ γ, g < 0} (x^{-g} - 1) = Φ_A / Φ_B` for the gamma vector `γ` of
+defining parameters `(A, B)`, where `Φ_C = ∏_{c ∈ C} Φ_c` is
 `Hypergeometric.CuspIndex.cyclotomicProd`, which is `∏_{a ∈ α} (x - e^{2πia})` over `ℂ`
 (`Hypergeometric.CuspIndex.map_cyclotomicProd_eq_prod_exp`). -/
 lemma Parameters.gammaRatFunc_gammaVector : gammaRatFunc P.gammaVector =

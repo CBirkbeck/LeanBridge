@@ -5,21 +5,21 @@ import TauCeti.LinearAlgebra.IntegralLattice.Orthogonal.Isometry
 # Orthogonal decompositions of integral lattices
 
 An orthogonal decomposition (LMFDB `lattice.orthogonal_decomposition`) of an integral lattice `L`
-with bilinear form `B` is a direct sum decomposition `L = L₁ ⊕ ⋯ ⊕ L_r` such that
-`B(x_i, x_j) = 0` for `x_i ∈ L_i`, `x_j ∈ L_j` and `i ≠ j`; equivalently, a Gram matrix of `L` is
-block diagonal in a suitable basis. The lattice `L` is (orthogonally) indecomposable if it has no
-non-trivial orthogonal decomposition, that is none with two nonzero summands. As usual, and as
-the uniqueness statement below requires, the zero lattice is not indecomposable. A nonzero lattice
-is indecomposable exactly when it has no orthogonal decomposition `L = L₁ ⊕ L₂` into two nonzero
-summands (`isOrthogonallyIndecomposable_iff`); for such a decomposition, Tau Ceti's
+with bilinear form `B` is a direct sum decomposition `L = L₁ ⊕ ⋯ ⊕ L_r` such that `B(x_i, x_j) = 0`
+for `x_i ∈ L_i`, `x_j ∈ L_j` and `i ≠ j`; equivalently, a Gram matrix of `L` is block diagonal in a
+suitable basis. The lattice `L` is (orthogonally) indecomposable if it has no non-trivial orthogonal
+decomposition, that is none with two nonzero summands. As usual, and as the uniqueness statement
+below requires, the zero lattice is not indecomposable. A nonzero lattice is indecomposable exactly
+when it has no orthogonal decomposition `L = L₁ ⊕ L₂` into two nonzero summands
+(`isOrthogonallyIndecomposable_iff`); for such a decomposition, Tau Ceti's
 `TauCeti.IntegralLattice.orthogonalSumIsometryOfIsCompl` identifies `L` with the orthogonal sum of
 the lattices `L₁` and `L₂`.
 
 The knowl attributes to Kneser the theorem that every lattice has an orthogonal decomposition into
-indecomposable summands which is unique up to ordering and isometry of the summands. Existence
-holds by induction on the rank, and uniqueness holds for definite lattices, but not for indefinite
-ones: with `U` the hyperbolic plane, which is indecomposable, `U ⊕ ⟨-1⟩ ≅ ⟨1⟩ ⊕ ⟨-1⟩ ⊕ ⟨-1⟩`.
-Existence and the block diagonal Gram matrices are proved in
+indecomposable summands which is unique up to ordering and isometry of the summands. Existence holds
+by induction on the rank, and uniqueness holds for definite lattices, but not for indefinite ones:
+with `U` the hyperbolic plane, which is indecomposable, `U ⊕ ⟨-1⟩ ≅ ⟨1⟩ ⊕ ⟨-1⟩ ⊕ ⟨-1⟩`. Existence
+and the block diagonal Gram matrices are proved in
 `LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionExistence`; uniqueness for
 definite lattices (Eichler's theorem) and the indefinite example, as its negative
 `U ⊕ ⟨1⟩ ≅ ⟨-1⟩ ⊕ ⟨1⟩ ⊕ ⟨1⟩` of signature `(2, 1)`, in
@@ -28,8 +28,7 @@ definite lattices (Eichler's theorem) and the indefinite example, as its negativ
 ## Main definitions
 
 * `TauCeti.IntegralLattice.IsOrthogonalDecomposition` (LMFDB `lattice.orthogonal_decomposition`).
-* `TauCeti.IntegralLattice.IsOrthogonallyIndecomposable` (LMFDB
-  `lattice.orthogonal_decomposition`).
+* `TauCeti.IntegralLattice.IsOrthogonallyIndecomposable` (LMFDB `lattice.orthogonal_decomposition`).
 
 ## Main results
 

@@ -7,15 +7,15 @@ import TauCeti.NumberTheory.ModularForms.Twist.Basic
 # Nebentypus rigidity for newforms
 
 Two newforms `f`, `g` of the same weight and of any levels, whose coefficients `a_p` agree at all
-but finitely many primes `p`, have the same nebentypus: `χ_f` and `χ_g` induce the same character
-at every common level. This is the part of strong multiplicity one across levels (Miyake, *Modular
+but finitely many primes `p`, have the same nebentypus: `χ_f` and `χ_g` induce the same character at
+every common level. This is the part of strong multiplicity one across levels (Miyake, *Modular
 Forms*, Theorem 4.6.19) that is not about the level. Agreement of `a_n` at all `n` prime to a fixed
 integer gives it at once, from `a_{p ^ 2} = a_p ^ 2 - χ(p) p ^ (k - 1)`, but agreement at primes
 alone says nothing on `a_{p ^ 2}`.
 
-The proof is by a weak form of the Rankin–Selberg method, with no Euler product and no statement
-on an `L`-function at `s = 1`. Let `P` be a multiple of the levels containing the exceptional
-primes, and let `F`, `G` be the parts of `f`, `g` with coefficients prime to `P`.
+The proof is by a weak form of the Rankin–Selberg method, with no Euler product and no statement on
+an `L`-function at `s = 1`. Let `P` be a multiple of the levels containing the exceptional primes,
+and let `F`, `G` be the parts of `f`, `g` with coefficients prime to `P`.
 
 1. A good prime `q` satisfies `a_q = χ(q) conj(a_q)`. So `a_q(f) = a_q(g)` with `χ_f(q) ≠ χ_g(q)`
    forces `a_q(f) = 0`, and the Hecke recursion then gives `a_{q ^ (2 j + 1)}(f) = 0` and
@@ -33,8 +33,8 @@ primes, and let `F`, `G` be the parts of `f`, `g` with coefficients prime to `P`
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.coprimeFilter`: a newform with its coefficients at the indices not prime
-  to a multiple `P` of its level removed.
+* `HeckeRing.GL2.Newform.coprimeFilter`: a newform with its coefficients at the indices not prime to
+  a multiple `P` of its level removed.
 
 ## Main results
 

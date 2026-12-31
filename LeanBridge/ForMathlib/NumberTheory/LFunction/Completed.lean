@@ -18,11 +18,11 @@ removed is connected, and the identity theorem extends the product formula from 
 
 * `AnalyticLFunction.SelbergData.gammaFactor_eq_zero_iff`: the gamma factor vanishes exactly at its
   poles.
-* `AnalyticLFunction.SelbergData.analyticAt_gammaFactor`: the gamma factor is analytic away from
-  its poles.
-* `AnalyticLFunction.completed_eq_of_notMem_gammaPoles` (LMFDB `lfunction.completed`): the
-  completed L-function is `Λ(s) = N ^ (s / 2) L_∞(s) L(s)` at every `s ≠ 0, 1` that is not a pole
-  of the gamma factor.
+* `AnalyticLFunction.SelbergData.analyticAt_gammaFactor`: the gamma factor is analytic away from its
+  poles.
+* `AnalyticLFunction.completed_eq_of_notMem_gammaPoles` (LMFDB `lfunction.completed`): the completed
+  L-function is `Λ(s) = N ^ (s / 2) L_∞(s) L(s)` at every `s ≠ 0, 1` that is not a pole of the gamma
+  factor.
 -/
 
 open Complex Filter Set
@@ -41,8 +41,8 @@ lemma countable_gammaPoles : D.gammaPoles.Countable := by
   rintro _ ⟨x, hx, n, rfl⟩ <;>
   exact ⟨(x, n), ⟨by simpa using hx, trivial⟩, rfl⟩
 
-/-- The gamma factor `∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)` vanishes exactly at its poles, where
-Mathlib's `Γ` takes the junk value `0`: it has no zeros. -/
+/-- The gamma factor `∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)` vanishes exactly at its poles, where Mathlib's
+`Γ` takes the junk value `0`: it has no zeros. -/
 lemma gammaFactor_eq_zero_iff : D.gammaFactor s = 0 ↔ s ∈ D.gammaPoles := by
   simp only [gammaFactor, mul_eq_zero, Multiset.prod_eq_zero_iff, Multiset.mem_map,
     Gammaℝ_eq_zero_iff, Gammaℂ_eq_zero_iff]

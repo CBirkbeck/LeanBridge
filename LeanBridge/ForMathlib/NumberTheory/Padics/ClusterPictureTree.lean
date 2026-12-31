@@ -17,8 +17,8 @@ relative depth are given here as extended reals, with these values.
 
 ## Main definitions
 
-* `Polynomial.padicClusterValDepth` (LMFDB `ag.cluster_picture`): the depth of a cluster, `∞` for
-  a single root.
+* `Polynomial.padicClusterValDepth` (LMFDB `ag.cluster_picture`): the depth of a cluster, `∞` for a
+  single root.
 * `Polynomial.padicClusterRelValDepth` (LMFDB `ag.cluster_picture`): the relative depth of a
   cluster, its depth for the top cluster.
 
@@ -99,10 +99,10 @@ lemma padicClusterParent_subset (ht : f.IsPadicCluster p t) (hst : s ⊂ t) :
 
 variable (p s) in
 open scoped Classical in
-/-- The **depth** (LMFDB `ag.cluster_picture`) of a cluster `s`, as an extended real: the
-valuation `-log_p r` of the radius `r` of a minimal disc containing it, which is its diameter
-(`IsUltrametricDist.isLeast_diam`), and `∞` for a single root, which lies in a disc of radius
-`0`. -/
+/-- The **depth** (LMFDB `ag.cluster_picture`) of a cluster `s`, as an extended real: the valuation
+`-log_p r` of the radius `r` of a minimal disc containing it, which is its diameter
+(`IsUltrametricDist.isLeast_diam`), and `∞` for a single root, which lies in a disc of radius `0`.
+-/
 noncomputable def padicClusterValDepth : EReal :=
   if s.Subsingleton then ⊤ else (padicClusterDepth p s : EReal)
 

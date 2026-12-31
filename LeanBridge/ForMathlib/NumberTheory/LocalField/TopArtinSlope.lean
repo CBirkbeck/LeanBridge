@@ -19,8 +19,8 @@ The LMFDB indexes the upper ramification filtration of a Galois extension `L / K
 ## Main theorems
 
 * `IsNonarchimedeanLocalField.upperRamificationGroup_eq_bot_iff`: for a nontrivial Galois group,
-  `G^{(s)} = G^{s - 1}` is trivial exactly for `s` above the top Artin slope, which is therefore
-  the largest `s` with `G^{(s)}` nontrivial.
+  `G^{(s)} = G^{s - 1}` is trivial exactly for `s` above the top Artin slope, which is therefore the
+  largest `s` with `G^{(s)}` nontrivial.
 * `IsNonarchimedeanLocalField.topArtinSlopeOfIsGalois_of_subsingleton`: the top Artin slope of an
   extension with trivial Galois group, such as `K / K`, is `0`.
 -/
@@ -35,8 +35,8 @@ variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
 
 /-- The **top Artin slope** (LMFDB `lf.top_slope`) of a finite Galois extension `L / K` of
 nonarchimedean local fields: `1 + φ_{L/K}(t)`, where `t` is the largest lower ramification jump
-(`-1` when the Galois group is trivial) and `φ_{L/K}` the Herbrand function. The LMFDB's
-`G^{(s)}` is Serre's `G^{s - 1}`, so this is the largest `s` with `G^{(s)}` nontrivial
+(`-1` when the Galois group is trivial) and `φ_{L/K}` the Herbrand function. The LMFDB's `G^{(s)}`
+is Serre's `G^{s - 1}`, so this is the largest `s` with `G^{(s)}` nontrivial
 (`upperRamificationGroup_eq_bot_iff`): `0` when `L / K` is unramified, `1` when it is tamely
 ramified but not unramified, and the largest wild Artin slope otherwise. -/
 noncomputable def topArtinSlopeOfIsGalois : ℝ :=

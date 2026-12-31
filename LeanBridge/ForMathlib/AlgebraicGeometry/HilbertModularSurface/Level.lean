@@ -4,15 +4,15 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.CongruenceS
 # The congruence subgroups `Γ₀(𝔑)_𝔟` and their level
 
 Let `F` be a number field, real quadratic for the LMFDB, with ring of integers `𝒪_F`, let `𝔟` be a
-nonzero fractional ideal of `F` and `𝔑` a nonzero ideal of `𝒪_F`. The congruence subgroup
-`Γ₀(𝔑)_𝔟` of a Hilbert modular group `G`, which the LMFDB takes to be `GL⁺(𝒪_F ⊕ 𝔟)`, is the
-stabiliser in `G` of the lattice `𝒪_F ⊕ 𝔑𝔟` of `F²`: for `g = (a, b; c, d)` in `GL(𝒪_F ⊕ 𝔟)`,
-so that `a, d ∈ 𝒪_F`, `b ∈ 𝔟⁻¹` and `c ∈ 𝔟`, this is the condition `c ∈ 𝔑𝔟`. It contains the
-principal congruence subgroup `Γ_𝔟(𝔑)`, so it is a congruence subgroup. The level (LMFDB
-`hmsurface.level`) of a Hilbert modular surface is the nonzero ideal `𝔑` that determines
-`Γ₀(𝔑)_𝔟`; the LMFDB identifies it by its label (LMFDB `nf.ideal.label.hmf`), a database
-convention not formalised here. That `𝔑` is the level of `Γ₀(𝔑)_𝔟` in the sense of
-`HilbertModularGroup.IsLevel`, that is, that `Γ_𝔟(𝔐) ≤ Γ₀(𝔑)_𝔟` forces `𝔑 ∣ 𝔐`, is not formalised.
+nonzero fractional ideal of `F` and `𝔑` a nonzero ideal of `𝒪_F`. The congruence subgroup `Γ₀(𝔑)_𝔟`
+of a Hilbert modular group `G`, which the LMFDB takes to be `GL⁺(𝒪_F ⊕ 𝔟)`, is the stabiliser in `G`
+of the lattice `𝒪_F ⊕ 𝔑𝔟` of `F²`: for `g = (a, b; c, d)` in `GL(𝒪_F ⊕ 𝔟)`, so that `a, d ∈ 𝒪_F`,
+`b ∈ 𝔟⁻¹` and `c ∈ 𝔟`, this is the condition `c ∈ 𝔑𝔟`. It contains the principal congruence subgroup
+`Γ_𝔟(𝔑)`, so it is a congruence subgroup. The level (LMFDB `hmsurface.level`) of a Hilbert modular
+surface is the nonzero ideal `𝔑` that determines `Γ₀(𝔑)_𝔟`; the LMFDB identifies it by its label
+(LMFDB `nf.ideal.label.hmf`), a database convention not formalised here. That `𝔑` is the level of
+`Γ₀(𝔑)_𝔟` in the sense of `HilbertModularGroup.IsLevel`, that is, that `Γ_𝔟(𝔐) ≤ Γ₀(𝔑)_𝔟` forces
+`𝔑 ∣ 𝔐`, is not formalised.
 
 ## Main definitions
 

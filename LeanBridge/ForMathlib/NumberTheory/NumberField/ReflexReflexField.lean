@@ -41,8 +41,7 @@ def induce {L : Type*} [Field L] (g : K →+* L) : CMType L :=
 
 variable (M) in
 /-- A CM type `Φ` of `K` is **induced** from the subfield `M` of `K` when there is a CM type `Ψ` of
-`M` such that `Φ` consists of the complex embeddings of `K` whose restriction to `M` lies in
-`Ψ`. -/
+`M` such that `Φ` consists of the complex embeddings of `K` whose restriction to `M` lies in `Ψ`. -/
 def IsInducedFrom : Prop :=
   ∃ Ψ : CMType M, ∀ φ : K →+* ℂ, φ ∈ Φ.1 ↔ φ.comp M.subtype ∈ Ψ.1
 

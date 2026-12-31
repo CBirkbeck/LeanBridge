@@ -60,10 +60,9 @@ lemma fieldRange_val_comp_algEquiv {L' : IntermediateField K (AlgebraicClosure K
   exact (g y).2
 
 /-- **The extensions isomorphic to `L` by a map fixing a set `S`, counted by the embeddings of
-`L`**: for a finite extension `L` of `K` inside `K̄` and a set `S ⊆ K̄`, the `K`-embeddings
-`L → K̄` fixing the elements of `L` in `S` are in bijection with the pairs of an extension `L'` of
-`K` inside `K̄` with a `K`-isomorphism `L ≃ L'` fixing them and of an automorphism of `L / K` fixing
-them. -/
+`L`**: for a finite extension `L` of `K` inside `K̄` and a set `S ⊆ K̄`, the `K`-embeddings `L → K̄`
+fixing the elements of `L` in `S` are in bijection with the pairs of an extension `L'` of `K` inside
+`K̄` with a `K`-isomorphism `L ≃ L'` fixing them and of an automorphism of `L / K` fixing them. -/
 lemma natCard_fixingClass_mul_natCard_fixingSubgroup : Nat.card {L' : FiniteExtension K //
     ∃ φ : L.1 ≃ₐ[K] L'.1, ∀ x : L.1, (x : AlgebraicClosure K) ∈ S →
       (φ x : AlgebraicClosure K) = x} *

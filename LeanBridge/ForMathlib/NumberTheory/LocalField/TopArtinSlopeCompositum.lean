@@ -18,8 +18,8 @@ trivial on every `Mᵢ` is trivial on their compositum `N`, so `G^v` is trivial 
 * `IsNonarchimedeanLocalField.topArtinSlopeOfIsGalois_le_of_isScalarTower`: in a tower `M / L / K`
   of finite Galois extensions, the top Artin slope of `L / K` is at most that of `M / K`.
 * `IsNonarchimedeanLocalField.topArtinSlopeOfIsGalois_iSup` (LMFDB `modlgal.top_slope`): the top
-  Artin slope of a compositum of finitely many finite Galois extensions is the largest of their
-  top Artin slopes.
+  Artin slope of a compositum of finitely many finite Galois extensions is the largest of their top
+  Artin slopes.
 -/
 
 open ValuativeRel TauCeti IntermediateField LocalFieldsRamification

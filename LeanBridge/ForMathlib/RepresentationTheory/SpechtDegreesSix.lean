@@ -4,10 +4,10 @@ import TauCeti.RepresentationTheory.Symmetric.Specht.HookLength
 /-!
 # The degrees of the irreducible complex representations of `S₆`
 
-The knowl `mf.siegel.family.gamma_2` lists the irreducible representations `s[λ]` of `S₆` with
-their dimensions. Here `s[λ]` is the complex Specht module `TauCeti.spechtModuleℂ λ`, whose
-dimension is given by the hook length formula; the eleven partitions of 6 are enumerated, and the
-dimensions are those of the knowl's table: `1, 5, 9, 10, 5, 16, 10, 5, 9, 5, 1` for
+The knowl `mf.siegel.family.gamma_2` lists the irreducible representations `s[λ]` of `S₆` with their
+dimensions. Here `s[λ]` is the complex Specht module `TauCeti.spechtModuleℂ λ`, whose dimension is
+given by the hook length formula; the eleven partitions of 6 are enumerated, and the dimensions are
+those of the knowl's table: `1, 5, 9, 10, 5, 16, 10, 5, 9, 5, 1` for
 `[6], [5,1], [4,2], [4,1²], [3²], [3,2,1], [3,1³], [2³], [2²,1²], [2,1⁴], [1⁶]`.
 
 ## Main results

@@ -26,9 +26,9 @@ normalisation of `Φ_f` against Mathlib's slash operator.
 
 For a newform `f`, normalised by `a₁ = 1`, `T_p f = a_p f`, so `φ_f` is a Hecke eigenform of level
 `N` with eigenvalue `a_v = p ^ (1 - k / 2) a_p` at `p ∤ N`, and its Euler factor in the arithmetic
-normalisation of weight `k - 1` is the LMFDB's `1 - a_p T + χ(p) p ^ (k - 1) T²`. The newform `Δ`
-of level one and weight twelve (`HeckeRing.GL2.deltaNewform`) gives a concrete nonzero cuspidal
-Hecke eigenform on `GL₂(𝔸_ℚ)`, its cuspidality coming from `AdelicGL2.isCuspidal_adelicLift`.
+normalisation of weight `k - 1` is the LMFDB's `1 - a_p T + χ(p) p ^ (k - 1) T²`. The newform `Δ` of
+level one and weight twelve (`HeckeRing.GL2.deltaNewform`) gives a concrete nonzero cuspidal Hecke
+eigenform on `GL₂(𝔸_ℚ)`, its cuspidality coming from `AdelicGL2.isCuspidal_adelicLift`.
 
 ## Main definitions
 
@@ -582,8 +582,8 @@ lemma heckeOp_adelicLift_eq_smul (hv : ¬Ideal.span {(N : 𝓞 ℚ)} ≤ v.asIde
       (coprime_absNorm_of_not_le hv), he, FunLike.coe_smul, adelicLift_smul, smul_smul]
 
 /-- **The adelic lift of a newform is a Hecke eigenform** of level `N`, with central character the
-Hecke character of its nebentypus: a nonzero automorphic form which is spherical and an
-eigenvector of `T_v` at the places `v ∤ N`. It is cuspidal (`AdelicGL2.isCuspidal_adelicLift`). -/
+Hecke character of its nebentypus: a nonzero automorphic form which is spherical and an eigenvector
+of `T_v` at the places `v ∤ N`. It is cuspidal (`AdelicGL2.isCuspidal_adelicLift`). -/
 lemma isHeckeEigenform_adelicLift :
     IsHeckeEigenform (HeckeCharacter.ofDirichletCharacter N (NeZero.ne N) f.dirichletLift)
       (Ideal.span {(N : 𝓞 ℚ)}) (adelicLift N k f.toCuspForm) where

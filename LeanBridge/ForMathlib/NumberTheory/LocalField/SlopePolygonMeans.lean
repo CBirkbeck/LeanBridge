@@ -6,9 +6,9 @@ import TauCeti.NumberTheory.LocalField.Discriminant.Tower
 /-!
 # The means of an extension of `p`-adic fields from its slope polygon
 
-Let `L / K` be a finite separable extension of nonarchimedean local fields of residue
-characteristic `p`, inside `K̄`, with residue degree `f`, ramification index `e = ε p ^ w` and
-discriminant exponent `c`. LMFDB `lf.means` defines the mean `m` of `L / K` by `c = f (e - 1 + e m)`
+Let `L / K` be a finite separable extension of nonarchimedean local fields of residue characteristic
+`p`, inside `K̄`, with residue degree `f`, ramification index `e = ε p ^ w` and discriminant
+exponent `c`. LMFDB `lf.means` defines the mean `m` of `L / K` by `c = f (e - 1 + e m)`
 (`IsNonarchimedeanLocalField.extensionMean`), so that the height `H(L / K)` of LMFDB `lf.heights`,
 defined by `c = f (e - 1 + H(L / K))` (`IsNonarchimedeanLocalField.extensionHeight`), is `e m`. Let
 `K_f` be the maximal unramified subextension of `L / K`. The slope polygon `S` of `L / K`
@@ -801,10 +801,10 @@ lemma visibleSwanSlopes_eq_map_swanSlope : visibleSwanSlopes L =
     HerbrandInvariant.visibleHerbrandInvariant_eq_herbrandInvariantOfTower L]
   exact (map_swanSlope_herbrandInvariantOfTower K _ L).symm
 
-/-- **The Swan slopes in terms of the means** (LMFDB `lf.means`): the Swan slopes `s_1 ≤ ⋯ ≤ s_w`
-of a finite separable extension `L / K` inside `K̄` (LMFDB `lf.slopes`, read off the lower convex
-hull of the points of its subextensions) satisfy `(p - 1) s_k = p m_k - m_{k - 1}` for the means
-`m_k` read off its slope polygon, with `m_0 = 0`: the sorted list of its Swan slopes is
+/-- **The Swan slopes in terms of the means** (LMFDB `lf.means`): the Swan slopes `s_1 ≤ ⋯ ≤ s_w` of
+a finite separable extension `L / K` inside `K̄` (LMFDB `lf.slopes`, read off the lower convex hull
+of the points of its subextensions) satisfy `(p - 1) s_k = p m_k - m_{k - 1}` for the means `m_k`
+read off its slope polygon, with `m_0 = 0`: the sorted list of its Swan slopes is
 `[(p m_k - m_{k - 1}) / (p - 1)]_{1 ≤ k ≤ w}`. -/
 lemma sort_hullWildSwanSlopes_eq : (hullWildSwanSlopes L).sort (· ≤ ·) =
     (List.range (visibleHerbrandInvariant L).w).map fun k ↦

@@ -11,8 +11,8 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 
 Let `L/ℚ` be a finite Galois extension and `ρ` a representation of `Gal(L/ℚ)` on a
 finite-dimensional complex vector space `V`. Its conductor (LMFDB `artin.conductor`,
-`Representation.artinConductor`) is `∏_p p ^ f(ρ, p)`, where for a prime `w` of `𝓞 L` above `p`
-with ramification groups `G_i`,
+`Representation.artinConductor`) is `∏_p p ^ f(ρ, p)`, where for a prime `w` of `𝓞 L` above `p` with
+ramification groups `G_i`,
 
 `f(ρ, p) = ∑_{i ≥ 0} (g_i / g_0) (dim V - dim V^{G_i})`.
 
@@ -34,8 +34,8 @@ whose residue field has characteristic `p`.
 
 ## Main results
 
-* `IsDedekindDomain.HeightOneSpectrum.isPGroup_ramificationGroup_one` (LMFDB `artin.conductor`):
-  the wild inertia group `G_1` of a prime above `p` is a `p`-group.
+* `IsDedekindDomain.HeightOneSpectrum.isPGroup_ramificationGroup_one` (LMFDB `artin.conductor`): the
+  wild inertia group `G_1` of a prime above `p` is a `p`-group.
 * `Representation.artinConductorExponentAt_eq_localArtinConductorExponent` and
   `Representation.artinConductorExponent_eq_localArtinConductorExponent` (LMFDB `artin.conductor`):
   `f(ρ, w)`, and so `f(ρ, p)` for every prime `w` above `p`, is the exponent of the Artin conductor
@@ -50,8 +50,8 @@ whose residue field has characteristic `p`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter IV,
-  §1–§2, and Chapter VI, §2.
+* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter IV, §1–§2,
+  and Chapter VI, §2.
 -/
 
 open IsDedekindDomain Module NumberField Rat TauCeti LocalFieldsRamification HeightOneSpectrum
@@ -99,8 +99,8 @@ namespace Representation
 variable [IsGalois ℚ L] {V : Type*} [AddCommGroup V] [Module ℂ V]
   (ρ : Representation ℂ Gal(L/ℚ) V)
 
-/-- The **restriction of `ρ` to the decomposition group** of a prime `w` of `𝓞 L` above `v`, read
-as a representation of the Galois group of the completion `L_w/ℚ_v` through
+/-- The **restriction of `ρ` to the decomposition group** of a prime `w` of `𝓞 L` above `v`, read as
+a representation of the Galois group of the completion `L_w/ℚ_v` through
 `IsDedekindDomain.HeightOneSpectrum.decompositionEquiv`. -/
 noncomputable def localRestriction :
     Representation ℂ (w.adicCompletion L ≃ₐ[v.adicCompletion ℚ] w.adicCompletion L) V :=
@@ -125,9 +125,9 @@ lemma finrankInvariants_localRestriction (i : ℕ) : (ρ.localRestriction v w).f
   rw [finrankInvariants, finrankInvariants, h]
 
 /-- **The exponent of the Artin conductor at `w` is a local exponent** (LMFDB `artin.conductor`):
-the ramification groups `G_i` of `w` are the lower ramification groups of `L_w/ℚ_v`, so `f(ρ, w)`
-is the exponent of the Artin conductor of the restriction of `ρ` to the decomposition group of `w`,
-a representation of `Gal(L_w/ℚ_v)`. -/
+the ramification groups `G_i` of `w` are the lower ramification groups of `L_w/ℚ_v`, so `f(ρ, w)` is
+the exponent of the Artin conductor of the restriction of `ρ` to the decomposition group of `w`, a
+representation of `Gal(L_w/ℚ_v)`. -/
 lemma artinConductorExponentAt_eq_localArtinConductorExponent :
     ρ.artinConductorExponentAt w.asIdeal =
       (ρ.localRestriction v w).localArtinConductorExponent := by
@@ -137,8 +137,8 @@ lemma artinConductorExponentAt_eq_localArtinConductorExponent :
 
 /-- **The exponent `f(ρ, p)` is the local exponent at any prime above `p`** (LMFDB
 `artin.conductor`, the knowl's definition): for every prime `w` of `𝓞 L` above `p`, `f(ρ, p)` is
-`∑_{i ≥ 0} (g_i / g_0) (dim V - dim V^{G_i})` for the lower ramification groups `G_i` of
-`L_w/ℚ_v`, acting on `V` through the decomposition group of `w`. -/
+`∑_{i ≥ 0} (g_i / g_0) (dim V - dim V^{G_i})` for the lower ramification groups `G_i` of `L_w/ℚ_v`,
+acting on `V` through the decomposition group of `w`. -/
 lemma artinConductorExponent_eq_localArtinConductorExponent (p : Nat.Primes)
     [w.asIdeal.LiesOver (Ideal.span {((p : ℕ) : ℤ)})] :
     ρ.artinConductorExponent p = (ρ.localRestriction v w).localArtinConductorExponent :=

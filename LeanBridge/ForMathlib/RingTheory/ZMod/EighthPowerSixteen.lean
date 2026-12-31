@@ -39,8 +39,8 @@ lemma IsCyclic.isSquare_mul_of_not_isSquare {G : Type*} [Group G] [IsCyclic G] {
   exact ((Int.not_even_iff_odd.mp fun h ↦ ha (h.isSquare_zpow g)).add_odd
     (Int.not_even_iff_odd.mp fun h ↦ hb (h.isSquare_zpow g))).isSquare_zpow g
 
-/-- **Sixteen is an eighth power modulo every power of an odd prime**: one of `2`, `-1` and `-2`
-is a square modulo `p ^ n`, as the units of `ZMod (p ^ n)` form a cyclic group. -/
+/-- **Sixteen is an eighth power modulo every power of an odd prime**: one of `2`, `-1` and `-2` is
+a square modulo `p ^ n`, as the units of `ZMod (p ^ n)` form a cyclic group. -/
 lemma ZMod.exists_pow_eight_eq_sixteen {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (n : ℕ) :
     ∃ y : ZMod (p ^ n), y ^ 8 = 16 := by
   have : IsCyclic (ZMod (p ^ n))ˣ := ZMod.isCyclic_units_of_prime_pow p hp hp2 n

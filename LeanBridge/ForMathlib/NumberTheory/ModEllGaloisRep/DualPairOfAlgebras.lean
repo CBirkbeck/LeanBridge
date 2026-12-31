@@ -6,8 +6,8 @@ import Mathlib.RingTheory.TensorProduct.Basic
 # Dual pairs of algebras
 
 Let `R` be a commutative ring. A dual pair of algebras over `R` is a triple `(A, B, φ)` of finite
-locally free commutative `R`-algebras `A` and `B` and a perfect `R`-bilinear pairing
-`φ : A × B → R` such that
+locally free commutative `R`-algebras `A` and `B` and a perfect `R`-bilinear pairing `φ : A × B → R`
+such that
 
 1. `φ(1, 1) = 1`;
 2. `φ(a a', 1) = φ(a, 1) φ(a', 1)`;
@@ -84,8 +84,8 @@ noncomputable def rightComul : B →ₗ[R] B ⊗[R] B :=
     (dualDistribEquiv R A A).symm.toLinearMap ∘ₗ (mul' R A).dualMap ∘ₗ φ.flip
 
 variable [Module.Finite R B] [Module.Projective R B] in
-/-- **`μ₁` is dual to the multiplication of `B`**: `Φ⁽²⁾(μ₁(a), y) = φ(a, m_B(y))` for
-`y ∈ B ⊗ B`, in particular `Φ⁽²⁾(μ₁(a), b ⊗ b') = φ(a, b b')`. -/
+/-- **`μ₁` is dual to the multiplication of `B`**: `Φ⁽²⁾(μ₁(a), y) = φ(a, m_B(y))` for `y ∈ B ⊗ B`,
+in particular `Φ⁽²⁾(μ₁(a), b ⊗ b') = φ(a, b b')`. -/
 lemma tensorPairing_leftComul (a : A) (y : B ⊗[R] B) :
     φ.tensorPairing (φ.leftComul a) y = φ a (mul' R B y) := by
   have h (x : Dual R B ⊗[R] Dual R B) :
@@ -98,8 +98,8 @@ lemma tensorPairing_leftComul (a : A) (y : B ⊗[R] B) :
     LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply, dualMap_apply]
 
 variable [Module.Finite R A] [Module.Projective R A] in
-/-- **`μ₂` is dual to the multiplication of `A`**: `Φ⁽²⁾(x, μ₂(b)) = φ(m_A(x), b)` for
-`x ∈ A ⊗ A`, in particular `Φ⁽²⁾(a ⊗ a', μ₂(b)) = φ(a a', b)`. -/
+/-- **`μ₂` is dual to the multiplication of `A`**: `Φ⁽²⁾(x, μ₂(b)) = φ(m_A(x), b)` for `x ∈ A ⊗ A`,
+in particular `Φ⁽²⁾(a ⊗ a', μ₂(b)) = φ(a a', b)`. -/
 lemma tensorPairing_rightComul (x : A ⊗[R] A) (b : B) :
     φ.tensorPairing x (φ.rightComul b) = φ (mul' R A x) b := by
   have h (w : Dual R A ⊗[R] Dual R A) :
@@ -121,8 +121,8 @@ commutative `R`-algebras makes `(A, B, φ)` a **dual pair of algebras** (LMFDB
 `φ(1, b b') = φ(1, b) φ(1, b')` and
 `Φ⁽²⁾(μ₁(a) μ₁(a'), b ⊗ b') = φ(a a', b b') = Φ⁽²⁾(a ⊗ a', μ₂(b) μ₂(b'))` for all `a, a' ∈ A` and
 `b, b' ∈ B`, where `Φ⁽²⁾` is `LinearMap.tensorPairing` and `μ₁`, `μ₂` are `LinearMap.leftComul` and
-`LinearMap.rightComul`. The finiteness, projectivity and perfectness are the instance arguments.
-The knowl writes `μ₂(b) μ₁(b')` in the last identity, a typo for `μ₂(b) μ₂(b')`. -/
+`LinearMap.rightComul`. The finiteness, projectivity and perfectness are the instance arguments. The
+knowl writes `μ₂(b) μ₁(b')` in the last identity, a typo for `μ₂(b) μ₂(b')`. -/
 structure IsDualPairOfAlgebras : Prop where
   /-- `φ(1, 1) = 1`. -/
   apply_one_one : φ 1 1 = 1

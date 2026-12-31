@@ -9,15 +9,15 @@ import TauCeti.RepresentationTheory.CharacterTable.Solvable
 /-!
 # Examples and non-examples of supersolvable groups
 
-The LMFDB's knowl on supersolvable groups (LMFDB `group.supersolvable`) names `A₄`, `S₄`,
-`SL₂(𝔽₃)` and `C₂ × A₄` as solvable groups that are not supersolvable, and states that
-supersolvable groups are not closed under extensions, that not every supersolvable group is
-nilpotent, and that not every supersolvable group is metacyclic. This file proves these
-statements, together with the example of a Z-group that is not cyclic (LMFDB `group.z_group`).
+The LMFDB's knowl on supersolvable groups (LMFDB `group.supersolvable`) names `A₄`, `S₄`, `SL₂(𝔽₃)`
+and `C₂ × A₄` as solvable groups that are not supersolvable, and states that supersolvable groups
+are not closed under extensions, that not every supersolvable group is nilpotent, and that not every
+supersolvable group is metacyclic. This file proves these statements, together with the example of a
+Z-group that is not cyclic (LMFDB `group.z_group`).
 
-A group `G` is not supersolvable as soon as, for some proper normal subgroup `Z`, no `x ∉ Z` has
-all its conjugates in `⟨x⟩ Z`. For `A₄`, with `Z = 1`, and for `SL₂(𝔽₃)`, with `Z` the centre
-`{±1}`, this is a finite check, done by `decide`.
+A group `G` is not supersolvable as soon as, for some proper normal subgroup `Z`, no `x ∉ Z` has all
+its conjugates in `⟨x⟩ Z`. For `A₄`, with `Z = 1`, and for `SL₂(𝔽₃)`, with `Z` the centre `{±1}`,
+this is a finite check, done by `decide`.
 
 ## Main results
 
@@ -28,8 +28,8 @@ all its conjugates in `⟨x⟩ Z`. For `A₄`, with `Z = 1`, and for `SL₂(𝔽
   `SL₂(𝔽₃)` and `C₂ × A₄` are not supersolvable.
 * `Matrix.SpecialLinearGroup.isSolvable_fin_two_zmod_three`: `SL₂(𝔽₃)` is solvable.
 * `alternatingGroup.isAGroup_fin_four`: `A₄` is an A-group.
-* `Group.not_forall_isSupersolvable_of_isSolvable` (LMFDB `group.supersolvable`): not all
-  solvable groups are supersolvable.
+* `Group.not_forall_isSupersolvable_of_isSolvable` (LMFDB `group.supersolvable`): not all solvable
+  groups are supersolvable.
 * `Group.not_forall_isSupersolvable_of_isSupersolvable_quotient` (LMFDB `group.supersolvable`):
   supersolvable groups are not closed under extensions.
 * `DihedralGroup.isSupersolvable`: the dihedral groups are supersolvable.
@@ -54,9 +54,9 @@ namespace Group
 
 variable {G : Type*} [Group G]
 
-/-- **A criterion for a group not to be supersolvable**: let `Z` be a proper normal subgroup of
-`G` such that every `x ∉ Z` has a conjugate outside `⟨x⟩ Z`; here `xⁿ = 1` for all `x`, so that
-`⟨x⟩ Z` consists of the `xᵏ z` with `k < n` and `z ∈ Z`. Then `G` is not supersolvable. -/
+/-- **A criterion for a group not to be supersolvable**: let `Z` be a proper normal subgroup of `G`
+such that every `x ∉ Z` has a conjugate outside `⟨x⟩ Z`; here `xⁿ = 1` for all `x`, so that `⟨x⟩ Z`
+consists of the `xᵏ z` with `k < n` and `z ∈ Z`. Then `G` is not supersolvable. -/
 lemma not_isSupersolvable_of_forall_exists_conj_ne {n : ℕ} [NeZero n] (hn : ∀ x : G, x ^ n = 1)
     {Z : Subgroup G} [Z.Normal] (hZ : Z ≠ ⊤)
     (h : ∀ x ∉ Z, ∃ g : G, ∀ k : Fin n, ∀ z ∈ Z, x ^ (k : ℕ) * z ≠ g * x * g⁻¹) :
@@ -224,16 +224,16 @@ lemma not_isCyclic_three : ¬IsCyclic (DihedralGroup 3) :=
 
 end DihedralGroup
 
-/-- **Not every finite Z-group is cyclic** (LMFDB `group.z_group`): the dihedral group `D₃ ≅ S₃`
-is a Z-group but is not cyclic. -/
+/-- **Not every finite Z-group is cyclic** (LMFDB `group.z_group`): the dihedral group `D₃ ≅ S₃` is
+a Z-group but is not cyclic. -/
 lemma not_forall_isCyclic_of_isZGroup :
     ¬∀ (G : Type) [Group G] [Finite G], IsZGroup G → IsCyclic G :=
   fun h ↦ DihedralGroup.not_isCyclic_three <| h _ DihedralGroup.isZGroup_three
 
 namespace Group
 
-/-- **Not every supersolvable group is nilpotent** (LMFDB `group.supersolvable`): the dihedral
-group `D₃ ≅ S₃` is supersolvable but not nilpotent. -/
+/-- **Not every supersolvable group is nilpotent** (LMFDB `group.supersolvable`): the dihedral group
+`D₃ ≅ S₃` is supersolvable but not nilpotent. -/
 lemma not_forall_isNilpotent_of_isSupersolvable :
     ¬∀ (G : Type) [Group G] [Finite G], IsSupersolvable G → IsNilpotent G :=
   fun h ↦ DihedralGroup.not_isNilpotent ⟨1, rfl⟩ (by decide) <| h _ <|

@@ -16,17 +16,17 @@ Galois group is the affine group `Hol(C₈) = C₈ ⋊ C₈ˣ` of `ZMod 8` (Tau 
 `ζ ^ a`, and `σ ↦ (b, a)` is an isomorphism. Under it the roots `ζ ^ x * α` of `X⁸ - 3` correspond
 to the points `x` of `ZMod 8`, on which `(b, a)` acts by `x ↦ b + a x`, so that the stabiliser of
 `α` is the linear subgroup `H₀ = {(0, a)}`. The square root `ζ + ζ⁷` of `2` is moved by `σ` to its
-product with `ζ ^ c(a)`, where `c(3) = c(5) = 4` and `c(1) = c(7) = 0`, so the stabiliser of the
-8th root `(ζ + ζ⁷) α` of `48` is the twisted subgroup `K₀ = {(c(a), a)}` itself, with no
-conjugation; the other 8th roots `ζ ^ k (ζ + ζ⁷) α` of `48` are fixed by the conjugates of `K₀` by
-the translations by `k`.
+product with `ζ ^ c(a)`, where `c(3) = c(5) = 4` and `c(1) = c(7) = 0`, so the stabiliser of the 8th
+root `(ζ + ζ⁷) α` of `48` is the twisted subgroup `K₀ = {(c(a), a)}` itself, with no conjugation;
+the other 8th roots `ζ ^ k (ζ + ζ⁷) α` of `48` are fixed by the conjugates of `K₀` by the
+translations by `k`.
 
 The degree is `[L : ℚ] = [L : ℚ(ζ)] [ℚ(ζ) : ℚ] = 8 · 4 = 32`. The cyclotomic polynomial `Φ₈` is
 irreducible over `ℚ`, and `X⁸ - 3` is irreducible over `ℚ(ζ)` because `3` has order one at a prime
 of `ℚ(ζ)` above `3`, which is unramified since `3 ∤ 8` (Tau Ceti's valuative criterion
-`Valuation.X_pow_sub_C_irreducible_of_gcd_ord_eq_one`). The same criterion at the `3`-adic
-valuation of `ℚ` (Eisenstein at `3`) shows that `X⁸ - 3` and `X⁸ - 48` are irreducible over `ℚ`.
-This replaces the check that `√2 ∉ ℚ(⁸√3)`: it is equivalent to `[L : ℚ] = 32`, and it follows.
+`Valuation.X_pow_sub_C_irreducible_of_gcd_ord_eq_one`). The same criterion at the `3`-adic valuation
+of `ℚ` (Eisenstein at `3`) shows that `X⁸ - 3` and `X⁸ - 48` are irreducible over `ℚ`. This replaces
+the check that `√2 ∉ ℚ(⁸√3)`: it is equivalent to `[L : ℚ] = 32`, and it follows.
 
 ## Main definitions
 
@@ -40,8 +40,8 @@ This replaces the check that `√2 ∉ ℚ(⁸√3)`: it is equivalent to `[L : 
 ## Main results
 
 * `Polynomial.irreducible_X_pow_eight_sub_C_three`,
-  `Polynomial.irreducible_X_pow_eight_sub_C_fortyEight`: `X⁸ - 3` and `X⁸ - 48` are irreducible
-  over `ℚ`.
+  `Polynomial.irreducible_X_pow_eight_sub_C_fortyEight`: `X⁸ - 3` and `X⁸ - 48` are irreducible over
+  `ℚ`.
 * `IsCyclotomicExtension.Rat.ord_valuation_natCast_eq_one`: a prime `p ∤ m` has order one at the
   primes of `ℚ(ζ_m)` above it.
 * `NumberField.EighthRootThree.finrank_eq`: `[L : ℚ] = 32`.
@@ -134,8 +134,8 @@ lemma exists_pow_mul_eq (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) : ∃ i 
   rcases hζ.eq_pow_of_pow_eq_one h₈ with ⟨i, hi, h⟩
   exact ⟨i, hi, by rw [h, div_mul_cancel₀ _ (ne_zero_of_pow_eq_three hα)]⟩
 
-/-- The **translation part** of an automorphism `σ` of `L`: the `b ∈ ZMod 8` with
-`σ α = ζ ^ b * α`, which exists as `σ α` is again an 8th root of `3`. -/
+/-- The **translation part** of an automorphism `σ` of `L`: the `b ∈ ZMod 8` with `σ α = ζ ^ b * α`,
+which exists as `σ α` is again an 8th root of `3`. -/
 noncomputable def galTranslation (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) : ZMod 8 :=
   (exists_pow_mul_eq σ hα hζ).choose
 
@@ -159,8 +159,8 @@ lemma galTranslation_mul (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) (τ : G
   simp only [ZMod.natCast_zmod_val, Nat.cast_add]
   exact add_comm _ _
 
-/-- The **affine representation** of the automorphisms of `L`: `σ ↦ (b, a)`, with
-`σ α = ζ ^ b * α` and `σ ζ = ζ ^ a`. -/
+/-- The **affine representation** of the automorphisms of `L`: `σ ↦ (b, a)`, with `σ α = ζ ^ b * α`
+and `σ ζ = ζ ^ a`. -/
 noncomputable def galToAffine (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) :
     Gal(L/ℚ) →* AffineGroup (ZMod 8) where
   toFun τ := ⟨ofAdd (galTranslation τ hα hζ), hζ.autToPow ℚ τ⟩
@@ -223,8 +223,8 @@ lemma isGalois (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) (hL : ℚ⟮α, �
   exact IsGalois.of_separable_splitting_field
     (separable_X_pow_sub_C 3 (by norm_num : ((8 : ℕ) : ℚ) ≠ 0) (by norm_num))
 
-/-- **The Galois group of `ℚ(⁸√3, ζ₈)` is the affine group of `ZMod 8`**, `Hol(C₈)`: the
-isomorphism `σ ↦ (b, a)`, with `σ α = ζ ^ b * α` and `σ ζ = ζ ^ a`. -/
+/-- **The Galois group of `ℚ(⁸√3, ζ₈)` is the affine group of `ZMod 8`**, `Hol(C₈)`: the isomorphism
+`σ ↦ (b, a)`, with `σ α = ζ ^ b * α` and `σ ζ = ζ ^ a`. -/
 noncomputable def galEquiv (hα : α ^ 8 = 3) (hζ : IsPrimitiveRoot ζ 8) (hL : ℚ⟮α, ζ⟯ = ⊤) :
     Gal(L/ℚ) ≃* AffineGroup (ZMod 8) :=
   MulEquiv.ofBijective (galToAffine hα hζ) <|

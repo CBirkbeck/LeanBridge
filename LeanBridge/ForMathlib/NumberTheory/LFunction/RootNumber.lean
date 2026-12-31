@@ -20,8 +20,8 @@ of shifts `μⱼ`, `νₖ` and `νₖ + 1`, and by `Γ_ℝ(s + 2) = s / (2π) Γ
 among the shifts is the order of the pole at `-a` minus that at `-a + 2`. So the shifts are closed
 under conjugation, the gamma factor is real at the central point `s = 1 / 2`, and comparing the
 leading terms of the functional equation there gives `ε = (-1)ʳ`, where `r` is the analytic rank
-(`AnalyticLFunction.sign_eq_neg_one_pow_analyticRank`, which assumes the reality of the gamma
-factor at `s = 1 / 2`).
+(`AnalyticLFunction.sign_eq_neg_one_pow_analyticRank`, which assumes the reality of the gamma factor
+at `s = 1 / 2`).
 
 ## Main definitions
 
@@ -31,8 +31,8 @@ factor at `s = 1 / 2`).
 
 ## Main results
 
-* `Complex.eq_of_forall_analyticOrderAt_prod_inv_Gammaℝ_eq`: a multiset `A` of shifts is
-  determined by the orders of the zeros of the entire function `∏_{a ∈ A} Γ_ℝ(s + a)⁻¹`.
+* `Complex.eq_of_forall_analyticOrderAt_prod_inv_Gammaℝ_eq`: a multiset `A` of shifts is determined
+  by the orders of the zeros of the entire function `∏_{a ∈ A} Γ_ℝ(s + a)⁻¹`.
 * `AnalyticLFunction.gammaFactor_dual_eq`: the dual Selberg data of a self-dual L-function has the
   same gamma factor.
 * `AnalyticLFunction.conj_gammaFactor_conj`: the gamma factor of a self-dual L-function satisfies
@@ -345,8 +345,8 @@ lemma gammaℝShifts_dual_eq (hL : ∀ n ≠ 0, conj (L.coeff n) = L.coeff n) :
     fun s ↦ L.inv_gammaFactor_dual_mul_eq s hL
 
 /-- **The dual Selberg data of a self-dual L-function has the same gamma factor**: if the Dirichlet
-coefficients of `L` are real, then `conj L_∞(conj s)`, the gamma factor of the conjugated
-functional equation, is `L_∞(s)`. -/
+coefficients of `L` are real, then `conj L_∞(conj s)`, the gamma factor of the conjugated functional
+equation, is `L_∞(s)`. -/
 lemma gammaFactor_dual_eq (hL : ∀ n ≠ 0, conj (L.coeff n) = L.coeff n) :
     L.selbergData.dual.gammaFactor = L.selbergData.gammaFactor :=
   funext fun s ↦ by
@@ -375,8 +375,8 @@ lemma sign_eq_one_or_eq_neg_one (hL : ∀ n ≠ 0, conj (L.coeff n) = L.coeff n)
   L.sign_eq_neg_one_pow_analyticRank_of_selfDual hL ▸ neg_one_pow_eq_or ℂ L.analyticRank
 
 /-- **A self-dual L-function of sign `-1` vanishes at the central point** (LMFDB
-`lfunction.root_number`): if the Dirichlet coefficients are real and `ε = -1`, then
-`L(1 / 2) = 0`. -/
+`lfunction.root_number`): if the Dirichlet coefficients are real and `ε = -1`, then `L(1 / 2) = 0`.
+-/
 lemma toFun_one_half_eq_zero_of_sign_eq_neg_one (hL : ∀ n ≠ 0, conj (L.coeff n) = L.coeff n)
     (hε : L.sign = -1) : L.toFun (1 / 2) = 0 := by
   by_contra h

@@ -45,8 +45,8 @@ lemma IsCurveOver.isAlgebraicCurveOver [X.IsCurveOver K]
   topologicalKrullDim_eq_one := IsCurveOver.topologicalKrullDim_eq_one K
 
 variable [X.IsAlgebraicCurveOver K] in
-/-- The function field of an algebraic curve over `K` is an algebraic function field of one
-variable over `K`. -/
+/-- The function field of an algebraic curve over `K` is an algebraic function field of one variable
+over `K`. -/
 lemma IsAlgebraicCurveOver.isFunctionField [IsIntegral X] : IsFunctionField K X.functionField :=
   (AlgebraicGeometry.isFunctionField_functionField_iff K).mpr (topologicalKrullDim_eq_one K)
 

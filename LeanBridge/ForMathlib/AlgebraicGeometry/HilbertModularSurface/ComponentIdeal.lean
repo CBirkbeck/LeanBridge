@@ -18,18 +18,18 @@ formalised through what makes it meaningful:
   `GL⁺(𝒪_F ⊕ t𝔟)`, `SL(𝒪_F ⊕ t𝔟)` and `Γ₀(𝔑)_{t𝔟}` are the conjugates of `GL⁺(𝒪_F ⊕ 𝔟)`,
   `SL(𝒪_F ⊕ 𝔟)` and `Γ₀(𝔑)_𝔟` by `diag(1, t)`, which has totally positive determinant when `t` is
   totally positive, so that two component ideals in the same narrow class give groups that are
-  conjugate in `GL₂⁺(F)`, hence isomorphic Hilbert modular surfaces (the isomorphism of the
-  surfaces is not formalised);
-* the surfaces of the component of `𝔟` are principally polarized if and only if `𝔟` is in the
-  narrow class of the inverse different `𝔡_F⁻¹`: a principal polarization generates the
-  polarization module (not formalised), which is then isomorphic to `𝒪_F`, and `(𝔡_F 𝔟)⁻¹` is
-  isomorphic to `𝒪_F`, with its positive cone, exactly when `[𝔟] = [𝔡_F⁻¹]` in `Cl⁺(F)`.
+  conjugate in `GL₂⁺(F)`, hence isomorphic Hilbert modular surfaces (the isomorphism of the surfaces
+  is not formalised);
+* the surfaces of the component of `𝔟` are principally polarized if and only if `𝔟` is in the narrow
+  class of the inverse different `𝔡_F⁻¹`: a principal polarization generates the polarization module
+  (not formalised), which is then isomorphic to `𝒪_F`, and `(𝔡_F 𝔟)⁻¹` is isomorphic to `𝒪_F`, with
+  its positive cone, exactly when `[𝔟] = [𝔡_F⁻¹]` in `Cl⁺(F)`.
 
-The knowl says that the component of `[𝔟]` parametrizes abelian surfaces "whose polarization
-module is isomorphic to `ℤ_F ⊕ 𝔟`". The polarization module of an abelian surface with real
-multiplication by `𝒪_F` has rank one over `𝒪_F`, and LMFDB `hmsurface.x0` and `hmsurface.x01`, as
-the knowl's own characterisation of the principally polarized component, give `(𝔡_F 𝔟)⁻¹`: the
-lattice `𝒪_F ⊕ 𝔟` is that of the Hilbert modular group, not the polarization module.
+The knowl says that the component of `[𝔟]` parametrizes abelian surfaces "whose polarization module
+is isomorphic to `ℤ_F ⊕ 𝔟`". The polarization module of an abelian surface with real multiplication
+by `𝒪_F` has rank one over `𝒪_F`, and LMFDB `hmsurface.x0` and `hmsurface.x01`, as the knowl's own
+characterisation of the principally polarized component, give `(𝔡_F 𝔟)⁻¹`: the lattice `𝒪_F ⊕ 𝔟` is
+that of the Hilbert modular group, not the polarization module.
 
 The inverse different `𝔡_F⁻¹` is Mathlib's `FractionalIdeal.dual ℤ ℚ 1`, whose inverse is the
 different ideal (`coeIdeal_differentIdeal`).
@@ -40,8 +40,8 @@ different ideal (`coeIdeal_differentIdeal`).
 
 ## Main results
 
-* `HilbertModularGroup.glPlus_spanSingleton_mul`: `GL⁺(𝒪_F ⊕ t𝔟)` is the conjugate of
-  `GL⁺(𝒪_F ⊕ 𝔟)` by `diag(1, t)`.
+* `HilbertModularGroup.glPlus_spanSingleton_mul`: `GL⁺(𝒪_F ⊕ t𝔟)` is the conjugate of `GL⁺(𝒪_F ⊕ 𝔟)`
+  by `diag(1, t)`.
 * `HilbertModularGroup.sl_spanSingleton_mul`: `SL(𝒪_F ⊕ t𝔟)` is the conjugate of `SL(𝒪_F ⊕ 𝔟)` by
   `diag(1, t)`.
 * `HilbertModularGroup.gammaZero_spanSingleton_mul`: `Γ₀(𝔑)_{t𝔟}` is the conjugate of `Γ₀(𝔑)_𝔟` by
@@ -141,8 +141,8 @@ lemma sl_spanSingleton_mul : sl (spanSingleton (𝓞 F)⁰ (t : F) * 𝔟) =
     Subgroup.mem_inf, mem_gl_spanSingleton_mul_iff, MonoidHom.mem_ker, MonoidHom.mem_ker,
     det_inv_mul_mul]
 
-/-- **Changing the component ideal `𝔟` to `t𝔟` conjugates `Γ₀(𝔑)_𝔟` by `diag(1, t)`**, the
-Hilbert modular group `G` of `𝒪_F ⊕ 𝔟` being replaced by its conjugate. -/
+/-- **Changing the component ideal `𝔟` to `t𝔟` conjugates `Γ₀(𝔑)_𝔟` by `diag(1, t)`**, the Hilbert
+modular group `G` of `𝒪_F ⊕ 𝔟` being replaced by its conjugate. -/
 lemma gammaZero_spanSingleton_mul : gammaZero (spanSingleton (𝓞 F)⁰ (t : F) * 𝔟)
     (G.map (MulAut.conj (diagonalOneUnit t)).toMonoidHom) 𝔑 =
       (gammaZero 𝔟 G 𝔑).map (MulAut.conj (diagonalOneUnit t)).toMonoidHom := by
@@ -173,10 +173,10 @@ lemma exists_glPlus_eq_map_conj_of_mk_eq (h : NarrowClassGroup.mk I = NarrowClas
 
 variable (I) in
 /-- **The polarization module `(𝔡_F 𝔟)⁻¹` of the component of `𝔟` is isomorphic to `𝒪_F`, with its
-positive cone, if and only if `𝔟` is in the narrow ideal class of the inverse different
-`𝔡_F⁻¹`**: the knowl's characterisation of the components whose abelian surfaces are principally
-polarized, a principal polarization generating the polarization module (not formalised). Here the
-different `𝔡_F` is the inverse of Mathlib's `FractionalIdeal.dual ℤ ℚ 1`. -/
+positive cone, if and only if `𝔟` is in the narrow ideal class of the inverse different `𝔡_F⁻¹`**:
+the knowl's characterisation of the components whose abelian surfaces are principally polarized, a
+principal polarization generating the polarization module (not formalised). Here the different `𝔡_F`
+is the inverse of Mathlib's `FractionalIdeal.dual ℤ ℚ 1`. -/
 lemma isOrientedIsomorphic_inv_mul_iff :
     letI 𝔡 : (FractionalIdeal (𝓞 F)⁰ F)ˣ :=
       (Units.mk0 (dual ℤ ℚ 1) (dual_ne_zero ℤ ℚ one_ne_zero))⁻¹
@@ -203,8 +203,8 @@ lemma congruenceSubgroup_spanSingleton_mul :
       (s.congruenceSubgroup 𝔟 𝔑).map (MulAut.conj (diagonalOneUnit t)).toMonoidHom := by
   rw [congruenceSubgroup, congruenceSubgroup, group_spanSingleton_mul, gammaZero_spanSingleton_mul]
 
-/-- **The congruence subgroups `Γ₀¹(𝔑)_𝔟` and `Γ₀(𝔑)_𝔟` only depend on the narrow ideal class of
-the component ideal `𝔟`, up to conjugation in `GL₂⁺(F)`**, so that the surfaces `X_0^1(𝔑)_𝔟` and
+/-- **The congruence subgroups `Γ₀¹(𝔑)_𝔟` and `Γ₀(𝔑)_𝔟` only depend on the narrow ideal class of the
+component ideal `𝔟`, up to conjugation in `GL₂⁺(F)`**, so that the surfaces `X_0^1(𝔑)_𝔟` and
 `X_0(𝔑)_𝔟` only depend on it up to isomorphism (not formalised). -/
 lemma exists_congruenceSubgroup_eq_map_conj_of_mk_eq
     (h : NarrowClassGroup.mk I = NarrowClassGroup.mk J) :

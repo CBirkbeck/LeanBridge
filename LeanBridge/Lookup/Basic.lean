@@ -3,8 +3,8 @@ import Mathlib
 /-! # `lookup` vocabulary
 
 The shared, table-agnostic pieces: the value types (`Column`, `Cond`, `Cmp`), low-level `Expr`
-matchers, the recogniser combinators for a table's columns and properties, result-row helpers,
-and `TableInfo`.
+matchers, the recogniser combinators for a table's columns and properties, result-row helpers, and
+`TableInfo`.
 
 The concrete tables live in `LeanBridge.Lookup.Tables`; the tactic itself in
 `LeanBridge.Lookup.Lookup`. -/
@@ -43,8 +43,8 @@ def toSql : Cmp → String
 def negate : Cmp → Cmp
   | eq => ne | ne => eq | le => gt | lt => ge | ge => lt | gt => le
 
-/-- The operator that holds after swapping the operands (equivalently, after negating both
-sides of an order comparison). -/
+/-- The operator that holds after swapping the operands (equivalently, after negating both sides of
+an order comparison). -/
 def reverse : Cmp → Cmp
   | eq => eq | ne => ne | le => ge | lt => gt | ge => le | gt => lt
 
@@ -61,8 +61,8 @@ structure Column where
   signed? : Option (String × String) := none
   extraConds : Array String := #[]
 
-/-- Prefix `core` with the column's extra `WHERE` conjuncts (the object identity it implies),
-if any. -/
+/-- Prefix `core` with the column's extra `WHERE` conjuncts (the object identity it implies), if
+any. -/
 def Column.withConds (c : Column) (core : String) : String :=
   if c.extraConds.isEmpty then core
   else s!"{String.intercalate " AND " c.extraConds.toList} AND {core}"
@@ -111,8 +111,8 @@ partial def cyclicFactors? (e : Expr) : Option (Array Nat) :=
   | Prod a b => do return (← cyclicFactors? a) ++ (← cyclicFactors? b)
   | _ => none
 
-/-- LMFDB encodes the torsion structure as a brace array `{2,4}` and the ideal class group as
-a JSON bracket array `[2, 2]`. -/
+/-- LMFDB encodes the torsion structure as a brace array `{2,4}` and the ideal class group as a JSON
+bracket array `[2, 2]`. -/
 def fmtBraces (f : Array Nat) : String := "{" ++ ",".intercalate (f.toList.map toString) ++ "}"
 def fmtBrackets (f : Array Nat) : String := "[" ++ ", ".intercalate (f.toList.map toString) ++ "]"
 
@@ -121,8 +121,8 @@ def bvarIdx? : Expr → Option Nat
   | .bvar n => some n
   | _ => none
 
-/-- Recognise the commutativity predicate `∀ a b, a * b = b * a` (an abelian group), up to
-swapping the operands of the two products. -/
+/-- Recognise the commutativity predicate `∀ a b, a * b = b * a` (an abelian group), up to swapping
+the operands of the two products. -/
 def isAbelianPattern (e : Expr) : Bool :=
   match e with
   | .forallE _ _ (.forallE _ _ body _) _ =>
@@ -139,8 +139,8 @@ def isAbelianPattern (e : Expr) : Bool :=
     | _ => false
   | _ => false
 
-/-- Translate an abelian-group-structure claim `lhs ≃ rhs` (with `rhs` a product of cyclics)
-into an invariant-factor column comparison; `positive := false` negates it (`<>`). -/
+/-- Translate an abelian-group-structure claim `lhs ≃ rhs` (with `rhs` a product of cyclics) into an
+invariant-factor column comparison; `positive := false` negates it (`<>`). -/
 def structCond (positive : Bool) (lhs rhs : Expr) (lhsConst : Name)
     (column display : String) (fmt : Array Nat → String) : Option Cond := do
   guard (containsConst lhs lhsConst)
@@ -148,8 +148,8 @@ def structCond (positive : Bool) (lhs rhs : Expr) (lhsConst : Name)
   return { sql := s!"{column} {if positive then "=" else "<>"} '{fmt factors}'",
            refs := #[(display, column.replace "::text" "")] }
 
-/-- Recognise an isomorphism `A ≃+ B` or `A ≃* B`, returning the equiv's head constant and the
-two sides. -/
+/-- Recognise an isomorphism `A ≃+ B` or `A ≃* B`, returning the equiv's head constant and the two
+sides. -/
 def matchEquiv (e : Expr) : Option (Name × Expr × Expr) :=
   match_expr e with
   | AddEquiv a b _ _ => some (``AddEquiv, a, b)
@@ -160,45 +160,45 @@ def matchEquiv (e : Expr) : Option (Name × Expr × Expr) :=
 
 A column recogniser is a function `Expr → Option Column`; a property recogniser is
 `Bool → Expr → Option Cond` (the `Bool` is the wanted polarity). A table lists these functions
-directly; the helpers below build the common shapes, and anything unusual is just a lambda of
-the same type. -/
+directly; the helpers below build the common shapes, and anything unusual is just a lambda of the
+same type. -/
 
 /-- `headIs c "col" "name"`: matches any application of the constant `c` (e.g.
 `NumberField.classNumber F`) to the column `col`, displayed as `name`. -/
 def headIs (c : Name) (sql display : String) : Expr → Option Column :=
   fun e => if e.isAppOf c then some (col sql display) else none
 
-/-- `finrankOver R "col" "name"`: matches `Module.finrank R _` (e.g. `R = ℚ` for a number
-field's degree, `R = ℤ` for an elliptic curve's rank). -/
+/-- `finrankOver R "col" "name"`: matches `Module.finrank R _` (e.g. `R = ℚ` for a number field's
+degree, `R = ℤ` for an elliptic curve's rank). -/
 def finrankOver (R : Name) (sql display : String) : Expr → Option Column :=
   fun e => match_expr e with
     | Module.finrank r _ _ _ _ => if r.isConstOf R then some (col sql display) else none
     | _ => none
 
-/-- `cardMentions c "col" "name"`: matches `Nat.card t` where the type `t` mentions `c`
-(e.g. `Nat.card (AddCommGroup.torsion W.Point)`). -/
+/-- `cardMentions c "col" "name"`: matches `Nat.card t` where the type `t` mentions `c` (e.g.
+`Nat.card (AddCommGroup.torsion W.Point)`). -/
 def cardMentions (c : Name) (sql display : String) : Expr → Option Column :=
   fun e => match_expr e with
     | Nat.card t => if containsConst t c then some (col sql display) else none
     | _ => none
 
-/-- `absOf c "col" "name"`: matches `|x|` where `x` is an application of `c`
-(e.g. `|NumberField.discr F|`). -/
+/-- `absOf c "col" "name"`: matches `|x|` where `x` is an application of `c` (e.g.
+`|NumberField.discr F|`). -/
 def absOf (c : Name) (sql display : String) : Expr → Option Column :=
   fun e => match_expr e with
     | abs _ _ _ x => if x.isAppOf c then some (col sql display) else none
     | _ => none
 
 /-- `signedValue c "signCol" "absCol" "name"`: matches `c …` whose LMFDB value is split as
-`signCol * absCol` (e.g. the signed discriminant). A comparison then case-splits on the sign to
-stay index-friendly. -/
+`signCol * absCol` (e.g. the signed discriminant). A comparison then case-splits on the sign to stay
+index-friendly. -/
 def signedValue (c : Name) (signCol absCol display : String) : Expr → Option Column :=
   fun e => if e.isAppOf c then
     some (col s!"({signCol} * {absCol})" display (some (signCol, absCol))) else none
 
 /-- `cardIs "col" "name"`: matches `Nat.card G` or `Fintype.card G` to `col`. It ignores what `G`
-is, so it covers additive groups too; a group instance or another property marks this as a
-group's order. -/
+is, so it covers additive groups too; a group instance or another property marks this as a group's
+order. -/
 def cardIs (sql display : String) : Expr → Option Column :=
   fun e => match_expr e with
     | Nat.card _ => some (col sql display)
@@ -222,8 +222,8 @@ character (`char_orbit_index = 1`, the `Γ₀(N)` nebentypus). -/
 def mfSpaceConds (N : Nat) (k : Int) : Array String :=
   #[s!"level = {N}", s!"weight = {k}", "char_orbit_index = 1"]
 
-/-- Match `Module.finrank ℂ (CuspForm Γ₀(N) k)` / `(ModularForm Γ₀(N) k)` to the cuspidal or
-total dimension column of `mf_newspaces`, with level, weight and character pinned. -/
+/-- Match `Module.finrank ℂ (CuspForm Γ₀(N) k)` / `(ModularForm Γ₀(N) k)` to the cuspidal or total
+dimension column of `mf_newspaces`, with level, weight and character pinned. -/
 def modularDim : Expr → Option Column := fun e =>
   match_expr e with
   | Module.finrank _ M _ _ _ => do
@@ -233,15 +233,15 @@ def modularDim : Expr → Option Column := fun e =>
   | _ => none
 
 /-- Match a form *type* `CuspForm Γ₀(N) k` / `ModularForm Γ₀(N) k` (e.g. a hypothesis
-`f : CuspForm Γ₀(N) k`) and pin the space's level, weight and character. Polarity is ignored: a
-type names the object rather than a refutable property. -/
+`f : CuspForm Γ₀(N) k`) and pin the space's level, weight and character. Polarity is ignored: a type
+names the object rather than a refutable property. -/
 def modularSpace : Bool → Expr → Option Cond := fun _ e => do
   let (_, N, k) ← modularSpace? e
   some { sql := String.intercalate " AND " (mfSpaceConds N k).toList,
          refs := #[("level", "level"), ("weight", "weight")] }
 
-/-- `flagIs c "col"`: matches any application of `c` (e.g. `IsSimpleGroup G`) to the boolean
-column `col` (`= 't'`, or `= 'f'` when negated). -/
+/-- `flagIs c "col"`: matches any application of `c` (e.g. `IsSimpleGroup G`) to the boolean column
+`col` (`= 't'`, or `= 'f'` when negated). -/
 def flagIs (c : Name) (column : String) : Bool → Expr → Option Cond :=
   fun pos e => if e.isAppOf c then some (boolCol pos column) else none
 
@@ -260,14 +260,14 @@ def flagCondMentions (head obj : Name) (posSql negSql : String) (refs : Array (S
   fun pos e => if e.isAppOf head && containsConst e obj then
     some { sql := if pos then posSql else negSql, refs } else none
 
-/-- `isAbelian "col"`: matches the commutativity statement `∀ a b, a * b = b * a` to the
-boolean column `col`. -/
+/-- `isAbelian "col"`: matches the commutativity statement `∀ a b, a * b = b * a` to the boolean
+column `col`. -/
 def isAbelian (column : String) : Bool → Expr → Option Cond :=
   fun pos e => if isAbelianPattern e then some (boolCol pos column) else none
 
-/-- `isoStructure equiv c "col" "name" bracketed`: matches an isomorphism `lhs ≃ (∏ ZMod nᵢ)`
-via `equiv` (``AddEquiv``/``MulEquiv``) with `lhs` mentioning `c`, and compares the invariant
-factors against `col`. `bracketed` picks the JSON `[…]` form (class group) over `{…}` (torsion). -/
+/-- `isoStructure equiv c "col" "name" bracketed`: matches an isomorphism `lhs ≃ (∏ ZMod nᵢ)` via
+`equiv` (``AddEquiv``/``MulEquiv``) with `lhs` mentioning `c`, and compares the invariant factors
+against `col`. `bracketed` picks the JSON `[…]` form (class group) over `{…}` (torsion). -/
 def isoStructure (equiv c : Name) (column display : String) (bracketed : Bool) :
     Bool → Expr → Option Cond :=
   fun pos e => do
@@ -294,8 +294,8 @@ def monomial (c : Int) (e : Nat) : String :=
     let base := if e == 1 then "x" else s!"x^{e}"
     if c.natAbs == 1 then base else s!"{c.natAbs}*{base}"
 
-/-- Format an LMFDB `coeffs` array (e.g. `{-1,-1,1}`, lowest degree first) as a polynomial
-in `x`, highest degree first. -/
+/-- Format an LMFDB `coeffs` array (e.g. `{-1,-1,1}`, lowest degree first) as a polynomial in `x`,
+highest degree first. -/
 def formatPoly (coeffs : String) : String := Id.run do
   let stripped := (coeffs.replace "{" "").replace "}" ""
   let cs := (stripped.splitOn ",").filterMap String.toInt?
@@ -334,8 +334,8 @@ def formatWeierstrass (ainvs : String) : String := Id.run do
 
 /-! ## LMFDB tables -/
 
-/-- Everything needed to query one LMFDB table and recognise the Lean expressions that map into
-its columns. The concrete instances live in `LeanBridge.Lookup.Tables`. -/
+/-- Everything needed to query one LMFDB table and recognise the Lean expressions that map into its
+columns. The concrete instances live in `LeanBridge.Lookup.Tables`. -/
 structure TableInfo where
   /-- The SQL table name. -/
   table : String

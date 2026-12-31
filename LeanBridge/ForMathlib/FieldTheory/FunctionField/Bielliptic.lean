@@ -24,8 +24,8 @@ that ramify over `F^w`, of index two, so they are finitely many: they form the s
 different of `F / F^w`. In characteristic other than two they are tamely ramified, and `w` has
 `2g + 2 - 4g'` fixed places, `g` and `g'` being the genera of `F` and `F^w`: this is the
 Riemann–Hurwitz formula (Tau Ceti's `TauCeti.two_mul_genus_sub_two_eq_iff_forall_isTame`). So `F^w`
-has genus one exactly when `w` has `2g - 2` fixed places, the third condition of the LMFDB knowl.
-In characteristic two every fixed place is wildly ramified and contributes at least two to the
+has genus one exactly when `w` has `2g - 2` fixed places, the third condition of the LMFDB knowl. In
+characteristic two every fixed place is wildly ramified and contributes at least two to the
 different, so an involution has at most `g + 1 - 2g'` fixed places, and a bielliptic involution at
 most `g - 1`, fewer than `2g - 2` when `g ≥ 2`.
 
@@ -53,13 +53,13 @@ most `g - 1`, fewer than `2g - 2` when `g ≥ 2`.
   first and third conditions of the knowl are equivalent.
 * `LeanBridge.two_mul_ncard_fixedBy_add_four_mul_genus_le`: in characteristic two, an involution has
   at most `g + 1 - 2g'` fixed places.
-* `LeanBridge.IsBiellipticInvolution.encard_fixedBy_add_one_le`: in characteristic two, a
-  bielliptic involution has at most `g - 1` fixed places.
+* `LeanBridge.IsBiellipticInvolution.encard_fixedBy_add_one_le`: in characteristic two, a bielliptic
+  involution has at most `g - 1` fixed places.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Theorems 3.4.13 and 3.5.1.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Theorems
+  3.4.13 and 3.5.1.
 -/
 
 namespace LeanBridge

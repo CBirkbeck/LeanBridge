@@ -6,12 +6,11 @@ import Mathlib.RingTheory.Polynomial.Resultant.Basic
 /-!
 # Reduced defining polynomials of number fields
 
-A defining polynomial of a number field `K` is a monic integer polynomial `P` with
-`K ≅ ℚ[X] / (P)`. Among the defining polynomials of `K`, the reduced one (the output of PARI's
-`polredabs`) has minimal `T₂` norm `∑ |α|²`, then minimal absolute discriminant, and is then the
-least for the lexicographic order on `S(P) = (|a₁|, a₁, …, |aₙ|, aₙ)`. It exists because there are
-only finitely many defining polynomials of bounded `T₂` norm, and it is unique because `S(P)`
-determines `P`.
+A defining polynomial of a number field `K` is a monic integer polynomial `P` with `K ≅ ℚ[X] / (P)`.
+Among the defining polynomials of `K`, the reduced one (the output of PARI's `polredabs`) has
+minimal `T₂` norm `∑ |α|²`, then minimal absolute discriminant, and is then the least for the
+lexicographic order on `S(P) = (|a₁|, a₁, …, |aₙ|, aₙ)`. It exists because there are only finitely
+many defining polynomials of bounded `T₂` norm, and it is unique because `S(P)` determines `P`.
 
 ## Main definitions
 
@@ -44,8 +43,8 @@ noncomputable def t2Norm : ℝ :=
   ((P.map (Int.castRingHom ℂ)).roots.map fun z ↦ ‖z‖ ^ 2).sum
 
 /-- The vector `S(P) = (|a₁|, a₁, …, |aₙ|, aₙ)` of a polynomial `P = a₀ Xⁿ + a₁ Xⁿ⁻¹ + ⋯ + aₙ` with
-`a₀ ≠ 0` (LMFDB `nf.polredabs`, where `P` is monic), made of the coefficients after the leading
-one. -/
+`a₀ ≠ 0` (LMFDB `nf.polredabs`, where `P` is monic), made of the coefficients after the leading one.
+-/
 def polredabsSignVector : List ℤ :=
   P.coeffList.tail.flatMap fun a ↦ [|a|, a]
 
@@ -147,8 +146,8 @@ lemma IsPolredabs.eq (hP : IsPolredabs K P) (hQ : IsPolredabs K Q) : P = Q :=
   eq_of_polredabsSignVector_eq hP.1.1 hQ.1.1 <| congrArg (fun x ↦ (ofLex (ofLex x).2).2) <|
     (hP.2 Q hQ.1).antisymm (hQ.2 P hP.1)
 
-/-- The **reduced defining polynomial** of a number field `K` (LMFDB `nf.polredabs`), the
-polynomial `P` with `IsPolredabs K P`. -/
+/-- The **reduced defining polynomial** of a number field `K` (LMFDB `nf.polredabs`), the polynomial
+`P` with `IsPolredabs K P`. -/
 noncomputable def polredabs : ℤ[X] :=
   (exists_isPolredabs K).choose
 

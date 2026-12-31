@@ -11,8 +11,8 @@ The LMFDB labels a Sato–Tate group `G` (LMFDB `st_group.label`) by `w.d.A.c.ns
 * `d` is the degree (`SatoTateGroup.degree`, LMFDB `st_group.degree`), a positive integer;
 * `A` is an upper-case letter identifying the identity component `G⁰` among those of weight `w` and
   degree `d`, ordered by moment simplex, omitted when `w = 0`;
-* `c` is the number of components (`SatoTateGroup.numComponents`, LMFDB `st_group.components`),
-  the order of the component group `G / G⁰` (`SatoTateGroup.componentGroup`, LMFDB
+* `c` is the number of components (`SatoTateGroup.numComponents`, LMFDB `st_group.components`), the
+  order of the component group `G / G⁰` (`SatoTateGroup.componentGroup`, LMFDB
   `st_group.component_group`);
 * `n` is the second entry of the small group id `[c, n]` of the component group (LMFDB
   `group.small_group_label`);
@@ -23,12 +23,12 @@ and `n` and `s` may be omitted when `w = 0` and `d = 1`. The invariants `w`, `d`
 functions of `G`, and the component group, whose isomorphism class `n` encodes, is a quotient of
 `G`; but the letters `A` and `s` come from orderings by moment simplex (LMFDB
 `st_group.moment_simplex`) that the knowl leaves implicit, and `n` from the numbering of the
-SmallGroups library, a database numbering: neither is formalised, nor what `A`, `n` and `s`
-identify (the identity component, the isomorphism class of the component group, the group, up to
-an equivalence the knowl does not state). We record labels as data (`SatoTateGroup.Label`) and say
-when a label is consistent with a Sato–Tate group (`SatoTateGroup.Label.IsConsistent`). The
-consistency asks for `c > 0`, that is, for a finite component group: a closed subgroup of `U(d)` is
-a compact Lie group, with finitely many components (`SatoTateGroup.finite_connectedComponents`).
+SmallGroups library, a database numbering: neither is formalised, nor what `A`, `n` and `s` identify
+(the identity component, the isomorphism class of the component group, the group, up to an
+equivalence the knowl does not state). We record labels as data (`SatoTateGroup.Label`) and say when
+a label is consistent with a Sato–Tate group (`SatoTateGroup.Label.IsConsistent`). The consistency
+asks for `c > 0`, that is, for a finite component group: a closed subgroup of `U(d)` is a compact
+Lie group, with finitely many components (`SatoTateGroup.finite_connectedComponents`).
 
 According to the knowl, the identity component of a Sato–Tate group of weight `0` is trivial, which
 is why `A` is omitted: this holds for the Sato–Tate groups of motives, which LeanBridge's
@@ -36,8 +36,8 @@ is why `A` is omitted: this holds for the Sato–Tate groups of motives, which L
 
 ## Main definitions
 
-* `SatoTateGroup.componentGroup` (LMFDB `st_group.label`, `st_group.component_group`): the
-  component group `G / G⁰`.
+* `SatoTateGroup.componentGroup` (LMFDB `st_group.label`, `st_group.component_group`): the component
+  group `G / G⁰`.
 * `SatoTateGroup.numComponents` (LMFDB `st_group.label`, `st_group.components`): the number of
   components.
 * `SatoTateGroup.Label`, `SatoTateGroup.Label.toString` and `SatoTateGroup.Label.IsConsistent`

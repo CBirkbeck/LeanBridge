@@ -14,8 +14,8 @@ over a topological field `F` with a nonsingular symmetric bilinear form `B` and 
 `f(x) = ∑ᵢⱼ B(vᵢ, vⱼ) xᵢ xⱼ`, whose value at `x` is `Q(∑ xᵢ vᵢ)`. For a subring `R` of `F`, an
 `R`-lattice is a finitely generated `R`-submodule of `V` that is a discrete subset of `V`, with the
 restriction of `B`. Over `F = ℝ` a lattice is a `ℤ`-lattice `L`, integral if `B(L, L) ⊆ ℤ`
-(`LinearMap.BilinForm.IsIntegralLattice`); for instance `ℤⁿ` in Euclidean `n`-space. The topology
-of `V` is its natural one, that of `Fⁿ` through any basis: Mathlib's `IsModuleTopology F V`, or for
+(`LinearMap.BilinForm.IsIntegralLattice`); for instance `ℤⁿ` in Euclidean `n`-space. The topology of
+`V` is its natural one, that of `Fⁿ` through any basis: Mathlib's `IsModuleTopology F V`, or for
 `F = ℝ` any Hausdorff topological vector space topology.
 
 The integral lattices of LeanBridge and Tau Ceti (`TauCeti.IntegralLattice`) are full lattices in
@@ -25,9 +25,9 @@ works in both directions and for every signature, degenerate lattices included:
 * an integral lattice `L` of a real quadratic space, finitely generated and so free, has an
   integer-valued form, and Tau Ceti's rationalisation of it is an integral lattice in `ℚ ⊗ L`, the
   rational model of `L`, whose integral form is isometric to that of `L`;
-* conversely, every Tau Ceti integral lattice `L₀`, with Gram matrix `G` in a basis, is isometric
-  to the rational model of the lattice `ℤ^ι ⊕ 0` of the real quadratic space `ℝ^(ι ⊕ ι)` with the
-  block matrix `[[G, 1], [1, 0]]`, which is nonsingular even when `G` is singular.
+* conversely, every Tau Ceti integral lattice `L₀`, with Gram matrix `G` in a basis, is isometric to
+  the rational model of the lattice `ℤ^ι ⊕ 0` of the real quadratic space `ℝ^(ι ⊕ ι)` with the block
+  matrix `[[G, 1], [1, 0]]`, which is nonsingular even when `G` is singular.
 
 The genus of an integral lattice `L` on `V` (LMFDB `lattice.genus`) is the set of lattices `M` on
 `V` whose localisations `M_p = ℤ_p ⊗ M` are isometric to `L_p` for every prime `p`. These are the
@@ -42,8 +42,8 @@ models satisfy the local conditions of Tau Ceti's genus relation.
   bilinear form in a basis.
 * `LinearMap.BilinForm.integralForm`: the integral form of an integral lattice.
 * `LinearMap.BilinForm.ratModel`: the rational model of an integral lattice.
-* `LinearMap.BilinForm.ratModelIsometry`: the isometry between an integral lattice and its
-  rational model.
+* `LinearMap.BilinForm.ratModelIsometry`: the isometry between an integral lattice and its rational
+  model.
 * `LinearMap.BilinForm.genus` (LMFDB `lattice.genus`): the genus of an integral lattice.
 * `Matrix.gramRealForm` and `Matrix.gramRealLattice`: the real quadratic space and the lattice
   realising an integer symmetric matrix.
@@ -57,8 +57,8 @@ models satisfy the local conditions of Tau Ceti's genus relation.
   (LMFDB `lattice.definition`): the quadratic form of `B` in a basis is homogeneous of degree `2`
   and evaluates to `Q`.
 * `Matrix.isQuadraticSpace_toBilin'_one`, `Matrix.isDiscreteLattice_span_basisFun` and
-  `Matrix.isIntegralLattice_span_basisFun` (LMFDB `lattice.definition`): `ℤⁿ` is an integral
-  lattice in Euclidean `n`-space.
+  `Matrix.isIntegralLattice_span_basisFun` (LMFDB `lattice.definition`): `ℤⁿ` is an integral lattice
+  in Euclidean `n`-space.
 * `Matrix.isQuadraticSpace_gramRealForm`: the block form `[[G, 1], [1, 0]]` is nonsingular.
 * `LinearMap.BilinForm.equivalent_localIntegralForm_ratModel_of_mem_genus` (LMFDB `lattice.genus`):
   the rational models of lattices of the same genus are locally isometric at every prime.
@@ -101,8 +101,8 @@ structure IsQuadraticSpace : Prop where
 
 /-- The **quadratic form** (LMFDB `lattice.definition`) of a bilinear form `B` in a basis
 `v₁, …, vₙ`: the homogeneous polynomial `f(x₁, …, xₙ) = ∑ᵢⱼ B(vᵢ, vⱼ) xᵢ xⱼ` of degree `2`
-(`LinearMap.BilinForm.isHomogeneous_gramPolynomial`), whose value at `x` is
-`Q(x₁ v₁ + ⋯ + xₙ vₙ)` (`LinearMap.BilinForm.eval_gramPolynomial`). -/
+(`LinearMap.BilinForm.isHomogeneous_gramPolynomial`), whose value at `x` is `Q(x₁ v₁ + ⋯ + xₙ vₙ)`
+(`LinearMap.BilinForm.eval_gramPolynomial`). -/
 noncomputable def gramPolynomial : MvPolynomial ι F :=
   ∑ i, ∑ j, MvPolynomial.C (B (v i) (v j)) * MvPolynomial.X i * MvPolynomial.X j
 
@@ -190,10 +190,10 @@ variable (B L) in
 /-- The **genus** (LMFDB `lattice.genus`) of an integral lattice `L` in a real quadratic space
 `(V, B)`: the set of the lattices `M` on `V`, finitely generated, discrete and spanning `V`, whose
 localisations `M_p = ℤ_p ⊗ M` are isometric to `L_p` for every prime `p`, each carrying the
-`ℤ_p`-bilinear extension of its form. `M_p` is a quadratic `ℤ_p`-module, as `L_p` is, only when
-the form of `M` takes `ℤ_p`-integral values, so `M` is integral
-(`LinearMap.BilinForm.IsIntegralLattice`), and `M_p` carries the base change of its integral
-form. -/
+`ℤ_p`-bilinear extension of its form. `M_p` is a quadratic `ℤ_p`-module, as `L_p` is, only when the
+form of `M` takes `ℤ_p`-integral values, so `M` is integral
+(`LinearMap.BilinForm.IsIntegralLattice`), and `M_p` carries the base change of its integral form.
+-/
 def genus (hL : B.IsIntegralLattice L) : Set (Submodule ℤ V) :=
   {M | M.IsDiscreteLattice ∧ Submodule.span ℝ (M : Set V) = ⊤ ∧ ∃ hM : B.IsIntegralLattice M,
     ∀ (p : ℕ) [Fact p.Prime],
@@ -289,8 +289,8 @@ lemma isIntegralLattice_span_basisFun :
 
 variable (G : Matrix ι ι ℤ)
 
-/-- The **real quadratic space of an integer matrix** `G`: `ℝ^(ι ⊕ ι)` with the bilinear form of
-the block matrix `[[G, 1], [1, 0]]`, nonsingular for every symmetric `G`
+/-- The **real quadratic space of an integer matrix** `G`: `ℝ^(ι ⊕ ι)` with the bilinear form of the
+block matrix `[[G, 1], [1, 0]]`, nonsingular for every symmetric `G`
 (`Matrix.isQuadraticSpace_gramRealForm`), which is the form of `G` on `ℝ^ι ⊕ 0`. -/
 noncomputable def gramRealForm : BilinForm ℝ (ι ⊕ ι → ℝ) :=
   toBilin' (fromBlocks (G.map (Int.cast : ℤ → ℝ)) 1 1 0)
@@ -326,9 +326,9 @@ namespace TauCeti.IntegralLattice
 variable {W : Type*} [AddCommGroup W] [Module ℚ W] (L₀ : IntegralLattice W)
 
 open Classical in
-/-- **Every Tau Ceti integral lattice is the rational model of an integral lattice of a
-nonsingular real quadratic space** (LMFDB `lattice.definition`): for the chosen basis of `L₀`, with
-Gram matrix `G`, the lattice `ℤ^ι ⊕ 0` (`Matrix.gramRealLattice`) of the real quadratic space
+/-- **Every Tau Ceti integral lattice is the rational model of an integral lattice of a nonsingular
+real quadratic space** (LMFDB `lattice.definition`): for the chosen basis of `L₀`, with Gram matrix
+`G`, the lattice `ℤ^ι ⊕ 0` (`Matrix.gramRealLattice`) of the real quadratic space
 `Matrix.gramRealForm G`, nonsingular (`Matrix.isQuadraticSpace_gramRealForm`), is a finitely
 generated, discrete (`Matrix.isDiscreteLattice_gramRealLattice`) integral lattice whose rational
 model is isometric to `L₀`. With `LinearMap.BilinForm.ratModelIsometry`, Tau Ceti's integral

@@ -32,11 +32,11 @@ namespace WeierstrassCurve
 variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
 
 /-- The **Tate–Shafarevich group** `Ш(E / K)` (LMFDB `ec.analytic_sha_order`) of a Weierstrass curve
-over a number field `K`: the classes in `H¹(G_K, E(Kˢ))` whose restriction to
-`H¹(G_{K_v}, E(K_vˢ))` vanishes for every place `v` of `K`, finite or infinite, where `K_v` is the
-completion of `K` at `v`. The restrictions are taken along embeddings `Kˢ → K_vˢ` of separable
-closures, whose choice does not matter (`mem_numberFieldSha_iff`). Its order `#Ш` is
-`Nat.card W.numberFieldSha`, which takes the junk value `0` if `Ш` is infinite. -/
+over a number field `K`: the classes in `H¹(G_K, E(Kˢ))` whose restriction to `H¹(G_{K_v}, E(K_vˢ))`
+vanishes for every place `v` of `K`, finite or infinite, where `K_v` is the completion of `K` at
+`v`. The restrictions are taken along embeddings `Kˢ → K_vˢ` of separable closures, whose choice
+does not matter (`mem_numberFieldSha_iff`). Its order `#Ш` is `Nat.card W.numberFieldSha`, which
+takes the junk value `0` if `Ш` is infinite. -/
 noncomputable def numberFieldSha : AddSubgroup (H1 (AbsoluteGaloisGroup K) W.PointCoeff) :=
   W.shafarevichTateGroup (L := fun v : HeightOneSpectrum (𝓞 K) ↦ v.adicCompletion K)
     (fun _ ↦ IsSepClosed.lift) ⊓

@@ -20,8 +20,8 @@ We define a certificate for the primality of an ideal of finite norm.
 
 open Polynomial Module
 
-/-- If `K` is an `F`-algebra of rank `n` and `f` is an irreducible polynomial over `F` with
-  a zero in `K`, then `K ≃ F[X]/⟨f⟩ `. -/
+/-- If `K` is an `F`-algebra of rank `n` and `f` is an irreducible polynomial over `F` with a zero
+  in `K`, then `K ≃ F[X]/⟨f⟩ `. -/
 noncomputable def IsAdjoinRoot_of_adjoin_root_irreducible {F K : Type*} [CommRing K] [Field F]
     [DecidableEq F] [Algebra F K] [FiniteDimensional F K] (f : F[X]) (hI : Irreducible f)
     (ha : ∃ (a : K) , Polynomial.aeval a f = 0 )
@@ -79,9 +79,9 @@ lemma field_of_adjoin_root_irreducible {F K : Type*} [CommRing K] [Field F]
   have : Fact $ Irreducible f := { out := hI }
   exact (MulEquiv.isField  (Semifield.toIsField (AdjoinRoot f)) E.toMulEquiv)
 
-/-- If `O` is an `R`-algebra with a basis, and `I` is a nonzero ideal with the coordinates of
-  the `ℤ`-generators given as the rows of a matrix `V`, then the `indexPID` of `I` in `O`
-  is associated to the determinant of `V`.   -/
+/-- If `O` is an `R`-algebra with a basis, and `I` is a nonzero ideal with the coordinates of the
+  `ℤ`-generators given as the rows of a matrix `V`, then the `indexPID` of `I` in `O` is associated
+  to the determinant of `V`. -/
 lemma ideal_index_associated_det (O R : Type*) [CommRing O]
     [CommRing R]{τ : Type*} [DecidableEq τ][Fintype τ] [IsDomain R] [IsPrincipalIdealRing R]
     [IsDomain O] [Algebra R O] (B : Basis τ R O) (I : Ideal O)
@@ -105,9 +105,9 @@ lemma ideal_index_associated_det (O R : Type*) [CommRing O]
   congr
   exact Subsingleton.elim _ _
 
-/-- If `O` is an `R`-algebra with a basis, and `I` is a nonzero ideal with the coordinates of
-  the `ℤ`-generators given as the rows of a matrix `V`, which is lower triangular,
-  then the `indexPID` of `I` in `O` is associated to the product of the diagonal of `V`.   -/
+/-- If `O` is an `R`-algebra with a basis, and `I` is a nonzero ideal with the coordinates of the
+  `ℤ`-generators given as the rows of a matrix `V`, which is lower triangular, then the `indexPID`
+  of `I` in `O` is associated to the product of the diagonal of `V`. -/
 lemma ideal_index_associated_prod {r : ℕ} (O R : Type*) [CommRing O]
     [CommRing R][IsDomain R] [IsPrincipalIdealRing R]
     [IsDomain O] [Algebra R O] (B : Basis (Fin r) R O) (I : Ideal O)
@@ -125,9 +125,9 @@ lemma ideal_index_associated_prod {r : ℕ} (O R : Type*) [CommRing O]
 -- Note: We don't use `Ideal.absNorm` because we don't assume `O` is a Dedekind Domain. This
 -- must save us time (how much?) in type class inference.
 
-/-- If `O` is an `R`-algebra with a basis, and `I` is a nonzero ideal with the coordinates of
-  the `ℤ`-generators given as the rows of a matrix `V`, which is lower triangular,
-  then the cardinality of `O ⧸ I` is the absolute value of the product of the diagonal of `V`.  -/
+/-- If `O` is an `R`-algebra with a basis, and `I` is a nonzero ideal with the coordinates of the
+  `ℤ`-generators given as the rows of a matrix `V`, which is lower triangular, then the cardinality
+  of `O ⧸ I` is the absolute value of the product of the diagonal of `V`. -/
 lemma ideal_norm_eq_prod {r : ℕ} {O : Type*} [CommRing O]
     [IsDomain O] (B : Basis (Fin r) ℤ O) (I : Ideal O) (hI : I ≠ ⊥)
     (V : Fin r → Fin r → ℤ) (hd : ∀ i j, i < j → V i j = 0)
@@ -140,8 +140,8 @@ lemma ideal_norm_eq_prod {r : ℕ} {O : Type*} [CommRing O]
   symm
   exact indexPID_eq_index_int _ B BI
 
-/-- A version of`ideal_norm_eq_prod` without the nonzero assumption on the ideal `I`. Instead,
-  an entry of the matrix `V` is shown to be nonzero. This is easier to prove by computation. -/
+/-- A version of`ideal_norm_eq_prod` without the nonzero assumption on the ideal `I`. Instead, an
+  entry of the matrix `V` is shown to be nonzero. This is easier to prove by computation. -/
 lemma ideal_norm_eq_prod' {r : ℕ} {O : Type*} [CommRing O] [IsDomain O]
     (B : Basis (Fin r) ℤ O) (I : Ideal O) (V : Fin r → Fin r → ℤ) (hd : ∀ i j, i < j → V i j = 0)
     (i : Fin r) (j : Fin r) (hij : V i j ≠ 0)
@@ -160,8 +160,8 @@ lemma ideal_norm_eq_prod' {r : ℕ} {O : Type*} [CommRing O] [IsDomain O]
   apply_fun (fun f => f j) at this
   exact hij this
 
-/-- If `K` is an algebra over a finite field `F` and has size `(#F) ^ n`, then it has
-  rank `n` over `F`. -/
+/-- If `K` is an algebra over a finite field `F` and has size `(#F) ^ n`, then it has rank `n` over
+  `F`. -/
 lemma isAdjoinRoot_of_adjoin_root_irreducible_finite {F K : Type*} {n : ℕ}
   [AddCommGroup K] [Field F] [Fintype F] [DecidableEq F] [Module F K]
   (hr : Nat.card K = Fintype.card F ^ n) : Module.finrank F K = n := by

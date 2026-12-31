@@ -15,8 +15,7 @@ import TauCeti.GroupTheory.OrderOfElement.Basic
 ## Main results
 
 * `IsRationallyConj.equivalence`: rational conjugacy is an equivalence relation.
-* `RatConjClasses.isMaximal_mk_iff`: maximality of a division does not depend on the
-  representative.
+* `RatConjClasses.isMaximal_mk_iff`: maximality of a division does not depend on the representative.
 * `IsConj.isRationallyConj`: conjugate elements are rationally conjugate, so every division is a
   union of conjugacy classes.
 -/
@@ -97,8 +96,8 @@ equivalence classes of rational conjugacy. -/
 def RatConjClasses : Type _ :=
   Quotient (IsRationallyConj.setoid G)
 
-/-- A subgroup is a **maximal cyclic subgroup** of `G` if it is cyclic and not properly contained
-in a cyclic subgroup of `G`. -/
+/-- A subgroup is a **maximal cyclic subgroup** of `G` if it is cyclic and not properly contained in
+a cyclic subgroup of `G`. -/
 def Subgroup.IsMaximalCyclic (H : Subgroup G) : Prop :=
   Maximal (fun K : Subgroup G ↦ IsCyclic K) H
 
@@ -107,8 +106,8 @@ variable (x) in
 def RatConjClasses.mk : RatConjClasses G :=
   Quotient.mk _ x
 
-/-- A division of `G` is **maximal** (LMFDB `group.division_maximal`) if a representative
-generates a maximal cyclic subgroup of `G`. -/
+/-- A division of `G` is **maximal** (LMFDB `group.division_maximal`) if a representative generates
+a maximal cyclic subgroup of `G`. -/
 def RatConjClasses.IsMaximal (d : RatConjClasses G) : Prop :=
   ∃ x : G, RatConjClasses.mk x = d ∧ (Subgroup.zpowers x).IsMaximalCyclic
 
@@ -127,8 +126,8 @@ lemma IsRationallyConj.isMaximalCyclic_zpowers_iff (h : IsRationallyConj x y) :
     MonoidHom.map_zpowers]
   rfl
 
-/-- Maximality of a division does not depend on the representative: the division of `x` is
-maximal if and only if `x` generates a maximal cyclic subgroup. -/
+/-- Maximality of a division does not depend on the representative: the division of `x` is maximal
+if and only if `x` generates a maximal cyclic subgroup. -/
 lemma RatConjClasses.isMaximal_mk_iff :
     (RatConjClasses.mk x).IsMaximal ↔ (Subgroup.zpowers x).IsMaximalCyclic :=
   ⟨fun ⟨_, hy, h⟩ ↦ (Quotient.exact hy).isMaximalCyclic_zpowers_iff.mp h, fun h ↦ ⟨x, rfl, h⟩⟩

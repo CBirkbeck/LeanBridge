@@ -11,8 +11,8 @@ stabiliser of `Φ_N` and with the reflex field of the reflex type.
 
 Let `Ω` be a Galois extension of `ℚ`, finite or not, with a homomorphism `j : K → Ω`, and let `Φ_Ω`
 be the CM type of `Ω` induced by `Φ`: the complex embeddings of `Ω` whose composite with `j` lies in
-`Φ`. The group `Gal(Ω/ℚ)` acts on the right on the complex embeddings of `Ω`, by precomposition,
-and transitively. Let `S` be the stabiliser of `Φ_Ω`. For a subfield `M` of `K`, the CM type `Φ` is
+`Φ`. The group `Gal(Ω/ℚ)` acts on the right on the complex embeddings of `Ω`, by precomposition, and
+transitively. Let `S` be the stabiliser of `Φ_Ω`. For a subfield `M` of `K`, the CM type `Φ` is
 induced from `M` if and only if every automorphism of `Ω` fixing `j(M)` lies in `S`: two complex
 embeddings of `K` that agree on `M` extend to complex embeddings `χ` and `χ ∘ g` of `Ω`, with `g`
 fixing `j(M)`. The group `S` contains the open subgroup fixing the normal closure of `j(K)`, so it
@@ -38,8 +38,8 @@ is the reflex field of the reflex type: the classical form of the LMFDB's defini
 
 * `NumberField.CMType.mem_precompStabilizer_iff_image_comp_eq`: `precompStabilizer` is the
   stabiliser `{g | Θ ∘ g = Θ}` of the right action by precomposition.
-* `NumberField.CMType.isInducedFrom_iff_forall_comp_subtype_eq`: `Φ` is induced from `M` if and
-  only if membership in `Φ` depends only on the restriction to `M`.
+* `NumberField.CMType.isInducedFrom_iff_forall_comp_subtype_eq`: `Φ` is induced from `M` if and only
+  if membership in `Φ` depends only on the restriction to `M`.
 * `NumberField.CMType.isInducedFrom_iff_fixedField_le`: `Φ` is induced from `M` if and only if
   `j(M)` contains the fixed field of the stabiliser of `Φ_Ω`.
 * `NumberField.CMType.map_reflexReflexField_eq_fixedField`: the image under `j` of the reflex field
@@ -67,8 +67,8 @@ variable {K Ω : Type*} [Field K] [Field Ω] [Algebra ℚ Ω] (Φ : CMType K) (�
 
 /-- The stabiliser of a CM type `Θ` of a field `Ω` under the right action of the automorphisms of
 `Ω` over `ℚ` on the complex embeddings of `Ω` by precomposition: the `g` such that `χ ∘ g ∈ Θ` if
-and only if `χ ∈ Θ`, that is, such that `Θ ∘ g = Θ` (`mem_precompStabilizer_iff_image_comp_eq`),
-or such that the CM type `Θ.induce g` is `Θ` (`mem_precompStabilizer_iff_induce_eq`). For a Galois
+and only if `χ ∈ Θ`, that is, such that `Θ ∘ g = Θ` (`mem_precompStabilizer_iff_image_comp_eq`), or
+such that the CM type `Θ.induce g` is `Θ` (`mem_precompStabilizer_iff_induce_eq`). For a Galois
 closure `N` of `K` and the CM type `Φ_N` induced by a CM type `Φ` of `K`, its fixed field is the
 reflex field of the reflex field of `Φ` (LMFDB `nf.reflex_reflex_field`). -/
 def precompStabilizer : Subgroup (Ω ≃ₐ[ℚ] Ω) where
@@ -93,8 +93,8 @@ lemma mem_precompStabilizer_iff_induce_eq {g : Ω ≃ₐ[ℚ] Ω} :
     rfl⟩
 
 variable {Θ} in
-/-- **`precompStabilizer` is the stabiliser for the right action by precomposition**: `g` lies in
-it if and only if `Θ ∘ g = Θ`, where `Θ ∘ g` is the set of the `χ ∘ g` for `χ ∈ Θ`. -/
+/-- **`precompStabilizer` is the stabiliser for the right action by precomposition**: `g` lies in it
+if and only if `Θ ∘ g = Θ`, where `Θ ∘ g` is the set of the `χ ∘ g` for `χ ∈ Θ`. -/
 lemma mem_precompStabilizer_iff_image_comp_eq {g : Ω ≃ₐ[ℚ] Ω} :
     g ∈ Θ.precompStabilizer ↔ (fun χ : Ω →+* ℂ ↦ χ.comp g) '' Θ.1 = Θ.1 := by
   refine ⟨fun h ↦ Set.ext fun χ ↦ ⟨?_, fun hχ ↦ ⟨χ.comp ((g⁻¹ : Ω ≃ₐ[ℚ] Ω) : Ω →+* Ω),
@@ -116,9 +116,9 @@ private lemma exists_comp_eq_of_isAlgebraic {L : Type*} [Field L] (i : L →+* �
 
 variable [NumberField K]
 
-/-- **A CM type is induced from a subfield if and only if membership depends only on the
-restriction to it**: `Φ` is induced from `M` if and only if every complex embedding of `K` that
-agrees on `M` with an embedding in `Φ` lies in `Φ`. -/
+/-- **A CM type is induced from a subfield if and only if membership depends only on the restriction
+to it**: `Φ` is induced from `M` if and only if every complex embedding of `K` that agrees on `M`
+with an embedding in `Φ` lies in `Φ`. -/
 lemma isInducedFrom_iff_forall_comp_subtype_eq : Φ.IsInducedFrom M ↔
     ∀ φ φ' : K →+* ℂ, φ.comp M.subtype = φ'.comp M.subtype → φ ∈ Φ.1 → φ' ∈ Φ.1 := by
   refine ⟨fun ⟨Ψ, hΨ⟩ φ φ' h hφ ↦ (hΨ φ').mpr <| h ▸ (hΨ φ).mp hφ, fun h ↦ ?_⟩
@@ -157,10 +157,10 @@ lemma fixingSubgroup_fixedField_precompStabilizer :
   exact InfiniteGalois.fixingSubgroup_fixedField ⟨_, Subgroup.isClosed_of_isOpen _ <|
     Subgroup.isOpen_mono hle (normalClosure ℚ K Ω).fixingSubgroup_isOpen⟩
 
-/-- **A CM type is induced from a subfield if and only if its image contains the fixed field of
-the stabiliser**: for a Galois extension `Ω` of `ℚ` with a homomorphism `j : K → Ω`, the CM type `Φ`
-is induced from `M` if and only if `j(M)` contains the fixed field of the stabiliser of the CM type
-of `Ω` induced by `Φ`. -/
+/-- **A CM type is induced from a subfield if and only if its image contains the fixed field of the
+stabiliser**: for a Galois extension `Ω` of `ℚ` with a homomorphism `j : K → Ω`, the CM type `Φ` is
+induced from `M` if and only if `j(M)` contains the fixed field of the stabiliser of the CM type of
+`Ω` induced by `Φ`. -/
 lemma isInducedFrom_iff_fixedField_le :
     Φ.IsInducedFrom M ↔ (fixedField (Φ.induce j).precompStabilizer).toSubfield ≤ M.map j := by
   rw [Φ.isInducedFrom_iff_forall_mem_precompStabilizer j]
@@ -187,10 +187,10 @@ lemma reflexReflexField_eq_comap :
   exact ((Subfield.gc_map_comap j).monotone_u <|
     (Φ.isInducedFrom_iff_fixedField_le j).mp hM).trans_eq (Subfield.comap_map j M)
 
-/-- **The image of the reflex field of the reflex field is the fixed field of the stabiliser**:
-for a Galois extension `Ω` of `ℚ` with a homomorphism `j : K → Ω`, the image under `j` of the
-reflex field of the reflex field of `Φ` is the fixed field of the stabiliser of the CM type of `Ω`
-induced by `Φ`. -/
+/-- **The image of the reflex field of the reflex field is the fixed field of the stabiliser**: for
+a Galois extension `Ω` of `ℚ` with a homomorphism `j : K → Ω`, the image under `j` of the reflex
+field of the reflex field of `Φ` is the fixed field of the stabiliser of the CM type of `Ω` induced
+by `Φ`. -/
 lemma map_reflexReflexField_eq_fixedField :
     Φ.reflexReflexField.map j = (fixedField (Φ.induce j).precompStabilizer).toSubfield :=
   (congrArg (Subfield.map j) (Φ.reflexReflexField_eq_comap j)).trans <|
@@ -216,17 +216,17 @@ lemma isInducedFrom_reflexReflexField : Φ.IsInducedFrom Φ.reflexReflexField :=
 
 /-- **The reflex field of the reflex field is the smallest field of definition** (LMFDB
 `nf.reflex_reflex_field`): it is the least subfield of `K` from which `Φ` is induced. The LMFDB
-knowl says "largest", but a CM type induced from a subfield is induced from every larger
-subfield. -/
+knowl says "largest", but a CM type induced from a subfield is induced from every larger subfield.
+-/
 lemma isLeast_reflexReflexField : IsLeast {M | Φ.IsInducedFrom M} Φ.reflexReflexField :=
   ⟨Φ.isInducedFrom_reflexReflexField, fun _ ↦ Φ.reflexReflexField_le⟩
 
 /-- **In a finite Galois extension of `ℚ` containing `K`, the reflex field of the reflex field is
 the fixed field of the stabiliser of the induced CM type** (LMFDB `nf.reflex_reflex_field`): for a
 finite Galois extension `N` of `ℚ` containing `K`, such as a Galois closure of `K`, and the CM type
-`Φ_N` of `N` induced by `Φ`, the subfield of `N` fixed by the `g ∈ Gal(N/ℚ)` with `Φ_N ∘ g = Φ_N`
-is the reflex field of the reflex field of `Φ`. The LMFDB knowl lets `Gal(N/K)` act on the CM types
-of `K`; that action is trivial. -/
+`Φ_N` of `N` induced by `Φ`, the subfield of `N` fixed by the `g ∈ Gal(N/ℚ)` with `Φ_N ∘ g = Φ_N` is
+the reflex field of the reflex field of `Φ`. The LMFDB knowl lets `Gal(N/K)` act on the CM types of
+`K`; that action is trivial. -/
 lemma map_algebraMap_reflexReflexField (N : Type*) [Field N] [NumberField N] [IsGalois ℚ N]
     [Algebra K N] : Φ.reflexReflexField.map (algebraMap K N) =
       (fixedField (Φ.induce (algebraMap K N)).precompStabilizer).toSubfield :=

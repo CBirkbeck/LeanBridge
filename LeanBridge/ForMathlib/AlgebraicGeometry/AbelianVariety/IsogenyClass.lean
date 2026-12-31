@@ -8,10 +8,10 @@ import TauCeti.AlgebraicGeometry.GroupScheme.Isogeny.FactorisationDual
 
 Two abelian varieties over a field `K` are isogenous if there is an isogeny between them (LMFDB
 `av.isogeny`), and the isogeny class of an abelian variety `A` is the set of isomorphism classes of
-abelian varieties over `K` isogenous to `A` (LMFDB `av.isogeny_class`, `g2c.isogeny_class`), with
-an isogeny from `A` or to `A`. This file proves that being isogenous is symmetric, hence an
-equivalence relation, when `K` has characteristic zero, so that the isogenies from `A` are then
-enough, and two abelian varieties have the same isogeny class exactly when they are isogenous.
+abelian varieties over `K` isogenous to `A` (LMFDB `av.isogeny_class`, `g2c.isogeny_class`), with an
+isogeny from `A` or to `A`. This file proves that being isogenous is symmetric, hence an equivalence
+relation, when `K` has characteristic zero, so that the isogenies from `A` are then enough, and two
+abelian varieties have the same isogeny class exactly when they are isogenous.
 
 An isogeny `f : A ⟶ B`, a finite and surjective homomorphism, is flat, so it is an isogeny of group
 schemes over `Spec K` whose degree, the rank of its kernel `A ×_B Spec K` over `K`, is a positive
@@ -51,15 +51,15 @@ isogenous over a field of positive characteristic, such as a finite field, is no
   characteristic zero, being isogenous is symmetric.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenous_equivalence` (LMFDB `av.isogeny`): over a
   field of characteristic zero, being isogenous is an equivalence relation.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.mk_mem_isogenyClass_iff` (LMFDB `av.isogeny_class`):
-  the isomorphism class of `B` lies in the isogeny class of `A` exactly when there is an isogeny
-  from `A` to `B` or from `B` to `A`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.mk_mem_isogenyClass_iff` (LMFDB `av.isogeny_class`): the
+  isomorphism class of `B` lies in the isogeny class of `A` exactly when there is an isogeny from
+  `A` to `B` or from `B` to `A`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.mk_mem_isogenyClass_iff_isIsogenous` (LMFDB
   `g2c.isogeny_class`): over a field of characteristic zero, the isomorphism class of `B` lies in
   the isogeny class of `A` exactly when `A` is isogenous to `B`.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff` (LMFDB `g2c.isogeny_class`): over
-  a field of characteristic zero, two abelian varieties have the same isogeny class exactly when
-  they are isogenous.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.isogenyClass_eq_iff` (LMFDB `g2c.isogeny_class`): over a
+  field of characteristic zero, two abelian varieties have the same isogeny class exactly when they
+  are isogenous.
 
 ## References
 
@@ -97,10 +97,10 @@ instance : LocallyOfFinitePresentation f.hom.hom.hom.hom.left :=
   inferInstanceAs (LocallyOfFinitePresentation (Hom.toSchemeHom f))
 
 variable (f) in
-/-- The **degree** of a homomorphism `f : A ⟶ B` of abelian varieties over `K`: the rank over `K`
-of its kernel `A ×_B Spec K`, Tau Ceti's degree `TauCeti.GroupScheme.degree` of the underlying
-homomorphism of group schemes at the point of `Spec K`. It is meaningful when `f` is an isogeny,
-and then positive. -/
+/-- The **degree** of a homomorphism `f : A ⟶ B` of abelian varieties over `K`: the rank over `K` of
+its kernel `A ×_B Spec K`, Tau Ceti's degree `TauCeti.GroupScheme.degree` of the underlying
+homomorphism of group schemes at the point of `Spec K`. It is meaningful when `f` is an isogeny, and
+then positive. -/
 noncomputable def Hom.degree : ℕ :=
   GroupScheme.degree ((CommGrp.forget₂Grp _).map f.hom) (IsLocalRing.closedPoint K)
 
@@ -140,9 +140,9 @@ lemma IsIsogeny.factorisationDual_comp (hf : IsIsogeny f) :
     (B.hom_mulBy_natCast _).symm
 
 /-- **The factorisation dual of an isogeny of degree invertible in `K` is an isogeny**: if the
-degree `n` of an isogeny `f : A ⟶ B` is nonzero in `K`, then `[n]` on `A` is surjective, hence so
-is the factorisation dual `B ⟶ A`, which is then an isogeny since `A` and `B` have the same
-dimension. -/
+degree `n` of an isogeny `f : A ⟶ B` is nonzero in `K`, then `[n]` on `A` is surjective, hence so is
+the factorisation dual `B ⟶ A`, which is then an isogeny since `A` and `B` have the same dimension.
+-/
 lemma IsIsogeny.isIsogeny_factorisationDual (hf : IsIsogeny f) (hn : (Hom.degree f : K) ≠ 0) :
     IsIsogeny hf.factorisationDual :=
   have : Surjective (Hom.toSchemeHom f ≫ Hom.toSchemeHom hf.factorisationDual) := by
@@ -164,10 +164,10 @@ lemma isIsogenous_comm : IsIsogenous A B ↔ IsIsogenous B A :=
   ⟨.symm, .symm⟩
 
 variable (K) [CharZero K] in
-/-- **Being isogenous is an equivalence relation in characteristic zero** (LMFDB `av.isogeny`):
-over a field of characteristic zero, being isogenous is reflexive, symmetric and transitive. It
-only depends on the isomorphism classes (`isIsogenous_congr`), so it is an equivalence relation on
-the set of isomorphism classes. -/
+/-- **Being isogenous is an equivalence relation in characteristic zero** (LMFDB `av.isogeny`): over
+a field of characteristic zero, being isogenous is reflexive, symmetric and transitive. It only
+depends on the isomorphism classes (`isIsogenous_congr`), so it is an equivalence relation on the
+set of isomorphism classes. -/
 lemma isIsogenous_equivalence : Equivalence fun A B : AbelianVariety K ↦ IsIsogenous A B :=
   ⟨IsIsogenous.refl, IsIsogenous.symm, IsIsogenous.trans⟩
 

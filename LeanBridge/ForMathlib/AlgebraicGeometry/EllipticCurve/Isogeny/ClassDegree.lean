@@ -14,8 +14,8 @@ degrees have no common multiple; the degree of the class is then `0` here.
 
 * `WeierstrassCurve.IsomorphismClass.cyclicIsogenyDegrees`: the degrees of the cyclic isogenies over
   `K` from an elliptic curve in one isomorphism class to one in another.
-* `WeierstrassCurve.isogenyClassCyclicDegrees`: the degrees of the cyclic isogenies over `K`
-  between curves in the isogeny class of `W`.
+* `WeierstrassCurve.isogenyClassCyclicDegrees`: the degrees of the cyclic isogenies over `K` between
+  curves in the isogeny class of `W`.
 * `WeierstrassCurve.isogenyClassDegree` (LMFDB `ec.isogeny_class_degree`): their least common
   multiple.
 
@@ -36,8 +36,8 @@ namespace WeierstrassCurve
 variable {K : Type*} [Field K] {W W' : WeierstrassCurve K} {c c' : IsomorphismClass K} {n : ℕ}
 
 variable (c c') in
-/-- The degrees of the cyclic isogenies over `K` (`TauCeti.Isogeny.IsCyclic`) from an elliptic
-curve in the isomorphism class `c` to an elliptic curve in the isomorphism class `c'`. -/
+/-- The degrees of the cyclic isogenies over `K` (`TauCeti.Isogeny.IsCyclic`) from an elliptic curve
+in the isomorphism class `c` to an elliptic curve in the isomorphism class `c'`. -/
 def IsomorphismClass.cyclicIsogenyDegrees : Set ℕ :=
   {n | ∃ (W₁ W₂ : WeierstrassCurve K) (_ : W₁.IsElliptic) (_ : W₂.IsElliptic), ⟦W₁⟧ = c ∧
     ⟦W₂⟧ = c' ∧ ∃ φ : Isogeny W₁.toAffine W₂.toAffine, φ.IsCyclic ∧ φ.degree = n}

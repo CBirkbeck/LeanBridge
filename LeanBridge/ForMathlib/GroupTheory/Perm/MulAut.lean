@@ -14,10 +14,10 @@ and `n = 6`. So for `n ≠ 6` every automorphism of `S_n` sends transpositions t
 Such an automorphism `φ` is inner. Fix three points `a`, `b`, `c`. The transpositions `(a b)` and
 `(a c)` do not commute, so neither do their images, which therefore move a common point `z`. Every
 other `φ (a x)` moves `z` as well: otherwise, not commuting with `φ (a b)` and `φ (a c)`, it would
-be the transposition of the other points of these two, which is
-`φ (a b) φ (a c) φ (a b) = φ (b c)`. So `φ (a x)` is the transposition of `z` and
-`π x = φ (a x) z`, the map `π` is a permutation, and `φ` agrees with conjugation by `π` on the
-transpositions `(a x)`, hence on all transpositions, which generate `S_n`.
+be the transposition of the other points of these two, which is `φ (a b) φ (a c) φ (a b) = φ (b c)`.
+So `φ (a x)` is the transposition of `z` and `π x = φ (a x) z`, the map `π` is a permutation, and
+`φ` agrees with conjugation by `π` on the transpositions `(a x)`, hence on all transpositions, which
+generate `S_n`.
 
 The centre of `S_n` is trivial for `n ≥ 3` (Tau Ceti's `Equiv.Perm.center_eq_bot`), so `S_n` is
 complete for `n ≠ 2, 6`. For `n = 6` the symmetric group has an outer automorphism, unique up to
@@ -25,10 +25,10 @@ inner automorphisms (`Equiv.Perm.outerAutFinSix`).
 
 ## Main results
 
-* `Equiv.Perm.isSwap_mulAut_apply`: for `n ≠ 6`, every automorphism of `S_n` sends transpositions
-  to transpositions.
-* `Equiv.Perm.mem_range_conj_of_forall_isSwap`: an automorphism of `Perm α`, for a finite type
-  `α`, that sends transpositions to transpositions is inner.
+* `Equiv.Perm.isSwap_mulAut_apply`: for `n ≠ 6`, every automorphism of `S_n` sends transpositions to
+  transpositions.
+* `Equiv.Perm.mem_range_conj_of_forall_isSwap`: an automorphism of `Perm α`, for a finite type `α`,
+  that sends transpositions to transpositions is inner.
 * `Equiv.Perm.surjective_conj_of_card_ne_six` (LMFDB `group.complete`, `nf.sextic_twin`): for
   `n ≠ 6`, every automorphism of `S_n` is inner.
 * `Equiv.Perm.isComplete` (LMFDB `group.complete`): for `n ≠ 2, 6`, the symmetric group `S_n` is
@@ -137,9 +137,9 @@ lemma swap_mul_swap_mul_swap_eq (hac : a ≠ c) (hbc : b ≠ c) :
 
 variable [Fintype α]
 
-/-- **For `n ≠ 6`, every automorphism of `S_n` sends transpositions to transpositions**: it sends
-a transposition to an involution with a centralizer of the same order `2 (n - 2)!`, and a product
-of `k` disjoint transpositions has a centralizer of order `2 ^ k k! (n - 2k)!`. -/
+/-- **For `n ≠ 6`, every automorphism of `S_n` sends transpositions to transpositions**: it sends a
+transposition to an involution with a centralizer of the same order `2 (n - 2)!`, and a product of
+`k` disjoint transpositions has a centralizer of order `2 ^ k k! (n - 2k)!`. -/
 lemma isSwap_mulAut_apply (hα : Nat.card α ≠ 6) (hσ : σ.IsSwap) : (φ σ).IsSwap := by
   have hord : orderOf (φ σ) = 2 :=
     (orderOf_injective φ.toMonoidHom φ.injective σ).trans hσ.orderOf
@@ -240,9 +240,9 @@ lemma surjective_conj_of_card_ne_six (hα : Nat.card α ≠ 6) :
     Function.Surjective (MulAut.conj : Perm α →* MulAut (Perm α)) :=
   fun _ ↦ mem_range_conj_of_forall_isSwap fun _ ↦ isSwap_mulAut_apply hα
 
-/-- **The symmetric group `S_n` is complete for `n ≠ 2, 6`** (LMFDB `group.complete`): its centre
-is trivial (`Equiv.Perm.center_eq_bot`, and `S_0`, `S_1` are trivial) and all its automorphisms
-are inner (`Equiv.Perm.surjective_conj_of_card_ne_six`). -/
+/-- **The symmetric group `S_n` is complete for `n ≠ 2, 6`** (LMFDB `group.complete`): its centre is
+trivial (`Equiv.Perm.center_eq_bot`, and `S_0`, `S_1` are trivial) and all its automorphisms are
+inner (`Equiv.Perm.surjective_conj_of_card_ne_six`). -/
 lemma isComplete (h2 : Nat.card α ≠ 2) (h6 : Nat.card α ≠ 6) : Group.IsComplete (Perm α) := by
   refine (Group.isComplete_iff _).mpr ⟨?_, surjective_conj_of_card_ne_six h6⟩
   rcases le_or_gt (Nat.card α) 1 with h1 | h3

@@ -5,22 +5,22 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.SexticTwin.ProjectiveLine
 /-!
 # The sextic resolvent of `PGL₂(𝔽₅) ≤ S₆` and the twin of a sextic algebra
 
-The inclusion in `S₆` of the image of `PGL₂(𝔽₅)` (`Equiv.Perm.pglTwoFiveToPerm`), the image of
-`S₅` under the outer automorphism `θ`, gives an absolute resolvent of degree
-`[S₆ : PGL₂(𝔽₅)] = 6`. In Tau Ceti's framework of resolvent specifications
-(`TauCeti.ResolventSpec`), this is an integral invariant `Φ` of six formal roots whose stabilizer
-under permutation of the variables is exactly `PGL₂(𝔽₅)`; the resolvent of a sextic `f` is the
-orbit product `∏ (X - Ψ(x))` over the six renamings `Ψ` of `Φ`, at the roots `x` of `f`.
+The inclusion in `S₆` of the image of `PGL₂(𝔽₅)` (`Equiv.Perm.pglTwoFiveToPerm`), the image of `S₅`
+under the outer automorphism `θ`, gives an absolute resolvent of degree `[S₆ : PGL₂(𝔽₅)] = 6`. In
+Tau Ceti's framework of resolvent specifications (`TauCeti.ResolventSpec`), this is an integral
+invariant `Φ` of six formal roots whose stabilizer under permutation of the variables is exactly
+`PGL₂(𝔽₅)`; the resolvent of a sextic `f` is the orbit product `∏ (X - Ψ(x))` over the six renamings
+`Ψ` of `Φ`, at the roots `x` of `f`.
 
-The image of `PGL₂(𝔽₅)` is the stabilizer of the synthematic total `T₅` in the action of `S₆` on
-the six totals, since `σ • T₅ = T_{θ(σ)(5)}`. So we take `Φ = Σ_{s ∈ T₅} (Σ_{{a, b} ∈ s} x_a x_b)³`,
-a sum over the five synthemes of `T₅`: renaming the variables by `σ` gives the invariant of
-`σ • T₅`, and the value at `(0, 1, 2, 3, 5, 4)` separates `T₅` from the five other totals.
+The image of `PGL₂(𝔽₅)` is the stabilizer of the synthematic total `T₅` in the action of `S₆` on the
+six totals, since `σ • T₅ = T_{θ(σ)(5)}`. So we take `Φ = Σ_{s ∈ T₅} (Σ_{{a, b} ∈ s} x_a x_b)³`, a
+sum over the five synthemes of `T₅`: renaming the variables by `σ` gives the invariant of `σ • T₅`,
+and the value at `(0, 1, 2, 3, 5, 4)` separates `T₅` from the five other totals.
 
 The coset of `σ` is labelled by `θ(σ)(5) ∈ Fin 6`, and `σ` then acts on the labels by `θ(σ)`. So for
 a sextic algebra `A` with Galois action `ρ_A` on the labelled Galois set, the cosets of `PGL₂(𝔽₅)`
-permuted by `ρ_A` form the Galois set `θ ∘ ρ_A` of the twin of `A`. These cosets index the roots
-of a separable resolvent: by Tau Ceti's factorization theorem
+permuted by `ρ_A` form the Galois set `θ ∘ ρ_A` of the twin of `A`. These cosets index the roots of
+a separable resolvent: by Tau Ceti's factorization theorem
 (`TauCeti.ResolventSpec.orbitQuotientEquivFactors`), the irreducible factors of a separable
 resolvent of a sextic `f` correspond to the orbits on the cosets of the Galois group of `f`, read
 through a numbering of its roots. Identifying the twin of `F[x]/(f)` with the algebra `F[x]/(R)` of
@@ -45,8 +45,8 @@ of `f`, which is not formalised here.
   of `PGL₂(𝔽₅)` has degree `6`.
 * `Equiv.Perm.quotientPglTwoFiveEquiv_smul`: `σ` acts on the labels of the cosets by `θ(σ)`.
 * `Algebra.quotientPglTwoFiveEquiv_smul_galoisSetPerm` (LMFDB `nf.sextic_twin`): the cosets of
-  `PGL₂(𝔽₅)` in `S₆`, permuted by the Galois action on a sextic algebra, form the Galois set of
-  its twin.
+  `PGL₂(𝔽₅)` in `S₆`, permuted by the Galois action on a sextic algebra, form the Galois set of its
+  twin.
 -/
 
 open Equiv MulAction MvPolynomial Perm Subgroup TauCeti
@@ -108,8 +108,8 @@ lemma rename_synthematicInvariant_eq_self_iff :
 /-- **The absolute resolvent of `PGL₂(𝔽₅) ≤ S₆`** (LMFDB `nf.sextic_twin`): the resolvent
 specification (Tau Ceti's `TauCeti.ResolventSpec`) of the image of `PGL₂(𝔽₅)` in `S₆`, with the
 invariant `Equiv.Perm.synthematicInvariant` of the synthematic total `T₅`, whose stabilizer is
-exactly that image. Its specialization at a sextic is the resolvent, of degree
-`[S₆ : PGL₂(𝔽₅)] = 6` (`Equiv.Perm.natDegree_specialize_pglTwoFiveResolventSpec`). -/
+exactly that image. Its specialization at a sextic is the resolvent, of degree `[S₆ : PGL₂(𝔽₅)] = 6`
+(`Equiv.Perm.natDegree_specialize_pglTwoFiveResolventSpec`). -/
 noncomputable def pglTwoFiveResolventSpec : ResolventSpec 6 :=
   ResolventSpec.mk' pglTwoFiveToPerm.range (synthematicInvariant roundRobinTotal)
     rename_synthematicInvariant_eq_self_iff
@@ -125,8 +125,8 @@ lemma index_range_pglTwoFiveToPerm : pglTwoFiveToPerm.range.index = 6 := by
   omega
 
 /-- **The absolute resolvent of `PGL₂(𝔽₅) ≤ S₆` has degree `[S₆ : PGL₂(𝔽₅)] = 6`** (LMFDB
-`nf.sextic_twin`): its specialization at any polynomial over a nonzero commutative ring has
-degree `6`. -/
+`nf.sextic_twin`): its specialization at any polynomial over a nonzero commutative ring has degree
+`6`. -/
 lemma natDegree_specialize_pglTwoFiveResolventSpec (R : Type*) [CommRing R] [Nontrivial R]
     (f : Polynomial R) : (pglTwoFiveResolventSpec.specialize R f).natDegree = 6 := by
   rw [ResolventSpec.natDegree_specialize, pglTwoFiveResolventSpec, ResolventSpec.mk'_H,
@@ -164,8 +164,8 @@ namespace Algebra
 
 variable {F A : Type*} [Field F] [CommRing A] [Algebra F A]
 
-/-- **The cosets of `PGL₂(𝔽₅)` in `S₆`, permuted by the Galois action on a sextic algebra, form
-the Galois set of its twin** (LMFDB `nf.sextic_twin`): for an `F`-algebra `A` whose Galois set is
+/-- **The cosets of `PGL₂(𝔽₅)` in `S₆`, permuted by the Galois action on a sextic algebra, form the
+Galois set of its twin** (LMFDB `nf.sextic_twin`): for an `F`-algebra `A` whose Galois set is
 labelled by `e`, an element `τ` of `Gal(F^sep/F)` acts through `ρ_A(τ)` on the cosets, which index
 the roots of a separable resolvent of `PGL₂(𝔽₅)`, as `θ(ρ_A(τ))` acts on their labels, that is, as
 on the Galois set of the twin of `A` (`Algebra.sexticTwinPerm`). -/

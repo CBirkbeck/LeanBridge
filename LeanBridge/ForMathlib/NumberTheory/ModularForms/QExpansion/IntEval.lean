@@ -3,17 +3,16 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.QExpansion.Generic
 /-!
 # Integer-arithmetic evaluation of E₄/E₆ polynomials
 
-The certification of q-coefficients reduces to `decide +kernel` on `evalEisList`, which evaluates
-a polynomial in the q-expansions of `E₄, E₆` over `ℚ`. Rational arithmetic in the kernel pays a
+The certification of q-coefficients reduces to `decide +kernel` on `evalEisList`, which evaluates a
+polynomial in the q-expansions of `E₄, E₆` over `ℚ`. Rational arithmetic in the kernel pays a
 gcd-normalization cost on every operation. Working over `ℤ` instead (clearing denominators by a
 common scale `D`) is ~2.8× faster and uses ~1.7× less memory.
 
-This file provides a `CommRing`-generic copy of the `evalEisList` machinery (`evalEisListG`),
-proves it commutes with ring homomorphisms (`evalEisListG_map`) and constant scaling
+This file provides a `CommRing`-generic copy of the `evalEisList` machinery (`evalEisListG`), proves
+it commutes with ring homomorphisms (`evalEisListG_map`) and constant scaling
 (`evalEisListG_smul_coeff`), and combines these into the bridge
 
-`evalEisList_eq_intCast_div`:
-  `evalEisList (Pz.map (fun t => (t.1, t.2.1, (t.2.2 : ℚ) / D))) N`
+`evalEisList_eq_intCast_div`: `evalEisList (Pz.map (fun t => (t.1, t.2.1, (t.2.2 : ℚ) / D))) N`
     `= (evalEisListZ Pz N).map (fun z => (z : ℚ) / D)`
 
 so the heavy kernel work can be done over `ℤ` (`evalEisListZ`) while the form-side bridge keeps
@@ -227,8 +226,8 @@ end Scale
 /-! ## Bridge: rational evaluation via integer arithmetic -/
 
 /-- The slow rational evaluation of a polynomial with coefficients `(z : ℚ) / D` equals the fast
-integer evaluation (over `ℤ`) with each result divided by `D`. The heavy `decide +kernel` work
-can therefore be performed over `ℤ`. -/
+integer evaluation (over `ℤ`) with each result divided by `D`. The heavy `decide +kernel` work can
+therefore be performed over `ℤ`. -/
 lemma evalEisList_eq_intCast_div (Pz : List (ℕ × ℕ × ℤ)) (D : ℤ) (N : ℕ) :
     evalEisList (Pz.map (fun t => (t.1, t.2.1, (t.2.2 : ℚ) / D))) N
       = (evalEisListZ Pz N).map (fun z : ℤ => (z : ℚ) / D) := by

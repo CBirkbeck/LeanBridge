@@ -4,11 +4,11 @@ import Mathlib.Algebra.Order.Sub.Unbundled.Hom
 /-!
 # The hidden slopes of an extension of `p`-adic fields
 
-Let `L / K` be a finite separable extension of nonarchimedean local fields of residue
-characteristic `p`, inside `K̄`, and let `L^Gal` be its Galois closure in `K̄`. LMFDB
-`lf.hidden_slopes` calls the multiset `S^Gal` of the Swan slopes of `L^Gal / K` the Galois Swan
-slopes of `L / K` (`IsNonarchimedeanLocalField.galoisSwanSlopes`), and the multiset `H` obtained by
-subtracting the multiset `S` of the Swan slopes of `L / K` from `S^Gal` its hidden Swan slopes
+Let `L / K` be a finite separable extension of nonarchimedean local fields of residue characteristic
+`p`, inside `K̄`, and let `L^Gal` be its Galois closure in `K̄`. LMFDB `lf.hidden_slopes` calls the
+multiset `S^Gal` of the Swan slopes of `L^Gal / K` the Galois Swan slopes of `L / K`
+(`IsNonarchimedeanLocalField.galoisSwanSlopes`), and the multiset `H` obtained by subtracting the
+multiset `S` of the Swan slopes of `L / K` from `S^Gal` its hidden Swan slopes
 (`IsNonarchimedeanLocalField.hiddenSwanSlopes`); the Galois Artin slopes and the hidden Artin slopes
 are defined in the same way from the Artin slopes. LMFDB `lf.visible_slopes` calls the slopes of
 `L / K` itself its visible slopes.
@@ -22,17 +22,16 @@ and hidden slopes of a field in this way, keeping the residue degrees and the ta
 `S` and `H`, and that the list of visible Artin slopes is a subset of the list of wild Artin slopes
 of the Galois closure: `S` is a sub-multiset of `S^Gal`. This is the theorem on the slopes of a
 subextension, applied to `L ⊆ L^Gal`. Let `G` be the group of `L^Gal / K`, with lower ramification
-groups `G_i` and Herbrand function `φ`, and let `Γ = Gal(L^Gal / L)`, with lower ramification
-groups `Γ_i = Γ ∩ G_i`. The Swan slope `φ(i)`, `i ≥ 1`, has multiplicity `v_p([G_i : G_{i + 1}])`
-in `S^Gal` and `v_p([G_i : Γ_i] / [G_{i + 1} : Γ_{i + 1}])` in `S`, and
+groups `G_i` and Herbrand function `φ`, and let `Γ = Gal(L^Gal / L)`, with lower ramification groups
+`Γ_i = Γ ∩ G_i`. The Swan slope `φ(i)`, `i ≥ 1`, has multiplicity `v_p([G_i : G_{i + 1}])` in
+`S^Gal` and `v_p([G_i : Γ_i] / [G_{i + 1} : Γ_{i + 1}])` in `S`, and
 `[G_i : G_{i + 1}] = ([G_i : Γ_i] / [G_{i + 1} : Γ_{i + 1}]) [Γ_i : Γ_{i + 1}]`. So the hidden Swan
 slopes are the `φ(i)`, `i ≥ 1`, each repeated `v_p([Γ_i : Γ_{i + 1}])` times
 (`IsNonarchimedeanLocalField.hiddenSwanSlopesOfSubgroup`).
 
-LMFDB `lf.slopes` calls the slope of every segment of its polygon an Artin slope, the slopes `0`
-and `1` of the segments that are not wild included. With these slopes counted once each, `S` is
-still a sub-multiset of `S^Gal`, so the statements of LMFDB `lf.hidden_slopes` hold for either
-list.
+LMFDB `lf.slopes` calls the slope of every segment of its polygon an Artin slope, the slopes `0` and
+`1` of the segments that are not wild included. With these slopes counted once each, `S` is still a
+sub-multiset of `S^Gal`, so the statements of LMFDB `lf.hidden_slopes` hold for either list.
 
 ## Main definitions
 
@@ -41,8 +40,8 @@ list.
 * `IsNonarchimedeanLocalField.hiddenSwanSlopes` and `IsNonarchimedeanLocalField.hiddenArtinSlopes`
   (LMFDB `lf.hidden_slopes`, `lf.visible_slopes`): the hidden Swan slopes `H` and the hidden Artin
   slopes.
-* `IsNonarchimedeanLocalField.hiddenSwanSlopesOfSubgroup`: the hidden Swan slopes of the fixed
-  field of a subgroup of the group of a Galois extension.
+* `IsNonarchimedeanLocalField.hiddenSwanSlopesOfSubgroup`: the hidden Swan slopes of the fixed field
+  of a subgroup of the group of a Galois extension.
 
 ## Main results
 
@@ -57,8 +56,8 @@ list.
   `IsNonarchimedeanLocalField.hullWildSwanSlopes_add_hiddenSwanSlopes` (LMFDB `lf.hidden_slopes`):
   `S` is a sub-multiset of `S^Gal`, and `S^Gal` is the multiset sum of `S` and `H`.
 * `IsNonarchimedeanLocalField.hullWildArtinSlopes_le_galoisArtinSlopes` and
-  `IsNonarchimedeanLocalField.hullWildArtinSlopes_add_hiddenArtinSlopes` (LMFDB
-  `lf.hidden_slopes`): the same for the Artin slopes.
+  `IsNonarchimedeanLocalField.hullWildArtinSlopes_add_hiddenArtinSlopes` (LMFDB `lf.hidden_slopes`):
+  the same for the Artin slopes.
 * `IsNonarchimedeanLocalField.map_add_one_galoisSwanSlopes` and
   `IsNonarchimedeanLocalField.map_add_one_hiddenSwanSlopes` (LMFDB `lf.hidden_slopes`): the Galois
   Artin slopes and the hidden Artin slopes are the corresponding Swan slopes plus `1`.
@@ -67,11 +66,11 @@ list.
 * `IsNonarchimedeanLocalField.hiddenSwanSlopes_of_normal`: a normal extension has no hidden slope.
 * `IsNonarchimedeanLocalField.hullSwanSlopeMultiset_le_galoisClosure`,
   `IsNonarchimedeanLocalField.hullSwanSlopeMultiset_add_galoisClosure_sub` and
-  `IsNonarchimedeanLocalField.map_add_one_hullSwanSlopeMultiset_sub` (LMFDB `lf.hidden_slopes`):
-  the statements of the knowl for the multisets of all the slopes.
-* `IsNonarchimedeanLocalField.hullSwanSlopeMultiset_galoisClosure_sub` (LMFDB
-  `lf.hidden_slopes`): with all the slopes counted, the hidden Swan slopes are those above
-  together with `-1` if `f = 1 < f^Gal` and with `0` if `ε = 1 < ε^Gal`.
+  `IsNonarchimedeanLocalField.map_add_one_hullSwanSlopeMultiset_sub` (LMFDB `lf.hidden_slopes`): the
+  statements of the knowl for the multisets of all the slopes.
+* `IsNonarchimedeanLocalField.hullSwanSlopeMultiset_galoisClosure_sub` (LMFDB `lf.hidden_slopes`):
+  with all the slopes counted, the hidden Swan slopes are those above together with `-1` if
+  `f = 1 < f^Gal` and with `0` if `ε = 1 < ε^Gal`.
 * `IsNonarchimedeanLocalField.count_hullWildArtinSlopes_of_mem_polygonEdgesWithSlope` (LMFDB
   `lf.visible_slopes`): the slope of a wild segment from `(n₁, c₁)` to `(n₂, c₂)`, with
   `n₂ / n₁ = p ^ k`, is listed `k` times.
@@ -165,10 +164,10 @@ of its Galois Swan slopes. -/
 noncomputable def hiddenSwanSlopes : Multiset ℝ :=
   galoisSwanSlopes L - hullWildSwanSlopes L
 
-/-- The **Galois Artin slopes** (LMFDB `lf.hidden_slopes`) of an extension `L / K` of
-nonarchimedean local fields inside `K̄`: the multiset of the wild Artin slopes (LMFDB `lf.slopes`)
-of `L^Gal / K`, for the Galois closure `L^Gal` of `L / K` in `K̄`. For `L / K` finite separable
-they are the wild Artin slopes of the group of `L^Gal / K`
+/-- The **Galois Artin slopes** (LMFDB `lf.hidden_slopes`) of an extension `L / K` of nonarchimedean
+local fields inside `K̄`: the multiset of the wild Artin slopes (LMFDB `lf.slopes`) of `L^Gal / K`,
+for the Galois closure `L^Gal` of `L / K` in `K̄`. For `L / K` finite separable they are the wild
+Artin slopes of the group of `L^Gal / K`
 (`IsNonarchimedeanLocalField.galoisArtinSlopes_eq_wildArtinSlopes`). -/
 noncomputable def galoisArtinSlopes : Multiset ℝ :=
   hullWildArtinSlopes (Algebra.galoisClosure K L)
@@ -205,8 +204,8 @@ lemma galoisSwanSlopes_eq_swanSlopes : galoisSwanSlopes L = swanSlopes K L :=
 
 /-- **The Galois Artin slopes are the wild Artin slopes of the Galois closure** (LMFDB
 `lf.hidden_slopes`, `lf.slope_content`): the Galois Artin slopes of a finite separable extension
-`L / K` inside `K̄`, read off the convex hull of the points of the subextensions of `L^Gal / K`,
-are the wild Artin slopes of `Gal(L^Gal / K)` (`IsNonarchimedeanLocalField.wildArtinSlopes`). -/
+`L / K` inside `K̄`, read off the convex hull of the points of the subextensions of `L^Gal / K`, are
+the wild Artin slopes of `Gal(L^Gal / K)` (`IsNonarchimedeanLocalField.wildArtinSlopes`). -/
 lemma galoisArtinSlopes_eq_wildArtinSlopes : galoisArtinSlopes L = wildArtinSlopes K L :=
   hullWildArtinSlopes_eq_wildArtinSlopesOfIsGalois _
 
@@ -230,8 +229,8 @@ lemma hullWildArtinSlopes_le_galoisArtinSlopes : hullWildArtinSlopes L ≤ galoi
   hullWildArtinSlopes_le_of_le (Algebra.le_galoisClosure L)
 
 /-- **The Galois Artin slopes are the Artin slopes and the hidden Artin slopes** (LMFDB
-`lf.hidden_slopes`): the Galois Artin slopes of a finite separable extension `L / K` inside `K̄`
-are its wild Artin slopes together with its hidden Artin slopes. -/
+`lf.hidden_slopes`): the Galois Artin slopes of a finite separable extension `L / K` inside `K̄` are
+its wild Artin slopes together with its hidden Artin slopes. -/
 lemma hullWildArtinSlopes_add_hiddenArtinSlopes :
     hullWildArtinSlopes L + hiddenArtinSlopes L = galoisArtinSlopes L :=
   add_tsub_cancel_of_le (hullWildArtinSlopes_le_galoisArtinSlopes L)
@@ -267,8 +266,8 @@ lemma hullSwanSlopeMultiset_le_galoisClosure :
 
 /-- **`S^Gal` is the multiset sum of `S` and `H` when all the Swan slopes are counted** (LMFDB
 `lf.hidden_slopes`): for a finite separable extension `L / K` inside `K̄`, the multiset of all the
-Swan slopes of `L^Gal / K` is the sum of that of `L / K` and of their difference. So the sentence
-of LMFDB `lf.hidden_slopes` also holds when its Swan slopes are all the Swan slopes of LMFDB
+Swan slopes of `L^Gal / K` is the sum of that of `L / K` and of their difference. So the sentence of
+LMFDB `lf.hidden_slopes` also holds when its Swan slopes are all the Swan slopes of LMFDB
 `lf.slopes`. -/
 lemma hullSwanSlopeMultiset_add_galoisClosure_sub : hullSwanSlopeMultiset L +
     (hullSwanSlopeMultiset (Algebra.galoisClosure K L) - hullSwanSlopeMultiset L) =
@@ -278,8 +277,8 @@ lemma hullSwanSlopeMultiset_add_galoisClosure_sub : hullSwanSlopeMultiset L +
 /-- **The hidden slopes when all the Swan slopes are counted** (LMFDB `lf.hidden_slopes`): for a
 finite separable extension `L / K` inside `K̄`, subtracting the multiset of all the Swan slopes of
 `L / K` from that of `L^Gal / K` gives the hidden Swan slopes of `L / K` together with `-1` if
-`L / K` has residue degree `1` and `L^Gal / K` does not, and with `0` if `L / K` has tame degree
-`1` and `L^Gal / K` does not. The LMFDB's hidden slopes are the wild ones,
+`L / K` has residue degree `1` and `L^Gal / K` does not, and with `0` if `L / K` has tame degree `1`
+and `L^Gal / K` does not. The LMFDB's hidden slopes are the wild ones,
 `IsNonarchimedeanLocalField.hiddenSwanSlopes`. -/
 lemma hullSwanSlopeMultiset_galoisClosure_sub : hullSwanSlopeMultiset (Algebra.galoisClosure K L) -
     hullSwanSlopeMultiset L =
@@ -289,8 +288,8 @@ lemma hullSwanSlopeMultiset_galoisClosure_sub : hullSwanSlopeMultiset (Algebra.g
 
 /-- **The hidden slopes among all the slopes** (LMFDB `lf.hidden_slopes`): for a finite separable
 extension `L / K` inside `K̄`, subtracting the multiset of all the Artin slopes of `L / K` from that
-of `L^Gal / K` gives the corresponding difference of the multisets of all the Swan slopes, plus
-`1`. -/
+of `L^Gal / K` gives the corresponding difference of the multisets of all the Swan slopes, plus `1`.
+-/
 lemma map_add_one_hullSwanSlopeMultiset_sub :
     (hullSwanSlopeMultiset (Algebra.galoisClosure K L) - hullSwanSlopeMultiset L).map (· + 1) =
       hullArtinSlopeMultiset (Algebra.galoisClosure K L) - hullArtinSlopeMultiset L := by
@@ -312,9 +311,9 @@ lemma count_hullWildArtinSlopes_of_mem_polygonEdgesWithSlope (hq : q.1 < q'.1)
     hsub (right_mem_segment ℝ q q'), hq, hsub, rfl⟩ (slope_mem_of_mem_polygonEdgesWithSlope hq hσ)
 
 /-- **The visible Artin slopes are wild Artin slopes of the Galois closure** (LMFDB
-`lf.visible_slopes`): for a finite separable extension `L / K` of nonarchimedean local fields
-inside `K̄`, the list of the visible Artin slopes of `L / K`, with multiplicities, is a sub-multiset
-of the list of the wild Artin slopes of its Galois closure. -/
+`lf.visible_slopes`): for a finite separable extension `L / K` of nonarchimedean local fields inside
+`K̄`, the list of the visible Artin slopes of `L / K`, with multiplicities, is a sub-multiset of the
+list of the wild Artin slopes of its Galois closure. -/
 lemma hullWildArtinSlopes_le_wildArtinSlopes : hullWildArtinSlopes L ≤ wildArtinSlopes K L :=
   (hullWildArtinSlopes_le_galoisArtinSlopes L).trans_eq (galoisArtinSlopes_eq_wildArtinSlopes L)
 

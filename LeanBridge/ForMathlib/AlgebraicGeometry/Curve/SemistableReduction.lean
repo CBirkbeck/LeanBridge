@@ -26,9 +26,9 @@ of `X`, with generic point `η`, has function field the residue field `κ(η)`:
   normalisation of `Z` above them, so that a node at which both branches of `X` lie on `Z` counts
   twice.
 
-The knowl states its condition on the special fibre alone, and this is how it is formalised here.
-A model whose structure morphism is nodal, Tau Ceti's `AffineAtWorstNodalOfRelativeDimensionOne`,
-has a nodal geometric special fibre. The comparison with the elliptic curve case (LMFDB
+The knowl states its condition on the special fibre alone, and this is how it is formalised here. A
+model whose structure morphism is nodal, Tau Ceti's `AffineAtWorstNodalOfRelativeDimensionOne`, has
+a nodal geometric special fibre. The comparison with the elliptic curve case (LMFDB
 `ec.semistable`), for which the knowl says that this is the equivalent notion, is not proved.
 
 The knowl's condition excludes the projective line with its smooth model, since a smooth curve has
@@ -55,8 +55,8 @@ contraction of rational tails. This is also the convention of the Stacks Project
   onto it.
 * `AlgebraicGeometry.Scheme.nonempty_algEquiv_functionField_componentNormalization`: the function
   field of the normalisation of a component is the residue field at its generic point.
-* `AlgebraicGeometry.Scheme.isFunctionField_component`: the function field of a component of a
-  curve is an algebraic function field of one variable.
+* `AlgebraicGeometry.Scheme.isFunctionField_component`: the function field of a component of a curve
+  is an algebraic function field of one variable.
 * `AlgebraicGeometry.Scheme.isSemistableOver_iff_of_smooth`: a smooth curve is semistable exactly
   when none of its components has genus zero.
 * `TauCeti.Model.atWorstNodal_geometricSpecialFiber`: the geometric special fibre of a nodal model
@@ -84,8 +84,8 @@ lemma closure_componentGenericPoint : closure {componentGenericPoint Z} = Z.1 :=
 
 /-- The **normalisation of an irreducible component** `Z` of a scheme `X`: the relative
 normalisation of `X` in the spectrum of the residue field `κ(η)` at the generic point `η` of `Z`,
-which is the function field of `Z`. Over an affine open `Spec A` of `X` containing `η`, with `η`
-the prime `𝔭` of `A`, it is the spectrum of the integral closure of `A / 𝔭` in its fraction field
+which is the function field of `Z`. Over an affine open `Spec A` of `X` containing `η`, with `η` the
+prime `𝔭` of `A`, it is the spectrum of the integral closure of `A / 𝔭` in its fraction field
 `κ(η)`, and over an affine open not containing `η` it is empty. -/
 noncomputable def componentNormalization : Scheme :=
   (X.fromSpecResidueField (componentGenericPoint Z)).normalization

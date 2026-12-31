@@ -6,12 +6,12 @@ import TauCeti.NumberTheory.IntegralLattice.ClassNumber
 # The `p`-neighbour adjacency matrix of a genus
 
 Let `𝒢` be the genus of an integral lattice `L`, with classes `L₁, …, L_h`. The `p`-neighbour
-adjacency graph of `𝒢` (LMFDB `lattice.pneighbor_adjacency`) is the weighted directed graph on
-these classes with an edge from `L_i` to `L_j` weighted by the number of `p`-neighbours of `L_i`
-(LMFDB `lattice.pneighbor`, Tau Ceti's `TauCeti.IntegralLattice.IsNeighbor`) isometric to `L_j`;
-its adjacency matrix is the `p`-neighbour adjacency matrix. Here the classes are Tau Ceti's
-`TauCeti.IntegralLattice.genusClasses`, the isometry classes of the lattices in the ambient space
-of `L` with the genus of `L`, and the weighted graph is its matrix of weights, indexed by them.
+adjacency graph of `𝒢` (LMFDB `lattice.pneighbor_adjacency`) is the weighted directed graph on these
+classes with an edge from `L_i` to `L_j` weighted by the number of `p`-neighbours of `L_i` (LMFDB
+`lattice.pneighbor`, Tau Ceti's `TauCeti.IntegralLattice.IsNeighbor`) isometric to `L_j`; its
+adjacency matrix is the `p`-neighbour adjacency matrix. Here the classes are Tau Ceti's
+`TauCeti.IntegralLattice.genusClasses`, the isometry classes of the lattices in the ambient space of
+`L` with the genus of `L`, and the weighted graph is its matrix of weights, indexed by them.
 
 The weights are finite: a `p`-neighbour `M` of `L` satisfies `p L ⊆ L ∩ M ⊆ M ⊆ p⁻¹ L`, and only
 finitely many lattices lie between `p L` and `p⁻¹ L`. They do not depend on the representatives of
@@ -37,8 +37,8 @@ that `y' - k y ∈ L` for an integer `k` are then equal, since `2 k B(y, y' - k 
   lattice has finitely many `p`-neighbours.
 * `TauCeti.IntegralLattice.neighborCount_congr_left` and
   `TauCeti.IntegralLattice.neighborCount_congr_right`: the counts depend only on isometry classes.
-* `TauCeti.IntegralLattice.neighborAdjacencyMatrix_apply` (LMFDB `lattice.pneighbor_adjacency`):
-  the entries of the matrix, for any representatives of the classes.
+* `TauCeti.IntegralLattice.neighborAdjacencyMatrix_apply` (LMFDB `lattice.pneighbor_adjacency`): the
+  entries of the matrix, for any representatives of the classes.
 * `TauCeti.IntegralLattice.IsNeighbor.mem_carrier_iff`,
   `TauCeti.IntegralLattice.IsNeighbor.exists_add_zsmul_eq` and
   `TauCeti.IntegralLattice.IsNeighbor.eq_of_sub_zsmul_mem`: at an odd prime not dividing the
@@ -129,9 +129,9 @@ lemma finite_setOfPred_isNeighbor_isometry :
 private lemma transport_transport_symm (e : V ≃ₗ[ℚ] V) : (M.transport e).transport e.symm = M :=
   (M.transportIsometry e).transport_symm_eq
 
-/-- **The counts depend only on the isometry class of the source**: an isometry `L ≅ L'` carries
-the `p`-neighbours of `L` isometric to `N` bijectively to those of `L'`, by transport along its
-ambient equivalence. -/
+/-- **The counts depend only on the isometry class of the source**: an isometry `L ≅ L'` carries the
+`p`-neighbours of `L` isometric to `N` bijectively to those of `L'`, by transport along its ambient
+equivalence. -/
 lemma neighborCount_congr_left (e : Isometry L L') :
     neighborCount L N p = neighborCount L' N p := by
   let E : IntegralLattice V ≃ IntegralLattice V :=
@@ -239,8 +239,8 @@ lemma IsNeighbor.exists_add_zsmul_eq (h : L.IsNeighbor M p) (hp : p.Prime) (hyM 
     exact ⟨k, hk, n, rfl⟩
 
 /-- **Two neighbours through the same line of `L / p L` are equal** (LMFDB
-`lattice.pneighbor_adjacency`): let `p` be an odd prime coprime to the discriminant of `L`, and
-`M`, `M'` two `p`-neighbours of `L` with vectors `y ∈ M` and `y' ∈ M'` outside `L` such that
+`lattice.pneighbor_adjacency`): let `p` be an odd prime coprime to the discriminant of `L`, and `M`,
+`M'` two `p`-neighbours of `L` with vectors `y ∈ M` and `y' ∈ M'` outside `L` such that
 `y' - k y ∈ L` for an integer `k`. Then `M = M'`. -/
 lemma IsNeighbor.eq_of_sub_zsmul_mem (h : L.IsNeighbor M p) (h' : L.IsNeighbor M' p) (hp : p.Prime)
     (hp₂ : p ≠ 2) (hd : p.Coprime L.discriminant) (hyM : y ∈ M.carrier) (hyL : y ∉ L.carrier)

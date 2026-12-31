@@ -5,17 +5,16 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.NewformLabel
 
 The LMFDB defines two kinds of newforms in `M_k^new(N, χ) = E_k^new(N, χ) ⊕ S_k^new(N, χ)` (LMFDB
 `cmf.new_subspaces`): the Eisenstein newforms of `E_k^new(N, χ)` (LMFDB `cmf.eisenstein_newform`)
-and the cuspidal newforms of `S_k^new(N, χ)` (LMFDB `cmf.newform`). It labels their Galois orbits
-by `N.k.A.a.x` and the newforms over `ℂ` by `N.k.A.a.x.n.i` (LMFDB `cmf.labels`), where the letter
-`A` is the automorphic type, `E` for Eisenstein and `C` for cuspidal, and the other fields are those
-of the labels of the two kinds: LMFDB `cmf.eisenstein_label`
+and the cuspidal newforms of `S_k^new(N, χ)` (LMFDB `cmf.newform`). It labels their Galois orbits by
+`N.k.A.a.x` and the newforms over `ℂ` by `N.k.A.a.x.n.i` (LMFDB `cmf.labels`), where the letter `A`
+is the automorphic type, `E` for Eisenstein and `C` for cuspidal, and the other fields are those of
+the labels of the two kinds: LMFDB `cmf.eisenstein_label`
 (`ModularForm.EisensteinNewformOrbit.lmfdbLabel`, `ModularForm.EisensteinNewform.lmfdbLabel`) and
-LMFDB `cmf.label` (`HeckeRing.GL2.NewformOrbit.lmfdbLabel`, `HeckeRing.GL2.Newform.lmfdbLabel`);
-in particular the letters `x` of the Eisenstein orbits and of the cuspidal orbits of a space are
+LMFDB `cmf.label` (`HeckeRing.GL2.NewformOrbit.lmfdbLabel`, `HeckeRing.GL2.Newform.lmfdbLabel`); in
+particular the letters `x` of the Eisenstein orbits and of the cuspidal orbits of a space are
 assigned separately. The type separates the two kinds, and the labels of each kind determine what
-they label, so the joint labels do too.
-For a cuspidal newform the LMFDB may omit the type from both labels, which gives the labels of
-LMFDB `cmf.label` (`ModularForm.TypedLabel.toShortString`,
+they label, so the joint labels do too. For a cuspidal newform the LMFDB may omit the type from both
+labels, which gives the labels of LMFDB `cmf.label` (`ModularForm.TypedLabel.toShortString`,
 `ModularForm.TypedEmbeddedLabel.toShortString`).
 
 ## Main definitions
@@ -52,8 +51,8 @@ inductive AutomorphicType
   | cuspidal
   deriving DecidableEq
 
-/-- The letter `A` of an automorphic type in the labels (LMFDB `cmf.labels`): `E` for Eisenstein
-and `C` for cuspidal. -/
+/-- The letter `A` of an automorphic type in the labels (LMFDB `cmf.labels`): `E` for Eisenstein and
+`C` for cuspidal. -/
 def AutomorphicType.letter : AutomorphicType → String
   | .eisenstein => "E"
   | .cuspidal => "C"

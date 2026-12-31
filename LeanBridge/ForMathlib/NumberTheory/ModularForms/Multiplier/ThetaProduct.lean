@@ -10,8 +10,8 @@ expansion
 
 `θ(z) = ∏_{n ≥ 1} (1 + q^(2n-1))² (1 - q^(2n))`, where `q = e^{2πiz}`,
 
-by the Jacobi triple product identity, and is a quotient of values of the Dedekind eta function
-`η` in two ways:
+by the Jacobi triple product identity, and is a quotient of values of the Dedekind eta function `η`
+in two ways:
 
 `θ(z) = η(2z)⁵ / (η(z)² η(4z)²) = η(z + 1/2)² / η(2z + 1)`.
 
@@ -25,10 +25,10 @@ this file restates them for the theta function of level `4`.
 
 ## Main results
 
-* `ModularForm.hasProd_thetaSeries` (LMFDB `mf.half_integral_weight.theta`): the product
-  expansion of `θ`, which converges to `θ(z)`.
-* `ModularForm.thetaSeries_eq_tprod` (LMFDB `mf.half_integral_weight.theta`): the product
-  expansion of `θ` as an equation.
+* `ModularForm.hasProd_thetaSeries` (LMFDB `mf.half_integral_weight.theta`): the product expansion
+  of `θ`, which converges to `θ(z)`.
+* `ModularForm.thetaSeries_eq_tprod` (LMFDB `mf.half_integral_weight.theta`): the product expansion
+  of `θ` as an equation.
 * `ModularForm.thetaSeries_eq_eta_pow_five_div` (LMFDB `mf.half_integral_weight.theta`):
   `θ(z) = η(2z)⁵ / (η(z)² η(4z)²)`.
 * `ModularForm.thetaSeries_eq_eta_sq_div` (LMFDB `mf.half_integral_weight.theta`):

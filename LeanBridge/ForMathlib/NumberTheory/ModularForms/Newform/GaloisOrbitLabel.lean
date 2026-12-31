@@ -16,10 +16,9 @@ rational integers (`HeckeRing.GL2.Newform.exists_int_coeffTrace`); they are kept
 agrees with that of `ℤ`.
 
 The space `S_k^{new}(N, [χ])` is the sum of the spaces `S_k^{new}(N, χ')` over the characters `χ'`
-in the Galois orbit `[χ]` of `χ` (Tau Ceti's `MulChar.galoisOrbit`), so the newform orbits in it
-are those whose nebentypus lies in `[χ]`. Galois conjugate newforms have Galois conjugate
-nebentypus, so `[χ]` is an invariant of the newform orbit
-(`HeckeRing.GL2.NewformOrbit.characterOrbit`).
+in the Galois orbit `[χ]` of `χ` (Tau Ceti's `MulChar.galoisOrbit`), so the newform orbits in it are
+those whose nebentypus lies in `[χ]`. Galois conjugate newforms have Galois conjugate nebentypus, so
+`[χ]` is an invariant of the newform orbit (`HeckeRing.GL2.NewformOrbit.characterOrbit`).
 
 The position of an orbit is the number of orbits of its space with a smaller trace sequence. It is a
 strictly increasing function of the trace sequence on the orbits of a space, smaller than their
@@ -37,10 +36,10 @@ The knowl lists the labels as `a, b, c, …, z, aa, ba, …`; the letter code wr
   orbit, which determines its space of newforms `S_k^{new}(N, [χ])`.
 * `HeckeRing.GL2.NewformOrbit.traceSeq`: the trace sequence `(Tr(a₁), Tr(a₂), …)` of a newform
   orbit, in the lexicographic order (LMFDB `cmf.hecke_galois_orbit`).
-* `HeckeRing.GL2.NewformOrbit.labelIndex`: the position of a newform orbit in its space
-  (LMFDB `cmf.hecke_galois_orbit`).
-* `HeckeRing.GL2.NewformOrbit.letterLabel`: the letter label of a newform orbit
-  (LMFDB `cmf.hecke_galois_orbit`).
+* `HeckeRing.GL2.NewformOrbit.labelIndex`: the position of a newform orbit in its space (LMFDB
+  `cmf.hecke_galois_orbit`).
+* `HeckeRing.GL2.NewformOrbit.letterLabel`: the letter label of a newform orbit (LMFDB
+  `cmf.hecke_galois_orbit`).
 
 ## Main results
 
@@ -131,8 +130,8 @@ lemma IsGaloisConjugate.galoisOrbit_dirichletLift_eq (hfg : f.IsGaloisConjugate 
   hfg.elim fun _ hσ ↦ MulChar.galoisOrbit_eq_galoisOrbit_iff.mpr hσ.dirichletLift_mem_galoisOrbit
 
 variable (f) in
-/-- **The traces of the coefficients of a newform are integers**, in every weight
-(LMFDB `cmf.hecke_galois_orbit`): the coefficients are algebraic integers. -/
+/-- **The traces of the coefficients of a newform are integers**, in every weight (LMFDB
+`cmf.hecke_galois_orbit`): the coefficients are algebraic integers. -/
 lemma exists_int_coeffTrace (n : ℕ) : ∃ m : ℤ, f.coeffTrace n = m := by
   have hn : IsIntegral ℤ (f.orbitQExpansion.coeff n) :=
     (isIntegral_algHom_iff (CoefficientField f).val.toIntAlgHom Subtype.val_injective).mp <| by
@@ -146,32 +145,32 @@ namespace NewformOrbit
 
 variable (O : NewformOrbit N k) {O' : NewformOrbit N k}
 
-/-- The **Galois orbit `[χ]` of the nebentypus** of a newform orbit
-(LMFDB `cmf.hecke_galois_orbit`): the Galois orbit of the nebentypus of any of its newforms, as
-Dirichlet characters, which does not depend on the newform. The newform orbit lies in the space of
-newforms `S_k^{new}(N, [χ])`. -/
+/-- The **Galois orbit `[χ]` of the nebentypus** of a newform orbit (LMFDB
+`cmf.hecke_galois_orbit`): the Galois orbit of the nebentypus of any of its newforms, as Dirichlet
+characters, which does not depend on the newform. The newform orbit lies in the space of newforms
+`S_k^{new}(N, [χ])`. -/
 noncomputable def characterOrbit : Set (DirichletCharacter ℂ N) :=
   Quotient.lift (fun f : Newform N k ↦ f.dirichletLift.galoisOrbit)
     (fun (f g : Newform N k) (h : f.IsGaloisConjugate g) ↦ h.galoisOrbit_dirichletLift_eq.symm) O
 
-/-- The **trace sequence** `(Tr(a₁), Tr(a₂), Tr(a₃), …)` of a newform orbit
-(LMFDB `cmf.hecke_galois_orbit`), where `Tr` is the trace from the coefficient field to `ℚ`, as an
-element of the sequences `ℕ → ℚ` with the lexicographic order. It is indexed from `0`, the term
-of index `n` being `Tr(aₙ₊₁)`, and does not depend on the newform of the orbit. -/
+/-- The **trace sequence** `(Tr(a₁), Tr(a₂), Tr(a₃), …)` of a newform orbit (LMFDB
+`cmf.hecke_galois_orbit`), where `Tr` is the trace from the coefficient field to `ℚ`, as an element
+of the sequences `ℕ → ℚ` with the lexicographic order. It is indexed from `0`, the term of index `n`
+being `Tr(aₙ₊₁)`, and does not depend on the newform of the orbit. -/
 noncomputable def traceSeq : Lex (ℕ → ℚ) :=
   Quotient.lift (fun f : Newform N k ↦ toLex fun n ↦ f.coeffTrace (n + 1))
     (fun (f g : Newform N k) (h : f.IsGaloisConjugate g) ↦
       congrArg toLex (funext fun n ↦ h.coeffTrace_eq (n + 1))) O
 
-/-- The **position** of a newform orbit in its space of newforms `S_k^{new}(N, [χ])`
-(LMFDB `cmf.hecke_galois_orbit`), counted from `0`: the number of newform orbits of the same space
-whose trace sequence is lexicographically smaller. -/
+/-- The **position** of a newform orbit in its space of newforms `S_k^{new}(N, [χ])` (LMFDB
+`cmf.hecke_galois_orbit`), counted from `0`: the number of newform orbits of the same space whose
+trace sequence is lexicographically smaller. -/
 noncomputable def labelIndex : ℕ :=
   {O' : NewformOrbit N k | O'.characterOrbit = O.characterOrbit ∧ O'.traceSeq < O.traceSeq}.ncard
 
-/-- The **letter label** of a newform orbit in its space of newforms
-(LMFDB `cmf.hecke_galois_orbit`): the letter code `a, b, …, z, ba, bb, …` of its position, the
-orbits of the space being ordered by their trace sequences. -/
+/-- The **letter label** of a newform orbit in its space of newforms (LMFDB
+`cmf.hecke_galois_orbit`): the letter code `a, b, …, z, ba, bb, …` of its position, the orbits of
+the space being ordered by their trace sequences. -/
 noncomputable def letterLabel : String :=
   DirichletCharacter.letterCode O.labelIndex
 
@@ -215,14 +214,14 @@ lemma labelIndex_eq_iff (h : O'.characterOrbit = O.characterOrbit) :
   · exact traceSeq_injective heq
   · exact absurd hO (labelIndex_lt_labelIndex O' h.symm hgt).ne'
 
-/-- **Distinct newform orbits of a space have distinct letter labels**, in every weight
-(LMFDB `cmf.hecke_galois_orbit`): their positions are distinct, and the letter code is injective. -/
+/-- **Distinct newform orbits of a space have distinct letter labels**, in every weight (LMFDB
+`cmf.hecke_galois_orbit`): their positions are distinct, and the letter code is injective. -/
 lemma letterLabel_eq_iff (h : O'.characterOrbit = O.characterOrbit) :
     O'.letterLabel = O.letterLabel ↔ O' = O :=
   DirichletCharacter.letterCode_injective.eq_iff.trans <| labelIndex_eq_iff O h
 
-/-- **The positions of the newform orbits of a space are `0, …, m - 1`**, where `m` is the number
-of orbits of the space, in every weight (LMFDB `cmf.hecke_galois_orbit`): the orbits of a space of
+/-- **The positions of the newform orbits of a space are `0, …, m - 1`**, where `m` is the number of
+orbits of the space, in every weight (LMFDB `cmf.hecke_galois_orbit`): the orbits of a space of
 newforms are labelled by the letter codes of `0, …, m - 1`. -/
 lemma image_labelIndex : labelIndex ''
     {O' : NewformOrbit N k | O'.characterOrbit = O.characterOrbit} =

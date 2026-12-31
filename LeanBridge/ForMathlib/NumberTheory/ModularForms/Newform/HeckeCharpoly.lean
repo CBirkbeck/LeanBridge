@@ -47,18 +47,18 @@ variable {N : ℕ} [NeZero N] {k : ℤ} {f g : Newform N k} {p : ℕ} (hp : p.Pr
   {T T' : Set Nat.Primes}
 
 variable (f) in
-/-- The **Hecke characteristic polynomial** of a newform `f` at a prime `p`
-(LMFDB `cmf.heckecharpolys`): the characteristic polynomial of the Hecke operator `T_p` acting on
-the newform subspace `V_f`. The LMFDB computes it on the rational structure of `V_f`, which gives
-the same polynomial, with integer coefficients. -/
+/-- The **Hecke characteristic polynomial** of a newform `f` at a prime `p` (LMFDB
+`cmf.heckecharpolys`): the characteristic polynomial of the Hecke operator `T_p` acting on the
+newform subspace `V_f`. The LMFDB computes it on the rational structure of `V_f`, which gives the
+same polynomial, with integer coefficients. -/
 noncomputable def heckeCharpoly : ℂ[X] :=
   haveI : NeZero p := ⟨hp.ne_zero⟩
   ((heckeTCuspNat k p).restrict fun _ ↦ heckeTCuspNat_mem_newformSubspace hp :
     Module.End ℂ f.newformSubspace).charpoly
 
 variable (f) in
-/-- **The Hecke characteristic polynomial of `f` at `p` is `∏_{g ∈ [f]} (X - a_p(g))`**: the
-Galois orbit of `f` is a basis of `V_f` of eigenvectors of `T_p`, with eigenvalues `a_p(g)`. -/
+/-- **The Hecke characteristic polynomial of `f` at `p` is `∏_{g ∈ [f]} (X - a_p(g))`**: the Galois
+orbit of `f` is a basis of `V_f` of eigenvectors of `T_p`, with eigenvalues `a_p(g)`. -/
 lemma heckeCharpoly_eq_prod : f.heckeCharpoly hp = ∏ g ∈ f.finite_galoisOrbit.toFinset,
     (X - C ((qExpansion 1 g.toCuspForm).coeff p)) := by
   classical

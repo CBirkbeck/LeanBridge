@@ -8,13 +8,13 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Complete
 # The rational Sato–Tate groups of weight `0` and degree `1`
 
 The Sato–Tate groups of weight `0` and degree `1` that the LMFDB uses are the finite subgroups
-`μ(n)` of the unitary group `U(1)`, one for each number `n` of components (LMFDB
-`st_group.label`); in LeanBridge's `SatoTateGroup`, whose groups of even weight lie in
-`O(1) = {±1}`, only `μ(1)` and `μ(2)` occur (a recorded issue of LMFDB `st_group.definition`). Only
-two of them are rational (LMFDB `rcs.cande.st_group`). Every component of a finite group is a
-point, so a finite subgroup `K` of `U(1)` is rational (`SatoTateGroup.IsRationalSubgroup`) when the
-irreducible characters of `GL₁(ℂ)` take integer values on `K`. These characters are those of Tau
-Ceti's rational Weyl modules, and for `GL₁` the character of the one of weight `(k)` is `g ↦ gᵏ`
+`μ(n)` of the unitary group `U(1)`, one for each number `n` of components (LMFDB `st_group.label`);
+in LeanBridge's `SatoTateGroup`, whose groups of even weight lie in `O(1) = {±1}`, only `μ(1)` and
+`μ(2)` occur (a recorded issue of LMFDB `st_group.definition`). Only two of them are rational (LMFDB
+`rcs.cande.st_group`). Every component of a finite group is a point, so a finite subgroup `K` of
+`U(1)` is rational (`SatoTateGroup.IsRationalSubgroup`) when the irreducible characters of `GL₁(ℂ)`
+take integer values on `K`. These characters are those of Tau Ceti's rational Weyl modules, and for
+`GL₁` the character of the one of weight `(k)` is `g ↦ gᵏ`
 (`LeanBridge.character_rationalWeylRep_fin_one`). For `k = 1` an element of `K` is then an integer
 of absolute value `1`, so `K` lies in `O(1) = {±1}`. Conversely the character of every
 finite-dimensional representation of `GL₁(ℂ)` is an integer at `±1`, as `-1` acts as an involution,
@@ -28,15 +28,15 @@ long as the identity character `g ↦ g` is one; and every Sato–Tate group of 
 * `LeanBridge.character_rationalWeylRep_fin_one`: the character of the rational Weyl module of a
   dominant weight `(k)` of `GL₁(ℂ)` is `g ↦ det g ^ k`.
 * `SatoTateGroup.le_ambientGroup_zero_one_iff`: the subgroups of `O(1)` are `1` and `O(1)`.
-* `SatoTateGroup.exists_setIntegral_character_div_eq_intCast`: a subgroup of `O(1) = {±1}`
-  satisfies the rationality condition for every finite-dimensional representation of `GL₁(ℂ)`.
+* `SatoTateGroup.exists_setIntegral_character_div_eq_intCast`: a subgroup of `O(1) = {±1}` satisfies
+  the rationality condition for every finite-dimensional representation of `GL₁(ℂ)`.
 * `SatoTateGroup.isRationalSubgroup_iff_le_ambientGroup` (LMFDB `rcs.cande.st_group`): a finite
   subgroup of `U(1)` is rational exactly when it lies in `O(1) = {±1}`.
 * `SatoTateGroup.setOfPred_isRationalSubgroup_eq` and
   `SatoTateGroup.ncard_setOfPred_isRationalSubgroup` (LMFDB `rcs.cande.st_group`): the rational
   Sato–Tate groups of weight `0` and degree `1` are the two groups `μ(1) = 1` and `μ(2) = O(1)`.
-* `SatoTateGroup.isRational_of_weight_eq_zero_of_degree_eq_one`: every Sato–Tate group of weight
-  `0` and degree `1` in LeanBridge's sense is rational.
+* `SatoTateGroup.isRational_of_weight_eq_zero_of_degree_eq_one`: every Sato–Tate group of weight `0`
+  and degree `1` in LeanBridge's sense is rational.
 -/
 
 open Matrix MeasureTheory TauCeti LeanBridge
@@ -141,8 +141,8 @@ lemma exists_character_eq_intCast_of_mem_ambientGroup (hA : A ∈ ambientGroup 0
 `GL₁(ℂ)`**: the average over each component, a point, of the character of a finite-dimensional
 representation `ρ` of `GL₁(ℂ)` is an integer, as `ρ(-1)` is an involution, of trace
 `dim V - 2 dim ker(1 + ρ(-1))`. So the rationality of `μ(1)` and `μ(2)` does not depend on which
-representations of `GL₁(ℂ)` are counted as its irreducible characters in LMFDB
-`st_group.rational`. -/
+representations of `GL₁(ℂ)` are counted as its irreducible characters in LMFDB `st_group.rational`.
+-/
 lemma exists_setIntegral_character_div_eq_intCast [MeasurableSpace K] [BorelSpace K]
     (h : K ≤ ambientGroup 0 1) (g : K) : ∃ n : ℤ, (∫ x in connectedComponent g,
       ρ.character (Unitary.toUnits (x : unitaryGroup (Fin 1) ℂ)) ∂haarProb K) /
@@ -151,9 +151,9 @@ lemma exists_setIntegral_character_div_eq_intCast [MeasurableSpace K] [BorelSpac
   exact exists_character_eq_intCast_of_mem_ambientGroup ρ (h g.2)
 
 /-- **A finite subgroup of `U(1)` is rational exactly when it lies in `O(1) = {±1}`** (LMFDB
-`rcs.cande.st_group`): its components are points, where the character `g ↦ g` of `GL₁(ℂ)` must
-take integer values, and an integer of absolute value `1` is `±1`; conversely every character of
-`GL₁(ℂ)` is an integer at `±1`. -/
+`rcs.cande.st_group`): its components are points, where the character `g ↦ g` of `GL₁(ℂ)` must take
+integer values, and an integer of absolute value `1` is `±1`; conversely every character of `GL₁(ℂ)`
+is an integer at `±1`. -/
 lemma isRationalSubgroup_iff_le_ambientGroup (hK : IsClosed (K : Set (unitaryGroup (Fin 1) ℂ))) :
     IsRationalSubgroup K hK ↔ K ≤ ambientGroup 0 1 := by
   let _ : MeasurableSpace K := borel K
@@ -169,9 +169,9 @@ lemma isRationalSubgroup_iff_le_ambientGroup (hK : IsClosed (K : Set (unitaryGro
   rw [hn', star_intCast] at hu
   rwa [mem_ambientGroup_zero_one_iff_mul_self_eq_one, hn']
 
-/-- **The two rational Sato–Tate groups of weight `0` and degree `1`** (LMFDB
-`rcs.cande.st_group`): the finite subgroups of `U(1)` that are rational are the trivial group
-`μ(1)` and `O(1) = μ(2) = {±1}`. -/
+/-- **The two rational Sato–Tate groups of weight `0` and degree `1`** (LMFDB `rcs.cande.st_group`):
+the finite subgroups of `U(1)` that are rational are the trivial group `μ(1)` and
+`O(1) = μ(2) = {±1}`. -/
 lemma setOfPred_isRationalSubgroup_eq : {K : Subgroup (unitaryGroup (Fin 1) ℂ) | Finite K ∧
     ∃ hK : IsClosed (K : Set (unitaryGroup (Fin 1) ℂ)), IsRationalSubgroup K hK} =
       {⊥, ambientGroup 0 1} := by

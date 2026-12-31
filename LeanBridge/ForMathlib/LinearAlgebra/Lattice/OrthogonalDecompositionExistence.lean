@@ -7,26 +7,26 @@ import TauCeti.Order.SupIndep
 # Existence of orthogonal decompositions into indecomposable lattices
 
 Every integral lattice (LMFDB `lattice.orthogonal_decomposition`), of any signature, degenerate or
-not, has an orthogonal decomposition `L = L₁ ⊕ ⋯ ⊕ L_r` into (orthogonally) indecomposable
-summands, by induction on the rank: a nonzero lattice that is not indecomposable is an orthogonal
-sum of two nonzero lattices of smaller rank. The summand `Lᵢ`, a submodule of `L`, is the lattice
+not, has an orthogonal decomposition `L = L₁ ⊕ ⋯ ⊕ L_r` into (orthogonally) indecomposable summands,
+by induction on the rank: a nonzero lattice that is not indecomposable is an orthogonal sum of two
+nonzero lattices of smaller rank. The summand `Lᵢ`, a submodule of `L`, is the lattice
 `L.restrict Lᵢ` of Tau Ceti, with the restricted form.
 
 An orthogonal decomposition is the same as a basis of `L` in which the Gram matrix is block
-diagonal: the union of bases of the summands is such a basis, the blocks being the Gram matrices
-of the summands, and conversely the blocks of such a basis span the summands of an orthogonal
+diagonal: the union of bases of the summands is such a basis, the blocks being the Gram matrices of
+the summands, and conversely the blocks of such a basis span the summands of an orthogonal
 decomposition.
 
 The uniqueness of the decomposition into indecomposable summands, up to the order of the summands,
 holds for definite lattices (Eichler's theorem, with Kneser's proof; it fails for indefinite
 lattices, see `LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecomposition`). Both are
-proved in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionUniqueness`, the
-first from Tau Ceti's `LinearMap.BilinForm.eq_orthComponents_iff`.
+proved in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.OrthogonalDecompositionUniqueness`, the first
+from Tau Ceti's `LinearMap.BilinForm.eq_orthComponents_iff`.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsOrthogonallyIndecomposable`: a `ℤ`-valued bilinear form on a nonzero
-  module that is not the orthogonal sum of two forms on nonzero modules.
+* `LinearMap.BilinForm.IsOrthogonallyIndecomposable`: a `ℤ`-valued bilinear form on a nonzero module
+  that is not the orthogonal sum of two forms on nonzero modules.
 
 ## Main results
 
@@ -59,9 +59,9 @@ variable {M : Type u} [AddCommGroup M] {B : BilinForm ℤ M} {M' : Type*} [AddCo
   {B' : BilinForm ℤ M'}
 
 variable (B) in
-/-- A `ℤ`-valued bilinear form `B` on `M` is (orthogonally) **indecomposable** if `M` is nonzero
-and is not the direct sum of two nonzero submodules orthogonal to each other. For the integral form
-of an integral lattice `L` this is `TauCeti.IntegralLattice.IsOrthogonallyIndecomposable L` (LMFDB
+/-- A `ℤ`-valued bilinear form `B` on `M` is (orthogonally) **indecomposable** if `M` is nonzero and
+is not the direct sum of two nonzero submodules orthogonal to each other. For the integral form of
+an integral lattice `L` this is `TauCeti.IntegralLattice.IsOrthogonallyIndecomposable L` (LMFDB
 `lattice.orthogonal_decomposition`). -/
 def IsOrthogonallyIndecomposable : Prop :=
   Nontrivial M ∧ ∀ P Q : Submodule ℤ M, IsCompl P Q → (∀ x ∈ P, ∀ y ∈ Q, B x y = 0) →
@@ -142,10 +142,10 @@ lemma isOrthogonallyIndecomposable_restrict_iff (N : Submodule ℤ L) :
     ((L.restrictCarrierEquiv N).symm y)).symm
 
 /-- **Every integral lattice has an orthogonal decomposition into indecomposable summands** (LMFDB
-`lattice.orthogonal_decomposition`): for every integral lattice `L`, of any signature, degenerate
-or not, there are submodules `L₁, …, L_r` forming an orthogonal decomposition of `L` such that each
-lattice `Lᵢ` (`L.restrict Lᵢ`, with the restricted form) is indecomposable. The zero lattice has
-the empty decomposition, `r = 0`. -/
+`lattice.orthogonal_decomposition`): for every integral lattice `L`, of any signature, degenerate or
+not, there are submodules `L₁, …, L_r` forming an orthogonal decomposition of `L` such that each
+lattice `Lᵢ` (`L.restrict Lᵢ`, with the restricted form) is indecomposable. The zero lattice has the
+empty decomposition, `r = 0`. -/
 lemma exists_isOrthogonalDecomposition_isOrthogonallyIndecomposable :
     ∃ (r : ℕ) (S : Fin r → Submodule ℤ L), L.IsOrthogonalDecomposition S ∧
       ∀ i, (L.restrict (S i)).IsOrthogonallyIndecomposable := by
@@ -211,9 +211,9 @@ lemma isOrthogonalDecomposition_of_gramMatrix_eq_blockDiagonal'
       Matrix.blockDiagonal'_apply_ne _ _ _ hij]
 
 /-- **The blocks of a block diagonal Gram matrix are Gram matrices of the summands** (LMFDB
-`lattice.orthogonal_decomposition`): if the Gram matrix of `L` in a basis `b` is block diagonal
-with blocks `Gᵢ`, then `Gᵢ` is the Gram matrix of the lattice `Lᵢ` spanned by the basis vectors of
-the `i`-th block, in the basis formed by these vectors. -/
+`lattice.orthogonal_decomposition`): if the Gram matrix of `L` in a basis `b` is block diagonal with
+blocks `Gᵢ`, then `Gᵢ` is the Gram matrix of the lattice `Lᵢ` spanned by the basis vectors of the
+`i`-th block, in the basis formed by these vectors. -/
 lemma gramMatrix_restrict_span_eq (hG : L.gramMatrix b = Matrix.blockDiagonal' G) (i : Fin r) :
     (L.restrict (Submodule.span ℤ (Set.range (b ∘ Sigma.mk i)))).gramMatrix
       ((Basis.span (b.linearIndependent.comp _ sigma_mk_injective)).map

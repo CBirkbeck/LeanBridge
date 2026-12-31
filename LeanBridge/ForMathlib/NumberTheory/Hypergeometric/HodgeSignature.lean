@@ -6,16 +6,16 @@ import TauCeti.Geometry.Hodge.Dimension
 
 The Betti realisation of a motive over `ℚ`, such as a hypergeometric motive, is a rational Hodge
 structure of some weight `w` together with the action `F_∞` of complex conjugation, a linear
-involution whose complex-linear extension exchanges the Hodge components `H^{p,q}` and `H^{q,p}`.
-It preserves the middle component `H^{w/2,w/2}` when `w` is even, and the signature of the motive
-(LMFDB `hgm.signature`) is the difference between the numbers of eigenvalues `+1` and `-1` of
-`F_∞` on it, the middle entry of the Hodge vector; it is `0` when there is no middle entry, that is
-when the weight, equivalently the Hodge width, is odd.
+involution whose complex-linear extension exchanges the Hodge components `H^{p,q}` and `H^{q,p}`. It
+preserves the middle component `H^{w/2,w/2}` when `w` is even, and the signature of the motive
+(LMFDB `hgm.signature`) is the difference between the numbers of eigenvalues `+1` and `-1` of `F_∞`
+on it, the middle entry of the Hodge vector; it is `0` when there is no middle entry, that is when
+the weight, equivalently the Hodge width, is odd.
 
 Hypergeometric motives and their Betti realisations are not formalised, and the knowl gives no
-formula for the signature of `H(A, B, t)` in terms of `A`, `B` and `t`, nor for the archimedean
-root number it says is recovered from the signature and the Hodge vector. So the signature is
-defined here for a pure Hodge structure on a complex vector space with conjugation (Tau Ceti's
+formula for the signature of `H(A, B, t)` in terms of `A`, `B` and `t`, nor for the archimedean root
+number it says is recovered from the signature and the Hodge vector. So the signature is defined
+here for a pure Hodge structure on a complex vector space with conjugation (Tau Ceti's
 `TauCeti.Hodge.HodgeStructureOn`) together with an infinite Frobenius
 (`TauCeti.Hodge.HodgeStructureOn.InfiniteFrobenius`), the data the Betti realisation of a motive
 provides, as the width of a motive is defined on Hodge types in `Hypergeometric.HodgeWidth`. Tau
@@ -33,8 +33,8 @@ Ceti's conjugation `ω`, which exchanges `H^{p,q}` and `H^{q,p}` antilinearly, i
 
 ## Main results
 
-* `TauCeti.Hodge.HodgeStructureOn.InfiniteFrobenius.signature_of_odd`: the signature vanishes in
-  odd weight.
+* `TauCeti.Hodge.HodgeStructureOn.InfiniteFrobenius.signature_of_odd`: the signature vanishes in odd
+  weight.
 * `TauCeti.Hodge.HodgeStructureOn.InfiniteFrobenius.finrank_middlePlus_add_finrank_middleMinus`:
   `F_∞` is diagonalisable on the middle Hodge component, with eigenvalues `±1`, so that the numbers
   of eigenvalues `+1` and `-1` add up to the middle Hodge number.
@@ -47,11 +47,11 @@ namespace TauCeti.Hodge.HodgeStructureOn
 variable {W : Type*} [AddCommGroup W] [Module ℂ W] {ω : Conjugation W} {n : ℤ}
     (hs : HodgeStructureOn W ω n)
 
-/-- An **infinite Frobenius** `F_∞` of a pure Hodge structure `hs` of weight `n` on a complex
-vector space `W` with conjugation `ω`: a complex-linear involution of `W` commuting with `ω`, so
-that it is defined over the real structure, which exchanges the Hodge components `H^{p,q}` and
-`H^{q,p}`. The action of complex conjugation on the Betti realisation of a motive over `ℚ`, or over
-`ℝ`, extended linearly to its complexification, is such an involution. -/
+/-- An **infinite Frobenius** `F_∞` of a pure Hodge structure `hs` of weight `n` on a complex vector
+space `W` with conjugation `ω`: a complex-linear involution of `W` commuting with `ω`, so that it is
+defined over the real structure, which exchanges the Hodge components `H^{p,q}` and `H^{q,p}`. The
+action of complex conjugation on the Betti realisation of a motive over `ℚ`, or over `ℝ`, extended
+linearly to its complexification, is such an involution. -/
 structure InfiniteFrobenius where
   /-- The linear map `F_∞`. -/
   toLinearMap : W →ₗ[ℂ] W
@@ -77,9 +77,9 @@ noncomputable def middleMinus : Submodule ℂ W :=
   hs.piece (n / 2) ⊓ (F.toLinearMap + 1).ker
 
 /-- The **signature** (LMFDB `hgm.signature`) of a Hodge structure of weight `n` with an infinite
-Frobenius `F_∞`, such as the Betti realisation of a motive: the number of eigenvalues `+1` minus
-the number of eigenvalues `-1` of `F_∞` on the middle Hodge component `H^{n/2,n/2}` when `n` is
-even, which are the dimensions of the eigenspaces `middlePlus` and `middleMinus` as `F_∞` is
+Frobenius `F_∞`, such as the Betti realisation of a motive: the number of eigenvalues `+1` minus the
+number of eigenvalues `-1` of `F_∞` on the middle Hodge component `H^{n/2,n/2}` when `n` is even,
+which are the dimensions of the eigenspaces `middlePlus` and `middleMinus` as `F_∞` is
 diagonalisable there (`finrank_middlePlus_add_finrank_middleMinus`); and `0` when `n` is odd and
 there is no middle component (`signature_of_odd`). -/
 noncomputable def signature : ℤ :=

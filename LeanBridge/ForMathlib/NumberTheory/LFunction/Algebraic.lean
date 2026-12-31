@@ -13,20 +13,20 @@ of primitive Dirichlet characters are algebraic.
 
 The LMFDB's taxonomy of L-functions states that, conjecturally, an L-function is algebraic exactly
 when a) its spectral parameters `μⱼ` and `νₖ` are real; b) it is the L-function of a Galois
-representation; c) it is motivic; d) there are a number field `K` and an integer `w` such that
-every `aₙ n ^ (w / 2)` is an algebraic integer of `K`. It gives a conjectural value of the motivic
-weight `w` in terms of the `νₖ`, which should read `w = 2 max{0, ν₁, …, ν_K}`, and it states that,
-conjecturally, there are only finitely many L-functions of given level and Γ-factors. Conjectures
-a) and d), the value of `w` and the finiteness are stated here as propositions, which nothing
-assumes; b) and c) need the L-functions of Galois representations and of motives, which are not
-formalised. Of d), the implication from right to left holds, since `n ^ (w / 2)` is algebraic.
+representation; c) it is motivic; d) there are a number field `K` and an integer `w` such that every
+`aₙ n ^ (w / 2)` is an algebraic integer of `K`. It gives a conjectural value of the motivic weight
+`w` in terms of the `νₖ`, which should read `w = 2 max{0, ν₁, …, ν_K}`, and it states that,
+conjecturally, there are only finitely many L-functions of given level and Γ-factors. Conjectures a)
+and d), the value of `w` and the finiteness are stated here as propositions, which nothing assumes;
+b) and c) need the L-functions of Galois representations and of motives, which are not formalised.
+Of d), the implication from right to left holds, since `n ^ (w / 2)` is algebraic.
 
 ## Main definitions
 
 * `AnalyticLFunction.IsArithmetic` (LMFDB `lfunction.taxonomy`, `lfunction.arithmetic`): algebraic
   L-functions.
-* `AnalyticLFunction.SpectralParametersConjecture` (LMFDB `lfunction.taxonomy`): conjecture a),
-  an L-function is algebraic exactly when its spectral parameters are real.
+* `AnalyticLFunction.SpectralParametersConjecture` (LMFDB `lfunction.taxonomy`): conjecture a), an
+  L-function is algebraic exactly when its spectral parameters are real.
 * `AnalyticLFunction.CoefficientFieldConjecture` (LMFDB `lfunction.taxonomy`): conjecture d), an
   L-function is algebraic exactly when it has a field of coefficients and a motivic weight.
 * `AnalyticLFunction.MotivicWeightConjecture` (LMFDB `lfunction.taxonomy`): the motivic weight is
@@ -38,14 +38,14 @@ formalised. Of d), the implication from right to left holds, since `n ^ (w / 2)`
 
 * `MulChar.isAlgebraic_apply`: the values of a multiplicative character on a monoid with finitely
   many units are algebraic.
-* `AnalyticLFunction.isArithmetic_iff_isAlgebraic_arithmeticCoeff`: being algebraic does not
-  depend on the normalisation.
+* `AnalyticLFunction.isArithmetic_iff_isAlgebraic_arithmeticCoeff`: being algebraic does not depend
+  on the normalisation.
 * `AnalyticLFunction.isArithmetic_of_isIntegral_arithmeticCoeff`: an L-function with a motivic
   weight is algebraic.
 * `AnalyticLFunction.IsRational.isArithmetic`: rational L-functions are algebraic.
 * `AnalyticLFunction.isArithmetic_zeta`: the Riemann zeta function is algebraic.
-* `AnalyticLFunction.isArithmetic_dirichlet`: the L-functions of primitive Dirichlet characters
-  are algebraic.
+* `AnalyticLFunction.isArithmetic_dirichlet`: the L-functions of primitive Dirichlet characters are
+  algebraic.
 -/
 
 open Complex
@@ -70,8 +70,8 @@ variable (L : AnalyticLFunction) (w : ℕ)
 
 /-- An analytic L-function `L(s) = ∑ aₙ n ^ (-s)` is **algebraic** (LMFDB `lfunction.taxonomy`), or
 **arithmetic** (LMFDB `lfunction.arithmetic`), if its Dirichlet coefficients `aₙ`, `n ≥ 1`, are
-algebraic numbers. The coefficients are those of the analytic normalisation; the condition does
-not depend on it (`isArithmetic_iff_isAlgebraic_arithmeticCoeff`). -/
+algebraic numbers. The coefficients are those of the analytic normalisation; the condition does not
+depend on it (`isArithmetic_iff_isAlgebraic_arithmeticCoeff`). -/
 def IsArithmetic : Prop :=
   ∀ n ≠ 0, IsAlgebraic ℚ (L.coeff n)
 
@@ -122,17 +122,17 @@ def SpectralParametersConjecture : Prop :=
 /-- **Conjecture d) of the taxonomy of L-functions** (LMFDB `lfunction.taxonomy`): an analytic
 L-function `L(s) = ∑ aₙ n ^ (-s)` is algebraic exactly when there are a number field `K ⊆ ℂ`, its
 field of coefficients, and a weight `w` such that every `aₙ n ^ (w / 2)`, `n ≥ 1`, is an integer of
-`K`, that is, an element of `K` integral over `ℤ`. The knowl's integer `w` is a natural number
-here, which loses nothing, as `w + 2` serves when `w` does. The implication from right to left
-holds (`isArithmetic_of_isIntegral_arithmeticCoeff`); the other one is open, and it is stated here,
-not proved. -/
+`K`, that is, an element of `K` integral over `ℤ`. The knowl's integer `w` is a natural number here,
+which loses nothing, as `w + 2` serves when `w` does. The implication from right to left holds
+(`isArithmetic_of_isIntegral_arithmeticCoeff`); the other one is open, and it is stated here, not
+proved. -/
 def CoefficientFieldConjecture : Prop :=
   ∀ L : AnalyticLFunction, L.IsArithmetic ↔ ∃ K : IntermediateField ℚ ℂ, FiniteDimensional ℚ K ∧
     ∃ w : ℕ, ∀ n ≠ 0, L.arithmeticCoeff w n ∈ K ∧ IsIntegral ℤ (L.arithmeticCoeff w n)
 
 /-- **The conjectural value of the motivic weight** (LMFDB `lfunction.taxonomy`, corrected): the
-motivic weight `w` of an analytic L-function with Γ-factors `∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)`, when
-it has one, is `2 max{0, ν₁, …, ν_K}`, with the real parts of the `νₖ`, which are real when the
+motivic weight `w` of an analytic L-function with Γ-factors `∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ)`, when it
+has one, is `2 max{0, ν₁, …, ν_K}`, with the real parts of the `νₖ`, which are real when the
 L-function is algebraic by conjecture a). The knowl writes `w = min{0, max{ν_k}}`, which is `0` for
 the L-function of a cusp form of weight `k ≥ 2`, whose only `ν` is `(k - 1) / 2` and whose motivic
 weight is `k - 1`. It is open, and it is stated here, not proved. -/

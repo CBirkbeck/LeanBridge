@@ -8,8 +8,8 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.DiscriminantConventions
 Two of the properties that LMFDB `lattice.discriminant` states for its conventions:
 
 * the Witt discriminant `(-1)^(n choose 2) D` is stable under adding copies of the hyperbolic plane
-  `U`: of an orthogonal sum it is the product of those of the summands, up to the sign
-  `(-1)^(nm)` from their ranks `n` and `m`, and `U` has rank `2` and Witt discriminant `1`;
+  `U`: of an orthogonal sum it is the product of those of the summands, up to the sign `(-1)^(nm)`
+  from their ranks `n` and `m`, and `U` has rank `2` and Witt discriminant `1`;
 * the 2-adic unit discriminant `2^(-v₂(D)) D mod 8` gives the `2`-adic square class of the odd part
   `2^(-v₂(D)) D` of the discriminant: two odd integers are congruent modulo `8` exactly when their
   quotient is the square of a `2`-adic unit, by Tau Ceti's decomposition of the `2`-adic units
@@ -24,8 +24,8 @@ its odd-rank analogue for the full Clifford algebra, in `Lattice/WittDiscriminan
 
 * `TauCeti.IntegralLattice.wittDiscriminant_orthogonalSum_hyperbolicPlane` (LMFDB
   `lattice.discriminant`): adding a hyperbolic plane does not change the Witt discriminant.
-* `PadicInt.intCast_eq_iff_exists_eq_mul_sq`: two odd integers are congruent modulo `8` exactly
-  when they have the same `2`-adic square class.
+* `PadicInt.intCast_eq_iff_exists_eq_mul_sq`: two odd integers are congruent modulo `8` exactly when
+  they have the same `2`-adic square class.
 * `TauCeti.IntegralLattice.twoAdicUnitDiscriminant_eq_iff` (LMFDB `lattice.discriminant`): the
   2-adic unit discriminant gives the `2`-adic square class of the odd part of the discriminant.
 -/

@@ -4,16 +4,16 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.PoincareUnfold
 # Poincaré series and the choice of the cusp representative
 
 The `n`-th Poincaré series `P(z; γ_s)` of weight `k` and multiplier `v` on `G ≤ SL(2, ℤ)` at the
-cusp `s = γ_s ∞` of width `w` (LMFDB `specialfunction.poincare`) is defined through a
-representative `s` of the cusp `G s` and a matrix `γ_s ∈ SL(2, ℤ)` mapping `∞` to `s`. The matrices
-mapping `∞` to `s` are the `±γ_s T^m`, `m ∈ ℤ`, all with the stabiliser `G_s`: replacing `γ_s` by
-`γ_s T^m` multiplies the series by `e^{-2πinm/w}`, and replacing it by `-γ_s` multiplies it by
-`(-1)^k`. So the series is determined by `s` up to a factor `(±1)^k e^{-2πinm/w}`, and by `s` alone
-for `w ∣ n` and even `k`. Replacing the representative `s` by `g s`, and `γ_s` by `g γ_s`, `g ∈ G`,
-multiplies the series by `conj(v(g))` once its terms are constant on the cosets `G_s g`: for a
-nontrivial multiplier the series depends on the representative of the cusp. This is the corrected
-form of the LMFDB's sentence "The series depends on the choice of `γ_s` up to a factor of
-`e^{2πin/w}`, therefore, if `w ∣ n`, it does not depend on the cusp representative".
+cusp `s = γ_s ∞` of width `w` (LMFDB `specialfunction.poincare`) is defined through a representative
+`s` of the cusp `G s` and a matrix `γ_s ∈ SL(2, ℤ)` mapping `∞` to `s`. The matrices mapping `∞` to
+`s` are the `±γ_s T^m`, `m ∈ ℤ`, all with the stabiliser `G_s`: replacing `γ_s` by `γ_s T^m`
+multiplies the series by `e^{-2πinm/w}`, and replacing it by `-γ_s` multiplies it by `(-1)^k`. So
+the series is determined by `s` up to a factor `(±1)^k e^{-2πinm/w}`, and by `s` alone for `w ∣ n`
+and even `k`. Replacing the representative `s` by `g s`, and `γ_s` by `g γ_s`, `g ∈ G`, multiplies
+the series by `conj(v(g))` once its terms are constant on the cosets `G_s g`: for a nontrivial
+multiplier the series depends on the representative of the cusp. This is the corrected form of the
+LMFDB's sentence "The series depends on the choice of `γ_s` up to a factor of `e^{2πin/w}`,
+therefore, if `w ∣ n`, it does not depend on the cusp representative".
 
 ## Main results
 
@@ -97,10 +97,10 @@ lemma poincareSeries_eq_of_smul_infty_eq {γ' : SL(2, ℤ)}
   · simp [hk.neg_one_zpow]
 
 /-- **Replacing the cusp representative `s` by `g s`, `g ∈ G`, multiplies the Poincaré series by
-`conj(v(g))`** (LMFDB `specialfunction.poincare`), when its terms are constant on the cosets
-`G_s h` (`w` divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`, and `v(h) = (±1)^k`
-on `G_s`): `h ↦ g⁻¹ h` maps the cosets of `G_{g s} = g G_s g⁻¹` onto those of `G_s`, and the term at
-`h` for `g γ_s` is `conj(v(g))` times the term at `g⁻¹ h` for `γ_s`. -/
+`conj(v(g))`** (LMFDB `specialfunction.poincare`), when its terms are constant on the cosets `G_s h`
+(`w` divides the translations of the `γ_s⁻¹ h γ_s = ±T^b`, `h ∈ G_s`, and `v(h) = (±1)^k` on `G_s`):
+`h ↦ g⁻¹ h` maps the cosets of `G_{g s} = g G_s g⁻¹` onto those of `G_s`, and the term at `h` for
+`g γ_s` is `conj(v(g))` times the term at `g⁻¹ h` for `γ_s`. -/
 lemma poincareSeries_coe_mul
     (hw : ∀ h ∈ cuspStabilizer G γ, (w : ℤ) ∣ (γ⁻¹ * (h : SL(2, ℤ)) * γ) 0 1)
     (hv : ∀ h ∈ cuspStabilizer G γ, (v h : ℂ) = ((γ⁻¹ * (h : SL(2, ℤ)) * γ) 1 1 : ℂ) ^ k) (g : G) :

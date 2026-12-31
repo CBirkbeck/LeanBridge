@@ -10,13 +10,13 @@ import TauCeti.NumberTheory.Padics.RingHoms
 The LMFDB defines many modular curves `X_H` by a subgroup `H_N` of `GL₂(ℤ/Nℤ)`: the open subgroup
 `H` of `GL₂(ℤ̂)` is then the inverse image of `H_N` under reduction modulo `N`. As in
 `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL_n(ℤ̂)` is the product `∏_ℓ GL_n(ℤ_ℓ)`
-over the primes, and its reduction modulo `N` takes values in `∏_ℓ GL_n(ℤ / ℓ ^ v_ℓ(N) ℤ)`.
-Reducing the entries of a matrix over `ℤ/Nℤ` modulo the prime powers `ℓ ^ v_ℓ(N)` identifies
-`GL_n(ℤ/Nℤ)` with this product, by the Chinese remainder theorem, which gives the reduction modulo
-`N` with values in `GL_n(ℤ/Nℤ)`; it is surjective, as invertible matrices over `ℤ / ℓ ^ v_ℓ(N) ℤ`
-lift to `ℤ_ℓ`. The inverse image of a subgroup of `GL_n(ℤ/Nℤ)` contains the kernel of the
-reduction modulo `N`, so it is open, it is the inverse image of its reduction modulo `N`, so its
-level is at most `N`, and it has the same index as the subgroup.
+over the primes, and its reduction modulo `N` takes values in `∏_ℓ GL_n(ℤ / ℓ ^ v_ℓ(N) ℤ)`. Reducing
+the entries of a matrix over `ℤ/Nℤ` modulo the prime powers `ℓ ^ v_ℓ(N)` identifies `GL_n(ℤ/Nℤ)`
+with this product, by the Chinese remainder theorem, which gives the reduction modulo `N` with
+values in `GL_n(ℤ/Nℤ)`; it is surjective, as invertible matrices over `ℤ / ℓ ^ v_ℓ(N) ℤ` lift to
+`ℤ_ℓ`. The inverse image of a subgroup of `GL_n(ℤ/Nℤ)` contains the kernel of the reduction modulo
+`N`, so it is open, it is the inverse image of its reduction modulo `N`, so its level is at most
+`N`, and it has the same index as the subgroup.
 
 ## Main definitions
 
@@ -33,8 +33,8 @@ level is at most `N`, and it has the same index as the subgroup.
 * `Matrix.GeneralLinearGroup.chineseRemainder_bijective`: the Chinese remainder theorem for
   `GL_n(ℤ/Nℤ)`.
 * `Matrix.GeneralLinearGroup.adelicReductionZMod_surjective`: reduction modulo `N` is surjective.
-* `Matrix.GeneralLinearGroup.isOpen_adelicPreimage`: the inverse image of a subgroup of
-  `GL_n(ℤ/Nℤ)` is open in `GL_n(ℤ̂)`.
+* `Matrix.GeneralLinearGroup.isOpen_adelicPreimage`: the inverse image of a subgroup of `GL_n(ℤ/Nℤ)`
+  is open in `GL_n(ℤ̂)`.
 * `Matrix.GeneralLinearGroup.adelicLevel_adelicPreimage_le`: its level is at most `N`.
 * `Matrix.GeneralLinearGroup.index_adelicPreimage`: it has the same index as the subgroup.
 -/
@@ -130,8 +130,8 @@ lemma chineseRemainder_surjective : Surjective (chineseRemainder (n := n) N) := 
       (map_one _)).symm i j
   exact ⟨⟨M, M', hmul, mul_eq_one_comm.mp hmul⟩, funext fun ℓ ↦ Units.ext (hM ℓ)⟩
 
-/-- **The Chinese remainder theorem for `GL_n(ℤ/Nℤ)`**: for `N ≠ 0`, reducing the entries modulo
-the prime powers `ℓ ^ v_ℓ(N)` is an isomorphism `GL_n(ℤ/Nℤ) ≃ ∏_ℓ GL_n(ℤ / ℓ ^ v_ℓ(N) ℤ)`. -/
+/-- **The Chinese remainder theorem for `GL_n(ℤ/Nℤ)`**: for `N ≠ 0`, reducing the entries modulo the
+prime powers `ℓ ^ v_ℓ(N)` is an isomorphism `GL_n(ℤ/Nℤ) ≃ ∏_ℓ GL_n(ℤ / ℓ ^ v_ℓ(N) ℤ)`. -/
 lemma chineseRemainder_bijective : Bijective (chineseRemainder (n := n) N) :=
   ⟨chineseRemainder_injective N, chineseRemainder_surjective N⟩
 

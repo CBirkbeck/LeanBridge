@@ -8,20 +8,19 @@ import TauCeti.NumberTheory.ModularForms.EisensteinSeries.GammaSet
 # Eisenstein series are Petersson-orthogonal to the cusp forms in weight `k ≥ 3`
 
 For `N ≥ 3` and a residue class `a` of pairs modulo `N`, Mathlib's Eisenstein series
-`E_a(z) = Σ (c z + d)^{-k}`, over the coprime pairs `(c, d) ≡ a mod N`, is the Eisenstein series
-of `Γ(N)` at a cusp: if `a` is the bottom row of `σ⁻¹` modulo `N` for some `σ ∈ SL(2, ℤ)`, the map
-`h ↦` (bottom row of `σ⁻¹ h`) is a bijection from the cosets `Γ(N)_σ h` of the stabiliser
-`Γ(N)_σ` of the cusp `σ ∞` onto these pairs, so that `E_a` is the Poincaré series of index `0` and
-trivial multiplier at `σ ∞`, `Σ_{h ∈ Γ(N)_σ \ Γ(N)} j(σ⁻¹ h, z)^{-k}` (LMFDB
-`specialfunction.poincare`). As `N ≥ 3`, `-I ∉ Γ(N)` and every element of `Γ(N)_σ` is conjugate by
-`σ` to a translation `T^{N m}`, so the cusp `σ ∞` has width `N` and the terms of the series are
-constant on the cosets. By the unfolding of `Multiplier/PoincareZeroOrthogonal.lean`, `E_a` is
-then Petersson-orthogonal to every cusp form on `Γ(N)` in weight `k ≥ 3`; when `a` is the residue
-of no coprime pair, `E_a = 0`.
+`E_a(z) = Σ (c z + d)^{-k}`, over the coprime pairs `(c, d) ≡ a mod N`, is the Eisenstein series of
+`Γ(N)` at a cusp: if `a` is the bottom row of `σ⁻¹` modulo `N` for some `σ ∈ SL(2, ℤ)`, the map
+`h ↦` (bottom row of `σ⁻¹ h`) is a bijection from the cosets `Γ(N)_σ h` of the stabiliser `Γ(N)_σ`
+of the cusp `σ ∞` onto these pairs, so that `E_a` is the Poincaré series of index `0` and trivial
+multiplier at `σ ∞`, `Σ_{h ∈ Γ(N)_σ \ Γ(N)} j(σ⁻¹ h, z)^{-k}` (LMFDB `specialfunction.poincare`). As
+`N ≥ 3`, `-I ∉ Γ(N)` and every element of `Γ(N)_σ` is conjugate by `σ` to a translation `T^{N m}`,
+so the cusp `σ ∞` has width `N` and the terms of the series are constant on the cosets. By the
+unfolding of `Multiplier/PoincareZeroOrthogonal.lean`, `E_a` is then Petersson-orthogonal to every
+cusp form on `Γ(N)` in weight `k ≥ 3`; when `a` is the residue of no coprime pair, `E_a = 0`.
 
 Tau Ceti proves that these series span a complement of the cusp forms in `M_k(Γ(N))`
-(`TauCeti.EisensteinSeries.primitiveEisensteinSubspace`), and, for a group `Γ ⊇ Γ(N)`, defines
-its Eisenstein subspace as the forms whose restriction to `Γ(N)` lies in their span
+(`TauCeti.EisensteinSeries.primitiveEisensteinSubspace`), and, for a group `Γ ⊇ Γ(N)`, defines its
+Eisenstein subspace as the forms whose restriction to `Γ(N)` lies in their span
 (`TauCeti.EisensteinSeries.congruenceEisensteinSubspace`). Since the Petersson scalar products for
 `Γ` and for `Γ(N)` vanish together (`Analytic/PeterssonRestrict.lean`), that subspace lies in the
 Petersson-orthogonal complement of the cusp forms (LMFDB `cmf.eisenstein_form`, LeanBridge's
@@ -30,21 +29,20 @@ equal.
 
 ## Main results
 
-* `ModularForm.poincareSeries_eq_eisensteinSeries`: for `N ≥ 3`, the Eisenstein series of `Γ(N)`
-  at the cusp `σ ∞` is Mathlib's `eisensteinSeries` of the residue class of the bottom row of
-  `σ⁻¹`.
+* `ModularForm.poincareSeries_eq_eisensteinSeries`: for `N ≥ 3`, the Eisenstein series of `Γ(N)` at
+  the cusp `σ ∞` is Mathlib's `eisensteinSeries` of the residue class of the bottom row of `σ⁻¹`.
 * `ModularForm.peterssonScalarProduct_eisensteinSeriesMF_eq_zero`: for `N ≥ 3` and `k ≥ 3`,
   Mathlib's Eisenstein series of level `Γ(N)` are Petersson-orthogonal to the cusp forms.
 * `ModularForm.primitiveEisensteinSubspace_le_eisensteinFormSubmodule`: their span lies in the
   Petersson-orthogonal complement of the cusp forms.
-* `ModularForm.congruenceEisensteinSubspace_eq_eisensteinFormSubmodule`: for `Γ ⊇ Γ(N)`, `N ≥ 3`
-  and `k ≥ 3`, the Eisenstein subspace of `M_k(Γ)` spanned by Eisenstein series is the
+* `ModularForm.congruenceEisensteinSubspace_eq_eisensteinFormSubmodule`: for `Γ ⊇ Γ(N)`, `N ≥ 3` and
+  `k ≥ 3`, the Eisenstein subspace of `M_k(Γ)` spanned by Eisenstein series is the
   Petersson-orthogonal complement of the cusp forms.
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Sections 4.2 and 5.4.
+* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Sections 4.2
+  and 5.4.
 * H. Iwaniec, *Topics in classical automorphic forms*, Graduate Studies in Mathematics 17, AMS,
   1997, Proposition 3.3 (the unfolding of the Petersson product of a Poincaré series).
 -/
@@ -188,10 +186,10 @@ lemma bijective_bottomRow (hN : 3 ≤ N) : Function.Bijective
     group
   rw [← Subgroup.coe_mul, ho]
 
-/-- **The Eisenstein series of `Γ(N)` at a cusp is Mathlib's Eisenstein series of a residue
-class**: for `N ≥ 3` and `σ ∈ SL(2, ℤ)`, the Poincaré series of index `0` and trivial multiplier
-of `Γ(N)` at the cusp `σ ∞`, of width `N`, is `Σ (c z + d)^{-k}` over the coprime pairs `(c, d)`
-congruent modulo `N` to the bottom row of `σ⁻¹` (LeanBridge's `ModularForm.poincareSeries`, LMFDB
+/-- **The Eisenstein series of `Γ(N)` at a cusp is Mathlib's Eisenstein series of a residue class**:
+for `N ≥ 3` and `σ ∈ SL(2, ℤ)`, the Poincaré series of index `0` and trivial multiplier of `Γ(N)` at
+the cusp `σ ∞`, of width `N`, is `Σ (c z + d)^{-k}` over the coprime pairs `(c, d)` congruent modulo
+`N` to the bottom row of `σ⁻¹` (LeanBridge's `ModularForm.poincareSeries`, LMFDB
 `specialfunction.poincare`, and Mathlib's `eisensteinSeries`). -/
 lemma poincareSeries_eq_eisensteinSeries (hN : 3 ≤ N) :
     poincareSeries σ (1 : Gamma N →* Circle) k 0 N =
@@ -210,8 +208,8 @@ variable [NeZero N] (hk : 3 ≤ k)
 
 /-- **The Eisenstein series of level `Γ(N)` are Petersson-orthogonal to the cusp forms**: for
 `N ≥ 3` and `k ≥ 3`, Mathlib's Eisenstein series `E_a(z) = Σ (c z + d)^{-k}` over the coprime pairs
-`(c, d) ≡ a mod N` (`EisensteinSeries.eisensteinSeriesMF`) has Petersson scalar product `0`
-(LMFDB `cmf.petersson_scalar_product`) with every cusp form of weight `k` on `Γ(N)`. -/
+`(c, d) ≡ a mod N` (`EisensteinSeries.eisensteinSeriesMF`) has Petersson scalar product `0` (LMFDB
+`cmf.petersson_scalar_product`) with every cusp form of weight `k` on `Γ(N)`. -/
 lemma peterssonScalarProduct_eisensteinSeriesMF_eq_zero (hN : 3 ≤ N) (a : Fin 2 → ZMod N)
     (g : CuspForm ((Gamma N).map (mapGL ℝ)) k) :
     peterssonScalarProduct (eisensteinSeriesMF hk a) g = 0 := by
@@ -235,10 +233,10 @@ lemma peterssonScalarProduct_eisensteinSeriesMF_eq_zero (hN : 3 ≤ N) (a : Fin 
     rw [eisensteinSeriesMF_eq_zero_of_isEmpty, peterssonScalarProduct, FunLike.coe_zero,
       peterssonInner_zero_right, mul_zero]
 
-/-- **The span of the Eisenstein series of level `Γ(N)` is Petersson-orthogonal to the cusp
-forms**: for `N ≥ 3` and `k ≥ 3`, Tau Ceti's span of Mathlib's Eisenstein series of level `Γ(N)`
-(`TauCeti.EisensteinSeries.primitiveEisensteinSubspace`) lies in the Petersson-orthogonal
-complement of the cusp forms in `M_k(Γ(N))` (LMFDB `cmf.eisenstein_form`, LeanBridge's
+/-- **The span of the Eisenstein series of level `Γ(N)` is Petersson-orthogonal to the cusp forms**:
+for `N ≥ 3` and `k ≥ 3`, Tau Ceti's span of Mathlib's Eisenstein series of level `Γ(N)`
+(`TauCeti.EisensteinSeries.primitiveEisensteinSubspace`) lies in the Petersson-orthogonal complement
+of the cusp forms in `M_k(Γ(N))` (LMFDB `cmf.eisenstein_form`, LeanBridge's
 `ModularForm.eisensteinFormSubmodule`). -/
 lemma primitiveEisensteinSubspace_le_eisensteinFormSubmodule (hN : 3 ≤ N) :
     primitiveEisensteinSubspace N hk ≤ eisensteinFormSubmodule (Gamma N) k :=
@@ -248,9 +246,9 @@ lemma primitiveEisensteinSubspace_le_eisensteinFormSubmodule (hN : 3 ≤ N) :
 /-- **The Eisenstein subspace spanned by Eisenstein series is the Petersson complement of the cusp
 forms**: for a subgroup `Γ ⊇ Γ(N)` of `SL(2, ℤ)` with `N ≥ 3`, and `k ≥ 3`, the forms of `M_k(Γ)`
 whose restriction to `Γ(N)` lies in the span of the Eisenstein series of level `Γ(N)` (Tau Ceti's
-`TauCeti.EisensteinSeries.congruenceEisensteinSubspace`, a complement of the cusp forms) are
-exactly the forms Petersson-orthogonal to the cusp forms (LMFDB `cmf.eisenstein_form`,
-LeanBridge's `ModularForm.eisensteinFormSubmodule`). -/
+`TauCeti.EisensteinSeries.congruenceEisensteinSubspace`, a complement of the cusp forms) are exactly
+the forms Petersson-orthogonal to the cusp forms (LMFDB `cmf.eisenstein_form`, LeanBridge's
+`ModularForm.eisensteinFormSubmodule`). -/
 lemma congruenceEisensteinSubspace_eq_eisensteinFormSubmodule {Γ : Subgroup SL(2, ℤ)}
     [Γ.FiniteIndex] (hN : 3 ≤ N) (hΓ : Gamma N ≤ Γ) :
     congruenceEisensteinSubspace hΓ hk = eisensteinFormSubmodule Γ k := by

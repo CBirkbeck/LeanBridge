@@ -8,8 +8,8 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 
 The LMFDB sorts and searches classical modular forms, and spaces of modular forms, of level `N` and
 weight `k` by the integer `N k²` (LMFDB `cmf.nk2`). As `k → ∞` it is proportional to the analytic
-conductor `N (exp (ψ (k / 2)) / (2π))²` (LMFDB `cmf.analytic_conductor`), where `ψ = Γ' / Γ` is
-the digamma function: their ratio tends to `1 / (16 π²)`. This follows from the bounds
+conductor `N (exp (ψ (k / 2)) / (2π))²` (LMFDB `cmf.analytic_conductor`), where `ψ = Γ' / Γ` is the
+digamma function: their ratio tends to `1 / (16 π²)`. This follows from the bounds
 `log x - 1 / x ≤ ψ(x) ≤ log x` for `x > 0`, which come from the convexity of `log Γ` on `(0, ∞)`
 (the Bohr–Mollerup theorem) and the functional equation `ψ(x + 1) = ψ(x) + 1 / x`.
 
@@ -54,8 +54,8 @@ lemma re_digamma_le_log (hx : 0 < x) : (digamma x).re ≤ Real.log x := by
     Real.log_mul hx.ne' (Real.Gamma_pos_of_pos hx).ne', add_sub_cancel_right, add_sub_cancel_left,
     div_one] at h
 
-/-- **The digamma function is at least the logarithm minus the inverse**: `log x - 1 / x ≤ ψ(x)`
-for `x > 0`. -/
+/-- **The digamma function is at least the logarithm minus the inverse**: `log x - 1 / x ≤ ψ(x)` for
+`x > 0`. -/
 lemma log_sub_inv_le_re_digamma (hx : 0 < x) : Real.log x - x⁻¹ ≤ (digamma x).re := by
   have hx₁ : 0 < x + 1 := by
     linarith

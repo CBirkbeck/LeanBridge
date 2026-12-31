@@ -9,24 +9,23 @@ import TauCeti.FieldTheory.Galois.Restriction
 /-!
 # The top Artin slope of a mod-`ℓ` Galois representation
 
-Let `L` be a number field and `ℓ` a prime. The local algebra `ℚ_ℓ ⊗ L` (LMFDB `nf.local_algebra`)
-is a finite product of `ℓ`-adic fields, its quotients `(ℚ_ℓ ⊗ L) / 𝔪` by its maximal ideals `𝔪`,
-and the top Artin slope of `L` at `ℓ` is the largest top Artin slope (LMFDB `lf.top_slope`) of these
+Let `L` be a number field and `ℓ` a prime. The local algebra `ℚ_ℓ ⊗ L` (LMFDB `nf.local_algebra`) is
+a finite product of `ℓ`-adic fields, its quotients `(ℚ_ℓ ⊗ L) / 𝔪` by its maximal ideals `𝔪`, and
+the top Artin slope of `L` at `ℓ` is the largest top Artin slope (LMFDB `lf.top_slope`) of these
 fields over `ℚ_ℓ`. The top Artin slope of a mod-`ℓ` Galois representation `ρ` is that of its
 splitting field at `ℓ`.
 
 The top Artin slope of an `ℓ`-adic field `F` is the largest `s` with `G^{(s)}` nontrivial, for the
-Galois group `G` of the Galois closure of `F / ℚ_ℓ`, and the Galois closure of the algebra
-`ℚ_ℓ ⊗ L` (`Algebra.galoisClosure`) is the compositum of those of its factors. When `L` is Galois
-over `ℚ`, as is the splitting field of a representation of `Gal(ℚ̄/ℚ)`, every factor has this
-compositum as its Galois closure, so the top Artin slope of `L` at `ℓ` is the top Artin slope of
-the compositum, and of every factor. For a non-Galois `L` the equality with the top Artin slope of
-the compositum rests on the compatibility of the upper numbering with quotients (Herbrand's
-theorem); it is proved, for every number field `L`, in
-`LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.TopSlopeCompositum`, and
-`LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.TopSlopeRamification` proves that the top Artin
-slope of `L` at `ℓ` is `0` exactly when `L` is unramified at `ℓ`, and `1` exactly when `L` is tamely
-ramified but not unramified at `ℓ`.
+Galois group `G` of the Galois closure of `F / ℚ_ℓ`, and the Galois closure of the algebra `ℚ_ℓ ⊗ L`
+(`Algebra.galoisClosure`) is the compositum of those of its factors. When `L` is Galois over `ℚ`, as
+is the splitting field of a representation of `Gal(ℚ̄/ℚ)`, every factor has this compositum as its
+Galois closure, so the top Artin slope of `L` at `ℓ` is the top Artin slope of the compositum, and
+of every factor. For a non-Galois `L` the equality with the top Artin slope of the compositum rests
+on the compatibility of the upper numbering with quotients (Herbrand's theorem); it is proved, for
+every number field `L`, in `LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.TopSlopeCompositum`,
+and `LeanBridge.ForMathlib.NumberTheory.ModEllGaloisRep.TopSlopeRamification` proves that the top
+Artin slope of `L` at `ℓ` is `0` exactly when `L` is unramified at `ℓ`, and `1` exactly when `L` is
+tamely ramified but not unramified at `ℓ`.
 
 ## Main definitions
 
@@ -37,10 +36,10 @@ ramified but not unramified at `ℓ`.
 
 ## Main results
 
-* `IsNonarchimedeanLocalField.topArtinSlope_eq_of_galoisClosure_eq`: the top Artin slope of a
-  finite separable extension depends only on its Galois closure.
-* `NumberField.galoisClosure_quotient_eq`: for `L` Galois over `ℚ`, each factor of `ℚ_ℓ ⊗ L` has
-  the compositum of all the factors as its Galois closure.
+* `IsNonarchimedeanLocalField.topArtinSlope_eq_of_galoisClosure_eq`: the top Artin slope of a finite
+  separable extension depends only on its Galois closure.
+* `NumberField.galoisClosure_quotient_eq`: for `L` Galois over `ℚ`, each factor of `ℚ_ℓ ⊗ L` has the
+  compositum of all the factors as its Galois closure.
 * `NumberField.topArtinSlopeAt_eq`: for `L` Galois over `ℚ`, the top Artin slope of `L` at `ℓ` is
   that of each factor of `ℚ_ℓ ⊗ L`.
 -/
@@ -53,8 +52,8 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
   {E E' : Type*} [Field E] [Algebra K E] [FiniteDimensional K E] [Algebra.IsSeparable K E]
   [Field E'] [Algebra K E'] [FiniteDimensional K E'] [Algebra.IsSeparable K E']
 
-/-- **The top Artin slope depends only on the Galois closure**: two finite separable extensions of
-a nonarchimedean local field with the same Galois closure in `K̄` have the same top Artin slope. -/
+/-- **The top Artin slope depends only on the Galois closure**: two finite separable extensions of a
+nonarchimedean local field with the same Galois closure in `K̄` have the same top Artin slope. -/
 lemma topArtinSlope_eq_of_galoisClosure_eq
     (h : Algebra.galoisClosure K E = Algebra.galoisClosure K E') :
     topArtinSlope K E = topArtinSlope K E' := by
@@ -84,10 +83,10 @@ variable (L : Type*) [Field L] [NumberField L] (ℓ : ℕ) [Fact ℓ.Prime]
   (𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L))
 
 /-- The **top Artin slope at `ℓ`** (LMFDB `modlgal.top_slope`) of a number field `L`: the largest
-top Artin slope (LMFDB `lf.top_slope`) over `ℚ_ℓ` of the `ℓ`-adic fields of which the local
-algebra `ℚ_ℓ ⊗ L` (LMFDB `nf.local_algebra`) is the product, its quotients `(ℚ_ℓ ⊗ L) / 𝔪` by its
-maximal ideals `𝔪`. The LMFDB writes the local algebra `L ⊗ ℚ_ℓ`; we put `ℚ_ℓ` on the left, for
-its `ℚ_ℓ`-algebra structure. -/
+top Artin slope (LMFDB `lf.top_slope`) over `ℚ_ℓ` of the `ℓ`-adic fields of which the local algebra
+`ℚ_ℓ ⊗ L` (LMFDB `nf.local_algebra`) is the product, its quotients `(ℚ_ℓ ⊗ L) / 𝔪` by its maximal
+ideals `𝔪`. The LMFDB writes the local algebra `L ⊗ ℚ_ℓ`; we put `ℚ_ℓ` on the left, for its
+`ℚ_ℓ`-algebra structure. -/
 noncomputable def topArtinSlopeAt : ℝ :=
   ⨆ 𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L),
     haveI : 𝔪.asIdeal.IsMaximal := 𝔪.isMaximal

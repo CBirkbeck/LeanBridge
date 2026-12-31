@@ -26,8 +26,8 @@ open scoped MatrixGroups
 
 /-! ## Unified `qexp_certify` macro
 
-Bundles the rewrite + `decide +kernel` + cast pattern for any form expressible as a
-polynomial in `E₄`, `E₆`. The user supplies:
+Bundles the rewrite + `decide +kernel` + cast pattern for any form expressible as a polynomial in
+`E₄`, `E₆`. The user supplies:
 
 * `thm` — the per-form coefficient theorem (built from `qexp_coeff_via_E4E6`),
 * `poly` — the polynomial encoding,
@@ -129,8 +129,8 @@ theorem E4Sq_qExpansion_coeff (N n : ℕ) (hn : n < N) :
       = ((evalEisList E4Sq_polyData N).getD n 0 : ℚ) :=
   qexp_coeff_via_E4E6 E4Sq_polyData _ E4Sq_qExpansion_eq_evalEisPS N n hn
 
-/-- E₄² q-expansion: `1 + 480q + 61920q² + 1050240q³ + …`.
-Compare to `E₈ = 1 + 480 σ₇(n) q^n`: c₂ = `480 · σ₇(2) = 480 · 129 = 61920`. -/
+/-- E₄² q-expansion: `1 + 480q + 61920q² + 1050240q³ + …`. Compare to `E₈ = 1 + 480 σ₇(n) q^n`: c₂ =
+`480 · σ₇(2) = 480 · 129 = 61920`. -/
 example : (PowerSeries.coeff (R := ℂ) 0) (qExpansion 1 (E4Sq : ℍ → ℂ)) = 1 := by
   qexp_certify E4Sq_qExpansion_coeff E4Sq_polyData
     5 0 (1)
@@ -172,8 +172,8 @@ theorem E4MulE6_qExpansion_coeff (N n : ℕ) (hn : n < N) :
       = ((evalEisList E4MulE6_polyData N).getD n 0 : ℚ) :=
   qexp_coeff_via_E4E6 E4MulE6_polyData _ E4MulE6_qExpansion_eq_evalEisPS N n hn
 
-/-- E₄ · E₆ q-expansion: `1 - 264q - 135432q² - 5196576q³ - …`.
-Compare to `E₁₀ = 1 - 264 σ₉(n) q^n`: c₂ = `-264 · σ₉(2) = -264 · 513 = -135432`. -/
+/-- E₄ · E₆ q-expansion: `1 - 264q - 135432q² - 5196576q³ - …`. Compare to
+`E₁₀ = 1 - 264 σ₉(n) q^n`: c₂ = `-264 · σ₉(2) = -264 · 513 = -135432`. -/
 example : (PowerSeries.coeff (R := ℂ) 0) (qExpansion 1 (E4MulE6 : ℍ → ℂ)) = 1 := by
   qexp_certify E4MulE6_qExpansion_coeff E4MulE6_polyData
     5 0 (1)

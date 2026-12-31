@@ -17,18 +17,18 @@ field has genus two and is hyperelliptic.
 
 * `GenusTwoCurve.genus_functionField`: a genus 2 curve has genus two.
 * `GenusTwoCurve.isHyperellipticFunctionField`: a genus 2 curve is hyperelliptic.
-* `GenusTwoCurve.orderOf_hyperellipticInvolution` and `GenusTwoCurve.nontrivial_algEquiv`
-  (LMFDB `g2c.aut_grp`): the hyperelliptic involution of a genus 2 curve has order two, so its
-  automorphism group is never trivial.
+* `GenusTwoCurve.orderOf_hyperellipticInvolution` and `GenusTwoCurve.nontrivial_algEquiv` (LMFDB
+  `g2c.aut_grp`): the hyperelliptic involution of a genus 2 curve has order two, so its automorphism
+  group is never trivial.
 -/
 
 variable {K : Type*} [Field K] [Invertible (2 : K)]
 
 variable (K) in
 /-- A **genus 2 curve** over a field `K` of characteristic not two (LMFDB `g2c.g2curve`), given by a
-Weierstrass equation `y² + h(x)y = f(x)` with `deg h ≤ 3`, `deg f ≤ 6` and nonzero discriminant.
-Its function field `K(x, y)` has genus two (`GenusTwoCurve.genus_functionField`), and `x` exhibits
-it as a hyperelliptic function field (`GenusTwoCurve.isHyperellipticFunctionField`). -/
+Weierstrass equation `y² + h(x)y = f(x)` with `deg h ≤ 3`, `deg f ≤ 6` and nonzero discriminant. Its
+function field `K(x, y)` has genus two (`GenusTwoCurve.genus_functionField`), and `x` exhibits it as
+a hyperelliptic function field (`GenusTwoCurve.isHyperellipticFunctionField`). -/
 structure GenusTwoCurve extends HyperellipticEquation 2 K where
   /-- The discriminant of the Weierstrass equation of a genus 2 curve is nonzero. -/
   discriminant_ne_zero : toHyperellipticEquation.discriminant ≠ 0
@@ -44,8 +44,8 @@ instance : Fact (Irreducible C.equationPolynomial) :=
 lemma genus_functionField : TauCeti.genus K C.FunctionField = 2 :=
   HyperellipticEquation.genus_functionField C.discriminant_ne_zero
 
-/-- **A genus 2 curve is hyperelliptic**: `K(x)` is a rational subfield of index two of its
-function field. -/
+/-- **A genus 2 curve is hyperelliptic**: `K(x)` is a rational subfield of index two of its function
+field. -/
 lemma isHyperellipticFunctionField : TauCeti.IsHyperellipticFunctionField K C.FunctionField :=
   HyperellipticEquation.isHyperellipticFunctionField C.discriminant_ne_zero le_rfl
 

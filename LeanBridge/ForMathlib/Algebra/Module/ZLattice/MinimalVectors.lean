@@ -17,8 +17,8 @@ lattices need not be integral, as eutaxy and perfection require.
 The minimum bounds the norms of the nonzero vectors of `L` from below, and that of the image of `L`
 under an invertible map is bounded by the norms of the images; a positive minimum makes `L`
 discrete, so that in finite dimension `L` has finitely many minimal vectors (none if the minimum is
-zero), and the minimum of a nonzero discrete `L` is positive and isolated: the other nonzero
-vectors of `L` are longer than some `m > min L`.
+zero), and the minimum of a nonzero discrete `L` is positive and isolated: the other nonzero vectors
+of `L` are longer than some `m > min L`.
 
 ## Main definitions
 
@@ -27,12 +27,12 @@ vectors of `L` are longer than some `m > min L`.
 
 ## Main results
 
-* `ZLattice.finite_minimalVectors`: a subgroup of a finite-dimensional real inner product space
-  has finitely many minimal vectors.
+* `ZLattice.finite_minimalVectors`: a subgroup of a finite-dimensional real inner product space has
+  finitely many minimal vectors.
 * `ZLattice.nonempty_minimalVectors`: a nonzero discrete subgroup has a minimal vector.
 * `ZLattice.IsStronglyEutactic.isEutactic`: a strongly eutactic lattice is eutactic.
-* `ZLattice.IsEutactic.span_minimalVectors`: a eutactic lattice is well-rounded: its minimal
-  vectors span `E`.
+* `ZLattice.IsEutactic.span_minimalVectors`: a eutactic lattice is well-rounded: its minimal vectors
+  span `E`.
 -/
 
 open Module Set

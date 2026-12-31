@@ -9,9 +9,9 @@ import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
 
 Let `F` be an algebraically closed field. A finite subgroup `H` of `PGL₂(F)` whose order is
 invertible in `F` is cyclic, dihedral of order `2n` with `n ≥ 2`, or isomorphic to `A₄`, `S₄` or
-`A₅` (`Matrix.ProjGenLinGroup.classification_of_natCard_ne_zero`). This is the classification of
-the finite groups acting with two fixed points (`MulAction.HasTwoFixedPoints.classification`),
-applied to the action of `H` on the projective line `ℙ¹(F)`, as for `F = ℂ`:
+`A₅` (`Matrix.ProjGenLinGroup.classification_of_natCard_ne_zero`). This is the classification of the
+finite groups acting with two fixed points (`MulAction.HasTwoFixedPoints.classification`), applied
+to the action of `H` on the projective line `ℙ¹(F)`, as for `F = ℂ`:
 
 * a nontrivial element of `H` has exactly two fixed points: a matrix `A` representing it has `Aⁿ`
   scalar for an `n` invertible in `F`; if its characteristic polynomial had a double root `μ`, then

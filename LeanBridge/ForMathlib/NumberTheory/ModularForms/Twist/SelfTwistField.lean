@@ -4,10 +4,10 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.SelfTwist
 /-!
 # The self twist field of a newform
 
-The LMFDB states (LMFDB `cmf.self_twist_field`, `cmf.self_twist`) that the inner twists of a
-newform `f` that are self twists arise either from the trivial character or from the Kronecker
-character of a quadratic field `K`, the self twist field, and that `f` has complex multiplication by
-`K` if `K` is imaginary and real multiplication by `K` if `K` is real.
+The LMFDB states (LMFDB `cmf.self_twist_field`, `cmf.self_twist`) that the inner twists of a newform
+`f` that are self twists arise either from the trivial character or from the Kronecker character of
+a quadratic field `K`, the self twist field, and that `f` has complex multiplication by `K` if `K`
+is imaginary and real multiplication by `K` if `K` is real.
 
 The first step is that a self twist character `χ` is quadratic. If `f` is its own twist `f ⊗ χ` in
 the sense of the LMFDB (`aₙ(f) = χ(n) aₙ(f)` for all `n` coprime to the level and the modulus of
@@ -27,8 +27,8 @@ proved with no hypothesis on `f`, by nebentypus rigidity:
 The second step is that a nontrivial primitive quadratic Dirichlet character is the Kronecker
 character `(D/·)` of the quadratic field `ℚ(√D)` of a fundamental discriminant `D ≠ 1`
 (`Int.IsFundamentalDiscr.kroneckerChar`), which is
-`DirichletCharacter.IsPrimitive.exists_eq_ringHomComp_fundamentalDiscriminantChar`. The newform
-then has complex multiplication by `ℚ(√D)` if `D < 0` and real multiplication if `D > 1`. The
+`DirichletCharacter.IsPrimitive.exists_eq_ringHomComp_fundamentalDiscriminantChar`. The newform then
+has complex multiplication by `ℚ(√D)` if `D < 0` and real multiplication if `D > 1`. The
 discriminant `D`, by which the LMFDB identifies the self twist field, is unique, and is
 `DirichletCharacter.quadraticDiscr`.
 
@@ -39,15 +39,15 @@ discriminant `D`, by which the LMFDB identifies the self twist field, is unique,
 
 ## Main results
 
-* `Int.IsFundamentalDiscr.eq_of_sigma_kroneckerChar_eq`: a fundamental discriminant is determined
-  by its Kronecker character.
+* `Int.IsFundamentalDiscr.eq_of_sigma_kroneckerChar_eq`: a fundamental discriminant is determined by
+  its Kronecker character.
 * `DirichletCharacter.quadraticDiscr_eq`: `quadraticDiscr` is the unique fundamental discriminant
   `D` with `χ = (D/·)`.
 * `HeckeRing.GL2.Newform.IsTwistBy.isQuadratic`: if `f ⊗ χ = f`, then `χ` is quadratic.
 * `HeckeRing.GL2.Newform.HasSelfTwist.hasCMBy_or_hasRMBy`: a self twist by the Kronecker character
   of a quadratic field gives complex or real multiplication by that field.
-* `HeckeRing.GL2.Newform.IsTwistBy.exists_kroneckerChar`: if `f ⊗ χ = f` for a nontrivial `χ`,
-  then `χ` is the Kronecker character of a quadratic field, by which `f` has complex or real
+* `HeckeRing.GL2.Newform.IsTwistBy.exists_kroneckerChar`: if `f ⊗ χ = f` for a nontrivial `χ`, then
+  `χ` is the Kronecker character of a quadratic field, by which `f` has complex or real
   multiplication.
 -/
 
@@ -95,8 +95,8 @@ lemma sigma_eq_kroneckerChar_quadraticDiscr (hχ : χ.IsPrimitive) (hq : χ.IsQu
         (isFundamentalDiscr_quadraticDiscr hχ hq).kroneckerChar⟩ :=
   (hχ.exists_eq_ringHomComp_fundamentalDiscriminantChar hq).choose_spec.choose_spec
 
-/-- **The discriminant of the quadratic field of `χ` is the unique fundamental discriminant `D`
-with `χ = (D/·)`.** -/
+/-- **The discriminant of the quadratic field of `χ` is the unique fundamental discriminant `D` with
+`χ = (D/·)`.** -/
 lemma quadraticDiscr_eq (hχ : χ.IsPrimitive) (hq : χ.IsQuadratic) (hD : D.IsFundamentalDiscr)
     (h : (⟨⟨M, NeZero.pos M⟩, χ⟩ : Σ M : ℕ+, DirichletCharacter ℂ M) =
       ⟨⟨D.natAbs, Int.natAbs_pos.mpr hD.ne_zero⟩, hD.kroneckerChar⟩) : χ.quadraticDiscr hχ hq = D :=
@@ -131,8 +131,8 @@ lemma IsTwistBy.apply_sq_eq_one (hf : f.IsTwistBy χ f) (hp : p.Prime) (hpNM : p
   exact mul_ne_zero (Units.ne_zero _) (zpow_ne_zero _ (Nat.cast_ne_zero.mpr hp.ne_zero)) h₃
 
 /-- **A newform that is its own twist by `χ` has `χ` quadratic**: if `f ⊗ χ = f`, i.e.
-`aₙ(f) = χ(n) aₙ(f)` for all `n` coprime to the level of `f` and the modulus of `χ`, then
-`χ² = 1`. -/
+`aₙ(f) = χ(n) aₙ(f)` for all `n` coprime to the level of `f` and the modulus of `χ`, then `χ² = 1`.
+-/
 lemma IsTwistBy.isQuadratic (hf : f.IsTwistBy χ f) : χ.IsQuadratic := by
   have : NeZero M := ⟨hf.1⟩
   refine MulChar.isQuadratic_iff_sq_eq_one.mpr (MulChar.ext fun u ↦ ?_)
@@ -163,10 +163,10 @@ lemma HasSelfTwist.exists_kroneckerChar_of_isQuadratic (hf : f.HasSelfTwist χ) 
   exact DirichletCharacter.eq_one_iff_conductor_eq_one.mpr <| hf.2.1.trans <| hM.trans <| by
     rw [hD1, Int.natAbs_one]
 
-/-- **A nontrivial character `χ` with `f ⊗ χ = f` is the Kronecker character of a quadratic
-field**, by which `f` has complex or real multiplication (LMFDB `cmf.self_twist_field`): there is a
-fundamental discriminant `D` with `χ = (D/·)` (of modulus `|D|`), and `f` has complex
-multiplication by `ℚ(√D)` (`D < 0`) or real multiplication by it (`D > 1`). -/
+/-- **A nontrivial character `χ` with `f ⊗ χ = f` is the Kronecker character of a quadratic field**,
+by which `f` has complex or real multiplication (LMFDB `cmf.self_twist_field`): there is a
+fundamental discriminant `D` with `χ = (D/·)` (of modulus `|D|`), and `f` has complex multiplication
+by `ℚ(√D)` (`D < 0`) or real multiplication by it (`D > 1`). -/
 lemma IsTwistBy.exists_kroneckerChar (hf : f.IsTwistBy χ f) (hχ : χ ≠ 1) :
     ∃ (D : ℤ) (hD : D.IsFundamentalDiscr),
       (⟨⟨M, Nat.pos_of_ne_zero hf.1⟩, χ⟩ : Σ M : ℕ+, DirichletCharacter ℂ M) =

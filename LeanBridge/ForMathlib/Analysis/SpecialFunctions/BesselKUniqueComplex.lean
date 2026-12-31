@@ -11,10 +11,10 @@ derivatives, are the multiples of the `K`-Bessel function `K_ν` (`Complex.besse
 `specialfunction.k_bessel`). This extends `Complex.eq_div_mul_besselK_of_ode` from real orders,
 where `K_ν` has no zero, to complex orders such as the order `iR` of the Fourier coefficients of a
 Maass form of spectral parameter `R`, where `K_{iR}` has zeros. The Wronskian `x (u K_ν' - u' K_ν)`
-is constant (Abel) and tends to `0` at `∞`, so it vanishes; at a point `x₀ > 0` with
-`K_ν(x₀) ≠ 0` (`Complex.exists_besselK_ne_zero`), `u - (u(x₀)/K_ν(x₀)) K_ν` and its derivative
-vanish, so it vanishes on `(0, ∞)` by the uniqueness of solutions of linear differential equations
-(Grönwall). The growth is only needed near `∞`.
+is constant (Abel) and tends to `0` at `∞`, so it vanishes; at a point `x₀ > 0` with `K_ν(x₀) ≠ 0`
+(`Complex.exists_besselK_ne_zero`), `u - (u(x₀)/K_ν(x₀)) K_ν` and its derivative vanish, so it
+vanishes on `(0, ∞)` by the uniqueness of solutions of linear differential equations (Grönwall). The
+growth is only needed near `∞`.
 
 In the normalisation of Maass forms: the `n`-th Fourier coefficient `v(y)` of a Maass form of
 Laplace eigenvalue `1/4 + R²` solves `y² v'' + (1/4 + R² - κ² y²) v = 0` with `κ = 2π|n|`, and its
@@ -27,8 +27,7 @@ solutions of polynomial growth are the multiples of `√y K_{iR}(κy)`.
 * `Complex.eq_div_mul_besselK_of_ode_of_ne_zero`: a solution of polynomial growth is
   `u(x₀) / K_ν(x₀) · K_ν` for every `x₀ > 0` with `K_ν(x₀) ≠ 0`.
 * `Complex.eq_div_mul_sqrt_mul_besselK_of_ode`: a solution of polynomial growth of the Maass
-  equation is `v(y₀) / (√y₀ K_{iR}(κy₀)) · √y K_{iR}(κy)` for every `y₀ > 0` with
-  `K_{iR}(κy₀) ≠ 0`.
+  equation is `v(y₀) / (√y₀ K_{iR}(κy₀)) · √y K_{iR}(κy)` for every `y₀ > 0` with `K_{iR}(κy₀) ≠ 0`.
 -/
 
 open Filter MeasureTheory Real Set Topology
@@ -146,10 +145,10 @@ lemma eq_div_mul_besselK_of_ode_of_wronskian_eq_zero (hv : ∀ x, 0 < x → HasD
 /-- **The decaying solutions of the modified Bessel equation are the multiples of `K_ν`**, for every
 order `ν ∈ ℂ`: a solution `v` of `x² v'' + x v' - (x² + ν²) v = 0` on `(0, ∞)` which grows at most
 polynomially at `∞`, with its derivative, is `v(x₀) / K_ν(x₀) · K_ν` for every `x₀ > 0` with
-`K_ν(x₀) ≠ 0` (such an `x₀` exists, `exists_besselK_ne_zero`). The Wronskian
-`x (v K_ν' - v' K_ν)` is constant (Abel) and tends to `0` at `∞` (`K_ν` and `K_ν'` decay
-exponentially, `norm_besselK_le`), so it vanishes, and `v - v(x₀) / K_ν(x₀) · K_ν` vanishes with
-its derivative at `x₀`, hence everywhere (`eq_zero_of_besselODE`). -/
+`K_ν(x₀) ≠ 0` (such an `x₀` exists, `exists_besselK_ne_zero`). The Wronskian `x (v K_ν' - v' K_ν)`
+is constant (Abel) and tends to `0` at `∞` (`K_ν` and `K_ν'` decay exponentially,
+`norm_besselK_le`), so it vanishes, and `v - v(x₀) / K_ν(x₀) · K_ν` vanishes with its derivative at
+`x₀`, hence everywhere (`eq_zero_of_besselODE`). -/
 lemma eq_div_mul_besselK_of_ode_of_ne_zero (hv : ∀ x, 0 < x → HasDerivAt v (v' x) x)
     (hv' : ∀ x, 0 < x → HasDerivAt v' (v'' x) x)
     (hode : ∀ x : ℝ, 0 < x → (x : ℂ) ^ 2 * v'' x + x * v' x - ((x : ℂ) ^ 2 + ν ^ 2) * v x = 0)

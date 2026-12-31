@@ -5,11 +5,11 @@ import TauCeti.NumberTheory.Padics.LogGauge
 /-!
 # Supersingular abelian varieties over finite fields
 
-An abelian variety `A` over a finite field `𝔽_q`, `q = p ^ r`, is supersingular
-(LMFDB `av.fq.supersingular`) if all the slopes of the Newton polygon of its Weil polynomial `P_A`
-equal `1/2`. As LMFDB `lf.newton_polygon` prescribes for isogeny classes, whose polynomial has
-constant coefficient `1`, the Newton polygon is that of the L-polynomial `L_A(t) = t^{2g} P_A(1/t)`,
-the reverse of `P_A`: the lower convex hull of the points `(i, v(aᵢ))` for `L_A = Σ aᵢ tⁱ` and the
+An abelian variety `A` over a finite field `𝔽_q`, `q = p ^ r`, is supersingular (LMFDB
+`av.fq.supersingular`) if all the slopes of the Newton polygon of its Weil polynomial `P_A` equal
+`1/2`. As LMFDB `lf.newton_polygon` prescribes for isogeny classes, whose polynomial has constant
+coefficient `1`, the Newton polygon is that of the L-polynomial `L_A(t) = t^{2g} P_A(1/t)`, the
+reverse of `P_A`: the lower convex hull of the points `(i, v(aᵢ))` for `L_A = Σ aᵢ tⁱ` and the
 `p`-adic valuation `v` normalised by `v(q) = 1`. It runs from `(0, 0)` to `(2g, g)`, and its slopes
 are the valuations of the roots of `P_A`. Here `v` is Tau Ceti's real `p`-adic valuation of `ℚ_p`
 (`TauCeti.padicRealValuation`, normalised by `v(p) = 1`) divided by `v_p(q)`, and the slopes, with
@@ -35,8 +35,8 @@ no slopes, and so is every Weil `q`-polynomial `x² + q`.
 * `Polynomial.isSupersingular_X_sq_add_C`: the Weil `q`-polynomial `x² + q` is supersingular.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.HasWeilPolynomial.isSupersingular_iff`: an abelian
   variety is supersingular if and only if its Weil polynomial is.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.isSupersingular_trivial`: the trivial abelian variety
-  is supersingular.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.isSupersingular_trivial`: the trivial abelian variety is
+  supersingular.
 -/
 
 open Padic Polynomial TauCeti
@@ -116,13 +116,13 @@ namespace TauCeti.AlgebraicGeometry.AbelianVariety
 
 variable {K : Type u} [Field K] [Fintype K] (A : AbelianVariety K) {h : ℤ[X]}
 
-/-- An abelian variety over a finite field `K = 𝔽_q` is **supersingular**
-(LMFDB `av.fq.supersingular`) if all the slopes of the Newton polygon of its Weil polynomial equal
-`1/2`: it has a Weil polynomial (`HasWeilPolynomial`) that is supersingular at the characteristic
-`p` of `K` for `q = #K` (`Polynomial.IsSupersingular`). An abelian variety has at most one Weil
-polynomial, so this is the same as asking it of every Weil polynomial of `A`
-(`HasWeilPolynomial.isSupersingular_iff`); that every abelian variety over `K` has a Weil
-polynomial (Weil) is not formalised. -/
+/-- An abelian variety over a finite field `K = 𝔽_q` is **supersingular** (LMFDB
+`av.fq.supersingular`) if all the slopes of the Newton polygon of its Weil polynomial equal `1/2`:
+it has a Weil polynomial (`HasWeilPolynomial`) that is supersingular at the characteristic `p` of
+`K` for `q = #K` (`Polynomial.IsSupersingular`). An abelian variety has at most one Weil polynomial,
+so this is the same as asking it of every Weil polynomial of `A`
+(`HasWeilPolynomial.isSupersingular_iff`); that every abelian variety over `K` has a Weil polynomial
+(Weil) is not formalised. -/
 def IsSupersingular : Prop :=
   haveI : Fact (ringChar K).Prime := ⟨CharP.char_is_prime K _⟩
   ∃ h : ℤ[X], A.HasWeilPolynomial h ∧ h.IsSupersingular (ringChar K) (Fintype.card K)

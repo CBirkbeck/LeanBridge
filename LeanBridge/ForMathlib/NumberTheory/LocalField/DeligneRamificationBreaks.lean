@@ -12,18 +12,17 @@ import TauCeti.NumberTheory.LocalField.TamelyRamified.Basic
 /-!
 # Swan slopes, rams and Herbrand invariants of non-Galois extensions, after Deligne
 
-Let `L / K` be a finite separable extension of nonarchimedean local fields of residue
-characteristic `p`, contained in a finite Galois extension `M / K` with group `G`, lower
-ramification groups `G_i`, upper ramification groups `G^v` and Herbrand function `φ_{M/K}`, and let
-`H = Gal(M / L)`. Deligne (appendix to *Les corps locaux de caractéristique p, limites de corps
-locaux de caractéristique 0*) attaches upper ramification breaks to `L / K` through the action of
-the upper ramification groups on the `G`-set `Hom_K(L, M) ≅ G / H`: the normal subgroup `G^v` has
-orbits of `n^v = [G^v : G^v ∩ H]` elements, and the **Swan slopes** of `L / K` (LMFDB
-`lf.swan_slopes`) are the `v > 0` at which `n^v` drops, a drop by the factor `p ^ m` giving the
-slope `v` with multiplicity `m`. Since `G^{φ(i)} = G_i` and `G^v = G_{i + 1}` for
-`φ(i) < v ≤ φ(i + 1)`, they are the `φ_{M/K}(i)` for the integers `i ≥ 1`, repeated
-`log_p (n_i / n_{i + 1})` times for `n_i = [G_i : G_i ∩ H]`, which is how `swanSlopesOfSubgroup`
-defines them, for any subgroup `H` of `G`. LeanBridge's
+Let `L / K` be a finite separable extension of nonarchimedean local fields of residue characteristic
+`p`, contained in a finite Galois extension `M / K` with group `G`, lower ramification groups `G_i`,
+upper ramification groups `G^v` and Herbrand function `φ_{M/K}`, and let `H = Gal(M / L)`. Deligne
+(appendix to *Les corps locaux de caractéristique p, limites de corps locaux de caractéristique 0*)
+attaches upper ramification breaks to `L / K` through the action of the upper ramification groups on
+the `G`-set `Hom_K(L, M) ≅ G / H`: the normal subgroup `G^v` has orbits of `n^v = [G^v : G^v ∩ H]`
+elements, and the **Swan slopes** of `L / K` (LMFDB `lf.swan_slopes`) are the `v > 0` at which `n^v`
+drops, a drop by the factor `p ^ m` giving the slope `v` with multiplicity `m`. Since
+`G^{φ(i)} = G_i` and `G^v = G_{i + 1}` for `φ(i) < v ≤ φ(i + 1)`, they are the `φ_{M/K}(i)` for the
+integers `i ≥ 1`, repeated `log_p (n_i / n_{i + 1})` times for `n_i = [G_i : G_i ∩ H]`, which is how
+`swanSlopesOfSubgroup` defines them, for any subgroup `H` of `G`. LeanBridge's
 `IsNonarchimedeanLocalField.visibleSwanSlopes` is this definition for the Galois closure of `L` in
 `K̄`.
 
@@ -35,13 +34,13 @@ Galois they are the Swan slopes `IsNonarchimedeanLocalField.swanSlopesOfIsGalois
 are `v_p([G_0 : G_0 ∩ H]) = v_p(e(L / K))` of them.
 
 The **rams** (LMFDB `lf.rams`) of `L / K` are the corresponding lower breaks: Deligne's Herbrand
-function of `L / K` is `φ_{L/K} = φ_{M/K} ∘ ψ_{M/L}`, and the rams are the `ψ_{L/K}(s)` for the
-Swan slopes `s`, that is the `φ_{M/L}(i) = (#H_1 + ⋯ + #H_i) / #H_0` with `H_j = H ∩ G_j`, with the
-same multiplicities. They are rational, as the LMFDB states, and they do not depend on `M` either,
-since `φ_{L/K}` does not. The **Herbrand invariant** `(r_1, …, r_w)_ε^f` (LMFDB
-`lf.herbrand_invariant`) of `L / K` collects its rams in increasing order, the prime-to-`p` part `ε`
-of its ramification index and its residue degree `f`, and `e(L / K) = ε p ^ w`; its small and tiny
-rams (LMFDB `lf.rams`) are those of this invariant. The Swan slopes
+function of `L / K` is `φ_{L/K} = φ_{M/K} ∘ ψ_{M/L}`, and the rams are the `ψ_{L/K}(s)` for the Swan
+slopes `s`, that is the `φ_{M/L}(i) = (#H_1 + ⋯ + #H_i) / #H_0` with `H_j = H ∩ G_j`, with the same
+multiplicities. They are rational, as the LMFDB states, and they do not depend on `M` either, since
+`φ_{L/K}` does not. The **Herbrand invariant** `(r_1, …, r_w)_ε^f` (LMFDB `lf.herbrand_invariant`)
+of `L / K` collects its rams in increasing order, the prime-to-`p` part `ε` of its ramification
+index and its residue degree `f`, and `e(L / K) = ε p ^ w`; its small and tiny rams (LMFDB
+`lf.rams`) are those of this invariant. The Swan slopes
 `s_k = ∑_{j < k} (r_{j + 1} - r_j) / (ε p ^ j)` of the invariant, computed from the rams by LMFDB's
 formula, are the Swan slopes of `L / K`: `φ_{L/K}` has slope `1 / (ε p ^ k)` between `r_k` and
 `r_{k + 1}`, because `[G_i : G_i ∩ H] = p ^ (w - k)` there and `[G_0 : G_0 ∩ H] = ε p ^ w`. So the
@@ -67,8 +66,8 @@ three representations of LMFDB `lf.herbrand_invariant` agree, and every finite e
 
 ## Main theorems
 
-* `IsNonarchimedeanLocalField.relIndex_upperRamificationGroup_eq_pow_countP`: Deligne's
-  description, `[G^v : G^v ∩ H] = p ^ N(v)` for `v > 0`.
+* `IsNonarchimedeanLocalField.relIndex_upperRamificationGroup_eq_pow_countP`: Deligne's description,
+  `[G^v : G^v ∩ H] = p ^ N(v)` for `v > 0`.
 * `IsNonarchimedeanLocalField.swanSlopesOfSubgroup_comap_restrictNormalHom`: the Swan slopes do not
   depend on the Galois extension `M`.
 * `IsNonarchimedeanLocalField.swanSlopesOfSubgroup_bot`,
@@ -107,8 +106,8 @@ three representations of LMFDB `lf.herbrand_invariant` agree, and every finite e
 * `IsNonarchimedeanLocalField.visibleSwanSlopes_eq_swanSlopesOfIsGalois` and
   `IsNonarchimedeanLocalField.visibleRams_eq_ramsOfIsGalois`: for `L / K` Galois inside `K̄`, the
   Swan slopes and rams are those of the Galois extension `L / K`.
-* `IsNonarchimedeanLocalField.visibleSwanSlopes_eq_of_algEquiv`: the Swan slopes of an extension
-  of `K` inside `K̄` depend only on its `K`-isomorphism class.
+* `IsNonarchimedeanLocalField.visibleSwanSlopes_eq_of_algEquiv`: the Swan slopes of an extension of
+  `K` inside `K̄` depend only on its `K`-isomorphism class.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.of_algEquiv` and
   `IsNonarchimedeanLocalField.HerbrandInvariant.mk_mem_family_iff` (LMFDB `lf.family_invariants`):
   an extension `K`-isomorphic to one with Herbrand invariant `I` has Herbrand invariant `I`, so the
@@ -342,8 +341,8 @@ noncomputable def herbrandOfSubgroup : ℚ :=
 group `G` of a finite Galois extension `M / K` of nonarchimedean local fields of residue
 characteristic `p`: Deligne's positive lower ramification breaks of `L / K`, the values
 `φ_{M/L}(i) = (#H_1 + ⋯ + #H_i) / #H_0` (`IsNonarchimedeanLocalField.herbrandOfSubgroup`) for the
-integers `i ≥ 1`, each repeated `log_p (n_i / n_{i + 1})` times, where `n_i = [G_i : G_i ∩ H]`.
-They are the `ψ_{L/K}(s)` for the Swan slopes `s` of `L / K`
+integers `i ≥ 1`, each repeated `log_p (n_i / n_{i + 1})` times, where `n_i = [G_i : G_i ∩ H]`. They
+are the `ψ_{L/K}(s)` for the Swan slopes `s` of `L / K`
 (`IsNonarchimedeanLocalField.swanSlopesOfSubgroup_eq_map_herbrandOfTower`), and for `H = 1` the
 positive lower jumps of `M / K` (`IsNonarchimedeanLocalField.ramsOfSubgroup_bot`). -/
 noncomputable def ramsOfSubgroup : Multiset ℚ :=
@@ -422,16 +421,15 @@ the Galois group `G` of a finite Galois extension `M / K` of nonarchimedean loca
 characteristic `p`: Deligne's positive upper ramification breaks of `L / K`, the `v > 0` at which
 the size `n^v = [G^v : G^v ∩ H]` of the orbits of `G^v` on `G / H ≅ Hom_K(L, M)` drops, with
 multiplicity `m` for a drop by `p ^ m`
-(`IsNonarchimedeanLocalField.relIndex_upperRamificationGroup_eq_pow_countP`). As
-`G^{φ(i)} = G_i` and `G^{φ(i)+} = G_{i + 1}`, they are the `φ_{M/K}(i)` for the integers `i ≥ 1`,
-each repeated `log_p (n_i / n_{i + 1})` times with `n_i = [G_i : G_i ∩ H]`, which is the
-definition. They do not depend on `M`
-(`IsNonarchimedeanLocalField.swanSlopesOfSubgroup_comap_restrictNormalHom`). LMFDB `lf.swan_slopes`
-says "nonnegative upper ramification breaks" and "subtracting 1 from each of the positive Artin
-slopes", which both admit the tame break `0` (the Artin slope `1`), to which no multiplicity
-`log_p` applies; but the tame break is not a Swan slope (LMFDB `lf.slopes`: "the positive upper
-ramification jumps", and LMFDB `lf.herbrand_invariant` has `w = v_p(e)` of them), and these slopes
-are positive. -/
+(`IsNonarchimedeanLocalField.relIndex_upperRamificationGroup_eq_pow_countP`). As `G^{φ(i)} = G_i`
+and `G^{φ(i)+} = G_{i + 1}`, they are the `φ_{M/K}(i)` for the integers `i ≥ 1`, each repeated
+`log_p (n_i / n_{i + 1})` times with `n_i = [G_i : G_i ∩ H]`, which is the definition. They do not
+depend on `M` (`IsNonarchimedeanLocalField.swanSlopesOfSubgroup_comap_restrictNormalHom`). LMFDB
+`lf.swan_slopes` says "nonnegative upper ramification breaks" and "subtracting 1 from each of the
+positive Artin slopes", which both admit the tame break `0` (the Artin slope `1`), to which no
+multiplicity `log_p` applies; but the tame break is not a Swan slope (LMFDB `lf.slopes`: "the
+positive upper ramification jumps", and LMFDB `lf.herbrand_invariant` has `w = v_p(e)` of them), and
+these slopes are positive. -/
 noncomputable def swanSlopesOfSubgroup : Multiset ℝ :=
   ∑ i ∈ range (largestLowerJump K M).toNat, Multiset.replicate
     (padicValNat (ringChar 𝓀[K])
@@ -494,10 +492,10 @@ lemma relIndex_lowerRamificationGroup_eq_pow_sum {j : ℕ} (hj : 1 ≤ j) :
       Subgroup.relIndex_bot_right]
 
 /-- **Deligne's description of the Swan slopes**: for `v > 0`, the size `[G^v : G^v ∩ H]` of the
-orbits of the upper ramification group `G^v` on `G / H` is `p ^ N(v)`, where `N(v)` is the number
-of Swan slopes `≥ v`, counted with multiplicity. So the number `[G : H] / p ^ N(v)` of orbits of
-`G^v` on `G / H` changes exactly at the Swan slopes, by the factor `p ^ m` at a Swan slope of
-multiplicity `m`; and these counts determine a multiset of positive reals. -/
+orbits of the upper ramification group `G^v` on `G / H` is `p ^ N(v)`, where `N(v)` is the number of
+Swan slopes `≥ v`, counted with multiplicity. So the number `[G : H] / p ^ N(v)` of orbits of `G^v`
+on `G / H` changes exactly at the Swan slopes, by the factor `p ^ m` at a Swan slope of multiplicity
+`m`; and these counts determine a multiset of positive reals. -/
 lemma relIndex_upperRamificationGroup_eq_pow_countP {v : RamificationIndexDomain}
     (hv : 0 < (v : ℝ)) : H.relIndex (upperRamificationGroup K M v) =
       ringChar 𝓀[K] ^ (swanSlopesOfSubgroup K M H).countP ((v : ℝ) ≤ ·) := by
@@ -746,10 +744,10 @@ variable (M' : Type*) [Field M'] [ValuativeRel M'] [TopologicalSpace M']
   [IsNonarchimedeanLocalField M'] [Algebra K M'] [ValuativeExtension K M'] [Module.Finite K M']
   [IsGalois K M'] [Algebra M M'] [Module.Finite M M'] [IsScalarTower K M M']
 
-/-- **The Swan slopes do not depend on the Galois extension**: for finite Galois extensions
-`M' ⊇ M` of `K` and a subgroup `H` of `Gal(M / K)` with preimage `H'` in `Gal(M' / K)`, the fixed
-fields `M'^{H'} = M^H` have the same Swan slopes computed in `M'` and in `M`. This follows from
-Deligne's description and Herbrand's theorem `G'^v ↦ G^v`. -/
+/-- **The Swan slopes do not depend on the Galois extension**: for finite Galois extensions `M' ⊇ M`
+of `K` and a subgroup `H` of `Gal(M / K)` with preimage `H'` in `Gal(M' / K)`, the fixed fields
+`M'^{H'} = M^H` have the same Swan slopes computed in `M'` and in `M`. This follows from Deligne's
+description and Herbrand's theorem `G'^v ↦ G^v`. -/
 lemma swanSlopesOfSubgroup_comap_restrictNormalHom :
     swanSlopesOfSubgroup K M' (H.comap (AlgEquiv.restrictNormalHom M)) =
       swanSlopesOfSubgroup K M H := by
@@ -769,9 +767,9 @@ lemma swanSlopesOfSubgroup_ker_restrictNormalHom :
   rw [← swanSlopesOfSubgroup_bot, ← swanSlopesOfSubgroup_comap_restrictNormalHom K M ⊥ M',
     MonoidHom.comap_bot]
 
-/-- **The Swan slopes of a Galois subextension**: for a tower `M' / M / K` with `M / K` and
-`M' / K` finite Galois, the Swan slopes of `M / K` computed in `M'` are the Swan slopes of the
-Galois extension `M / K`, `IsNonarchimedeanLocalField.swanSlopesOfIsGalois`. -/
+/-- **The Swan slopes of a Galois subextension**: for a tower `M' / M / K` with `M / K` and `M' / K`
+finite Galois, the Swan slopes of `M / K` computed in `M'` are the Swan slopes of the Galois
+extension `M / K`, `IsNonarchimedeanLocalField.swanSlopesOfIsGalois`. -/
 lemma swanSlopesOfSubgroup_range_restrictScalarsHom_of_isGalois :
     swanSlopesOfSubgroup K M' (AlgEquiv.restrictScalarsHom (S := M) K).range =
       swanSlopesOfIsGalois K M := by
@@ -932,10 +930,9 @@ lemma herbrandOfTower_eq_herbrandOfTower : herbrandOfTower K M' L = herbrandOfTo
     herbrand_tower K M M', OrderIso.trans_apply, OrderIso.apply_symm_apply, herbrandOrderIso_apply,
     herbrandOrderIso_symm_apply]
 
-/-- **The rams do not depend on the Galois extension**: for finite Galois extensions
-`M' ⊇ M ⊇ L` of `K`, the rams of `L / K` computed in `M'` and in `M` agree. Both are the
-`ψ_{L/K}(s)` for the Swan slopes `s` of `L / K`, which do not depend on the Galois extension, and
-neither does `φ_{L/K}`. -/
+/-- **The rams do not depend on the Galois extension**: for finite Galois extensions `M' ⊇ M ⊇ L` of
+`K`, the rams of `L / K` computed in `M'` and in `M` agree. Both are the `ψ_{L/K}(s)` for the Swan
+slopes `s` of `L / K`, which do not depend on the Galois extension, and neither does `φ_{L/K}`. -/
 lemma ramsOfSubgroup_range_restrictScalarsHom_eq :
     ramsOfSubgroup K M' (AlgEquiv.restrictScalarsHom (S := L) K).range =
       ramsOfSubgroup K M (AlgEquiv.restrictScalarsHom (S := L) K).range := by

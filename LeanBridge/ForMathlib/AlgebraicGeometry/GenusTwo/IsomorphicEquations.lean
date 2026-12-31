@@ -14,30 +14,30 @@ related by a change of variables `x = (aX + b) / (cX + d)`, `y = (eY + t(X)) / (
 with `ad - bc ≠ 0` and `e ≠ 0` (`HyperellipticEquation.changeOfVariables`).
 
 A `K`-isomorphism `τ : K(x, y) ≃ K(X, Y)` carries the rational subfield `K(x)` of index two onto a
-rational subfield of index two, which is `K(X)` by Tau Ceti's uniqueness of the rational subfield
-of index two of a hyperelliptic function field. So `τ x` generates `K(X)`, hence is a linear
-fractional transformation `(aX + b) / (cX + d)` with `ad - bc ≠ 0`, and `τ` acts on `K(x)` through
-the automorphism `X ↦ (aX + b) / (cX + d)` of `K(X)`. The coordinate `w = 2y + h(x)` of the
-simplified equation `w² = F(x)`, with `F = 4f + h²`, is not in `K(x)` and has its square in `K(x)`,
-so `τ w = βW` for some `β ∈ K(X)`, where `W = 2Y + h'(X)`: an element `α + βW` of
-`K(X, Y) = K(X) ⊕ K(X)W` with square `α² + β²F' + 2αβW` in `K(X)` has `α = 0` or `β = 0`.
-Squaring, `F(aX + b, cX + d) = γ² F'(X)` for the binary form `F(x, z)` of degree `2g + 2` and
+rational subfield of index two, which is `K(X)` by Tau Ceti's uniqueness of the rational subfield of
+index two of a hyperelliptic function field. So `τ x` generates `K(X)`, hence is a linear fractional
+transformation `(aX + b) / (cX + d)` with `ad - bc ≠ 0`, and `τ` acts on `K(x)` through the
+automorphism `X ↦ (aX + b) / (cX + d)` of `K(X)`. The coordinate `w = 2y + h(x)` of the simplified
+equation `w² = F(x)`, with `F = 4f + h²`, is not in `K(x)` and has its square in `K(x)`, so
+`τ w = βW` for some `β ∈ K(X)`, where `W = 2Y + h'(X)`: an element `α + βW` of
+`K(X, Y) = K(X) ⊕ K(X)W` with square `α² + β²F' + 2αβW` in `K(X)` has `α = 0` or `β = 0`. Squaring,
+`F(aX + b, cX + d) = γ² F'(X)` for the binary form `F(x, z)` of degree `2g + 2` and
 `γ = β (cX + d)^(g + 1)`; as `F'` is squarefree of degree at least `2g + 1`, `γ` is a nonzero
 constant `e`. The change of variables with these `a, b, c, d, e` and
 `t = (e h'(X) - h(aX + b, cX + d)) / 2` then turns the first equation into the second. The
 characteristic is not two throughout, as for the discriminant itself.
 
-Conversely, `x ↦ (aX + b) / (cX + d)`, `y ↦ (eY + t(X)) / (cX + d)^(g + 1)` is a `K`-isomorphism
-of function fields. With the transformation law of the discriminant under changes of variables,
-`Δ' = e^(-(8g + 4)) (ad - bc)^((2g + 2)(2g + 1)) Δ`, whose factor is a square, two minimal
-equations of the same curve over `ℚ` have the same discriminant (LMFDB `g2c.discriminant`).
+Conversely, `x ↦ (aX + b) / (cX + d)`, `y ↦ (eY + t(X)) / (cX + d)^(g + 1)` is a `K`-isomorphism of
+function fields. With the transformation law of the discriminant under changes of variables,
+`Δ' = e^(-(8g + 4)) (ad - bc)^((2g + 2)(2g + 1)) Δ`, whose factor is a square, two minimal equations
+of the same curve over `ℚ` have the same discriminant (LMFDB `g2c.discriminant`).
 
 ## Main results
 
-* `HyperellipticEquation.exists_mobiusOf_eq_of_algEquiv`: an isomorphism of function fields maps
-  `x` to a linear fractional transformation of `X`.
-* `HyperellipticEquation.exists_changeOfVariables_of_algEquiv` (LMFDB `g2c.discriminant`):
-  equations with isomorphic function fields are related by a change of variables.
+* `HyperellipticEquation.exists_mobiusOf_eq_of_algEquiv`: an isomorphism of function fields maps `x`
+  to a linear fractional transformation of `X`.
+* `HyperellipticEquation.exists_changeOfVariables_of_algEquiv` (LMFDB `g2c.discriminant`): equations
+  with isomorphic function fields are related by a change of variables.
 * `HyperellipticEquation.nonempty_algEquiv_changeOfVariables`: a change of variables gives an
   equation with an isomorphic function field.
 * `HyperellipticEquation.nonempty_algEquiv_iff_exists_changeOfVariables`: two equations define the
@@ -215,11 +215,11 @@ lemma isIntegrallyClosedIn (hE : E.discriminant ≠ 0) : IsIntegrallyClosedIn K 
 variable [Fact (Irreducible E'.equationPolynomial)]
 
 variable {E} in
-/-- **An isomorphism of function fields maps `x` to a linear fractional transformation of `X`**:
-for equations of genus `g ≥ 2` with nonzero discriminant, a `K`-isomorphism `τ : K(x, y) ≃ K(X, Y)`
-maps `x` to `(aX + b) / (cX + d)` with `ad - bc ≠ 0`. Indeed `K(τ x)` is a rational subfield of
-index two of `K(X, Y)`, so it is `K(X)` (Tau Ceti's uniqueness of the rational subfield of index
-two of a hyperelliptic function field), and the generators of `K(X)` are the linear fractional
+/-- **An isomorphism of function fields maps `x` to a linear fractional transformation of `X`**: for
+equations of genus `g ≥ 2` with nonzero discriminant, a `K`-isomorphism `τ : K(x, y) ≃ K(X, Y)` maps
+`x` to `(aX + b) / (cX + d)` with `ad - bc ≠ 0`. Indeed `K(τ x)` is a rational subfield of index two
+of `K(X, Y)`, so it is `K(X)` (Tau Ceti's uniqueness of the rational subfield of index two of a
+hyperelliptic function field), and the generators of `K(X)` are the linear fractional
 transformations of `X`. -/
 lemma exists_mobiusOf_eq_of_algEquiv (τ : E.FunctionField ≃ₐ[K] E'.FunctionField) (hg : 2 ≤ g)
     (hE' : E'.discriminant ≠ 0) : ∃ a b c d : K, a * d - b * c ≠ 0 ∧
@@ -415,11 +415,11 @@ lemma nonempty_algEquiv_changeOfVariables (hE : E.discriminant ≠ 0) (hdet : a 
     sub_mem (mul_mem (hmem _) (φ.mem_range_self E.y)) (hmem _)
 
 variable {E} in
-/-- **Two equations define the same curve exactly when they are related by a change of
-variables**: two Weierstrass equations of genus `g ≥ 2` with nonzero discriminant, over a field of
-characteristic not two, have isomorphic function fields if and only if the second is obtained from
-the first by a change of variables `x = (aX + b) / (cX + d)`, `y = (eY + t(X)) / (cX + d)^(g + 1)`
-with `ad - bc ≠ 0` and `e ≠ 0`. -/
+/-- **Two equations define the same curve exactly when they are related by a change of variables**:
+two Weierstrass equations of genus `g ≥ 2` with nonzero discriminant, over a field of characteristic
+not two, have isomorphic function fields if and only if the second is obtained from the first by a
+change of variables `x = (aX + b) / (cX + d)`, `y = (eY + t(X)) / (cX + d)^(g + 1)` with
+`ad - bc ≠ 0` and `e ≠ 0`. -/
 lemma nonempty_algEquiv_iff_exists_changeOfVariables (hg : 2 ≤ g) (hE : E.discriminant ≠ 0)
     (hE' : E'.discriminant ≠ 0) : Nonempty (E.FunctionField ≃ₐ[K] E'.FunctionField) ↔
       ∃ (a b c d e : K) (t : K[X]) (ht : t.natDegree ≤ g + 1), a * d - b * c ≠ 0 ∧ e ≠ 0 ∧ E' =

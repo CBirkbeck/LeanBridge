@@ -21,8 +21,8 @@ For `K = K_H` the comparison with the model `B^×_+ \ (ℍ × B̂^×) / K_H` of
 
 ## Main definitions
 
-* `UpperLowerHalfPlane` (LMFDB `shimcurve`): the space `ℋ^± = ℂ ∖ ℝ`, with the action of `GL₂(ℝ)`
-  by Möbius transformations.
+* `UpperLowerHalfPlane` (LMFDB `shimcurve`): the space `ℋ^± = ℂ ∖ ℝ`, with the action of `GL₂(ℝ)` by
+  Möbius transformations.
 * `UpperLowerHalfPlane.ofUpperHalfPlane`: the inclusion `ℍ → ℋ^±`.
 * `Subalgebra.shimuraActingHom`: the homomorphism `B^× × B̂^× → GL₂(ℝ) × B̂^× × B̂^×` of the action.
 * `Subalgebra.shimuraActingGroup`: the group `B^× × K` acting on `ℋ^± × B̂^×`.
@@ -420,8 +420,8 @@ private noncomputable def stabilizerGraph :
     ((MulAut.conj b⁻¹).toMonoidHom.comp (Units.map (O.toFiniteAdelicAlgebra hO).toMonoidHom)))
 
 variable {t} in
-/-- The homomorphism `s ↦ (t s, b⁻¹ t(s) b)` to `B^× × K`, for `t : S → B^×` with
-`b⁻¹ t(s) b ∈ K`. -/
+/-- The homomorphism `s ↦ (t s, b⁻¹ t(s) b)` to `B^× × K`, for `t : S → B^×` with `b⁻¹ t(s) b ∈ K`.
+-/
 private noncomputable def stabilizerToActing (hK : ∀ s, (MulAut.conj b⁻¹).toMonoidHom
       (Units.map (O.toFiniteAdelicAlgebra hO).toMonoidHom (t s)) ∈ K) :
     S →* shimuraActingGroup hO ι K :=

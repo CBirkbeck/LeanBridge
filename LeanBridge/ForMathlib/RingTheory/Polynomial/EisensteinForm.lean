@@ -4,10 +4,10 @@ import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 /-!
 # Polynomials of Eisenstein form
 
-A monic polynomial `f` over the ring of integers `𝒪_K` of a `p`-adic field is of Eisenstein form
-if `f = ν ^ e + g_{e - 1} ν ^ (e - 1) + ⋯ + g_1 ν + g_0` for a monic `ν` irreducible modulo the
-maximal ideal, with all `g_i` divisible by a uniformiser, of degree less than `deg ν`, and with
-`g_0` of minimal coefficient valuation one. Eisenstein polynomials are the case `ν = X`.
+A monic polynomial `f` over the ring of integers `𝒪_K` of a `p`-adic field is of Eisenstein form if
+`f = ν ^ e + g_{e - 1} ν ^ (e - 1) + ⋯ + g_1 ν + g_0` for a monic `ν` irreducible modulo the maximal
+ideal, with all `g_i` divisible by a uniformiser, of degree less than `deg ν`, and with `g_0` of
+minimal coefficient valuation one. Eisenstein polynomials are the case `ν = X`.
 
 ## Main definitions
 
@@ -26,8 +26,8 @@ namespace Polynomial
 variable {R : Type*} [CommRing R] [IsLocalRing R] {f : R[X]}
 
 variable (f) in
-/-- A polynomial `f` over a local ring `R` (the LMFDB takes `R = 𝒪_K` for a `p`-adic field `K`)
-is of **Eisenstein form** (LMFDB `lf.eisenstein_form`) if it is monic and there are a monic `ν`
+/-- A polynomial `f` over a local ring `R` (the LMFDB takes `R = 𝒪_K` for a `p`-adic field `K`) is
+of **Eisenstein form** (LMFDB `lf.eisenstein_form`) if it is monic and there are a monic `ν`
 irreducible modulo the maximal ideal `𝔪`, an integer `e ≥ 1` and polynomials `g_0, …, g_{e - 1}`
 with coefficients in `𝔪` and of degree less than `deg ν`, such that
 `f = ν ^ e + ∑_{i < e} g_i ν ^ i` and some coefficient of `g_0` is not in `𝔪 ^ 2`, i.e. for a

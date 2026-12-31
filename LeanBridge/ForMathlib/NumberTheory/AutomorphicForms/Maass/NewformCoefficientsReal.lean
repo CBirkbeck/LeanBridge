@@ -8,11 +8,11 @@ Let `F` be a Maass newform of weight `0` on `Γ₀(N)` with trivial character
 (`UpperHalfPlane.IsMaassNewform`) with a cosine or sine expansion
 `F(x + iy) = ∑_{n ≥ 1} a(n) √y K_{iR}(2πny) cos(2πnx)` (resp. `sin(2πnx)`) (LMFDB
 `mf.maass.mwf.coefficients`). For a prime `p ∤ N` with `T_p F = λ_p F`, the uniqueness of the
-coefficients gives the Hecke relation `a(pm) + a(m/p) = λ_p a(m)` for every `m ≥ 1` (the second
-term only for `p ∣ m`), and `λ_p` is real (`UpperHalfPlane.IsMaassNewform.conj_heckeEigenvalue`,
-from the self-adjointness of `T_p`). By induction on `n`, the coefficients `a(n) / a(1)` of the
-newform normalised by `a(1) = 1` are real for every `n` prime to `N`, and if `a(1) = 0`, then
-`a(n) = 0` for every `n` prime to `N`.
+coefficients gives the Hecke relation `a(pm) + a(m/p) = λ_p a(m)` for every `m ≥ 1` (the second term
+only for `p ∣ m`), and `λ_p` is real (`UpperHalfPlane.IsMaassNewform.conj_heckeEigenvalue`, from the
+self-adjointness of `T_p`). By induction on `n`, the coefficients `a(n) / a(1)` of the newform
+normalised by `a(1) = 1` are real for every `n` prime to `N`, and if `a(1) = 0`, then `a(n) = 0` for
+every `n` prime to `N`.
 
 At every level `N ≠ 0`, `a(1) ≠ 0` and `a(n) / a(1)` is real for every `n`, `gcd(n, N) > 1` included
 (`UpperHalfPlane.IsMaassNewform.coeff_one_ne_zero_of_cosine`,
@@ -55,8 +55,8 @@ lemma HasMaassSineExpansion.coeff_mul_add_eq (hp : p.Prime) (h : HasMaassSineExp
 
 /-- **The Hecke relation for a cosine expansion**: if `f` has the cosine expansion
 `f(x + iy) = ∑ c(n) √y K_{iR}(2πny) cos(2πnx)` and `T_p f = λ_p f` on `ℍ` for a prime `p`, then
-`c(pm) + c(m/p) = λ_p c(m)` for every `m ≥ 1`, the second term only for `p ∣ m`, by the
-uniqueness of the Fourier coefficients of `T_p f`. -/
+`c(pm) + c(m/p) = λ_p c(m)` for every `m ≥ 1`, the second term only for `p ∣ m`, by the uniqueness
+of the Fourier coefficients of `T_p f`. -/
 lemma HasMaassCosineExpansion.coeff_mul_add_eq (hp : p.Prime) (h : HasMaassCosineExpansion f r c)
     (hT : ∀ z : ℂ, 0 < z.im → maassHeckeOperator p f z = e * f z) (m : ℕ+) :
     c (p.toPNat' * m) + (if p ∣ (m : ℕ) then c ((m : ℕ) / p).toPNat' else 0) = e * c m := by
@@ -158,9 +158,9 @@ lemma IsMaassNewform.exists_maassHeckeOperator_eq (hF : IsMaassNewform N 1 eigen
 
 /-- **The normalised coefficients of an even Maass newform are real** at the indices prime to the
 level (LMFDB `mf.maass.mwf.coefficients`): for an even Maass newform `F` of weight `0` on `Γ₀(N)`
-with trivial character and the cosine expansion `F(x + iy) = ∑ a(n) √y K_{iR}(2πny) cos(2πnx)`
-with `a(1) ≠ 0`, the coefficient `a(n) / a(1)` of the newform normalised by `a(1) = 1` is real for
-every `n` prime to `N`. -/
+with trivial character and the cosine expansion `F(x + iy) = ∑ a(n) √y K_{iR}(2πny) cos(2πnx)` with
+`a(1) ≠ 0`, the coefficient `a(n) / a(1)` of the newform normalised by `a(1) = 1` is real for every
+`n` prime to `N`. -/
 lemma IsMaassNewform.conj_coeff_div_of_hasMaassCosineExpansion
     (hF : IsMaassNewform N 1 eigenvalue F) (hc : HasMaassCosineExpansion (F ∘ ofComplex) r c)
     (hc1 : c 1 ≠ 0) {n : ℕ+} (hn : (n : ℕ).Coprime N) : conj (c n / c 1) = c n / c 1 :=
@@ -171,8 +171,8 @@ lemma IsMaassNewform.conj_coeff_div_of_hasMaassCosineExpansion
 /-- **The normalised coefficients of an odd Maass newform are real** at the indices prime to the
 level (LMFDB `mf.maass.mwf.coefficients`): for an odd Maass newform `F` of weight `0` on `Γ₀(N)`
 with trivial character and the sine expansion `F(x + iy) = ∑ a(n) √y K_{iR}(2πny) sin(2πnx)` with
-`a(1) ≠ 0`, the coefficient `a(n) / a(1)` of the newform normalised by `a(1) = 1` is real for
-every `n` prime to `N`. -/
+`a(1) ≠ 0`, the coefficient `a(n) / a(1)` of the newform normalised by `a(1) = 1` is real for every
+`n` prime to `N`. -/
 lemma IsMaassNewform.conj_coeff_div_of_hasMaassSineExpansion (hF : IsMaassNewform N 1 eigenvalue F)
     (hc : HasMaassSineExpansion (F ∘ ofComplex) r c) (hc1 : c 1 ≠ 0) {n : ℕ+}
     (hn : (n : ℕ).Coprime N) : conj (c n / c 1) = c n / c 1 :=

@@ -13,19 +13,19 @@ import TauCeti.NumberTheory.IntegralLattice.EvenUnimodular.Genus
 /-!
 # Indefinite unimodular lattices
 
-An indefinite unimodular integral lattice `L` is isotropic: some nonzero vector of `L` has norm
-zero (LMFDB `lattice.hyperbolic_plane`). In rank at least five this is Meyer's theorem. In rank at
-most four the lattice lies in the genus of an isotropic lattice, `I_{p,q} = ⟨1⟩^p ⊕ ⟨-1⟩^q` if it
-is odd and `U` or `U ⊕ U` if it is even, so it is isotropic at every prime; it is isotropic at the
-real place because it is indefinite, and the Hasse–Minkowski theorem applies. Dividing an
-isotropic vector by the gcd of its pairings gives, by unimodularity, a primitive isotropic vector
-`x` and a vector `y` with `x · y = 1`.
+An indefinite unimodular integral lattice `L` is isotropic: some nonzero vector of `L` has norm zero
+(LMFDB `lattice.hyperbolic_plane`). In rank at least five this is Meyer's theorem. In rank at most
+four the lattice lies in the genus of an isotropic lattice, `I_{p,q} = ⟨1⟩^p ⊕ ⟨-1⟩^q` if it is odd
+and `U` or `U ⊕ U` if it is even, so it is isotropic at every prime; it is isotropic at the real
+place because it is indefinite, and the Hasse–Minkowski theorem applies. Dividing an isotropic
+vector by the gcd of its pairings gives, by unimodularity, a primitive isotropic vector `x` and a
+vector `y` with `x · y = 1`.
 
-The plane spanned by `x` and `y` is unimodular, so it splits off orthogonally. It is the
-hyperbolic plane `U` if `y · y` is even, and `⟨1⟩ ⊕ ⟨-1⟩` if `y · y` is odd; in an odd lattice
-`y` can always be chosen with `y · y` odd. Splitting off unit vectors one at a time then gives the
-classification of indefinite odd unimodular lattices: such a lattice of signature `(p, q)` is
-isometric to `I_{p,q}`.
+The plane spanned by `x` and `y` is unimodular, so it splits off orthogonally. It is the hyperbolic
+plane `U` if `y · y` is even, and `⟨1⟩ ⊕ ⟨-1⟩` if `y · y` is odd; in an odd lattice `y` can always
+be chosen with `y · y` odd. Splitting off unit vectors one at a time then gives the classification
+of indefinite odd unimodular lattices: such a lattice of signature `(p, q)` is isometric to
+`I_{p,q}`.
 
 ## Main definitions
 
@@ -33,12 +33,12 @@ isometric to `I_{p,q}`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.SameGenus.isLocallyIsotropic_norm`: a nondegenerate indefinite lattice
-  in the genus of an isotropic lattice is isotropic at every place of `ℚ`.
-* `TauCeti.IntegralLattice.IsUnimodular.not_anisotropic_norm`: an indefinite unimodular lattice
-  is isotropic.
-* `TauCeti.IntegralLattice.IsUnimodular.exists_integralForm_eq_one_of_isIndefinite`: it has
-  vectors `x` and `y` with `x · x = 0` and `x · y = 1`.
+* `TauCeti.IntegralLattice.SameGenus.isLocallyIsotropic_norm`: a nondegenerate indefinite lattice in
+  the genus of an isotropic lattice is isotropic at every place of `ℚ`.
+* `TauCeti.IntegralLattice.IsUnimodular.not_anisotropic_norm`: an indefinite unimodular lattice is
+  isotropic.
+* `TauCeti.IntegralLattice.IsUnimodular.exists_integralForm_eq_one_of_isIndefinite`: it has vectors
+  `x` and `y` with `x · x = 0` and `x · y = 1`.
 * `TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_signedUnitLattice`: an odd indefinite
   unimodular lattice of signature `(p, q)` is isometric to `I_{p,q}`.
 
@@ -157,10 +157,10 @@ lemma SameGenus.isLocallyIsotropic_norm [L.IsNondegenerate] (h : L.SameGenus M)
     exact fun h ↦ h.elim hL.2.ne' hL.1.ne'
 
 open LeanBridge in
-/-- **Indefinite unimodular lattices are isotropic.** The rational form of an indefinite
-unimodular lattice represents zero nontrivially: in rank at least five by Meyer's theorem, and
-otherwise because the lattice lies in the genus of `I_{p,q}`, `U` or `U ⊕ U`, so that the
-Hasse–Minkowski theorem applies. -/
+/-- **Indefinite unimodular lattices are isotropic.** The rational form of an indefinite unimodular
+lattice represents zero nontrivially: in rank at least five by Meyer's theorem, and otherwise
+because the lattice lies in the genus of `I_{p,q}`, `U` or `U ⊕ U`, so that the Hasse–Minkowski
+theorem applies. -/
 lemma IsUnimodular.not_anisotropic_norm (hLu : L.IsUnimodular) (hL : L.IsIndefinite) :
     ¬L.norm.Anisotropic := by
   have : L.IsNondegenerate := ⟨hLu.nondegenerate⟩
@@ -197,9 +197,9 @@ lemma IsUnimodular.not_anisotropic_norm (hLu : L.IsUnimodular) (hL : L.IsIndefin
     rw [isEven_signedUnitLattice_iff]
     omega
 
-/-- **A hyperbolic pair in an indefinite unimodular lattice.** An indefinite unimodular lattice
-has vectors `x` and `y` with `x · x = 0` and `x · y = 1`: an isotropic vector divided by the gcd of
-its pairings lies in the lattice, by unimodularity. -/
+/-- **A hyperbolic pair in an indefinite unimodular lattice.** An indefinite unimodular lattice has
+vectors `x` and `y` with `x · x = 0` and `x · y = 1`: an isotropic vector divided by the gcd of its
+pairings lies in the lattice, by unimodularity. -/
 lemma IsUnimodular.exists_integralForm_eq_one_of_isIndefinite (hLu : L.IsUnimodular)
     (hL : L.IsIndefinite) : ∃ x y : L, L.integralForm x x = 0 ∧ L.integralForm x y = 1 := by
   rcases (not_anisotropic_iff_exists _).mp (hLu.not_anisotropic_norm hL) with ⟨v, hv, hvv⟩

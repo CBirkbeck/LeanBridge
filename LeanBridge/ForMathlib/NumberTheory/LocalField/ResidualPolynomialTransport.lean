@@ -7,9 +7,9 @@ import TauCeti.NumberTheory.LocalField.Unramified.Factorization
 
 Let `L / K` be a finite extension of nonarchimedean local fields, `L^un` its maximal unramified
 subextension, `α` a uniformiser of `L` and `ρ` the ramification polynomial of the minimal polynomial
-of `α` over `L^un`. The list of residual polynomials of `L` at `α` (LMFDB
-`lf.residual_polynomials`) lies over the residue field `L̲`, and its equivalence class is the orbit
-of the list under the residue units, acting by `A_i ↦ γ_{δ,i} A_i(δ ^ h_i x)`.
+of `α` over `L^un`. The list of residual polynomials of `L` at `α` (LMFDB `lf.residual_polynomials`)
+lies over the residue field `L̲`, and its equivalence class is the orbit of the list under the
+residue units, acting by `A_i ↦ γ_{δ,i} A_i(δ ^ h_i x)`.
 
 This file proves that these objects are transported by a `K`-isomorphism `σ : L ≃ L'` of extensions
 of `K`: `σ` preserves the normalised valuations, maps `L^un` onto `L'^un`, the minimal polynomial of
@@ -57,8 +57,8 @@ different fields, have the same segments and slopes, so their lists of pairs car
 
 ## References
 
-* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*,
-  Int. J. Number Theory 13 (2017); arXiv:1504.06671, Section 4.
+* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*, Int.
+  J. Number Theory 13 (2017); arXiv:1504.06671, Section 4.
 -/
 
 open IsLocalRing LeanBridge Polynomial TauCeti ValuativeRel
@@ -207,8 +207,8 @@ lemma map_residualAct :
   rfl
 
 variable (F P) in
-/-- The **orbit of a list of pairs** `(h_i, A_i)` of integers and polynomials over a field `F`
-under the action of the units of `F` (LMFDB `lf.residual_polynomials`): the set of the lists
+/-- The **orbit of a list of pairs** `(h_i, A_i)` of integers and polynomials over a field `F` under
+the action of the units of `F` (LMFDB `lf.residual_polynomials`): the set of the lists
 `(γ_{δ,1} A_1(δ ^ h_1 x), …, γ_{δ,ℓ} A_ℓ(δ ^ h_ℓ x))` for `δ ∈ F ^ ×`, with
 `γ_{δ,ℓ} = δ ^ (-h_ℓ deg A_ℓ)` and `γ_{δ,i} = γ_{δ,i+1} δ ^ (-h_i deg A_i)`. For the list of
 residual polynomials of a totally ramified extension, with the numerators of the slopes, it is the
@@ -277,8 +277,8 @@ lemma eq_of_polygonGraph_eq {a b : ℕ → WithTop ℝ} (h : polygonGraph a = po
 /-- **Two polynomials with the same ramification polygon have the same Newton polygon**: if the
 ramification polygons of `φ` at `α` and of `φ'` at `α'`, over two nonarchimedean local fields, are
 the same subset of the plane, then the lower convex envelopes of the heights of the coefficients of
-the two ramification polynomials agree. So the ramification polynomials have the same segments,
-with the same slopes. -/
+the two ramification polynomials agree. So the ramification polynomials have the same segments, with
+the same slopes. -/
 lemma coeffEnvelope_eq_of_ramificationPolygonOf_eq {F F' : Type*} [Field F] [Field F'] [Algebra F L]
     [Algebra F' L'] {φ : F[X]} {φ' : F'[X]} {α : L} {α' : L'}
     (h : ramificationPolygonOf φ α = ramificationPolygonOf φ' α') :
@@ -368,8 +368,8 @@ lemma residualPolynomialClass_eq_residualActOrbit (h : Function.Surjective (alge
 
 variable (x) in
 /-- **A `K`-isomorphism of extensions preserves the normalised valuations**: for a `K`-isomorphism
-`σ : L ≃ L'` of extensions of a nonarchimedean local field `K`, `v_{L'}(σ x) = v_L(x)`. Through
-`σ`, `L'` is an extension of `L` of degree `1`, so of ramification index `1`. -/
+`σ : L ≃ L'` of extensions of a nonarchimedean local field `K`, `v_{L'}(σ x) = v_L(x)`. Through `σ`,
+`L'` is an extension of `L` of degree `1`, so of ramification index `1`. -/
 lemma addValuation_algEquiv : addValuation L' (σ x) = addValuation L x := by
   rcases eq_or_ne x 0 with rfl | hx
   · rw [map_zero, addValuation_zero, addValuation_zero]
@@ -479,8 +479,8 @@ lemma ramificationPolynomial_minpoly_algEquiv : ramificationPolynomial
   rw [hmin]
   exact (map_ramificationPolynomial _ _ hτ _ α).symm
 
-/-- **A `K`-isomorphism preserves the ramification polygon** (LMFDB `lf.ramification_polygon`):
-for a `K`-isomorphism `σ : L ≃ L'` of finite extensions of a nonarchimedean local field `K`, the
+/-- **A `K`-isomorphism preserves the ramification polygon** (LMFDB `lf.ramification_polygon`): for
+a `K`-isomorphism `σ : L ≃ L'` of finite extensions of a nonarchimedean local field `K`, the
 ramification polygon of `L' / L'^un` at `σ α` is that of `L / L^un` at `α`. -/
 lemma ramificationPolygonOf_minpoly_algEquiv : ramificationPolygonOf
     (minpoly (unramifiedExtension K L' (inertiaDegree K L')) (σ α)) (σ α) =

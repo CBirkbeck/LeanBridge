@@ -12,21 +12,21 @@ group `Δ(2, 3, 7) = ⟨x, y, z | x², y³, z⁷, zyx⟩`: they are the automorp
 quartic curve, of genus `3`, and of the Fricke–Macbeath curve, of genus `7`, the first two curves
 attaining Hurwitz's bound.
 
-The classes of `!![0, -1; 1, 0]`, `!![1, 1; -1, 0]` and `!![1, 1; 0, 1]` in `PSL(2, 7)` satisfy
-the relations of `Δ(2, 3, 7)`. In `SL(2, F)`, for a field `F` of characteristic `2` with an element
+The classes of `!![0, -1; 1, 0]`, `!![1, 1; -1, 0]` and `!![1, 1; 0, 1]` in `PSL(2, 7)` satisfy the
+relations of `Δ(2, 3, 7)`. In `SL(2, F)`, for a field `F` of characteristic `2` with an element
 `ζ ≠ 1` such that `ζ⁷ = 1`, so do `p = !![α, 1; -(α² + 1), -α]` with `α = (ζ - ζ⁶)⁻¹`, of trace `0`,
 `q = r⁻¹ p⁻¹`, of trace `1`, and the diagonal matrix `r = diag(ζ, ζ⁶)`. The homomorphisms from
-`Δ(2, 3, 7)` that these elements define do not send `x` to `1`, and both groups are simple, so
-they are surjective (`LeanBridge.TriangleGroup.surjective_of_isSimpleGroup`): their images have
-order divisible by `84`, hence index at most `2`, respectively `6`, and `|G|` divides none of `2!`,
-`3!` and `6!`.
+`Δ(2, 3, 7)` that these elements define do not send `x` to `1`, and both groups are simple, so they
+are surjective (`LeanBridge.TriangleGroup.surjective_of_isSimpleGroup`): their images have order
+divisible by `84`, hence index at most `2`, respectively `6`, and `|G|` divides none of `2!`, `3!`
+and `6!`.
 
 ## Main definitions
 
 * `Matrix.ProjectiveSpecialLinearGroup.hurwitzHomZModSeven`: the homomorphism
   `Δ(2, 3, 7) →* PSL(2, 7)`.
-* `Matrix.SpecialLinearGroup.hurwitzHom`: a homomorphism `Δ(2, 3, 7) →* SL(2, F)` in
-  characteristic `2`.
+* `Matrix.SpecialLinearGroup.hurwitzHom`: a homomorphism `Δ(2, 3, 7) →* SL(2, F)` in characteristic
+  `2`.
 
 ## Main results
 
@@ -145,8 +145,8 @@ private lemma hurwitzQ_pow_three (hζ : ζ ^ 7 = 1) (hζ₁ : ζ ≠ 1) :
 variable [CharP F 2] in
 /-- The homomorphism from the triangle group `Δ(2, 3, 7)` to `SL(2, F)`, for a field `F` of
 characteristic `2` and `ζ ≠ 1` with `ζ⁷ = 1`. It sends `x` to `p = !![α, 1; -(α² + 1), -α]`, where
-`α = (ζ - ζ⁶)⁻¹`, `z` to `r = diag(ζ, ζ⁶)` and `y` to `r⁻¹ p⁻¹`, of trace `1`. It is surjective
-when `F` has `8` elements. -/
+`α = (ζ - ζ⁶)⁻¹`, `z` to `r = diag(ζ, ζ⁶)` and `y` to `r⁻¹ p⁻¹`, of trace `1`. It is surjective when
+`F` has `8` elements. -/
 def hurwitzHom (hζ : ζ ^ 7 = 1) (hζ₁ : ζ ≠ 1) : TriangleGroup 2 3 7 →* SL(2, F) :=
   TriangleGroup.lift (hurwitzP ζ) ((hurwitzR hζ)⁻¹ * (hurwitzP ζ)⁻¹) (hurwitzR hζ) hurwitzP_sq
     (hurwitzQ_pow_three hζ hζ₁) (hurwitzR_pow_seven hζ) (by group)

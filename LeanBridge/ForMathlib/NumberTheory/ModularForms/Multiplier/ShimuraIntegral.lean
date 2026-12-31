@@ -7,8 +7,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 Let `v, n > 0` and `b` be a nonzero integer. For `l ≥ 0` let
 
-`J_l = ∫₀^∞ y ^ (-3/2) e^{-4 π b² y - π v² n² / (4 y)}
-  G_l(-i v b y + i v² n / 4, v² y / (16 π)) dy`,
+`J_l = ∫₀^∞ y ^ (-3/2) e^{-4 π b² y - π v² n² / (4 y)} G_l(-i v b y + i v² n / 4, v² y / (16 π))
+  dy`,
 
 where `G_l(α, β)` is the coefficient of `s ^ l` in `exp(α s + β s²)`. Then `J_l = 0` for `b > 0` and
 `l ≥ 1`, while `J_l = (2 / (v n)) e^{-2 π v n |b|} (i v² n / 2) ^ l / l!` for `b < 0`. This is what

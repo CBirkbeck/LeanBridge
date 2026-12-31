@@ -16,17 +16,17 @@ A quaternion algebra over a field `F` (LMFDB `shimcurve.quaternion_algebra`) is 
 By Wedderburn's theorem `B` is either the matrix algebra `M₂(F) ≅ ℍ[F,1,1]` or a division algebra.
 In a central division algebra of dimension `4`, every element `y` generates a subfield `F[y]` of
 degree at most `2`, so `y ^ 2 = s + t y` for some `s t : F`; completing the square in some `y ∉ F`
-gives `i ∉ F` with `i ^ 2 = a ∈ F`, and for `x` not commuting with `i`, the element
-`j = x i - i x` anticommutes with `i`, which forces the linear term of the quadratic satisfied by
-`j` to vanish, so that `j ^ 2 = b ∈ F`. The pair `(i, j)` gives a homomorphism `ℍ[F,a,b] → B`,
-injective because `ℍ[F,a,b]` is simple and surjective because both sides have dimension `4`.
+gives `i ∉ F` with `i ^ 2 = a ∈ F`, and for `x` not commuting with `i`, the element `j = x i - i x`
+anticommutes with `i`, which forces the linear term of the quadratic satisfied by `j` to vanish, so
+that `j ^ 2 = b ∈ F`. The pair `(i, j)` gives a homomorphism `ℍ[F,a,b] → B`, injective because
+`ℍ[F,a,b]` is simple and surjective because both sides have dimension `4`.
 
 ## Main results
 
 * `QuaternionAlgebra.exists_nonempty_algEquiv_of_finrank_eq_four` (LMFDB `shimcurve.b`): a
   quaternion algebra over a field of characteristic not `2` is isomorphic to some `ℍ[F,a,b]`.
-* `QuaternionAlgebra.exists_bijective_liftHom_of_finrank_eq_four` (LMFDB `shimcurve.b`): the same
-  in the form of the knowl, with elements `i`, `j` of `B` such that `{1, i, j, ij}` is a basis.
+* `QuaternionAlgebra.exists_bijective_liftHom_of_finrank_eq_four` (LMFDB `shimcurve.b`): the same in
+  the form of the knowl, with elements `i`, `j` of `B` such that `{1, i, j, ij}` is a basis.
 -/
 
 open scoped Quaternion
@@ -139,8 +139,8 @@ lemma exists_nonempty_algEquiv_of_divisionRing (h2 : (2 : F) ≠ 0) (h4 : finran
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (f := q.liftHom.toLinearMap)
     (by rw [finrank_eq_four, h4])).mp hinj
 
-/-- **Every quaternion algebra over a field of characteristic not `2` is a symbol algebra**
-(LMFDB `shimcurve.b`): a central simple `F`-algebra `B` of dimension `4` is isomorphic to
+/-- **Every quaternion algebra over a field of characteristic not `2` is a symbol algebra** (LMFDB
+`shimcurve.b`): a central simple `F`-algebra `B` of dimension `4` is isomorphic to
 `ℍ[F,a,b] = (a, b / F)` for some `a b : Fˣ`. -/
 lemma exists_nonempty_algEquiv_of_finrank_eq_four (hF : ringChar F ≠ 2) (h4 : finrank F B = 4) :
     ∃ a b : Fˣ, Nonempty (ℍ[F,(a : F),(b : F)] ≃ₐ[F] B) := by

@@ -16,32 +16,29 @@ import Mathlib
 
 # Prime witness irreducibility certificate.
 
-We formalize the large prime witness certificate for irreducibility,
-which incorporates information on a degree
-bound given by reductions modulo primes.
+We formalize the large prime witness certificate for irreducibility, which incorporates information
+on a degree bound given by reductions modulo primes.
 
 ## Main definitions:
-- `cauchyBoundScaled` : the classic Cauchy bound for the roots of a polynomial
-is not invariant under scalings. This is a scaled
-version for a real number r > 0.
-- `cauchyBoundScaledOfList` : A computable version of the scaled Cauchy bound for
-polynomials over the integers given as lists.
+- `cauchyBoundScaled` : the classic Cauchy bound for the roots of a polynomial is not invariant
+under scalings. This is a scaled version for a real number r > 0.
+- `cauchyBoundScaledOfList` : A computable version of the scaled Cauchy bound for polynomials over
+the integers given as lists.
 
 ## Main results:
-- `irreducible_of_eval_mul_prime` : if a big enough `m` is found such that `|f(m)| = s * P` with
-`P` a prime and `s` smaller than certain bound depending on a degree bound, then `f` is prime.
+- `irreducible_of_eval_mul_prime` : if a big enough `m` is found such that `|f(m)| = s * P` with `P`
+a prime and `s` smaller than certain bound depending on a degree bound, then `f` is prime.
 -`polynomial_roots_le_cauchy_bound_scale` : the roots of a complex polynomial are bounded by
   the scaled Cauchy bound.
 
 ## Certificates:
 - `CertificateIrreducibleIntOfPrimeDegreeAnalysis` : the LPFW certificate, including degree analysis
   from factorizations of `f` modulo primes.
-- `CertificateIrreducibleIntOfPrime` : LPFW certificate, with no factorization information.
-  Taking d = 1 as default degree bound.
+- `CertificateIrreducibleIntOfPrime` : LPFW certificate, with no factorization information. Taking
+  d = 1 as default degree bound.
 
 ## Reference:
- Abbott J. Certifying Irreducibility in ℤ[X].
- https://doi.org/10.1007/978-3-030-52200-1_46
+ Abbott J. Certifying Irreducibility in ℤ[X]. https://doi.org/10.1007/978-3-030-52200-1_46
 
  The certificate can be seen as a refinement of Brillhart's certificate.
 
@@ -146,8 +143,8 @@ lemma ne_mul_prime (s p : ℕ) (hp : Nat.Prime p) (q r : ℤ) (hq : s < |q|) (hr
     rw [mul_one, mul_comm] at aux
     exact this aux
 
-/-- An irreducibility result by J. Abbot, which is a refinement of Brillhart's irreducibility
-test as it incorporates information on the degree of the factors.  -/
+/-- An irreducibility result by J. Abbot, which is a refinement of Brillhart's irreducibility test
+as it incorporates information on the degree of the factors. -/
 lemma irreducible_of_eval_mul_prime (m : ℤ) (ρ : ℝ) (d p s : ℕ) (hdn : d ≠ 0) (hprime : Nat.Prime p)
     (P : Polynomial ℤ) (hdeg : P.natDegree ≠ 0)
     (h : ∀ x ∈ Polynomial.roots (P.map (algebraMap ℤ ℂ)), ‖x‖ ≤ ρ)
@@ -208,8 +205,8 @@ lemma irreducible_of_eval_mul_prime (m : ℤ) (ρ : ℝ) (d p s : ℕ) (hdn : d 
       exact hs.trans_le (dvdaux b hcab.2 (Dvd.intro_left _ hab.symm))
     · rw [← heval, hab, eval_mul]
 
-/-- Given the polynomial `a₀ + a₁ * X + … + aₙ * X ^ n`, this returns `max {|a₀|,…,|aₙ₋₁|}`.
- For constant polynomials, it returns `0`.  -/
+/-- Given the polynomial `a₀ + a₁ * X + … + aₙ * X ^ n`, this returns `max {|a₀|,…,|aₙ₋₁|}`. For
+ constant polynomials, it returns `0`. -/
 noncomputable def maxCoeffsAux (P : Polynomial ℂ) : ℝ :=
   letI f : Fin (P.natDegree) → ℝ := fun n => ‖(P.coeff n)‖
   (if h : P.natDegree = 0 then 0 else WithBot.unbot (List.maximum (List.ofFn f))
@@ -237,8 +234,8 @@ lemma coeffs_le_maxCoeffAux (P : Polynomial ℂ ) (n : ℕ) (hn : n < P.natDegre
   rw [(show n = ↑(⟨n, hn⟩ : Fin (P.natDegree)) by rfl), List.mem_ofFn]
   use ⟨n, hn⟩
 
-/-- The standard Cauchy Bound for the roots of a complex polynomial. For constant polynomials
-it returns the dummy value 1. Note that this bound is sensitive to scaling· -/
+/-- The standard Cauchy Bound for the roots of a complex polynomial. For constant polynomials it
+returns the dummy value 1. Note that this bound is sensitive to scaling· -/
 noncomputable def cauchyBound (P : Polynomial ℂ ) : ℝ := 1 + (maxCoeffsAux P) / ‖(P.leadingCoeff)‖
 
 /-- The roots of a non-constant complex polynomial are bounded by the Cauchy bound. -/
@@ -307,14 +304,13 @@ noncomputable def maxCoeffsAuxScale (P : Polynomial ℂ) (r : ℝ) : ℝ :=
   (List.maximum_ne_bot_of_ne_nil (by simp only [ne_eq, List.ofFn_eq_nil_iff, h, not_false_eq_true,
     f] )))
 
-/-- A scaled version of the Cauchy bound obtained by computing the Cauchy bound for `P(r * X)`
-  and dividing by `r`. After choosing an appropiate `r > 0 `, this is usually smaller
-  than the standard Cauchy bound. -/
+/-- A scaled version of the Cauchy bound obtained by computing the Cauchy bound for `P(r * X)` and
+  dividing by `r`. After choosing an appropiate `r > 0 `, this is usually smaller than the standard
+  Cauchy bound. -/
 noncomputable def cauchyBoundScaled (P : Polynomial ℂ) (r : ℝ) : ℝ :=
   r * (1 + (maxCoeffsAuxScale P r) / ‖(P.leadingCoeff)‖)
 
-/-- The roots of a non-constant complex polynomial are bounded by
-  the scaled Cauchy bound. -/
+/-- The roots of a non-constant complex polynomial are bounded by the scaled Cauchy bound. -/
 lemma polynomial_roots_le_cauchy_bound_scale (P : Polynomial ℂ) (z : ℂ) (hd : P.natDegree ≠ 0)
     (hr : z ∈ P.roots) (r : ℝ) (hs : 0 < r) : ‖z‖ ≤ cauchyBoundScaled P r := by
   have h : P ≠ 0 := Ne.symm (ne_of_apply_ne (fun P => P.natDegree) fun a => hd (id (Eq.symm a)))
@@ -399,8 +395,8 @@ def cauchyBoundScaledOfList (l : List ℤ) (r : ℚ) : ℚ :=
   if h : l = [] then r else
    r * (1 + (maxCoeffsAuxScaleOfList l r) / |l.getLast h|)
 
-/-- For `l` a list over the integers, the roots of `ofList l` are bounded by the scaled Cauchy
-bound for lists. -/
+/-- For `l` a list over the integers, the roots of `ofList l` are bounded by the scaled Cauchy bound
+for lists. -/
 lemma ofList_roots_le_cauchy_bound_scale (l : List ℤ) (hl : l = l.dropTrailingZeros)
     (hdeg : 1 < l.length) (z : ℂ) (hr : z ∈ ((ofList l).map (algebraMap ℤ ℂ)).roots) (r : ℚ)
     (hs : 0 < r) : ‖z‖ ≤ cauchyBoundScaledOfList l r := by
@@ -424,10 +420,10 @@ lemma ofList_roots_le_cauchy_bound_scale (l : List ℤ) (hl : l = l.dropTrailing
 
 /- # CERTIFICATES BASED ON PRIME WITNESS -/
 
-/-- A certificiate for the irreducibility of `T` based on `irreducible_of_eval_mul_prime`.
-If `d` is a known lower bound for the degrees of the factors of `T`, `ρ` is a
-root bound, and there is a big enough `M` such that `|f(M)| = s * P` with `P` prime
-and `s < (|M| - ρ) ^ d` then `T` is irreducible.
+/-- A certificiate for the irreducibility of `T` based on `irreducible_of_eval_mul_prime`. If `d` is
+a known lower bound for the degrees of the factors of `T`, `ρ` is a root bound, and there is a big
+enough `M` such that `|f(M)| = s * P` with `P` prime and `s < (|M| - ρ) ^ d` then `T` is
+irreducible.
 
 - `n` is the number of primes to consider for the reductions
 - `d` is the degree bound inferred from the reduction factorizations.

@@ -21,8 +21,8 @@ over `ℂ`, as here, they still give its canonical decomposition, the decomposit
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.newformSubspace`: the newform subspace `V_f` of a newform
-  (LMFDB `cmf.newform_subspace`).
+* `HeckeRing.GL2.Newform.newformSubspace`: the newform subspace `V_f` of a newform (LMFDB
+  `cmf.newform_subspace`).
 * `HeckeRing.GL2.Newform.galoisOrbitBasis`: the Galois orbit of `f`, as a basis of `V_f`.
 * `HeckeRing.GL2.NewformOrbit.newformSubspace`: the newform subspace of a newform orbit.
 
@@ -37,9 +37,8 @@ over `ℂ`, as here, they still give its canonical decomposition, the decomposit
 * `HeckeRing.GL2.Newform.heckeTCuspNat_mem_newformSubspace`: `V_f` is stable under `T_p` for every
   prime `p`.
 * `HeckeRing.GL2.NewformOrbit.iSupIndep_newformSubspace`,
-  `HeckeRing.GL2.NewformOrbit.iSup_newformSubspace`: the new subspace `S_k(Γ₁(N))ⁿᵉʷ` is the
-  direct sum of the newform subspaces of the newform orbits (LMFDB
-  `cmf.decomposition.new.gamma0chi`).
+  `HeckeRing.GL2.NewformOrbit.iSup_newformSubspace`: the new subspace `S_k(Γ₁(N))ⁿᵉʷ` is the direct
+  sum of the newform subspaces of the newform orbits (LMFDB `cmf.decomposition.new.gamma0chi`).
 -/
 
 open UpperHalfPlane TauCeti CongruenceSubgroup Matrix SpecialLinearGroup Module

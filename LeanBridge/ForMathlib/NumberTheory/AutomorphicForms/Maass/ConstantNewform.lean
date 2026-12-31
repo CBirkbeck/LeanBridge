@@ -5,15 +5,15 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.PoincareSpanCu
 /-!
 # The constant Maass newform
 
-The constant function `1` is a Maass form of weight `0` on `SL(2, ℤ) = Γ₀(1)` with eigenvalue `0`
-in the sense of the LMFDB (`mf.maass.mwf`: smooth, square-integrable on `SL(2, ℤ) \ ℍ`, which has
+The constant function `1` is a Maass form of weight `0` on `SL(2, ℤ) = Γ₀(1)` with eigenvalue `0` in
+the sense of the LMFDB (`mf.maass.mwf`: smooth, square-integrable on `SL(2, ℤ) \ ℍ`, which has
 finite volume, invariant, `Δ 1 = 0`), a Hecke eigenform, and new, since level `1` has no oldforms:
 it is a Maass newform (`UpperHalfPlane.IsMaassNewform`) of spectral parameter `R = ±i/2`. It has no
-cosine and no sine expansion `∑_{n ≥ 1} a(n) √y K_{iR}(2πny) cos(2πnx)` (or `sin`), for any `R`:
-the constant term of such an expansion vanishes, and a sine expansion is odd. So the claim of the
-LMFDB (`mf.maass.mwf.coefficients`) that every Maass newform has such an expansion holds for cusp
-forms only (the forms in the LMFDB), and `UpperHalfPlane.maassCoefficients` gives this newform the
-junk coefficients `0`.
+cosine and no sine expansion `∑_{n ≥ 1} a(n) √y K_{iR}(2πny) cos(2πnx)` (or `sin`), for any `R`: the
+constant term of such an expansion vanishes, and a sine expansion is odd. So the claim of the LMFDB
+(`mf.maass.mwf.coefficients`) that every Maass newform has such an expansion holds for cusp forms
+only (the forms in the LMFDB), and `UpperHalfPlane.maassCoefficients` gives this newform the junk
+coefficients `0`.
 
 ## Main results
 
@@ -31,8 +31,8 @@ namespace UpperHalfPlane
 
 variable (r : ℂ) (c : ℕ+ → ℂ)
 
-/-- **The constant function `1` is a Maass newform** of weight `0`, level `1`, trivial character
-and eigenvalue `0`: it is smooth, square-integrable on `SL(2, ℤ) \ ℍ` (of finite volume), invariant,
+/-- **The constant function `1` is a Maass newform** of weight `0`, level `1`, trivial character and
+eigenvalue `0`: it is smooth, square-integrable on `SL(2, ℤ) \ ℍ` (of finite volume), invariant,
 killed by the Laplacian, an eigenfunction of every `T_p` (with eigenvalue `(1 + p) / √p`), and new,
 level `1` having no oldforms. -/
 lemma isMaassNewform_const_one : IsMaassNewform 1 1 0 fun _ ↦ 1 := by

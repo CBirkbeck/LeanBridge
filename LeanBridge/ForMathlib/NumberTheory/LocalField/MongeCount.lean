@@ -240,8 +240,8 @@ lemma mean_le_swanSlope : I.mean k ≤ I.swanSlope k := by
   exact div_nonneg (I.ram_nonneg k) (by positivity)
 
 variable (I k) in
-/-- The **drawn points of index at most `k` in the band `B_k`** (LMFDB `lf.eisenstein_diagram`):
-the `σ` such that `P_σ` lies in `B_k`, has index at most `k`, and is not a `Z`-point. -/
+/-- The **drawn points of index at most `k` in the band `B_k`** (LMFDB `lf.eisenstein_diagram`): the
+`σ` such that `P_σ` lies in `B_k`, has index at most `k`, and is not a `Z`-point. -/
 def bandPoints : Set ℕ :=
   {σ | I.pointType σ ≠ .Z ∧ I.point σ ∈ I.band k ∧ I.pointIndex (σ % I.ramificationIndex) ≤ k}
 
@@ -304,9 +304,9 @@ lemma ncard_bandPoints_of_isFinal (hc : I.IsCompatible e₀) (hk₀ : k ≠ 0) (
     add_comm (B : ℚ), Nat.ceil_add_natCast (I.ram_nonneg k), Nat.ceil_natCast, Nat.add_sub_cancel]
 
 variable [Fact p.Prime] in
-/-- **The ram `r_k` counts the points of the band `B_k` up to one** (LMFDB
-`lf.eisenstein_diagram`, as corrected): for `1 ≤ k ≤ w`, the band `B_k` contains `⌊r_k⌋` or
-`⌈r_k⌉` drawn points of index at most `k`. -/
+/-- **The ram `r_k` counts the points of the band `B_k` up to one** (LMFDB `lf.eisenstein_diagram`,
+as corrected): for `1 ≤ k ≤ w`, the band `B_k` contains `⌊r_k⌋` or `⌈r_k⌉` drawn points of index at
+most `k`. -/
 lemma ncard_bandPoints_eq_floor_or_eq_ceil (hk₀ : k ≠ 0) (hk : k ≤ I.w) :
     (I.bandPoints k).ncard = ⌊I.ram k⌋₊ ∨ (I.bandPoints k).ncard = ⌈I.ram k⌉₊ := by
   have hx : 0 ≤ (I.ramificationIndex : ℚ) * I.mean k / p ^ (I.w - k) :=
@@ -389,16 +389,16 @@ lemma eq_of_polygonLine_eq {j' : ℕ} {x' : ℚ} (hj : j ≤ I.w) (h₁ : I.ram 
     exact absurd h (h₃.trans_lt h₄).ne'
 
 variable (I k) in
-/-- The **red diamonds on or below the top edge of the band `B_k`** (LMFDB
-`lf.eisenstein_diagram`): the `σ` such that `P_σ` is a `C`-point with `s ≤ s_k`. -/
+/-- The **red diamonds on or below the top edge of the band `B_k`** (LMFDB `lf.eisenstein_diagram`):
+the `σ` such that `P_σ` is a `C`-point with `s ≤ s_k`. -/
 def diamondPoints : Set ℕ :=
   {σ | I.pointType σ = .C ∧ (I.point σ).2 ≤ I.swanSlope k}
 
 variable [Fact p.Prime] in
 /-- **The ram `r_k` counts the red diamonds** (LMFDB `lf.eisenstein_diagram`): for a Herbrand
-invariant compatible with `e₀` and `k ≤ w`, there are exactly `⌊r_k⌋` `C`-points on or below the
-top edge `s = s_k` of the band `B_k`. The `C`-points are the `P_σ` with `σ = e φ(m)` for the
-integers `m ≥ 1` and the Herbrand function `φ` of `I`. -/
+invariant compatible with `e₀` and `k ≤ w`, there are exactly `⌊r_k⌋` `C`-points on or below the top
+edge `s = s_k` of the band `B_k`. The `C`-points are the `P_σ` with `σ = e φ(m)` for the integers
+`m ≥ 1` and the Herbrand function `φ` of `I`. -/
 lemma ncard_diamondPoints (hc : I.IsCompatible e₀) (hk : k ≤ I.w) :
     (I.diamondPoints k).ncard = ⌊I.ram k⌋₊ := by
   have he : (0 : ℚ) < I.ramificationIndex :=

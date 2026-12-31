@@ -44,8 +44,8 @@ lemma measurableSet_strip : MeasurableSet strip :=
   measurableSet_re_mem_Ico 1
 
 variable (h σ) in
-/-- The function `1_{strip}(τ) h(τ) (Im τ) ^ σ`, whose integral against the invariant measure is
-the Rankin–Selberg integral of `h`. -/
+/-- The function `1_{strip}(τ) h(τ) (Im τ) ^ σ`, whose integral against the invariant measure is the
+Rankin–Selberg integral of `h`. -/
 noncomputable def stripFun : ℍ → ℂ :=
   strip.indicator fun τ ↦ h τ * ((τ.im ^ σ : ℝ) : ℂ)
 

@@ -37,8 +37,8 @@ only homomorphism `Kˣ → K` that does and vanishes at `p`.
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 5, §1, for the `p`-adic
-  logarithm and its extension with `log_p p = 0`.
+* L. C. Washington, *Introduction to Cyclotomic Fields*, Chapter 5, §1, for the `p`-adic logarithm
+  and its extension with `log_p p = 0`.
 -/
 
 open Filter Finset Topology ValuativeRel NormedSpace TauCeti
@@ -162,8 +162,8 @@ variable [CharZero K] in
 /-- **The logarithm series is a homomorphism on the principal units** (LMFDB `lf.log`): on a
 nonarchimedean local field `K` of characteristic zero, that is a finite extension of `ℚ_p`,
 `log (u w) = log u + log w` for all `u, w ∈ U(K, 1) = 1 + 𝔪`, where `log` is the logarithm series
-`∑_{n ≥ 1} (-1) ^ (n + 1) (u - 1) ^ n / n`. Tau Ceti's `TauCeti.log_mul_of_mem_unitFiltration`
-needs `u, w ∈ U(K, i)` with `e < (p - 1) i`. -/
+`∑_{n ≥ 1} (-1) ^ (n + 1) (u - 1) ^ n / n`. Tau Ceti's `TauCeti.log_mul_of_mem_unitFiltration` needs
+`u, w ∈ U(K, i)` with `e < (p - 1) i`. -/
 lemma log_mul_of_mem_unitFiltration_one (hu : u ∈ unitFiltration K 1)
     (hw : w ∈ unitFiltration K 1) : log ((u : K) * w) = log (u : K) + log (w : K) := by
   have : Fact (ringChar 𝓀[K]).Prime := ⟨CharP.char_is_prime 𝓀[K] _⟩
@@ -182,8 +182,8 @@ lemma log_pow_of_mem_unitFiltration_one (hu : u ∈ unitFiltration K 1) :
     rw [pow_succ, Units.val_mul, log_mul_of_mem_unitFiltration_one (pow_mem hu n) hu, ih,
       Nat.cast_succ, add_one_mul]
 
-/-- **The Iwasawa logarithm is the logarithm series on the principal units** (LMFDB `lf.log`): on
-a finite extension `K` of `ℚ_p`, `log_p u = ∑_{n ≥ 1} (-1) ^ (n + 1) (u - 1) ^ n / n` for every
+/-- **The Iwasawa logarithm is the logarithm series on the principal units** (LMFDB `lf.log`): on a
+finite extension `K` of `ℚ_p`, `log_p u = ∑_{n ≥ 1} (-1) ^ (n + 1) (u - 1) ^ n / n` for every
 `u ∈ U(K, 1) = 1 + 𝔪`, whatever the absolute ramification index `e`; LeanBridge's
 `IsNonarchimedeanLocalField.iwasawaLog_of_mem_unitFiltration` needs `e < p - 1` for this. -/
 lemma iwasawaLog_of_mem_unitFiltration_one (hu : u ∈ unitFiltration K 1) :
@@ -194,9 +194,9 @@ lemma iwasawaLog_of_mem_unitFiltration_one (hu : u ∈ unitFiltration K 1) :
     mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr (iwasawaLogExponent_ne_zero p))]
 
 /-- **The Iwasawa logarithm is the only extension of the logarithm series** (LMFDB `lf.log`): on a
-finite extension `K` of `ℚ_p`, a homomorphism `f : Kˣ → K` that agrees with the logarithm series
-on `U(K, 1) = 1 + 𝔪` and vanishes at `p` is the Iwasawa logarithm `log_p`. Such an `f` also
-vanishes at the roots of unity, as `K` has characteristic zero. -/
+finite extension `K` of `ℚ_p`, a homomorphism `f : Kˣ → K` that agrees with the logarithm series on
+`U(K, 1) = 1 + 𝔪` and vanishes at `p` is the Iwasawa logarithm `log_p`. Such an `f` also vanishes at
+the roots of unity, as `K` has characteristic zero. -/
 lemma eq_iwasawaLog {f : Kˣ → K} (hf : ∀ u v, f (u * v) = f u + f v) (hp : f (primeUnit p) = 0)
     (hlog : ∀ u ∈ unitFiltration K 1, f u = log (u : K)) : f = iwasawaLog p := by
   have : CharZero K := FinitePadicExtension.charZero K p

@@ -4,8 +4,8 @@ import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.SutherlandGroupLabel
 /-!
 # The mod-`ℓ` image of an elliptic curve and the relation `IsSutherlandLabel`
 
-The LMFDB identifies the mod-`ℓ` image of an elliptic curve (LMFDB `ec.galois_rep_modell_image`)
-by Sutherland's label `ℓS.a.b.c[d]` of its conjugacy class in `GL₂(𝔽_ℓ)` (after Sutherland,
+The LMFDB identifies the mod-`ℓ` image of an elliptic curve (LMFDB `ec.galois_rep_modell_image`) by
+Sutherland's label `ℓS.a.b.c[d]` of its conjugacy class in `GL₂(𝔽_ℓ)` (after Sutherland,
 arXiv:1504.07618, §6.4), which is `WeierstrassCurve.modGaloisImageLabel`. This file is about the
 labels of the image for the relation `Matrix.GeneralLinearGroup.IsSutherlandLabel`, which is not
 functional on `Ns` and differs from Sutherland's script on `Ns`, `Cn`, `Nn`. The images in two bases
@@ -62,8 +62,8 @@ variable {K : Type*} [Field K] [DecidableEq K] [Algebra ℚ K] [IsSepClosure ℚ
   (W : WeierstrassCurve ℚ) [W.IsElliptic] (ℓ : ℕ) [Fact ℓ.Prime]
   (L : GeneralLinearGroup.SutherlandGroupLabel)
 
-/-- **Over `ℚ` the label of the mod-`ℓ` image has `d = 1`** (LMFDB `ec.galois_rep_modell_image`):
-it is written `ℓS.a.b.c`, without `[d]`, for `K` a separable closure of `ℚ`. -/
+/-- **Over `ℚ` the label of the mod-`ℓ` image has `d = 1`** (LMFDB `ec.galois_rep_modell_image`): it
+is written `ℓS.a.b.c`, without `[d]`, for `K` a separable closure of `ℚ`. -/
 lemma d_eq_one_of_hasModGaloisImageSutherlandLabel (h : W.HasModGaloisImageSutherlandLabel K ℓ L) :
     L.d = 1 := by
   rcases h with ⟨b, hb⟩

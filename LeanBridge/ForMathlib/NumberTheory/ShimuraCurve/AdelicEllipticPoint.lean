@@ -32,10 +32,10 @@ As in `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EllipticPoint`, `B` is an
 (central simple of dimension `4` for the stabilizer theorems), `O` an order, `μ` any element, `H`
 any subgroup and `ι` any `ℚ`-algebra map. The finiteness of the double coset space
 `B^×_+ \ B̂^× / K_H`, that is, of the number of geometric components, for open subgroups `H`, is not
-proved. The double coset space `B^× \ (ℋ^± × B̂^×) / K_H` of LMFDB `shimcurve` is in bijection
-with `B^×_+ \ (ℍ × B̂^×) / K_H` because `B` has elements of negative norm
-(`AlgHom.exists_det_lt_zero`), which exchange the two half-planes, while an element of `B^×` fixing
-a point of `ℍ` has positive norm; the bijection itself, for `B` central simple of dimension `4`, is
+proved. The double coset space `B^× \ (ℋ^± × B̂^×) / K_H` of LMFDB `shimcurve` is in bijection with
+`B^×_+ \ (ℍ × B̂^×) / K_H` because `B` has elements of negative norm (`AlgHom.exists_det_lt_zero`),
+which exchange the two half-planes, while an element of `B^×` fixing a point of `ℍ` has positive
+norm; the bijection itself, for `B` central simple of dimension `4`, is
 `Subalgebra.shimuraCurvePointsEquivDoubleCoset`, in
 `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.DoubleCosetLevelGroup`, with the model
 `UpperLowerHalfPlane` of `ℋ^±`.
@@ -97,9 +97,9 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] [IsCentral ℚ B] [IsSimpleRing B]
 
 /-- **A quaternion algebra `B` over `ℚ` with a `ℚ`-algebra map `ι : B → M₂(ℝ)` has elements of
 negative norm**, `det ι(β) < 0`: the images under `ι` of a `ℚ`-basis of `B` form an `ℝ`-basis of
-`M₂(ℝ)` (`AlgHom.linearIndependent_real_comp_basis`), and the open set of the coefficient vectors
-of the matrices of negative determinant, which contains that of `diag(1, -1)`, meets the dense set
-of rational vectors. Such an element exchanges the upper and lower half-planes, which is what
+`M₂(ℝ)` (`AlgHom.linearIndependent_real_comp_basis`), and the open set of the coefficient vectors of
+the matrices of negative determinant, which contains that of `diag(1, -1)`, meets the dense set of
+rational vectors. Such an element exchanges the upper and lower half-planes, which is what
 identifies `B^×_+ \ (ℍ × B̂^×) / K_H` with `B^× \ (ℋ^± × B̂^×) / K_H`. -/
 lemma exists_det_lt_zero (ι : B →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (hB : finrank ℚ B = 4) :
     ∃ β : B, (ι β).det < 0 := by
@@ -192,9 +192,9 @@ noncomputable def enhancedGroupToFiniteAdelic :
 
 /-- The subgroup **`K_H ⊆ B̂^×`** of a subgroup `H` of the enhanced group `Aut_{±μ}(O) ⋉ Ô^×`: the
 inverse image of `f(H) ⊆ B̂^× / ℚ^×`, so that the Shimura curve `X_H` has complex points
-`B^× \ (ℋ^± × B̂^×) / K_H` (LMFDB `shimcurve`). It contains `ℚ^×`, so it is not compact: for an
-open compact `H`, it is the product of `ℚ^×` and an open compact subgroup, which give the same
-double cosets, `ℚ^× ⊆ B^×` being central and acting trivially on `ℋ^±`. -/
+`B^× \ (ℋ^± × B̂^×) / K_H` (LMFDB `shimcurve`). It contains `ℚ^×`, so it is not compact: for an open
+compact `H`, it is the product of `ℚ^×` and an open compact subgroup, which give the same double
+cosets, `ℚ^× ⊆ B^×` being central and acting trivially on `ℋ^±`. -/
 noncomputable def shimuraLevelGroup : Subgroup O.FiniteAdelicAlgebraˣ :=
   (H.map (enhancedGroupToFiniteAdelic hO μ)).comap (QuotientGroup.mk' _)
 
@@ -372,9 +372,9 @@ lemma natCard_shimuraAdelicStabilizer_mem (hB : finrank ℚ B = 4) :
   mem_one_two_three_four_six_of_dvd (Subgroup.card_dvd_of_le (shimuraAdelicStabilizer_le hO μ H b ι
     τ)) (natCard_shimuraStabilizer_mem hB (isQuaternionOrder_adelicOrder hO b))
 
-/-- The **elliptic points** (LMFDB `shimcurve.elliptic_points`) of the geometric component
-`Γ_b \ ℍ` of the Shimura curve `X_H`, for `b ∈ B̂^×`: the orbits of the points `τ` of `ℍ` fixed by
-an element of `Γ_b` which is not a rational scalar, that is, with nontrivial stabilizer group. -/
+/-- The **elliptic points** (LMFDB `shimcurve.elliptic_points`) of the geometric component `Γ_b \ ℍ`
+of the Shimura curve `X_H`, for `b ∈ B̂^×`: the orbits of the points `τ` of `ℍ` fixed by an element
+of `Γ_b` which is not a rational scalar, that is, with nontrivial stabilizer group. -/
 noncomputable def shimuraAdelicEllipticPoints :
     Set (orbitRel.Quotient (shimuraAdelicGammaPlus hO μ H b ι) ℍ) :=
   Quotient.mk _ '' {τ | ∃ γ : shimuraAdelicGammaPlus hO μ H b ι, γ • τ = τ ∧
@@ -421,8 +421,8 @@ lemma quotientMk_mem_shimuraAdelicEllipticPoints_iff_natCard_mem (hB : finrank �
   simp only [Finset.mem_insert, Finset.mem_singleton] at h ⊢
   omega
 
-/-- The group **`B^×_+`** of the elements of positive norm of `B^×`, those `γ` with
-`det ι(γ) > 0`. -/
+/-- The group **`B^×_+`** of the elements of positive norm of `B^×`, those `γ` with `det ι(γ) > 0`.
+-/
 noncomputable def shimuraPositiveUnits : Subgroup Bˣ :=
   (GLPos (Fin 2) ℝ).comap (Units.map ι.toMonoidHom)
 
@@ -449,11 +449,10 @@ noncomputable instance :
     refine Prod.ext ?_ ?_ <;> simp [mul_smul, mul_assoc]
 
 /-- The **complex points `X_H(ℂ) = B^×_+ \ (ℍ × B̂^×) / K_H`** (LMFDB `shimcurve`) of the Shimura
-curve `X_H`, the orbits of `B^×_+ × K_H` acting on `ℍ × B̂^×` by
-`(β, k) • (τ, b) = (β τ, β b k⁻¹)`. Since `B^×` contains elements of negative norm
-(`AlgHom.exists_det_lt_zero`), which exchange the two half-planes, this is the double coset space
-`B^× \ (ℋ^± × B̂^×) / K_H` of LMFDB `shimcurve`, with stabilizer groups of the same order
-(`Subalgebra.shimuraCurvePointsEquivDoubleCoset`,
+curve `X_H`, the orbits of `B^×_+ × K_H` acting on `ℍ × B̂^×` by `(β, k) • (τ, b) = (β τ, β b k⁻¹)`.
+Since `B^×` contains elements of negative norm (`AlgHom.exists_det_lt_zero`), which exchange the two
+half-planes, this is the double coset space `B^× \ (ℋ^± × B̂^×) / K_H` of LMFDB `shimcurve`, with
+stabilizer groups of the same order (`Subalgebra.shimuraCurvePointsEquivDoubleCoset`,
 `Subalgebra.natCard_shimuraDoubleCosetStabilizer_ofUpperHalfPlane`, for `B` central simple of
 dimension `4`). Its geometric components are the `Γ_b \ ℍ`, for `b` in the double cosets
 `B^×_+ \ B̂^× / K_H`. -/
@@ -515,8 +514,8 @@ lemma exists_iff_quotientMk_mem_shimuraAdelicEllipticPoints :
     fun h ↦ hγQ (Subgroup.mem_subgroupOf.mp h)⟩, fun ⟨δ, hδτ, hδQ⟩ ↦ ⟨_, δ.2, hδτ,
     fun h ↦ hδQ (Subgroup.mem_subgroupOf.mpr h)⟩⟩
 
-/-- **The elliptic points of `X_H` are those of its geometric components**: `[τ, b]` is an
-elliptic point of `X_H` exactly when the orbit of `τ` is an elliptic point of `Γ_b \ ℍ`. -/
+/-- **The elliptic points of `X_H` are those of its geometric components**: `[τ, b]` is an elliptic
+point of `X_H` exactly when the orbit of `τ` is an elliptic point of `Γ_b \ ℍ`. -/
 lemma quotientMk_mem_shimuraCurveEllipticPoints_iff_mem_shimuraAdelicEllipticPoints :
     (Quotient.mk _ (τ, b) : ShimuraCurvePoints hO μ H ι) ∈ shimuraCurveEllipticPoints hO μ H ι ↔
     (Quotient.mk _ τ : orbitRel.Quotient (shimuraAdelicGammaPlus hO μ H b ι) ℍ) ∈
@@ -526,10 +525,10 @@ lemma quotientMk_mem_shimuraCurveEllipticPoints_iff_mem_shimuraAdelicEllipticPoi
 
 variable [IsCentral ℚ B] [IsSimpleRing B] in
 /-- **The elliptic points of the Shimura curve `X_H` are the points whose stabilizer group has order
-`2`, `3`, `4` or `6`** (LMFDB `shimcurve.elliptic_points`), for an order `O` of a quaternion
-algebra `B` over `ℚ`: the stabilizer group of every point `[τ, b]` has order `1`, `2`, `3`, `4` or
-`6` (`Subalgebra.natCard_shimuraAdelicStabilizer_mem`), and the point is elliptic exactly when it
-is not `1`. -/
+`2`, `3`, `4` or `6`** (LMFDB `shimcurve.elliptic_points`), for an order `O` of a quaternion algebra
+`B` over `ℚ`: the stabilizer group of every point `[τ, b]` has order `1`, `2`, `3`, `4` or `6`
+(`Subalgebra.natCard_shimuraAdelicStabilizer_mem`), and the point is elliptic exactly when it is not
+`1`. -/
 lemma quotientMk_mem_shimuraCurveEllipticPoints_iff_natCard_mem (hB : finrank ℚ B = 4) :
     (Quotient.mk _ (τ, b) : ShimuraCurvePoints hO μ H ι) ∈ shimuraCurveEllipticPoints hO μ H ι ↔
     Nat.card (shimuraAdelicStabilizer hO μ H b ι τ) ∈ ({2, 3, 4, 6} : Finset ℕ) :=
@@ -572,9 +571,8 @@ lemma map_algebraMap_mem_unitsNormalizer :
     Algebra.commutes (q : ℚ) x
   rw [hc, Units.mul_inv_cancel_right]
 
-/-- **The geometric component of `X_H` through the points `[τ, 1]` is ZF7's `Γ_H^+ \ ℍ`**: the
-group `Γ_1 = B^×_+ ∩ K_H` is the group `Γ_H^+` of `Subalgebra.shimuraGammaPlus`, using
-`B ∩ Ô = O`. -/
+/-- **The geometric component of `X_H` through the points `[τ, 1]` is ZF7's `Γ_H^+ \ ℍ`**: the group
+`Γ_1 = B^×_+ ∩ K_H` is the group `Γ_H^+` of `Subalgebra.shimuraGammaPlus`, using `B ∩ Ô = O`. -/
 lemma shimuraAdelicGamma_one :
     shimuraAdelicGamma hO μ H 1 ι = (O.shimuraGammaPlus μ H ι).map O.unitsNormalizer.subtype := by
   refine le_antisymm (fun γ' hγ' ↦ ?_) (Subgroup.map_le_iff_le_comap.mpr fun γ hγ ↦ ?_)

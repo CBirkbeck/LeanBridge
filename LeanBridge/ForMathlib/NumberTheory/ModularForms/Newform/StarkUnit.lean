@@ -6,16 +6,16 @@ import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 /-!
 # Stark units of newforms of weight one
 
-Let `f = ∑ aₙ qⁿ` be a newform of weight one, `E = ℚ(aₙ)` its coefficient field,
-`Δ = Gal(E / ℚ)` and `f^α = ∑ α(aₙ) qⁿ` for `α ∈ Δ`. Stark's conjecture for the Galois
-representation of `f`, in Stark's formulation for weight-one forms, says that for every `b ∈ E^×`
-there are an integer `m ≥ 1` and a unit `ε` of the Artin field of `f`, the Stark unit, with
+Let `f = ∑ aₙ qⁿ` be a newform of weight one, `E = ℚ(aₙ)` its coefficient field, `Δ = Gal(E / ℚ)`
+and `f^α = ∑ α(aₙ) qⁿ` for `α ∈ Δ`. Stark's conjecture for the Galois representation of `f`, in
+Stark's formulation for weight-one forms, says that for every `b ∈ E^×` there are an integer `m ≥ 1`
+and a unit `ε` of the Artin field of `f`, the Stark unit, with
 `exp(m ∑_{α ∈ Δ} α(b) L'(0, f^α)) = ε`; Chinburg conjectured that `m = 1` works when the
 coefficients of `Tr(b f)` are integers, as for `b = 1`, and the LMFDB computes the Stark unit for
 `b = m = 1`.
 
-The value `L'(0, f^α)` depends only on the coefficients `α(aₙ)`: it is the derivative at `0` of
-the entire continuation of the Dirichlet series `∑ α(aₙ) n^{-s}` (Tau Ceti's
+The value `L'(0, f^α)` depends only on the coefficients `α(aₙ)`: it is the derivative at `0` of the
+entire continuation of the Dirichlet series `∑ α(aₙ) n^{-s}` (Tau Ceti's
 `LSeries.HasEntireExtension`, which determines it uniquely). This continuation exists, and is the
 L-function of the cusp form `f^α`, as `f^α` is a newform
 (`HeckeRing.GL2.Newform.galoisConjLFunction_eq_L`): every Galois conjugate of a newform is a newform
@@ -36,17 +36,16 @@ and the number computed by the LMFDB as the complex number `exp(∑_{α ∈ Δ} 
 
 * `HeckeRing.GL2.Newform.galoisConjCoeff`: the coefficients `α(aₙ)` of `f^α`.
 * `HeckeRing.GL2.Newform.galoisConjLFunction`: the L-function `L(s, f^α)`.
-* `HeckeRing.GL2.Newform.starkValue` (LMFDB `cmf.stark_unit`):
-  `exp(m ∑_{α ∈ Δ} α(b) L'(0, f^α))`.
-* `HeckeRing.GL2.Newform.IsStarkUnit` (LMFDB `cmf.stark_unit`): a unit of the Artin field is a
-  Stark unit of `f` for `b` and `m`.
-* `HeckeRing.GL2.Newform.starkUnit` (LMFDB `cmf.stark_unit`): the Stark unit for `b = m = 1`, as
-  a complex number.
+* `HeckeRing.GL2.Newform.starkValue` (LMFDB `cmf.stark_unit`): `exp(m ∑_{α ∈ Δ} α(b) L'(0, f^α))`.
+* `HeckeRing.GL2.Newform.IsStarkUnit` (LMFDB `cmf.stark_unit`): a unit of the Artin field is a Stark
+  unit of `f` for `b` and `m`.
+* `HeckeRing.GL2.Newform.starkUnit` (LMFDB `cmf.stark_unit`): the Stark unit for `b = m = 1`, as a
+  complex number.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.galoisConjLFunction_eq_L`: if `f^α` is a newform, `L(s, f^α)` is its
-  entire L-function.
+* `HeckeRing.GL2.Newform.galoisConjLFunction_eq_L`: if `f^α` is a newform, `L(s, f^α)` is its entire
+  L-function.
 * `HeckeRing.GL2.Newform.galoisConjLFunction_eq_L_of_isGaloisConjugateBy`: the same for a Galois
   conjugate `σ(f)` of `f` by an automorphism `σ` of `ℂ` extending `α`.
 * `HeckeRing.GL2.Newform.galoisConjLFunction_one`: `L(s, f^1)` is the L-function of `f`.
@@ -78,8 +77,8 @@ noncomputable def galoisConjLFunction : ℂ → ℂ :=
 of weight one, for `b` in its coefficient field `E` and an integer `m`, with `Δ = Gal(E / ℚ)` and
 `L(s, f^α)` as in `galoisConjLFunction`. The sum over `Δ` is a finite sum, as `E` is a number field
 (`numberField_coefficientField`, in `Newform/GaloisOrbit.lean`); that `E` is abelian over `ℚ`, in
-weight one, is not proved here. Stark's conjecture predicts that for `b ≠ 0` and some
-`m ≥ 1` it is a unit of the Artin field of `f` (`IsStarkUnit`). -/
+weight one, is not proved here. Stark's conjecture predicts that for `b ≠ 0` and some `m ≥ 1` it is
+a unit of the Artin field of `f` (`IsStarkUnit`). -/
 noncomputable def starkValue (b : CoefficientField f) (m : ℕ) : ℂ :=
   Complex.exp (m * ∑ᶠ α : CoefficientField f ≃ₐ[ℚ] CoefficientField f,
     (α b : ℂ) * deriv (f.galoisConjLFunction α) 0)
@@ -87,15 +86,15 @@ noncomputable def starkValue (b : CoefficientField f) (m : ℕ) : ℂ :=
 /-- A unit `ε` of the Artin field of a newform `f` of weight one is a **Stark unit** of `f` for `b`
 and `m` (LMFDB `cmf.stark_unit`) if `exp(m ∑_{α ∈ Δ} α(b) L'(0, f^α)) = ε` (`starkValue`) for an
 embedding of the Artin field into `ℂ`. The Artin field is that of a Galois representation `ρ`
-attached to `f` (`GaloisRep.artinField`); it is Galois over `ℚ`, so its image in `ℂ` does not
-depend on the embedding. Stark's conjecture says that for every `b ≠ 0` there are `m ≥ 1` and a
-Stark unit, Chinburg's that `m = 1` suffices for `b = 1`. -/
+attached to `f` (`GaloisRep.artinField`); it is Galois over `ℚ`, so its image in `ℂ` does not depend
+on the embedding. Stark's conjecture says that for every `b ≠ 0` there are `m ≥ 1` and a Stark unit,
+Chinburg's that `m = 1` suffices for `b = 1`. -/
 def IsStarkUnit (ρ : f.GaloisRep) (b : CoefficientField f) (m : ℕ) (ε : (𝓞 ρ.artinField)ˣ) : Prop :=
   ∃ ι : ρ.artinField →ₐ[ℚ] ℂ, ι (ε : 𝓞 ρ.artinField) = f.starkValue b m
 
-/-- The **Stark unit** (LMFDB `cmf.stark_unit`) of a newform `f` of weight one as the LMFDB
-computes it, for `b = m = 1`: the complex number `exp(∑_{α ∈ Δ} L'(0, f^α))`, conjecturally (Stark,
-Chinburg) the image of a Stark unit of `f` in `ℂ` (`IsStarkUnit`). -/
+/-- The **Stark unit** (LMFDB `cmf.stark_unit`) of a newform `f` of weight one as the LMFDB computes
+it, for `b = m = 1`: the complex number `exp(∑_{α ∈ Δ} L'(0, f^α))`, conjecturally (Stark, Chinburg)
+the image of a Stark unit of `f` in `ℂ` (`IsStarkUnit`). -/
 noncomputable def starkUnit : ℂ :=
   f.starkValue 1 1
 

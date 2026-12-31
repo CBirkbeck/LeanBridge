@@ -9,8 +9,8 @@ import TauCeti.RingTheory.LocalRing.Monogenic
 Let `L / K` be a finite extension of nonarchimedean local fields, with ramification index `e` and
 residue degree `f`. Lift a generator `α` of the residue field extension to `a ∈ 𝒪_L`, and its
 minimal polynomial to a monic `ν ∈ 𝒪_K[X]` of degree `f`; a Newton step (Tau Ceti) moves `a` within
-its residue class to a `β` at which `Π = ν(β)` is a uniformizer of `L`. Then `𝒪_L = 𝒪_K[β]`
-(Tau Ceti), so `L = K(β)`, and the minimal polynomial `F` of `β` has degree `e f`. Writing
+its residue class to a `β` at which `Π = ν(β)` is a uniformizer of `L`. Then `𝒪_L = 𝒪_K[β]` (Tau
+Ceti), so `L = K(β)`, and the minimal polynomial `F` of `β` has degree `e f`. Writing
 `F = ν ^ e + ∑_{i < e} g_i ν ^ i` with `deg g_i < f`, the relation `0 = Π ^ e + ∑ g_i(β) Π ^ i`
 forces every `g_i` to have coefficients in `𝓂_K` and `g_0` to have one outside `𝓂_K ^ 2`: an element
 `g_i(β)` with a unit coefficient is a unit, since its residue `ḡ_i(α)` has degree less than `f`,

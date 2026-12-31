@@ -22,8 +22,8 @@ norm `p`, so the coefficient of `p⁻ˢ` is the coefficient `aᵥ` of `T` in `1 
 reduction of a minimal equation, its singular point counted
 (`WeierstrassCurve.coeff_one_localPowerSeries`, from Tau Ceti's `localPolynomial` lemmas).
 
-The LMFDB reduces a minimal equation over `ℤ` modulo `p`, as Round ZY's reduction types do over
-the local ring `𝓞_(v) = ℤ_(p)`. The trace does not change on passing to the completion
+The LMFDB reduces a minimal equation over `ℤ` modulo `p`, as Round ZY's reduction types do over the
+local ring `𝓞_(v) = ℤ_(p)`. The trace does not change on passing to the completion
 (`WeierstrassCurve.frobeniusTrace_reduction_minimal_baseChange_adicCompletion`): an equation over
 `𝓞_(v)` on which Tate's algorithm stops stays a stopping equation over `𝓞_v`, since `𝓞_(v) → 𝓞_v`
 preserves the valuation, so its base change is minimal there; it reduces to the same curve over the
@@ -35,14 +35,14 @@ supersingular reduction.
 
 ## Main results
 
-* `WeierstrassCurve.coeff_one_localPowerSeries`: the coefficient of `T` in the local power series
-  is the Frobenius trace of the reduction.
+* `WeierstrassCurve.coeff_one_localPowerSeries`: the coefficient of `T` in the local power series is
+  the Frobenius trace of the reduction.
 * `WeierstrassCurve.frobeniusTrace_reduction_minimal_baseChange_adicCompletion`: the trace of the
   reduction at a prime of a number field is the same over the local ring and over its completion.
-* `WeierstrassCurve.LFunction_apply_absNorm`: over `ℚ`, the coefficient of `L(E, s)` at the norm
-  `p` of a prime `v` is the coefficient of `T` in the local power series at `v`.
-* `WeierstrassCurve.LFunction_apply_absNorm_eq_frobeniusTrace` (LMFDB `ec.q.reduction_type`):
-  `a(p)` is the Frobenius trace of the reduction modulo `p` of a minimal equation over `ℤ_(p)`.
+* `WeierstrassCurve.LFunction_apply_absNorm`: over `ℚ`, the coefficient of `L(E, s)` at the norm `p`
+  of a prime `v` is the coefficient of `T` in the local power series at `v`.
+* `WeierstrassCurve.LFunction_apply_absNorm_eq_frobeniusTrace` (LMFDB `ec.q.reduction_type`): `a(p)`
+  is the Frobenius trace of the reduction modulo `p` of a minimal equation over `ℤ_(p)`.
 * `WeierstrassCurve.LFunction_apply_absNorm_eq_one`,
   `WeierstrassCurve.LFunction_apply_absNorm_eq_neg_one` and
   `WeierstrassCurve.LFunction_apply_absNorm_eq_zero` (LMFDB `ec.q.reduction_type`): `a(p)` is `1`,
@@ -184,10 +184,10 @@ lemma frobeniusTrace_map_of_bijective {F F' : Type*} [Field F] [Field F'] [Finit
 
 /-- **The Frobenius trace of the reduction at a prime is the same over the completion**: for an
 elliptic curve `E` over a number field and a prime `v`, a minimal equation of `E` over the local
-ring `𝓞_(v)` and one of its base change over the completed ring `𝓞_v` reduce to curves over the
-same residue field with the same Frobenius trace. The equation on which Tate's algorithm stops
-over `𝓞_(v)` stays a stopping equation over `𝓞_v`, hence minimal there, and its reduction is the
-same curve. -/
+ring `𝓞_(v)` and one of its base change over the completed ring `𝓞_v` reduce to curves over the same
+residue field with the same Frobenius trace. The equation on which Tate's algorithm stops over
+`𝓞_(v)` stays a stopping equation over `𝓞_v`, hence minimal there, and its reduction is the same
+curve. -/
 lemma frobeniusTrace_reduction_minimal_baseChange_adicCompletion {K : Type*} [Field K]
     [NumberField K] (v : HeightOneSpectrum (𝓞 K)) (E : WeierstrassCurve K) [E.IsElliptic] :
     (((E.baseChange (v.adicCompletion K)).minimal (v.adicCompletionIntegers K)).reduction

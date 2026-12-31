@@ -15,12 +15,12 @@ projections onto `B` and `C`, followed by the inclusions, give two endomorphisms
 composite is zero. Neither is zero with rational coefficients, since `End0 B` and `End0 C` are
 nonzero in characteristic zero (`TauCeti.AlgebraicGeometry.AbelianVariety.nontrivial_end0`).
 
-This is the converse of the first half of the fourth sentence of LMFDB `g2c.end_alg`: the cases
-`ℚ` and the quadratic fields occur only for simple abelian surfaces. The other direction, that a
-simple abelian variety has a division endomorphism algebra, needs Poincaré's complete
-reducibility for this notion of simplicity. In characteristic `p > 0` the argument above needs
-`End0 B` to be nonzero for every nonzero abelian variety `B`, which needs multiplication by `p` to
-be an isogeny, a consequence of the theorem of the cube.
+This is the converse of the first half of the fourth sentence of LMFDB `g2c.end_alg`: the cases `ℚ`
+and the quadratic fields occur only for simple abelian surfaces. The other direction, that a simple
+abelian variety has a division endomorphism algebra, needs Poincaré's complete reducibility for this
+notion of simplicity. In characteristic `p > 0` the argument above needs `End0 B` to be nonzero for
+every nonzero abelian variety `B`, which needs multiplication by `p` to be an isogeny, a consequence
+of the theorem of the cube.
 
 ## Main results
 

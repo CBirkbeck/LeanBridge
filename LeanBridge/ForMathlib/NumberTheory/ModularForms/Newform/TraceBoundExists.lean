@@ -17,8 +17,7 @@ trace bound (LMFDB `cmf.trace_bound`) is the least such `m`.
 * `HeckeRing.GL2.Newform.coeffTrace_eq_sum`: `Tr(aₙ(f))` is the sum of `aₙ` over the Galois orbit.
 * `HeckeRing.GL2.Newform.isGaloisConjugate_of_coeffTrace_eq`: newforms whose coefficients have the
   same traces are Galois conjugate.
-* `HeckeRing.GL2.Newform.exists_tracesDistinguishNewforms`,
-  `HeckeRing.GL2.Newform.traceBound_pos`,
+* `HeckeRing.GL2.Newform.exists_tracesDistinguishNewforms`, `HeckeRing.GL2.Newform.traceBound_pos`,
   `HeckeRing.GL2.Newform.tracesDistinguishNewforms_traceBound`: the traces of finitely many
   coefficients distinguish the Galois orbits, so that the trace bound is positive and has its
   defining property.
@@ -49,8 +48,8 @@ lemma coeffTrace_eq_sum (n : ℕ) : (f.coeffTrace n : ℂ) =
 
 /-- **The traces of the coefficients distinguish the Galois orbits**, in every weight: newforms `f`
 and `g` with `Tr(aₙ(f)) = Tr(aₙ(g))` for all `n ≥ 1` are Galois conjugate. Otherwise the sums of
-their Galois orbits would have the same `q`-expansion, against the linear independence of
-newforms. -/
+their Galois orbits would have the same `q`-expansion, against the linear independence of newforms.
+-/
 lemma isGaloisConjugate_of_coeffTrace_eq (h : ∀ n, 0 < n → f.coeffTrace n = g.coeffTrace n) :
     f.IsGaloisConjugate g := by
   classical

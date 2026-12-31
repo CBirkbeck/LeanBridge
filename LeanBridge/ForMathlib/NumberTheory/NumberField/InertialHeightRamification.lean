@@ -6,14 +6,14 @@ import TauCeti.NumberTheory.NumberField.RamifiedPrimes
 /-!
 # The primes at which a Galois representation ramifies
 
-Let `φ : Gal(ℚ̄/ℚ) → G` be a continuous homomorphism to a discrete group and `L` the number field
-it cuts out, the subfield of `ℚ̄` fixed by its kernel. The restriction `φ_ℓ` of `φ` to
-`Gal(ℚ̄_ℓ/ℚ_ℓ)`, along Mathlib's chosen embedding `ι : ℚ̄ → ℚ̄_ℓ`, kills the inertia subgroup
-exactly when the prime `ℓ` is unramified in `L`. Indeed `φ_ℓ` kills inertia exactly when inertia
-fixes `ι(L)`, that is, when the compositum `ℚ_ℓ · ι(L)` is unramified over `ℚ_ℓ` (Tau Ceti). This
-compositum is the factor `(ℚ_ℓ ⊗ L) / 𝔪` of the local algebra of `L` cut out by `ι`, which is the
-completion `L_w` of `L` at a place `w` above `ℓ` and has ramification index `e(w | ℓ)` over `ℚ_ℓ`.
-As `L` is Galois over `ℚ`, all the places above `ℓ` have the same ramification index.
+Let `φ : Gal(ℚ̄/ℚ) → G` be a continuous homomorphism to a discrete group and `L` the number field it
+cuts out, the subfield of `ℚ̄` fixed by its kernel. The restriction `φ_ℓ` of `φ` to `Gal(ℚ̄_ℓ/ℚ_ℓ)`,
+along Mathlib's chosen embedding `ι : ℚ̄ → ℚ̄_ℓ`, kills the inertia subgroup exactly when the prime
+`ℓ` is unramified in `L`. Indeed `φ_ℓ` kills inertia exactly when inertia fixes `ι(L)`, that is,
+when the compositum `ℚ_ℓ · ι(L)` is unramified over `ℚ_ℓ` (Tau Ceti). This compositum is the factor
+`(ℚ_ℓ ⊗ L) / 𝔪` of the local algebra of `L` cut out by `ι`, which is the completion `L_w` of `L` at
+a place `w` above `ℓ` and has ramification index `e(w | ℓ)` over `ℚ_ℓ`. As `L` is Galois over `ℚ`,
+all the places above `ℓ` have the same ramification index.
 
 So the inertial height of the weight function equal to `1` away from the identity (LMFDB
 `nf.inertial_height_function`), with the auxiliary local heights `ℓ` or `1` according as `φ_ℓ`
@@ -120,10 +120,10 @@ lemma isUnramifiedIn_span_iff_forall_ramificationIdx_eq_one :
 
 variable [DiscreteTopology G] in
 /-- **A Galois representation is unramified at `ℓ` exactly when `ℓ` is unramified in the field it
-cuts out** (LMFDB `nf.inertial_height_function`): a continuous homomorphism `φ : Gal(ℚ̄/ℚ) → G` to
-a discrete group kills the image of the inertia subgroup of `Gal(ℚ̄_ℓ/ℚ_ℓ)`, along Mathlib's
-chosen embedding `ℚ̄ → ℚ̄_ℓ`, exactly when `ℓ` is unramified in the subfield of `ℚ̄` fixed by the
-kernel of `φ`. -/
+cuts out** (LMFDB `nf.inertial_height_function`): a continuous homomorphism `φ : Gal(ℚ̄/ℚ) → G` to a
+discrete group kills the image of the inertia subgroup of `Gal(ℚ̄_ℓ/ℚ_ℓ)`, along Mathlib's chosen
+embedding `ℚ̄ → ℚ̄_ℓ`, exactly when `ℓ` is unramified in the subfield of `ℚ̄` fixed by the kernel of
+`φ`. -/
 lemma forall_apply_map_eq_one_iff_notMem_ramifiedPrimes :
     (∀ σ ∈ inertiaSubgroup ℚ_[ℓ], φ (absoluteGaloisGroup.map (algebraMap ℚ ℚ_[ℓ]) σ) = 1) ↔
       ℓ ∉ ramifiedPrimes (fixedField (φ : absoluteGaloisGroup ℚ →* G).ker) := by
@@ -183,8 +183,8 @@ lemma localHeight_pos (ψ : absoluteGaloisGroup ℚ_[ℓ] →ₜ* G) : 0 < w.loc
   exact NNReal.rpow_pos (Nat.cast_pos.mpr (Fact.out : ℓ.Prime).pos)
 
 /-- **Inertial heights are positive** (LMFDB `nf.inertial_height_function`) when the auxiliary local
-heights at the primes dividing `#G` are: an inertial height is a product of positive local
-heights. -/
+heights at the primes dividing `#G` are: an inertial height is a product of positive local heights.
+-/
 lemma inertialHeight_pos {H : ∀ (ℓ : ℕ) [Fact ℓ.Prime], (absoluteGaloisGroup ℚ_[ℓ] →ₜ* G) → ℝ≥0}
     (hH : ∀ (ℓ : ℕ) [Fact ℓ.Prime] (χ : absoluteGaloisGroup ℚ_[ℓ] →ₜ* G), 0 < H ℓ χ) :
     0 < w.inertialHeight H φ :=

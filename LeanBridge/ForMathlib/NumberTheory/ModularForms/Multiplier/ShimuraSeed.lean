@@ -25,8 +25,8 @@ row `(c, d)` of `Γ₀(N)`, each coset of `Γ_∞ \ Γ₀(N)` carrying two rows 
 
 * `ModularForm.apply_smul_eq_of_mem`: the law of a form of weight `l + 1/2` in terms of `ψ`.
 * `ModularForm.integrand_shimuraPairTerm_smul`: the integrand at a pair is a translate.
-* `ModularForm.shimuraSeed_smul_of_apply_one_zero`: the seed is invariant under the stabiliser
-  of `∞`.
+* `ModularForm.shimuraSeed_smul_of_apply_one_zero`: the seed is invariant under the stabiliser of
+  `∞`.
 * `ModularForm.integrand_shimuraTheta_eq_tsum`: the Petersson integrand is a periodisation.
 -/
 

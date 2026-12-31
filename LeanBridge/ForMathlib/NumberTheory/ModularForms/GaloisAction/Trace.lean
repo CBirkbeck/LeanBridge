@@ -9,10 +9,10 @@ import TauCeti.NumberTheory.ModularForms.Norm.Trace
 
 Let `𝒢` be a group of finite index in `SL₂(ℤ)`, and `f` and `θ` modular forms of level `𝒢`. Suppose
 that the translates `θ ∣ γ`, for `γ` running over representatives of `𝒢 \ SL₂(ℤ)`, are distinct: `θ`
-is a primitive element. Then Lagrange interpolation, in the form of the trace dual basis, writes
-`f` as a polynomial in `θ` with coefficients in the field of fractions of the level one modular
-forms: with the matrix `A = (Tr(θ^(i + j)))` and the vector `y = (Tr(f θ^i))` of traces down to
-level one, Cramer's rule gives
+is a primitive element. Then Lagrange interpolation, in the form of the trace dual basis, writes `f`
+as a polynomial in `θ` with coefficients in the field of fractions of the level one modular forms:
+with the matrix `A = (Tr(θ^(i + j)))` and the vector `y = (Tr(f θ^i))` of traces down to level one,
+Cramer's rule gives
 
 `det(A) f = ∑ⱼ det(A with its column j replaced by y) θ^j`.
 
@@ -61,8 +61,8 @@ variable [𝒢.HasDetOne] (f : ModularForm 𝒢 k) (θ : ModularForm 𝒢 K) (τ
   (j : Fin (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)))
   (e : 𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ ≃ Fin (Nat.card (𝒮ℒ ⧸ 𝒢.subgroupOf 𝒮ℒ)))
 
-/-- The matrix `(Tr(θ^(i + j)))` of the traces down to level one, for `i` and `j` below the index
-of `𝒢`. -/
+/-- The matrix `(Tr(θ^(i + j)))` of the traces down to level one, for `i` and `j` below the index of
+`𝒢`. -/
 noncomputable def traceMatrix : Matrix (Fin (Nat.card 𝒬)) (Fin (Nat.card 𝒬)) ℂ :=
   of fun i j ↦ ModularForm.trace 𝒮ℒ (θ.pow (i + j)) τ
 
@@ -75,8 +75,8 @@ noncomputable def traceVector : Fin (Nat.card 𝒬) → ℂ :=
 noncomputable def discForm : ℍ → ℂ :=
   fun z ↦ (traceMatrix θ z).det
 
-/-- The determinant of the matrix `(Tr(θ^(i + j)))` with its column `j` replaced by `(Tr(f θ^i))`,
-a modular form of level one. By Cramer's rule, the discriminant of `θ` times `f` is the sum of these
+/-- The determinant of the matrix `(Tr(θ^(i + j)))` with its column `j` replaced by `(Tr(f θ^i))`, a
+modular form of level one. By Cramer's rule, the discriminant of `θ` times `f` is the sum of these
 forms times `θ^j`. -/
 noncomputable def cramerForm : ℍ → ℂ :=
   fun z ↦ (traceMatrix θ z).cramer (traceVector f θ z) j

@@ -9,15 +9,15 @@ Let `4 ∣ N`, `χ` a Dirichlet character modulo `N`, `k` odd and `p ≥ 1`. Shi
 `T(p²)` on `M_{k/2}(N, χ)` is the operator of the double coset `Γ₀(N) ξ Γ₀(N)` of the metaplectic
 element `ξ = (diag(1, p²), p^{1/2})`. The stabiliser `Γ₀(N) ∩ ξ⁻¹ Γ₀(N) ξ` is the subgroup
 `Γ' = Γ₀(N) ∩ Γ⁰(p²)` of the matrices of `Γ₀(N)` whose upper right entry is divisible by `p²`, and
-`Γ₀(N) ξ Γ₀(N) = ⊔ Γ₀(N) ξ ρ` over the right cosets `Γ' ρ` of `Γ' \ Γ₀(N)`. With the
-normalisation of Shimura (1973), the operator is
-`T(p²) g (z) = p⁻² ∑_{ρ ∈ Γ' \ Γ₀(N)} χ(a_ρ) j(ρ, z)^(-k) g(ρ z / p²)`,
-where `a_ρ` is the upper left entry of `ρ` and `j` is the theta multiplier. A term does not depend
-on the representative `ρ` of its coset, since `w ↦ g(w / p²)` has the law of `g` under `Γ'`, and
-right multiplication by `δ ∈ Γ₀(N)` permutes the cosets, which gives the law of `T(p²) g` under
-`Γ₀(N)`. Each term satisfies Hecke's bound `|·| ≤ K y^(-k/4)` when `g` is a cusp form, so
-`T(p²) g` does too, and it vanishes at every cusp. So `T(p²)` maps `S_{k/2}(N, χ)` to itself, as a
-linear map. Its effect on `q`-expansions, Shimura's Theorem 1.7, is in
+`Γ₀(N) ξ Γ₀(N) = ⊔ Γ₀(N) ξ ρ` over the right cosets `Γ' ρ` of `Γ' \ Γ₀(N)`. With the normalisation
+of Shimura (1973), the operator is
+`T(p²) g (z) = p⁻² ∑_{ρ ∈ Γ' \ Γ₀(N)} χ(a_ρ) j(ρ, z)^(-k) g(ρ z / p²)`, where `a_ρ` is the upper
+left entry of `ρ` and `j` is the theta multiplier. A term does not depend on the representative `ρ`
+of its coset, since `w ↦ g(w / p²)` has the law of `g` under `Γ'`, and right multiplication by
+`δ ∈ Γ₀(N)` permutes the cosets, which gives the law of `T(p²) g` under `Γ₀(N)`. Each term satisfies
+Hecke's bound `|·| ≤ K y^(-k/4)` when `g` is a cusp form, so `T(p²) g` does too, and it vanishes at
+every cusp. So `T(p²)` maps `S_{k/2}(N, χ)` to itself, as a linear map. Its effect on
+`q`-expansions, Shimura's Theorem 1.7, is in
 `LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.HalfIntegralHeckeExpansion`: it is
 `T_{p²}` for `p ∤ N` and `U_{p²}` for `p ∣ N`.
 
@@ -26,16 +26,15 @@ linear map. Its effect on `q`-expansions, Shimura's Theorem 1.7, is in
 * `ModularForm.halfIntegralHeckeSubgroup`: the subgroup `Γ₀(N) ∩ Γ⁰(p²)` of `Γ₀(N)`.
 * `ModularForm.HalfIntegralHeckeCosets`: its right cosets in `Γ₀(N)`.
 * `ModularForm.halfIntegralHeckeTerm`: the term `χ(a_ρ) j(ρ, z)^(-k) g(ρ z / p²)`.
-* `ModularForm.halfIntegralHeckeFun` (LMFDB `cmf.shimura_correspondence`): the function
-  `T(p²) g`.
+* `ModularForm.halfIntegralHeckeFun` (LMFDB `cmf.shimura_correspondence`): the function `T(p²) g`.
 * `ModularForm.halfIntegralHeckeOperator` (LMFDB `cmf.shimura_correspondence`): Shimura's Hecke
   operator `T(p²)` on `S_{k/2}(N, χ)`.
 
 ## Main results
 
 * `ModularForm.halfIntegralHeckeFun_smul`: the law of `T(p²) g` under `Γ₀(N)`.
-* `ModularForm.halfIntegralHeckeFun_mem_halfIntegralWeightCuspSpace`: `T(p²)` maps
-  `S_{k/2}(N, χ)` to itself.
+* `ModularForm.halfIntegralHeckeFun_mem_halfIntegralWeightCuspSpace`: `T(p²)` maps `S_{k/2}(N, χ)`
+  to itself.
 
 ## References
 
@@ -108,17 +107,17 @@ noncomputable instance : Fintype (HalfIntegralHeckeCosets N p) :=
 
 variable (χ k p g ρ) in
 /-- The term `χ(a) j(ρ, z)^(-k) g(ρ z / p²)` of **Shimura's Hecke operator `T(p²)`** (LMFDB
-`cmf.shimura_correspondence`) at `ρ = (a, b; c, d)`, where `j(ρ, z)^k` is the automorphy factor
-of weight `k / 2`. -/
+`cmf.shimura_correspondence`) at `ρ = (a, b; c, d)`, where `j(ρ, z)^k` is the automorphy factor of
+weight `k / 2`. -/
 noncomputable def halfIntegralHeckeTerm : ℂ :=
   χ (ρ 0 0) * (weightFactor k ρ z)⁻¹ * g (ofComplex (((ρ • z : ℍ) : ℂ) / (p : ℂ) ^ 2))
 
 variable (χ k p g) in
-/-- **Shimura's Hecke operator `T(p²)`** (LMFDB `cmf.shimura_correspondence`) on functions of
-weight `k / 2` and character `χ` modulo `N`: the operator
+/-- **Shimura's Hecke operator `T(p²)`** (LMFDB `cmf.shimura_correspondence`) on functions of weight
+`k / 2` and character `χ` modulo `N`: the operator
 `T(p²) g (z) = p⁻² ∑_{ρ ∈ Γ' \ Γ₀(N)} χ(a_ρ) j(ρ, z)^(-k) g(ρ z / p²)` of the double coset
-`Γ₀(N) ξ Γ₀(N)`, `ξ = (diag(1, p²), p^{1/2})`, with `Γ' = Γ₀(N) ∩ Γ⁰(p²)`. On `M_{k/2}(N, χ)`
-the terms do not depend on the representatives. -/
+`Γ₀(N) ξ Γ₀(N)`, `ξ = (diag(1, p²), p^{1/2})`, with `Γ' = Γ₀(N) ∩ Γ⁰(p²)`. On `M_{k/2}(N, χ)` the
+terms do not depend on the representatives. -/
 noncomputable def halfIntegralHeckeFun : ℂ :=
   ((p : ℂ) ^ 2)⁻¹ * ∑ᶠ q : HalfIntegralHeckeCosets N p, halfIntegralHeckeTerm χ k p g q.out z
 
@@ -393,8 +392,8 @@ private lemma norm_halfIntegralHeckeTerm_mul_rpow_le (hp : p ≠ 0) {K : ℝ}
 
 variable [NeZero N] [NeZero p] in
 /-- **`T(p²)` maps `S_{k/2}(N, χ)` to itself** (LMFDB `cmf.shimura_correspondence`): for
-`g ∈ S_{k/2}(N, χ)`, `k = 2 l + 1`, `4 ∣ N`, the function `T(p²) g` is holomorphic, has the law
-of weight `k / 2` and character `χ` under `Γ₀(N)`, and satisfies Hecke's bound
+`g ∈ S_{k/2}(N, χ)`, `k = 2 l + 1`, `4 ∣ N`, the function `T(p²) g` is holomorphic, has the law of
+weight `k / 2` and character `χ` under `Γ₀(N)`, and satisfies Hecke's bound
 `|T(p²) g (w)| ≤ K' Im(w)^(-k/4)`, so that it vanishes at every cusp. -/
 lemma halfIntegralHeckeFun_mem_halfIntegralWeightCuspSpace
     (hg : g ∈ halfIntegralWeightCuspSpace χ (2 * l + 1)) (h4 : 4 ∣ N) :
@@ -421,8 +420,8 @@ lemma halfIntegralHeckeFun_mem_halfIntegralWeightCuspSpace
 variable (χ p) [NeZero N] [NeZero p] in
 /-- **Shimura's Hecke operator `T(p²)`** (LMFDB `cmf.shimura_correspondence`) on `S_{k/2}(N, χ)`,
 for `k = 2 l + 1`, `4 ∣ N` and `p ≥ 1`, as a linear map: the operator of the double coset
-`Γ₀(N) ξ Γ₀(N)`, `ξ = (diag(1, p²), p^{1/2})`, normalised as by Shimura (1973). For a prime
-`p ∤ N` it is Shimura's `T_{p²}`, and for `p ∣ N` it is `U_{p²}`. -/
+`Γ₀(N) ξ Γ₀(N)`, `ξ = (diag(1, p²), p^{1/2})`, normalised as by Shimura (1973). For a prime `p ∤ N`
+it is Shimura's `T_{p²}`, and for `p ∣ N` it is `U_{p²}`. -/
 noncomputable def halfIntegralHeckeOperator (h4 : 4 ∣ N) :
     halfIntegralWeightCuspSpace χ (2 * l + 1) →ₗ[ℂ] halfIntegralWeightCuspSpace χ (2 * l + 1) where
   toFun f := ⟨halfIntegralHeckeFun χ (2 * l + 1) p f,

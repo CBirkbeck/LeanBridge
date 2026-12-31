@@ -9,15 +9,15 @@ The base change `V_L` of a variety `V` over a field `K` along a field extension 
 `ag.base_change`) is the pullback of `V` along `Spec L ⟶ Spec K`, Mathlib's
 `CategoryTheory.Over.pullback`; it is again a variety, over `L`.
 
-The fields of definition of a variety `X` over a field `L` are the subfields `k₀ ⊆ L` such that
-`X` is isomorphic over `L` to the base change of a variety over `k₀`. A minimal field of definition
-is a minimal element of this set, and `X` is a base change if it has a field of definition other
-than `L`, that is if `L` is not a minimal field of definition of `X`.
+The fields of definition of a variety `X` over a field `L` are the subfields `k₀ ⊆ L` such that `X`
+is isomorphic over `L` to the base change of a variety over `k₀`. A minimal field of definition is a
+minimal element of this set, and `X` is a base change if it has a field of definition other than
+`L`, that is if `L` is not a minimal field of definition of `X`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.fieldsOfDefinition` (LMFDB `ag.minimal_field`): the fields of
-  definition of a variety.
+* `AlgebraicGeometry.Scheme.fieldsOfDefinition` (LMFDB `ag.minimal_field`): the fields of definition
+  of a variety.
 * `AlgebraicGeometry.Scheme.IsMinimalFieldOfDefinition` (LMFDB `ag.minimal_field`).
 * `AlgebraicGeometry.Scheme.IsBaseChangeFromSubfield` (LMFDB `ag.base_change`).
 
@@ -52,14 +52,14 @@ def fieldsOfDefinition : Set (Subfield L) :=
     Nonempty ((Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap k₀ L)))).obj X₀ ≅
     X.asOver (Spec (.of L)))}
 
-/-- A subfield `k₀ ⊆ L` is a field of definition of the base change to `L` of any variety over
-`k₀`. -/
+/-- A subfield `k₀ ⊆ L` is a field of definition of the base change to `L` of any variety over `k₀`.
+-/
 lemma mem_fieldsOfDefinition_pullback : k₀ ∈ ((Over.pullback (Spec.map (CommRingCat.ofHom
     (algebraMap k₀ L)))).obj X₀).left.fieldsOfDefinition L :=
   ⟨X₀, inferInstance, ⟨Over.isoMk (Iso.refl _)⟩⟩
 
-/-- The fields of definition of a variety form an upper set: a subfield of `L` containing a field
-of definition is a field of definition. -/
+/-- The fields of definition of a variety form an upper set: a subfield of `L` containing a field of
+definition is a field of definition. -/
 lemma isUpperSet_fieldsOfDefinition : IsUpperSet (X.fieldsOfDefinition L) := by
   rintro k₀ k₁ hle ⟨X₀, _, ⟨e⟩⟩
   let χ : Spec (.of k₁) ⟶ Spec (.of k₀) := Spec.map (CommRingCat.ofHom (Subfield.inclusion hle))

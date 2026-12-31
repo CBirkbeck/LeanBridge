@@ -282,8 +282,8 @@ theorem frobeniusPerm_pow_coe (g : (ZMod p)[X]) (n : ℕ) (x : g.rootSet k) :
   | succ m ih =>
     rw [pow_succ', Equiv.Perm.mul_apply, frobeniusPerm_coe_apply, ih, ← pow_mul, ← pow_succ]
 
-/-- **B2 single step.** `minpoly` over `𝔽ₚ` is invariant under the Frobenius `y ↦ yᵖ` on `k`
-(which is the `𝔽ₚ`-algebra automorphism `frobeniusAlgEquivOfAlgebraic`). -/
+/-- **B2 single step.** `minpoly` over `𝔽ₚ` is invariant under the Frobenius `y ↦ yᵖ` on `k` (which
+is the `𝔽ₚ`-algebra automorphism `frobeniusAlgEquivOfAlgebraic`). -/
 theorem minpoly_pow_p (y : k) :
     minpoly (ZMod p) (y ^ p) = minpoly (ZMod p) y := by
   let : Fintype k := Fintype.ofFinite k
@@ -729,11 +729,11 @@ private theorem exists_reductionRoots_prod [𝔔.IsMaximal]
 
 include hp hf hsepf hlies in
 open scoped Classical in
-/-- **L_b3 / T010.** The reduction `𝓞E → 𝓞E ⧸ 𝔔 =: k` restricts to a Frobenius-equivariant
-bijection from the roots of `f` in the splitting field `E` to the roots of `f mod p` in the residue
-field `k`, carrying the Galois Frobenius permutation `galActionHom σ` (`σ = arithFrobAt`) to the
-residue Frobenius `frobeniusPerm` (`x ↦ xᵖ`). Reduction lands in `k` because roots are algebraic
-integers; it is injective because `p ∤ disc f` keeps the roots distinct mod `𝔔`; it is onto because
+/-- **L_b3 / T010.** The reduction `𝓞E → 𝓞E ⧸ 𝔔 =: k` restricts to a Frobenius-equivariant bijection
+from the roots of `f` in the splitting field `E` to the roots of `f mod p` in the residue field `k`,
+carrying the Galois Frobenius permutation `galActionHom σ` (`σ = arithFrobAt`) to the residue
+Frobenius `frobeniusPerm` (`x ↦ xᵖ`). Reduction lands in `k` because roots are algebraic integers;
+it is injective because `p ∤ disc f` keeps the roots distinct mod `𝔔`; it is onto because
 `f = ∏(X − rᵢ)` reduces to a splitting of `f mod p` over `k`. Equivariance is L_b2
 (`reduction_arithFrob_eq_pow`). -/
 theorem exists_reduction_rootSet_equiv_permCongr [𝔔.IsMaximal]

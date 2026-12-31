@@ -7,8 +7,8 @@ import Mathlib.Topology.Algebra.Order.Archimedean
 /-!
 # Archimedean local fields are `ℝ` or `ℂ`
 
-An archimedean local field (LMFDB `lf.local_field`) is a local field `K` whose absolute value `v`
-is archimedean, that is, not nonarchimedean. Such a field has characteristic zero (LeanBridge's
+An archimedean local field (LMFDB `lf.local_field`) is a local field `K` whose absolute value `v` is
+archimedean, that is, not nonarchimedean. Such a field has characteristic zero (LeanBridge's
 `AbsoluteValue.charZero_of_not_isNonarchimedean`), and `v` is unbounded on the natural numbers, so
 its restriction to `ℚ` is equivalent to the usual absolute value (Ostrowski's theorem, Mathlib's
 `Rat.AbsoluteValue.equiv_real_of_unbounded`). Hence `ℚ → K` extends to a continuous ring
@@ -48,8 +48,8 @@ lemma isEquiv_real_comp (h : ¬IsNonarchimedean v) :
     fun n ↦ by simpa using hb n).symm
 
 variable [CharZero K] in
-/-- The continuous ring homomorphism `ℝ → K` of an archimedean local field `K`, extending
-`ℚ → K`. -/
+/-- The continuous ring homomorphism `ℝ → K` of an archimedean local field `K`, extending `ℚ → K`.
+-/
 noncomputable def IsLocalField.realHom (hv : v.IsLocalField) (h : ¬IsNonarchimedean v) :
     ℝ →+* WithAbs v :=
   hv.ratExtension (fun q ↦ by rw [AbsoluteValue.real_eq_abs, Real.norm_eq_abs, Rat.cast_abs])

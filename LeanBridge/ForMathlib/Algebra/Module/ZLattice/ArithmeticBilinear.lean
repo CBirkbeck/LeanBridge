@@ -11,41 +11,41 @@ import TauCeti.Algebra.Module.ZLattice.Integral
 A lattice (LMFDB `lattice.definition`) is a finitely generated discrete `ℤ`-submodule `L` of a real
 quadratic space `(V, B)`, `B` a nonsingular symmetric bilinear form of any signature, and it is
 integral if `B(L, L) ⊆ ℤ`. Lattices `L ⊆ (V, B)` and `M ⊆ (W, B')` are similar (LMFDB
-`lattice.similarity`) if `L` is isometric to `αM` for a real constant `α ≠ 0`, and `L` is
-arithmetic (LMFDB `lattice.arithmetic`) if it is similar to an integral lattice.
+`lattice.similarity`) if `L` is isometric to `αM` for a real constant `α ≠ 0`, and `L` is arithmetic
+(LMFDB `lattice.arithmetic`) if it is similar to an integral lattice.
 
 Scaling a lattice by `α` multiplies its form by `α²`, so a lattice similar to an integral lattice
 satisfies `c B(L, L) ⊆ ℤ` for `c = α⁻² > 0`, in whatever quadratic space the integral lattice lies;
 conversely, if `c B(L, L) ⊆ ℤ` with `c > 0` then `√c L` is integral and `L = (√c)⁻¹ (√c L)`, and
-`√c L` is a lattice, finitely generated and discrete, when `L` is. So `L` is arithmetic exactly
-when `c B(L, L) ⊆ ℤ` for some real `c > 0`, which is the definition used here
+`√c L` is a lattice, finitely generated and discrete, when `L` is. So `L` is arithmetic exactly when
+`c B(L, L) ⊆ ℤ` for some real `c > 0`, which is the definition used here
 (`LinearMap.BilinForm.IsArithmeticLattice`); in a real inner product space it is LeanBridge's
 `ZLattice.IsArithmetic`. None of this uses the nondegeneracy of `B`, and indefinite forms are
 included.
 
-The isometries of LMFDB `lattice.isometry` are, as written, arbitrary maps `σ` with
-`Q(σ x) = Q(x)`, neither linear nor bijective, and `lattice.similarity` allows `α = 0`. Similarity
-is formalised with `ℤ`-linear bijections preserving the forms and `α ≠ 0`, but the arithmetic
-lattices do not depend on the reading: for a symmetric `B`, any map `σ : L → αM` with `M` integral
-and `Q(σ x) = Q(x)` gives `2 B(L, L) ⊆ α² ℤ` by polarisation, so `L` is again arithmetic.
+The isometries of LMFDB `lattice.isometry` are, as written, arbitrary maps `σ` with `Q(σ x) = Q(x)`,
+neither linear nor bijective, and `lattice.similarity` allows `α = 0`. Similarity is formalised with
+`ℤ`-linear bijections preserving the forms and `α ≠ 0`, but the arithmetic lattices do not depend on
+the reading: for a symmetric `B`, any map `σ : L → αM` with `M` integral and `Q(σ x) = Q(x)` gives
+`2 B(L, L) ⊆ α² ℤ` by polarisation, so `L` is again arithmetic.
 
 ## Main definitions
 
 * `LinearMap.BilinForm.IsIntegralLattice` (LMFDB `lattice.definition`): `B(L, L) ⊆ ℤ`.
 * `LinearMap.BilinForm.IsSimilarLattice` (LMFDB `lattice.similarity`): `L` is isometric to `αM`.
-* `LinearMap.BilinForm.IsArithmeticLattice` (LMFDB `lattice.arithmetic`): `c B(L, L) ⊆ ℤ` for a
-  real `c > 0`.
+* `LinearMap.BilinForm.IsArithmeticLattice` (LMFDB `lattice.arithmetic`): `c B(L, L) ⊆ ℤ` for a real
+  `c > 0`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsSimilarLattice.isArithmeticLattice` (LMFDB `lattice.arithmetic`): a
-  lattice similar to an integral lattice, in any real quadratic space, is arithmetic.
-* `LinearMap.BilinForm.isArithmeticLattice_of_apply_self_eq` (LMFDB `lattice.arithmetic`): the
-  same for the literal reading of `lattice.isometry`, a map `σ : L → αM`, linear or not, with
+* `LinearMap.BilinForm.IsSimilarLattice.isArithmeticLattice` (LMFDB `lattice.arithmetic`): a lattice
+  similar to an integral lattice, in any real quadratic space, is arithmetic.
+* `LinearMap.BilinForm.isArithmeticLattice_of_apply_self_eq` (LMFDB `lattice.arithmetic`): the same
+  for the literal reading of `lattice.isometry`, a map `σ : L → αM`, linear or not, with
   `Q(σ x) = Q(x)`.
 * `LinearMap.BilinForm.isSimilarLattice_smul`: `L` is similar to `aL` for every real `a ≠ 0`.
-* `LinearMap.BilinForm.isIntegralLattice_sqrt_smul`: if `c B(L, L) ⊆ ℤ` with `c ≥ 0`, then `√c L`
-  is integral.
+* `LinearMap.BilinForm.isIntegralLattice_sqrt_smul`: if `c B(L, L) ⊆ ℤ` with `c ≥ 0`, then `√c L` is
+  integral.
 * `Submodule.FG.pointwise_smul` and `Submodule.discreteTopology_pointwise_smul`: `aL`, `a ≠ 0`, is
   finitely generated and discrete when `L` is.
 * `LinearMap.BilinForm.isArithmeticLattice_iff` (LMFDB `lattice.arithmetic`): a finitely generated
@@ -184,11 +184,10 @@ lemma isIntegralLattice_sqrt_smul {c : ℝ} (hc : 0 ≤ c)
 
 variable [TopologicalSpace V] [ContinuousConstSMul ℝ V] in
 /-- **A lattice is arithmetic exactly when it is similar to an integral lattice** (LMFDB
-`lattice.arithmetic`): a finitely generated discrete `ℤ`-submodule `L` satisfies `c B(L, L) ⊆ ℤ`
-for some real `c > 0` exactly when it is similar to a finitely generated discrete `ℤ`-submodule `K`
-of the same space with `B(K, K) ⊆ ℤ`, which can be taken to be `√c L`. An integral lattice in any
-other real quadratic space works as well
-(`LinearMap.BilinForm.IsSimilarLattice.isArithmeticLattice`). -/
+`lattice.arithmetic`): a finitely generated discrete `ℤ`-submodule `L` satisfies `c B(L, L) ⊆ ℤ` for
+some real `c > 0` exactly when it is similar to a finitely generated discrete `ℤ`-submodule `K` of
+the same space with `B(K, K) ⊆ ℤ`, which can be taken to be `√c L`. An integral lattice in any other
+real quadratic space works as well (`LinearMap.BilinForm.IsSimilarLattice.isArithmeticLattice`). -/
 lemma isArithmeticLattice_iff (hL : L.FG) [DiscreteTopology L] : B.IsArithmeticLattice L ↔
     ∃ K : Submodule ℤ V, K.FG ∧ DiscreteTopology K ∧ B.IsIntegralLattice K ∧
     B.IsSimilarLattice L B K :=

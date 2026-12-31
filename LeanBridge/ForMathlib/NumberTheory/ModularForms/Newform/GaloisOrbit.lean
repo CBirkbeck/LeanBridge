@@ -6,9 +6,9 @@ import TauCeti.NumberTheory.ModularForms.Newforms.OrthogonalBasis
 /-!
 # Galois orbits of newforms
 
-The Galois orbit `[f] = {σ(f)}` of a newform `f` (LMFDB `cmf.galois_orbit`) is the set of its
-Galois conjugates. Here it is the set of newforms of the level and weight of `f` that are Galois
-conjugate to `f`. Every Galois conjugate `σ(f)` is a newform of the same level and weight
+The Galois orbit `[f] = {σ(f)}` of a newform `f` (LMFDB `cmf.galois_orbit`) is the set of its Galois
+conjugates. Here it is the set of newforms of the level and weight of `f` that are Galois conjugate
+to `f`. Every Galois conjugate `σ(f)` is a newform of the same level and weight
 (`HeckeRing.GL2.Newform.exists_isGaloisConjugateBy`), so this is the LMFDB orbit.
 
 Galois orbits of newforms are also called newform orbits, and the LMFDB calls them newforms:
@@ -79,8 +79,8 @@ lemma disjoint_galoisOrbit (h : ¬f.IsGaloisConjugate g) : Disjoint f.galoisOrbi
   Set.disjoint_left.mpr fun _ hf hg ↦ h (hf.trans hg.symm)
 
 variable (f) in
-/-- **Galois orbits are finite**, as there are finitely many newforms of a given level and
-weight. -/
+/-- **Galois orbits are finite**, as there are finitely many newforms of a given level and weight.
+-/
 lemma finite_galoisOrbit : f.galoisOrbit.Finite :=
   Set.toFinite _
 

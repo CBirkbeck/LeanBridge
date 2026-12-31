@@ -37,9 +37,9 @@ namespace TauCeti.IntegralLattice
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)
 
 /-- The **Witt discriminant** (LMFDB `lattice.discriminant`) `(-1) ^ (n choose 2) D` of an integral
-lattice of rank `n` and discriminant `D` (Tau Ceti's `TauCeti.IntegralLattice.determinant`),
-the convention of Milnor–Husemoller and Lam, for which the hyperbolic plane has Witt discriminant
-`1`. -/
+lattice of rank `n` and discriminant `D` (Tau Ceti's `TauCeti.IntegralLattice.determinant`), the
+convention of Milnor–Husemoller and Lam, for which the hyperbolic plane has Witt discriminant `1`.
+-/
 noncomputable def wittDiscriminant : ℤ :=
   (-1) ^ (finrank ℚ V).choose 2 * L.determinant
 

@@ -4,11 +4,11 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.StarkUnit
 /-!
 # The Galois conjugates in the Stark unit of a newform of weight one
 
-The Stark unit of a newform `f` of weight one (LMFDB `cmf.stark_unit`) is built from the
-derivatives at `0` of the L-functions `L(s, f^α)` of its Galois conjugates `f^α = ∑ α(aₙ) qⁿ`, for
-`α` in the Galois group of its coefficient field `E`. In `HeckeRing.GL2.Newform.galoisConjLFunction`
-the L-function `L(s, f^α)` is the entire continuation of `∑ α(aₙ) n^{-s}`, with the junk value `0`
-when there is none; the continuation exists when `f^α` is a newform, as it is for every `α`.
+The Stark unit of a newform `f` of weight one (LMFDB `cmf.stark_unit`) is built from the derivatives
+at `0` of the L-functions `L(s, f^α)` of its Galois conjugates `f^α = ∑ α(aₙ) qⁿ`, for `α` in the
+Galois group of its coefficient field `E`. In `HeckeRing.GL2.Newform.galoisConjLFunction` the
+L-function `L(s, f^α)` is the entire continuation of `∑ α(aₙ) n^{-s}`, with the junk value `0` when
+there is none; the continuation exists when `f^α` is a newform, as it is for every `α`.
 
 This file shows that the junk value does not occur, for every `α`: `f^α` is a newform, by
 `HeckeRing.GL2.Newform.exists_isGaloisConjugateBy`, and `L(s, f^α)` is its L-function.

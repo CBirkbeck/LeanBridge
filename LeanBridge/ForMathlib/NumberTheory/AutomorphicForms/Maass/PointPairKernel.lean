@@ -57,8 +57,7 @@ lemma fderiv_I_eq_deriv_im (hH : DifferentiableAt ℝ H w) :
   exact (HasFDerivAt.comp_hasDerivAt w.im hH.hasFDerivAt hl).deriv.symm
 
 variable (w) in
-/-- The extension to `w ∈ ℂ` of the function `w ↦ cosh d(z, w)` on `ℍ`
-(`cosh_dist_eq_coshDist`). -/
+/-- The extension to `w ∈ ℂ` of the function `w ↦ cosh d(z, w)` on `ℍ` (`cosh_dist_eq_coshDist`). -/
 noncomputable def coshDist : ℝ :=
   ((w.re - z.re) ^ 2 + w.im ^ 2 + z.im ^ 2) / (2 * z.im * w.im)
 

@@ -14,8 +14,8 @@ has at `p ∤ N` the Euler factor
 the product over the `n`-element sets `{i₁, …, iₙ}` of indices. As for symmetric powers
 (`AnalyticLFunction.IsSymmetricPower`), an analytic L-function `M` is the `n`-th exterior power of
 `L` when its Euler factors at the primes `p ∤ N` are these. The Euler factors at the primes `p ∣ N`
-need more information on the representation than `L`, and are not constrained. The existence of
-`M`, that is the analytic continuation and the functional equation of `L(s, ∧ⁿ)`, is a question of
+need more information on the representation than `L`, and are not constrained. The existence of `M`,
+that is the analytic continuation and the functional equation of `L(s, ∧ⁿ)`, is a question of
 functoriality, which is not formalised here. The degree of `M` is the number `d.choose n` of
 `n`-element sets of indices, the first exterior power of `L` is `L`, the zeroth exterior power of
 `L` is the Riemann zeta function, and at `p ∤ N` the top exterior power has the Euler factor
@@ -33,13 +33,13 @@ functoriality, which is not formalised here. The degree of `M` is the number `d.
 
 ## Main results
 
-* `AnalyticLFunction.card_exteriorPowerSatakeParameters`: there are `r.choose n` products of `n`
-  of `r` Satake parameters.
+* `AnalyticLFunction.card_exteriorPowerSatakeParameters`: there are `r.choose n` products of `n` of
+  `r` Satake parameters.
 * `AnalyticLFunction.isExteriorPower_one`: an analytic L-function is its own first exterior power.
 * `AnalyticLFunction.isExteriorPower_zero_zeta`: the Riemann zeta function is the zeroth exterior
   power of every analytic L-function.
-* `AnalyticLFunction.IsExteriorPower.degree_eq`: the `n`-th exterior power of an analytic
-  L-function of degree `d` has degree `d.choose n`.
+* `AnalyticLFunction.IsExteriorPower.degree_eq`: the `n`-th exterior power of an analytic L-function
+  of degree `d` has degree `d.choose n`.
 * `AnalyticLFunction.IsCentralCharacter.prod_satakeParameters`: at a prime not dividing the
   conductor, the product of the Satake parameters is the value of the central character.
 * `AnalyticLFunction.IsExteriorPower.eulerFactor_eq_of_isCentralCharacter`: at a prime `p` not
@@ -70,8 +70,8 @@ variable {L : AnalyticLFunction} {n p : ℕ} {M : AnalyticLFunction}
 
 variable (L n p) in
 /-- The **Satake parameters of the `n`-th exterior power** (LMFDB `lfunction.underlying_object`) of
-an analytic L-function at `p`: the products `α_{i₁} ⋯ α_{iₙ}` of its Satake parameters
-`α₁, …, α_r` over the `n`-element sets `{i₁, …, iₙ}` of indices, of which there are `r.choose n`
+an analytic L-function at `p`: the products `α_{i₁} ⋯ α_{iₙ}` of its Satake parameters `α₁, …, α_r`
+over the `n`-element sets `{i₁, …, iₙ}` of indices, of which there are `r.choose n`
 (`card_exteriorPowerSatakeParameters`). The indices are the positions of the parameters in the
 multiset of Satake parameters, so that a repeated parameter is counted as often as it occurs. -/
 noncomputable def exteriorPowerSatakeParameters : Multiset ℂ :=
@@ -85,13 +85,13 @@ noncomputable def exteriorPowerEulerFactor : ℂ[X] :=
   ((L.exteriorPowerSatakeParameters n p).map fun m ↦ 1 - C m * X).prod
 
 variable (L n M) in
-/-- An analytic L-function `M` is the **`n`-th exterior power** `L(s, ∧ⁿ)` of an analytic
-L-function `L` (LMFDB `lfunction.underlying_object`) if its Euler factor at every prime `p` not
-dividing the conductor of `L` is `∏ (1 - α_{i₁} ⋯ α_{iₙ} T)`, the product over the `n`-element
-sets `{i₁, …, iₙ}` of indices of the Satake parameters of `L` at `p`. As for symmetric powers
+/-- An analytic L-function `M` is the **`n`-th exterior power** `L(s, ∧ⁿ)` of an analytic L-function
+`L` (LMFDB `lfunction.underlying_object`) if its Euler factor at every prime `p` not dividing the
+conductor of `L` is `∏ (1 - α_{i₁} ⋯ α_{iₙ} T)`, the product over the `n`-element sets `{i₁, …, iₙ}`
+of indices of the Satake parameters of `L` at `p`. As for symmetric powers
 (`AnalyticLFunction.IsSymmetricPower`), the Euler factors at the primes dividing the conductor of
-`L` need more information than `L` and are not constrained, and the existence of `M`, a question
-of functoriality, is not formalised. -/
+`L` need more information than `L` and are not constrained, and the existence of `M`, a question of
+functoriality, is not formalised. -/
 def IsExteriorPower : Prop :=
   ∀ p : ℕ, p.Prime → ¬p ∣ L.conductor → M.eulerFactor p = L.exteriorPowerEulerFactor n p
 
@@ -130,8 +130,8 @@ lemma natDegree_exteriorPowerEulerFactor :
   natDegree_multiset_prod_one_sub_C_mul_X zero_notMem_exteriorPowerSatakeParameters
 
 variable (L) in
-/-- **An analytic L-function is its own first exterior power**: the products of one Satake
-parameter are the Satake parameters. -/
+/-- **An analytic L-function is its own first exterior power**: the products of one Satake parameter
+are the Satake parameters. -/
 lemma isExteriorPower_one : L.IsExteriorPower 1 L :=
   fun _ hp _ ↦ by rw [exteriorPowerEulerFactor_one, coe_eulerPolynomial hp]
 
@@ -164,8 +164,8 @@ lemma exteriorPowerSatakeParameters_degree (hp : p.Prime) (hpN : ¬p ∣ L.condu
     Multiset.map_singleton]
 
 /-- **At a prime not dividing the conductor, the product of the Satake parameters is `χ(p)`**, for
-the central character `χ`: the coefficient of `T ^ d` of `L_p(T) = ∏ⱼ (1 - αⱼ(p) T)`, of degree
-`d`, is `(-1) ^ d ∏ⱼ αⱼ(p)`, and it is `(-1) ^ d χ(p)`. -/
+the central character `χ`: the coefficient of `T ^ d` of `L_p(T) = ∏ⱼ (1 - αⱼ(p) T)`, of degree `d`,
+is `(-1) ^ d ∏ⱼ αⱼ(p)`, and it is `(-1) ^ d χ(p)`. -/
 lemma IsCentralCharacter.prod_satakeParameters (hχ : L.IsCentralCharacter χ) (hp : p.Prime)
     (hpN : ¬p ∣ L.conductor) : (L.satakeParameters p).prod = χ p := by
   have h :
@@ -184,9 +184,9 @@ lemma IsCentralCharacter.prod_satakeParameters (hχ : L.IsCentralCharacter χ) (
     rw [← Polynomial.coeff_coe, coe_eulerPolynomial hp, hχ p hp]
   exact mul_left_cancel₀ (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) (h.symm.trans hχp)
 
-/-- **The top exterior power has the Euler factor `1 - χ(p) T`** at every prime `p` not dividing
-the conductor, for the central character `χ`: its only Satake parameter is the product of the `d`
-Satake parameters, which is `χ(p)`. -/
+/-- **The top exterior power has the Euler factor `1 - χ(p) T`** at every prime `p` not dividing the
+conductor, for the central character `χ`: its only Satake parameter is the product of the `d` Satake
+parameters, which is `χ(p)`. -/
 lemma IsExteriorPower.eulerFactor_eq_of_isCentralCharacter (h : L.IsExteriorPower L.degree M)
     (hχ : L.IsCentralCharacter χ) (hp : p.Prime) (hpN : ¬p ∣ L.conductor) :
     M.eulerFactor p = ((1 - C (χ p) * X : ℂ[X]) : ℂ⟦X⟧) := by

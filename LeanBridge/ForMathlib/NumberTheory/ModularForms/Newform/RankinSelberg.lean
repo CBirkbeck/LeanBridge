@@ -9,8 +9,8 @@ At a prime `p` not dividing the level, the Satake parameters of the L-function o
 weight `k`, as an analytic L-function (`HeckeRing.GL2.Newform.analyticLFunction`), are the Satake
 parameters `γ₊, γ₋` of `f` (`HeckeRing.GL2.Newform.satakeParameters`, with `γ₊ + γ₋ = a_p` and
 `γ₊ γ₋ = χ(p) p ^ (k - 1)`) divided by `p ^ ((k - 1) / 2)`, as the L-function is in the analytic
-normalisation. So, for a second newform `g` of weight `ℓ` with Satake parameters `δ₊, δ₋`, the
-Euler factor at `p` that a Rankin–Selberg product of the two L-functions has
+normalisation. So, for a second newform `g` of weight `ℓ` with Satake parameters `δ₊, δ₋`, the Euler
+factor at `p` that a Rankin–Selberg product of the two L-functions has
 (`AnalyticLFunction.rankinSelbergEulerFactor`, LMFDB `lfunction.underlying_object`) is
 `∏ (1 - γ_± δ_± T / p ^ ((k + ℓ - 2) / 2))`. At level `1` this is
 `Q_p(f ⊗ g, p ^ (-(k + ℓ - 2) / 2) T)`, for the Rankin–Selberg Euler factor
@@ -49,8 +49,8 @@ lemma Polynomial.roots_multiset_prod_one_sub_C_mul_X {K : Type*} [Field K] {s : 
 namespace AnalyticLFunction
 
 /-- **The Satake parameters are read off any factorisation of the Euler factor**: if
-`L_p(T) = ∏ⱼ (1 - αⱼ T)` with every `αⱼ ≠ 0`, then the `αⱼ` are the Satake parameters of `L`
-at `p`. -/
+`L_p(T) = ∏ⱼ (1 - αⱼ T)` with every `αⱼ ≠ 0`, then the `αⱼ` are the Satake parameters of `L` at `p`.
+-/
 lemma satakeParameters_eq_of_eulerPolynomial_eq {L : AnalyticLFunction} {p : ℕ} {s : Multiset ℂ}
     (hs : (0 : ℂ) ∉ s) (h : L.eulerPolynomial p = (s.map fun a ↦ 1 - C a * X).prod) :
     L.satakeParameters p = s := by
@@ -68,8 +68,8 @@ lemma eulerPolynomial_analyticLFunction (hk : 0 < k) (hp : p.Prime) :
   AnalyticLFunction.eulerPolynomial_eq hp (f.eulerPolynomial_mul_mk hp)
 
 /-- **The Euler factor of the L-function of a newform is
-`(1 - γ₊ T / p ^ ((k - 1) / 2)) (1 - γ₋ T / p ^ ((k - 1) / 2))`** for the Satake parameters `γ_±`
-of the newform at `p`. -/
+`(1 - γ₊ T / p ^ ((k - 1) / 2)) (1 - γ₋ T / p ^ ((k - 1) / 2))`** for the Satake parameters `γ_±` of
+the newform at `p`. -/
 lemma eulerPolynomial_eq_prod_satakeParameters (hp : p ≠ 0) : f.eulerPolynomial p =
     ((f.satakeParameters p).map fun γ ↦ 1 - C (γ * (p : ℂ) ^ (-(((k : ℂ) - 1) / 2))) * X).prod := by
   rcases f.exists_satakeParameters_eq_pair p with ⟨α, β, h⟩
@@ -105,8 +105,8 @@ lemma satakeParameters_analyticLFunction (hk : 0 < k) (hp : p.Prime) (hpN : ¬p 
 /-- **The Rankin–Selberg Euler factor of the L-functions of two newforms** (LMFDB
 `lfunction.underlying_object`): for newforms `f` and `g` of weights `k` and `ℓ` and a prime `p`
 dividing neither level, `AnalyticLFunction.rankinSelbergEulerFactor` of their L-functions at `p` is
-`∏ (1 - γ_± δ_± T / p ^ ((k + ℓ - 2) / 2))`, for the Satake parameters `γ_±` of `f` and `δ_±` of
-`g` at `p`. -/
+`∏ (1 - γ_± δ_± T / p ^ ((k + ℓ - 2) / 2))`, for the Satake parameters `γ_±` of `f` and `δ_±` of `g`
+at `p`. -/
 lemma rankinSelbergEulerFactor_analyticLFunction {N' : ℕ} [NeZero N'] {ℓ : ℤ} (g : Newform N' ℓ)
     (hk : 0 < k) (hℓ : 0 < ℓ) (hp : p.Prime) (hpN : ¬p ∣ N) (hpN' : ¬p ∣ N') :
     (f.analyticLFunction hk).rankinSelbergEulerFactor (g.analyticLFunction hℓ) p =
@@ -131,8 +131,8 @@ end HeckeRing.GL2.Newform
 
 namespace HeckeRing.GL2.Newform
 
-/-- **The Rankin–Selberg Euler factor of the L-functions of two newforms of level `1`** `f` and
-`g`, of weights `k` and `ℓ`, is `Q_p(f ⊗ g, p ^ (-(k + ℓ - 2) / 2) T)` at every prime `p`, for the
+/-- **The Rankin–Selberg Euler factor of the L-functions of two newforms of level `1`** `f` and `g`,
+of weights `k` and `ℓ`, is `Q_p(f ⊗ g, p ^ (-(k + ℓ - 2) / 2) T)` at every prime `p`, for the
 Rankin–Selberg Euler factor `Q_p(f ⊗ g, X)` of `f` and `g` in the arithmetic normalisation
 (`HeckeRing.GL2.Newform.rankinSelbergEulerFactor`). -/
 lemma rankinSelbergEulerFactor_analyticLFunction_eq_comp {k ℓ : ℤ} (f : Newform 1 k)

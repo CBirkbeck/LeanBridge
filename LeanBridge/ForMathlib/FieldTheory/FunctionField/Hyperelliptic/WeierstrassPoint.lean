@@ -7,16 +7,16 @@ import TauCeti.FieldTheory.IntermediateField.Adjoin.Inv
 /-!
 # Rational Weierstrass points of hyperelliptic function fields
 
-A hyperelliptic curve of genus `g ≥ 2` over a field `k` of characteristic other than two is a
-double cover of the projective line, and its **Weierstrass points** are the ramification points of
-this cover (LMFDB `g2c.num_rat_wpts`). For the function field `F / k`, with exact constant field
-`k`, a double cover defined over `k` is a rational subfield `k(x)` of index two, unique for
-`g ≥ 2` (Tau Ceti's `TauCeti.adjoin_eq_adjoin_of_finrank_adjoin_eq_two`), and the Weierstrass
-points are the places of `F` that ramify over `k(x)`. The rational Weierstrass points are those of
-degree one, the `k`-rational points of the curve that are Weierstrass points. For a separable
-algebraic extension `k'` of `k`, such as an algebraic closure of a perfect field, the Weierstrass
-points over `k'` that are defined over `k` are the places above them, one above each, so there are
-none when no double cover is defined over `k` (`LeanBridge.restrict_mem_weierstrassPlaces_iff` and
+A hyperelliptic curve of genus `g ≥ 2` over a field `k` of characteristic other than two is a double
+cover of the projective line, and its **Weierstrass points** are the ramification points of this
+cover (LMFDB `g2c.num_rat_wpts`). For the function field `F / k`, with exact constant field `k`, a
+double cover defined over `k` is a rational subfield `k(x)` of index two, unique for `g ≥ 2` (Tau
+Ceti's `TauCeti.adjoin_eq_adjoin_of_finrank_adjoin_eq_two`), and the Weierstrass points are the
+places of `F` that ramify over `k(x)`. The rational Weierstrass points are those of degree one, the
+`k`-rational points of the curve that are Weierstrass points. For a separable algebraic extension
+`k'` of `k`, such as an algebraic closure of a perfect field, the Weierstrass points over `k'` that
+are defined over `k` are the places above them, one above each, so there are none when no double
+cover is defined over `k` (`LeanBridge.restrict_mem_weierstrassPlaces_iff` and
 `LeanBridge.numRationalGeometricWeierstrassPoints_eq`, in `GeometricWeierstrassPoint.lean`). For the
 function field of a smooth curve this holds for every algebraic extension `k'`, an algebraic closure
 of an imperfect field included (`LeanBridge.restrict_mem_weierstrassPlaces_iff_of_smooth` and
@@ -30,8 +30,8 @@ For such a double cover:
   characteristic, that is when its Weierstrass weight is not zero, so these are the rational
   Weierstrass points defined by gap sequences;
 * for a model `y² = f(x)` with `f` squarefree, the rational Weierstrass points are the points
-  `(α, 0)` for the roots `α ∈ k` of `f`, together with the point at infinity when `deg f` is odd;
-  so there are as many as roots of `f` in `k`, plus one when `deg f` is odd;
+  `(α, 0)` for the roots `α ∈ k` of `f`, together with the point at infinity when `deg f` is odd; so
+  there are as many as roots of `f` in `k`, plus one when `deg f` is odd;
 * the number of rational Weierstrass points is at most `2g + 2` and is never `2g + 1`;
 * moving a rational Weierstrass point to infinity by `x ↦ 1 / (x - α)` gives a model with
   `deg f = 2g + 1`, and conversely a model with `deg f` odd has a rational Weierstrass point at
@@ -67,8 +67,8 @@ For such a double cover:
   there are at most `2g + 2` rational Weierstrass points, and never `2g + 1`.
 * `LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_one` (LMFDB `g2c.num_rat_wpts`):
   moving a rational Weierstrass point to infinity gives a model with `deg f = 2g + 1`.
-* `LeanBridge.exists_mem_weierstrassPlaces_degree_eq_one_ord_neg_of_odd` (LMFDB
-  `g2c.num_rat_wpts`): a model with `deg f` odd has a rational Weierstrass point at infinity.
+* `LeanBridge.exists_mem_weierstrassPlaces_degree_eq_one_ord_neg_of_odd` (LMFDB `g2c.num_rat_wpts`):
+  a model with `deg f` odd has a rational Weierstrass point at infinity.
 * `LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two`,
   `LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two_iff` and
   `LeanBridge.exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two_of_infinite` (LMFDB
@@ -77,8 +77,8 @@ For such a double cover:
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Section 6.2.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Section
+  6.2.
 * H. M. Farkas and I. Kra, *Riemann Surfaces*, 2nd ed., GTM 71, Springer, 1992, Section III.7.
 -/
 
@@ -107,10 +107,9 @@ are Weierstrass points. -/
 noncomputable def numRationalWeierstrassPoints : ℕ :=
   {P ∈ weierstrassPlaces k F | P.degree = 1}.ncard
 
-/-- **The Weierstrass places are the places ramified over any rational subfield of index two**:
-for a function field `F / k` of genus at least two with exact constants and `x ∈ F` transcendental
-with `[F : k(x)] = 2`, a place of `F` is a Weierstrass place exactly when it ramifies over
-`k(x)`. -/
+/-- **The Weierstrass places are the places ramified over any rational subfield of index two**: for
+a function field `F / k` of genus at least two with exact constants and `x ∈ F` transcendental with
+`[F : k(x)] = 2`, a place of `F` is a Weierstrass place exactly when it ramifies over `k(x)`. -/
 lemma mem_weierstrassPlaces_iff (hex : IsIntegrallyClosedIn k F) (hg : 2 ≤ genus k F)
     (hx : Transcendental k x) (hdeg : Module.finrank k⟮x⟯ F = 2) :
     P ∈ weierstrassPlaces k F ↔ 1 < P.ramificationIdx k⟮x⟯ := by
@@ -158,9 +157,9 @@ lemma mem_weierstrassPlaces_iff_isPoleNumber_two (hF : IsFunctionField k F)
   exact ⟨x, hx, hdeg,
     (Place.isPoleNumber_two_iff_one_lt_ramificationIdx hF hex hx hdeg hg hP).mp h⟩
 
-/-- **A rational place is a Weierstrass place exactly when its Weierstrass weight is not zero**,
-for a hyperelliptic function field with exact constants: the rational Weierstrass points of the
-double cover are the rational Weierstrass points defined by gap sequences. -/
+/-- **A rational place is a Weierstrass place exactly when its Weierstrass weight is not zero**, for
+a hyperelliptic function field with exact constants: the rational Weierstrass points of the double
+cover are the rational Weierstrass points defined by gap sequences. -/
 lemma mem_weierstrassPlaces_iff_weierstrassWeight_ne_zero (hex : IsIntegrallyClosedIn k F)
     (hhyp : IsHyperellipticFunctionField k F) (hP : P.degree = 1) :
     P ∈ weierstrassPlaces k F ↔ P.weierstrassWeight ≠ 0 := by
@@ -482,8 +481,8 @@ lemma exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_one (h2 : (2 : k) ≠ 0)
   rw [h, Nat.odd_iff] at hodd
   omega
 
-/-- **A model with `deg f = 2g + 2`** (LMFDB `g2c.num_rat_wpts`): away from characteristic two, if
-a function field with exact constants is a double cover of the line `k(x)` such that no Weierstrass
+/-- **A model with `deg f = 2g + 2`** (LMFDB `g2c.num_rat_wpts`): away from characteristic two, if a
+function field with exact constants is a double cover of the line `k(x)` such that no Weierstrass
 place lies over some rational point, the point at infinity or `x = α`, then moving that point to
 infinity gives a model `y² = f(x)` with `f` squarefree of degree `2g + 2`. -/
 lemma exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two (h2 : (2 : k) ≠ 0)
@@ -501,10 +500,10 @@ lemma exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two (h2 : (2 : k) ≠ 0)
   exact absurd (hW P hP) (not_le.mpr hPz)
 
 /-- **A model with `deg f = 2g + 2` exists exactly when the double cover is unramified over a
-rational point** (LMFDB `g2c.num_rat_wpts`): away from characteristic two, a function field of
-genus `g ≥ 2` with exact constants is `k(z, y)` with `y² = f(z)` for a squarefree `f` of degree
-`2g + 2` exactly when it is a double cover of a line `k(x)` with no Weierstrass place over the
-point at infinity. -/
+rational point** (LMFDB `g2c.num_rat_wpts`): away from characteristic two, a function field of genus
+`g ≥ 2` with exact constants is `k(z, y)` with `y² = f(z)` for a squarefree `f` of degree `2g + 2`
+exactly when it is a double cover of a line `k(x)` with no Weierstrass place over the point at
+infinity. -/
 lemma exists_sq_eq_aeval_natDegree_eq_two_mul_genus_add_two_iff (h2 : (2 : k) ≠ 0)
     (hex : IsIntegrallyClosedIn k F) (hg : 2 ≤ genus k F) : (∃ (z : F) (f : k[X]) (y : F),
       Transcendental k z ∧ Squarefree f ∧ f.natDegree = 2 * genus k F + 2 ∧ y ^ 2 = aeval z f ∧
@@ -598,10 +597,10 @@ lemma numRationalWeierstrassPoints_le (h2 : (2 : k) ≠ 0) (hex : IsIntegrallyCl
   have hcard : f.roots.toFinset.card ≤ f.natDegree := f.roots.toFinset_card_le.trans f.card_roots'
   omega
 
-/-- **A hyperelliptic function field never has exactly `2g + 1` rational Weierstrass points**
-(LMFDB `g2c.num_rat_wpts`), away from characteristic two: in a model `y² = f(x)` with `f` of degree
-`2g + 1` or `2g + 2`, a squarefree `f` with all but one of its roots in `k` has all of them in
-`k`. -/
+/-- **A hyperelliptic function field never has exactly `2g + 1` rational Weierstrass points** (LMFDB
+`g2c.num_rat_wpts`), away from characteristic two: in a model `y² = f(x)` with `f` of degree
+`2g + 1` or `2g + 2`, a squarefree `f` with all but one of its roots in `k` has all of them in `k`.
+-/
 lemma numRationalWeierstrassPoints_ne_two_mul_genus_add_one (h2 : (2 : k) ≠ 0)
     (hex : IsIntegrallyClosedIn k F) (hhyp : IsHyperellipticFunctionField k F) :
     numRationalWeierstrassPoints k F ≠ 2 * genus k F + 1 := by

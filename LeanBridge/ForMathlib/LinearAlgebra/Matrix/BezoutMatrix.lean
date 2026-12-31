@@ -254,8 +254,8 @@ lemma bezoutMatrix_apply_eq_sub_mul_apply (hf : f.natDegree ≤ n) (hg : g.natDe
 
 /-- **The determinant of the Bézout matrix is the resultant, up to sign**: for polynomials `f` and
 `g` of degree at most `n`, the determinant of their degree `n` Bézout matrix is `(-1)^(n(n-1)/2)`
-times their resultant `Polynomial.resultant f g n n`, the determinant of their Sylvester matrix.
-The LMFDB knowl `alg.bezout_matrix` states that it is the resultant, leaving out the sign. -/
+times their resultant `Polynomial.resultant f g n n`, the determinant of their Sylvester matrix. The
+LMFDB knowl `alg.bezout_matrix` states that it is the resultant, leaving out the sign. -/
 lemma det_bezoutMatrix (hf : f.natDegree ≤ n) (hg : g.natDegree ≤ n) :
     (bezoutMatrix f g n).det = (-1) ^ n.choose 2 * resultant f g n n := by
   have hB : bezoutMatrix f g n = (sylvesterLow g n * sylvesterHigh f n -

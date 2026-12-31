@@ -151,8 +151,8 @@ private lemma binaryIgusaClebsch_binaryComp_zero_one_one_zero_of_ne {p : R[X]}
   rw [binaryComp_zero_one_one_zero hp]
   fin_cases k <;> simp [binaryIgusaClebsch] at hk ⊢ <;> ring1
 
-/-- The orbit sum `Polynomial.sexticOrbitSum` of six points with coordinates in a commutative
-ring. -/
+/-- The orbit sum `Polynomial.sexticOrbitSum` of six points with coordinates in a commutative ring.
+-/
 private def orbitSum (r : Fin 6 → R × R) (G : Finset (Sym2 (Fin 6))) : R :=
   ∑ H ∈ sexticOrbit G, ∏ e ∈ H, Sym2.lift ⟨fun i j ↦ sexticBracket r i j ^ 2,
     fun i j ↦ (neg_sq _).symm.trans (congrArg (· ^ 2) (sexticBracket_anticomm r i j))⟩ e

@@ -7,38 +7,36 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Order
 Hecke's completed Dedekind zeta function `Λ_K` of a number field `K`
 (`LeanBridge.completedDedekindZeta`) is the sum over the ideal classes of Tau Ceti's completed
 partial zeta functions `Z(I, s)`, which satisfy Hecke's functional equation
-`Z(I, 1 - s) = Z(I^∨, s)`. The trace dual `I^∨ = 𝔡⁻¹ I⁻¹` runs over representatives of all the
-ideal classes when `I` does, so `Λ_K(1 - s) = Λ_K(s)`. On `Re s > 1`, `Λ_K(s)` is
+`Z(I, 1 - s) = Z(I^∨, s)`. The trace dual `I^∨ = 𝔡⁻¹ I⁻¹` runs over representatives of all the ideal
+classes when `I` does, so `Λ_K(1 - s) = Λ_K(s)`. On `Re s > 1`, `Λ_K(s)` is
 `|d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂ ζ_K(s)`, where `r₁` and `r₂` are the numbers of real and
 complex places of `K`, so the continued Dedekind zeta function `ζ_K` (Tau Ceti's
 `TauCeti.LFunctions.dedekindZetaC K`) satisfies
-`ζ_K(1 - s) = |d_K| ^ (s - 1 / 2) (Γ_ℝ(s) / Γ_ℝ(1 - s)) ^ r₁ (Γ_ℂ(s) / Γ_ℂ(1 - s)) ^ r₂ ζ_K(s)`
-on `Re s > 1`.
+`ζ_K(1 - s) = |d_K| ^ (s - 1 / 2) (Γ_ℝ(s) / Γ_ℝ(1 - s)) ^ r₁ (Γ_ℂ(s) / Γ_ℂ(1 - s)) ^ r₂ ζ_K(s)` on
+`Re s > 1`.
 
-The trivial zeros of `ζ_K` come from the poles of the gamma factor. At `s = 0`, `Γ_ℝ` and `Γ_ℂ`
-have simple poles and so has `Λ_K`, so `ζ_K` has a zero of order `r₁ + r₂ - 1`. At `s = -1`, `Γ_ℝ`
-is finite and nonzero, `Γ_ℂ` has a simple pole, and `Λ_K(-1) = Λ_K(2)` is not zero by the Euler
+The trivial zeros of `ζ_K` come from the poles of the gamma factor. At `s = 0`, `Γ_ℝ` and `Γ_ℂ` have
+simple poles and so has `Λ_K`, so `ζ_K` has a zero of order `r₁ + r₂ - 1`. At `s = -1`, `Γ_ℝ` is
+finite and nonzero, `Γ_ℂ` has a simple pole, and `Λ_K(-1) = Λ_K(2)` is not zero by the Euler
 product, so `ζ_K` has a zero of order `r₂`. So the Dedekind zeta function of `K` determines the
 signature `(r₁, r₂)` of `K`, and then, through the functional equation, `|d_K|`: this is how number
-fields with the same Dedekind zeta function (LMFDB `nf.arithmetically_equivalent`) are shown to
-have the same signature and discriminant.
+fields with the same Dedekind zeta function (LMFDB `nf.arithmetically_equivalent`) are shown to have
+the same signature and discriminant.
 
 ## Main results
 
-* `LeanBridge.completedDedekindZeta_one_sub`: **Hecke's functional equation**
-  `Λ_K(1 - s) = Λ_K(s)`.
-* `LeanBridge.meromorphicOrderAt_completedDedekindZeta_one`: `Λ_K` has a simple pole at `s = 1`,
-  as it has at `s = 0`.
+* `LeanBridge.completedDedekindZeta_one_sub`: **Hecke's functional equation** `Λ_K(1 - s) = Λ_K(s)`.
+* `LeanBridge.meromorphicOrderAt_completedDedekindZeta_one`: `Λ_K` has a simple pole at `s = 1`, as
+  it has at `s = 0`.
 * `LeanBridge.dedekindZetaC_one_sub`: the functional equation of `ζ_K`.
 * `LeanBridge.meromorphicOrderAt_dedekindZetaC_zero`: `ζ_K` has a zero of order `r₁ + r₂ - 1` at
   `s = 0`.
-* `LeanBridge.meromorphicOrderAt_dedekindZetaC_neg_one`: `ζ_K` has a zero of order `r₂` at
-  `s = -1`.
+* `LeanBridge.meromorphicOrderAt_dedekindZetaC_neg_one`: `ζ_K` has a zero of order `r₂` at `s = -1`.
 
 ## References
 
-* E. Hecke, *Über die Zetafunktion beliebiger algebraischer Zahlkörper*, Nachr. Ges. Wiss.
-  Göttingen (1917), 77–89.
+* E. Hecke, *Über die Zetafunktion beliebiger algebraischer Zahlkörper*, Nachr. Ges. Wiss. Göttingen
+  (1917), 77–89.
 * J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
 -/
 
@@ -51,8 +49,8 @@ namespace LeanBridge
 variable (K : Type*) [Field K] [NumberField K] {s : ℂ}
 
 variable (s) in
-/-- **Hecke's functional equation for the completed Dedekind zeta function**:
-`Λ_K(1 - s) = Λ_K(s)` for every `s : ℂ`. -/
+/-- **Hecke's functional equation for the completed Dedekind zeta function**: `Λ_K(1 - s) = Λ_K(s)`
+for every `s : ℂ`. -/
 lemma completedDedekindZeta_one_sub :
     completedDedekindZeta K (1 - s) = completedDedekindZeta K s := by
   rw [completedDedekindZeta, completedDedekindZeta,
@@ -83,8 +81,8 @@ lemma dedekindZetaC_eq_completedDedekindZeta_mul_inv (h0 : s ≠ 0) (h1 : s ≠ 
     (fun _ hs ↦ completedDedekindZeta_mul_inv_eq K hs)
     (analyticAt_completedDedekindZeta_mul_inv K h0 h1)
 
-/-- **The functional equation of the Dedekind zeta function**: on `Re s > 1`, the continued
-Dedekind zeta function of `K` at `1 - s` is
+/-- **The functional equation of the Dedekind zeta function**: on `Re s > 1`, the continued Dedekind
+zeta function of `K` at `1 - s` is
 `ζ_K(1 - s) = |d_K| ^ (s - 1 / 2) (Γ_ℝ(s) / Γ_ℝ(1 - s)) ^ r₁ (Γ_ℂ(s) / Γ_ℂ(1 - s)) ^ r₂ ζ_K(s)`,
 where `ζ_K(s)` is given by its Dirichlet series. -/
 lemma dedekindZetaC_one_sub (hs : 1 < s.re) : dedekindZetaC K (1 - s) =

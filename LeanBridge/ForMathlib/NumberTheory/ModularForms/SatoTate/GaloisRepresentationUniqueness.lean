@@ -25,8 +25,8 @@ Deligne–Serre theorem, is not proved.
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.GaloisRep.toArtinRep`: the Galois representation of a weight-one newform
-  as an Artin representation in the sense of Tau Ceti.
+* `HeckeRing.GL2.Newform.GaloisRep.toArtinRep`: the Galois representation of a weight-one newform as
+  an Artin representation in the sense of Tau Ceti.
 
 ## Main results
 
@@ -64,8 +64,8 @@ Deligne–Serre theorem, is not proved.
 
 * P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. École Norm. Sup. (4) 7
   (1974), 507–530.
-* J.-P. Serre, *Linear Representations of Finite Groups*, Graduate Texts in Mathematics 42,
-  Springer (1977), §2.3.
+* J.-P. Serre, *Linear Representations of Finite Groups*, Graduate Texts in Mathematics 42, Springer
+  (1977), §2.3.
 * J. Neukirch, *Algebraic Number Theory*, Springer (1999), Chapter VII, §13.
 -/
 
@@ -76,8 +76,8 @@ namespace HeckeRing.GL2.Newform.GaloisRep
 
 variable {N : ℕ} [NeZero N] {f : Newform N 1} (ρ ρ' : GaloisRep f)
 
-/-- The Galois representation of a weight-one newform as an **Artin representation** in the sense
-of Tau Ceti (`TauCeti.ArtinRep`, LMFDB `cmf.galois_representation`): the representation
+/-- The Galois representation of a weight-one newform as an **Artin representation** in the sense of
+Tau Ceti (`TauCeti.ArtinRep`, LMFDB `cmf.galois_representation`): the representation
 `toRepresentation` of `Gal(ℚ̄/ℚ)` on `ℂ²`, by continuous linear maps, which is continuous because
 its kernel is open. -/
 noncomputable def toArtinRep : ArtinRep ℚ (Fin 2 → ℂ) where
@@ -165,29 +165,29 @@ lemma exists_conj_comp_eq :
     (congrArg (ρ'.toRepresentation σ) (e.apply_symm_apply v))
 
 /-- **The projective Galois representations of a weight-one newform are conjugate in `PGL₂(ℂ)`**
-(LMFDB `cmf.galois_representation`, `cmf.projective_field`): `ρ̄' = g ρ̄ g⁻¹` for the class `g` of
-a matrix that conjugates `ρ` to `ρ'`. -/
+(LMFDB `cmf.galois_representation`, `cmf.projective_field`): `ρ̄' = g ρ̄ g⁻¹` for the class `g` of a
+matrix that conjugates `ρ` to `ρ'`. -/
 lemma exists_conj_comp_projective_eq : ∃ g : GL (Fin 2) ℂ ⧸ Subgroup.center (GL (Fin 2) ℂ),
     (MulAut.conj g).toMonoidHom.comp ρ.projective = ρ'.projective := by
   rcases ρ.exists_conj_comp_eq ρ' with ⟨g, hg⟩
   refine ⟨g, MonoidHom.ext fun σ ↦ ?_⟩
   simp [projective, ← hg]
 
-/-- **The kernel of the Galois representation of a weight-one newform does not depend on it**
-(LMFDB `cmf.artin_field`). -/
+/-- **The kernel of the Galois representation of a weight-one newform does not depend on it** (LMFDB
+`cmf.artin_field`). -/
 lemma ker_toMonoidHom_eq : ρ.toMonoidHom.ker = ρ'.toMonoidHom.ker :=
   (ρ.exists_conj_comp_eq ρ').elim fun g hg ↦
     hg ▸ (MonoidHom.ker_comp_of_injective _ _ (MulAut.conj g).injective).symm
 
-/-- **The kernel of the projective Galois representation of a weight-one newform does not depend
-on it** (LMFDB `cmf.projective_field`). -/
+/-- **The kernel of the projective Galois representation of a weight-one newform does not depend on
+it** (LMFDB `cmf.projective_field`). -/
 lemma ker_projective_eq : ρ.projective.ker = ρ'.projective.ker :=
   (ρ.exists_conj_comp_projective_eq ρ').elim fun g hg ↦
     hg ▸ (MonoidHom.ker_comp_of_injective _ _ (MulAut.conj g).injective).symm
 
-/-- **The Artin field of a weight-one newform does not depend on its Galois representation**
-(LMFDB `cmf.artin_field`, `cmf.artin_image`): it is the subfield of `ℚ̄` fixed by the kernel, which
-does not. -/
+/-- **The Artin field of a weight-one newform does not depend on its Galois representation** (LMFDB
+`cmf.artin_field`, `cmf.artin_image`): it is the subfield of `ℚ̄` fixed by the kernel, which does
+not. -/
 lemma artinField_eq : ρ.artinField = ρ'.artinField := by
   rw [artinField_eq_fixedField, artinField_eq_fixedField, ρ.ker_toMonoidHom_eq ρ']
 

@@ -6,11 +6,10 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.CompatibleAdmissible
 LMFDB `lf.rams` enumerates the possible rams over a `p`-adic field `K` through the sets `𝓡_k^z`:
 with `𝓡_k^∞` the set of positive rationals with denominator dividing `p ^ k - 1` and numerator prime
 to `p`, it sets `𝓡_k^z = {α ∈ 𝓡_k^∞ : α < p z / (p - 1)}` for `k > 1` and
-`𝓡_1^z = {α ∈ 𝓡_1^∞ : α ≤ p z / (p - 1)}`
-(`IsNonarchimedeanLocalField.HerbrandInvariant.ramSet`). As written, the boundary value
-`p z / (p - 1)` never lies in `𝓡_1^z` when `z` is a positive integer, since its numerator is
-divisible by `p`, so the `≤` of `𝓡_1^z` is a `<`. But `p z / (p - 1)` is the arithmetic ram of LMFDB
-`lf.herbrand_invariant`, which occurs: the knowl means
+`𝓡_1^z = {α ∈ 𝓡_1^∞ : α ≤ p z / (p - 1)}` (`IsNonarchimedeanLocalField.HerbrandInvariant.ramSet`).
+As written, the boundary value `p z / (p - 1)` never lies in `𝓡_1^z` when `z` is a positive integer,
+since its numerator is divisible by `p`, so the `≤` of `𝓡_1^z` is a `<`. But `p z / (p - 1)` is the
+arithmetic ram of LMFDB `lf.herbrand_invariant`, which occurs: the knowl means
 `𝓡_1^z = {α ∈ 𝓡_1^∞ : α < p z / (p - 1)} ∪ {p z / (p - 1)}`.
 
 This file defines the corrected sets
@@ -53,8 +52,8 @@ variable {p : ℕ} {I : HerbrandInvariant p} {e₀ k n : ℕ} {z α b : ℚ}
 
 variable (p k z) in
 /-- The set `𝓡_k^z` of **possible rams** (LMFDB `lf.rams`, corrected at the boundary): the positive
-rationals `α` with denominator dividing `p ^ k - 1`, numerator prime to `p` and
-`α < p z / (p - 1)`, together with `p z / (p - 1)` if `k = 1` and it is positive. The knowl's
+rationals `α` with denominator dividing `p ^ k - 1`, numerator prime to `p` and `α < p z / (p - 1)`,
+together with `p z / (p - 1)` if `k = 1` and it is positive. The knowl's
 `𝓡_1^z = {α ∈ 𝓡_1^∞ : α ≤ p z / (p - 1)}` asks for a numerator prime to `p` at the boundary too,
 which excludes it (`natCast_mul_div_notMem_ramSet`), although `p z / (p - 1)` is the arithmetic ram
 of LMFDB `lf.herbrand_invariant`. -/
@@ -127,8 +126,8 @@ lemma natCast_mul_div_notMem_ramSet : (p * n / (p - 1) : ℚ) ∉ ramSet p 1 n :
 variable (n) in
 /-- **The sets of the knowl as written have a strict bound** (LMFDB `lf.rams`): for a natural number
 `z`, the set `𝓡_k^z` of LMFDB `lf.rams` as written consists of the positive rationals `α` with
-denominator dividing `p ^ k - 1` and numerator prime to `p` such that `α < p z / (p - 1)`, also
-when `k = 1`. -/
+denominator dividing `p ^ k - 1` and numerator prime to `p` such that `α < p z / (p - 1)`, also when
+`k = 1`. -/
 lemma ramSet_eq_setOfPred : ramSet p k n =
     {α : ℚ | 0 < α ∧ α.den ∣ p ^ k - 1 ∧ ¬(p : ℤ) ∣ α.num ∧ α < p * n / (p - 1)} := by
   ext α
@@ -170,9 +169,9 @@ lemma isGeometricRam_or_isArithmeticRam_iff (hb : b ∈ (Icc 1 I.w).image I.ram)
 variable (I e₀) in
 /-- **Compatibility through the sets of possible rams** (LMFDB `lf.rams`): a Herbrand invariant
 `I = (r_1, …, r_w)_ε^f` is compatible with `e₀` if and only if each of its distinct rams `b`, of
-multiplicity `d` and with `c` rams smaller than it, lies in `𝓡_d^{e₀ ε p ^ c}`: the rams are
-chosen block by block, the block of `b` from the set attached to the degree `ε p ^ c` reached by
-the smaller rams. -/
+multiplicity `d` and with `c` rams smaller than it, lies in `𝓡_d^{e₀ ε p ^ c}`: the rams are chosen
+block by block, the block of `b` from the set attached to the degree `ε p ^ c` reached by the
+smaller rams. -/
 lemma isCompatible_iff_forall_mem_possibleRamSet : I.IsCompatible e₀ ↔
     ∀ b ∈ (Icc 1 I.w).image I.ram,
       b ∈ possibleRamSet p (I.ramMultiplicity b) (e₀ * I.ε * p ^ I.ramCountLT b) :=

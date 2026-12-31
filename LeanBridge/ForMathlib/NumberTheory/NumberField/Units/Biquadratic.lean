@@ -10,26 +10,26 @@ A real biquadratic field `K` is a totally real Galois extension of `ℚ` whose G
 Klein four-group `V₄`. It has exactly three quadratic subfields `k₁, k₂, k₃`
 (`NumberField.card_quadraticSubfield`), all real, and its units `U` have rank `3`
 (`NumberField.Units.rank_eq_three`) and torsion `{±1}`
-(`TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isSemireal`, as `K` is semireal). Mazur
-and Ullom (Galois module structure of units in real biquadratic number fields, Acta Arith. 111
-(2004)) sort the `ℤ[V₄]`-modules `U/{±1}` into four types I–IV, and their subtypes say which
-square roots of products of fundamental units `e₁, e₂, e₃` of `k₁, k₂, k₃` generate `U/{±1}`. Every
-real biquadratic field has exactly one of the seven subtypes, which are the possible positions of
-`⟨e₁, e₂, e₃⟩` in `U/{±1}` (its index is `1`, `2` or `4`, never `8`): see
+(`TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_isSemireal`, as `K` is semireal). Mazur and
+Ullom (Galois module structure of units in real biquadratic number fields, Acta Arith. 111 (2004))
+sort the `ℤ[V₄]`-modules `U/{±1}` into four types I–IV, and their subtypes say which square roots of
+products of fundamental units `e₁, e₂, e₃` of `k₁, k₂, k₃` generate `U/{±1}`. Every real biquadratic
+field has exactly one of the seven subtypes, which are the possible positions of `⟨e₁, e₂, e₃⟩` in
+`U/{±1}` (its index is `1`, `2` or `4`, never `8`): see
 `NumberField.Units.existsUnique_isMazurUllomType` in `Units/BiquadraticClassification.lean`. The
-four types are the isomorphism classes of the `ℤ[V₄]`-module `U/{±1}`, up to an automorphism of
-`V₄` (Mazur and Ullom, Theorem 1 and Remark 1): see `NumberField.Units.isMazurUllomBasicType_iff`
-in `Units/BiquadraticGaloisModule.lean`.
+four types are the isomorphism classes of the `ℤ[V₄]`-module `U/{±1}`, up to an automorphism of `V₄`
+(Mazur and Ullom, Theorem 1 and Remark 1): see `NumberField.Units.isMazurUllomBasicType_iff` in
+`Units/BiquadraticGaloisModule.lean`.
 
-The predicates are stated for every number field `K`, but they are the LMFDB's types only for a
-real biquadratic field, the setting of the knowls (whose `U/{±1}` has rank `3`): for an imaginary
+The predicates are stated for every number field `K`, but they are the LMFDB's types only for a real
+biquadratic field, the setting of the knowls (whose `U/{±1}` has rank `3`): for an imaginary
 biquadratic field, say, the units modulo torsion have rank `1` and the predicates mean something
-else. We work in the units modulo torsion `(𝓞 K)ˣ ⧸ torsion K`, which is `U/{±1}` for a real
-field, and read the knowls' square roots there: a square root of the class of `e` is the class of
-a unit `u` with `u ^ 2 = ±e`. As fundamental units are only defined up to sign, for a real field
-this is the same as a square root in `U` of suitably signed fundamental units. For type III the
-three signs in `u ^ 2 = ±e₁e₂`, `v ^ 2 = ±e₂e₃` and `w ^ 2 = ±e₃e₁` can all be absorbed, as their
-product `(uvw / e₁e₂e₃) ^ 2` is a square in the real field `K`, hence `1`.
+else. We work in the units modulo torsion `(𝓞 K)ˣ ⧸ torsion K`, which is `U/{±1}` for a real field,
+and read the knowls' square roots there: a square root of the class of `e` is the class of a unit
+`u` with `u ^ 2 = ±e`. As fundamental units are only defined up to sign, for a real field this is
+the same as a square root in `U` of suitably signed fundamental units. For type III the three signs
+in `u ^ 2 = ±e₁e₂`, `v ^ 2 = ±e₂e₃` and `w ^ 2 = ±e₃e₁` can all be absorbed, as their product
+`(uvw / e₁e₂e₃) ^ 2` is a square in the real field `K`, hence `1`.
 
 ## Main definitions
 
@@ -44,8 +44,8 @@ product `(uvw / e₁e₂e₃) ^ 2` is a square in the real field `K`, hence `1`.
   `NumberField.Units.IsMazurUllomTypeII₁` (LMFDB `nf.galois_group.gmodule_v4_type_ii_i`),
   `NumberField.Units.IsMazurUllomTypeII₂` (LMFDB `nf.galois_group.gmodule_v4_type_ii_ii`),
   `NumberField.Units.IsMazurUllomTypeIII` (LMFDB `nf.galois_group.gmodule_v4_type_iii`) and
-  `NumberField.Units.IsMazurUllomTypeIV` (LMFDB `nf.galois_group.gmodule_v4_type_iv`): the
-  subtypes of the unit group of a real biquadratic field.
+  `NumberField.Units.IsMazurUllomTypeIV` (LMFDB `nf.galois_group.gmodule_v4_type_iv`): the subtypes
+  of the unit group of a real biquadratic field.
 
 ## Main results
 
@@ -97,8 +97,8 @@ lemma finrank_eq_four_of_isKleinFour : finrank ℚ K = 4 :=
   (IsGalois.card_aut_eq_finrank ℚ K).symm.trans IsKleinFour.card_four
 
 variable [IsGalois ℚ K] [IsKleinFour Gal(K/ℚ)] in
-/-- **A Galois extension `K` of `ℚ` with Galois group `V₄` has exactly three quadratic
-subfields.** -/
+/-- **A Galois extension `K` of `ℚ` with Galois group `V₄` has exactly three quadratic subfields.**
+-/
 lemma card_quadraticSubfield : Nat.card {k : IntermediateField ℚ K // finrank ℚ k = 2} = 3 := by
   rw [← IsKleinFour.card_subgroup_card_eq_two Gal(K/ℚ)]
   refine Nat.card_congr <| (Equiv.mk fixingSubgroup fixedField
@@ -217,32 +217,32 @@ def IsMazurUllomTypeI₁ : Prop :=
   ∃ f : QuadraticUnitFrame K, Subgroup.closure {f.unitClass 0, f.unitClass 1, f.unitClass 2} = ⊤
 
 /-- The units `U` of a real biquadratic field `K` have **type I (ii)** in the notation of Mazur and
-Ullom (LMFDB `nf.galois_group.gmodule_v4_type_i_ii`): for some fundamental units `e₁, e₂, e₃` of
-the three quadratic subfields of `K`, the classes `√e₁, e₂, e₃` generate `U/{±1}`. Only
-meaningful for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
+Ullom (LMFDB `nf.galois_group.gmodule_v4_type_i_ii`): for some fundamental units `e₁, e₂, e₃` of the
+three quadratic subfields of `K`, the classes `√e₁, e₂, e₃` generate `U/{±1}`. Only meaningful for
+real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
 def IsMazurUllomTypeI₂ : Prop :=
   ∃ (f : QuadraticUnitFrame K) (x : (𝓞 K)ˣ ⧸ torsion K), x ^ 2 = f.unitClass 0 ∧
     Subgroup.closure {x, f.unitClass 1, f.unitClass 2} = ⊤
 
 /-- The units `U` of a real biquadratic field `K` have **type I (iii)** in the notation of Mazur and
 Ullom (LMFDB `nf.galois_group.gmodule_v4_type_i_iii`): for some fundamental units `e₁, e₂, e₃` of
-the three quadratic subfields of `K`, the classes `√e₁, √e₂, e₃` generate `U/{±1}`. Only
-meaningful for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
+the three quadratic subfields of `K`, the classes `√e₁, √e₂, e₃` generate `U/{±1}`. Only meaningful
+for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
 def IsMazurUllomTypeI₃ : Prop :=
   ∃ (f : QuadraticUnitFrame K) (x y : (𝓞 K)ˣ ⧸ torsion K), x ^ 2 = f.unitClass 0 ∧
     y ^ 2 = f.unitClass 1 ∧ Subgroup.closure {x, y, f.unitClass 2} = ⊤
 
 /-- The units `U` of a real biquadratic field `K` have **type II (i)** in the notation of Mazur and
-Ullom (LMFDB `nf.galois_group.gmodule_v4_type_ii_i`): for some fundamental units `e₁, e₂, e₃` of
-the three quadratic subfields of `K`, the classes `√(e₁e₂), e₂, e₃` generate `U/{±1}`. Only
-meaningful for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
+Ullom (LMFDB `nf.galois_group.gmodule_v4_type_ii_i`): for some fundamental units `e₁, e₂, e₃` of the
+three quadratic subfields of `K`, the classes `√(e₁e₂), e₂, e₃` generate `U/{±1}`. Only meaningful
+for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
 def IsMazurUllomTypeII₁ : Prop :=
   ∃ (f : QuadraticUnitFrame K) (x : (𝓞 K)ˣ ⧸ torsion K), x ^ 2 = f.unitClass 0 * f.unitClass 1 ∧
     Subgroup.closure {x, f.unitClass 1, f.unitClass 2} = ⊤
 
-/-- The units `U` of a real biquadratic field `K` have **type II (ii)** in the notation of Mazur
-and Ullom (LMFDB `nf.galois_group.gmodule_v4_type_ii_ii`): for some fundamental units `e₁, e₂, e₃`
-of the three quadratic subfields of `K`, the classes `√(e₁e₂), e₂, √e₃` generate `U/{±1}`. Only
+/-- The units `U` of a real biquadratic field `K` have **type II (ii)** in the notation of Mazur and
+Ullom (LMFDB `nf.galois_group.gmodule_v4_type_ii_ii`): for some fundamental units `e₁, e₂, e₃` of
+the three quadratic subfields of `K`, the classes `√(e₁e₂), e₂, √e₃` generate `U/{±1}`. Only
 meaningful for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
 def IsMazurUllomTypeII₂ : Prop :=
   ∃ (f : QuadraticUnitFrame K) (x y : (𝓞 K)ˣ ⧸ torsion K), x ^ 2 = f.unitClass 0 * f.unitClass 1 ∧
@@ -250,8 +250,8 @@ def IsMazurUllomTypeII₂ : Prop :=
 
 /-- The units `U` of a real biquadratic field `K` have **type III** in the notation of Mazur and
 Ullom (LMFDB `nf.galois_group.gmodule_v4_type_iii`): for some fundamental units `e₁, e₂, e₃` of the
-three quadratic subfields of `K`, the classes `√(e₁e₂), √(e₂e₃), √(e₃e₁)` generate `U/{±1}`.
-Only meaningful for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
+three quadratic subfields of `K`, the classes `√(e₁e₂), √(e₂e₃), √(e₃e₁)` generate `U/{±1}`. Only
+meaningful for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
 def IsMazurUllomTypeIII : Prop :=
   ∃ (f : QuadraticUnitFrame K) (x y z : (𝓞 K)ˣ ⧸ torsion K),
     x ^ 2 = f.unitClass 0 * f.unitClass 1 ∧ y ^ 2 = f.unitClass 1 * f.unitClass 2 ∧
@@ -259,8 +259,8 @@ def IsMazurUllomTypeIII : Prop :=
 
 /-- The units `U` of a real biquadratic field `K` have **type IV** in the notation of Mazur and
 Ullom (LMFDB `nf.galois_group.gmodule_v4_type_iv`): for some fundamental units `e₁, e₂, e₃` of the
-three quadratic subfields of `K`, the classes `√(e₁e₂e₃), e₂, e₃` generate `U/{±1}`. Only
-meaningful for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
+three quadratic subfields of `K`, the classes `√(e₁e₂e₃), e₂, e₃` generate `U/{±1}`. Only meaningful
+for real biquadratic `K`, where `(𝓞 K)ˣ ⧸ torsion K` is `U/{±1}`. -/
 def IsMazurUllomTypeIV : Prop :=
   ∃ (f : QuadraticUnitFrame K) (x : (𝓞 K)ˣ ⧸ torsion K),
     x ^ 2 = f.unitClass 0 * f.unitClass 1 * f.unitClass 2 ∧

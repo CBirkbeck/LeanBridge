@@ -5,22 +5,22 @@ import TauCeti.NumberTheory.ModularForms.HeckeSlash.Diamond
 /-!
 # The Hecke operators are adjoint on a modular form and a cusp form
 
-For `n` coprime to `N`, let `Tₙ` be the double coset operator of `diag(1, n)` on the forms of
-weight `k` on `Γ₁(N)` (`HeckeRing.GL2.heckeTNat`, the classical Hecke operator when `n` is
-squarefree). Tau Ceti proves that the Petersson adjoint of `Tₙ` on the cusp forms is `⟨n⟩⁻¹ Tₙ`
-(`HeckeRing.GL2.peterssonInnerCosets_heckeTCuspNat_left`), from the adjointness of the double
-coset operators on cusp forms (`CuspForm.peterssonInnerCosets_trace_translate`). This file proves
-the relation `⟪Tₙ f, g⟫ = ⟪f, ⟨n⟩⁻¹ Tₙ g⟫` when `f` is any modular form and `g` a cusp form, the
-case that the Eisenstein series need; the Petersson product of `f` and `g` converges in every
-weight because `g` is cuspidal. The proof is the same: unfold the trace that defines `[Γ₁ α Γ₂] f`
-to an integral over a fundamental domain of `Γ₂ ∩ α⁻¹ Γ₁ α`, move the slash by `α` to the other
-side as the slash by its adjugate `α^ι`, and fold back the trace that defines `[Γ₂ α^ι Γ₁] g`.
+For `n` coprime to `N`, let `Tₙ` be the double coset operator of `diag(1, n)` on the forms of weight
+`k` on `Γ₁(N)` (`HeckeRing.GL2.heckeTNat`, the classical Hecke operator when `n` is squarefree). Tau
+Ceti proves that the Petersson adjoint of `Tₙ` on the cusp forms is `⟨n⟩⁻¹ Tₙ`
+(`HeckeRing.GL2.peterssonInnerCosets_heckeTCuspNat_left`), from the adjointness of the double coset
+operators on cusp forms (`CuspForm.peterssonInnerCosets_trace_translate`). This file proves the
+relation `⟪Tₙ f, g⟫ = ⟪f, ⟨n⟩⁻¹ Tₙ g⟫` when `f` is any modular form and `g` a cusp form, the case
+that the Eisenstein series need; the Petersson product of `f` and `g` converges in every weight
+because `g` is cuspidal. The proof is the same: unfold the trace that defines `[Γ₁ α Γ₂] f` to an
+integral over a fundamental domain of `Γ₂ ∩ α⁻¹ Γ₁ α`, move the slash by `α` to the other side as
+the slash by its adjugate `α^ι`, and fold back the trace that defines `[Γ₂ α^ι Γ₁] g`.
 
 ## Main results
 
-* `ModularForm.peterssonInner_trace_left`: the Petersson integral of the trace to `Γ` of a form
-  for `Γ ∩ 𝒢` against a form for `Γ`, over a fundamental domain of `Γ`, is the integral of the
-  form itself over a fundamental domain of `Γ ∩ 𝒢`.
+* `ModularForm.peterssonInner_trace_left`: the Petersson integral of the trace to `Γ` of a form for
+  `Γ ∩ 𝒢` against a form for `Γ`, over a fundamental domain of `Γ`, is the integral of the form
+  itself over a fundamental domain of `Γ ∩ 𝒢`.
 * `ModularForm.peterssonInner_trace_translate`: for `det α > 0`, the double coset operator
   `[Γ₁ α Γ₂]` on modular forms is adjoint to `[Γ₂ α^ι Γ₁]` on cusp forms.
 * `ModularForm.peterssonScalarProduct_heckeTNat`: for `n` coprime to `N`, a modular form `f` and a
@@ -28,8 +28,7 @@ side as the slash by its adjugate `α^ι`, and fold back the trace that defines 
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Section 5.5.
+* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Section 5.5.
 -/
 
 open MeasureTheory Matrix SpecialLinearGroup UpperHalfPlane ModularGroup CongruenceSubgroup TauCeti
@@ -42,11 +41,11 @@ namespace ModularForm
 variable {k : ℤ}
 
 /-- **The trace is adjoint to the restriction**: for a subgroup `𝒢` of `GL₂(ℝ)` of finite index
-relative to the image of `Γ`, and `Γ' = Γ ∩ 𝒢` containing `-1` when `Γ` does, the Petersson
-integral of the trace to `Γ` of a form `h` invariant under `𝒢` against a form `g` invariant under
-`Γ`, over a fundamental domain of `Γ`, is the integral of `h` against `g` over a fundamental domain
-of `Γ'`, when the latter converges. Tau Ceti's `CuspForm.peterssonInnerCosets_trace_left` is the
-case of two cusp forms. -/
+relative to the image of `Γ`, and `Γ' = Γ ∩ 𝒢` containing `-1` when `Γ` does, the Petersson integral
+of the trace to `Γ` of a form `h` invariant under `𝒢` against a form `g` invariant under `Γ`, over a
+fundamental domain of `Γ`, is the integral of `h` against `g` over a fundamental domain of `Γ'`,
+when the latter converges. Tau Ceti's `CuspForm.peterssonInnerCosets_trace_left` is the case of two
+cusp forms. -/
 lemma peterssonInner_trace_left {𝒢 : Subgroup (GL (Fin 2) ℝ)} {Γ Γ' : Subgroup SL(2, ℤ)}
     [𝒢.IsFiniteRelIndex (Γ.map (mapGL ℝ))] (hΓ' : Γ'.map (mapGL ℝ) = 𝒢 ⊓ Γ.map (mapGL ℝ))
     (hneg : (-1 : SL(2, ℤ)) ∈ Γ → (-1 : SL(2, ℤ)) ∈ Γ') {F F' : Type*} [FunLike F ℍ ℂ]
@@ -128,13 +127,12 @@ lemma peterssonInner_trace_left {𝒢 : Subgroup (GL (Fin 2) ℝ)} {Γ Γ' : Sub
   rw [tsum_fintype, SlashInvariantForm.coe_trace, Finset.sum_congr rfl fun q _ ↦ hq q τ]
   simp only [petersson, Finset.sum_apply, map_sum, Finset.sum_mul]
 
-/-- **The double coset operators are adjoint**: for finite-index subgroups `Γ₁` and `Γ₂` of
-`SL₂(ℤ)` that both contain `-1` or both do not, and `α ∈ GL₂(ℝ)` with `det α > 0`, the double
-coset operator `[Γ₁ α Γ₂]`, the trace to `Γ₂` of the slash by `α`, satisfies
-`⟪[Γ₁ α Γ₂] f, g⟫_{Γ₂} = ⟪f, [Γ₂ α^ι Γ₁] g⟫_{Γ₁}` for a modular form `f` for `Γ₁` and a cusp
-form `g` for `Γ₂`, where `α^ι` is the adjugate of `α`. Both sides converge because `g` is
-cuspidal. Tau Ceti's `CuspForm.peterssonInnerCosets_trace_translate` is the case where `f` is a
-cusp form too. -/
+/-- **The double coset operators are adjoint**: for finite-index subgroups `Γ₁` and `Γ₂` of `SL₂(ℤ)`
+that both contain `-1` or both do not, and `α ∈ GL₂(ℝ)` with `det α > 0`, the double coset operator
+`[Γ₁ α Γ₂]`, the trace to `Γ₂` of the slash by `α`, satisfies
+`⟪[Γ₁ α Γ₂] f, g⟫_{Γ₂} = ⟪f, [Γ₂ α^ι Γ₁] g⟫_{Γ₁}` for a modular form `f` for `Γ₁` and a cusp form
+`g` for `Γ₂`, where `α^ι` is the adjugate of `α`. Both sides converge because `g` is cuspidal. Tau
+Ceti's `CuspForm.peterssonInnerCosets_trace_translate` is the case where `f` is a cusp form too. -/
 lemma peterssonInner_trace_translate {Γ₁ Γ₂ : Subgroup SL(2, ℤ)} [Γ₁.FiniteIndex] [Γ₂.FiniteIndex]
     {α : GL (Fin 2) ℝ} (hα : 0 < (α : Matrix (Fin 2) (Fin 2) ℝ).det)
     [(ConjAct.toConjAct α⁻¹ • Γ₁.map (mapGL ℝ)).IsFiniteRelIndex (Γ₂.map (mapGL ℝ))]
@@ -203,10 +201,10 @@ lemma peterssonInner_trace_translate {Γ₁ Γ₂ : Subgroup SL(2, ℤ)} [Γ₁.
 
 /-- **The adjoint of `Tₙ`**: for `n` coprime to `N`, a modular form `f` and a cusp form `g` of
 weight `k` on `Γ₁(N)` satisfy `⟪Tₙ f, g⟫ = ⟪f, ⟨n⟩⁻¹ Tₙ g⟫` for the Petersson scalar product (LMFDB
-`cmf.petersson_scalar_product`), which converges in every weight because `g` is cuspidal. Here
-`Tₙ` is the double coset operator of `diag(1, n)`, the classical Hecke operator when `n` is
-squarefree. Tau Ceti's `HeckeRing.GL2.peterssonInnerCosets_heckeTCuspNat_left` is the case where
-`f` is a cusp form too. -/
+`cmf.petersson_scalar_product`), which converges in every weight because `g` is cuspidal. Here `Tₙ`
+is the double coset operator of `diag(1, n)`, the classical Hecke operator when `n` is squarefree.
+Tau Ceti's `HeckeRing.GL2.peterssonInnerCosets_heckeTCuspNat_left` is the case where `f` is a cusp
+form too. -/
 lemma peterssonScalarProduct_heckeTNat {N n : ℕ} [NeZero N] [NeZero n] (hn : n.Coprime N)
     (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) (g : CuspForm ((Gamma1 N).map (mapGL ℝ)) k) :
     peterssonScalarProduct (heckeTNat k n f) g = peterssonScalarProduct f

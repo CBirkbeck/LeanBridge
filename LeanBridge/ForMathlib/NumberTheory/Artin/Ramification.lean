@@ -23,13 +23,13 @@ inverse image in `Gal(ℚ̄/ℚ)` lies in `ker ρ`.
   `ℚ̄` above `p` lie in `ker ρ`.
 * `Representation.IsArtin.isUnramifiedIn_artinField_iff_forall_comap` and
   `Representation.IsArtin.isUnramifiedIn_artinField_iff_exists_comap` (LMFDB
-  `artin.unramified_primes`): `p` is unramified exactly when, for all, equivalently for some, of
-  the primes of the Artin field above `p`, the inverse images in `Gal(ℚ̄/ℚ)` of their inertia groups
-  lie in `ker ρ`.
+  `artin.unramified_primes`): `p` is unramified exactly when, for all, equivalently for some, of the
+  primes of the Artin field above `p`, the inverse images in `Gal(ℚ̄/ℚ)` of their inertia groups lie
+  in `ker ρ`.
 * `Representation.IsArtin.not_isUnramifiedIn_artinField_iff_exists` and
-  `Representation.IsArtin.not_isUnramifiedIn_artinField_iff_forall` (LMFDB
-  `artin.ramified_primes`): `p` is ramified exactly when the inertia group of some, equivalently of
-  every, prime of `ℚ̄` above `p` is not contained in `ker ρ`.
+  `Representation.IsArtin.not_isUnramifiedIn_artinField_iff_forall` (LMFDB `artin.ramified_primes`):
+  `p` is ramified exactly when the inertia group of some, equivalently of every, prime of `ℚ̄` above
+  `p` is not contained in `ker ρ`.
 -/
 
 open Algebra IntermediateField NumberField
@@ -42,8 +42,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 lemma isMaximal_span_natCast (hp : p.Prime) : (Ideal.span {(p : ℤ)}).IsMaximal :=
   PrincipalIdealRing.isMaximal_of_irreducible (Nat.prime_iff_prime_int.mp hp).irreducible
 
-/-- **A prime is unramified for an Artin representation exactly when the inertia groups above it
-lie in its kernel** (LMFDB `artin.unramified_primes`): `p` is unramified in the Artin field of `ρ`
+/-- **A prime is unramified for an Artin representation exactly when the inertia groups above it lie
+in its kernel** (LMFDB `artin.unramified_primes`): `p` is unramified in the Artin field of `ρ`
 exactly when the inertia group in `Gal(ℚ̄/ℚ)` of every prime of `ℚ̄` above `p` lies in `ker ρ`. -/
 lemma isUnramifiedIn_artinField_iff_forall (h : ρ.IsArtin) (hp : p.Prime) :
     Algebra.IsUnramifiedIn (𝓞 ρ.artinField) (Ideal.span {(p : ℤ)}) ↔

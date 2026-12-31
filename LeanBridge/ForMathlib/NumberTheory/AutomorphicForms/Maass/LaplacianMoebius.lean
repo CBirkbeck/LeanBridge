@@ -69,9 +69,9 @@ lemma bilinear_add_bilinear_mul_I (D : ℂ →L[ℝ] ℂ →L[ℝ] ℂ) (a : ℂ
   simp only [map_add, map_smul, add_apply, smul_apply]
   module
 
-/-- **The hyperbolic Laplacian is conformally invariant**: for `f` twice continuously
-differentiable at `g(z)` and `g` holomorphic at `z` with `y² |g'(z)|² = (Im g(z))²`, the hyperbolic
-Laplacian of `f ∘ g` at `z` is the one of `f` at `g(z)`. -/
+/-- **The hyperbolic Laplacian is conformally invariant**: for `f` twice continuously differentiable
+at `g(z)` and `g` holomorphic at `z` with `y² |g'(z)|² = (Im g(z))²`, the hyperbolic Laplacian of
+`f ∘ g` at `z` is the one of `f` at `g(z)`. -/
 lemma hyperbolicLaplacian_comp_of_analyticAt (hf : ContDiffAt ℝ 2 f (g z)) (hg : AnalyticAt ℂ g z)
     (h : z.im ^ 2 * Complex.normSq (deriv g z) = (g z).im ^ 2) :
     hyperbolicLaplacian (f ∘ g) z = hyperbolicLaplacian f (g z) := by
@@ -134,10 +134,9 @@ lemma hyperbolicLaplacian_comp_smul (hb : 0 < b.det.val)
 variable (eigenvalue) in
 /-- The complex vector space of **smooth eigenfunctions of the Laplacian that are square-integrable
 on every translate of the standard domain**: the functions `H` on `ℍ` such that `H ∘ ofComplex` is
-smooth on `ℍ`, `H` is square-integrable on `σ 𝒟ᵒ` for every `σ ∈ SL(2, ℤ)` and
-`(Δ + λ) H = 0`. Its elements with a congruence invariance are Maass forms
-(`mem_maassSpace_of_mem_maassTileSpace`), and it contains `F(βz)` for `F` a Maass form and
-`β ∈ GL(2, ℚ)⁺` (`comp_smul_mem_maassTileSpace`). -/
+smooth on `ℍ`, `H` is square-integrable on `σ 𝒟ᵒ` for every `σ ∈ SL(2, ℤ)` and `(Δ + λ) H = 0`. Its
+elements with a congruence invariance are Maass forms (`mem_maassSpace_of_mem_maassTileSpace`), and
+it contains `F(βz)` for `F` a Maass form and `β ∈ GL(2, ℚ)⁺` (`comp_smul_mem_maassTileSpace`). -/
 noncomputable def maassTileSpace : Submodule ℂ (ℍ → ℂ) where
   carrier := {H | ContDiffOn ℝ ∞ (H ∘ ofComplex) {w | 0 < w.im} ∧
     (∀ σ : SL(2, ℤ), MemLp H 2 (volume.restrict (σ • fdo))) ∧

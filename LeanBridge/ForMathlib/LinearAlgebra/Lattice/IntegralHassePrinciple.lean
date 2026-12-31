@@ -10,8 +10,8 @@ definite lattices (LMFDB `lattice.history`): a positive definite integral lattic
 represent an integer `n`, that is to have a vector `v` with `Q(v) = B(v, v) = n`, although `n` is
 represented by `L ⊗ ℚ` and by `L ⊗ ℤ_p` for every prime `p`.
 
-The standard example is the genus of the even lattice `L = !![4, 1; 1, 6]` of determinant `23`
-(Tau Ceti's `TauCeti.IntegralLattice.binaryDeterminant23`), which also contains the lattice
+The standard example is the genus of the even lattice `L = !![4, 1; 1, 6]` of determinant `23` (Tau
+Ceti's `TauCeti.IntegralLattice.binaryDeterminant23`), which also contains the lattice
 `!![2, 1; 1, 12]`, so that its class number is `2`
 (`TauCeti.IntegralLattice.classNumber_binaryDeterminant23`). The second lattice represents `2` by
 its first basis vector, so `L ⊗ ℤ_p`, isometric to its localisation, represents `2` for every `p`;
@@ -60,8 +60,8 @@ lemma represents_localIntegralForm_binaryDeterminant23_two (p : ℕ) [Fact p.Pri
     binaryDeterminant23Principal_integralNorm_basis_zero]
   norm_num
 
-/-- **`!![4, 1; 1, 6]` does not represent `2`** (LMFDB `lattice.history`): its nonzero vectors
-have norm at least `4`. -/
+/-- **`!![4, 1; 1, 6]` does not represent `2`** (LMFDB `lattice.history`): its nonzero vectors have
+norm at least `4`. -/
 lemma not_represents_integralNorm_binaryDeterminant23_two :
     ¬binaryDeterminant23.integralNorm.Represents 2 := by
   rintro ⟨v, hv⟩

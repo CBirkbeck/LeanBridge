@@ -4,9 +4,9 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.FrobeniusOr
 # Singular primes and singular support
 
 The singular primes of an order `R` in an étale `ℚ`-algebra `K` are its maximal ideals that contain
-the conductor `(R : 𝒪_K) = {x ∈ R | x 𝒪_K ⊆ R}` of `R`, the primes at which `R` is not maximal.
-The singular support of an overorder `S` of the Frobenius order `ℤ[F, V]` of a Weil polynomial is
-the set of singular primes of `ℤ[F, V]` that contain the relative conductor `(ℤ[F, V] : S)`.
+the conductor `(R : 𝒪_K) = {x ∈ R | x 𝒪_K ⊆ R}` of `R`, the primes at which `R` is not maximal. The
+singular support of an overorder `S` of the Frobenius order `ℤ[F, V]` of a Weil polynomial is the
+set of singular primes of `ℤ[F, V]` that contain the relative conductor `(ℤ[F, V] : S)`.
 
 ## Main definitions
 
@@ -17,8 +17,7 @@ the set of singular primes of `ℤ[F, V]` that contain the relative conductor `(
 
 ## Main results
 
-* `Subalgebra.relativeConductor_eq_top_iff`: the conductor `(R : S)` is `R` if and only if
-  `S ⊆ R`.
+* `Subalgebra.relativeConductor_eq_top_iff`: the conductor `(R : S)` is `R` if and only if `S ⊆ R`.
 * `Subalgebra.singularPrimes_eq_empty_iff`: an order has no singular primes if and only if it is
   maximal.
 -/

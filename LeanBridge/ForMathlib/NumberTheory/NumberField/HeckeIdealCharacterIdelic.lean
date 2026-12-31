@@ -13,30 +13,29 @@ approximation), so `ψ` extends to a character of the idele class group, continu
 `∏_w φ_w(x_w)⁻¹` on the open idele congruence subgroup of `𝔪`. Its conductor divides `𝔪` and its
 ideal character is `χ`.
 
-Together with `TauCeti.GlobalNumberFields.HeckeCharacter.isIdealHeckeCharacter_idealCharacter`,
-this identifies the ideal-theoretic Hecke characters modulo `𝔪` with the ideal characters of the
-idelic Hecke characters (Tau Ceti's `TauCeti.GlobalNumberFields.HeckeCharacter`) of conductor
-dividing `𝔪`.
+Together with `TauCeti.GlobalNumberFields.HeckeCharacter.isIdealHeckeCharacter_idealCharacter`, this
+identifies the ideal-theoretic Hecke characters modulo `𝔪` with the ideal characters of the idelic
+Hecke characters (Tau Ceti's `TauCeti.GlobalNumberFields.HeckeCharacter`) of conductor dividing `𝔪`.
 
 ## Main definitions
 
 * `TauCeti.GlobalNumberFields.idealHeckeInfinitePart`: the character `x ↦ ∏_w φ_w(x_w)` of the
   ideles.
-* `TauCeti.GlobalNumberFields.idealHeckeCongrOne`: the character
-  `x ↦ χ(ideal of x) ∏_w φ_w(x_w)⁻¹` of the ideles congruent to one modulo `𝔪`.
+* `TauCeti.GlobalNumberFields.idealHeckeCongrOne`: the character `x ↦ χ(ideal of x) ∏_w φ_w(x_w)⁻¹`
+  of the ideles congruent to one modulo `𝔪`.
 * `TauCeti.GlobalNumberFields.ideleCongrOneOfFiniteIdele`: an idele congruent to one modulo `𝔪`
   representing a given fractional ideal prime to `𝔪`.
 * `TauCeti.GlobalNumberFields.IsIdealHeckeCharacter.idealHeckeIdeleFun` and
   `TauCeti.GlobalNumberFields.IsIdealHeckeCharacter.idealHeckeIdele`: its extension to all ideles.
-* `TauCeti.GlobalNumberFields.IsIdealHeckeCharacter.heckeCharacter`: the idelic Hecke character
-  of an ideal-theoretic one.
+* `TauCeti.GlobalNumberFields.IsIdealHeckeCharacter.heckeCharacter`: the idelic Hecke character of
+  an ideal-theoretic one.
 
 ## Main results
 
 * `TauCeti.GlobalNumberFields.IsIdealHeckeCharacter.conductorExponent_heckeCharacter_le`: its
   conductor divides `𝔪`.
-* `TauCeti.GlobalNumberFields.IsIdealHeckeCharacter.idealCharacter_comp_heckeCharacter`: its
-  ideal character is `χ`.
+* `TauCeti.GlobalNumberFields.IsIdealHeckeCharacter.idealCharacter_comp_heckeCharacter`: its ideal
+  character is `χ`.
 * `TauCeti.GlobalNumberFields.isIdealHeckeCharacter_iff` (LMFDB `character.hecke`): a character of
   `I(𝔪)` is a Hecke character modulo `𝔪` exactly when it is the ideal character of an idelic Hecke
   character of conductor dividing `𝔪`.
@@ -70,8 +69,8 @@ lemma continuous_idealHeckeInfinitePart : Continuous (idealHeckeInfinitePart φ)
   exact continuous_finsetProd Finset.univ fun w _ ↦ (φ w).continuous.comp (h w)
 
 variable (χ) in
-/-- The **character** `x ↦ χ(ideal of x) ∏_w φ_w(x_w)⁻¹` of the ideles congruent to one modulo
-`𝔪`, whose fractional ideals are prime to `𝔪`. -/
+/-- The **character** `x ↦ χ(ideal of x) ∏_w φ_w(x_w)⁻¹` of the ideles congruent to one modulo `𝔪`,
+whose fractional ideals are prime to `𝔪`. -/
 noncomputable def idealHeckeCongrOne : ideleCongrOneSubgroup 𝔪 →* ℂˣ :=
   χ.comp (MonoidHom.codRestrict ((toFractionalIdeal.comp (IdeleGroup.toFiniteIdele (𝓞 K) K)).comp
     (ideleCongrOneSubgroup 𝔪).subtype) (idealsPrimeTo 𝔪)
@@ -207,8 +206,8 @@ lemma continuous_idealHeckeIdele : Continuous hχ.idealHeckeIdele := by
 /-- The **idelic Hecke character of an ideal-theoretic Hecke character** `χ` modulo `𝔪`, with
 characters `φ_w` at the infinite places: the character of the idele class group whose value at the
 class of an idele `x` congruent to one modulo `𝔪` is `χ(ideal of x) ∏_w φ_w(x_w)⁻¹`. Every idele
-class has such a representative, and the value does not depend on it since
-`χ((α)) = ∏_w φ_w(α)` for `α ≡ 1 mod* 𝔪`. Its ideal character is `χ`
+class has such a representative, and the value does not depend on it since `χ((α)) = ∏_w φ_w(α)` for
+`α ≡ 1 mod* 𝔪`. Its ideal character is `χ`
 (`TauCeti.GlobalNumberFields.IsIdealHeckeCharacter.idealCharacter_comp_heckeCharacter`). -/
 noncomputable def heckeCharacter : HeckeCharacter K where
   toMonoidHom := QuotientGroup.lift _ hχ.idealHeckeIdele hχ.principalSubgroup_le_ker_idealHeckeIdele
@@ -221,8 +220,8 @@ lemma heckeCharacter_mk : hχ.heckeCharacter (x : IdeleClassGroup (𝓞 K) K) = 
 
 variable (v) in
 /-- **The conductor of the idelic Hecke character divides `𝔪`**: at every finite place `v`, its
-conductor exponent is at most the exponent of `v` in `𝔪`, since the idelic character is trivial
-on the units of `K_v` congruent to one modulo `𝔪`. -/
+conductor exponent is at most the exponent of `v` in `𝔪`, since the idelic character is trivial on
+the units of `K_v` congruent to one modulo `𝔪`. -/
 lemma conductorExponent_heckeCharacter_le : hχ.heckeCharacter.conductorExponent v ≤ 𝔪.exponent v :=
   (HeckeCharacter.conductorExponent_le_iff _ v _).mpr fun u hu ↦ by
     rw [HeckeCharacter.finiteComponent_apply, IdeleClassGroup.ofAdicCompletion_apply,
@@ -240,8 +239,8 @@ lemma support_finiteConductor_heckeCharacter_subset :
   omega
 
 /-- **The ideal character of the idelic Hecke character of `χ` is `χ`**: on an ideal `I` prime to
-`𝔪`, represented by an idele congruent to one modulo `𝔪` with trivial infinite components, both
-are `χ(I)`. -/
+`𝔪`, represented by an idele congruent to one modulo `𝔪` with trivial infinite components, both are
+`χ(I)`. -/
 lemma idealCharacter_comp_heckeCharacter : hχ.heckeCharacter.idealCharacter.comp
     (NumberFieldArithmetic.idealsAwayInclusion K hχ.support_finiteConductor_heckeCharacter_subset) =
       χ := by
@@ -303,11 +302,11 @@ lemma HeckeCharacter.isCongrOne_of_conductorExponent_le {ψ : HeckeCharacter K}
   rw [he]
   exact (hx.1 v hv').trans (WithZero.exp_le_exp.mpr (by omega))
 
-/-- **Ideal-theoretic Hecke characters are the ideal characters of idelic Hecke characters**
-(LMFDB `character.hecke`): a character `χ` of the group `I(𝔪)` of fractional ideals prime to a
-modulus `𝔪` is a Hecke character modulo `𝔪` in the ideal-theoretic sense exactly when there is a
-Hecke character `ψ` of the idele class group whose conductor divides `𝔪` (its conductor exponents
-are at most those of `𝔪`) and whose ideal character, restricted to `I(𝔪)`, is `χ`. -/
+/-- **Ideal-theoretic Hecke characters are the ideal characters of idelic Hecke characters** (LMFDB
+`character.hecke`): a character `χ` of the group `I(𝔪)` of fractional ideals prime to a modulus `𝔪`
+is a Hecke character modulo `𝔪` in the ideal-theoretic sense exactly when there is a Hecke character
+`ψ` of the idele class group whose conductor divides `𝔪` (its conductor exponents are at most those
+of `𝔪`) and whose ideal character, restricted to `I(𝔪)`, is `χ`. -/
 lemma isIdealHeckeCharacter_iff : IsIdealHeckeCharacter 𝔪 χ ↔ ∃ (ψ : HeckeCharacter K)
     (h : (⟨ψ.finiteConductor, ψ.finiteConductor_ne_bot, ∅⟩ : Modulus K).support ⊆ 𝔪.support),
     (∀ v, ψ.conductorExponent v ≤ 𝔪.exponent v) ∧

@@ -6,8 +6,8 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.HeckeIdealCharacter
 
 A modular form `f` for `GL(2)` over a number field `F` has **complex multiplication** (LMFDB
 `mf.cm`) if it is equal to its twist by a nontrivial Hecke character `χ` of `F`, or equivalently if
-`a_𝔭 = χ(𝔭) a_𝔭` for the good primes `𝔭 ∤ 𝔑`; then `a_𝔭 = 0` whenever `χ(𝔭) ≠ 1`, in particular
-when `χ(𝔭) = -1`. For `F = ℚ` this is the self twist of a classical newform
+`a_𝔭 = χ(𝔭) a_𝔭` for the good primes `𝔭 ∤ 𝔑`; then `a_𝔭 = 0` whenever `χ(𝔭) ≠ 1`, in particular when
+`χ(𝔭) = -1`. For `F = ℚ` this is the self twist of a classical newform
 (`HeckeRing.GL2.Newform.HasSelfTwist`), for `F` imaginary quadratic it is the notion of
 `Bianchi/ComplexMultiplicationOfWeight.lean`, and this file treats the Hilbert modular forms, the
 modular forms for `GL(2)` over a totally real field `F`: the Hecke eigenforms of
@@ -47,10 +47,10 @@ variable {F : Type*} [Field F] [NumberField F] {k : {w : InfinitePlace F // w.Is
   (hψ : ψ.IsHeckeIdealEigenform) {𝔪 : Modulus F} (χ : idealsPrimeTo 𝔪 →* ℂˣ)
 
 /-- A Hilbert modular form `ψ` of level `𝔑` over `F`, a Hecke eigenform for the Hecke operators
-`T_𝔞` with `𝔞` coprime to `𝔑`, has **complex multiplication by** the Hecke character
-`χ : I(𝔪) → ℂˣ` of `F` (LMFDB `mf.cm`, `character.hecke`) if `χ` is a nontrivial Hecke character
-modulo `𝔪` and `ψ` equals its twist by `χ`: `a_𝔭 = χ(𝔭) a_𝔭` for every prime `𝔭 ∤ 𝔑` prime to `𝔪`,
-principal or not, where `a_𝔭` is the eigenvalue of `T_𝔭`. -/
+`T_𝔞` with `𝔞` coprime to `𝔑`, has **complex multiplication by** the Hecke character `χ : I(𝔪) → ℂˣ`
+of `F` (LMFDB `mf.cm`, `character.hecke`) if `χ` is a nontrivial Hecke character modulo `𝔪` and `ψ`
+equals its twist by `χ`: `a_𝔭 = χ(𝔭) a_𝔭` for every prime `𝔭 ∤ 𝔑` prime to `𝔪`, principal or not,
+where `a_𝔭` is the eigenvalue of `T_𝔭`. -/
 def HasCMBy : Prop :=
   IsIdealHeckeCharacter 𝔪 χ ∧ χ ≠ 1 ∧ ∀ (𝔭 : (Ideal (𝓞 F))⁰), (𝔭 : Ideal (𝓞 F)).IsPrime →
     ∀ (h𝔭 : (𝔭 : Ideal (𝓞 F)) ⊔ 𝔑 = ⊤) (hχ : (𝔭 : Ideal (𝓞 F)) ∈ integralIdealsPrimeTo 𝔪),
@@ -66,8 +66,8 @@ def HasCM : Prop :=
 variable {hψ χ}
 
 /-- **The eigenvalues of a CM eigenform vanish where its character is not `1`**: if `ψ` has complex
-multiplication by `χ`, then `a_𝔭 = 0` for every prime `𝔭 ∤ 𝔑` prime to the modulus with
-`χ(𝔭) ≠ 1`, in particular with `χ(𝔭) = -1`. -/
+multiplication by `χ`, then `a_𝔭 = 0` for every prime `𝔭 ∤ 𝔑` prime to the modulus with `χ(𝔭) ≠ 1`,
+in particular with `χ(𝔭) = -1`. -/
 lemma HasCMBy.heckeIdealEigenvalue_eq_zero (h : hψ.HasCMBy χ) (𝔭 : (Ideal (𝓞 F))⁰)
     (h𝔭 : (𝔭 : Ideal (𝓞 F)).IsPrime) (h𝔑 : (𝔭 : Ideal (𝓞 F)) ⊔ 𝔑 = ⊤)
     (h𝔪 : (𝔭 : Ideal (𝓞 F)) ∈ integralIdealsPrimeTo 𝔪)

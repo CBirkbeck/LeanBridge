@@ -8,13 +8,13 @@ import Mathlib.FieldTheory.IsAlgClosed.Classification
 
 Every field embedding `ι : K → ℂ` of a countable subfield `K ⊆ ℂ` is the restriction of an
 automorphism of `ℂ`. This is what makes Galois conjugacy of newforms through automorphisms of `ℂ`
-the same as Galois conjugacy through embeddings of their coefficient fields, or through
-`Gal(ℚ̄/ℚ)` as in the LMFDB.
+the same as Galois conjugacy through embeddings of their coefficient fields, or through `Gal(ℚ̄/ℚ)`
+as in the LMFDB.
 
 ## Main results
 
-* `IntermediateField.exists_algEquiv_apply_eq_of_countable`: an embedding of a countable subfield
-  of `ℂ` into `ℂ` extends to an automorphism of `ℂ`.
+* `IntermediateField.exists_algEquiv_apply_eq_of_countable`: an embedding of a countable subfield of
+  `ℂ` into `ℂ` extends to an automorphism of `ℂ`.
 -/
 
 open Cardinal

@@ -145,8 +145,8 @@ lemma maassNewformSpectralIndexLabel_injOn :
       exact absurd h (maassNewformSpectralIndex_pos hx h3.ne').ne'
     · exact maassNewformSpectralIndex_injOn_standard ⟨hx, h3⟩ ⟨hy, h4⟩ h
 
-/-- **The coefficients of a normalised even cusp newform lie in the set of coefficient
-sequences**. -/
+/-- **The coefficients of a normalised even cusp newform lie in the set of coefficient sequences**.
+-/
 lemma IsMaassCuspNewform.maassCoefficients_normalisedNewform_mem_of_even
     (hF : IsMaassCuspNewform N R F) (hs : IsEvenMaassForm (F ∘ ofComplex)) :
     maassCoefficients R (maassNormalisedNewform R F ∘ ofComplex) ∈ maassNewformCoeffSet N R := by
@@ -155,8 +155,8 @@ lemma IsMaassCuspNewform.maassCoefficients_normalisedNewform_mem_of_even
   rw [(hF.hasMaassCosineExpansion hs).maassCoefficients_normalisedNewform]
   exact (hF.hasMaassCosineExpansion hs).normalisedNewform
 
-/-- **The coefficients of a normalised odd cusp newform lie in the set of coefficient
-sequences**. -/
+/-- **The coefficients of a normalised odd cusp newform lie in the set of coefficient sequences**.
+-/
 lemma IsMaassCuspNewform.maassCoefficients_normalisedNewform_mem_of_odd
     (hF : IsMaassCuspNewform N R F) (hs : IsOddMaassForm (F ∘ ofComplex)) :
     maassCoefficients R (maassNormalisedNewform R F ∘ ofComplex) ∈ maassNewformCoeffSet N R := by

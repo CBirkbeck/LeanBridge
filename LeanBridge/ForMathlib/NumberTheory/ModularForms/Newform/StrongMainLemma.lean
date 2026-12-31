@@ -11,34 +11,33 @@ import TauCeti.NumberTheory.ModularForms.SturmBound
 Tau Ceti's Main Lemma (`TauCeti.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero`;
 Miyake, Lemma 4.6.8; Diamond–Shurman, Theorem 5.7.1) puts a cusp form of `S_k(Γ₁(N), χ)` whose
 coefficients vanish at every index coprime to `N` in the old subspace. Miyake states it for an
-arbitrary auxiliary integer `L`: vanishing at every index coprime to `L` suffices, the primes of
-`L` not dividing `N` contributing nothing. This is the form strong multiplicity one needs when
+arbitrary auxiliary integer `L`: vanishing at every index coprime to `L` suffices, the primes of `L`
+not dividing `N` contributing nothing. This is the form strong multiplicity one needs when
 eigenvalues are compared only away from finitely many primes, and it is proved here.
 
-The new input is the case of one prime: a cusp form of `S_k(Γ₁(N), χ)` supported on the multiples
-of a prime `ℓ ∤ N` is zero. Read at level `N ℓ`, Tau Ceti's descent writes such a form `F` as
-`V_ℓ G` with `G` of level `N`; the Hecke operator `T_ℓ`, which is good at `N`, then gives
+The new input is the case of one prime: a cusp form of `S_k(Γ₁(N), χ)` supported on the multiples of
+a prime `ℓ ∤ N` is zero. Read at level `N ℓ`, Tau Ceti's descent writes such a form `F` as `V_ℓ G`
+with `G` of level `N`; the Hecke operator `T_ℓ`, which is good at `N`, then gives
 `V_ℓ F = (χ(ℓ) ℓ^{k-1})⁻¹ (T_ℓ F - G)` at level `N` again. Iterating, `V_{ℓ^m} F` lies in
-`S_k(Γ₁(N), χ)` for every `m`, and vanishes to order at least `ℓ^m` at the cusp `∞`; the Sturm
-bound makes it zero for large `m`, hence `F = 0`. Coprime-index filters (Tau Ceti's
-`TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd`) then remove the extra primes one
-at a time.
+`S_k(Γ₁(N), χ)` for every `m`, and vanishes to order at least `ℓ^m` at the cusp `∞`; the Sturm bound
+makes it zero for large `m`, hence `F = 0`. Coprime-index filters (Tau Ceti's
+`TauCeti.exists_mem_cuspFormCharSpace_qExpansionSupportedOnDvd`) then remove the extra primes one at
+a time.
 
 ## Main results
 
 * `LeanBridge.eq_zero_of_qExpansionSupportedOnDvd_of_prime_of_coprime`: a cusp form of
   `S_k(Γ₁(N), χ)` supported on the multiples of a prime `ℓ ∤ N` is zero.
 * `LeanBridge.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`: a cusp form of
-  `S_k(Γ₁(N), χ)` whose coefficients vanish at every index coprime to some `L ≠ 0` has
-  coefficients vanishing at every index coprime to `N`.
+  `S_k(Γ₁(N), χ)` whose coefficients vanish at every index coprime to some `L ≠ 0` has coefficients
+  vanishing at every index coprime to `N`.
 * `LeanBridge.mem_cuspFormsOld_of_forall_coprime_qExpansion_coeff_eq_zero_of_ne_zero`: the Main
   Lemma with an arbitrary auxiliary integer (Miyake, Lemma 4.6.8): such a form is old.
 
 ## References
 
 * [T. Miyake, *Modular forms*][miyake1989], Lemma 4.6.8.
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Theorem 5.7.1.
+* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Theorem 5.7.1.
 -/
 
 open Matrix SpecialLinearGroup CongruenceSubgroup UpperHalfPlane HeckeRing GL2
@@ -105,9 +104,9 @@ lemma exists_mem_cuspFormCharSpace_qExpansion_coeff_eq_ite_dvd_of_coprime (hℓ 
   · exact mul_zero _
 
 /-- **A cusp form supported on the multiples of a prime not dividing the level is zero**: if
-`F ∈ S_k(Γ₁(N), χ)` has `a_n(F) = 0` at every `n` prime to a prime `ℓ ∤ N`, then `F = 0`. The
-forms `V_{ℓ^m} F` all lie in `S_k(Γ₁(N), χ)` and vanish to order at least `ℓ^m` at `∞`, so the
-Sturm bound kills them. -/
+`F ∈ S_k(Γ₁(N), χ)` has `a_n(F) = 0` at every `n` prime to a prime `ℓ ∤ N`, then `F = 0`. The forms
+`V_{ℓ^m} F` all lie in `S_k(Γ₁(N), χ)` and vanish to order at least `ℓ^m` at `∞`, so the Sturm bound
+kills them. -/
 lemma eq_zero_of_qExpansionSupportedOnDvd_of_prime_of_coprime (hℓ : ℓ.Prime) (hℓN : ℓ.Coprime N)
     (hF : F ∈ cuspFormCharSpace k χ) (hsupp : QExpansionSupportedOnDvd ℓ F) : F = 0 := by
   -- `V_{ℓ^(m+1)} F` lies in `S_k(Γ₁(N), χ)` for every `m`
@@ -181,10 +180,10 @@ lemma eq_zero_of_forall_coprime_prod_qExpansion_coeff_eq_zero {S : Finset ℕ} (
       rw [hgF n, ite_eq_left hn, CuspForm.coe_restrict]
     rw [hn', hg0, FunLike.coe_zero, qExpansion_zero, map_zero]
 
-/-- **The Main Lemma away from the level, on coefficients**: if `F ∈ S_k(Γ₁(N), χ)` has
-`a_n(F) = 0` at every `n` coprime to some `L ≠ 0`, then `a_n(F) = 0` at every `n` coprime to
-`N`. The coprime-to-`N` filter of `F` is supported on the indices divisible by a prime of `L` not
-dividing `N`, and such a form is zero. -/
+/-- **The Main Lemma away from the level, on coefficients**: if `F ∈ S_k(Γ₁(N), χ)` has `a_n(F) = 0`
+at every `n` coprime to some `L ≠ 0`, then `a_n(F) = 0` at every `n` coprime to `N`. The
+coprime-to-`N` filter of `F` is supported on the indices divisible by a prime of `L` not dividing
+`N`, and such a form is zero. -/
 lemma qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero (hL : L ≠ 0)
     (hF : F ∈ cuspFormCharSpace k χ) (hvan : ∀ n, n.Coprime L → (qExpansion 1 F).coeff n = 0)
     {n : ℕ} (hn : n.Coprime N) : (qExpansion 1 F).coeff n = 0 := by

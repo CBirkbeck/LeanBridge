@@ -4,11 +4,11 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.GeneralLinear
 # Non-spherical Maass forms on `GL(n)`
 
 An automorphic form on `GL_n(ℝ)` for a subgroup `Γ` of `GL_n(ℤ)` is a smooth function that is left
-`Γ`-invariant, right `K`-finite for the maximal compact subgroup `K = O(n)`, `Z(U(gl_n))`-finite
-and of moderate growth; a Maass form (LMFDB `mf.maass`) is such a form that is moreover an
-eigenfunction of the Casimir element of `U(gl_n)`. The spherical Maass forms of
-`Matrix.GeneralLinearGroup.IsMaassForm` are those that are right `O(n)`-invariant; here the
-`K`-type is arbitrary (for instance the Maass forms of nonzero weight on `GL(2)`), and the
+`Γ`-invariant, right `K`-finite for the maximal compact subgroup `K = O(n)`, `Z(U(gl_n))`-finite and
+of moderate growth; a Maass form (LMFDB `mf.maass`) is such a form that is moreover an eigenfunction
+of the Casimir element of `U(gl_n)`. The spherical Maass forms of
+`Matrix.GeneralLinearGroup.IsMaassForm` are those that are right `O(n)`-invariant; here the `K`-type
+is arbitrary (for instance the Maass forms of nonzero weight on `GL(2)`), and the
 `Z(U(gl_n))`-finiteness, which for `n ≥ 3` does not follow from being a Casimir eigenfunction, is
 part of the definition. As in `Matrix.GeneralLinearGroup.IsMaassForm`, functions on `GL_n(ℝ)` are
 given on all square real matrices, the Lie algebra `gl_n(ℝ)` and so `U(gl_n)` act on the smooth ones
@@ -28,8 +28,7 @@ by left-invariant differential operators, and the forms are invariant under the 
 * `Matrix.GeneralLinearGroup.isCenterFinite_of_forall_lie_eq_zero`,
   `Matrix.GeneralLinearGroup.isCenterFinite_const`: smooth functions killed by `gl_n(ℝ)`, such as
   the constants, are `Z(U(gl_n))`-finite.
-* `Matrix.GeneralLinearGroup.isKFiniteMaassForm_const`: constants are Maass forms of eigenvalue
-  `0`.
+* `Matrix.GeneralLinearGroup.isKFiniteMaassForm_const`: constants are Maass forms of eigenvalue `0`.
 * `Matrix.GeneralLinearGroup.isKFiniteMaassForm_sign_det`,
   `Matrix.GeneralLinearGroup.not_isMaassForm_sign_det`: `g ↦ sign(det g)` is a non-spherical Maass
   form of eigenvalue `0` for every subgroup of `SL_n(ℤ)`.
@@ -64,16 +63,16 @@ def IsOrthogonalFinite : Prop :=
     rightTranslate φ k
 
 /-- A function `φ` on `GL_n(ℝ)` is **`Z(U(gl_n))`-finite** if it is smooth and the elements of the
-centre `Z(U(gl_n))` of the universal enveloping algebra of `gl_n(ℝ)`, acting on smooth functions
-by left-invariant differential operators, carry it into a finite-dimensional real vector space;
+centre `Z(U(gl_n))` of the universal enveloping algebra of `gl_n(ℝ)`, acting on smooth functions by
+left-invariant differential operators, carry it into a finite-dimensional real vector space;
 equivalently, it is annihilated by an ideal of finite codimension of `Z(U(gl_n))`. -/
 def IsCenterFinite : Prop :=
   ∃ hφ : φ ∈ smoothFunctions n, FiniteDimensional ℝ <| Submodule.span ℝ <| Set.range
     fun z : Subalgebra.center ℝ (UniversalEnvelopingAlgebra ℝ (Matrix n n ℝ)) ↦
       UniversalEnvelopingAlgebra.representation ℝ (Matrix n n ℝ) (smoothFunctions n) z ⟨φ, hφ⟩
 
-/-- A function `φ` on `GL_n(ℝ)`, given on all square real matrices, is an **automorphic form** for
-a subgroup `Γ` of `GL_n(ℤ)` (such as `SL_n(ℤ)`) if it is left `Γ`-invariant, right `O(n)`-finite,
+/-- A function `φ` on `GL_n(ℝ)`, given on all square real matrices, is an **automorphic form** for a
+subgroup `Γ` of `GL_n(ℤ)` (such as `SL_n(ℤ)`) if it is left `Γ`-invariant, right `O(n)`-finite,
 smooth and `Z(U(gl_n))`-finite (`IsCenterFinite`, which includes smoothness), invariant under the
 positive scalars (a trivial central character on `ℝ_{>0}`), and of moderate growth (bounded by a
 power of `‖g‖ + ‖g⁻¹‖`). -/
@@ -90,17 +89,17 @@ def IsCasimirEigenfunction : Prop :=
     ∀ g ∈ glSet n, (casimirOperator ⟨φ, hφ⟩ : (n → n → ℝ) → ℂ) g = eigenvalue * φ g
 
 /-- A function `φ` on `GL_n(ℝ)`, given on all square real matrices, is a **Maass form** (LMFDB
-`mf.maass`) for a subgroup `Γ` of `GL_n(ℤ)` with Casimir eigenvalue `λ` if it is an automorphic
-form for `Γ` (`IsAutomorphicForm`: left `Γ`-invariant, right `O(n)`-finite, `Z(U(gl_n))`-finite,
+`mf.maass`) for a subgroup `Γ` of `GL_n(ℤ)` with Casimir eigenvalue `λ` if it is an automorphic form
+for `Γ` (`IsAutomorphicForm`: left `Γ`-invariant, right `O(n)`-finite, `Z(U(gl_n))`-finite,
 invariant under the positive scalars, of moderate growth) and an eigenfunction of the Casimir
-element of `U(gl_n)` with eigenvalue `λ`. Its `K`-type is arbitrary: the right `O(n)`-invariant
-ones are the spherical Maass forms of `IsMaassForm` (`IsMaassForm.isKFiniteMaassForm`,
+element of `U(gl_n)` with eigenvalue `λ`. Its `K`-type is arbitrary: the right `O(n)`-invariant ones
+are the spherical Maass forms of `IsMaassForm` (`IsMaassForm.isKFiniteMaassForm`,
 `IsKFiniteMaassForm.isMaassForm`), and `g ↦ sign(det g)` is a non-spherical one
-(`isKFiniteMaassForm_sign_det`, `not_isMaassForm_sign_det`). The knowl's "not holomorphic"
-contrasts the Casimir equation with the Cauchy–Riemann equations rather than adding a condition:
-for `n ≥ 3` no automorphic form on `GL_n(ℝ)` comes from a holomorphic function, and on `GL(2)` the
-definition, like the LMFDB's Maass forms of weight `k` (`UpperHalfPlane.IsMaassFormOfWeight`),
-does not exclude the lifts of holomorphic forms. -/
+(`isKFiniteMaassForm_sign_det`, `not_isMaassForm_sign_det`). The knowl's "not holomorphic" contrasts
+the Casimir equation with the Cauchy–Riemann equations rather than adding a condition: for `n ≥ 3`
+no automorphic form on `GL_n(ℝ)` comes from a holomorphic function, and on `GL(2)` the definition,
+like the LMFDB's Maass forms of weight `k` (`UpperHalfPlane.IsMaassFormOfWeight`), does not exclude
+the lifts of holomorphic forms. -/
 def IsKFiniteMaassForm : Prop :=
   IsAutomorphicForm Γ φ ∧ IsCasimirEigenfunction φ eigenvalue
 
@@ -147,16 +146,16 @@ lemma isOrthogonalFinite_of_forall
   exact FiniteDimensional.span_of_finite ℂ <| (Set.finite_singleton φ).subset h
 
 variable {Γ φ eigenvalue} in
-/-- **Spherical Maass forms are Maass forms**: a right `O(n)`-invariant Maass form of
-`IsMaassForm` that is `Z(U(gl_n))`-finite is a Maass form of `IsKFiniteMaassForm`. -/
+/-- **Spherical Maass forms are Maass forms**: a right `O(n)`-invariant Maass form of `IsMaassForm`
+that is `Z(U(gl_n))`-finite is a Maass form of `IsKFiniteMaassForm`. -/
 lemma IsMaassForm.isKFiniteMaassForm (h : IsMaassForm Γ φ eigenvalue) (hZ : IsCenterFinite φ) :
     IsKFiniteMaassForm Γ φ eigenvalue := by
   rcases h with ⟨hφ, hΓ, hK, ht, hC, hc⟩
   exact ⟨⟨hΓ, isOrthogonalFinite_of_forall φ hK, hZ, ht, hC⟩, hφ, hc⟩
 
 variable {Γ φ eigenvalue} in
-/-- **Right `O(n)`-invariant Maass forms are spherical**: a Maass form of `IsKFiniteMaassForm`
-that is right `O(n)`-invariant is a Maass form of `IsMaassForm`. -/
+/-- **Right `O(n)`-invariant Maass forms are spherical**: a Maass form of `IsKFiniteMaassForm` that
+is right `O(n)`-invariant is a Maass form of `IsMaassForm`. -/
 lemma IsKFiniteMaassForm.isMaassForm (h : IsKFiniteMaassForm Γ φ eigenvalue)
     (hK : ∀ k ∈ orthogonalGroup n ℝ, ∀ g, φ (of.symm (of g * k)) = φ g) :
     IsMaassForm Γ φ eigenvalue := by
@@ -190,8 +189,8 @@ lemma lie_sign_det_eq_zero (X : Matrix n n ℝ) :
 
 /-- **The sign of the determinant is a Maass form** on `GL_n` of Casimir eigenvalue `0`, for every
 subgroup `Γ` of `SL_n(ℤ)`: `g ↦ sign(det g)` (`0` at the singular matrices) is locally constant on
-`GL_n(ℝ)`, hence killed by `gl_n(ℝ)`, and its right translate by `k` is `sign(det k)` times
-itself. For `n ≥ 1` it is not right `O(n)`-invariant (a reflection changes its sign), so it is a
+`GL_n(ℝ)`, hence killed by `gl_n(ℝ)`, and its right translate by `k` is `sign(det k)` times itself.
+For `n ≥ 1` it is not right `O(n)`-invariant (a reflection changes its sign), so it is a
 non-spherical example, not covered by `IsMaassForm`. -/
 lemma isKFiniteMaassForm_sign_det (hΓ : ∀ γ ∈ Γ, (γ : Matrix n n ℤ).det = 1) :
     IsKFiniteMaassForm Γ (fun g ↦ (SignType.sign (of g).det : ℂ)) 0 := by
@@ -210,9 +209,9 @@ lemma isKFiniteMaassForm_sign_det (hΓ : ∀ γ ∈ Γ, (γ : Matrix n n ℤ).de
   · simp [casimirOperator_apply, lie_sign_det_eq_zero]
 
 variable [Nonempty n] in
-/-- **The sign of the determinant is not spherical**: for `n` nonempty, `g ↦ sign(det g)` is not
-a Maass form of `IsMaassForm` (not right `O(n)`-invariant: a reflection `k` changes its sign at
-`1`), so `IsKFiniteMaassForm` is strictly more general. -/
+/-- **The sign of the determinant is not spherical**: for `n` nonempty, `g ↦ sign(det g)` is not a
+Maass form of `IsMaassForm` (not right `O(n)`-invariant: a reflection `k` changes its sign at `1`),
+so `IsKFiniteMaassForm` is strictly more general. -/
 lemma not_isMaassForm_sign_det :
     ¬IsMaassForm Γ (fun g ↦ (SignType.sign (of g).det : ℂ)) eigenvalue := by
   rintro ⟨-, -, hK, -⟩

@@ -5,12 +5,12 @@ import LeanBridge.ForMathlib.RepresentationTheory.MGroup
 /-!
 # Supersolvable groups and solvable A-groups are M-groups
 
-Let `G` be a finite group with a normal subgroup `N` such that `G ⧸ N` is supersolvable and `N` is
-a solvable A-group. Then `G` is an M-group (LMFDB `group.monomial`): every irreducible
-representation of `G` over an algebraically closed field of characteristic zero is induced from a
-one-dimensional representation of a subgroup (Isaacs, Theorem 6.22). The case `N = ⊥` is
-**Huppert's theorem**, that supersolvable groups are M-groups, and the case `N = ⊤` says that
-solvable A-groups are M-groups (Isaacs, 6.23).
+Let `G` be a finite group with a normal subgroup `N` such that `G ⧸ N` is supersolvable and `N` is a
+solvable A-group. Then `G` is an M-group (LMFDB `group.monomial`): every irreducible representation
+of `G` over an algebraically closed field of characteristic zero is induced from a one-dimensional
+representation of a subgroup (Isaacs, Theorem 6.22). The case `N = ⊥` is **Huppert's theorem**, that
+supersolvable groups are M-groups, and the case `N = ⊤` says that solvable A-groups are M-groups
+(Isaacs, 6.23).
 
 ## The argument
 
@@ -24,8 +24,8 @@ The proof is by induction on `|G|`, and extends the argument of Tau Ceti's
   operators acts centrally, that is, lies in the subgroup `Z` of the elements whose operators
   commute with all operators of `G`: by Clifford's correspondence, `W` is induced from the inertia
   group of an irreducible constituent of `Res_A W`, which is therefore all of `G`.
-* `N ≤ Z`: going up the derived series of `N`, a term `M` with `⁅M, M⁆ ≤ Z` acts through a
-  quotient that is nilpotent of class at most two and an A-group, hence abelian, so `M ≤ Z`.
+* `N ≤ Z`: going up the derived series of `N`, a term `M` with `⁅M, M⁆ ≤ Z` acts through a quotient
+  that is nilpotent of class at most two and an A-group, hence abelian, so `M ≤ Z`.
 * So `G ⧸ Z` is supersolvable. If `Z ≠ ⊤`, some normal subgroup `⟨x⟩ Z` with `x ∉ Z` acts through
   commuting operators, so it lies in `Z`, which is absurd. Hence `Z = ⊤`, the operators of `W`
   commute, and `W` is a linear character.
@@ -48,8 +48,7 @@ The proof is by induction on `|G|`, and extends the argument of Tau Ceti's
 ## References
 
 * I. M. Isaacs, *Character Theory of Finite Groups*, AMS Chelsea (1976), 6.22 and 6.23.
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §8.5,
-  Theorem 16.
+* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), §8.5, Theorem 16.
 -/
 
 open CategoryTheory Function Subgroup TauCeti
@@ -94,10 +93,10 @@ lemma commute_of_forall_isEmpty_iso_indFDRep [Simple W]
     exact ((hW _ U hT hU).false e).elim
 
 /-- **The irreducible characters of a finite group with a normal solvable A-subgroup and
-supersolvable quotient are monomial** (Isaacs, Theorem 6.22). Over an algebraically closed field
-of characteristic zero, let `N` be a normal subgroup of the finite group `G` that is a solvable
-A-group and such that `G ⧸ N` is supersolvable. Then for every irreducible representation `W` of
-`G` there are a subgroup `H` and a linear character `χ` of `H` with `χ_W = Ind_H^G χ`. -/
+supersolvable quotient are monomial** (Isaacs, Theorem 6.22). Over an algebraically closed field of
+characteristic zero, let `N` be a normal subgroup of the finite group `G` that is a solvable A-group
+and such that `G ⧸ N` is supersolvable. Then for every irreducible representation `W` of `G` there
+are a subgroup `H` and a linear character `χ` of `H` with `χ_W = Ind_H^G χ`. -/
 lemma exists_character_eq_indClassFun_of_isSupersolvable_quotient [Simple W] (N : Subgroup G)
     [N.Normal] [Group.IsSolvable N] [IsAGroup N] (hN : Group.IsSupersolvable (G ⧸ N)) :
     ∃ (H : Subgroup G) (χ : H →* kˣ), W.character = H.indClassFun fun x ↦ (χ x : k) := by

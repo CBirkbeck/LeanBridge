@@ -10,9 +10,9 @@ import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 # The closure of a point of a scheme
 
 The closure of a point `x` of a scheme `X`, with the reduced induced scheme structure, is an
-integral closed subscheme of `X` with generic point `x`, and its function field is the residue
-field `κ(x)` of `x`. So, for `X` locally of finite type over a field `k`, the dimension of the
-closure of `x` is the transcendence degree of `κ(x)` over `k`.
+integral closed subscheme of `X` with generic point `x`, and its function field is the residue field
+`κ(x)` of `x`. So, for `X` locally of finite type over a field `k`, the dimension of the closure of
+`x` is the transcendence degree of `κ(x)` over `k`.
 
 A point of `Y` with values in a field `K`, a morphism `g : Spec K ⟶ Y`, embeds the residue field of
 its image in `K`. This embedding is computed here when `g` factors through an open affine chart
@@ -210,8 +210,8 @@ lemma fieldPointMap_specMap_evaluation (a : C) :
   refine (ConcreteCategory.congr_hom (germ_stalkClosedPointTo_Spec Ψ) ((ΓSpecIso C).inv a)).trans ?_
   rw [ConcreteCategory.comp_apply, Iso.inv_hom_id_apply]
 
-/-- **The residue field of a point in an open affine chart `Spec C`, seen in `K` through a
-`K`-point of the chart given by `Ψ : C → K`, consists of the quotients of elements of `Ψ(C)`.** -/
+/-- **The residue field of a point in an open affine chart `Spec C`, seen in `K` through a `K`-point
+of the chart given by `Ψ : C → K`, consists of the quotients of elements of `Ψ(C)`.** -/
 lemma range_fieldPointMap_specMap_comp (j : Spec C ⟶ Y) [IsOpenImmersion j] (a : K) :
     a ∈ Set.range (fieldPointMap (Spec.map Ψ ≫ j)) ↔ ∃ b c : C, Ψ c ≠ 0 ∧ a = Ψ b / Ψ c := by
   let x₀ : Spec C := Spec.map Ψ (IsLocalRing.closedPoint K)

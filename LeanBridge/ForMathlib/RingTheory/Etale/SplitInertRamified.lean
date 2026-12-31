@@ -18,8 +18,8 @@ Exactly one of the three cases occurs: a reduced finite algebra over the perfect
 
 ## Main definitions
 
-* `Nat.IsSplitIn`, `Nat.IsInertIn` and `Nat.IsRamifiedIn` (LMFDB `ec.maximal_galois_rep`): the
-  prime `ℓ` splits, is inert, or ramifies in the ring `R`.
+* `Nat.IsSplitIn`, `Nat.IsInertIn` and `Nat.IsRamifiedIn` (LMFDB `ec.maximal_galois_rep`): the prime
+  `ℓ` splits, is inert, or ramifies in the ring `R`.
 
 ## Main results
 
@@ -30,8 +30,8 @@ Exactly one of the three cases occurs: a reduced finite algebra over the perfect
   other.
 * `Nat.isSplitIn_five_quadraticAlgebra`, `Nat.isInertIn_three_quadraticAlgebra` and
   `Nat.isRamifiedIn_two_quadraticAlgebra`: in the Gaussian integers `ℤ[i]`, of discriminant `-4`,
-  the prime `5` splits, `3` is inert and `2` ramifies, as the Kronecker symbol `(-4/ℓ)` predicts;
-  so none of the three notions is vacuous.
+  the prime `5` splits, `3` is inert and `2` ramifies, as the Kronecker symbol `(-4/ℓ)` predicts; so
+  none of the three notions is vacuous.
 -/
 
 open Algebra Ideal Matrix Module TensorProduct

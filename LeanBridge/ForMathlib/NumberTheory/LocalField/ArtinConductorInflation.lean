@@ -6,9 +6,9 @@ import TauCeti.NumberTheory.LocalField.LowerIndex
 
 Let `M/L/K` be a tower of finite Galois extensions of nonarchimedean local fields, and `ρ` a
 representation of `Gal(L/K)` on a finite-dimensional complex vector space. Its inflation
-`ρ ∘ (σ ↦ σ|_L)` to `Gal(M/K)` has the same Artin conductor exponent (LMFDB `artin.conductor`):
-the conductor of a Galois representation does not depend on the Galois extension through which it
-is read. This is what makes the conductor of an Artin representation well defined.
+`ρ ∘ (σ ↦ σ|_L)` to `Gal(M/K)` has the same Artin conductor exponent (LMFDB `artin.conductor`): the
+conductor of a Galois representation does not depend on the Galois extension through which it is
+read. This is what makes the conductor of an Artin representation well defined.
 
 In the lower-index form `f(θ) = (1 / g_0) ∑_σ (θ(1) - θ(σ)) i(σ)` of the Artin conductor (Serre's
 pairing with the Artin character, `IsNonarchimedeanLocalField.artinConductorFunctional`), this is
@@ -22,8 +22,8 @@ Serre's *Local Fields* (VI §2).
 
 ## Main results
 
-* `Representation.localArtinConductorExponent_comp_restrictNormalHom` (LMFDB `artin.conductor`):
-  the exponent of the Artin conductor is invariant under inflation.
+* `Representation.localArtinConductorExponent_comp_restrictNormalHom` (LMFDB `artin.conductor`): the
+  exponent of the Artin conductor is invariant under inflation.
 
 ## References
 

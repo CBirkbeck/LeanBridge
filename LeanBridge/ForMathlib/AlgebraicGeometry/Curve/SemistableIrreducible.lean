@@ -42,8 +42,8 @@ variable {X : Scheme.{u}} {F : Type u} [Field F] [X.Over (Spec (.of F))]
 
 /-- **An integral nodal curve with a singular point has at least two singular points on its
 component, counted with multiplicity** (LMFDB `g2c.semistable_reduction`): over a separably closed
-field `F`, the normalisation of the component has at least two points above the singular points,
-the two branches at a node. -/
+field `F`, the normalisation of the component has at least two points above the singular points, the
+two branches at a node. -/
 lemma two_le_componentSingularPointCount_of_isIntegral [IsSepClosed F] [IsIntegral X]
     (hn : AffineAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of F))) {x : X}
     (hx : haveI := hn.syntomic; x ∈ X.singularPoints F) (Z : irreducibleComponents X) :

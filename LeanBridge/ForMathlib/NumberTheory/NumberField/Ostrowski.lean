@@ -9,22 +9,21 @@ import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 
 Every place of a number field `K` (LMFDB `nf.place`) comes from an infinite place, real or complex,
 when it is archimedean, and from a maximal ideal of `𝓞 K` when it is nonarchimedean. With the
-injectivity results of `LeanBridge.ForMathlib.NumberTheory.NumberField.Place`, the places of `K`
-are thus in bijection with its infinite and finite places.
+injectivity results of `LeanBridge.ForMathlib.NumberTheory.NumberField.Place`, the places of `K` are
+thus in bijection with its infinite and finite places.
 
 A nonarchimedean nontrivial absolute value `v` is at most `1` on `𝓞 K`, the integers where it is
 less than `1` form a nonzero prime ideal `𝔭`, and every element of `K` is `n / d` or `d / n` with
 `d ∉ 𝔭`, which shows that `v` is equivalent to the `𝔭`-adic absolute value. For an archimedean
-absolute value `v`, `v` is unbounded on `ℕ`, so its restriction to `ℚ` is a power `|·| ^ t` of
-the usual absolute value (Mathlib's Ostrowski theorem for `ℚ`). If `v` were equivalent to no
-infinite place, the approximation theorem would give `a` with `1 < v a` and `|φ a| < 1` for every
-complex embedding `φ`; the coefficients of the minimal polynomials of the powers `aⁿ`, bounded
-through their complex roots `φ (aⁿ)`, tend to `0`, which bounds `v (aⁿ) ≥ 1` by a quantity tending
-to `0`.
+absolute value `v`, `v` is unbounded on `ℕ`, so its restriction to `ℚ` is a power `|·| ^ t` of the
+usual absolute value (Mathlib's Ostrowski theorem for `ℚ`). If `v` were equivalent to no infinite
+place, the approximation theorem would give `a` with `1 < v a` and `|φ a| < 1` for every complex
+embedding `φ`; the coefficients of the minimal polynomials of the powers `aⁿ`, bounded through their
+complex roots `φ (aⁿ)`, tend to `0`, which bounds `v (aⁿ) ≥ 1` by a quantity tending to `0`.
 
-The completion of `K` at a place is the completion `AbsoluteValue.Completion` of `K` for any of
-its absolute values; for infinite and finite places it is `NumberField.InfinitePlace.Completion`
-and `IsDedekindDomain.HeightOneSpectrum.adicCompletion`.
+The completion of `K` at a place is the completion `AbsoluteValue.Completion` of `K` for any of its
+absolute values; for infinite and finite places it is `NumberField.InfinitePlace.Completion` and
+`IsDedekindDomain.HeightOneSpectrum.adicCompletion`.
 
 ## Main definitions
 
@@ -83,8 +82,8 @@ lemma le_one_of_isIntegral (hv : IsNonarchimedean v) {y : K} (hy : IsIntegral �
 
 variable (hv : IsNonarchimedean v)
 
-/-- The ideal of the integers `x ∈ 𝓞 K` with `v x < 1`, for a nonarchimedean absolute value `v`
-on `K`. -/
+/-- The ideal of the integers `x ∈ 𝓞 K` with `v x < 1`, for a nonarchimedean absolute value `v` on
+`K`. -/
 def integerIdeal : Ideal (𝓞 K) where
   carrier := {x | v x < 1}
   add_mem' {a b} ha hb := by
@@ -102,8 +101,8 @@ lemma mem_integerIdeal {x : 𝓞 K} : x ∈ integerIdeal hv ↔ v x < 1 :=
 variable [NumberField K]
 
 /-- The maximal ideal of `𝓞 K` of a nontrivial nonarchimedean absolute value `v` on a number field
-`K`: the integers `x` with `v x < 1`. Its finite place is equivalent to `v`
-(`isEquiv_finitePlace`). -/
+`K`: the integers `x` with `v x < 1`. Its finite place is equivalent to `v` (`isEquiv_finitePlace`).
+-/
 def heightOneSpectrum (hn : v.IsNontrivial) : HeightOneSpectrum (𝓞 K) where
   asIdeal := integerIdeal hv
   isPrime := by
@@ -249,8 +248,8 @@ namespace QuotientPlace
 
 variable (p : QuotientPlace K)
 
-/-- **Ostrowski's theorem** for number fields, archimedean case: the archimedean places of a
-number field are those given by its infinite places. -/
+/-- **Ostrowski's theorem** for number fields, archimedean case: the archimedean places of a number
+field are those given by its infinite places. -/
 lemma isArchimedean_iff_exists_infinitePlace :
     p.IsArchimedean ↔ ∃ w : InfinitePlace K, w.toQuotientPlace = p := by
   refine ⟨fun hp ↦ ?_, fun ⟨w, hw⟩ ↦ hw ▸ w.isArchimedean_toQuotientPlace⟩
@@ -276,8 +275,8 @@ infinite place, that is by a conjugate pair of non-real complex embeddings. -/
 def IsComplex : Prop :=
   ∃ w : InfinitePlace K, w.IsComplex ∧ w.toQuotientPlace = p
 
-/-- The archimedean places of a number field, also called its **infinite places**, are its real
-and its complex places. -/
+/-- The archimedean places of a number field, also called its **infinite places**, are its real and
+its complex places. -/
 lemma isArchimedean_iff_isReal_or_isComplex : p.IsArchimedean ↔ p.IsReal ∨ p.IsComplex := by
   rw [isArchimedean_iff_exists_infinitePlace]
   refine ⟨fun ⟨w, hw⟩ ↦ w.isReal_or_isComplex.imp (⟨w, ·, hw⟩) (⟨w, ·, hw⟩), ?_⟩

@@ -6,17 +6,17 @@ import TauCeti.Algebra.QuadraticAlgebra.Etale
 /-!
 # Quadratic étale algebras over `ℤ/p^eℤ`
 
-Let `p` be a prime, `e ≥ 1` and `R = ℤ/p^eℤ`. A free étale `R`-algebra `A` of rank `2` is
-determined by its reduction `𝔽_p ⊗ A`, which is `𝔽_p × 𝔽_p` or `𝔽_{p²}`. Indeed `A` is formally
-smooth, so an isomorphism between the reductions of two such algebras lifts along the nilpotent
-ideal `(p)` to an algebra map; this map is surjective by Nakayama's lemma, `p` being nilpotent, and
-bijective since both sides have `p^{2e}` elements. So there are two such algebras up to
-isomorphism (LMFDB `gl2.cartan`): the split algebra `R × R`, and the non-split algebra
+Let `p` be a prime, `e ≥ 1` and `R = ℤ/p^eℤ`. A free étale `R`-algebra `A` of rank `2` is determined
+by its reduction `𝔽_p ⊗ A`, which is `𝔽_p × 𝔽_p` or `𝔽_{p²}`. Indeed `A` is formally smooth, so an
+isomorphism between the reductions of two such algebras lifts along the nilpotent ideal `(p)` to an
+algebra map; this map is surjective by Nakayama's lemma, `p` being nilpotent, and bijective since
+both sides have `p^{2e}` elements. So there are two such algebras up to isomorphism (LMFDB
+`gl2.cartan`): the split algebra `R × R`, and the non-split algebra
 `NonsplitCartanAlgebraPow p e = R[ω]`, `ω² = a + b ω`, where `a` and `b` lift the coefficients of
-the field `𝔽_{p²} = NonsplitCartanAlgebra p`, so that the discriminant `b² + 4 a` is a unit and
-the algebra is étale. They are not isomorphic: `(1, 0)` is an idempotent of `R × R` other than `0`
-and `1`, while the reduction of the non-split algebra is a field, and an idempotent reducing to `0`
-lies in `p R[ω]`, hence is nilpotent, hence is `0`.
+the field `𝔽_{p²} = NonsplitCartanAlgebra p`, so that the discriminant `b² + 4 a` is a unit and the
+algebra is étale. They are not isomorphic: `(1, 0)` is an idempotent of `R × R` other than `0` and
+`1`, while the reduction of the non-split algebra is a field, and an idempotent reducing to `0` lies
+in `p R[ω]`, hence is nilpotent, hence is `0`.
 
 ## Main definitions
 
@@ -35,8 +35,8 @@ lies in `p R[ω]`, hence is nilpotent, hence is `0`.
   over `ℤ/p^eℤ` with `p^{2e}` elements whose reduction modulo `p` is `𝔽_p × 𝔽_p`, respectively
   `𝔽_{p²}`, is the split, respectively the non-split, algebra.
 * `Matrix.GeneralLinearGroup.nonempty_algEquiv_prod_or_nonempty_algEquiv_nonsplitCartanAlgebraPow`
-  (LMFDB `gl2.cartan`): a free étale algebra of rank `2` over `ℤ/p^eℤ` is the split or the
-  non-split algebra.
+  (LMFDB `gl2.cartan`): a free étale algebra of rank `2` over `ℤ/p^eℤ` is the split or the non-split
+  algebra.
 * `Matrix.GeneralLinearGroup.not_nonempty_algEquiv_prod_nonsplitCartanAlgebraPow` (LMFDB
   `gl2.cartan`): the split and the non-split algebras are not isomorphic.
 -/
@@ -49,10 +49,10 @@ variable {R A M C : Type*} [CommRing R] [CommRing A] [CommRing M] [CommRing C] [
   [Algebra R M] [Algebra R C]
 
 /-- **Lifting isomorphisms along a nilpotent thickening.** Let `A` be a finite formally smooth
-`R`-algebra with a surjection `f : A → C`, and `M` an `R`-algebra with at least as many elements
-and a surjection `g : M → C` whose kernel lies in `t M` for a nilpotent `t ∈ R`. Then `A ≅ M`: `f`
-lifts to `φ : A → M` with `g ∘ φ = f`, which is surjective by Nakayama's lemma for the nilpotent
-`t`, hence bijective. -/
+`R`-algebra with a surjection `f : A → C`, and `M` an `R`-algebra with at least as many elements and
+a surjection `g : M → C` whose kernel lies in `t M` for a nilpotent `t ∈ R`. Then `A ≅ M`: `f` lifts
+to `φ : A → M` with `g ∘ φ = f`, which is surjective by Nakayama's lemma for the nilpotent `t`,
+hence bijective. -/
 lemma nonempty_algEquiv_of_surjective [FormallySmooth R A] [Finite A] {t : R} (ht : IsNilpotent t)
     {f : A →ₐ[R] C} (hf : Function.Surjective f) {g : M →ₐ[R] C} (hg : Function.Surjective g)
     (hker : ∀ m, g m = 0 → ∃ m', m = t • m') (hcard : Nat.card A ≤ Nat.card M) :
@@ -89,8 +89,8 @@ namespace RingHom
 
 variable (n : ℕ) {A B : Type*} [Semiring A] [Semiring B] [Algebra (ZMod n) A] [Algebra (ZMod n) B]
 
-/-- A ring homomorphism between `ZMod n`-algebras, as a `ZMod n`-algebra homomorphism: a ring has
-at most one `ZMod n`-algebra structure. -/
+/-- A ring homomorphism between `ZMod n`-algebras, as a `ZMod n`-algebra homomorphism: a ring has at
+most one `ZMod n`-algebra structure. -/
 def toZModAlgHom (f : A →+* B) : A →ₐ[ZMod n] B where
   __ := f
   commutes' r :=
@@ -226,8 +226,8 @@ lemma nonempty_algEquiv_prod_of_surjective (hM : p ^ (2 * e) ≤ Nat.card M)
     (eC.symm.surjective.comp hf) hg hker ?_
   rwa [Nat.card_prod, Nat.card_zmod, ← sq, ← pow_mul, mul_comm]
 
-/-- **Recognising the non-split algebra over `ℤ/p^eℤ`**: an algebra `M` over `ℤ/p^eℤ` with at
-least `p^{2e}` elements and a surjection onto `C ≅ 𝔽_{p²}` with kernel in `p M` is isomorphic to
+/-- **Recognising the non-split algebra over `ℤ/p^eℤ`**: an algebra `M` over `ℤ/p^eℤ` with at least
+`p^{2e}` elements and a surjection onto `C ≅ 𝔽_{p²}` with kernel in `p M` is isomorphic to
 `NonsplitCartanAlgebraPow p e`. -/
 lemma nonempty_algEquiv_nonsplitCartanAlgebraPow_of_surjective (hM : p ^ (2 * e) ≤ Nat.card M)
     {g : M →ₐ[ZMod (p ^ e)] C} (hg : Function.Surjective g)
@@ -278,9 +278,9 @@ lemma nonempty_algEquiv_prod_or_nonempty_algEquiv_nonsplitCartanAlgebraPow {A : 
   · exact .inr <| (nonempty_algEquiv_nonsplitCartanAlgebraPow_of_surjective hA hg hker
       eA.toRingEquiv).map .symm
 
-/-- **The split and the non-split algebras over `ℤ/p^eℤ` are not isomorphic** (LMFDB
-`gl2.cartan`): `(1, 0)` is an idempotent of `ℤ/p^eℤ × ℤ/p^eℤ` other than `0` and `1`, while the
-idempotents of `NonsplitCartanAlgebraPow p e` are `0` and `1`. -/
+/-- **The split and the non-split algebras over `ℤ/p^eℤ` are not isomorphic** (LMFDB `gl2.cartan`):
+`(1, 0)` is an idempotent of `ℤ/p^eℤ × ℤ/p^eℤ` other than `0` and `1`, while the idempotents of
+`NonsplitCartanAlgebraPow p e` are `0` and `1`. -/
 lemma not_nonempty_algEquiv_prod_nonsplitCartanAlgebraPow :
     ¬Nonempty ((ZMod (p ^ e) × ZMod (p ^ e)) ≃ₐ[ZMod (p ^ e)] NonsplitCartanAlgebraPow p e) := by
   rintro ⟨φ⟩

@@ -15,12 +15,11 @@ are rational then `χ(gᵏ) = χ(g)` for every irreducible `χ`, and the irreduc
 the conjugacy classes by the second orthogonality relation. The quaternion group `Q₈` is rational,
 every element being conjugate to its inverse.
 
-Some authors reserve the name ℚ-group for the stronger property that every complex representation
-is realized over `ℚ`, as it is for the trivial group, whose representations are trivial. The
-quaternion group is not a ℚ-group in this sense: its two-dimensional representation
-`a 1 ↦ diag(i, -i)`, `xa 0 ↦ !![0, -1; 1, 0]` is not realized over `ℚ`, since the matrices over `ℚ`
-of `a 1` and `xa 0` would satisfy trace identities that no `2 × 2` matrices over an ordered field
-satisfy.
+Some authors reserve the name ℚ-group for the stronger property that every complex representation is
+realized over `ℚ`, as it is for the trivial group, whose representations are trivial. The quaternion
+group is not a ℚ-group in this sense: its two-dimensional representation `a 1 ↦ diag(i, -i)`,
+`xa 0 ↦ !![0, -1; 1, 0]` is not realized over `ℚ`, since the matrices over `ℚ` of `a 1` and `xa 0`
+would satisfy trace identities that no `2 × 2` matrices over an ordered field satisfy.
 
 ## Main definitions
 
@@ -33,8 +32,8 @@ satisfy.
 
 * `LeanBridge.isConj_of_forall_irreducibleCharacter_eq`: the irreducible characters separate the
   conjugacy classes.
-* `Group.isRational_iff_forall_isConj_pow` (LMFDB `group.rational_group`): `G` is rational
-  exactly when `g` and `gᵏ` are conjugate for all `g` and all `k` prime to `|G|`.
+* `Group.isRational_iff_forall_isConj_pow` (LMFDB `group.rational_group`): `G` is rational exactly
+  when `g` and `gᵏ` are conjugate for all `g` and all `k` prime to `|G|`.
 * `QuaternionGroup.isRational_two` (LMFDB `group.rational_group`): `Q₈` is rational.
 * `Group.IsQGroup.isRational` (LMFDB `group.rational_group`): a ℚ-group is rational.
 * `QuaternionGroup.not_isQGroup_two` (LMFDB `group.rational_group`): `Q₈` is not a ℚ-group.
@@ -212,9 +211,9 @@ namespace Group
 
 variable (G) in
 /-- A group `G` is a **ℚ-group** in the strong sense (LMFDB `group.rational_group`), the term some
-authors reserve for a property stronger than rationality: every complex representation `V` of `G`
-is realized over `ℚ`, that is `V ≅ ℂ ⊗_ℚ W` for a representation `W` of `G` over `ℚ`, here the
-bottom subfield `ℚ` of `ℂ` (LeanBridge's `FDRep.IsRealizedOver`). -/
+authors reserve for a property stronger than rationality: every complex representation `V` of `G` is
+realized over `ℚ`, that is `V ≅ ℂ ⊗_ℚ W` for a representation `W` of `G` over `ℚ`, here the bottom
+subfield `ℚ` of `ℂ` (LeanBridge's `FDRep.IsRealizedOver`). -/
 def IsQGroup : Prop :=
   ∀ V : FDRep ℂ G, V.IsRealizedOver ℚ (⊥ : IntermediateField ℚ ℂ)
 
@@ -242,10 +241,10 @@ namespace QuaternionGroup
 
 /-- **The quaternion group `Q₈` is not a ℚ-group in the strong sense** (LMFDB
 `group.rational_group`), although it is rational (`QuaternionGroup.isRational_two`): its
-two-dimensional complex representation `a 1 ↦ diag(i, -i)`, `xa 0 ↦ !![0, -1; 1, 0]` is not
-realized over `ℚ`. The matrices `A`, `B` over `ℚ` of `a 1` and `xa 0` in a realization would have
-traces `tr A = tr B = tr AB = 0` and `tr A² = tr B² = -2`, which no `2 × 2` matrices over an ordered
-field have. -/
+two-dimensional complex representation `a 1 ↦ diag(i, -i)`, `xa 0 ↦ !![0, -1; 1, 0]` is not realized
+over `ℚ`. The matrices `A`, `B` over `ℚ` of `a 1` and `xa 0` in a realization would have traces
+`tr A = tr B = tr AB = 0` and `tr A² = tr B² = -2`, which no `2 × 2` matrices over an ordered field
+have. -/
 lemma not_isQGroup_two : ¬Group.IsQGroup (QuaternionGroup 2) := fun h ↦ by
   rcases h (FDRep.of (GeneralLinearGroup.representation twoDimHom)) with ⟨W, ⟨e⟩⟩
   have hχ (g : QuaternionGroup 2) : algebraMap (⊥ : IntermediateField ℚ ℂ) ℂ (W.character g) =

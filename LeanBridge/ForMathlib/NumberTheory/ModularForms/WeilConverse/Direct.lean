@@ -129,8 +129,8 @@ variable [NeZero A]
 
 /-- The **`WeakFEPair` of two exponential sums related by `W_A`**: if `F = ∑ a n e(n z)` and
 `G = ∑ b n e(n z)` satisfy `F ∣[k] W_A = ε i ^ (-k) A ^ (k / 2 - 1) G`, the functions `t ↦ F(i t)`
-and `t ↦ G(i t / A)`, with weight `k`, root number `ε A ^ (-k / 2)` and constant terms `a 0`,
-`b 0`. -/
+and `t ↦ G(i t / A)`, with weight `k`, root number `ε A ^ (-k / 2)` and constant terms `a 0`, `b 0`.
+-/
 noncomputable def weakFEPairOfSlash (ha : HasPolyGrowth a) (hb : HasPolyGrowth b) (hk : 0 < k)
     (hε : ε ≠ 0)
     (h : expSum a ∣[k] frickeGL ℝ A = (ε * I ^ (-k) * (A : ℂ) ^ ((k : ℂ) / 2 - 1)) • expSum b) :

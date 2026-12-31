@@ -25,8 +25,8 @@ over level one, of odd weight if `N ≥ 3`, and `σ` permutes the `q`-expansions
   form of level `Γ₁(N)`.
 * `TauCeti.GaloisAction.exists_cuspForm_Gamma1_qExpansion_eq_map`: the conjugate of a cusp form of
   level `Γ₁(N)`.
-* `TauCeti.GaloisAction.mem_cuspFormCharSpace_of_qExpansion_diamond_eq_map`: the conjugate of a
-  cusp form of nebentypus `χ` is a cusp form of nebentypus `σ ∘ χ`.
+* `TauCeti.GaloisAction.mem_cuspFormCharSpace_of_qExpansion_diamond_eq_map`: the conjugate of a cusp
+  form of nebentypus `χ` is a cusp form of nebentypus `σ ∘ χ`.
 -/
 
 open UpperHalfPlane ModularForm CongruenceSubgroup Matrix SpecialLinearGroup Subgroup

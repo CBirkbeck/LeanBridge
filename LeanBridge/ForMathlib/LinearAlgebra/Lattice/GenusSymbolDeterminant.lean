@@ -9,10 +9,10 @@ For a Jordan splitting `L ⊗ ℤ_p = ⊕_j N j` of a nondegenerate integral lat
 with blocks `p ^ j` times matrices of unit determinant. Hence the determinant of `L` is
 `p ^ (∑_j j n_j)` times a `p`-adic unit, `n_j` the rank of `N j`: the `p`-adic valuation of the
 determinant is `∑_j j n_j` (`TauCeti.IntegralLattice.factorization_natAbs_determinant`). This is the
-identity behind the Conway genus symbol (LMFDB `lattice.conway_genus_symbol`) recording the
-powers `q = p ^ j` of the Jordan constituents, and behind the label of a genus
-(LMFDB `lattice.genus_label`), whose rank codes at `p` omit the rank `n₀`, determined by the rank
-and the other ranks (`TauCeti.IntegralLattice.jordanRank_zero_add_sum_eq_rank`).
+identity behind the Conway genus symbol (LMFDB `lattice.conway_genus_symbol`) recording the powers
+`q = p ^ j` of the Jordan constituents, and behind the label of a genus (LMFDB
+`lattice.genus_label`), whose rank codes at `p` omit the rank `n₀`, determined by the rank and the
+other ranks (`TauCeti.IntegralLattice.jordanRank_zero_add_sum_eq_rank`).
 
 ## Main definitions
 
@@ -100,9 +100,9 @@ lemma IsJordanSplitting.associated_det_of_forall_eq_bot (h : B.IsJordanSplitting
     (Basis.toMatrix_mul_toMatrix_flip _ _)).mul (Matrix.isUnit_det_of_right_inverse
     (Basis.toMatrix_mul_toMatrix_flip _ _))
 
-/-- **The Gram determinant of a form with a Jordan splitting is `p ^ ∑_j j n_j` times a unit.**
-If `N` is a Jordan splitting of a bilinear form `B` over `ℤ_p`, with constituents `N j` of rank
-`n_j`, then the determinant of `B` in any basis is associated to `p ^ ∑_j j n_j`. -/
+/-- **The Gram determinant of a form with a Jordan splitting is `p ^ ∑_j j n_j` times a unit.** If
+`N` is a Jordan splitting of a bilinear form `B` over `ℤ_p`, with constituents `N j` of rank `n_j`,
+then the determinant of `B` in any basis is associated to `p ^ ∑_j j n_j`. -/
 lemma IsJordanSplitting.associated_det (h : B.IsJordanSplitting (p : ℤ_[p]) N)
     (b : Basis ι ℤ_[p] M) :
     Associated (toMatrix₂ b b B).det ((p : ℤ_[p]) ^ ∑ᶠ j, j * finrank ℤ_[p] (N j)) := by

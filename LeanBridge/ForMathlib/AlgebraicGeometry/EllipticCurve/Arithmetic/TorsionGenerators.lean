@@ -22,8 +22,8 @@ compatible with every basis of `ℤ²`.
 
 * `WeierstrassCurve.Affine.exists_isTorsionBasis_le_two`: over a field of characteristic zero, when
   `E(F)` is finitely generated, `E(F)_tors` has a `ℤ`-basis of at most two points.
-* `WeierstrassCurve.Affine.IsMordellWeilGenerators.le_two`: there are at most two torsion
-  generators (LMFDB `ec.mw_generators`).
+* `WeierstrassCurve.Affine.IsMordellWeilGenerators.le_two`: there are at most two torsion generators
+  (LMFDB `ec.mw_generators`).
 -/
 
 open Module Submodule

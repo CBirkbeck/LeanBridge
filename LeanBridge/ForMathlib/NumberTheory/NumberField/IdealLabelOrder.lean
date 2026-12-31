@@ -9,22 +9,22 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 
 Cremona, Page and Sutherland (*Sorting and labelling integral ideals in a number field*,
 arXiv:2005.09491, §3) extend their order on the primes of a number field `K = ℚ(α)`
-(`NumberField.primeKey`) to all nonzero ideals of `𝓞 K`, first by norm and then, among the
-ideals of norm `N = p₁^{a₁} ⋯ p_k^{a_k}`, `p₁ < ⋯ < p_k`, lexicographically on the factorisation
+(`NumberField.primeKey`) to all nonzero ideals of `𝓞 K`, first by norm and then, among the ideals of
+norm `N = p₁^{a₁} ⋯ p_k^{a_k}`, `p₁ < ⋯ < p_k`, lexicographically on the factorisation
 `𝔞 = 𝔞₁ ⋯ 𝔞_k` into ideals `𝔞ᵢ` of norm `pᵢ^{aᵢ}`; two ideals `𝔞 = ∏ 𝔭ᵢ^{vᵢ}` and `𝔟 = ∏ 𝔭ᵢ^{wᵢ}` of
-the same `p`-power norm, `𝔭₁ < ⋯ < 𝔭_r` the primes above `p`, are compared by their weights
-`∑ vᵢ` and `∑ wᵢ` and then by the reverse lexicographic order of `(v₁, …, v_r)` and
-`(w₁, …, w_r)`. The ideal label `N.i` of `𝔞` (LMFDB `nf.ideal_labels`) is its norm `N` and its
-position `i` among the ideals of norm `N`.
+the same `p`-power norm, `𝔭₁ < ⋯ < 𝔭_r` the primes above `p`, are compared by their weights `∑ vᵢ`
+and `∑ wᵢ` and then by the reverse lexicographic order of `(v₁, …, v_r)` and `(w₁, …, w_r)`. The
+ideal label `N.i` of `𝔞` (LMFDB `nf.ideal_labels`) is its norm `N` and its position `i` among the
+ideals of norm `N`.
 
 Here the comparison of two ideals of the same norm is the lexicographic order of a finitely
 supported function, indexed by the pairs `(p, ⊥)` and `(p, 𝔭)`, `𝔭` a prime above `p`, ordered by
-`p`, then `⊥` before the primes, then the primes in their order: its value at `(p, ⊥)` is the
-weight `∑_{𝔭 ∣ p} v_𝔭(𝔞)` of the `p`-part of `𝔞` and at `(p, 𝔭)` it is `-v_𝔭(𝔞)`, the sign making
-the order on the exponents the reverse lexicographic one (the authors' code, `psort.py` in
-github.com/JohnCremona/Sorting, likewise sorts the exponent vectors `v` by `(∑ vᵢ, -v)`). Two
-ideals of the same norm first differ at the least `p` at which their `p`-parts differ, and there
-the comparison is that of the paper.
+`p`, then `⊥` before the primes, then the primes in their order: its value at `(p, ⊥)` is the weight
+`∑_{𝔭 ∣ p} v_𝔭(𝔞)` of the `p`-part of `𝔞` and at `(p, 𝔭)` it is `-v_𝔭(𝔞)`, the sign making the order
+on the exponents the reverse lexicographic one (the authors' code, `psort.py` in
+github.com/JohnCremona/Sorting, likewise sorts the exponent vectors `v` by `(∑ vᵢ, -v)`). Two ideals
+of the same norm first differ at the least `p` at which their `p`-parts differ, and there the
+comparison is that of the paper.
 
 The LMFDB represents a number field as `ℚ[X]/(g)`, `g` its reduced defining polynomial
 (`NumberField.polredabs`, LMFDB `nf.polredabs`), and takes for `α` the class of `X`, an integral
@@ -78,9 +78,9 @@ noncomputable def primeSlot : ℕ ×ₗ WithBot (ℕ ×ₗ ℕ ×ₗ Lex (ℕ �
 
 open scoped Classical in
 variable (I) in
-/-- The **Cremona–Page–Sutherland key** (LMFDB `nf.ideal_labels`) of an ideal `𝔞` of `𝓞 K`, for
-the integral primitive element `α` (arXiv:2005.09491, §3): the finitely supported function with
-value `∑_{𝔭 ∣ p} v_𝔭(𝔞)` at `(p, ⊥)` and `-v_𝔭(𝔞)` at `(p, 𝔭)` for a prime `𝔭` above `p`, ordered
+/-- The **Cremona–Page–Sutherland key** (LMFDB `nf.ideal_labels`) of an ideal `𝔞` of `𝓞 K`, for the
+integral primitive element `α` (arXiv:2005.09491, §3): the finitely supported function with value
+`∑_{𝔭 ∣ p} v_𝔭(𝔞)` at `(p, ⊥)` and `-v_𝔭(𝔞)` at `(p, 𝔭)` for a prime `𝔭` above `p`, ordered
 lexicographically. Among the ideals of a given norm, its order is that of the paper: the
 lexicographic order on the `p`-parts, `p` increasing, each compared by weight and then by the
 reverse lexicographic order of the exponents, the primes above `p` being in their order
@@ -90,9 +90,8 @@ noncomputable def idealKey : Lex (ℕ ×ₗ WithBot (ℕ ×ₗ ℕ ×ₗ Lex (�
     ((factorization I).mapDomain (primeSlot α)).mapRange ((↑) : ℕ → ℤ) Nat.cast_zero)
 
 variable (I J) in
-/-- The **Cremona–Page–Sutherland order** (LMFDB `nf.ideal_labels`) on the ideals of `𝓞 K`, for
-the integral primitive element `α` (arXiv:2005.09491, §3): by norm, and then by the key
-`idealKey α`. -/
+/-- The **Cremona–Page–Sutherland order** (LMFDB `nf.ideal_labels`) on the ideals of `𝓞 K`, for the
+integral primitive element `α` (arXiv:2005.09491, §3): by norm, and then by the key `idealKey α`. -/
 def IdealLT : Prop :=
   toLex (Ideal.absNorm I, idealKey α I) < toLex (Ideal.absNorm J, idealKey α J)
 
@@ -168,11 +167,11 @@ lemma isStrictTotalOrder_idealLT (hα : ℚ⟮(α : K)⟯ = ⊤) :
 
 variable (I) in
 /-- The **ideal label** `N.i` (LMFDB `nf.ideal_labels`) of an ideal `I` of `𝓞 K`, for the integral
-primitive element `α` of `K` (Cremona–Page–Sutherland, arXiv:2005.09491, §3), as the pair
-`(N, i)`: its norm `N = [𝓞 K : I]` and its index `i` in the list of the ideals of norm `N` sorted by
-the Cremona–Page–Sutherland order `IdealLT α`. The LMFDB takes `K = ℚ[X]/(g)` and `α` the class of
-`X`, `g` the reduced defining polynomial of `K` (`NumberField.polredabs`), and labels the nonzero
-ideals. The order is total when `α` generates `K` (`isStrictTotalOrder_idealLT`), and then the label
+primitive element `α` of `K` (Cremona–Page–Sutherland, arXiv:2005.09491, §3), as the pair `(N, i)`:
+its norm `N = [𝓞 K : I]` and its index `i` in the list of the ideals of norm `N` sorted by the
+Cremona–Page–Sutherland order `IdealLT α`. The LMFDB takes `K = ℚ[X]/(g)` and `α` the class of `X`,
+`g` the reduced defining polynomial of `K` (`NumberField.polredabs`), and labels the nonzero ideals.
+The order is total when `α` generates `K` (`isStrictTotalOrder_idealLT`), and then the label
 determines the ideal (`idealLabel_injective`). -/
 noncomputable def idealLabel : ℕ × ℕ :=
   Ideal.normLabel (IdealLT α) I
@@ -231,9 +230,9 @@ lemma two_le_card_normalizedFactors (hJ : J ≠ ⊥) (hJp : ¬J.IsPrime) (hJt : 
 
 open scoped Classical in
 /-- **Prime ideals come first** among the ideals of their norm (Cremona–Page–Sutherland,
-arXiv:2005.09491, §3): a nonzero prime `𝔭` is smaller than every nonzero ideal of the same norm
-that is not prime. Such an ideal has weight at least `2` at the prime `p` below `𝔭`, and `𝔭` has
-weight `1`. -/
+arXiv:2005.09491, §3): a nonzero prime `𝔭` is smaller than every nonzero ideal of the same norm that
+is not prime. Such an ideal has weight at least `2` at the prime `p` below `𝔭`, and `𝔭` has weight
+`1`. -/
 lemma idealLT_of_absNorm_eq (hJ : J ≠ ⊥) (hJp : ¬J.IsPrime)
     (hN : Ideal.absNorm J = Ideal.absNorm 𝔭.asIdeal) : IdealLT α 𝔭.asIdeal J := by
   have hJt : J ≠ ⊤ := by
@@ -316,12 +315,12 @@ lemma adjoin_algEquiv_root_eq_top : ℚ⟮e (AdjoinRoot.root _)⟯ = ⊤ := by
 /-- The **LMFDB ideal label** `N.i` (LMFDB `nf.ideal_labels`) of an ideal of `𝓞 K`, for `K`
 represented as `ℚ[X]/(g)` through an isomorphism `e₀`, `g = polredabs K` the reduced defining
 polynomial of `K` (LMFDB `nf.polredabs`): the label `idealLabel α` for the canonical integral
-primitive element `α`, the image of the class of `X`. The LMFDB's fields are `ℚ[X]/(g)` itself,
-with `e₀` the identity (up to `polredabs K = g`, `IsPolredabs.eq`). For an abstract `K` the labels
-depend on `e₀`: two such isomorphisms `e₀` and `σ ∘ e₀` differ by an automorphism `σ` of `K`, and
-by transport of structure (not formalised here) the label of `𝔞` for `σ ∘ e₀` is that of `σ⁻¹(𝔞)`
-for `e₀`. For instance, complex conjugation exchanges the ideals `5.1 = (i + 2)` and `5.2 = (i - 2)`
-of `ℚ(i)`, so these labels are only defined up to `Aut(K)` on an abstract `K`. -/
+primitive element `α`, the image of the class of `X`. The LMFDB's fields are `ℚ[X]/(g)` itself, with
+`e₀` the identity (up to `polredabs K = g`, `IsPolredabs.eq`). For an abstract `K` the labels depend
+on `e₀`: two such isomorphisms `e₀` and `σ ∘ e₀` differ by an automorphism `σ` of `K`, and by
+transport of structure (not formalised here) the label of `𝔞` for `σ ∘ e₀` is that of `σ⁻¹(𝔞)` for
+`e₀`. For instance, complex conjugation exchanges the ideals `5.1 = (i + 2)` and `5.2 = (i - 2)` of
+`ℚ(i)`, so these labels are only defined up to `Aut(K)` on an abstract `K`. -/
 noncomputable def lmfdbIdealLabel (𝔞 : Ideal (𝓞 K)) : ℕ × ℕ :=
   idealLabel ⟨e₀ (AdjoinRoot.root _), isIntegral_algEquiv_root e₀ (isPolredabs_polredabs K).1.1⟩ 𝔞
 

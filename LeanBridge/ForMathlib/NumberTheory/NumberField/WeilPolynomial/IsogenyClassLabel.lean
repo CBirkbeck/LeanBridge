@@ -9,26 +9,25 @@ The LMFDB labels the isogeny class of abelian varieties of dimension `g` over `�
 polynomial `h` by `g.q.isog`, where `isog` lists the coefficients `a₁, …, a_g` of the L-polynomial
 `1 + a₁x + ⋯ + a_g x^g + q a_{g-1} x^{g+1} + ⋯ + q^{g-1} a₁ x^{2g-1} + q^g x^{2g}`, the reverse of
 `h` (LMFDB `av.fq.l-polynomial`): each is written in base `26` with the letters `a`, …, `z` as the
-digits `0`, …, `25`, a negative number with a leading `a`, and they are separated by underscores,
-so that `ae_j_ap` stands for `a₁ = -4`, `a₂ = 9`, `a₃ = -15`. The knowl calls this L-polynomial
-the Weil `q`-polynomial of the isogeny class; the Weil polynomial (LMFDB `av.fq.weil_polynomial`)
-is its reverse, the monic polynomial `x^{2g} + a₁ x^{2g-1} + ⋯ + q^g`, with the same `a₁, …, a_g`.
+digits `0`, …, `25`, a negative number with a leading `a`, and they are separated by underscores, so
+that `ae_j_ap` stands for `a₁ = -4`, `a₂ = 9`, `a₃ = -15`. The knowl calls this L-polynomial the
+Weil `q`-polynomial of the isogeny class; the Weil polynomial (LMFDB `av.fq.weil_polynomial`) is its
+reverse, the monic polynomial `x^{2g} + a₁ x^{2g-1} + ⋯ + q^g`, with the same `a₁, …, a_g`.
 
 The Weil polynomial of an abelian variety is not available here, so, as in
 `LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.FrobeniusOrder`, the label is defined
 for a polynomial `h ∈ ℤ[x]`; it has its meaning when `h` is a Weil `q`-polynomial of degree `2g`
-with constant term `q^g`, as the Weil polynomial of a `g`-dimensional abelian variety over `𝔽_q`
-is. For such `h`, the functional equation `xⁿ h(q/x) = h(0) h(x)` of Weil polynomials gives the
-L-polynomial the shape above, so that `a₁, …, a_g` determine `h`: the label determines the
-isogeny class, by Tate's theorem that isogeny classes are determined by their Weil polynomials.
+with constant term `q^g`, as the Weil polynomial of a `g`-dimensional abelian variety over `𝔽_q` is.
+For such `h`, the functional equation `xⁿ h(q/x) = h(0) h(x)` of Weil polynomials gives the
+L-polynomial the shape above, so that `a₁, …, a_g` determine `h`: the label determines the isogeny
+class, by Tate's theorem that isogeny classes are determined by their Weil polynomials.
 
 The LMFDB extends the label to endomorphism rings (`g.q.isog.N.i`), weak equivalence classes
-(`g.q.isog.N.i.w`), Deligne modules (`g.q.isog.N.i.w.j`) and polarizations
-(`g.q.isog.N.i.w.j.d.k`). Of their components, the index `N` of the endomorphism ring in the maximal
-order of `ℚ[F]` is `Subalgebra.maximalOrderIndex`, and the degree `d` of a polarization would need
-polarizations (LMFDB `av.polarization`), which are not available. The indices `i`, `w`, `j` and
-`k` are enumerations of the LMFDB's database that the knowl does not define: these database
-numberings are not formalised.
+(`g.q.isog.N.i.w`), Deligne modules (`g.q.isog.N.i.w.j`) and polarizations (`g.q.isog.N.i.w.j.d.k`).
+Of their components, the index `N` of the endomorphism ring in the maximal order of `ℚ[F]` is
+`Subalgebra.maximalOrderIndex`, and the degree `d` of a polarization would need polarizations (LMFDB
+`av.polarization`), which are not available. The indices `i`, `w`, `j` and `k` are enumerations of
+the LMFDB's database that the knowl does not define: these database numberings are not formalised.
 
 ## Main definitions
 
@@ -79,14 +78,14 @@ variable {q g : ℕ} {h h' : ℤ[X]}
 /-- The **letters** (LMFDB `av.fq.lmfdb_label`) encoding an integer `a` in the label of an isogeny
 class of abelian varieties over a finite field: `|a|` in base `26` with the letters `a`, …, `z` as
 the digits `0`, …, `25` (`WeierstrassCurve.isogenyClassLetters`), preceded by an `a` when `a` is
-negative, so that `-4`, `9` and `-15` are `ae`, `j` and `ap`. A positive number has no leading
-digit `a`, so the letters determine `a` (`weilCoeffLetters_injective`). -/
+negative, so that `-4`, `9` and `-15` are `ae`, `j` and `ap`. A positive number has no leading digit
+`a`, so the letters determine `a` (`weilCoeffLetters_injective`). -/
 def weilCoeffLetters (a : ℤ) : String :=
   (if a < 0 then "a" else "") ++ isogenyClassLetters a.natAbs
 
 /-- **The letters of an integer determine it**: the leading `a` that marks a negative number is a
-leading zero digit, which does not change the absolute value that the letters encode, so the
-letters determine the absolute value, and then the sign. -/
+leading zero digit, which does not change the absolute value that the letters encode, so the letters
+determine the absolute value, and then the sign. -/
 lemma weilCoeffLetters_injective : Function.Injective weilCoeffLetters := by
   have hdec (x : ℤ) : Nat.ofDigits 26 ((weilCoeffLetters x).toList.reverse.map
       (·.toNat - 'a'.toNat)) = x.natAbs := by
@@ -103,8 +102,8 @@ variable (h) in
 /-- The **label coefficients** `a₁, …, a_g` (LMFDB `av.fq.lmfdb_label`) of a polynomial `h ∈ ℤ[x]`
 of degree `2g`: the coefficients of `x, …, x^g` in its reverse. For the Weil polynomial `h` of an
 isogeny class of abelian varieties over `𝔽_q`, the reverse is the L-polynomial
-`1 + a₁x + ⋯ + a_g x^g + q a_{g-1} x^{g+1} + ⋯ + q^g x^{2g}` (LMFDB `av.fq.l-polynomial`),
-and they determine `h` (`IsWeilPolynomial.eq_of_weilLabelCoeffs_eq`). -/
+`1 + a₁x + ⋯ + a_g x^g + q a_{g-1} x^{g+1} + ⋯ + q^g x^{2g}` (LMFDB `av.fq.l-polynomial`), and they
+determine `h` (`IsWeilPolynomial.eq_of_weilLabelCoeffs_eq`). -/
 noncomputable def weilLabelCoeffs : List ℤ :=
   (List.range (h.natDegree / 2)).map fun i ↦ h.reverse.coeff (i + 1)
 
@@ -113,8 +112,8 @@ variable (q h) in
 varieties over `𝔽_q` with Weil polynomial `h`: the dimension `g`, half the degree of `h`, the field
 size `q`, and `isog`, the label coefficients `a₁, …, a_g` (`weilLabelCoeffs`) written with
 `weilCoeffLetters` and separated by underscores, as in `3.5.ae_j_ap`. The LMFDB's `h` is the Weil
-polynomial of an isogeny class (LMFDB `av.fq.weil_polynomial`); here `h` is any polynomial, and
-the label has its meaning when `h` is a Weil `q`-polynomial of degree `2g` with constant term `q^g`,
+polynomial of an isogeny class (LMFDB `av.fq.weil_polynomial`); here `h` is any polynomial, and the
+label has its meaning when `h` is a Weil `q`-polynomial of degree `2g` with constant term `q^g`,
 which it then determines (`IsWeilPolynomial.eq_of_isogenyClassLabel_eq`). -/
 noncomputable def isogenyClassLabel : String :=
   toString (h.natDegree / 2) ++ "." ++ toString q ++ "." ++
@@ -169,8 +168,8 @@ lemma reflect_comp_C_mul_X (hh : h.IsWeilPolynomial q) :
     ← mul_pow, mul_inv_cancel₀ hx, one_pow, mul_one]
 
 /-- **Functional equation of a Weil polynomial**: the coefficients `c_k` of a Weil `q`-polynomial
-`h` of degree `n` satisfy `q^k c_k = c_0 c_{n-k}`, as `xⁿ h(q/x) = h(0) h(x)`: on the complex
-roots of `h`, which have absolute value `√q`, the map `α ↦ q/α` is complex conjugation. -/
+`h` of degree `n` satisfy `q^k c_k = c_0 c_{n-k}`, as `xⁿ h(q/x) = h(0) h(x)`: on the complex roots
+of `h`, which have absolute value `√q`, the map `α ↦ q/α` is complex conjugation. -/
 lemma pow_mul_coeff (hh : h.IsWeilPolynomial q) {k : ℕ} (hk : k ≤ h.natDegree) :
     q ^ k * h.coeff k = h.coeff 0 * h.coeff (h.natDegree - k) := by
   have h₁ : (h.coeff k : ℂ) * q ^ k = h.coeff 0 * h.coeff (h.natDegree - k) := by
@@ -220,8 +219,8 @@ lemma eq_of_weilLabelCoeffs_eq (hh : h.IsWeilPolynomial q) (hh' : h'.IsWeilPolyn
   simpa using congr_arg (reflect (2 * g)) h₂
 
 /-- **The label determines the Weil polynomial**: two Weil `q`-polynomials of degree `2g` with
-constant term `q^g`, `q ≠ 0`, such as the Weil polynomials of two isogeny classes of
-`g`-dimensional abelian varieties over `𝔽_q`, are equal if they have the same label `g.q.isog`. -/
+constant term `q^g`, `q ≠ 0`, such as the Weil polynomials of two isogeny classes of `g`-dimensional
+abelian varieties over `𝔽_q`, are equal if they have the same label `g.q.isog`. -/
 lemma eq_of_isogenyClassLabel_eq (hh : h.IsWeilPolynomial q) (hh' : h'.IsWeilPolynomial q)
     (hq : q ≠ 0) (hn : h.natDegree = 2 * g) (hn' : h'.natDegree = 2 * g) (h0 : h.coeff 0 = q ^ g)
     (h0' : h'.coeff 0 = q ^ g) (hl : h.isogenyClassLabel q = h'.isogenyClassLabel q) : h = h' := by

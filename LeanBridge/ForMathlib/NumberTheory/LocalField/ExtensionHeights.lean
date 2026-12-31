@@ -5,12 +5,12 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolygonSegments
 /-!
 # The heights of an extension of `p`-adic fields
 
-Let `L / K` be a finite separable extension of nonarchimedean local fields of residue
-characteristic `p`, with discriminant exponent `c`, residue degree `f` and ramification index
-`e = ε p ^ w`. LMFDB `lf.heights` defines the height `H(L / K)` by `c = f (e - 1 + H(L / K))`
-(`IsNonarchimedeanLocalField.extensionHeight`), so that `H(L / K) = e m` for the mean `m` of
-`L / K` (`IsNonarchimedeanLocalField.extensionHeight_eq_mul_extensionMean`). This file proves the
-remaining statements of the knowl.
+Let `L / K` be a finite separable extension of nonarchimedean local fields of residue characteristic
+`p`, with discriminant exponent `c`, residue degree `f` and ramification index `e = ε p ^ w`. LMFDB
+`lf.heights` defines the height `H(L / K)` by `c = f (e - 1 + H(L / K))`
+(`IsNonarchimedeanLocalField.extensionHeight`), so that `H(L / K) = e m` for the mean `m` of `L / K`
+(`IsNonarchimedeanLocalField.extensionHeight_eq_mul_extensionMean`). This file proves the remaining
+statements of the knowl.
 
 * `H(L / K) = d - (e - 1)` for the different exponent `d` of `L / K`, so that, by Dedekind's
   different theorem, `H(L / K)` is `0` if `L / K` is tamely ramified and positive otherwise.
@@ -32,8 +32,8 @@ remaining statements of the knowl.
   LMFDB `lf.means`, for the means `m_k` of `L / K`.
 
 The knowl writes the tower as `K ⊂ L_1 ⊂ ⋯ ⊂ L_r = L`. For `L / K` ramified this holds, with
-`K ⊆ K_f ⊂ L_1`. For `L / K` unramified the ramification polygon is a point, there is no segment
-and the tower is empty, so that `L_r = L` fails unless `L = K`: the chain starts at `K_f`.
+`K ⊆ K_f ⊂ L_1`. For `L / K` unramified the ramification polygon is a point, there is no segment and
+the tower is empty, so that `L_r = L` fails unless `L = K`: the chain starts at `K_f`.
 
 ## Main definitions
 
@@ -60,18 +60,17 @@ and the tower is empty, so that `L_r = L` fails unless `L = K`: the chain starts
 * `IsNonarchimedeanLocalField.heightSet_eq` (LMFDB `lf.heights`): the set of heights consists of
   `0`, when `ε > 1`, and of the `ε p ^ k m_k` at the vertices `k ≥ 1`.
 * `IsNonarchimedeanLocalField.ramificationTower_eq_of_irreducible`,
-  `IsNonarchimedeanLocalField.mem_polygonEdges_ramificationPolygonOf_iff_exists_ramSubextension`
-  and `IsNonarchimedeanLocalField.heightSet_eq_of_irreducible` (LMFDB `lf.heights`): the tower,
-  its segments and the set of heights through the ramification polygon of `L / K` at a
-  uniformiser.
+  `IsNonarchimedeanLocalField.mem_polygonEdges_ramificationPolygonOf_iff_exists_ramSubextension` and
+  `IsNonarchimedeanLocalField.heightSet_eq_of_irreducible` (LMFDB `lf.heights`): the tower, its
+  segments and the set of heights through the ramification polygon of `L / K` at a uniformiser.
 
 ## References
 
 * J.-P. Serre, *Local Fields*, Chapter III, §6, and Chapter IV.
 * C. Greve and S. Pauli, *Ramification polygons, splitting fields, and Galois groups of Eisenstein
   polynomials*, Int. J. Number Theory 8 (2012).
-* V. Heiermann, *De nouveaux invariants numériques pour les extensions totalement ramifiées de
-  corps locaux*, J. Number Theory 59 (1996).
+* V. Heiermann, *De nouveaux invariants numériques pour les extensions totalement ramifiées de corps
+  locaux*, J. Number Theory 59 (1996).
 -/
 
 open ValuativeRel TauCeti
@@ -87,9 +86,9 @@ variable (K L : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Algebra.IsSeparable K L]
 
-/-- **The height through the different**: for a finite separable extension `L / K` of
-nonarchimedean local fields, `H(L / K) = d - e + 1`, for the different exponent `d` and the
-ramification index `e` of `L / K`. -/
+/-- **The height through the different**: for a finite separable extension `L / K` of nonarchimedean
+local fields, `H(L / K) = d - e + 1`, for the different exponent `d` and the ramification index `e`
+of `L / K`. -/
 lemma extensionHeight_eq_differentExponent_sub :
     extensionHeight K L = differentExponent K L - ramificationIndex K L + 1 := by
   rw [extensionHeight, discriminantExponent_eq_inertiaDegree_mul_differentExponent, Nat.cast_mul,
@@ -105,8 +104,8 @@ lemma extensionHeight_nonneg : 0 ≤ extensionHeight K L := by
   linarith
 
 /-- **The height of a tamely ramified extension is `0`** (LMFDB `lf.heights`): for a finite
-separable extension `L / K` of nonarchimedean local fields, `H(L / K) = 0` if and only if `L / K`
-is tamely ramified, that is the residue characteristic does not divide its ramification index. -/
+separable extension `L / K` of nonarchimedean local fields, `H(L / K) = 0` if and only if `L / K` is
+tamely ramified, that is the residue characteristic does not divide its ramification index. -/
 lemma extensionHeight_eq_zero_iff : extensionHeight K L = 0 ↔ IsTamelyRamified K L := by
   have he : 1 ≤ ramificationIndex K L := ramificationIndex_pos
   rw [extensionHeight_eq_differentExponent_sub,
@@ -121,16 +120,16 @@ lemma extensionHeight_eq_zero_iff : extensionHeight K L = 0 ↔ IsTamelyRamified
     ring1
 
 /-- **The height of a wildly ramified extension is positive** (LMFDB `lf.heights`): for a finite
-separable extension `L / K` of nonarchimedean local fields, `H(L / K) > 0` if and only if `L / K`
-is not tamely ramified. -/
+separable extension `L / K` of nonarchimedean local fields, `H(L / K) > 0` if and only if `L / K` is
+not tamely ramified. -/
 lemma extensionHeight_pos_iff : 0 < extensionHeight K L ↔ ¬IsTamelyRamified K L := by
   rw [← extensionHeight_eq_zero_iff, lt_iff_le_and_ne, ne_comm]
   exact and_iff_right (extensionHeight_nonneg K L)
 
 end Height
 
-/-- **The height is the index of inseparability `i_0`** (LMFDB `lf.heights`): for a finite
-extension `L / K` of `p`-adic fields inside a finite Galois extension `M / K`, the `0`-th index of
+/-- **The height is the index of inseparability `i_0`** (LMFDB `lf.heights`): for a finite extension
+`L / K` of `p`-adic fields inside a finite Galois extension `M / K`, the `0`-th index of
 inseparability of `L / K` is `d - e + 1 = H(L / K)`, for the different exponent `d` and the
 ramification index `e` of `L / K`. -/
 lemma inseparabilityIndex_zero_of_tower (K : Type*) {L : Type*} [Field K] [ValuativeRel K]
@@ -167,8 +166,8 @@ variable [CharZero K] in
 /-- **The height is the index of inseparability `i_0`, inside `K̄`** (LMFDB `lf.heights`): for a
 finite extension `L / K` of `p`-adic fields inside `K̄`, the height `H(L / K)` is the `0`-th index
 of inseparability `i_0` of `L / K` (LMFDB `lf.indices_of_inseparability`), which is finite. The
-knowl states this for `L / K` totally ramified; the indices of inseparability of `L / K` being
-those of `L` over its maximal unramified subextension, it holds for every `L / K`. -/
+knowl states this for `L / K` totally ramified; the indices of inseparability of `L / K` being those
+of `L` over its maximal unramified subextension, it holds for every `L / K`. -/
 lemma map_inseparabilityIndex_zero :
     (inseparabilityIndex K L 0).map ((↑) : ℤ → ℚ) = ((extensionHeight K L : ℚ) : WithTop ℚ) := by
   have hLM : L ≤ Algebra.galoisClosure K L := Algebra.le_galoisClosure L
@@ -202,8 +201,8 @@ variable [CharZero K] in
 /-- **The tower through the ramification polygon at a uniformiser** (LMFDB `lf.heights`): for a
 finite extension `L / K` of `p`-adic fields inside `K̄`, with maximal unramified subextension `K'`,
 and a uniformiser `π` of `L`, the subextensions that correspond to the segments of the ramification
-polygon of `L / K` are the `L^(u)` for the slopes `u` of the segments of the ramification polygon
-of `L / K` at `π`, the lower convex hull of the points `(-i, v_L(ρ_i))` of LMFDB
+polygon of `L / K` are the `L^(u)` for the slopes `u` of the segments of the ramification polygon of
+`L / K` at `π`, the lower convex hull of the points `(-i, v_L(ρ_i))` of LMFDB
 `lf.ramification_polygon`. -/
 lemma ramificationTower_eq_of_irreducible (hπ : Irreducible π) : ramificationTower L =
     {L' | ∃ u : ℚ, (u : ℝ) ∈ segmentSlopes (ramificationPolygonOf
@@ -216,8 +215,8 @@ variable [Algebra.IsSeparable K L]
 /-- The **set of heights** (LMFDB `lf.heights`) of a finite separable extension `L / K` of
 nonarchimedean local fields inside `K̄`: the heights `H(L_i / K)` of the subextensions `L_i` of
 `L / K` that correspond to the segments of the ramification polygon of `L / K`
-(`IsNonarchimedeanLocalField.ramificationTower`), that is of the `L^(u)` for the slopes `u` of
-these segments. -/
+(`IsNonarchimedeanLocalField.ramificationTower`), that is of the `L^(u)` for the slopes `u` of these
+segments. -/
 noncomputable def heightSet : Set ℚ :=
   {h | ∃ u : ℚ, (u : ℝ) ∈ segmentSlopes (visibleHerbrandInvariant L).reflectedPolygon ∧
     h = extensionHeight K (ramSubextension L u)}
@@ -246,9 +245,9 @@ lemma edgeEnd_visibleHerbrandInvariant (hu : 0 ≤ u) : (visibleHerbrandInvarian
   rw [hpow]
   ring1
 
-/-- **The segments of the ramification polygon and the subextensions `L^(u)`** (LMFDB
-`lf.heights`): for a finite separable extension `L / K` inside `K̄`, the segments of the
-ramification polygon of `L / K` are the segments of slope `u` ending at the point
+/-- **The segments of the ramification polygon and the subextensions `L^(u)`** (LMFDB `lf.heights`):
+for a finite separable extension `L / K` inside `K̄`, the segments of the ramification polygon of
+`L / K` are the segments of slope `u` ending at the point
 `(-[L : L^(u)], [L : L^(u)] H(L^(u) / K))`, for the slopes `u` of its segments: to the segment of
 slope `u` corresponds the subextension `L^(u)` of `L / K`. -/
 lemma mem_polygonEdges_reflectedPolygon_iff_exists_ramSubextension : σ ∈
@@ -266,8 +265,8 @@ lemma mem_polygonEdges_reflectedPolygon_iff_exists_ramSubextension : σ ∈
 variable [CharZero K] in
 /-- **The segments of the ramification polygon at a uniformiser and the subextensions `L^(u)`**
 (LMFDB `lf.heights`): for a finite extension `L / K` of `p`-adic fields inside `K̄`, with maximal
-unramified subextension `K'`, and a uniformiser `π` of `L`, the segments of the ramification
-polygon of `L / K` at `π`, the lower convex hull of the points `(-i, v_L(ρ_i))` of LMFDB
+unramified subextension `K'`, and a uniformiser `π` of `L`, the segments of the ramification polygon
+of `L / K` at `π`, the lower convex hull of the points `(-i, v_L(ρ_i))` of LMFDB
 `lf.ramification_polygon`, are the segments of slope `u` ending at the point
 `(-[L : L^(u)], [L : L^(u)] H(L^(u) / K))`, for the slopes `u` of its segments. -/
 lemma mem_polygonEdges_ramificationPolygonOf_iff_exists_ramSubextension (hπ : Irreducible π) : σ ∈
@@ -287,8 +286,8 @@ lemma le_of_mem_ramificationTower (h : L' ∈ ramificationTower L) : L' ≤ L :=
 
 /-- **The tower lies strictly above the maximal unramified subextension** (LMFDB `lf.heights`):
 every subextension of a finite separable extension `L / K` inside `K̄` that corresponds to a segment
-of its ramification polygon strictly contains the maximal unramified subextension `K_f`, and so
-`K`. -/
+of its ramification polygon strictly contains the maximal unramified subextension `K_f`, and so `K`.
+-/
 lemma unramifiedExtension_lt_of_mem_ramificationTower (h : L' ∈ ramificationTower L) :
     unramifiedExtension K (AlgebraicClosure K) (inertiaDegree K L) < L' := by
   have hfact : Fact (ringChar 𝓀[K]).Prime := ⟨CharP.prime_ringChar _⟩

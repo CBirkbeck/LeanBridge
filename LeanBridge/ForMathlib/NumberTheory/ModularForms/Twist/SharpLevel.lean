@@ -28,8 +28,8 @@ modulo `c`, so that `χ` takes the same value at both, and Tau Ceti's computatio
 
 ## References
 
-* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*,
-  Invent. Math. 48 (1978), 221–243.
+* A. O. L. Atkin, W.-C. W. Li, *Twists of newforms and pseudo-eigenvalues of `W`-operators*, Invent.
+  Math. 48 (1978), 221–243.
 -/
 
 open Matrix SpecialLinearGroup UpperHalfPlane CongruenceSubgroup Subgroup ZMod TauCeti
@@ -121,9 +121,9 @@ variable [NeZero L] (hNL : N ∣ L) (hML : M * M ∣ L) (hcN : c ∣ N) (hcL : M
 
 /-- **The twist of a modular form at the level of Atkin and Li.** For a Dirichlet character `ψ`
 modulo `M` and a modular form `f ∈ M_k(Γ₁(N), χ)` whose nebentypus `χ` factors through `c ∣ N`, the
-twist `f ⊗ ψ`, with `q`-expansion `∑ ψ(n) aₙ(f) qⁿ` (`qExpansion_twistOfFactorsThrough_coeff`), as
-a modular form for `Γ₁(L)`, where `N ∣ L`, `M² ∣ L` and `M c ∣ L`. Its underlying function is that
-of Tau Ceti's twist `ModularForm.twist`, a form for the smaller group `Γ₁(L M)`. -/
+twist `f ⊗ ψ`, with `q`-expansion `∑ ψ(n) aₙ(f) qⁿ` (`qExpansion_twistOfFactorsThrough_coeff`), as a
+modular form for `Γ₁(L)`, where `N ∣ L`, `M² ∣ L` and `M c ∣ L`. Its underlying function is that of
+Tau Ceti's twist `ModularForm.twist`, a form for the smaller group `Γ₁(L M)`. -/
 noncomputable def twistOfFactorsThrough : ModularForm ((Gamma1 L).map (mapGL ℝ)) k :=
   ofSlashInvariant IsArithmetic.isCusp_of_isCusp
     (twist ψ (mul_dvd_mul_right hNL M) (mul_dvd_mul_right (dvd_of_mul_left_dvd hML) M) f)

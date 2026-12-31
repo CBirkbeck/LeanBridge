@@ -106,8 +106,8 @@ noncomputable def symmetricPowerLocalFactor : ℂ[X] :=
 
 /-- The **symmetric `n`-th power** `L(s, symⁿ)` (LMFDB `lfunction.symm`) of an analytic L-function
 `L`, with bad factors `B`, as a formal Dirichlet series: the Euler product over the primes `p` of
-the reciprocals of `symmetricPowerLocalFactor`, built as Mathlib's `WeierstrassCurve.LFunction`.
-A reciprocal is a true inverse when the local factor has constant coefficient `1`, as
+the reciprocals of `symmetricPowerLocalFactor`, built as Mathlib's `WeierstrassCurve.LFunction`. A
+reciprocal is a true inverse when the local factor has constant coefficient `1`, as
 `M.eulerPolynomial` has for every analytic L-function `M`; otherwise `PowerSeries.invOfUnit` gives a
 junk value. -/
 noncomputable def symmetricPowerDirichletSeries : ArithmeticFunction ℂ :=

@@ -6,14 +6,14 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDi
 
 The endomorphism ring (LMFDB `ec.q.endomorphism_ring`) of an elliptic curve `E` over a field `K` is
 the ring of its endomorphisms defined over `K`, Tau Ceti's `TauCeti.Isogeny.Hom E E`, with addition
-the group law on morphisms and multiplication composition. For an elliptic curve over `ℚ` it is
-`ℤ`: every endomorphism is the multiplication-by-`m` map `[m]` for a unique integer `m`.
+the group law on morphisms and multiplication composition. For an elliptic curve over `ℚ` it is `ℤ`:
+every endomorphism is the multiplication-by-`m` map `[m]` for a unique integer `m`.
 
-The proof reads an endomorphism `f` through the constant `c(f) ∈ ℚ` by which it scales the
-invariant differential, `f^*ω = c(f) ω` (`WeierstrassCurve.Affine.invariantDifferentialScalar`).
-The map `f ↦ c(f)` is an injective ring homomorphism `End(E) → ℚ`, and `c(f)` is a root of the
-monic integer polynomial `X² - t X + deg f`, so it is an integer `m`, since `ℤ` is integrally
-closed. Then `f` and `[m]` have the same constant, so `f = [m]`.
+The proof reads an endomorphism `f` through the constant `c(f) ∈ ℚ` by which it scales the invariant
+differential, `f^*ω = c(f) ω` (`WeierstrassCurve.Affine.invariantDifferentialScalar`). The map
+`f ↦ c(f)` is an injective ring homomorphism `End(E) → ℚ`, and `c(f)` is a root of the monic integer
+polynomial `X² - t X + deg f`, so it is an integer `m`, since `ℤ` is integrally closed. Then `f` and
+`[m]` have the same constant, so `f = [m]`.
 
 The ring isomorphism `ℤ ≃+* End(E)`, `m ↦ [m]`, is then
 `WeierstrassCurve.intRingEquivOfNotHasCM W.not_hasCM_of_rat`, and `m` acts on points as `P ↦ m • P`
@@ -45,9 +45,9 @@ lemma intCast_num_invariantDifferentialScalar (f : Hom W.toAffine W.toAffine) :
   rw [map_intCast, Affine.invariantDifferentialScalarHom_apply, ← hn, algebraMap_int_eq,
     Int.coe_castRingHom, Rat.num_intCast]
 
-/-- **The endomorphism ring of an elliptic curve over `ℚ` is `ℤ`** (LMFDB
-`ec.q.endomorphism_ring`): every endomorphism of `W` defined over `ℚ` is the multiplication-by-`m`
-map `[m]` for a unique integer `m`. -/
+/-- **The endomorphism ring of an elliptic curve over `ℚ` is `ℤ`** (LMFDB `ec.q.endomorphism_ring`):
+every endomorphism of `W` defined over `ℚ` is the multiplication-by-`m` map `[m]` for a unique
+integer `m`. -/
 lemma bijective_intCast_of_rat : Function.Bijective ((↑) : ℤ → Hom W.toAffine W.toAffine) :=
   ⟨Int.cast_injective, fun f ↦ ⟨_, W.intCast_num_invariantDifferentialScalar f⟩⟩
 

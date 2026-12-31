@@ -33,13 +33,12 @@ The cyclic group `C_n` is `ZMod n`, and the product of the cyclic groups of a li
 
 ## Main results
 
-* `AddCommGroup.exists_isChain_dvd_addEquiv_pi_zmod`: a finite abelian group is a product of
-  cyclic groups of orders `n₁ ∣ n₂ ∣ ⋯ ∣ nₖ`, all larger than `1`.
+* `AddCommGroup.exists_isChain_dvd_addEquiv_pi_zmod`: a finite abelian group is a product of cyclic
+  groups of orders `n₁ ∣ n₂ ∣ ⋯ ∣ nₖ`, all larger than `1`.
 * `AddCommGroup.smithAbelianInvariants_eq_iff`: the Smith abelian invariants are the unique such
   list.
-* `AddCommGroup.primaryAbelianInvariants_eq_iff`: the primary abelian invariants are the unique
-  list of prime powers, sorted first by the prime and then by size, whose cyclic groups have
-  product `A`.
+* `AddCommGroup.primaryAbelianInvariants_eq_iff`: the primary abelian invariants are the unique list
+  of prime powers, sorted first by the prime and then by size, whose cyclic groups have product `A`.
 * `CommGroup.smithAbelianInvariants_additive_eq_iff` and
   `CommGroup.primaryAbelianInvariants_additive_eq_iff`: the same characterisations for a
   multiplicative group `G`, whose invariants are those of `Additive G`.
@@ -320,9 +319,9 @@ variable (G) in
 `group.abelian_invariants`), or its elementary divisors: the unique list `[q₁, …, qₖ]` of prime
 powers `qᵢ = pᵢ ^ eᵢ`, sorted first by `pᵢ` and then increasingly for a fixed `pᵢ`, such that
 `A ≃ C_{q₁} × ⋯ × C_{qₖ}` (`AddCommGroup.primaryAbelianInvariants_eq_iff`). This is the primary
-decomposition of `A` (LMFDB `group.primary_decomposition`) written in the LMFDB order. Here `C_q`
-is `ZMod q`, the prime `pᵢ` is `Nat.minFac qᵢ`, and the invariants of a multiplicative group `G`
-are those of `Additive G` (`CommGroup.primaryAbelianInvariants_additive_eq_iff`). -/
+decomposition of `A` (LMFDB `group.primary_decomposition`) written in the LMFDB order. Here `C_q` is
+`ZMod q`, the prime `pᵢ` is `Nat.minFac qᵢ`, and the invariants of a multiplicative group `G` are
+those of `Additive G` (`CommGroup.primaryAbelianInvariants_additive_eq_iff`). -/
 noncomputable def primaryAbelianInvariants : List ℕ :=
   (exists_isPrimePow_pairwise_addEquiv_pi_zmod G).choose
 
@@ -365,15 +364,15 @@ private lemma nonempty_addEquiv_iff : Nonempty (Additive G ≃+ Π i : Fin L.len
 variable [Finite G]
 
 /-- **The Smith abelian invariants of a multiplicative group `G`**, those of `Additive G`, are the
-unique list of integers larger than `1`, each dividing the next, such that `G` is the product of
-the corresponding multiplicative cyclic groups. -/
+unique list of integers larger than `1`, each dividing the next, such that `G` is the product of the
+corresponding multiplicative cyclic groups. -/
 lemma smithAbelianInvariants_additive_eq_iff : smithAbelianInvariants (Additive G) = L ↔
     (∀ m ∈ L, 1 < m) ∧ L.IsChain (· ∣ ·) ∧
       Nonempty (G ≃* Π i : Fin L.length, Multiplicative (ZMod L[i])) := by
   rw [smithAbelianInvariants_eq_iff, nonempty_addEquiv_iff]
 
-/-- **The primary abelian invariants of a multiplicative group `G`**, those of `Additive G`, are
-the unique list of prime powers, sorted first by the prime and then by size, such that `G` is the
+/-- **The primary abelian invariants of a multiplicative group `G`**, those of `Additive G`, are the
+unique list of prime powers, sorted first by the prime and then by size, such that `G` is the
 product of the corresponding multiplicative cyclic groups. -/
 lemma primaryAbelianInvariants_additive_eq_iff : primaryAbelianInvariants (Additive G) = L ↔
     (∀ q ∈ L, IsPrimePow q) ∧ L.Pairwise (fun a b ↦ toLex (a.minFac, a) ≤ toLex (b.minFac, b)) ∧

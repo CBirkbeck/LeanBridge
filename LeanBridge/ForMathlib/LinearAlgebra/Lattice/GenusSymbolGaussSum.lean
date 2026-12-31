@@ -5,25 +5,25 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddity
 # The genus invariance of the canonical `2`-adic symbol and of the label
 
 The oddities of the compartments of Conway and Sloane's canonical `2`-adic symbol (LMFDB
-`lattice.conway_genus_symbol`), and hence the label of the genus (LMFDB `lattice.genus_label`),
-are determined by the genus invariants proved so far and the Gauss oddities `Θ_m` at the scales
-`2 ^ m` of type `II` (`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddity`). This file
-proves that these Gauss oddities are genus invariants, so that the canonical `2`-adic symbol and
-the label are genus invariants unconditionally.
+`lattice.conway_genus_symbol`), and hence the label of the genus (LMFDB `lattice.genus_label`), are
+determined by the genus invariants proved so far and the Gauss oddities `Θ_m` at the scales `2 ^ m`
+of type `II` (`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolOddity`). This file proves
+that these Gauss oddities are genus invariants, so that the canonical `2`-adic symbol and the label
+are genus invariants unconditionally.
 
 At a scale `2 ^ m` of type `II`, the dyadic Gauss sum of level `m + 1` of the localization
-`L ⊗ ℤ_2`, `Σ_(x ∈ L ⊗ ℤ_2 / 2 ^ (m + 1)) exp(2 π i B(x, x) / 2 ^ (m + 1))`, factors over the
-dyadic Jordan splitting `⊕_j 2 ^ j f_j`. The constituents with `j < m` contribute a positive real
-times `ε_j ^ (m - j) ζ₈ ^ t_j`, and the other ones a positive real, every term of their sums being
-`1`. The Gauss sum is thus a positive real times `ζ₈ ^ Θ_m`, and it is a genus invariant, which
+`L ⊗ ℤ_2`, `Σ_(x ∈ L ⊗ ℤ_2 / 2 ^ (m + 1)) exp(2 π i B(x, x) / 2 ^ (m + 1))`, factors over the dyadic
+Jordan splitting `⊕_j 2 ^ j f_j`. The constituents with `j < m` contribute a positive real times
+`ε_j ^ (m - j) ζ₈ ^ t_j`, and the other ones a positive real, every term of their sums being `1`.
+The Gauss sum is thus a positive real times `ζ₈ ^ Θ_m`, and it is a genus invariant, which
 determines `Θ_m`.
 
 ## Main results
 
-* `TauCeti.IntegralLattice.exists_dyadicGaussSum_eq`: the Gauss sum of level `m + 1` of the
-  dyadic localization is a positive real times `ζ₈ ^ Θ_m` at a scale of type `II`.
-* `TauCeti.IntegralLattice.SameGenus.dyadicGaussOddity_eq`: the Gauss oddities at the scales of
-  type `II` are genus invariants.
+* `TauCeti.IntegralLattice.exists_dyadicGaussSum_eq`: the Gauss sum of level `m + 1` of the dyadic
+  localization is a positive real times `ζ₈ ^ Θ_m` at a scale of type `II`.
+* `TauCeti.IntegralLattice.SameGenus.dyadicGaussOddity_eq`: the Gauss oddities at the scales of type
+  `II` are genus invariants.
 * `TauCeti.IntegralLattice.SameGenus.compartmentOddities_eq`: so are the oddities of the
   compartments of the canonical `2`-adic symbol.
 * `TauCeti.IntegralLattice.SameGenus.canonicalGenusLabel_congr`: so is the label of the genus.
@@ -66,9 +66,9 @@ variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module 
   {L : IntegralLattice V} {M : IntegralLattice W} [L.IsNondegenerate] [M.IsNondegenerate]
   (m : ℕ)
 
-/-- **The dyadic Gauss sum at a scale of type `II` has argument `ζ₈ ^ Θ_m`**: if the dyadic
-Jordan constituent of scale `2 ^ m` of `L` has type `II`, the Gauss sum of level `m + 1` of the
-dyadic localization of `L` is a positive real times `ζ₈ ^ Θ_m`, `Θ_m` being the Gauss oddity. -/
+/-- **The dyadic Gauss sum at a scale of type `II` has argument `ζ₈ ^ Θ_m`**: if the dyadic Jordan
+constituent of scale `2 ^ m` of `L` has type `II`, the Gauss sum of level `m + 1` of the dyadic
+localization of `L` is a positive real times `ζ₈ ^ Θ_m`, `Θ_m` being the Gauss oddity. -/
 lemma exists_dyadicGaussSum_eq (hm : L.dyadicJordanType m = .II) : ∃ r : ℝ, 0 < r ∧
     (L.localIntegralForm 2).dyadicGaussSum (m + 1) =
       r * ZMod.stdAddChar (L.dyadicGaussOddity m) := by

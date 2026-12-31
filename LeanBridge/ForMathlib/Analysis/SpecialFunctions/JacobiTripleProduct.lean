@@ -26,8 +26,8 @@ the right converge to `∑_{n ∈ ℤ} zⁿ q^(n²) / ∏_{n ≥ 1} (1 - q^(2n))
 series (Tannery's theorem), while the products on the left converge to
 `∏_{n ≥ 1} (1 + z q^(2n-1)) (1 + z⁻¹ q^(2n-1))`.
 
-Neither the triple product nor its limit argument is in Mathlib or Tau Ceti, but some general
-facts used here are. Mathlib's `ModularForm.multipliable_one_sub_pow` is the complex case of the
+Neither the triple product nor its limit argument is in Mathlib or Tau Ceti, but some general facts
+used here are. Mathlib's `ModularForm.multipliable_one_sub_pow` is the complex case of the
 convergence of `∏_{n ≥ 1} (1 - qⁿ)`. Tau Ceti has, at the pin, that convergence and the nonvanishing
 of the product in any complete normed field (`TauCeti.multipliable_one_sub_pow_mul`,
 `TauCeti.tprod_one_sub_pow_ne_zero`), the absolute convergence of the theta series of the Tate curve

@@ -486,8 +486,8 @@ lemma hasSum_setIntegral_shimuraSeedTerm (hg : g ∈ halfIntegralWeightCuspSpace
     (summable_integral_norm_shimuraSeedTerm ψ w l hg h4)
 
 /-- The integral
-`∫₀^∞ y ^ (-3/2) e^{-4 π b² y - π v² n² / (4 y)} G_l(-i v b y + i v² n / 4, v² y / (16 π)) dy`
-in the unfolding of the Petersson product against **Niwa's kernel** (LMFDB
+`∫₀^∞ y ^ (-3/2) e^{-4 π b² y - π v² n² / (4 y)} G_l(-i v b y + i v² n / 4, v² y / (16 π)) dy` in
+the unfolding of the Petersson product against **Niwa's kernel** (LMFDB
 `cmf.shimura_correspondence`), for `G_l = gaussCoeff l`. -/
 noncomputable def shimuraYIntegral (v n : ℝ) (b : ℤ) : ℂ :=
   ∫ y in Ioi (0 : ℝ), ((y ^ (-(3 / 2) : ℝ) * Real.exp (-(4 * π * (b : ℝ) ^ 2 * y) -

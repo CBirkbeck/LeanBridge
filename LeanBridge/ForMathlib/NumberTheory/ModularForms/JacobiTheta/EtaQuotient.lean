@@ -20,9 +20,9 @@ product for `θ` into quotients of values of the Dedekind eta function
 
 These are the product expansion and the two eta quotients of the LMFDB knowl
 `mf.half_integral_weight.theta`, for the theta function `∑ e^{πizn²}` that the knowl writes. That
-function is a modular form of weight `1/2` for the theta group, not of level `4`; the theta
-function of level `4` is `θ(2z) = ∑_{n ∈ ℤ} e^{2πin²z}`, for which the same identities are restated
-in `LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ThetaProduct`.
+function is a modular form of weight `1/2` for the theta group, not of level `4`; the theta function
+of level `4` is `θ(2z) = ∑_{n ∈ ℤ} e^{2πin²z}`, for which the same identities are restated in
+`LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.ThetaProduct`.
 
 Tau Ceti has, at the pin, the Euler-product bookkeeping that private lemmas do here: the splitting
 of `∏_{n ≥ 1} (1 - qⁿ)` by the parity of `n`

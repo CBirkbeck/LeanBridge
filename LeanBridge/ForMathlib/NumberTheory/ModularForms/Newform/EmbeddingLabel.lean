@@ -11,9 +11,9 @@ LMFDB label is `N.k.a.x.c.j` (LMFDB `cmf.embedding_label`):
 * `N.k.a.x` is the label of the newform orbit of `f` (LMFDB `cmf.label`);
 * `N.c` is the Conrey label of the character `ι ∘ χ` of `ι(f)`
   (`HeckeRing.GL2.Newform.IsEmbedding.χ_apply`);
-* `j` is the index of `ι` among the embeddings with the same character, these being ordered by
-  the sequences `(ι(a₁), ι(a₂), …)`, compared lexicographically, complex numbers being compared by
-  their real parts and then by their imaginary parts.
+* `j` is the index of `ι` among the embeddings with the same character, these being ordered by the
+  sequences `(ι(a₁), ι(a₂), …)`, compared lexicographically, complex numbers being compared by their
+  real parts and then by their imaginary parts.
 
 This is the label `HeckeRing.GL2.Newform.lmfdbLabel` of the newform `ι(f)`. Its last component is
 defined there through the newforms of the orbit with the nebentypus of `ι(f)`. It is the knowl's
@@ -31,10 +31,10 @@ determine the embedding.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.IsEmbedding.lmfdbLabel_toLabel`: the label of `ι(f)` begins with the
-  label `N.k.a.x` of the orbit of `f`.
-* `HeckeRing.GL2.Newform.IsEmbedding.lmfdbEmbeddingKey_eq`: the newforms of the orbit are ordered
-  by the sequences `(ι(a₁), ι(a₂), …)`.
+* `HeckeRing.GL2.Newform.IsEmbedding.lmfdbLabel_toLabel`: the label of `ι(f)` begins with the label
+  `N.k.a.x` of the orbit of `f`.
+* `HeckeRing.GL2.Newform.IsEmbedding.lmfdbEmbeddingKey_eq`: the newforms of the orbit are ordered by
+  the sequences `(ι(a₁), ι(a₂), …)`.
 * `HeckeRing.GL2.Newform.IsEmbedding.lmfdbEmbeddingIndex_eq`: the index `j` of `ι(f)` is the
   position of `ι` among the embeddings with the same character.
 * `HeckeRing.GL2.Newform.IsEmbedding.lmfdbLabel_eq_iff`: two embeddings of a newform have the same
@@ -72,8 +72,8 @@ lemma IsEmbedding.lmfdbEmbeddingKey_eq (hι : f.IsEmbedding g ι) :
 
 /-- **The index `j` of `ι(f)` is the position of `ι` among the embeddings with its character**
 (LMFDB `cmf.embedding_label`): one more than the number of embeddings `ι'` of the coefficient field
-of `f` that induce the same embedding of the field of values of the nebentypus as `ι`, that is
-with `ι' ∘ χ = ι ∘ χ`, and whose sequence `(ι'(a₁), ι'(a₂), …)` is lexicographically smaller. -/
+of `f` that induce the same embedding of the field of values of the nebentypus as `ι`, that is with
+`ι' ∘ χ = ι ∘ χ`, and whose sequence `(ι'(a₁), ι'(a₂), …)` is lexicographically smaller. -/
 lemma IsEmbedding.lmfdbEmbeddingIndex_eq (hι : f.IsEmbedding g ι) : g.lmfdbEmbeddingIndex =
     {ι' | ι'.comp (IntermediateField.inclusion (CharacterField_le_CoefficientField f)) =
       ι.comp (IntermediateField.inclusion (CharacterField_le_CoefficientField f)) ∧

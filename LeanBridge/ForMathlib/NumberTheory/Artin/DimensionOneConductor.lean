@@ -8,11 +8,11 @@ import TauCeti.NumberTheory.NumberField.LocalGlobal.RamificationGroup
 
 A one-dimensional Artin representation `ρ` of `Gal(ℚ̄/ℚ)` (LMFDB `artin.dimensionone`) has abelian
 image, so its Artin field `K`, through whose Galois group `ρ` factors, is an abelian number field.
-By the Kronecker–Weber theorem (Tau Ceti's `TauCeti.ClassFieldTheory.kroneckerWeber`) every
-abelian number field `K ⊆ ℚ̄` lies in a cyclotomic field `ℚ(ζ_n)`, that is, `Gal(ℚ̄/ℚ(ζ_n))` fixes
-`K`. So `ρ` is trivial on `Gal(ℚ̄/ℚ(ζ_n))`, and its Dirichlet character `χ_ρ` modulo `n`
-(`Representation.dirichletCharacter`, through the canonical isomorphism
-`Gal(ℚ(ζ_n)/ℚ) ≅ (ℤ/nℤ)ˣ`) is defined for every one-dimensional Artin representation.
+By the Kronecker–Weber theorem (Tau Ceti's `TauCeti.ClassFieldTheory.kroneckerWeber`) every abelian
+number field `K ⊆ ℚ̄` lies in a cyclotomic field `ℚ(ζ_n)`, that is, `Gal(ℚ̄/ℚ(ζ_n))` fixes `K`. So
+`ρ` is trivial on `Gal(ℚ̄/ℚ(ζ_n))`, and its Dirichlet character `χ_ρ` modulo `n`
+(`Representation.dirichletCharacter`, through the canonical isomorphism `Gal(ℚ(ζ_n)/ℚ) ≅ (ℤ/nℤ)ˣ`)
+is defined for every one-dimensional Artin representation.
 
 The conductor of `χ_ρ` is the least `d` with `K ⊆ ℚ(ζ_d)`, the conductor of the abelian field `K`
 (`NumberField.abelianConductor`). It is also the Artin conductor of `ρ` (LMFDB `artin.conductor`):
@@ -20,12 +20,12 @@ for every abelian number field `K ⊆ ℚ̄` and every representation `ρ'` of `
 `ρ` factors, `∏_p p ^ f(ρ', p)` with `f(ρ', p) = ∑_i (g_i / g_0) (1 - dim V^{G_i})`
 (`Representation.artinConductor`) is the conductor of `χ_ρ`. At a prime `w` of `K` above `p`, the
 ramification groups `G_i` of `w` are the lower ramification groups of `K_w/ℚ_p`, so `f(ρ', p)` is
-the right-hand side of Serre's formula `f(χ) #G_0 = ∑_{χ(G_i) ≠ 1} #G_i` for the restriction `χ`
-of `ρ'` to the decomposition group of `w`. By Tau Ceti's local–global dictionary for conductors,
-`f(χ)` is the exponent of `p` in the conductor of the fixed field of `ker ρ'`, which is the Artin
-field of `ρ`. Thus the Artin conductor of a one-dimensional Artin representation is a positive
-integer `N`, `ρ` is trivial on `Gal(ℚ̄/ℚ(ζ_N))`, and the Dirichlet character of `ρ` modulo `N` is
-primitive: its modulus is the conductor of `ρ`, as the knowl says.
+the right-hand side of Serre's formula `f(χ) #G_0 = ∑_{χ(G_i) ≠ 1} #G_i` for the restriction `χ` of
+`ρ'` to the decomposition group of `w`. By Tau Ceti's local–global dictionary for conductors, `f(χ)`
+is the exponent of `p` in the conductor of the fixed field of `ker ρ'`, which is the Artin field of
+`ρ`. Thus the Artin conductor of a one-dimensional Artin representation is a positive integer `N`,
+`ρ` is trivial on `Gal(ℚ̄/ℚ(ζ_N))`, and the Dirichlet character of `ρ` modulo `N` is primitive: its
+modulus is the conductor of `ρ`, as the knowl says.
 
 ## Main results
 
@@ -37,8 +37,8 @@ primitive: its modulus is the conductor of `ρ`, as the knowl says.
 * `Representation.IsArtin.exists_ker_cyclotomicCharacterMod_le` (LMFDB `artin.dimensionone`): every
   one-dimensional Artin representation is trivial on `Gal(ℚ̄/ℚ(ζ_n))` for some `n ≥ 1`, so that its
   Dirichlet character is defined.
-* `Representation.IsArtin.conductor_dirichletCharacter`: the conductor of the Dirichlet character
-  of `ρ` is the conductor of the Artin field of `ρ`.
+* `Representation.IsArtin.conductor_dirichletCharacter`: the conductor of the Dirichlet character of
+  `ρ` is the conductor of the Artin field of `ρ`.
 * `Representation.artinConductorExponentAt_eq_exponent` and
   `Representation.artinConductor_eq_absNorm`: for a one-dimensional representation of the Galois
   group of an abelian number field, the exponent of the Artin conductor at a prime is the exponent
@@ -194,8 +194,8 @@ lemma artinConductorExponent_eq_factorization (hV : finrank ℂ V = 1) (p : Nat.
   rw [ρ.artinConductorExponent_eq w.asIdeal p, artinConductorExponentAt_eq_exponent hV v w,
     exponent_eq_factorization_absNorm, hv]
 
-/-- **The Artin conductor of a one-dimensional representation is the conductor of its field**: for
-a one-dimensional representation `ρ` of the Galois group of an abelian number field, the Artin
+/-- **The Artin conductor of a one-dimensional representation is the conductor of its field**: for a
+one-dimensional representation `ρ` of the Galois group of an abelian number field, the Artin
 conductor `∏_p p ^ f(ρ, p)` is the absolute norm of the conductor of the fixed field of `ker ρ`, a
 positive integer. -/
 lemma artinConductor_eq_absNorm (hV : finrank ℂ V = 1) : ρ.artinConductor =
@@ -239,8 +239,8 @@ lemma ker_cyclotomicCharacterMod_le_iff (h : ρ.IsArtin) :
 
 /-- **Every one-dimensional Artin representation factors through a cyclotomic field** (LMFDB
 `artin.dimensionone`): by the Kronecker–Weber theorem, `ρ` is trivial on `Gal(ℚ̄/ℚ(ζ_n))` for some
-`n ≥ 1`, so that its Dirichlet character `Representation.dirichletCharacter` modulo `n` is
-defined. -/
+`n ≥ 1`, so that its Dirichlet character `Representation.dirichletCharacter` modulo `n` is defined.
+-/
 lemma exists_ker_cyclotomicCharacterMod_le (h : ρ.IsArtin) (hV : finrank ℂ V = 1) :
     ∃ n : ℕ, ∃ _ : NeZero n, (cyclotomicCharacterMod n).ker ≤ ρ.ker := by
   have : FiniteDimensional ℚ ρ.artinField := h.finiteDimensional
@@ -296,9 +296,9 @@ lemma map_fixedField_ker_eq_artinField (h : ρ.IsArtin)
 variable [NumberField K] [IsAbelianGalois ℚ K]
 
 /-- **The Artin conductor of a one-dimensional Artin representation is the conductor of its Artin
-field**: for every abelian number field `K ⊆ ℚ̄` and every representation `ρ'` of `Gal(K/ℚ)`
-through which `ρ` factors, the Artin conductor of `ρ'` is the conductor of the Artin field of `ρ`,
-whatever `K`. -/
+field**: for every abelian number field `K ⊆ ℚ̄` and every representation `ρ'` of `Gal(K/ℚ)` through
+which `ρ` factors, the Artin conductor of `ρ'` is the conductor of the Artin field of `ρ`, whatever
+`K`. -/
 lemma artinConductor_eq_abelianConductor (h : ρ.IsArtin) (hV : finrank ℂ V = 1)
     (hρ' : ∀ σ, ρ' (AlgEquiv.restrictNormalHom K σ) = ρ σ) :
     haveI : FiniteDimensional ℚ ρ.artinField := h.finiteDimensional
@@ -320,10 +320,10 @@ lemma artinConductor_eq_conductor_dirichletCharacter (h : ρ.IsArtin) (hV : finr
     ρ'.artinConductor = (ρ.dirichletCharacter hn).conductor := by
   rw [h.artinConductor_eq_abelianConductor hV hρ', h.conductor_dirichletCharacter hV hn]
 
-/-- **A one-dimensional Artin representation factors through the cyclotomic field of its
-conductor** (LMFDB `artin.dimensionone`): if the Artin conductor of `ρ`, computed in any abelian
-number field `K` through which it factors, is the integer `N`, then `ρ` is trivial on
-`Gal(ℚ̄/ℚ(ζ_N))`, so that its Dirichlet character modulo `N` is defined. -/
+/-- **A one-dimensional Artin representation factors through the cyclotomic field of its conductor**
+(LMFDB `artin.dimensionone`): if the Artin conductor of `ρ`, computed in any abelian number field
+`K` through which it factors, is the integer `N`, then `ρ` is trivial on `Gal(ℚ̄/ℚ(ζ_N))`, so that
+its Dirichlet character modulo `N` is defined. -/
 lemma ker_cyclotomicCharacterMod_le_of_natCast_eq (h : ρ.IsArtin) (hV : finrank ℂ V = 1)
     (hρ' : ∀ σ, ρ' (AlgEquiv.restrictNormalHom K σ) = ρ σ) (hN : (N : ℝ) = ρ'.artinConductor) :
     (cyclotomicCharacterMod N).ker ≤ ρ.ker := by

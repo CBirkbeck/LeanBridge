@@ -13,9 +13,9 @@ is equivalent to a diagonal form `a₁ x₁² + ⋯ + aₙ xₙ²` with `aᵢ �
 solution since `a₁ x²` and `c - a₂ y²` take `(q + 1) / 2` values each
 (`FiniteField.exists_root_sum_quadratic`). The product of the reflections in vectors of norms `a`
 and `1` has spinor norm the class of `a`, so the spinor norm is onto and `Ω(Q)` has index `2` in
-`SO(Q)`. This covers the isotropic and the anisotropic planes (`n = 2`) as well as every `n ≥ 3`,
-so `Ω(2m + 1, q)` and `Ω^±(2m, q)` have index `2` for `m ≥ 1`. For `n ≤ 1` the group `SO(Q)` is
-trivial and `Ω(Q) = SO(Q)` has index `1`: the index `2` of the LMFDB's text fails for `Ω(1, q)`.
+`SO(Q)`. This covers the isotropic and the anisotropic planes (`n = 2`) as well as every `n ≥ 3`, so
+`Ω(2m + 1, q)` and `Ω^±(2m, q)` have index `2` for `m ≥ 1`. For `n ≤ 1` the group `SO(Q)` is trivial
+and `Ω(Q) = SO(Q)` has index `1`: the index `2` of the LMFDB's text fails for `Ω(1, q)`.
 
 ## Main results
 
@@ -59,8 +59,8 @@ namespace FiniteField
 
 variable (F)
 
-/-- **The squares have index `2` in the unit group of a finite field of odd characteristic**: a
-unit `u` is a square exactly when `u ^ (q / 2) = 1`, and otherwise `u ^ (q / 2) = -1`. -/
+/-- **The squares have index `2` in the unit group of a finite field of odd characteristic**: a unit
+`u` is a square exactly when `u ^ (q / 2) = 1`, and otherwise `u ^ (q / 2) = -1`. -/
 lemma index_square_units : (Subgroup.square Fˣ).index = 2 := by
   let : Fintype F := Fintype.ofFinite F
   have hF : ringChar F ≠ 2 := fun h ↦ Invertible.ne_zero (2 : F) <| by
@@ -110,8 +110,8 @@ lemma exists_apply_eq_of_two_le_finrank (hQ : Q.Nondegenerate) (hV : 2 ≤ finra
   linear_combination hxy
 
 /-- **The spinor norm of a nondegenerate quadratic form in at least two variables over a finite
-field of odd characteristic is onto**: the reflections in vectors of norms `a` and `1` have
-product of spinor norm the class of `a`. -/
+field of odd characteristic is onto**: the reflections in vectors of norms `a` and `1` have product
+of spinor norm the class of `a`. -/
 lemma spinorNorm_surjective_of_two_le_finrank (hQ : Q.Nondegenerate) (hV : 2 ≤ finrank F V) :
     Function.Surjective (CliffordAlgebra.spinorNorm Q hQ) := by
   intro s

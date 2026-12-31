@@ -11,16 +11,16 @@ A simple abelian variety of dimension `g` has complex multiplication if its endo
 `TauCeti.AlgebraicGeometry.AbelianVariety.End`.
 
 The LMFDB's equivalent description of complex multiplication, that `End(A)` is an order in a CM
-field of degree `2g`, needs `End(A)` to be a finitely generated free `ℤ`-module, which Tau Ceti
-does not have yet.
+field of degree `2g`, needs `End(A)` to be a finitely generated free `ℤ`-module, which Tau Ceti does
+not have yet.
 
 ## Main definitions
 
 * `TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra`: the endomorphism algebra `End(A) ⊗ ℚ`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.EndAlgebra.congr`: the isomorphism of endomorphism
   algebras induced by an isomorphism of abelian varieties.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.HasComplexMultiplication`
-  (LMFDB `ag.complex_multiplication`).
+* `TauCeti.AlgebraicGeometry.AbelianVariety.HasComplexMultiplication` (LMFDB
+  `ag.complex_multiplication`).
 
 ## Main results
 
@@ -46,8 +46,8 @@ through `Algebra.TensorProduct.leftAlgebra`. -/
 abbrev EndAlgebra : Type u :=
   ℚ ⊗[ℤ] End A
 
-/-- An isomorphism of abelian varieties `A ≅ B` induces an isomorphism of `ℚ`-algebras between
-their endomorphism algebras, by conjugation. -/
+/-- An isomorphism of abelian varieties `A ≅ B` induces an isomorphism of `ℚ`-algebras between their
+endomorphism algebras, by conjugation. -/
 noncomputable def EndAlgebra.congr (e : A ≅ B) : A.EndAlgebra ≃ₐ[ℚ] B.EndAlgebra :=
   Algebra.TensorProduct.congr .refl (End.congr e).toIntAlgEquiv
 
@@ -56,8 +56,8 @@ variable (A) in
 `ag.complex_multiplication`), or is CM, if its endomorphism algebra `End(A) ⊗ ℚ` is a CM field of
 degree `2g`: it is isomorphic as a `ℚ`-algebra to a CM number field `F` with `[F : ℚ] = 2g`.
 
-Simplicity is simplicity over `K`, `LeanBridge.AbelianVariety.IsSimple`, as the word "simple" of
-the LMFDB's text says, and the endomorphisms are those defined over `K`, as in LMFDB
+Simplicity is simplicity over `K`, `LeanBridge.AbelianVariety.IsSimple`, as the word "simple" of the
+LMFDB's text says, and the endomorphisms are those defined over `K`, as in LMFDB
 `ag.endomorphism_algebra`; the knowl's link on "simple" points to geometric simplicity, LMFDB
 `ag.geom_simple`, instead. -/
 def HasComplexMultiplication : Prop :=

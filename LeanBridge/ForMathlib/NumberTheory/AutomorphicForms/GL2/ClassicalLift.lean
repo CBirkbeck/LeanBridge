@@ -19,11 +19,11 @@ decomposition, since `GL₂(𝔸_ℚ^f) = GL₂(ℚ)⁺ K₁(N)` by strong appro
 `|det x| ^ (k - 1)`, the normalisation makes `Φ_f` invariant under the positive scalars, and
 `Φ_f(x) = det(x) ^ (k / 2) (c i + d) ^ (-k) f(x i)` for `x = (a, b; c, d)` of positive determinant.
 
-This file proves that `φ_f` is left invariant under `GL₂(ℚ)` and right invariant under `K₁(N)`,
-that it is `K_∞`-finite, that it is smooth in the archimedean variable when `f` is holomorphic, and
-that it is bounded, so of moderate growth, when `f` is a cusp form. Its Casimir eigenvalue, its
-central character, its cuspidality and its Hecke eigenvalues are in the files
-`ClassicalLiftCasimir`, `ClassicalLiftCentral`, `ClassicalLiftCuspidal` and `ClassicalLiftHecke`.
+This file proves that `φ_f` is left invariant under `GL₂(ℚ)` and right invariant under `K₁(N)`, that
+it is `K_∞`-finite, that it is smooth in the archimedean variable when `f` is holomorphic, and that
+it is bounded, so of moderate growth, when `f` is a cusp form. Its Casimir eigenvalue, its central
+character, its cuspidality and its Hecke eigenvalues are in the files `ClassicalLiftCasimir`,
+`ClassicalLiftCentral`, `ClassicalLiftCuspidal` and `ClassicalLiftHecke`.
 
 ## Main definitions
 
@@ -250,8 +250,8 @@ lemma classicalFun_map_mul_of_pos
     exact hf _ (TauCeti.conjJ_mem_Gamma1 hg)
 
 /-- **`Φ_f` is invariant under the rational matrices of level `K₁(N)`**: `Φ_f(δ x) = Φ_f(x)` for
-`δ ∈ GL₂(ℚ)` whose finite component lies in `K₁(N)`, when `f` is invariant under `Γ₁(N)` in
-weight `k`. For `det δ > 0` such a `δ` lies in `Γ₁(N)`, and for `det δ < 0` so does `J δ`. -/
+`δ ∈ GL₂(ℚ)` whose finite component lies in `K₁(N)`, when `f` is invariant under `Γ₁(N)` in weight
+`k`. For `det δ > 0` such a `δ` lies in `Γ₁(N)`, and for `det δ < 0` so does `J δ`. -/
 lemma classicalFun_map_mul
     (hf : ∀ g ∈ CongruenceSubgroup.Gamma1 N, f ∣[k] SpecialLinearGroup.mapGL ℝ g = f)
     (hδ : GeneralLinearGroup.map (algebraMap ℚ 𝔸ᶠ[ℚ]) δ ∈ levelOne (Ideal.span {(N : 𝓞 ℚ)})) :
@@ -305,8 +305,8 @@ lemma toInf_ofGlobal_mul_ofInf_mul_ofFin (γ : GL (Fin 2) ℚ) (x : GL (Fin 2) (
   rw [map_mul, map_mul, toInf_ofInf, toInf_ofFin, mul_one]
 
 /-- **The master formula of the adelic lift**: `φ_f(γ x u) = Φ_f(x)` for every `γ ∈ GL₂(ℚ)`,
-`x ∈ GL₂(ℝ)` and `u ∈ K₁(N)`. Two such decompositions of an element differ by a matrix
-`δ ∈ GL₂(ℚ)` whose finite component lies in `K₁(N)`, and `Φ_f(δ x) = Φ_f(x)` for such `δ`. -/
+`x ∈ GL₂(ℝ)` and `u ∈ K₁(N)`. Two such decompositions of an element differ by a matrix `δ ∈ GL₂(ℚ)`
+whose finite component lies in `K₁(N)`, and `Φ_f(δ x) = Φ_f(x)` for such `δ`. -/
 lemma adelicLift_apply
     (hf : ∀ g ∈ CongruenceSubgroup.Gamma1 N, f ∣[k] SpecialLinearGroup.mapGL ℝ g = f)
     (γ : GL (Fin 2) ℚ) (x : GL (Fin 2) (mixedSpace ℚ)) {u : GL (Fin 2) 𝔸ᶠ[ℚ]}
@@ -625,8 +625,8 @@ lemma slash_mapGL_eq_of_mem_gamma1 :
 
 variable [NeZero N]
 
-/-- **The adelic lift of a cusp form is bounded**, as `|Φ_f(h)| = (im h i) ^ (k / 2) |f(h i)|`
-for `det h > 0`. -/
+/-- **The adelic lift of a cusp form is bounded**, as `|Φ_f(h)| = (im h i) ^ (k / 2) |f(h i)|` for
+`det h > 0`. -/
 lemma exists_norm_adelicLift_le : ∃ C, ∀ g, ‖adelicLift N k f g‖ ≤ C := by
   rcases CuspFormClass.exists_bound f with ⟨C, hC⟩
   refine ⟨C, fun g ↦ ?_⟩

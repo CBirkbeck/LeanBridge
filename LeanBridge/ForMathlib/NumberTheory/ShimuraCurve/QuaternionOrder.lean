@@ -20,16 +20,15 @@ its discriminant is the product of the ramified primes. An order `O` of `B` (LMF
 `|det (trd(x_i x_j))|` for a `ℤ`-basis `x₁, …, x₄` of `O`, a perfect square whose square root is the
 reduced discriminant. An Eichler order is an intersection of two maximal orders; over `ℚ` its
 reduced discriminant is `D M` with `D = disc(B)` and `gcd(D, M) = 1`, and `M` is its level (proved
-in `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EichlerOrderLevelExistence`). A
-polarization of an order `O` in an indefinite division quaternion algebra is a unit `μ` with
-`μ² ∈ ℤ_{<0}` and `trd(μ x) ∈ ℤ` for all `x ∈ O`, and its degree is the squarefree part of
-`nrd(μ) / discrd(O)`.
+in `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EichlerOrderLevelExistence`). A polarization of
+an order `O` in an indefinite division quaternion algebra is a unit `μ` with `μ² ∈ ℤ_{<0}` and
+`trd(μ x) ∈ ℤ` for all `x ∈ O`, and its degree is the squarefree part of `nrd(μ) / discrd(O)`.
 
 The algebra `B` is any `ℚ`-algebra here, and is a quaternion algebra in the intended applications;
-the reduced trace and norm are given by the formulas above, which agree with Mathlib's
-presentation (`QuaternionAlgebra.ratReducedTrace_quaternionAlgebra` and
-`QuaternionAlgebra.reducedNorm_quaternionAlgebra`). The facts that make the discriminants
-meaningful are proved for quaternion algebras over `ℚ` in
+the reduced trace and norm are given by the formulas above, which agree with Mathlib's presentation
+(`QuaternionAlgebra.ratReducedTrace_quaternionAlgebra` and
+`QuaternionAlgebra.reducedNorm_quaternionAlgebra`). The facts that make the discriminants meaningful
+are proved for quaternion algebras over `ℚ` in
 `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionRamification` and
 `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrderDiscriminant`: the ramified primes
 are finitely many, and the discriminant of an order does not depend on the basis and is the square
@@ -111,8 +110,8 @@ def IsDivision : Prop :=
   ∀ y : B, y ≠ 0 → IsUnit y
 
 /-- A quaternion algebra `B` over `ℚ` is **indefinite** if it is split at the infinite place: the
-real algebra `ℝ ⊗ B`, which is either Hamilton's quaternions or `M₂(ℝ)`, is not a division
-algebra. -/
+real algebra `ℝ ⊗ B`, which is either Hamilton's quaternions or `M₂(ℝ)`, is not a division algebra.
+-/
 def IsIndefinite : Prop :=
   ¬∀ y : ℝ ⊗[ℚ] B, y ≠ 0 → IsUnit y
 
@@ -146,12 +145,12 @@ noncomputable def quaternionDiscOfBasis (x : Module.Basis (Fin 4) ℤ O) : ℚ :
 
 open scoped Classical in
 /-- The **discriminant** `disc(O) = |det (trd(x_i x_j))_{i,j}|` of an order `O` of a quaternion
-algebra over `ℚ` (LMFDB `shimcurve.disco`), for a `ℤ`-basis `x₁, …, x₄` of `O`, chosen here, and
-`0` when `O` has no basis of four elements, which does not happen for an order
+algebra over `ℚ` (LMFDB `shimcurve.disco`), for a `ℤ`-basis `x₁, …, x₄` of `O`, chosen here, and `0`
+when `O` has no basis of four elements, which does not happen for an order
 (`Subalgebra.nonempty_basis_of_isQuaternionOrder`). It does not depend on the basis
 (`Subalgebra.quaternionDisc_eq_quaternionDiscOfBasis`), since a change of basis multiplies the
-determinant by the square `1` of the determinant `±1` of an integral matrix with integral
-inverse. -/
+determinant by the square `1` of the determinant `±1` of an integral matrix with integral inverse.
+-/
 noncomputable def quaternionDisc : ℚ :=
   if h : Nonempty (Module.Basis (Fin 4) ℤ O) then O.quaternionDiscOfBasis h.some else 0
 
@@ -170,15 +169,15 @@ def IsMaximalQuaternionOrder : Prop :=
 open TauCeti IntegralOrder in
 variable {O} in
 /-- **LeanBridge's quaternion orders are Tau Ceti's orders**: `O` is an order of `B` (LMFDB
-`shimcurve.order`) exactly when it is a `ℤ`-order of the `ℚ`-algebra `B` in the sense of Tau
-Ceti's `TauCeti.IntegralOrder.IsOrder`. -/
+`shimcurve.order`) exactly when it is a `ℤ`-order of the `ℚ`-algebra `B` in the sense of Tau Ceti's
+`TauCeti.IntegralOrder.IsOrder`. -/
 lemma isQuaternionOrder_iff_isOrder : O.IsQuaternionOrder ↔ IsOrder ℚ O :=
   isOrder_iff_isFullLattice.symm
 
 open TauCeti IntegralOrder in
 variable {O} in
-/-- **LeanBridge's maximal quaternion orders are Tau Ceti's maximal orders**: `O` is a maximal
-order of `B` exactly when it is a maximal `ℤ`-order of `B` in the sense of Tau Ceti's
+/-- **LeanBridge's maximal quaternion orders are Tau Ceti's maximal orders**: `O` is a maximal order
+of `B` exactly when it is a maximal `ℤ`-order of `B` in the sense of Tau Ceti's
 `TauCeti.IntegralOrder.IsMaximalOrder`. -/
 lemma isMaximalQuaternionOrder_iff_isMaximalOrder :
     O.IsMaximalQuaternionOrder ↔ IsMaximalOrder ℚ O := by

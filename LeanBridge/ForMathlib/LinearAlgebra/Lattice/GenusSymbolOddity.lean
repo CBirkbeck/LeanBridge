@@ -3,16 +3,16 @@ import LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusLabelCanonical
 /-!
 # The oddities of the compartments of the canonical `2`-adic symbol
 
-In the canonical `2`-adic symbol of Conway and Sloane (LMFDB `lattice.conway_genus_symbol`;
-*Sphere Packings, Lattices and Groups*, Chapter 15, §7.3–7.6), formalised in
+In the canonical `2`-adic symbol of Conway and Sloane (LMFDB `lattice.conway_genus_symbol`; *Sphere
+Packings, Lattices and Groups*, Chapter 15, §7.3–7.6), formalised in
 `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolCanonical`, every compartment carries an
 oddity: the total oddity of its constituents plus `4` for every sign walk that touches it. The signs
 of the trains are genus invariants
 (`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolStopSign`); this file reduces the genus
 invariance of the oddities of the compartments to that of the following partial-sum invariants.
 
-For a Jordan decomposition `⊕_q q f_q` over the powers `q = 2 ^ k` and a scale `2 ^ m`, the
-*Gauss oddity* `Θ_m` is the oddity of `2 ^ m` times the partial sum `⊕_(q < 2 ^ m) q f_q`, that is
+For a Jordan decomposition `⊕_q q f_q` over the powers `q = 2 ^ k` and a scale `2 ^ m`, the *Gauss
+oddity* `Θ_m` is the oddity of `2 ^ m` times the partial sum `⊕_(q < 2 ^ m) q f_q`, that is
 `Σ_(k < m) (t_q + 4 [ε_q = -1] [m - k odd]) mod 8` with the oddities `t_q` and the signs `ε_q` of
 the constituents. When the constituent of scale `2 ^ m` has type `II` (zero constituents included),
 the Gauss sum `Σ_(x ∈ L ⊗ ℤ_2 / 2 ^ m) exp(2 π i x² / 2 ^ (m + 1))` is `ζ₈ ^ Θ_m` times a positive
@@ -28,15 +28,15 @@ scales without constituent of type `I`. A compartment `C`, of scales `2 ^ a, …
 and the signs of the trains. The proof is an induction on the constituents from the smallest scale:
 prepending a constituent to a symbol changes the canonical oddities of at most two compartments, by
 its oddity and by the sign walk between it and the next constituent
-(`TauCeti.IntegralLattice.DyadicBlock.map_canonicalOddity_cons_cons`). For a lattice, the
-oddities of the compartments of its canonical `2`-adic symbol, and so its label (LMFDB
+(`TauCeti.IntegralLattice.DyadicBlock.map_canonicalOddity_cons_cons`). For a lattice, the oddities
+of the compartments of its canonical `2`-adic symbol, and so its label (LMFDB
 `lattice.genus_label`), are genus invariants as soon as the Gauss oddities are, which they are
 (`LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolGaussSum`).
 
 ## Main definitions
 
-* `TauCeti.IntegralLattice.DyadicBlock.gaussOddity` (LMFDB `lattice.conway_genus_symbol`): the
-  Gauss oddity `Θ_m` of a `2`-adic symbol.
+* `TauCeti.IntegralLattice.DyadicBlock.gaussOddity` (LMFDB `lattice.conway_genus_symbol`): the Gauss
+  oddity `Θ_m` of a `2`-adic symbol.
 * `TauCeti.IntegralLattice.dyadicGaussOddity` (LMFDB `lattice.conway_genus_symbol`): the Gauss
   oddity `Θ_m` of a lattice, read off its chosen dyadic Jordan splitting.
 * `TauCeti.IntegralLattice.DyadicBlock.consWalk`, `TauCeti.IntegralLattice.DyadicBlock.signOddity`
@@ -49,8 +49,8 @@ oddities of the compartments of its canonical `2`-adic symbol, and so its label 
 * `TauCeti.IntegralLattice.DyadicBlock.map_canonicalOddity_eq_of_gaussOddity_eq`: the oddities of
   the compartments are determined by the scales, the types, the signs of the trains and the Gauss
   oddities.
-* `TauCeti.IntegralLattice.dyadicGaussOddity_eq_sum`: the Gauss oddity of a lattice is the sum
-  over all the scales below `2 ^ m`.
+* `TauCeti.IntegralLattice.dyadicGaussOddity_eq_sum`: the Gauss oddity of a lattice is the sum over
+  all the scales below `2 ^ m`.
 * `TauCeti.IntegralLattice.SameGenus.compartmentOddities_eq_of_dyadicGaussOddity_eq`: the oddities
   of the compartments of the canonical `2`-adic symbol are genus invariants once the Gauss oddities
   are.
@@ -130,10 +130,10 @@ lemma compartments_cons_cons : compartments (a :: b :: l) =
     simp [hall, hI.1]
 
 variable (a b l) in
-/-- The change, `4` or `0`, of the oddities of the compartments containing `a` or `b` brought by
-the sign walk between a constituent `a` and the first constituent `b` of the `2`-adic symbol
-`b :: l` (LMFDB `lattice.conway_genus_symbol`): `4` when `a` and `b` lie in the same train and the
-train of `b` in `b :: l` has sign `-1`. -/
+/-- The change, `4` or `0`, of the oddities of the compartments containing `a` or `b` brought by the
+sign walk between a constituent `a` and the first constituent `b` of the `2`-adic symbol `b :: l`
+(LMFDB `lattice.conway_genus_symbol`): `4` when `a` and `b` lie in the same train and the train of
+`b` in `b :: l` has sign `-1`. -/
 def consWalk : ZMod 8 :=
   if sameTrain a b = true ∧ trainSign ((trains (b :: l)).headD []) = -1 then 4 else 0
 
@@ -253,10 +253,9 @@ def signOddity : ZMod 8 :=
   if v = -1 then 4 else 0
 
 variable (l) in
-/-- The sum over the constituents `z` of a `2`-adic symbol `l` (LMFDB
-`lattice.conway_genus_symbol`) of the oddity of `z`, plus `4` when `z` has sign `-1` and `m + k`
-is odd, `2 ^ k` the scale of `z`: for a list of constituents of scales at least `2 ^ m`, the
-oddity of `2 ^ (-m)` times their sum. -/
+/-- The sum over the constituents `z` of a `2`-adic symbol `l` (LMFDB `lattice.conway_genus_symbol`)
+of the oddity of `z`, plus `4` when `z` has sign `-1` and `m + k` is odd, `2 ^ k` the scale of `z`:
+for a list of constituents of scales at least `2 ^ m`, the oddity of `2 ^ (-m)` times their sum. -/
 def parityOddity : ZMod 8 :=
   (l.map fun z ↦ z.oddity + if Odd (z.scale + m) then signOddity z.sign else 0).sum
 
@@ -611,8 +610,8 @@ lemma map_canonicalOddity_eq_modifyHead (hl : (x :: t).Pairwise fun a b ↦ a.sc
 variable (l) in
 /-- The **Gauss oddity** `Θ_m` (LMFDB `lattice.conway_genus_symbol`) of a `2`-adic symbol, given by
 the list `l` of its nonzero constituents `q f_q`: the sum over the constituents of scale
-`q = 2 ^ k < 2 ^ m` of the oddity `t_q`, plus `4` when the sign `ε_q` is `-1` and `m - k` is odd.
-It is the oddity of `2 ^ m` times the partial sum `⊕_(q < 2 ^ m) q f_q`. -/
+`q = 2 ^ k < 2 ^ m` of the oddity `t_q`, plus `4` when the sign `ε_q` is `-1` and `m - k` is odd. It
+is the oddity of `2 ^ m` times the partial sum `⊕_(q < 2 ^ m) q f_q`. -/
 def gaussOddity : ZMod 8 :=
   ((l.filter (·.scale < m)).map fun z ↦
     z.oddity + if Odd (m - z.scale) then signOddity z.sign else 0).sum
@@ -655,12 +654,12 @@ lemma gaussOddity_add_two_mul_eq_parityOddity (hl : ∀ z ∈ l, z.scale < m + 2
     omega
   simp only [h]
 
-/-- **The oddities of the compartments of the canonical `2`-adic symbol are determined by the
-Gauss oddities and the signs of the trains.** Let `l` and `l'` be lists of nonzero constituents
-of `2`-adic symbols, in strictly increasing order of scale, with the same scales and types, signs
-`±1`, and oddity `0` for the constituents of type `II`. If they have the same signs of the trains
-and the same Gauss oddity `Θ_m` at every scale `2 ^ m` without constituent of type `I` in `l`,
-then their canonical `2`-adic symbols have the same oddities of the compartments. -/
+/-- **The oddities of the compartments of the canonical `2`-adic symbol are determined by the Gauss
+oddities and the signs of the trains.** Let `l` and `l'` be lists of nonzero constituents of
+`2`-adic symbols, in strictly increasing order of scale, with the same scales and types, signs `±1`,
+and oddity `0` for the constituents of type `II`. If they have the same signs of the trains and the
+same Gauss oddity `Θ_m` at every scale `2 ^ m` without constituent of type `I` in `l`, then their
+canonical `2`-adic symbols have the same oddities of the compartments. -/
 lemma map_canonicalOddity_eq_of_gaussOddity_eq (hl : l.Pairwise fun a b ↦ a.scale < b.scale)
     (hdata : l.map (fun b ↦ (b.scale, b.type)) = l'.map (fun b ↦ (b.scale, b.type)))
     (hsign : ∀ z ∈ l, z.sign = 1 ∨ z.sign = -1) (hsign' : ∀ z ∈ l', z.sign = 1 ∨ z.sign = -1)
@@ -713,8 +712,8 @@ the partial sum `⊕_(q < 2 ^ m) q f_q`. When the constituent of scale `2 ^ m` h
 `ζ₈ ^ Θ_m` is the argument of the Gauss sum `Σ_(x ∈ L ⊗ ℤ_2 / 2 ^ m) exp(2 π i x² / 2 ^ (m + 1))`,
 so that `Θ_m` does not depend on the splitting and is a genus invariant: the sum is the product of
 those of the constituents, and that of a unimodular form `f` of rank `n` over `ℤ_2` modulo `2 ^ s`,
-`s ≥ 1`, is `2 ^ (n s / 2) ε ^ s ζ₈ ^ t` with the sign `ε` and the oddity `t` of `f`. This
-classical fact is proved in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolGaussSum`
+`s ≥ 1`, is `2 ^ (n s / 2) ε ^ s ζ₈ ^ t` with the sign `ε` and the oddity `t` of `f`. This classical
+fact is proved in `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolGaussSum`
 (`TauCeti.IntegralLattice.SameGenus.dyadicGaussOddity_eq`). -/
 noncomputable def dyadicGaussOddity : ZMod 8 :=
   DyadicBlock.gaussOddity L.dyadicConstituents m
@@ -733,8 +732,8 @@ lemma dyadicJordanOddity_eq_zero {k : ℕ} (hk : L.jordanRank 2 k = 0) :
   exact dvd_zero _
 
 /-- **The Gauss oddity is the sum over all the scales below `2 ^ m`**: `Θ_m` is the sum over
-`0 ≤ k < m` of the oddity `t_q` of the dyadic Jordan constituent of scale `q = 2 ^ k`, plus `4`
-when its sign `ε_q` is `-1` and `m - k` is odd, the zero constituents contributing `0`. -/
+`0 ≤ k < m` of the oddity `t_q` of the dyadic Jordan constituent of scale `q = 2 ^ k`, plus `4` when
+its sign `ε_q` is `-1` and `m - k` is odd, the zero constituents contributing `0`. -/
 lemma dyadicGaussOddity_eq_sum : L.dyadicGaussOddity m = ∑ k ∈ Finset.range m,
     (L.dyadicJordanOddity k +
       if Odd (m - k) then DyadicBlock.signOddity (L.dyadicJordanSign k) else 0) := by
@@ -765,8 +764,8 @@ lemma oddity_eq_zero_of_mem_dyadicConstituents (hz : z ∈ L.dyadicConstituents)
     (forall_mem_pow_dvd_of_dyadicJordanType_eq hII)
 
 /-- **The oddities of the compartments of the canonical `2`-adic symbol are genus invariants once
-the Gauss oddities are.** If `L` and `M` are in the same genus and have the same Gauss oddity
-`Θ_m` at every scale `2 ^ m` at which the dyadic Jordan constituent of `L` has type `II` (a genus
+the Gauss oddities are.** If `L` and `M` are in the same genus and have the same Gauss oddity `Θ_m`
+at every scale `2 ^ m` at which the dyadic Jordan constituent of `L` has type `II` (a genus
 invariant by Gauss sums: `SameGenus.dyadicGaussOddity_eq`, where this lemma is made unconditional as
 `SameGenus.compartmentOddities_eq`), then the canonical `2`-adic symbols of `L` and `M` have the
 same oddities of the compartments. -/
@@ -781,9 +780,9 @@ lemma SameGenus.compartmentOddities_eq_of_dyadicGaussOddity_eq (h : L.SameGenus 
     fun m hm ↦ hΘ m (dyadicJordanType_eq_of_typeTwoAt hm)
 
 /-- **The label of the genus is a genus invariant once the Gauss oddities are**: lattices in the
-same genus with the same Gauss oddities at the scales at which the dyadic Jordan constituent of
-`L` has type `II` (a genus invariant by Gauss sums: `SameGenus.dyadicGaussOddity_eq`, where this
-lemma is made unconditional as `SameGenus.canonicalGenusLabel_congr`) have the same label (LMFDB
+same genus with the same Gauss oddities at the scales at which the dyadic Jordan constituent of `L`
+has type `II` (a genus invariant by Gauss sums: `SameGenus.dyadicGaussOddity_eq`, where this lemma
+is made unconditional as `SameGenus.canonicalGenusLabel_congr`) have the same label (LMFDB
 `lattice.genus_label`). -/
 lemma SameGenus.canonicalGenusLabel_eq_of_dyadicGaussOddity_eq (h : L.SameGenus M)
     (hΘ : ∀ m, L.dyadicJordanType m = .II → L.dyadicGaussOddity m = M.dyadicGaussOddity m) :

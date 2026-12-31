@@ -8,20 +8,20 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Ramification
 A group `G` acting on `ℂ` by ring automorphisms, such as the group `Aut(ℂ)` of all field
 automorphisms of `ℂ`, acts on the isomorphism classes of algebraic Belyi pairs over `ℂ` by
 conjugating the coefficients (`TauCeti.AlgebraicBelyiPair.IsoClass.instMulAction`). This file shows
-that the action preserves the passport of a class: its degree, its monodromy group up to
-conjugacy and the cycle types of its permutation triples. The monodromy group is the Galois group
-of a Galois closure acting on the embeddings of the function field (LMFDB `belyi.group`), and
-conjugating the coefficients carries a Galois closure, its automorphisms and the embeddings into it
-to those of the conjugate pair. The cycle types are the ramification indices, which Tau Ceti shows
-to be preserved. So the classes with a given passport are a finite union of orbits, whose number is
-the number of Galois orbits of the passport (LMFDB `belyi.num_orbits`).
+that the action preserves the passport of a class: its degree, its monodromy group up to conjugacy
+and the cycle types of its permutation triples. The monodromy group is the Galois group of a Galois
+closure acting on the embeddings of the function field (LMFDB `belyi.group`), and conjugating the
+coefficients carries a Galois closure, its automorphisms and the embeddings into it to those of the
+conjugate pair. The cycle types are the ramification indices, which Tau Ceti shows to be preserved.
+So the classes with a given passport are a finite union of orbits, whose number is the number of
+Galois orbits of the passport (LMFDB `belyi.num_orbits`).
 
 ## Main definitions
 
 * `TauCeti.AlgebraicBelyiPair.conjAlgHomEquiv` and `TauCeti.AlgebraicBelyiPair.conjAutMulEquiv`:
   conjugating the coefficients is a bijection on embeddings and on automorphisms.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits`: the number of orbits of a group acting on `ℂ`
-  on the isomorphism classes with a given passport.
+* `TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits`: the number of orbits of a group acting on `ℂ` on
+  the isomorphism classes with a given passport.
 
 ## Main results
 
@@ -34,15 +34,15 @@ the number of Galois orbits of the passport (LMFDB `belyi.num_orbits`).
   common monodromy group and the same local data have the same passports.
 * `TauCeti.AlgebraicBelyiPair.IsoClass.hasPassport_smul_iff`: the Galois action preserves the
   passports.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits_le_passportSize`: there are at most as many
-  orbits as classes in a passport.
+* `TauCeti.AlgebraicBelyiPair.IsoClass.numOrbits_le_passportSize`: there are at most as many orbits
+  as classes in a passport.
 
 ## References
 
 * M. Musty, S. Schiavone, J. Sijsling and J. Voight, *A database of Belyi maps*, Proceedings of the
   Thirteenth Algorithmic Number Theory Symposium, Open Book Series 2 (2019), 375–392, §2.
-* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
-  d'Enfants*, LMS Student Texts 79, Cambridge University Press, 2012, §3.1 and §4.3.
+* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+  LMS Student Texts 79, Cambridge University Press, 2012, §3.1 and §4.3.
 -/
 
 universe u
@@ -138,8 +138,8 @@ lemma IsMonodromyGroup.smul (h : c.IsMonodromyGroup M) : (g • c).IsMonodromyGr
 lemma isMonodromyGroup_smul_iff : (g • c).IsMonodromyGroup M ↔ c.IsMonodromyGroup M :=
   ⟨fun h ↦ inv_smul_smul g c ▸ h.smul g⁻¹, fun h ↦ h.smul g⟩
 
-/-- **Two classes with a common monodromy group and the same local data have the same
-passports.** -/
+/-- **Two classes with a common monodromy group and the same local data have the same passports.**
+-/
 lemma hasPassport_iff_of_isMonodromyGroup (hc : c.IsMonodromyGroup M) (hd : d.IsMonodromyGroup M)
     (h : ∀ i, c.localData i = d.localData i) : c.HasPassport P ↔ d.HasPassport P := by
   rcases isMonodromyGroup_iff.mp hc with ⟨t, ht, rfl⟩

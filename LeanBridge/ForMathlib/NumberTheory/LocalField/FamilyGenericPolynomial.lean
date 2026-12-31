@@ -11,20 +11,20 @@ import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 Let `K` be a `p`-adic field with residue field of `q` elements, `I = [s_1, …, s_w]_ε^f` a Herbrand
 invariant and `e = ε p ^ w`. The family `I / K` (LMFDB `lf.family_polynomial`) is the set of
 `K`-isomorphism classes of the extensions of `K` of residue degree `f`, ramification index `e` and
-Swan slopes `s_1, …, s_w` (`IsNonarchimedeanLocalField.HerbrandInvariant.family`); it is an
-absolute family if `K = ℚ_p` and a relative family otherwise.
+Swan slopes `s_1, …, s_w` (`IsNonarchimedeanLocalField.HerbrandInvariant.family`); it is an absolute
+family if `K = ℚ_p` and a relative family otherwise.
 
 Following Monge, the LMFDB attaches to `I / K` a generic polynomial
 `f_I(x) = x ^ e + π ∑_σ f_σ π ^ j x ^ i`, `σ = j e + i` with `0 ≤ i < e`, over the ring of integers
 `𝒪_{K_f}` of the unramified extension `K_f` of degree `f`, `π` a uniformiser of `K`. The sum runs
 over the `D`-point `σ = 0`, the `A`- and `B`-points and the critical `C`-points of the Eisenstein
 diagram of `I` (LMFDB `lf.eisenstein_diagram`); the coefficients `f_σ` are indeterminates, written
-`d_0`, `a_σ`, `b_σ`, `c_σ` according to the type of the point. The semicanonical polynomials are
-its specialisations with `a_σ ∈ ℛ ∖ {0}`, `b_σ ∈ ℛ`, `c_σ ∈ S_σ` and `d_0 ∈ 𝒟`, where `ℛ ∋ 0, 1` is
-a set of representatives of the residue field `λ` of `K_f`, `S_σ ⊆ ℛ` a set of representatives of
-a quotient `λ / W_σ`, and `𝒟 ⊆ ℛ ∖ {0}` a set of representatives of `λ^× / (λ^×)^ε`, `𝒟 = {1}`
-when `gcd(ε, q ^ f - 1) = 1`. The knowl leaves the subgroups `W_σ` to Monge's reduction algorithm,
-and they are data here (`IsNonarchimedeanLocalField.HerbrandInvariant.SemicanonicalChoice`). The
+`d_0`, `a_σ`, `b_σ`, `c_σ` according to the type of the point. The semicanonical polynomials are its
+specialisations with `a_σ ∈ ℛ ∖ {0}`, `b_σ ∈ ℛ`, `c_σ ∈ S_σ` and `d_0 ∈ 𝒟`, where `ℛ ∋ 0, 1` is a
+set of representatives of the residue field `λ` of `K_f`, `S_σ ⊆ ℛ` a set of representatives of a
+quotient `λ / W_σ`, and `𝒟 ⊆ ℛ ∖ {0}` a set of representatives of `λ^× / (λ^×)^ε`, `𝒟 = {1}` when
+`gcd(ε, q ^ f - 1) = 1`. The knowl leaves the subgroups `W_σ` to Monge's reduction algorithm, and
+they are data here (`IsNonarchimedeanLocalField.HerbrandInvariant.SemicanonicalChoice`). The
 polynomials are defined over any commutative ring `R` with an element `π`, the LMFDB's case being
 `R = 𝒪_{K_f}`; over a discrete valuation ring with uniformiser `π` the semicanonical polynomials are
 Eisenstein polynomials of degree `e`. With Monge's subgroups `W_σ`, every extension in `I / K` is,
@@ -54,8 +54,8 @@ is inconsistent with its term `d_0 π_K` and with LMFDB `lf.eisenstein_diagram`;
 * `IsNonarchimedeanLocalField.HerbrandInvariant.genericPolynomial` (LMFDB `lf.family_polynomial`):
   the generic polynomial `f_I`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.SemicanonicalChoice`: the sets `ℛ`, `S_σ` and `𝒟`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.semicanonicalPolynomials`
-  (LMFDB `lf.family_polynomial`): the semicanonical polynomials.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.semicanonicalPolynomials` (LMFDB
+  `lf.family_polynomial`): the semicanonical polynomials.
 
 ## Main results
 
@@ -83,8 +83,8 @@ noncomputable def absoluteFamily : ExtensionFamily ℚ_[p] :=
 
 /-- The **indices** `σ = j e + i` of the terms of the generic polynomial of a Herbrand invariant
 `I`: the `D`-point `σ = 0`, the `A`- and `B`-points, and the critical `C`-points, those on the top
-border `s = s_j` of a band, of the Eisenstein diagram of `I`. They all lie in its strip
-`σ ≤ e s_w`. -/
+border `s = s_j` of a band, of the Eisenstein diagram of `I`. They all lie in its strip `σ ≤ e s_w`.
+-/
 noncomputable def genericIndices : Finset ℕ :=
   {σ ∈ Finset.range (⌊(I.ramificationIndex : ℚ) * I.swanSlope I.w⌋₊ + 1) | I.pointType σ = .D ∨
     I.pointType σ = .A ∨ I.pointType σ = .B ∨
@@ -110,9 +110,9 @@ noncomputable def specialisation : R[X] :=
 `I = [s_1, …, s_w]_ε^f`, for a uniformiser `π` of the base field: the polynomial
 `x ^ e + π ∑_σ f_σ π ^ j x ^ i` with indeterminate coefficients `f_σ = X σ` (the LMFDB's `d_0`,
 `a_σ`, `b_σ`, `c_σ` for the `D`-, `A`-, `B`- and critical `C`-points), `σ = j e + i` running over
-`genericIndices`. Its coefficients are polynomials in the `f_σ` over a commutative ring `R`, for
-the LMFDB the ring of integers of the unramified extension `K_f` of `K` of degree `f`, which
-contains `π`. -/
+`genericIndices`. Its coefficients are polynomials in the `f_σ` over a commutative ring `R`, for the
+LMFDB the ring of integers of the unramified extension `K_f` of `K` of degree `f`, which contains
+`π`. -/
 noncomputable def genericPolynomial : (MvPolynomial ℕ R)[X] :=
   I.specialisation (MvPolynomial.C π) MvPolynomial.X
 
@@ -154,8 +154,8 @@ namespace SemicanonicalChoice
 variable {I} {𝔪 : Ideal R} (D : I.SemicanonicalChoice 𝔪)
 
 /-- The set from which the coefficient `f_σ` of a semicanonical polynomial is chosen, according to
-the type of the point `P_σ`: `𝒟` for the `D`-point, `ℛ ∖ {0}` for an `A`-point, `ℛ` for a
-`B`-point, `S_σ` for a `C`-point and `{0}` for a `Z`-point. -/
+the type of the point `P_σ`: `𝒟` for the `D`-point, `ℛ ∖ {0}` for an `A`-point, `ℛ` for a `B`-point,
+`S_σ` for a `C`-point and `{0}` for a `Z`-point. -/
 noncomputable def coeffSet (σ : ℕ) : Set R :=
   match I.pointType σ with
   | .D => D.unitReps
@@ -178,12 +178,12 @@ end SemicanonicalChoice
 
 /-- The **semicanonical polynomials** (LMFDB `lf.family_polynomial`) of a Herbrand invariant `I`,
 for a uniformiser `π` and choices `D` of coefficient sets: the specialisations
-`x ^ e + π ∑_σ f_σ π ^ j x ^ i` of the generic polynomial with `f_σ` in the set
-`D.coeffSet σ` attached to the type of `P_σ`: `d_0 ∈ 𝒟`, `a_σ ∈ ℛ ∖ {0}`, `b_σ ∈ ℛ` and
-`c_σ ∈ S_σ`. For a `p`-adic field `K`, over the ring of integers of `K_f` and with Monge's choice of
-the `S_σ` (`mongeSemicanonicalPolynomials`), every extension in the family `I / K` is, up to
-`K`-isomorphism, generated over `K_f` by a root of one of them (`mongeRepresentation`, the first
-statement of Monge's Theorem 1, with his Proposition 3 and his Remark 1). -/
+`x ^ e + π ∑_σ f_σ π ^ j x ^ i` of the generic polynomial with `f_σ` in the set `D.coeffSet σ`
+attached to the type of `P_σ`: `d_0 ∈ 𝒟`, `a_σ ∈ ℛ ∖ {0}`, `b_σ ∈ ℛ` and `c_σ ∈ S_σ`. For a `p`-adic
+field `K`, over the ring of integers of `K_f` and with Monge's choice of the `S_σ`
+(`mongeSemicanonicalPolynomials`), every extension in the family `I / K` is, up to `K`-isomorphism,
+generated over `K_f` by a root of one of them (`mongeRepresentation`, the first statement of Monge's
+Theorem 1, with his Proposition 3 and his Remark 1). -/
 def semicanonicalPolynomials {𝔪 : Ideal R} (D : I.SemicanonicalChoice 𝔪) : Set R[X] :=
   {g | ∃ f : ℕ → R, (∀ σ ∈ I.genericIndices, f σ ∈ D.coeffSet σ) ∧ I.specialisation π f = g}
 
@@ -251,10 +251,10 @@ lemma isEisensteinAt_specialisation (hπ : Irreducible π) (hf : f 0 ∉ maximal
       exact (Finset.mem_erase.mp hσ).1 h.symm
     · exact dvd_zero π
 
-/-- **The semicanonical polynomials are Eisenstein polynomials**: over a discrete valuation ring
-`R` with uniformiser `π`, such as the ring of integers of `K_f`, every semicanonical polynomial of
-`I` is Eisenstein at the maximal ideal (and monic of degree `e`, `natDegree_specialisation`), since
-its coefficient `d_0 ∈ 𝒟 ⊆ ℛ ∖ {0}` is a unit. -/
+/-- **The semicanonical polynomials are Eisenstein polynomials**: over a discrete valuation ring `R`
+with uniformiser `π`, such as the ring of integers of `K_f`, every semicanonical polynomial of `I`
+is Eisenstein at the maximal ideal (and monic of degree `e`, `natDegree_specialisation`), since its
+coefficient `d_0 ∈ 𝒟 ⊆ ℛ ∖ {0}` is a unit. -/
 lemma isEisensteinAt_of_mem_semicanonicalPolynomials (hπ : Irreducible π)
     {D : I.SemicanonicalChoice (maximalIdeal R)} {g : R[X]}
     (hg : g ∈ I.semicanonicalPolynomials π D) : g.IsEisensteinAt (maximalIdeal R) := by

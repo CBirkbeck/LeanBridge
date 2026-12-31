@@ -20,10 +20,9 @@ constituents of scale at most `2 ^ k` and `S' = 1 - S`, one has
 `S G' S + S' = Ãᵀ (S G S + S') Ã + S Pᵀ (S' G S') P S` for `Ã = S P S + S'`, and the last term is
 `2 ^ (k + 1)` times a matrix `K + Kᵀ` since `C_(k + 1)` is even. Factoring the scales out of
 `S G' S + S'`, the determinants of the truncations `⊕_(j ≤ k) C_j` and `⊕_(j ≤ k) C'_j` differ by
-`(det Ã) ^ 2` and by `det (1 + 2 (U + Uᵀ) (V + Vᵀ))` for matrices `U`, `V` (this uses that `C'_k`
-is even), and the latter is `1` modulo `8`
-(`Matrix.eight_dvd_det_one_add_two_smul_mul_sub_one`), so that both truncations have the same
-`χ₈` of the determinant.
+`(det Ã) ^ 2` and by `det (1 + 2 (U + Uᵀ) (V + Vᵀ))` for matrices `U`, `V` (this uses that `C'_k` is
+even), and the latter is `1` modulo `8` (`Matrix.eight_dvd_det_one_add_two_smul_mul_sub_one`), so
+that both truncations have the same `χ₈` of the determinant.
 
 ## Main definitions
 
@@ -124,9 +123,8 @@ lemma sub_smul_eq_mul_one_add_smul (c : ℤ_[2]) (hM : IsUnit M.det) :
     Matrix.mul_nonsing_inv _ hM, Matrix.one_mul, neg_smul, sub_eq_add_neg]
 
 /-- **`det (1 + 2 (U + Uᵀ) (V + Vᵀ)) ≡ 1 mod 8` over `ℤ_2`.** With `A = 1 + 2 U T` and
-`A' = 1 + 2 Uᵀ T`, `T = V + Vᵀ`, one has `1 + 2 (U + Uᵀ) T = A A' - 4 U T Uᵀ T`, the determinants
-of `A` and `A'` are equal and odd, so `det (A A') ≡ 1 mod 8`, and the trace of `U T Uᵀ T` is
-even. -/
+`A' = 1 + 2 Uᵀ T`, `T = V + Vᵀ`, one has `1 + 2 (U + Uᵀ) T = A A' - 4 U T Uᵀ T`, the determinants of
+`A` and `A'` are equal and odd, so `det (A A') ≡ 1 mod 8`, and the trace of `U T Uᵀ T` is even. -/
 lemma eight_dvd_det_one_add_two_smul_mul_sub_one :
     (8 : ℤ_[2]) ∣ det (1 + (2 : ℤ_[2]) • ((U + Uᵀ) * (V + Vᵀ))) - 1 := by
   have hS : (1 + (2 : ℤ_[2]) • (U * (V + Vᵀ))) * (1 + (2 : ℤ_[2]) • (Uᵀ * (V + Vᵀ))) =
@@ -186,9 +184,8 @@ variable {J : ℕ} {n : Fin J → ℕ}
 
 /-- **Truncations below a stop of congruent block diagonal Gram matrices have the same `χ₈` of the
 determinant.** Let `G = ⊕_j 2 ^ j C_j` and `G' = ⊕_j 2 ^ j C'_j` be block diagonal matrices over
-`ℤ_2` with symmetric blocks, the `C'_j` invertible, and `G' = Qᵀ G Q`. If `C_(k + 1)` and `C'_k`
-are even, of the form `W + Wᵀ`, then `∏_(j ≤ k) det C_j` and `∏_(j ≤ k) det C'_j` have the same
-`χ₈`. -/
+`ℤ_2` with symmetric blocks, the `C'_j` invertible, and `G' = Qᵀ G Q`. If `C_(k + 1)` and `C'_k` are
+even, of the form `W + Wᵀ`, then `∏_(j ≤ k) det C_j` and `∏_(j ≤ k) det C'_j` have the same `χ₈`. -/
 lemma χ₈_prod_det_eq_of_blockDiagonal'_eq (k : ℕ)
     (C C' W W' : (j : Fin J) → Matrix (Fin (n j)) (Fin (n j)) ℤ_[2]) (hC : ∀ j, (C j)ᵀ = C j)
     (hC' : ∀ j, (C' j)ᵀ = C' j) (hdet : ∀ j, IsUnit (C' j).det)
@@ -486,9 +483,9 @@ namespace TauCeti.IntegralLattice.DyadicBlock
 
 variable (a b : DyadicBlock) (l l' : List DyadicBlock) (X : List ℤ)
 
-/-- The scale `2 ^ s` carries **no constituent of type `I`** in the list `l` of nonzero
-constituents of a `2`-adic symbol: the constituent of scale `2 ^ s` is zero or of type `II`. A
-*stop* (Conway and Sloane) is a pair of scales `2 ^ k`, `2 ^ (k + 1)` both of this kind. -/
+/-- The scale `2 ^ s` carries **no constituent of type `I`** in the list `l` of nonzero constituents
+of a `2`-adic symbol: the constituent of scale `2 ^ s` is zero or of type `II`. A *stop* (Conway and
+Sloane) is a pair of scales `2 ^ k`, `2 ^ (k + 1)` both of this kind. -/
 def TypeTwoAt (s : ℕ) : Prop :=
   ∀ b ∈ l, b.scale = s → b.type = .II
 
@@ -512,9 +509,9 @@ lemma trains_cons_cons : trains (a :: b :: l) =
 /-- **The signs of the trains are determined by the sign products below the stops.** Let `l` and
 `l'` be lists of nonzero constituents of `2`-adic symbols, in strictly increasing order of scale,
 with the same scales and types, and with signs `±1`. If, for some `c`, at every stop `k` from the
-first scale of `l` on, the product of the signs of the constituents of `l` of scale at most
-`2 ^ k`, times `c`, is that of `l'`, then the signs of the trains of `l`, the first multiplied by
-`c`, are those of `l'`. -/
+first scale of `l` on, the product of the signs of the constituents of `l` of scale at most `2 ^ k`,
+times `c`, is that of `l'`, then the signs of the trains of `l`, the first multiplied by `c`, are
+those of `l'`. -/
 lemma trainSigns_eq_of_prod_filter_eq (hl : l.Pairwise fun b c ↦ b.scale < c.scale)
     (hdata : l.map (fun b ↦ (b.scale, b.type)) = l'.map (fun b ↦ (b.scale, b.type)))
     (hsign : ∀ b ∈ l', b.sign = 1 ∨ b.sign = -1) (c : ℤ)
@@ -714,8 +711,8 @@ lemma prod_filter_dyadicConstituents :
   congr 2
 
 /-- **The signs of the trains of the canonical `2`-adic symbol are genus invariants.** Lattices in
-the same genus have the same signs of the trains: the sign of each train is the quotient of the
-sign products below the stops that bound it, which are genus invariants. -/
+the same genus have the same signs of the trains: the sign of each train is the quotient of the sign
+products below the stops that bound it, which are genus invariants. -/
 lemma SameGenus.trainSigns_eq (h : L.SameGenus M) : L.trainSigns = M.trainSigns := by
   rw [trainSigns, trainSigns,
     ← DyadicBlock.modifyHead_one_mul ((DyadicBlock.trains L.dyadicConstituents).map _)]

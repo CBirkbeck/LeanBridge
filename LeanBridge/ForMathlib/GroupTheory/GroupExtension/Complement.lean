@@ -7,10 +7,10 @@ import TauCeti.GroupTheory.GroupExtension.Splitting
 
 A group `E` is an extension of `G` by `N` (LMFDB `group.nonsplit_product`) if it has a normal
 subgroup isomorphic to `N` with quotient isomorphic to `G`; equivalently there is a short exact
-sequence `1 → N → E → G → 1`, Mathlib's `GroupExtension N E G` (`nonempty_groupExtension_iff`).
-The extension is split if the image of `N` has a complement `K` in `E` (`K ∩ N = 1` and `KN = E`),
-and non-split otherwise. We prove that the complements of `N` are exactly the ranges of the
-splittings `G →* E` of the extension, the homomorphic sections of the projection `E → G`
+sequence `1 → N → E → G → 1`, Mathlib's `GroupExtension N E G` (`nonempty_groupExtension_iff`). The
+extension is split if the image of `N` has a complement `K` in `E` (`K ∩ N = 1` and `KN = E`), and
+non-split otherwise. We prove that the complements of `N` are exactly the ranges of the splittings
+`G →* E` of the extension, the homomorphic sections of the projection `E → G`
 (`GroupExtension.Splitting`), so that `N` has a complement if and only if the extension splits;
 every complement is isomorphic to `G` through the projection.
 
@@ -20,8 +20,8 @@ For a normal subgroup `H` of `G` (LMFDB `group.subgroup.complement`) this applie
 
 ## Main definitions
 
-* `GroupExtension.complementMulEquiv` (LMFDB `group.nonsplit_product`): the isomorphism `K ≃* G`
-  of a complement `K` of `N` with the quotient.
+* `GroupExtension.complementMulEquiv` (LMFDB `group.nonsplit_product`): the isomorphism `K ≃* G` of
+  a complement `K` of `N` with the quotient.
 * `GroupExtension.splittingOfIsComplement'` (LMFDB `group.nonsplit_product`): the splitting with
   range a given complement.
 * `Subgroup.groupExtension` (LMFDB `group.subgroup.complement`): the extension
@@ -32,18 +32,17 @@ For a normal subgroup `H` of `G` (LMFDB `group.subgroup.complement`) this applie
 * `nonempty_groupExtension_iff` (LMFDB `group.nonsplit_product`): there is a short exact sequence
   `1 → N → E → G → 1` if and only if `E` has a normal subgroup isomorphic to `N` with quotient
   isomorphic to `G`.
-* `GroupExtension.isComplement'_range_inl_iff` (LMFDB `group.nonsplit_product`): the complements
-  of `N` are the ranges of the splittings.
-* `GroupExtension.exists_isComplement'_iff_nonempty_splitting` (LMFDB `group.nonsplit_product`):
-  `N` has a complement if and only if the extension splits.
+* `GroupExtension.isComplement'_range_inl_iff` (LMFDB `group.nonsplit_product`): the complements of
+  `N` are the ranges of the splittings.
+* `GroupExtension.exists_isComplement'_iff_nonempty_splitting` (LMFDB `group.nonsplit_product`): `N`
+  has a complement if and only if the extension splits.
 * `Subgroup.isComplement'_iff_disjoint_and_mul_eq_univ` (LMFDB `group.nonsplit_product`): `K` is a
   complement of `H` if and only if `H ∩ K = 1` and `HK = G`.
 * `SemidirectProduct.isComplement'_range_inl_range_inr`: semidirect products are split extensions.
-* `Subgroup.isComplement'_iff_card_inf_eq_one_and_mul_eq_univ` (LMFDB
-  `group.subgroup.complement`): `K` is a complement of `H` if and only if `|H ∩ K| = 1` and
-  `HK = G`.
-* `Subgroup.isComplement'_iff_exists_splitting` (LMFDB `group.subgroup.complement`): the
-  complements of a normal subgroup `H` are the ranges of the splittings `G ⧸ H →* G`.
+* `Subgroup.isComplement'_iff_card_inf_eq_one_and_mul_eq_univ` (LMFDB `group.subgroup.complement`):
+  `K` is a complement of `H` if and only if `|H ∩ K| = 1` and `HK = G`.
+* `Subgroup.isComplement'_iff_exists_splitting` (LMFDB `group.subgroup.complement`): the complements
+  of a normal subgroup `H` are the ranges of the splittings `G ⧸ H →* G`.
 * `Subgroup.exists_isComplement'_iff_nonempty_splitting` (LMFDB `group.subgroup.complement`): a
   normal subgroup `H` has a complement if and only if `1 → H → G → G ⧸ H → 1` splits.
 -/
@@ -64,17 +63,17 @@ lemma isComplement'_iff_disjoint_and_mul_eq_univ :
     H.IsComplement' K ↔ Disjoint H K ∧ (H : Set G) * (K : Set G) = Set.univ :=
   ⟨fun h ↦ ⟨h.disjoint, h.mul_eq⟩, fun h ↦ isComplement'_of_disjoint_and_mul_eq_univ h.1 h.2⟩
 
-/-- **A complement in the sense of the LMFDB** (`group.subgroup.complement`): `K` is a complement
-of `H` if and only if `|H ∩ K| = 1` and `HK = G`. -/
+/-- **A complement in the sense of the LMFDB** (`group.subgroup.complement`): `K` is a complement of
+`H` if and only if `|H ∩ K| = 1` and `HK = G`. -/
 lemma isComplement'_iff_card_inf_eq_one_and_mul_eq_univ : H.IsComplement' K ↔
     Nat.card (H ⊓ K : Subgroup G) = 1 ∧ (H : Set G) * (K : Set G) = Set.univ := by
   rw [isComplement'_iff_disjoint_and_mul_eq_univ, card_eq_one, disjoint_iff]
 
 end Subgroup
 
-/-- **An extension is a normal subgroup with its quotient** (LMFDB `group.nonsplit_product`):
-there is a short exact sequence `1 → N → E → G → 1` if and only if `E` has a normal subgroup
-isomorphic to `N` with quotient isomorphic to `G`. -/
+/-- **An extension is a normal subgroup with its quotient** (LMFDB `group.nonsplit_product`): there
+is a short exact sequence `1 → N → E → G → 1` if and only if `E` has a normal subgroup isomorphic to
+`N` with quotient isomorphic to `G`. -/
 lemma nonempty_groupExtension_iff : Nonempty (GroupExtension N E G) ↔
     ∃ (M : Subgroup E) (_ : M.Normal), Nonempty (M ≃* N) ∧ Nonempty (E ⧸ M ≃* G) := by
   refine ⟨fun ⟨S⟩ ↦ ⟨S.inl.range, inferInstance, ⟨(MonoidHom.ofInjective S.inl_injective).symm⟩,
@@ -104,9 +103,8 @@ lemma complementMulEquiv_apply (hK : S.inl.range.IsComplement' K) (k : K) :
     S.complementMulEquiv hK k = S.rightHom k :=
   rfl
 
-/-- The **splitting** `G →* E` of an extension `1 → N → E → G → 1` whose range is a given
-complement `K` of `N` (LMFDB `group.nonsplit_product`): the inverse of the isomorphism
-`K ≃* G`. -/
+/-- The **splitting** `G →* E` of an extension `1 → N → E → G → 1` whose range is a given complement
+`K` of `N` (LMFDB `group.nonsplit_product`): the inverse of the isomorphism `K ≃* G`. -/
 noncomputable def splittingOfIsComplement' (hK : S.inl.range.IsComplement' K) : S.Splitting where
   toMonoidHom := K.subtype.comp (S.complementMulEquiv hK).symm.toMonoidHom
   rightInverse_rightHom := (S.complementMulEquiv hK).apply_symm_apply
@@ -127,16 +125,16 @@ lemma isComplement'_range_inl_iff :
   ⟨fun hK ↦ ⟨S.splittingOfIsComplement' hK, S.range_splittingOfIsComplement' hK⟩,
     fun ⟨s, hs⟩ ↦ hs ▸ s.isComplement'_range⟩
 
-/-- **A split extension is one with a splitting** (LMFDB `group.nonsplit_product`): the image of
-`N` has a complement in `E` if and only if the projection `E → G` has a homomorphic section. -/
+/-- **A split extension is one with a splitting** (LMFDB `group.nonsplit_product`): the image of `N`
+has a complement in `E` if and only if the projection `E → G` has a homomorphic section. -/
 lemma exists_isComplement'_iff_nonempty_splitting :
     (∃ K : Subgroup E, S.inl.range.IsComplement' K) ↔ Nonempty S.Splitting :=
   ⟨fun ⟨_, hK⟩ ↦ ⟨S.splittingOfIsComplement' hK⟩, fun ⟨s⟩ ↦ ⟨_, s.isComplement'_range⟩⟩
 
 end GroupExtension
 
-/-- **Semidirect products are split extensions**: the image of `G` in `N ⋊[φ] G` is a complement
-of the image of `N`. -/
+/-- **Semidirect products are split extensions**: the image of `G` in `N ⋊[φ] G` is a complement of
+the image of `N`. -/
 lemma SemidirectProduct.isComplement'_range_inl_range_inr (φ : G →* MulAut N) :
     (SemidirectProduct.inl : N →* N ⋊[φ] G).range.IsComplement' SemidirectProduct.inr.range :=
   (SemidirectProduct.inr_splitting φ).isComplement'_range

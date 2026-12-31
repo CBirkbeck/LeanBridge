@@ -7,12 +7,11 @@ The even sublattice `L₀` of an integral lattice `L` (LMFDB `lattice.even_subla
 by the vectors of even norm (`TauCeti.IntegralLattice.span_setOfPred_even_integralNorm`), which form
 Tau Ceti's submodule `TauCeti.IntegralLattice.evenSubmodule` of the carrier of `L`, and Tau Ceti's
 `TauCeti.IntegralLattice.evenSublattice` is the corresponding integral lattice. The knowl says
-"vectors of even length", where the norm is meant: the root lattice `A₂` is even but has no
-nonzero vector of even Euclidean length, its nonzero norms `2(a² - ab + b²)` never being of the
-form `4k²`.
+"vectors of even length", where the norm is meant: the root lattice `A₂` is even but has no nonzero
+vector of even Euclidean length, its nonzero norms `2(a² - ab + b²)` never being of the form `4k²`.
 
-`L` is even exactly when it is its own even sublattice, and `L₀` has index at most `2` in `L`:
-index `1` for an even lattice and index `2` for an odd one
+`L` is even exactly when it is its own even sublattice, and `L₀` has index at most `2` in `L`: index
+`1` for an even lattice and index `2` for an odd one
 (`TauCeti.IntegralLattice.natCard_quotient_evenSubmodule`). The index bound is Tau Ceti's
 `relIndex_evenSublattice_le_two`, from which the version here, for the quotient, follows.
 
@@ -20,10 +19,10 @@ index `1` for an even lattice and index `2` for an odd one
 
 * `TauCeti.IntegralLattice.isEven_iff_evenSubmodule_eq_top`: `L` is even exactly when all its
   vectors have even norm.
-* `TauCeti.IntegralLattice.isEven_iff_evenSublattice_eq` (LMFDB `lattice.even_sublattice`): `L`
-  is even exactly when it is equal to its even sublattice.
-* `TauCeti.IntegralLattice.natCard_quotient_evenSubmodule_le_two` (LMFDB
-  `lattice.even_sublattice`): the even sublattice has index at most `2`.
+* `TauCeti.IntegralLattice.isEven_iff_evenSublattice_eq` (LMFDB `lattice.even_sublattice`): `L` is
+  even exactly when it is equal to its even sublattice.
+* `TauCeti.IntegralLattice.natCard_quotient_evenSubmodule_le_two` (LMFDB `lattice.even_sublattice`):
+  the even sublattice has index at most `2`.
 -/
 
 namespace TauCeti.IntegralLattice

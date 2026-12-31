@@ -17,16 +17,16 @@ it (`Code/orderCC.m` of `roed314/FiniteGroups`, commit `39b5995`).
 
 A division with `n` conjugacy classes, each of size `m`, of elements of order `r` has the **key**
 `(r, m, n)`, and the test is made once for each key. The key is large if `2000 m ≥ |G|` and either
-`m > 20000` or `m² > |G|`. Otherwise each conjugacy class `C` of each maximal division with that
-key is **narrowed** down a tree of maximal subgroups: starting from `H = G`, as long as
+`m > 20000` or `m² > |G|`. Otherwise each conjugacy class `C` of each maximal division with that key
+is **narrowed** down a tree of maximal subgroups: starting from `H = G`, as long as
 `|C ∩ H| > 20000`, `H` is replaced by the first child `M` of `H` that minimises `|C ∩ M|` among
 those that meet `C`, and the descent stops when there is none. If `c` is the largest of the final
 counts `|C ∩ H|`, the key is small if `c ≤ 20000` or `c m ≤ 10 |G|`, and large otherwise.
 
 The children of a node `H` of the tree are one representative of each `H`-conjugacy class of the
 maximal subgroups of `H`, except the non-normal ones of index greater than `1000`, in a fixed order.
-The LMFDB chooses the representatives with pseudorandom elements and sorts them by order and then
-by pseudorandom data. These choices are database conventions that the mathematics does not fix, and
+The LMFDB chooses the representatives with pseudorandom elements and sorts them by order and then by
+pseudorandom data. These choices are database conventions that the mathematics does not fix, and
 they decide ties in the descent, so the tree is an explicit parameter `T : MaximalSubgroupTree G` of
 the notions of small and large divisions.
 
@@ -44,9 +44,9 @@ the notions of small and large divisions.
 
 ## Main results
 
-* `MaximalSubgroupTree.narrowCount_pos` and `MaximalSubgroupTree.narrowCount_le_ncard`: the
-  narrowed count of a nonempty finite set, such as a conjugacy class of a finite group, is positive
-  and at most its size.
+* `MaximalSubgroupTree.narrowCount_pos` and `MaximalSubgroupTree.narrowCount_le_ncard`: the narrowed
+  count of a nonempty finite set, such as a conjugacy class of a finite group, is positive and at
+  most its size.
 * `MaximalSubgroupTree.narrowCount_le_or_forall_disjoint`: the descent stops at the threshold
   `20000` or at a subgroup none of whose children meets the set.
 * `RatConjClasses.isLarge_of_isLargeBySize`: a maximal division that passes the first test is large.
@@ -57,17 +57,17 @@ the notions of small and large divisions.
 
 ## Implementation notes
 
-The count of a class `C` at a subgroup `H` is the size of the intersection `C ∩ H`, as the knowl
-and the docstring of `narrow` say. The code computes instead a sum of sizes of `H`-classes: one
-for each conjugate `x ^ t = t⁻¹ * x * t` in `H` of each representative `x`, with `t` in a right
-transversal of `H` in the subgroup of the parent node (lines 240–261; Magma's permutations act on
-the right). This sum need not be `|C ∩ H|`:
+The count of a class `C` at a subgroup `H` is the size of the intersection `C ∩ H`, as the knowl and
+the docstring of `narrow` say. The code computes instead a sum of sizes of `H`-classes: one for each
+conjugate `x ^ t = t⁻¹ * x * t` in `H` of each representative `x`, with `t` in a right transversal
+of `H` in the subgroup of the parent node (lines 240–261; Magma's permutations act on the right).
+This sum need not be `|C ∩ H|`:
 * for a normal `H`, the code takes only `t = 1`, and so counts only the `H`-class of `x`: in the
   symmetric group `S₃`, at the alternating group `A₃` and the class of `(1 2 3)`, it counts `1`,
   where `|C ∩ A₃| = 2`;
-* for a non-normal `H`, the sum depends on the transversal: in `S₃`, at `⟨(1 2)⟩` and the class
-  of `(1 3)`, the right transversals `{1, (1 2 3), (2 3)}` and `{1, (1 3), (1 3 2)}` give `2` and
-  `0`, where `|C ∩ ⟨(1 2)⟩| = 1`.
+* for a non-normal `H`, the sum depends on the transversal: in `S₃`, at `⟨(1 2)⟩` and the class of
+  `(1 3)`, the right transversals `{1, (1 2 3), (2 3)}` and `{1, (1 3), (1 3 2)}` give `2` and `0`,
+  where `|C ∩ ⟨(1 2)⟩| = 1`.
 
 The two counts agree when `m ≤ 20000`, as nothing is narrowed then, so the examples in `S₃` only
 illustrate the formula.
@@ -105,9 +105,9 @@ lemma classSize_mk : (mk x).classSize = (ConjClasses.mk x).carrier.ncard :=
   rfl
 
 variable (d) in
-/-- The **key** `(r, m, n)` of a division in the LMFDB's code (`Code/orderCC.m`, lines 456–472):
-the order `r` of its elements, the size `m` of each of its conjugacy classes and the number `n` of
-its conjugacy classes. -/
+/-- The **key** `(r, m, n)` of a division in the LMFDB's code (`Code/orderCC.m`, lines 456–472): the
+order `r` of its elements, the size `m` of each of its conjugacy classes and the number `n` of its
+conjugacy classes. -/
 noncomputable def key : ℕ × ℕ × ℕ :=
   (d.elementOrder, d.classSize, d.conjClasses.ncard)
 
@@ -176,15 +176,15 @@ lemma isMaximalCyclic_of_index_prime (hG : ¬IsCyclic G) (hK : K.index.Prime) :
 end Subgroup
 
 variable (G) in
-/-- A **tree of maximal subgroups** of `G` (`MaximalSubgroupTree` in `Code/orderCC.m`, lines
-7–143). A node is a chain `[Hₖ, …, H₁]` of subgroups, with `H₁` a child of the root `G` and each
-`Hᵢ₊₁` a child of `Hᵢ`; its subgroup is `Hₖ`, and `G` at the root `[]`. The children of a node with
-subgroup `H` are one representative of each `H`-conjugacy class of the maximal subgroups of `H` that
-are normal or of index at most `1000` in `H` (`Subgroup.IsKeptMaximal`), in a fixed order.
+/-- A **tree of maximal subgroups** of `G` (`MaximalSubgroupTree` in `Code/orderCC.m`, lines 7–143).
+A node is a chain `[Hₖ, …, H₁]` of subgroups, with `H₁` a child of the root `G` and each `Hᵢ₊₁` a
+child of `Hᵢ`; its subgroup is `Hₖ`, and `G` at the root `[]`. The children of a node with subgroup
+`H` are one representative of each `H`-conjugacy class of the maximal subgroups of `H` that are
+normal or of index at most `1000` in `H` (`Subgroup.IsKeptMaximal`), in a fixed order.
 
 The representatives and their order are **database conventions**, which the mathematics does not
-fix: the LMFDB chooses the representatives at each node with pseudorandom elements and sorts them
-by order and then by pseudorandom data. They decide the ties of the descent
+fix: the LMFDB chooses the representatives at each node with pseudorandom elements and sorts them by
+order and then by pseudorandom data. They decide the ties of the descent
 (`MaximalSubgroupTree.narrowCount`), so the tree is an explicit parameter of the notions of small
 and large divisions. Every finite group has such a tree (the instance
 `Nonempty (MaximalSubgroupTree G)`). -/
@@ -338,17 +338,17 @@ namespace RatConjClasses
 
 variable (d) in
 /-- The **first test** of LMFDB `group.division_small_large`, on the size `m` of the conjugacy
-classes of a division (`Code/orderCC.m`, line 545): `2000 m ≥ |G|`, and `m > 20000` or
-`m² > |G|`. -/
+classes of a division (`Code/orderCC.m`, line 545): `2000 m ≥ |G|`, and `m > 20000` or `m² > |G|`.
+-/
 def IsLargeBySize : Prop :=
   Nat.card G ≤ 2000 * d.classSize ∧ (20000 < d.classSize ∨ Nat.card G < d.classSize ^ 2)
 
 variable (d T) in
 /-- A division `d` of a finite group `G` is **small** (LMFDB `group.division_small_large`) if it is
 maximal, fails the first test, and the largest narrowed count `c` of the conjugacy classes of the
-maximal divisions with its key satisfies `c ≤ 20000` or `c m ≤ 10 |G|`, where `m` is the size of
-the conjugacy classes of `d` (`Code/orderCC.m`, lines 545–568). It depends on the tree `T`, a
-database convention. -/
+maximal divisions with its key satisfies `c ≤ 20000` or `c m ≤ 10 |G|`, where `m` is the size of the
+conjugacy classes of `d` (`Code/orderCC.m`, lines 545–568). It depends on the tree `T`, a database
+convention. -/
 def IsSmall : Prop :=
   d.IsMaximal ∧ ¬d.IsLargeBySize ∧
     (T.keyNarrowCount d.key ≤ 20000 ∨ T.keyNarrowCount d.key * d.classSize ≤ 10 * Nat.card G)
@@ -367,13 +367,13 @@ def IsLarge : Prop :=
 lemma isLarge_of_isLargeBySize (hd : d.IsMaximal) (h : d.IsLargeBySize) : d.IsLarge T :=
   ⟨hd, .inl h⟩
 
-/-- **A maximal division is large if and only if it is not small**: it is either small or large,
-and not both. -/
+/-- **A maximal division is large if and only if it is not small**: it is either small or large, and
+not both. -/
 lemma isLarge_iff_not_isSmall (hd : d.IsMaximal) : d.IsLarge T ↔ ¬d.IsSmall T := by
   grind [IsLarge, IsSmall]
 
-/-- **Maximal divisions with the same key are small or large together**: the LMFDB decides once
-for each key. -/
+/-- **Maximal divisions with the same key are small or large together**: the LMFDB decides once for
+each key. -/
 lemma isSmall_iff_of_key_eq (hd : d.IsMaximal) (hd' : d'.IsMaximal) (h : d.key = d'.key) :
     d.IsSmall T ↔ d'.IsSmall T := by
   grind [key, IsSmall, IsLargeBySize]
@@ -397,8 +397,8 @@ example : (zpowers (r 1 : DihedralGroup 3)).IsKeptMaximal ⊤ := by
   rw [card_top, nat_card, Nat.card_zpowers, orderOf_r_one]
   norm_num
 
-/-- In the dihedral group of order `6`, the division of the reflections is large, whatever the
-tree: it passes the first test, with `m = 3` and `m² = 9 > 6`. -/
+/-- In the dihedral group of order `6`, the division of the reflections is large, whatever the tree:
+it passes the first test, with `m = 3` and `m² = 9 > 6`. -/
 example : ∀ T : MaximalSubgroupTree (DihedralGroup 3), (RatConjClasses.mk (sr 0)).IsLarge T := by
   have h3 : (ConjClasses.mk (sr 0 : DihedralGroup 3)).carrier.ncard = 3 := by
     rw [ConjClasses.ncard_carrier_mk_eq_card_filter]

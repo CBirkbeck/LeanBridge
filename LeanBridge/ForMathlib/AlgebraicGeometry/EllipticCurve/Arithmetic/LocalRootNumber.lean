@@ -6,25 +6,25 @@ import TauCeti.NumberTheory.ModularForms.Newforms.BadPrime.AtkinLehner
 /-!
 # The local root number of an elliptic curve
 
-The local root number `w_𝔭 = ±1` of an elliptic curve `E` over a number field at a prime `𝔭`
-(LMFDB `ec.local_root_number`) is the sign of the local functional equation of `E` at `𝔭`: the
-local constant of the Weil–Deligne representation of `E` at `𝔭`, whose definition (Deligne and
-Langlands) is out of reach. This file formalises the two descriptions of it that the knowl gives.
+The local root number `w_𝔭 = ±1` of an elliptic curve `E` over a number field at a prime `𝔭` (LMFDB
+`ec.local_root_number`) is the sign of the local functional equation of `E` at `𝔭`: the local
+constant of the Weil–Deligne representation of `E` at `𝔭`, whose definition (Deligne and Langlands)
+is out of reach. This file formalises the two descriptions of it that the knowl gives.
 
-* At a prime of good or multiplicative reduction it depends only on the reduction type: it is `1`
-  at good and non-split multiplicative reduction and `-1` at split multiplicative reduction. At
+* At a prime of good or multiplicative reduction it depends only on the reduction type: it is `1` at
+  good and non-split multiplicative reduction and `-1` at split multiplicative reduction. At
   multiplicative reduction it is `-a_𝔭`, where `1 - a_𝔭 T` is the local Euler factor of Mathlib's
   L-function of `E`. At additive reduction it is `±1` with no simple characterisation, and it is not
   a function of the reduction type.
 * For `E` over `ℚ` it is, at every prime `p`, the eigenvalue `ε_p(f) = ±1` of the Atkin–Lehner
   involution `W_{p^e}`, `p^e ∥ N`, on the newform `f` associated to `E`, which exists by the
   modularity theorem (`WeierstrassCurve.IsAssociatedNewform`). It is `1` at the primes not dividing
-  the conductor `N`, the primes of good reduction, and `-a_p(E)` at the primes exactly dividing
-  `N`, the primes of multiplicative reduction, in accordance with the first description, since
-  `a_p(E)` is `1` at split and `-1` at non-split multiplicative reduction. With the local root
-  number `-1` at the infinite place, the local root numbers multiply to the sign of the functional
-  equation of `L(E, s) = L(f, s)`. That the Atkin–Lehner eigenvalues are the local constants of
-  `E`, as the knowl states, is a theorem not proved here.
+  the conductor `N`, the primes of good reduction, and `-a_p(E)` at the primes exactly dividing `N`,
+  the primes of multiplicative reduction, in accordance with the first description, since `a_p(E)`
+  is `1` at split and `-1` at non-split multiplicative reduction. With the local root number `-1` at
+  the infinite place, the local root numbers multiply to the sign of the functional equation of
+  `L(E, s) = L(f, s)`. That the Atkin–Lehner eigenvalues are the local constants of `E`, as the
+  knowl states, is a theorem not proved here.
 
 ## Main definitions
 
@@ -35,8 +35,8 @@ Langlands) is out of reach. This file formalises the two descriptions of it that
 
 ## Main results
 
-* `WeierstrassCurve.localPolynomial_eq_one_add_C_mul_X`: at a prime of multiplicative reduction
-  with local root number `w`, the local Euler factor of the L-function is `1 + w T`.
+* `WeierstrassCurve.localPolynomial_eq_one_add_C_mul_X`: at a prime of multiplicative reduction with
+  local root number `w`, the local Euler factor of the L-function is `1 + w T`.
 * `WeierstrassCurve.IsAssociatedNewform.localRootNumber_eq_one`: over `ℚ` the local root number is
   `1` at the primes not dividing the conductor.
 * `WeierstrassCurve.IsAssociatedNewform.localRootNumber_eq_neg`: over `ℚ` the local root number is
@@ -51,9 +51,8 @@ namespace WeierstrassCurve.ReductionType
 
 /-- The **local root number** (LMFDB `ec.local_root_number`) of an elliptic curve at a prime of
 reduction type `t`, where `t` determines it: `1` at good and at non-split multiplicative reduction,
-and `-1` at split multiplicative reduction. At additive reduction the local root number is `±1`
-with no simple characterisation and is not a function of the reduction type; the value is then
-`none`. -/
+and `-1` at split multiplicative reduction. At additive reduction the local root number is `±1` with
+no simple characterisation and is not a function of the reduction type; the value is then `none`. -/
 def localRootNumber : ReductionType → Option ℤˣ
   | good => some 1
   | multiplicative split => some (if split then -1 else 1)
@@ -79,10 +78,10 @@ namespace WeierstrassCurve
 variable {K : Type*} [Field K] (W : WeierstrassCurve K) (R : Type*) [CommRing R] [IsDomain R]
   [IsDiscreteValuationRing R] [Algebra R K] [IsFractionRing R K]
 
-/-- **At multiplicative reduction the local Euler factor is `1 + w T`**, where `w` is the local
-root number: Mathlib's local polynomial of the L-function is `1 - T` at split and `1 + T` at
-non-split multiplicative reduction, so the local root number is `-a_𝔭` for the local Euler factor
-`1 - a_𝔭 T`. -/
+/-- **At multiplicative reduction the local Euler factor is `1 + w T`**, where `w` is the local root
+number: Mathlib's local polynomial of the L-function is `1 - T` at split and `1 + T` at non-split
+multiplicative reduction, so the local root number is `-a_𝔭` for the local Euler factor `1 - a_𝔭 T`.
+-/
 lemma localPolynomial_eq_one_add_C_mul_X {w : ℤˣ} (h : (W.minimal R).HasMultiplicativeReduction R)
     (hw : (W.reductionType R).localRootNumber = some w) :
     W.localPolynomial R = 1 + C (w : ℤ) * X := by
@@ -116,8 +115,8 @@ lemma IsAssociatedNewform.localRootNumber_eq_one (hp : ¬p ∣ M) : hf.localRoot
     (by rw [Nat.factorization_eq_zero_of_not_dvd hp, pow_zero]), f.atkinLehnerSign_one]
 
 /-- **The local root number is `-a_p(E)` at the primes exactly dividing the conductor**, the primes
-of multiplicative reduction, where `a_p(E)` is the `p`-th Dirichlet coefficient of the L-function
-of `E`, `1` at split and `-1` at non-split multiplicative reduction. This is the eigenvalue
+of multiplicative reduction, where `a_p(E)` is the `p`-th Dirichlet coefficient of the L-function of
+`E`, `1` at split and `-1` at non-split multiplicative reduction. This is the eigenvalue
 `a_p(f) = -ε_p(f)` of `U_p` on a newform of weight `2` (Atkin–Lehner). -/
 lemma IsAssociatedNewform.localRootNumber_eq_neg (hp : p.Prime) (hpM : p ∣ M) (hpM₂ : ¬p ^ 2 ∣ M) :
     hf.localRootNumber p = -E.LFunction p := by

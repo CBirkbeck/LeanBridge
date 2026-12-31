@@ -21,18 +21,18 @@ automorphisms, twins do not depend on the choice of `θ` (`Algebra.isSexticTwin_
 Every finite separable algebra of degree `6` has a twin, unique up to isomorphism
 (`Algebra.exists_isSexticTwin`, `Algebra.IsSexticTwin.nonempty_algEquiv`).
 
-The Galois sets and their algebras are defined over any extension `Ω` of `F`; the LMFDB's twins
-use the separable closure `Ω = F^sep`.
+The Galois sets and their algebras are defined over any extension `Ω` of `F`; the LMFDB's twins use
+the separable closure `Ω = F^sep`.
 
 ## Main definitions
 
 * `Algebra.galoisSetPerm`: the action of `Gal(Ω/F)` on the Galois set `Hom_F(A, Ω)` of an
   `F`-algebra `A`.
-* `Algebra.IsSexticTwin` (LMFDB `nf.sextic_twin`): `B` is a twin of `A`, their Galois actions
-  being related by `θ` once their Galois sets are labelled by `{0, …, 5}`.
+* `Algebra.IsSexticTwin` (LMFDB `nf.sextic_twin`): `B` is a twin of `A`, their Galois actions being
+  related by `θ` once their Galois sets are labelled by `{0, …, 5}`.
 * `Algebra.galoisSetAlgebra`: the `F`-algebra of a Galois set.
-* `Algebra.sexticTwin` (LMFDB `nf.sextic_twin`): the twin of `A`, the `F`-algebra of the Galois
-  set of `A` twisted by `θ`.
+* `Algebra.sexticTwin` (LMFDB `nf.sextic_twin`): the twin of `A`, the `F`-algebra of the Galois set
+  of `A` twisted by `θ`.
 
 ## Main results
 
@@ -53,8 +53,8 @@ namespace Algebra
 variable (F Ω : Type*) [Field F] [Field Ω] [Algebra F Ω] (A B : Type*) [CommRing A] [Algebra F A]
   [CommRing B] [Algebra F B] (σ : Gal(Ω/F))
 
-/-- The **Galois set** of an `F`-algebra `A` (LMFDB `nf.sextic_twin`): the action of `Gal(Ω/F)`
-on the `F`-algebra maps `A → Ω`, `σ` sending `f` to `σ ∘ f` (Tau Ceti's postcomposition action
+/-- The **Galois set** of an `F`-algebra `A` (LMFDB `nf.sextic_twin`): the action of `Gal(Ω/F)` on
+the `F`-algebra maps `A → Ω`, `σ` sending `f` to `σ ∘ f` (Tau Ceti's postcomposition action
 `AlgEquiv.mulActionAlgHom`, as a homomorphism to permutations). The Galois set of the LMFDB is that
 for the separable closure `Ω = F^sep`. -/
 def galoisSetPerm : Gal(Ω/F) →* Perm (A →ₐ[F] Ω) where
@@ -65,13 +65,13 @@ def galoisSetPerm : Gal(Ω/F) →* Perm (A →ₐ[F] Ω) where
 lemma galoisSetPerm_apply_apply (f : A →ₐ[F] Ω) (a : A) : galoisSetPerm F Ω A σ f a = σ (f a) :=
   rfl
 
-/-- An `F`-algebra `B` is a **twin** (LMFDB `nf.sextic_twin`) of an `F`-algebra `A` if their
-Galois sets can be labelled by `{0, …, 5}` so that, for every `σ ∈ Gal(F^sep/F)`, the permutation
-of the labels induced by `σ` on the Galois set of `B` is the image under the outer automorphism
-`θ` of `S₆` of that induced on the Galois set of `A`. The LMFDB's twins are finite separable
-algebras: for finite separable `A` and `B`, which then have degree `6`, this is its relation, and
-`B` is unique up to isomorphism (`Algebra.IsSexticTwin.nonempty_algEquiv`). The definition itself
-does not ask `A` or `B` to be separable. -/
+/-- An `F`-algebra `B` is a **twin** (LMFDB `nf.sextic_twin`) of an `F`-algebra `A` if their Galois
+sets can be labelled by `{0, …, 5}` so that, for every `σ ∈ Gal(F^sep/F)`, the permutation of the
+labels induced by `σ` on the Galois set of `B` is the image under the outer automorphism `θ` of `S₆`
+of that induced on the Galois set of `A`. The LMFDB's twins are finite separable algebras: for
+finite separable `A` and `B`, which then have degree `6`, this is its relation, and `B` is unique up
+to isomorphism (`Algebra.IsSexticTwin.nonempty_algEquiv`). The definition itself does not ask `A` or
+`B` to be separable. -/
 def IsSexticTwin : Prop :=
   ∃ (eA : (A →ₐ[F] SeparableClosure F) ≃ Fin 6) (eB : (B →ₐ[F] SeparableClosure F) ≃ Fin 6), ∀ τ,
     eB.permCongr (galoisSetPerm F _ B τ) = outerAutFinSix (eA.permCongr (galoisSetPerm F _ A τ))
@@ -103,11 +103,11 @@ lemma isSexticTwin_iff_of_isOuter {φ : MulAut (Perm (Fin 6))} (hφ : φ.IsOuter
 
 variable {X : Type*} (ρ : Gal(Ω/F) →* Perm X) (x : X)
 
-/-- The **`F`-algebra of a Galois set** `X` with Galois action `ρ` of `Gal(Ω/F)`: the `F`-algebra
-of maps `f : X → Ω` with `f (ρ τ y) = τ (f y)` for all `τ ∈ Gal(Ω/F)`. For a Galois extension
-`Ω / F` and a finite `X` with a continuous action, it is the finite separable `F`-algebra whose
-Galois set is `X`, the evaluations at the points of `X` (`evalGaloisSetAlgebra`) being its
-`F`-algebra maps to `Ω`. -/
+/-- The **`F`-algebra of a Galois set** `X` with Galois action `ρ` of `Gal(Ω/F)`: the `F`-algebra of
+maps `f : X → Ω` with `f (ρ τ y) = τ (f y)` for all `τ ∈ Gal(Ω/F)`. For a Galois extension `Ω / F`
+and a finite `X` with a continuous action, it is the finite separable `F`-algebra whose Galois set
+is `X`, the evaluations at the points of `X` (`evalGaloisSetAlgebra`) being its `F`-algebra maps to
+`Ω`. -/
 def galoisSetAlgebra : Subalgebra F (X → Ω) where
   carrier := {f | ∀ τ y, f (ρ τ y) = τ (f y)}
   mul_mem' hf hg τ y := by rw [Pi.mul_apply, Pi.mul_apply, hf, hg, map_mul]
@@ -125,17 +125,17 @@ def evalGaloisSetAlgebra : galoisSetAlgebra ρ →ₐ[F] Ω :=
 lemma evalGaloisSetAlgebra_apply (f : galoisSetAlgebra ρ) : evalGaloisSetAlgebra ρ x f = f.1 x :=
   rfl
 
-/-- **The Galois group permutes the evaluations at the points of a Galois set `X` as it permutes
-the points of `X`**: `σ ∘ ev_x = ev_{ρ(σ)(x)}`. -/
+/-- **The Galois group permutes the evaluations at the points of a Galois set `X` as it permutes the
+points of `X`**: `σ ∘ ev_x = ev_{ρ(σ)(x)}`. -/
 lemma galoisSetPerm_evalGaloisSetAlgebra :
     galoisSetPerm F Ω _ σ (evalGaloisSetAlgebra ρ x) = evalGaloisSetAlgebra ρ (ρ σ x) :=
   AlgHom.ext fun f ↦ (f.2 σ x).symm
 
 variable (e : (A →ₐ[F] SeparableClosure F) ≃ Fin 6)
 
-/-- The Galois action `θ ∘ ρ_A` on `{0, …, 5}` (LMFDB `nf.sextic_twin`) for an `F`-algebra `A`
-whose Galois set is labelled by `e`: the labelled Galois action `ρ_A τ = e ∘ (τ ∘ ·) ∘ e⁻¹` on `A`
-twisted by the outer automorphism `θ` of `S₆`. -/
+/-- The Galois action `θ ∘ ρ_A` on `{0, …, 5}` (LMFDB `nf.sextic_twin`) for an `F`-algebra `A` whose
+Galois set is labelled by `e`: the labelled Galois action `ρ_A τ = e ∘ (τ ∘ ·) ∘ e⁻¹` on `A` twisted
+by the outer automorphism `θ` of `S₆`. -/
 noncomputable def sexticTwinPerm : Gal(SeparableClosure F/F) →* Perm (Fin 6) :=
   outerAutFinSix.toMonoidHom.comp (e.permCongrHom.toMonoidHom.comp (galoisSetPerm F _ A))
 
@@ -143,12 +143,12 @@ lemma sexticTwinPerm_apply (τ : Gal(SeparableClosure F/F)) :
     sexticTwinPerm e τ = outerAutFinSix (e.permCongr (galoisSetPerm F _ A τ)) :=
   rfl
 
-/-- The **twin** (LMFDB `nf.sextic_twin`) of an `F`-algebra `A` whose Galois set is labelled by
-`e`: the `F`-algebra of the Galois set `{0, …, 5}` with the Galois action `θ ∘ ρ_A`
-(`sexticTwinPerm`), where `ρ_A` is the labelled Galois action on `A` and `θ` is the outer
-automorphism of `S₆`. For a finite `A` it is a finite separable algebra and a twin of `A`
-(`Algebra.etale_sexticTwin`, `Algebra.isSexticTwin_sexticTwin`), so that another labelling gives
-an isomorphic algebra (`Algebra.IsSexticTwin.nonempty_algEquiv`). -/
+/-- The **twin** (LMFDB `nf.sextic_twin`) of an `F`-algebra `A` whose Galois set is labelled by `e`:
+the `F`-algebra of the Galois set `{0, …, 5}` with the Galois action `θ ∘ ρ_A` (`sexticTwinPerm`),
+where `ρ_A` is the labelled Galois action on `A` and `θ` is the outer automorphism of `S₆`. For a
+finite `A` it is a finite separable algebra and a twin of `A` (`Algebra.etale_sexticTwin`,
+`Algebra.isSexticTwin_sexticTwin`), so that another labelling gives an isomorphic algebra
+(`Algebra.IsSexticTwin.nonempty_algEquiv`). -/
 noncomputable def sexticTwin : Subalgebra F (Fin 6 → SeparableClosure F) :=
   galoisSetAlgebra (sexticTwinPerm e)
 

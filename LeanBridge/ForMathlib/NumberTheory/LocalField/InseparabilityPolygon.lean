@@ -13,15 +13,15 @@ inseparability `i_0, …, i_ν`, and ramification polygon `P`, the polygon of a 
 `(-p ^ j, i_j)` beside the ramification polygon (LMFDB `lf.ramification_polygon_display`). For every
 uniformiser `ϖ` of `L`, with ramification polynomial `ρ`, `i_j = min_{1 ≤ t ≤ p ^ j} v_L(ρ_t)`
 (`IsNonarchimedeanLocalField.inseparabilityIndex_eq_inf_addValuation_coeff`), and `P` is the lower
-convex hull of the points `(-t, v_L(ρ_t))`, strictly monotone on `[-p ^ w, -1]`. So the black
-points lie on or above the polygon, and the black point at `-p ^ j` lies on it exactly when the
-point `(-p ^ j, v_L(ρ_{p ^ j}))` does. On a segment `S` of positive slope `h / m` with right end
+convex hull of the points `(-t, v_L(ρ_t))`, strictly monotone on `[-p ^ w, -1]`. So the black points
+lie on or above the polygon, and the black point at `-p ^ j` lies on it exactly when the point
+`(-p ^ j, v_L(ρ_{p ^ j}))` does. On a segment `S` of positive slope `h / m` with right end
 `(-k, v_L(ρ_k))`, this happens exactly when the coefficient of `x ^ (p ^ j)` in `x ^ k A(x ^ m)` is
 nonzero, for the residual polynomial `A` of `S`. The ends of the segments of the polygon are black
 points, apart from its left end `(-n, 0)` when `n` is not a power of `p`, and over every `p`-adic
 field some extension has a black point that is not one of these ends. The lower convex hull of the
-black points is the polygon over `[-p ^ w, -1]`, so the indices of inseparability determine the
-rams of `L / K`, and with `n` its Swan slopes.
+black points is the polygon over `[-p ^ w, -1]`, so the indices of inseparability determine the rams
+of `L / K`, and with `n` its Swan slopes.
 
 ## Main results
 
@@ -41,11 +41,11 @@ rams of `L / K`, and with `n` its Swan slopes.
   nonzero.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.edgeEnd_eq_inseparabilityIndex` and
   `IsNonarchimedeanLocalField.HerbrandInvariant.edgeStart_eq_inseparabilityIndex` (LMFDB
-  `lf.ramification_polygon_display`): the ends of the segments of the ramification polygon are
-  black points, apart from the left end `(-n, 0)` of its horizontal segment.
+  `lf.ramification_polygon_display`): the ends of the segments of the ramification polygon are black
+  points, apart from the left end `(-n, 0)` of its horizontal segment.
 * `IsNonarchimedeanLocalField.exists_neg_notMem_edgeStart_edgeEnd` (LMFDB
-  `lf.ramification_polygon_display`): over every `p`-adic field, some extension has a black point
-  on or above its ramification polygon that is no end of a segment of the polygon.
+  `lf.ramification_polygon_display`): over every `p`-adic field, some extension has a black point on
+  or above its ramification polygon that is no end of a segment of the polygon.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.lowerConvexEnvelope_inseparabilityIndex` (LMFDB
   `lf.indices_of_inseparability`): the lower convex hull of the black points is the ramification
   polygon over `[-p ^ w, -1]`.
@@ -56,8 +56,8 @@ rams of `L / K`, and with `n` its Swan slopes.
 
 ## References
 
-* V. Heiermann, *De nouveaux invariants numériques pour les extensions totalement ramifiées de
-  corps locaux*, J. Number Theory 59 (1996), 159–202.
+* V. Heiermann, *De nouveaux invariants numériques pour les extensions totalement ramifiées de corps
+  locaux*, J. Number Theory 59 (1996), 159–202.
 -/
 
 open Finset IntermediateField IsDiscreteValuationRing LeanBridge Polynomial TauCeti ValuativeRel
@@ -342,8 +342,8 @@ lemma map_inseparabilityIndex_eq_inf_ramificationHeight
 variable {I} (M) [CharZero K] in
 /-- **The black points lie on or above the ramification polygon** (LMFDB
 `lf.ramification_polygon_display`): for a finite extension `L / K` of `p`-adic fields, inside a
-finite Galois extension `M / K`, with the rams of a Herbrand invariant `I` and ramification
-polygon `P`, the black point `(-p ^ j, i_j)` lies on or above `P`: `P(p ^ j) ≤ i_j` for `j ≤ w`. -/
+finite Galois extension `M / K`, with the rams of a Herbrand invariant `I` and ramification polygon
+`P`, the black point `(-p ^ j, i_j)` lies on or above `P`: `P(p ^ j) ≤ i_j` for `j ≤ w`. -/
 lemma ramificationPolygon_pow_le_inseparabilityIndex
     (hI : I.HasSameRams (herbrandInvariantOfTower K M L)) (hj : j ≤ I.w) :
     I.ramificationPolygon (p ^ j) ≤ (inseparabilityIndex K L j).map (↑) := by
@@ -360,10 +360,9 @@ variable {I} (M) [CharZero K] in
 /-- **The black point at `-p ^ j` lies on the ramification polygon exactly when the point of the
 ramification polynomial at `-p ^ j` does** (LMFDB `lf.ramification_polygon_display`): for a finite
 extension `L / K` of `p`-adic fields, inside a finite Galois extension `M / K`, with the rams of a
-Herbrand invariant `I` and ramification polygon `P`, every uniformiser `ϖ` of `L`, with
-ramification polynomial `ρ`, and `j ≤ w`, `i_j = P(p ^ j)` if and only if
-`v_L(ρ_{p ^ j}) = P(p ^ j)`: the points `(-p ^ j, i_j)` and `(-p ^ j, v_L(ρ_{p ^ j}))` both lie on
-the polygon, or neither does. -/
+Herbrand invariant `I` and ramification polygon `P`, every uniformiser `ϖ` of `L`, with ramification
+polynomial `ρ`, and `j ≤ w`, `i_j = P(p ^ j)` if and only if `v_L(ρ_{p ^ j}) = P(p ^ j)`: the points
+`(-p ^ j, i_j)` and `(-p ^ j, v_L(ρ_{p ^ j}))` both lie on the polygon, or neither does. -/
 lemma inseparabilityIndex_eq_ramificationPolygon_iff
     (hI : I.HasSameRams (herbrandInvariantOfTower K M L)) (hϖ : Irreducible ϖ) (hj : j ≤ I.w) :
     (inseparabilityIndex K L j).map (↑) = I.ramificationPolygon (p ^ j) ↔
@@ -384,8 +383,8 @@ lemma inseparabilityIndex_eq_ramificationPolygon_iff
 variable {I} (M) [CharZero K] in
 /-- **The coefficients of `x ^ k A(x ^ m)` come from the black points on the segment** (LMFDB
 `lf.ramification_polygon_display`): for a finite extension `L / K` of `p`-adic fields, inside a
-finite Galois extension `M / K`, with the rams of a Herbrand invariant `I`, a uniformiser `ϖ` of
-`L` with ramification polynomial `ρ`, a segment `S` of positive slope `h / m` of the ramification
+finite Galois extension `M / K`, with the rams of a Herbrand invariant `I`, a uniformiser `ϖ` of `L`
+with ramification polynomial `ρ`, a segment `S` of positive slope `h / m` of the ramification
 polygon, from `(-k - l, v_L(ρ_{k + l}))` to `(-k, v_L(ρ_k))`, with residual polynomial `A`, and
 `k ≤ p ^ j ≤ k + l`, the black point `(-p ^ j, i_j)` lies on the polygon, so on `S`, if and only if
 the coefficient of `x ^ (p ^ j)` in `x ^ k A(x ^ m)` is nonzero. -/
@@ -437,11 +436,11 @@ lemma inseparabilityIndex_eq_ramificationPolygon_of_isVertex
 
 variable {I} (M) [CharZero K] in
 /-- **The right ends of the segments of the ramification polygon are black points** (LMFDB
-`lf.ramification_polygon_display`, "these points include the vertices of the ramification
-polygon"): for a finite extension `L / K` of `p`-adic fields, inside a finite Galois extension
-`M / K`, with the rams of a Herbrand invariant `I`, and the slope `u` of a segment of the
-ramification polygon, the right end `edgeEnd u = (-p ^ (w - k), e m_k)` of the segment, for the
-number `k` of rams at most `u`, is the black point `(-p ^ (w - k), i_{w - k})`. -/
+`lf.ramification_polygon_display`, "these points include the vertices of the ramification polygon"):
+for a finite extension `L / K` of `p`-adic fields, inside a finite Galois extension `M / K`, with
+the rams of a Herbrand invariant `I`, and the slope `u` of a segment of the ramification polygon,
+the right end `edgeEnd u = (-p ^ (w - k), e m_k)` of the segment, for the number `k` of rams at most
+`u`, is the black point `(-p ^ (w - k), i_{w - k})`. -/
 lemma edgeEnd_eq_inseparabilityIndex (hI : I.HasSameRams (herbrandInvariantOfTower K M L))
     (hu : (u : ℝ) ∈ segmentSlopes I.reflectedPolygon) :
     ((I.edgeEnd u).1, ((I.edgeEnd u).2 : WithTop ℝ)) =
@@ -512,9 +511,9 @@ lemma neg_pow_notMem_of_not_isVertex (hk : k ≤ I.w) (hv : ¬I.IsVertex k)
 variable {I} (M) [CharZero K] in
 /-- **The lower convex hull of the black points is the ramification polygon** (LMFDB
 `lf.indices_of_inseparability`, "the indices of inseparability determine the usual ramification
-data"): for a finite extension `L / K` of `p`-adic fields, inside a finite Galois extension
-`M / K`, with the rams of a Herbrand invariant `I` and ramification polygon `P`, the lower convex
-envelope of the heights `i_j` at `p ^ j`, `0 ≤ j ≤ w`, is `P` over `[1, p ^ w]`. -/
+data"): for a finite extension `L / K` of `p`-adic fields, inside a finite Galois extension `M / K`,
+with the rams of a Herbrand invariant `I` and ramification polygon `P`, the lower convex envelope of
+the heights `i_j` at `p ^ j`, `0 ≤ j ≤ w`, is `P` over `[1, p ^ w]`. -/
 lemma lowerConvexEnvelope_inseparabilityIndex
     (hI : I.HasSameRams (herbrandInvariantOfTower K M L)) : lowerConvexEnvelope (fun t ↦
       if t ∈ (range (I.w + 1)).image (p ^ ·) then (inseparabilityIndex K L (Nat.log p t)).map (↑)
@@ -538,9 +537,9 @@ lemma lowerConvexEnvelope_inseparabilityIndex
     exact (inseparabilityIndex_eq_ramificationPolygon_of_isVertex M hI hk hv).le
 
 variable {I} (M) [CharZero K] in
-/-- **The indices of inseparability determine the rams** (LMFDB `lf.indices_of_inseparability`):
-for a finite extension `L / K` of `p`-adic fields, inside a finite Galois extension `M / K`, with
-the rams `r_1 ≤ ⋯ ≤ r_w` of a Herbrand invariant `I`, the ram `r_{j + 1}` is minus the slope at
+/-- **The indices of inseparability determine the rams** (LMFDB `lf.indices_of_inseparability`): for
+a finite extension `L / K` of `p`-adic fields, inside a finite Galois extension `M / K`, with the
+rams `r_1 ≤ ⋯ ≤ r_w` of a Herbrand invariant `I`, the ram `r_{j + 1}` is minus the slope at
 `p ^ (w - j - 1)` of the lower convex envelope of the heights `i_j` at `p ^ j`. -/
 lemma ram_eq_neg_unitSlope_lowerConvexEnvelope (hI : I.HasSameRams (herbrandInvariantOfTower K M L))
     (hj : j < I.w) : (I.ram (j + 1) : ℝ) = -unitSlope (lowerConvexEnvelope fun t ↦
@@ -559,13 +558,13 @@ lemma ram_eq_neg_unitSlope_lowerConvexEnvelope (hI : I.HasSameRams (herbrandInva
 
 variable {I} (M) [CharZero K] in
 /-- **The indices of inseparability and the degree determine the Swan slopes** (LMFDB
-`lf.indices_of_inseparability`, "the indices of inseparability determine the usual ramification
-data of `L / K` (e.g., the slopes)"): for a finite extension `L / K` of `p`-adic fields, inside a
-finite Galois extension `M / K`, with the rams `r_1 ≤ ⋯ ≤ r_w` and Swan slopes `s_1 ≤ ⋯ ≤ s_w` of a
+`lf.indices_of_inseparability`, "the indices of inseparability determine the usual ramification data
+of `L / K` (e.g., the slopes)"): for a finite extension `L / K` of `p`-adic fields, inside a finite
+Galois extension `M / K`, with the rams `r_1 ≤ ⋯ ≤ r_w` and Swan slopes `s_1 ≤ ⋯ ≤ s_w` of a
 Herbrand invariant `I`, `s_{j + 1} = (E(t) + r_{j + 1} t) / n` at `t = p ^ (w - j - 1)`, for the
 lower convex envelope `E` of the heights `i_j` at `p ^ j` and `n = [L : K']`; by
-`IsNonarchimedeanLocalField.HerbrandInvariant.ram_eq_neg_unitSlope_lowerConvexEnvelope`,
-`r_{j + 1}` is minus the slope of `E` at `t`. -/
+`IsNonarchimedeanLocalField.HerbrandInvariant.ram_eq_neg_unitSlope_lowerConvexEnvelope`, `r_{j + 1}`
+is minus the slope of `E` at `t`. -/
 lemma swanSlope_eq_lowerConvexEnvelope (hI : I.HasSameRams (herbrandInvariantOfTower K M L))
     (hj : j < I.w) : (I.swanSlope (j + 1) : ℝ) = (((lowerConvexEnvelope fun t ↦
       if t ∈ (range (I.w + 1)).image (p ^ ·) then (inseparabilityIndex K L (Nat.log p t)).map (↑)
@@ -591,8 +590,8 @@ lemma swanSlope_eq_lowerConvexEnvelope (hI : I.HasSameRams (herbrandInvariantOfT
 end HerbrandInvariant
 
 variable (K) [CharZero K] in
-/-- **Some black points are not vertices** (LMFDB `lf.ramification_polygon_display`, "In some
-cases there are additional points on or above the polygon"): every `p`-adic field `K` has a finite
+/-- **Some black points are not vertices** (LMFDB `lf.ramification_polygon_display`, "In some cases
+there are additional points on or above the polygon"): every `p`-adic field `K` has a finite
 extension `E` inside `K̄` whose Herbrand invariant has `w = 2` rams, both equal, so that the black
 point `(-p, i_1)` of `E / K` lies on or above the ramification polygon `P` of `E / K`, `P(p) ≤ i_1`,
 and is no end of a segment of `P`. -/

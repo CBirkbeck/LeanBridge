@@ -31,8 +31,7 @@ This is the knowl `mf.maass.mwf.coefficients`, read for cusp newforms (of any sp
 and for newforms with real spectral parameter, normalised by `a(1) = 1`: the constant `1` of level
 `1` is a newform in the sense of the linked knowl `mf.maass.mwf` with spectral parameter `R = ±i/2`
 and has no expansion (`UpperHalfPlane.not_hasMaassCosineExpansion_const_one`), and a nonzero
-multiple of a newform is a newform, so that the coefficients are only real after this
-normalisation.
+multiple of a newform is a newform, so that the coefficients are only real after this normalisation.
 
 Outside this reading are the non-cuspidal newforms with non-real `R`. Such a form whose constant
 term at `∞` vanishes has the expansion
@@ -477,9 +476,9 @@ lemma IsMaassNewform.conj_maassCoefficients_normalisedNewform_of_cosine
   rw [hc.maassCoefficients_normalisedNewform]
   exact hF.conj_coeff_div_of_cosine hc n
 
-/-- **The coefficients of the normalised odd newform are real** (LMFDB
-`mf.maass.mwf.coefficients`): every coefficient of the normalised newform of a Maass newform with a
-sine expansion is real, at every level `N ≠ 0`. -/
+/-- **The coefficients of the normalised odd newform are real** (LMFDB `mf.maass.mwf.coefficients`):
+every coefficient of the normalised newform of a Maass newform with a sine expansion is real, at
+every level `N ≠ 0`. -/
 lemma IsMaassNewform.conj_maassCoefficients_normalisedNewform_of_sine
     (hF : IsMaassNewform N 1 (maassEigenvalue R) F) (hc : HasMaassSineExpansion (F ∘ ofComplex) R c)
     (n : ℕ+) : conj (maassCoefficients R (maassNormalisedNewform R F ∘ ofComplex) n) =
@@ -506,10 +505,10 @@ lemma IsMaassNewform.conj_maassNormalisedNewform_of_sine
   simp only [maassNormalisedNewform, hc.maassCoefficients_eq, Pi.smul_apply, smul_eq_mul, map_mul,
     map_inv₀, h]
 
-/-- **The LMFDB's Maass newforms take only real values** (LMFDB `portrait.maass`: "If the Maass
-form `f` has squarefree level, then `f` takes only real values"): the normalised newform
-`f = F / a(1)` of a Maass cusp newform `F` of weight `0` on `Γ₀(N)` with trivial character is
-real-valued, at every level `N`. Every such `F` is even or odd, as is proved in a later file
+/-- **The LMFDB's Maass newforms take only real values** (LMFDB `portrait.maass`: "If the Maass form
+`f` has squarefree level, then `f` takes only real values"): the normalised newform `f = F / a(1)`
+of a Maass cusp newform `F` of weight `0` on `Γ₀(N)` with trivial character is real-valued, at every
+level `N`. Every such `F` is even or odd, as is proved in a later file
 (`IsMaassCuspNewform.isEvenMaassForm_or_isOddMaassForm`). So it has a cosine or a sine expansion
 (`IsMaassCuspNewform.hasMaassCosineExpansion`, `IsMaassCuspNewform.hasMaassSineExpansion`), with
 coefficients `a(n)` and `a(1) ≠ 0`, and the coefficients `a(n) / a(1)` of `f` are real. -/

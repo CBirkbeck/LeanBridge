@@ -8,8 +8,8 @@ import Mathlib.NumberTheory.DirichletCharacter.Bounds
 For `z = x + i y`, `w = u + i v` in the upper half plane, integers `C`, `μ` and `s ∈ ℂ`, let
 `τ = C z + μ` and
 
-`S_s(z, w; C, μ) = (v / 2) exp(-(π v² / 4 y) τ τ̄ - (i s v² / 4 y) τ̄ + s² v² / (16 π y))
-  ∑_b e((b + C u / 2)² z + μ u (b + C u / 4)) exp(i s v (b + C u / 2))`,
+`S_s(z, w; C, μ) = (v / 2) exp(-(π v² / 4 y) τ τ̄ - (i s v² / 4 y) τ̄ + s² v² / (16 π y)) ∑_b e((b +
+  C u / 2)² z + μ u (b + C u / 4)) exp(i s v (b + C u / 2))`,
 
 which is a Gaussian times Jacobi's theta function `ϑ(z, τ u + s v / (2π))`. This is the mixed model
 of the theta kernel of the ternary form `b² - 4 a c` of signature `(2, 1)` (Niwa, 1975): the pair
@@ -233,8 +233,8 @@ lemma summable_exp_neg_mul_add_sq (ht : 0 < t) :
   rw [comp_add_floor ξ n]
   rfl
 
-/-- **The bound of a shifted Gaussian sum, uniform in the shift**:
-`∑_n e^{-t (n + ξ)²} ≤ 2 + 2 / t` for `t > 0` and real `ξ`. -/
+/-- **The bound of a shifted Gaussian sum, uniform in the shift**: `∑_n e^{-t (n + ξ)²} ≤ 2 + 2 / t`
+for `t > 0` and real `ξ`. -/
 lemma tsum_exp_neg_mul_add_sq_le (ht : 0 < t) :
     ∑' n : ℤ, Real.exp (-t * ((n : ℝ) + ξ) ^ 2) ≤ 2 + 2 / t := by
   have e : ∑' n : ℤ, Real.exp (-t * ((n : ℝ) + ξ) ^ 2) =
@@ -417,8 +417,8 @@ lemma shimuraKernelGen_smul (hγ : γ ∈ Gamma0 4) : shimuraKernelGen s (γ •
 
 variable (z)
 
-/-- The exponent of the `b`-th term of the kernel, without `s`: `-(π v² / 4 y) τ τ̄ +
-2 π i ((b + C u / 2)² z + μ u (b + C u / 4))`, with `τ = C z + μ`. -/
+/-- The exponent of the `b`-th term of the kernel, without `s`:
+`-(π v² / 4 y) τ τ̄ + 2 π i ((b + C u / 2)² z + μ u (b + C u / 4))`, with `τ = C z + μ`. -/
 noncomputable def shimuraKernelTermExp : ℂ :=
   -((π : ℂ) * (w.im : ℂ) ^ 2 / (4 * (z.im : ℂ))) * ((C : ℂ) * z + μ) *
       ((C : ℂ) * conj (z : ℂ) + μ) +

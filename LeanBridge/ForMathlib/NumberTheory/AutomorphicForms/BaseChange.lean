@@ -9,18 +9,18 @@ import Mathlib.RingTheory.RamificationInertia.Inertia
 
 Let `K ⊇ F` be a finite extension of number fields and `f` a modular form on `GL(2)` over `F` of
 level `𝔑`, with good Euler factors `L_𝔭(f, T)`, `𝔭 ∤ 𝔑`. For `r ≥ 1` and `h ∈ ℂ[T]`, `h^{(r)}` is
-the polynomial whose roots are the `r`-th powers of those of `h`, of the same degree. A modular
-form `g` on `GL(2)` over `K` is a **base change** of `f` (LMFDB `mf.base_change`) if
+the polynomial whose roots are the `r`-th powers of those of `h`, of the same degree. A modular form
+`g` on `GL(2)` over `K` is a **base change** of `f` (LMFDB `mf.base_change`) if
 `L_𝔮(g, T) = L_𝔭^{(r)}(f, T)` for all but finitely many primes `𝔮` of `K`, where `𝔮` lies over
 `𝔭 ∤ 𝔑` and `r` is the residue degree of `𝔮` over `𝔭`.
 
 The base change relation is formalised here on families of good Euler factors, through which the
 LMFDB defines it, so that it applies to every family of `GL(2)` forms in LeanBridge: classical
 newforms (`F = ℚ`), Hilbert modular forms (`F` totally real), Bianchi modular forms (`F` imaginary
-quadratic of class number `1`), and automorphic forms on `GL₂(𝔸_F)` over any number field, for
-which it is `AdelicGL2.IsBaseChangeOf`. The polynomial `h^{(r)}` is formalised for every
-polynomial: normalised to keep the constant term, which is `1` for an Euler factor, it maps
-`∏ᵢ (1 - αᵢ T)` to `∏ᵢ (1 - αᵢ^r T)`.
+quadratic of class number `1`), and automorphic forms on `GL₂(𝔸_F)` over any number field, for which
+it is `AdelicGL2.IsBaseChangeOf`. The polynomial `h^{(r)}` is formalised for every polynomial:
+normalised to keep the constant term, which is `1` for an Euler factor, it maps `∏ᵢ (1 - αᵢ T)` to
+`∏ᵢ (1 - αᵢ^r T)`.
 
 ## Main definitions
 
@@ -42,9 +42,9 @@ namespace Polynomial
 
 /-- The polynomial **`h^{(r)}`** (LMFDB `mf.base_change`) whose roots are the `r`-th powers of the
 roots of `h ∈ ℂ[X]`, with multiplicity, of the same degree as `h` when `h(0) ≠ 0`:
-`h^{(r)}(T) = h(0) ∏_ρ (1 - T / ρ^r)` over the roots `ρ` of `h`. The knowl does not fix the
-scalar; it is normalised here by `h^{(r)}(0) = h(0)`, so that `h^{(r)} = ∏ᵢ (1 - αᵢ^r T)` for an
-Euler factor `h = ∏ᵢ (1 - αᵢ T)`, as the base change of Euler factors requires. -/
+`h^{(r)}(T) = h(0) ∏_ρ (1 - T / ρ^r)` over the roots `ρ` of `h`. The knowl does not fix the scalar;
+it is normalised here by `h^{(r)}(0) = h(0)`, so that `h^{(r)} = ∏ᵢ (1 - αᵢ^r T)` for an Euler
+factor `h = ∏ᵢ (1 - αᵢ T)`, as the base change of Euler factors requires. -/
 noncomputable def rootPowers (r : ℕ) (h : ℂ[X]) : ℂ[X] :=
   C (h.coeff 0) * (h.roots.map fun ρ ↦ 1 - C (ρ ^ r)⁻¹ * X).prod
 
@@ -115,11 +115,11 @@ namespace NumberField
 variable {F K : Type*} [Field F] [Field K] [Algebra F K]
 
 /-- A modular form `g` on `GL(2)` over `K`, with good Euler factors `Lg 𝔮`, is a **base change**
-(LMFDB `mf.base_change`) of a modular form `f` on `GL(2)` over `F ⊆ K` of level `𝔑`, with good
-Euler factors `Lf 𝔭` at the primes `𝔭 ∤ 𝔑`: `L_𝔮(g, T) = L_𝔭^{(r)}(f, T)` for all but finitely
-many primes `𝔮` of `K`, where `𝔮` lies over `𝔭 ∤ 𝔑` and `r` is the residue degree of `𝔮` over `𝔭`.
-The relation is stated on the families of good Euler factors through which the LMFDB defines it;
-for automorphic forms on `GL₂(𝔸_F)` it is `AdelicGL2.IsBaseChangeOf`. -/
+(LMFDB `mf.base_change`) of a modular form `f` on `GL(2)` over `F ⊆ K` of level `𝔑`, with good Euler
+factors `Lf 𝔭` at the primes `𝔭 ∤ 𝔑`: `L_𝔮(g, T) = L_𝔭^{(r)}(f, T)` for all but finitely many primes
+`𝔮` of `K`, where `𝔮` lies over `𝔭 ∤ 𝔑` and `r` is the residue degree of `𝔮` over `𝔭`. The relation
+is stated on the families of good Euler factors through which the LMFDB defines it; for automorphic
+forms on `GL₂(𝔸_F)` it is `AdelicGL2.IsBaseChangeOf`. -/
 def IsBaseChangeOfEulerFactors (𝔑 : Ideal (𝓞 F)) (Lf : Ideal (𝓞 F) → ℂ[X])
     (Lg : Ideal (𝓞 K) → ℂ[X]) : Prop :=
   ∀ᶠ 𝔮 in Filter.cofinite, 𝔮.IsPrime → 𝔮 ≠ ⊥ → ¬𝔑 ≤ 𝔮.comap (algebraMap (𝓞 F) (𝓞 K)) →

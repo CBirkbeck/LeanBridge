@@ -187,10 +187,10 @@ lemma isFundamentalDomain_frickeMatrix_smul {s : Set HyperbolicThreeSpace}
 
 variable [NumberField K]
 
-/-- **The Fricke involution commutes with the Hecke operator `T_𝔭` of a prime `𝔭 ∤ n`**: for
-`K` imaginary quadratic of class number `1`, `W_n diag(1, π) W_n⁻¹ = diag(π, 1)` lies in
-`Γ₀(n) diag(1, π) Γ₀(n)`, so that `W_n` normalises this double coset, and permutes its right
-cosets. -/
+/-- **The Fricke involution commutes with the Hecke operator `T_𝔭` of a prime `𝔭 ∤ n`**: for `K`
+imaginary quadratic of class number `1`, `W_n diag(1, π) W_n⁻¹ = diag(π, 1)` lies in
+`Γ₀(n) diag(1, π) Γ₀(n)`, so that `W_n` normalises this double coset, and permutes its right cosets.
+-/
 lemma bianchiHeckeTPrime_bianchiFricke [IsPrincipalIdealRing (𝓞 K)] {𝔭 : Ideal (𝓞 K)} (h𝔭 : 𝔭 ≠ ⊥)
     (h𝔭p : 𝔭.IsPrime) (h𝔭𝔑 : 𝔭 ⊔ Ideal.span {n} = ⊤)
     (Φ : bianchiModularForms σ (Ideal.span {n}).gamma0GL k) :
@@ -347,8 +347,8 @@ lemma bianchiSlash_frickeMatrix_mem_bianchiOldforms (hK : finrank ℚ K = 2)
 
 /-- **`W_n` preserves the newspace** of level `Γ₀(n)`, for `K` imaginary quadratic of class number
 `1`: for `H` old and a fundamental domain `s` of `Γ̄₀(n)`, the integrand
-`y^k ⟨(F ∣ W_n)(z), H(z)⟩_k` is `y^k ⟨F(W_n z), (H ∣ W_n)(W_n z)⟩_k`, with `H ∣ W_n` old and
-`W_n s` a fundamental domain, the hyperbolic volume being invariant. -/
+`y^k ⟨(F ∣ W_n)(z), H(z)⟩_k` is `y^k ⟨F(W_n z), (H ∣ W_n)(W_n z)⟩_k`, with `H ∣ W_n` old and `W_n s`
+a fundamental domain, the hyperbolic volume being invariant. -/
 lemma bianchiSlash_frickeMatrix_mem_bianchiNewSubspace (hK : finrank ℚ K = 2)
     (hF : F ∈ bianchiNewSubspace σ k (Ideal.span {n})) :
     bianchiSlash k (slRepresentative σ (frickeMatrix n)) F ∈

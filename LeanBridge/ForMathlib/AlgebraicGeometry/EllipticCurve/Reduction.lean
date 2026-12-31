@@ -9,8 +9,8 @@ LMFDB reduction-type predicates, on top of Mathlib's `IsMinimal`, `HasGoodReduct
 ## Main definitions
 
 * `WeierstrassCurve.IsBadReduction` (LMFDB `ec.bad_reduction`).
-* `WeierstrassCurve.IsNonsplitMultiplicativeReduction`
-  (LMFDB `ec.nonsplit_multiplicative_reduction`).
+* `WeierstrassCurve.IsNonsplitMultiplicativeReduction` (LMFDB
+  `ec.nonsplit_multiplicative_reduction`).
 * `WeierstrassCurve.ReductionType` (LMFDB `ec.reduction_type`).
 
 Semistability (LMFDB `ec.semistable`), potential good reduction (`ec.potential_good_reduction`) and
@@ -27,8 +27,8 @@ universe u v
 variable (R : Type v) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type u} [Field K]
   [Algebra R K] [IsFractionRing R K]
 
-/-- A minimal Weierstrass curve over `K` has **bad reduction** (LMFDB `ec.bad_reduction`) if it
-does not have good reduction, i.e. its reduction over the residue field of `R` is singular. -/
+/-- A minimal Weierstrass curve over `K` has **bad reduction** (LMFDB `ec.bad_reduction`) if it does
+not have good reduction, i.e. its reduction over the residue field of `R` is singular. -/
 def IsBadReduction (W : WeierstrassCurve K) [IsMinimal R W] : Prop :=
   ¬HasGoodReduction R W
 

@@ -16,13 +16,13 @@ studies the operators (`∣` being the slash operator `bianchiGLSlash` of `GL₂
   (`bianchiLevelTrace`).
 
 This is the setting of the Main Lemma of Atkin and Lehner, as in
-`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.LevelOperators`, with `n = N(q)` in
-place of the prime of `ℤ`. For `F` in `S_k(N)` with `q ∣ N`: `U_q F` lies in `S_k(N)`, and in
-`S_k(N / q)` if `q² ∣ N`; `E_q F` lies in `S_k(Nq)`; the trace maps `S_k(Nq)` to `S_k(N)` and
-commutes with the level raising. The key identity (`sub_bianchiLevelTrace_bianchiPeriodAverage`) is:
-for `N = qM`, `F - Tr (E_q F) = c (F - Z ∣ (q, 0; 0, 1))`, with `c ≠ 0` and `Z` in `S_k(M)`. If
-`q ∣ M`, then `c = 1` and `Z = n⁻¹ U_q F`. If `q ∤ M`, the function `G = F ∣ (1, 0; 0, q)` is
-invariant under `Γ₀(M) ∩ Γ⁰(q)`, which has `n + 1` right cosets in `Γ₀(M)`, represented by `1` and
+`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.LevelOperators`, with `n = N(q)` in place
+of the prime of `ℤ`. For `F` in `S_k(N)` with `q ∣ N`: `U_q F` lies in `S_k(N)`, and in `S_k(N / q)`
+if `q² ∣ N`; `E_q F` lies in `S_k(Nq)`; the trace maps `S_k(Nq)` to `S_k(N)` and commutes with the
+level raising. The key identity (`sub_bianchiLevelTrace_bianchiPeriodAverage`) is: for `N = qM`,
+`F - Tr (E_q F) = c (F - Z ∣ (q, 0; 0, 1))`, with `c ≠ 0` and `Z` in `S_k(M)`. If `q ∣ M`, then
+`c = 1` and `Z = n⁻¹ U_q F`. If `q ∤ M`, the function `G = F ∣ (1, 0; 0, q)` is invariant under
+`Γ₀(M) ∩ Γ⁰(q)`, which has `n + 1` right cosets in `Γ₀(M)`, represented by `1` and
 `(1, j; 0, 1) (1, 0; M i, 1)`, `i mod q`, for each `j ≠ 0 mod q`, while the matrices
 `(1, 0; M i, 1)` lie in the trivial coset. So `c = 1 - n⁻²` and `Z` is a multiple of the trace of
 `G` to `Γ₀(M)`.
@@ -81,8 +81,8 @@ variable {G W ι ι' : Type*} [Group G] [AddCommMonoid W] {Γ' Γ : Subgroup G} 
 
 variable (Γ' Γ r) in
 /-- `r` is a **system of representatives of the right cosets** `Γ' r_i` of `Γ'` in `Γ`: every `r_i`
-lies in `Γ`, and every `γ ∈ Γ` lies in exactly one coset `Γ' r_i`. No inclusion `Γ' ≤ Γ` is
-asked for. -/
+lies in `Γ`, and every `γ ∈ Γ` lies in exactly one coset `Γ' r_i`. No inclusion `Γ' ≤ Γ` is asked
+for. -/
 def IsRightTransversal : Prop :=
   (∀ i, r i ∈ Γ) ∧ ∀ γ ∈ Γ, ∃! i, r i * γ⁻¹ ∈ Γ'
 
@@ -396,8 +396,7 @@ noncomputable def bianchiLevelTrace : HyperbolicThreeSpace → Fin (k + 1) → �
 
 variable (σ k M q F) in
 /-- The trace of `F ∣ (1, 0; 0, q)` from `Γ₀(M) ∩ Γ⁰(q)` to `Γ₀(M)` for a prime `q ∤ M`, along the
-representatives `1` and `(1, 1; 0, 1) (1, 0; M i, 1)`, `i mod q`, of
-`isRightTransversal_option`. -/
+representatives `1` and `(1, 1; 0, 1) (1, 0; M i, 1)`, `i mod q`, of `isRightTransversal_option`. -/
 noncomputable def bianchiLowerTrace : HyperbolicThreeSpace → Fin (k + 1) → ℂ :=
   ∑ p : Option (𝓞 K ⧸ Ideal.span {(q : 𝓞 K)}), glSlash σ k
     (p.elim 1 fun i ↦ glUpper 1 * glLower ((M : 𝓞 K) * Quotient.out i)) (bianchiLevelLower σ k q F)

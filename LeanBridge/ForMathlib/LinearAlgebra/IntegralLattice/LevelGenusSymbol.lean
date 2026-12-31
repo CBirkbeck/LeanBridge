@@ -8,21 +8,21 @@ import TauCeti.LinearAlgebra.IntegralLattice.Unit
 The level `N` of a nondegenerate integral lattice `L` (LMFDB `lattice.level`) is the smallest
 positive integer such that `N B(v, v)` is an even integer for every `v` in the dual lattice `Lᵛ`,
 and it is the exponent `e` of the discriminant group `Lᵛ / L` or twice it
-(`TauCeti.IntegralLattice.level_eq_exponent_or_eq_two_mul_exponent`). This file proves the
-knowl's criterion through the Conway genus symbol: `N = 2e` exactly when the highest dyadic Jordan
+(`TauCeti.IntegralLattice.level_eq_exponent_or_eq_two_mul_exponent`). This file proves the knowl's
+criterion through the Conway genus symbol: `N = 2e` exactly when the highest dyadic Jordan
 constituent `q f_q` of `L`, the nonzero constituent of largest scale `q = 2 ^ k` of the dyadic
 Jordan decompositions `L ⊗ ℤ_2 = ⊕_q q f_q`, has type `I` (the unimodular form `f_q` is odd), and
 `N = e` exactly when it has type `II`.
 
-The proof is local at `2`. Write `e = 2 ^ a m` with `m` odd. For `v ∈ Lᵛ` the vector `w = e v`
-lies in `L`, with `B(w, L) ⊆ eℤ` and `e B(v, v) = B(w, w) / e`, so that `N = e` exactly when `2e`
-divides `B(w, w)` for every `w ∈ L` with `B(w, L) ⊆ eℤ`. Approximating the vectors of `L ⊗ ℤ_2`
-by vectors of `L`, `m` being a unit of `ℤ_2`, this says that `2 ^ (a + 1)` divides `B(w, w)` for
-every `w ∈ L ⊗ ℤ_2` with `B(w, L ⊗ ℤ_2) ⊆ 2 ^ a ℤ_2`, which is the type `II` of the constituent
-of scale `2 ^ a`. The same comparison shows that `2 ^ a` is the scale of the highest constituent.
-A vector of a constituent of larger scale would lie in `2 (L ⊗ ℤ_2)`, and by Nakayama's lemma that
-constituent is zero. If every constituent had scale below `2 ^ a`, then `e v` would lie in `2L` for
-every `v ∈ Lᵛ`, against the minimality of `e`.
+The proof is local at `2`. Write `e = 2 ^ a m` with `m` odd. For `v ∈ Lᵛ` the vector `w = e v` lies
+in `L`, with `B(w, L) ⊆ eℤ` and `e B(v, v) = B(w, w) / e`, so that `N = e` exactly when `2e` divides
+`B(w, w)` for every `w ∈ L` with `B(w, L) ⊆ eℤ`. Approximating the vectors of `L ⊗ ℤ_2` by vectors
+of `L`, `m` being a unit of `ℤ_2`, this says that `2 ^ (a + 1)` divides `B(w, w)` for every
+`w ∈ L ⊗ ℤ_2` with `B(w, L ⊗ ℤ_2) ⊆ 2 ^ a ℤ_2`, which is the type `II` of the constituent of scale
+`2 ^ a`. The same comparison shows that `2 ^ a` is the scale of the highest constituent. A vector of
+a constituent of larger scale would lie in `2 (L ⊗ ℤ_2)`, and by Nakayama's lemma that constituent
+is zero. If every constituent had scale below `2 ^ a`, then `e v` would lie in `2L` for every
+`v ∈ Lᵛ`, against the minimality of `e`.
 
 The parenthetical of the knowl, "or if `2` does not divide the discriminant", holds for even
 lattices only: an odd lattice of odd discriminant, such as `ℤ` with `B(x, y) = xy`, has level `2e`.
@@ -37,14 +37,13 @@ lattices only: an odd lattice of odd discriminant, such as `ℤ` with `B(x, y) =
 * `TauCeti.IntegralLattice.isLeast_level_dualCarrier` (LMFDB `lattice.level`): the level is the
   smallest positive integer `N` such that `N B(v, v)` is even for every `v ∈ Lᵛ`.
 * `TauCeti.IntegralLattice.jordanRank_highestDyadicIndex_ne_zero` and
-  `TauCeti.IntegralLattice.jordanRank_eq_zero_of_highestDyadicIndex_lt`: `highestDyadicIndex` is
-  the largest `k` whose Jordan rank at `q = 2 ^ k` is nonzero.
+  `TauCeti.IntegralLattice.jordanRank_eq_zero_of_highestDyadicIndex_lt`: `highestDyadicIndex` is the
+  largest `k` whose Jordan rank at `q = 2 ^ k` is nonzero.
 * `TauCeti.IntegralLattice.highestDyadicIndex_eq`: the scale of the highest dyadic constituent is
   the `2`-part of the exponent of the discriminant group.
 * `TauCeti.IntegralLattice.level_eq_exponent_iff` and
-  `TauCeti.IntegralLattice.level_eq_two_mul_exponent_iff` (LMFDB `lattice.level`): the level is
-  `e` exactly when the highest dyadic constituent has type `II`, and `2e` exactly when it has type
-  `I`.
+  `TauCeti.IntegralLattice.level_eq_two_mul_exponent_iff` (LMFDB `lattice.level`): the level is `e`
+  exactly when the highest dyadic constituent has type `II`, and `2e` exactly when it has type `I`.
 * `TauCeti.IntegralLattice.level_eq_exponent_of_isEven_of_odd_determinant` (LMFDB `lattice.level`):
   an even lattice of odd discriminant has level `e`.
 * `TauCeti.IntegralLattice.level_eq_two_mul_exponent_of_not_isEven_of_odd_determinant` and
@@ -333,8 +332,8 @@ noncomputable def highestDyadicIndex : ℕ :=
   sSup {k | L.jordanRank 2 k ≠ 0}
 
 /-- **The highest dyadic Jordan constituent has scale the `2`-part of the exponent of the
-discriminant group**: if this exponent is `2 ^ a m` with `m` odd, the highest constituent has
-scale `2 ^ a`. -/
+discriminant group**: if this exponent is `2 ^ a m` with `m` odd, the highest constituent has scale
+`2 ^ a`. -/
 lemma highestDyadicIndex_eq (hm : Odd m) (he : AddMonoid.exponent L.DiscriminantGroup = 2 ^ a * m) :
     L.highestDyadicIndex = a := by
   refine le_antisymm ?_ (L.le_of_forall_jordanRank_two_eq_zero hm he fun k hk ↦ ?_)
@@ -367,16 +366,16 @@ lemma jordanRank_highestDyadicIndex_ne_zero (h : finrank ℤ L ≠ 0) :
   rw [← Submodule.finrank_eq_zero, ← jordanRank_eq 2 i hN]
   exact not_not.mp (Set.eq_empty_iff_forall_notMem.mp hS i)
 
-/-- **The level is the exponent `e` of the discriminant group exactly when the highest dyadic
-Jordan constituent has type `II`** (LMFDB `lattice.level`). -/
+/-- **The level is the exponent `e` of the discriminant group exactly when the highest dyadic Jordan
+constituent has type `II`** (LMFDB `lattice.level`). -/
 lemma level_eq_exponent_iff : L.level = AddMonoid.exponent L.DiscriminantGroup ↔
     L.dyadicJordanType L.highestDyadicIndex = .II := by
   rcases Nat.exists_eq_two_pow_mul_odd L.exponent_discriminantGroup_ne_zero with ⟨a, m, hm, he⟩
   rw [L.highestDyadicIndex_eq hm he]
   exact L.level_eq_exponent_iff_dyadicJordanType_eq hm he
 
-/-- **The level is twice the exponent `e` of the discriminant group exactly when the highest
-dyadic Jordan constituent has type `I`** (LMFDB `lattice.level`). -/
+/-- **The level is twice the exponent `e` of the discriminant group exactly when the highest dyadic
+Jordan constituent has type `I`** (LMFDB `lattice.level`). -/
 lemma level_eq_two_mul_exponent_iff : L.level = 2 * AddMonoid.exponent L.DiscriminantGroup ↔
     L.dyadicJordanType L.highestDyadicIndex = .I := by
   have h : L.level = 2 * AddMonoid.exponent L.DiscriminantGroup ↔
@@ -386,8 +385,8 @@ lemma level_eq_two_mul_exponent_iff : L.level = 2 * AddMonoid.exponent L.Discrim
   rw [h, L.level_eq_exponent_iff]
   cases L.dyadicJordanType L.highestDyadicIndex <;> simp
 
-/-- **The level is the smallest positive integer `N` such that `N B(v, v)` is an even integer
-for every `v` in the dual lattice** (LMFDB `lattice.level`). -/
+/-- **The level is the smallest positive integer `N` such that `N B(v, v)` is an even integer for
+every `v` in the dual lattice** (LMFDB `lattice.level`). -/
 lemma isLeast_level_dualCarrier :
     IsLeast {N : ℕ | 0 < N ∧ ∀ x ∈ L.dualCarrier, ∃ k : ℤ, (N : ℚ) * L.norm x = 2 * k} L.level := by
   refine ⟨⟨L.level_pos, fun x hx ↦ ?_⟩, fun N ⟨hN, h⟩ ↦ Nat.le_of_dvd hN
@@ -403,9 +402,8 @@ lemma level_eq_exponent_of_isEven_of_odd_determinant (hL : L.IsEven) (hd : Odd L
     (Int.prime_two.coprime_iff_not_dvd.mpr <| L.not_two_dvd_exponent_of_odd_determinant hd).mul_dvd
       (L.integralNorm_apply x ▸ hL x).two_dvd (hx x)
 
-/-- **The level of an odd lattice of odd discriminant is twice the exponent `e` of its
-discriminant group**, so that the parenthetical of LMFDB `lattice.level` as written fails for
-these lattices. -/
+/-- **The level of an odd lattice of odd discriminant is twice the exponent `e` of its discriminant
+group**, so that the parenthetical of LMFDB `lattice.level` as written fails for these lattices. -/
 lemma level_eq_two_mul_exponent_of_not_isEven_of_odd_determinant (hL : ¬L.IsEven)
     (hd : Odd L.determinant) : L.level = 2 * AddMonoid.exponent L.DiscriminantGroup := by
   refine L.level_eq_exponent_or_eq_two_mul_exponent.resolve_left fun h ↦ hL fun x ↦ ?_
@@ -421,8 +419,8 @@ end TauCeti.IntegralLattice
 
 namespace LeanBridge.IntegralLattice
 
-/-- **The parenthetical of LMFDB `lattice.level` as written fails**: the lattice `ℤⁿ`, `n > 0`,
-with its standard form, for instance `ℤ` with `B(x, y) = xy`, has determinant `1`
+/-- **The parenthetical of LMFDB `lattice.level` as written fails**: the lattice `ℤⁿ`, `n > 0`, with
+its standard form, for instance `ℤ` with `B(x, y) = xy`, has determinant `1`
 (`TauCeti.IntegralLattice.unitLattice_determinant`), but its level is not the exponent of its
 discriminant group. -/
 lemma level_unitLattice_ne_exponent (ι : Type*) [Fintype ι] [Nonempty ι] :

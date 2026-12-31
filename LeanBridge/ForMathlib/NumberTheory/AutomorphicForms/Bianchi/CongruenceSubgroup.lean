@@ -10,16 +10,16 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 # Congruence subgroups of Bianchi groups
 
 Let `K` be an imaginary quadratic field with ring of integers `𝒪_K`, and `𝔑` a nonzero ideal of
-`𝒪_K`. The **principal congruence subgroup** `Γ(𝔑)` of the Bianchi group `PSL₂(𝒪_K)` is the group
-of the `γ ∈ PSL₂(𝒪_K)` with `γ ≡ ±1 (mod 𝔑)`: the image in `PSL₂(𝒪_K)` of the kernel of the
-reduction `SL₂(𝒪_K) → SL₂(𝒪_K / 𝔑)`. A **congruence subgroup** of `PSL₂(𝒪_K)` is a subgroup
-containing `Γ(𝔑)` for some nonzero `𝔑`. The definitions are made over any commutative ring `R`.
+`𝒪_K`. The **principal congruence subgroup** `Γ(𝔑)` of the Bianchi group `PSL₂(𝒪_K)` is the group of
+the `γ ∈ PSL₂(𝒪_K)` with `γ ≡ ±1 (mod 𝔑)`: the image in `PSL₂(𝒪_K)` of the kernel of the reduction
+`SL₂(𝒪_K) → SL₂(𝒪_K / 𝔑)`. A **congruence subgroup** of `PSL₂(𝒪_K)` is a subgroup containing `Γ(𝔑)`
+for some nonzero `𝔑`. The definitions are made over any commutative ring `R`.
 
 ## Main definitions
 
 * `Ideal.gammaSL`: the kernel of the reduction `SL₂(R) → SL₂(R / 𝔑)`.
-* `Ideal.gammaPSL` (LMFDB `mf.bianchi.bianchicongruencesubgroup`): the principal congruence
-  subgroup `Γ(𝔑)` of `PSL₂(R)`.
+* `Ideal.gammaPSL` (LMFDB `mf.bianchi.bianchicongruencesubgroup`): the principal congruence subgroup
+  `Γ(𝔑)` of `PSL₂(R)`.
 * `Subgroup.IsPSLCongruenceSubgroup` (LMFDB `mf.bianchi.bianchicongruencesubgroup`): congruence
   subgroups of `PSL₂(R)`.
 * `Ideal.gamma0PSL`: the image in `PSL₂(R)` of the level `Γ₀(𝔑) ∩ SL₂(R)`.
@@ -48,16 +48,15 @@ variable {R K : Type*} [CommRing R] [Field K] [NumberField K] (𝔑 : Ideal R) {
 namespace Ideal
 
 /-- The **principal congruence subgroup** of `SL₂(R)` of level `𝔑`: the kernel of the reduction
-`SL₂(R) → SL₂(R / 𝔑)` modulo `𝔑`, that is the matrices `g ≡ 1 (mod 𝔑)`
-(`Ideal.mem_gammaSL_iff`). -/
+`SL₂(R) → SL₂(R / 𝔑)` modulo `𝔑`, that is the matrices `g ≡ 1 (mod 𝔑)` (`Ideal.mem_gammaSL_iff`). -/
 def gammaSL : Subgroup SL(2, R) :=
   (SpecialLinearGroup.map (Quotient.mk 𝔑)).ker
 
 lemma mem_gammaSL : g ∈ 𝔑.gammaSL ↔ SpecialLinearGroup.map (Quotient.mk 𝔑) g = 1 :=
   MonoidHom.mem_ker
 
-/-- **`g` lies in the kernel of the reduction modulo `𝔑` exactly when `g ≡ 1 (mod 𝔑)`**: every
-entry of `g - 1` lies in `𝔑`. -/
+/-- **`g` lies in the kernel of the reduction modulo `𝔑` exactly when `g ≡ 1 (mod 𝔑)`**: every entry
+of `g - 1` lies in `𝔑`. -/
 lemma mem_gammaSL_iff : g ∈ 𝔑.gammaSL ↔ ∀ i j, g i j - (1 : Matrix (Fin 2) (Fin 2) R) i j ∈ 𝔑 := by
   refine (mem_gammaSL 𝔑 g).trans <| ((SpecialLinearGroup.map (Quotient.mk 𝔑) g).ext_iff 1).trans <|
     forall₂_congr fun i j ↦ ?_

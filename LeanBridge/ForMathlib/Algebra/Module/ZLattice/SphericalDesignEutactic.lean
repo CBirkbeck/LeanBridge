@@ -19,14 +19,14 @@ at most two: `⨍ xᵢ dσ = 0` and `⨍ xᵢ xⱼ dσ = δᵢⱼ / n`, hence `�
 A polynomial of degree at most `2` is a combination of the monomials `1`, `xᵢ` and `xᵢ xⱼ`. For the
 set `S` of the `m` minimal vectors of a lattice `L` of minimum `r`, symmetric under `x ↦ -x`, this
 gives (LMFDB `lattice.spherical_design`): `S` is a spherical `2`-design exactly when
-`∑_{s ∈ S} ⟪v, s⟫² = (m r² / n) ‖v‖²` for every `v`, that is when `L` is strongly eutactic
-(LMFDB `lattice.eutactic`); the constant is forced by taking traces.
+`∑_{s ∈ S} ⟪v, s⟫² = (m r² / n) ‖v‖²` for every `v`, that is when `L` is strongly eutactic (LMFDB
+`lattice.eutactic`); the constant is forced by taking traces.
 
 Venkov's theorem: a strongly perfect lattice, one whose minimal vectors form a spherical `4`-design,
 is perfect (LMFDB `lattice.perfect`). Otherwise a nonzero linear form on the symmetric matrices
 vanishes at the `s sᵀ`, `s ∈ S`, and its symmetric matrix `Y ≠ 0` has `sᵀ Y s = 0` on `S`. The
-polynomial `(xᵀ Y x)²` has degree `4`, so its average over the sphere is its average over `S`,
-`0`; as it is continuous and nonnegative and `σ` charges every open set, `xᵀ Y x = 0` on the sphere,
+polynomial `(xᵀ Y x)²` has degree `4`, so its average over the sphere is its average over `S`, `0`;
+as it is continuous and nonnegative and `σ` charges every open set, `xᵀ Y x = 0` on the sphere,
 hence everywhere, and `Y = 0`.
 
 The lattice `ℤ` of `ℝ¹` is strongly perfect, and even a spherical `t`-design lattice for every `t`:
@@ -337,9 +337,9 @@ lemma isSphericalDesign_two_iff_isStronglyEutactic [Nonempty ι] :
         rw [hc', mul_div_assoc', inv_mul_cancel_left₀ hT.ne', div_eq_mul_inv]
       · rw [mul_zero, mul_zero]
 
-/-- **Venkov's theorem: a strongly perfect lattice is perfect** (LMFDB
-`lattice.spherical_design`): if the minimal vectors `S` of a lattice of `ℝⁿ` form a spherical
-`4`-design, the matrices `s sᵀ`, `s ∈ S`, span the symmetric matrices. -/
+/-- **Venkov's theorem: a strongly perfect lattice is perfect** (LMFDB `lattice.spherical_design`):
+if the minimal vectors `S` of a lattice of `ℝⁿ` form a spherical `4`-design, the matrices `s sᵀ`,
+`s ∈ S`, span the symmetric matrices. -/
 lemma IsStronglyPerfect.isPerfect (h : IsStronglyPerfect L) : IsPerfect L := by
   classical
   rcases h with ⟨hr, -, hne, -, hpoly⟩
@@ -467,8 +467,8 @@ lemma minimalVectors_integerLattice :
       rw [minimum_integerLattice, norm_neg, PiLp.norm_single, norm_one]⟩
 
 /-- **The lattice `ℤ` is a spherical `t`-design lattice for every `t`** (LMFDB
-`lattice.spherical_design`), in particular strongly perfect: its minimal vectors `±1` form the
-whole unit sphere of `ℝ¹`, over which every average is the mean of the values at `±1`. -/
+`lattice.spherical_design`), in particular strongly perfect: its minimal vectors `±1` form the whole
+unit sphere of `ℝ¹`, over which every average is the mean of the values at `±1`. -/
 lemma isSphericalDesign_integerLattice (t : ℕ) : IsSphericalDesign t integerLattice := by
   classical
   set e : EuclideanSpace ℝ (Fin 1) := EuclideanSpace.single 0 1

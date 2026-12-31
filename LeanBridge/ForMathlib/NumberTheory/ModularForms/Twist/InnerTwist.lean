@@ -10,8 +10,8 @@ character can be taken primitive, and `f` then *admits an inner twist* by `χ`. 
 Ribet, `g = σ(f)` for an automorphism `σ` of the coefficient field of `f`, and the pairs `(χ, σ)`
 form the group of inner twists of `f`, whose order is the *inner twist count* of `f` (LMFDB
 `cmf.inner_twist_count`). The pair `(1, 1)` is the self twist by the trivial character, and the
-other inner twists are *nontrivial* (LMFDB `cmf.nontrivial_twist`). The number of characters `χ`
-in a Galois orbit of Dirichlet characters by which `f` admits an inner twist is the *inner twist
+other inner twists are *nontrivial* (LMFDB `cmf.nontrivial_twist`). The number of characters `χ` in
+a Galois orbit of Dirichlet characters by which `f` admits an inner twist is the *inner twist
 multiplicity* (LMFDB `cmf.inner_twist_multiplicity`).
 
 The newforms are Tau Ceti's `HeckeRing.GL2.Newform`, and Galois conjugacy is
@@ -20,10 +20,10 @@ have the same level and weight, which is not proved here (the weight would follo
 recurrence of `a_{p²}`, as in `HeckeRing.GL2.Newform.IsTwistBy.weight_eq`, and then the level from
 Tau Ceti's `HeckeRing.GL2.Newform.level_eq_and_coe_eq_of_forall_notMem_qExpansion_coeff_eq`), and
 the Galois conjugates of `f` are taken in its Galois orbit, among the newforms of its level and
-weight. An inner twist of `f` is
-recorded here as the pair `(χ, g)` of the primitive character `χ` and the Galois conjugate `g` of
-`f`, rather than as the pair `(χ, σ)`. The newform `g` corresponds to `σ` through the embedding of
-the coefficient field of `f` that it defines, and the two descriptions agree by Ribet's theorem
+weight. An inner twist of `f` is recorded here as the pair `(χ, g)` of the primitive character `χ`
+and the Galois conjugate `g` of `f`, rather than as the pair `(χ, σ)`. The newform `g` corresponds
+to `σ` through the embedding of the coefficient field of `f` that it defines, and the two
+descriptions agree by Ribet's theorem
 (`HeckeRing.GL2.Newform.mk_mem_innerTwists_iff_exists_mem_innerTwistGroup`, in
 `LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwistAutGroup`). That file also proves
 that `χ` determines the inner twist (`HeckeRing.GL2.Newform.eq_of_mk_mem_innerTwists`) and that
@@ -41,22 +41,22 @@ the field of values of `χ` (`MulChar.mem_galoisOrbit_iff_exists_algHom`), i.e. 
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.IsInnerTwist`: the newforms `f` and `g` are inner twists
-  (LMFDB `cmf.inner_twist`).
+* `HeckeRing.GL2.Newform.IsInnerTwist`: the newforms `f` and `g` are inner twists (LMFDB
+  `cmf.inner_twist`).
 * `HeckeRing.GL2.Newform.HasInnerTwist`: `f` admits an inner twist by the primitive character `χ`
   (LMFDB `cmf.inner_twist`).
 * `HeckeRing.GL2.Newform.innerTwists`: the set of inner twists of `f` (LMFDB `cmf.inner_twist`).
-* `HeckeRing.GL2.Newform.innerTwistCount`: the number of inner twists of `f`
-  (LMFDB `cmf.inner_twist_count`).
-* `HeckeRing.GL2.Newform.nontrivialInnerTwists`: the nontrivial inner twists of `f`
-  (LMFDB `cmf.nontrivial_twist`).
+* `HeckeRing.GL2.Newform.innerTwistCount`: the number of inner twists of `f` (LMFDB
+  `cmf.inner_twist_count`).
+* `HeckeRing.GL2.Newform.nontrivialInnerTwists`: the nontrivial inner twists of `f` (LMFDB
+  `cmf.nontrivial_twist`).
 * `HeckeRing.GL2.Newform.innerTwistMultiplicity`: the number of characters in the Galois orbit of
   `χ` by which `f` admits an inner twist (LMFDB `cmf.inner_twist_multiplicity`).
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.mk_self_mem_innerTwists_iff`: the inner twists `(χ, f)` are the self
-  twists of `f`.
+* `HeckeRing.GL2.Newform.mk_self_mem_innerTwists_iff`: the inner twists `(χ, f)` are the self twists
+  of `f`.
 * `HeckeRing.GL2.Newform.ncard_nontrivialInnerTwists`: there is one nontrivial inner twist fewer
   than inner twists.
 * `HeckeRing.GL2.Newform.mk_ringHomComp_mem_innerTwists`: `(σ ∘ χ, σ(g))` is an inner twist of
@@ -110,8 +110,8 @@ variable (f χ) in
 `cmf.inner_twist`) if `a_p(g) = χ(p) a_p(f)` for all but finitely many primes `p`, for some newform
 `g` Galois conjugate to `f`. Galois conjugate newforms have the same level and weight, a theorem
 that is not proved here, so `g` is taken in the Galois orbit of `f`
-(`HeckeRing.GL2.Newform.galoisOrbit`), among the newforms of the level and weight of `f`.
-Dirichlet characters have positive modulus in the LMFDB, and the modulus `M = 0` is excluded. -/
+(`HeckeRing.GL2.Newform.galoisOrbit`), among the newforms of the level and weight of `f`. Dirichlet
+characters have positive modulus in the LMFDB, and the modulus `M = 0` is excluded. -/
 def HasInnerTwist : Prop :=
   M ≠ 0 ∧ χ.IsPrimitive ∧ ∃ g ∈ f.galoisOrbit, f.IsTwistAtAlmostAllPrimes χ g
 
@@ -178,9 +178,9 @@ lemma ncard_nontrivialInnerTwists : f.nontrivialInnerTwists.ncard = f.innerTwist
 
 variable (f χ) in
 /-- The **inner twist multiplicity** (LMFDB `cmf.inner_twist_multiplicity`) of the newform `f` for
-the Galois orbit `[χ]` of the Dirichlet character `χ` (Tau Ceti's `MulChar.galoisOrbit`): the
-number of characters in `[χ]` by which `f` admits an inner twist. The LMFDB states that it does not
-depend on the embedding of `f`, i.e. on `f` in its Galois orbit, which is proved here by
+the Galois orbit `[χ]` of the Dirichlet character `χ` (Tau Ceti's `MulChar.galoisOrbit`): the number
+of characters in `[χ]` by which `f` admits an inner twist. The LMFDB states that it does not depend
+on the embedding of `f`, i.e. on `f` in its Galois orbit, which is proved here by
 `IsGaloisConjugateBy.innerTwistMultiplicity_eq`. -/
 noncomputable def innerTwistMultiplicity : ℕ :=
   (χ.galoisOrbit ∩ {φ | f.HasInnerTwist φ}).ncard

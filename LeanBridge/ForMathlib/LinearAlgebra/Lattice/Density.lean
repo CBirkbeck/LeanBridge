@@ -5,18 +5,17 @@ import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Minimum
 /-!
 # Densities of lattice packings
 
-The density (LMFDB `lattice.density`) of a positive definite integral lattice `L` of rank `n` is
-the density of the sphere packing of `ℝⁿ` centred at the points of `L`. Its spheres have radius
-`ρ`, half the length `√(min L)` of a shortest nonzero vector, so that the minimum of `L`, the least
-norm `min L` of a nonzero vector, is `(2ρ)²`. With `G` a Gram matrix of `L` and
-`V_n = π^{n/2} / (n/2)!` the volume of the unit ball of `ℝⁿ`, the density is
-`Δ = V_n ρⁿ / √(det G)`, and the centre density is `δ = Δ / V_n = ρⁿ / √(det G)`. The knowl writes
-that the minimum is `2ρ`, which is the length of a shortest vector, not the minimum `min L` of LMFDB
-`lattice.minimum`.
+The density (LMFDB `lattice.density`) of a positive definite integral lattice `L` of rank `n` is the
+density of the sphere packing of `ℝⁿ` centred at the points of `L`. Its spheres have radius `ρ`,
+half the length `√(min L)` of a shortest nonzero vector, so that the minimum of `L`, the least norm
+`min L` of a nonzero vector, is `(2ρ)²`. With `G` a Gram matrix of `L` and `V_n = π^{n/2} / (n/2)!`
+the volume of the unit ball of `ℝⁿ`, the density is `Δ = V_n ρⁿ / √(det G)`, and the centre density
+is `δ = Δ / V_n = ρⁿ / √(det G)`. The knowl writes that the minimum is `2ρ`, which is the length of
+a shortest vector, not the minimum `min L` of LMFDB `lattice.minimum`.
 
-The density is the volume of a ball of radius `ρ` divided by the covolume of `L` realized in
-`ℝⁿ` (`density_eq_volume_div_covolume`), the proportion of space that the packing fills. That this
-is the limit of the proportion of large balls covered by the packing, in positive rank, is proved
+The density is the volume of a ball of radius `ρ` divided by the covolume of `L` realized in `ℝⁿ`
+(`density_eq_volume_div_covolume`), the proportion of space that the packing fills. That this is the
+limit of the proportion of large balls covered by the packing, in positive rank, is proved
 downstream (`TauCeti.IntegralLattice.tendsto_volume_iUnion_ball_inter_ball_div`).
 
 The lattice packing problem in dimension `n` asks for the positive definite lattices of rank `n` of
@@ -74,9 +73,9 @@ lemma unitBallVolume_pos : 0 < unitBallVolume n :=
   div_pos (by positivity) (Real.Gamma_pos_of_pos (by positivity))
 
 variable {n} in
-/-- The **density** of the packing of the balls of radius `r` centred at the points of `X ⊆ ℝⁿ`:
-the upper limit, as `R → ∞`, of the proportion of the ball of radius `R` centred at `0` that the
-balls cover. -/
+/-- The **density** of the packing of the balls of radius `r` centred at the points of `X ⊆ ℝⁿ`: the
+upper limit, as `R → ∞`, of the proportion of the ball of radius `R` centred at `0` that the balls
+cover. -/
 noncomputable def packingDensity (X : Set (EuclideanSpace ℝ (Fin n))) (r : ℝ) : ℝ≥0∞ :=
   Filter.limsup (fun R : ℝ ↦ volume ((⋃ x ∈ X, Metric.ball x r) ∩ Metric.ball 0 R) /
     volume (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) R)) Filter.atTop
@@ -123,8 +122,8 @@ noncomputable def latticePackingDensity (n : ℕ) : ℝ≥0∞ :=
   ⨆ (M : IntegralLattice (Fin n → ℚ)) (_ : M.IsPosDef), ENNReal.ofReal M.density
 
 /-- A positive definite integral lattice `L` **solves the lattice packing problem** (LMFDB
-`lattice.density`) in its dimension `n` if its density is the largest density of a positive
-definite lattice of rank `n`. -/
+`lattice.density`) in its dimension `n` if its density is the largest density of a positive definite
+lattice of rank `n`. -/
 def IsDensestLattice : Prop :=
   L.IsPosDef ∧ latticePackingDensity (finrank ℤ L) ≤ ENNReal.ofReal L.density
 

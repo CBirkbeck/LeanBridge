@@ -5,8 +5,8 @@ import TauCeti.NumberTheory.DirichletCharacter.Even
 /-!
 # The parity of a Dirichlet character from its Conrey label
 
-Let `χ_q(n, ·) = ∏_{p ∣ q} χ_{p ^ e}(n, ·)` be the factorisation of the Conrey character
-`χ_q(n, ·)` into the Conrey characters of the prime powers `p ^ e` exactly dividing `q`
+Let `χ_q(n, ·) = ∏_{p ∣ q} χ_{p ^ e}(n, ·)` be the factorisation of the Conrey character `χ_q(n, ·)`
+into the Conrey characters of the prime powers `p ^ e` exactly dividing `q`
 (`DirichletCharacter.localFactor_conreyCharacter`). This file computes the parity of `χ_q(n, ·)`
 from its label, as the LMFDB knowl `character.dirichlet.conrey.parity` does.
 
@@ -15,19 +15,19 @@ at `-1` is the product of theirs, so it is odd exactly when an odd number of the
 parity of a factor is read off `n`:
 * for an odd prime `p`, `χ_{p ^ e}(n, ·)` is even exactly when `n` is a square modulo `p`: writing
   `n ≡ g_p ^ a` for the Conrey generator `g_p`, its value at `-1` is `(-1) ^ a`;
-* for `p = 2` and `e ≥ 2`, `χ_{2 ^ e}(n, ·)` is even exactly when `n` is a square modulo `4`,
-  that is `n ≡ 1 mod 4`: writing `n ≡ ±5 ^ a`, its value at `-1` is the sign;
+* for `p = 2` and `e ≥ 2`, `χ_{2 ^ e}(n, ·)` is even exactly when `n` is a square modulo `4`, that
+  is `n ≡ 1 mod 4`: writing `n ≡ ±5 ^ a`, its value at `-1` is the sign;
 * for `p = 2` and `e = 1`, `χ_2(n, ·) = χ_2(1, ·)` is the trivial character, which is even.
 
 ## Main results
 
 * `DirichletCharacter.conreyCharacter_apply_neg_one`: `χ_q(n, -1) = ∏_{p ∣ q} χ_{p ^ e}(n, -1)`.
-* `DirichletCharacter.odd_conreyCharacter_iff`: `χ_q(n, ·)` is odd exactly when an odd number of
-  the `χ_{p ^ e}(n, ·)` are odd.
+* `DirichletCharacter.odd_conreyCharacter_iff`: `χ_q(n, ·)` is odd exactly when an odd number of the
+  `χ_{p ^ e}(n, ·)` are odd.
 * `DirichletCharacter.even_conreyCharacter_prime_pow_iff`: for an odd prime `p`, `χ_{p ^ e}(n, ·)`
   is even exactly when `n` is a square modulo `p`.
-* `DirichletCharacter.even_localFactor_conreyCharacter_iff`: the same for the factor at an odd
-  prime `p ∣ q` of `χ_q(n, ·)`, with `n` read modulo `p`.
+* `DirichletCharacter.even_localFactor_conreyCharacter_iff`: the same for the factor at an odd prime
+  `p ∣ q` of `χ_q(n, ·)`, with `n` read modulo `p`.
 * `DirichletCharacter.even_conreyCharacter_two_pow_iff`: for `e ≥ 2`, `χ_{2 ^ e}(n, ·)` is even
   exactly when `n` is a square modulo `4`.
 * `DirichletCharacter.conreyCharacter_two_eq`, `DirichletCharacter.even_conreyCharacter_two`:
@@ -74,8 +74,8 @@ lemma conreyCharacter_apply_neg_one (n : (ZMod q)ˣ) : conreyCharacter q n (-1) 
 
 open scoped Classical in
 /-- **The parity of a Conrey character is the sum of the parities of its prime-power factors**
-(LMFDB `character.dirichlet.conrey.parity`), parities read in `ℤ/2`: `χ_q(n, ·)` is odd exactly
-when an odd number of the characters `χ_{p ^ e}(n, ·)`, `p ∣ q`, are odd. -/
+(LMFDB `character.dirichlet.conrey.parity`), parities read in `ℤ/2`: `χ_q(n, ·)` is odd exactly when
+an odd number of the characters `χ_{p ^ e}(n, ·)`, `p ∣ q`, are odd. -/
 lemma odd_conreyCharacter_iff (n : (ZMod q)ˣ) : (conreyCharacter q n).Odd ↔ #{p ∈ q.primeFactors |
     (conreyCharacter (ordProj[p] q) (ZMod.unitsMap (Nat.ordProj_dvd q p) n)).Odd} % 2 = 1 := by
   rw [DirichletCharacter.Odd, conreyCharacter_apply_neg_one]

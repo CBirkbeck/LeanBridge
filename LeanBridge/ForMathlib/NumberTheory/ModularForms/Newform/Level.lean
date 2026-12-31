@@ -35,10 +35,10 @@ namespace ModularForm
 variable {k : ℤ} {N : ℕ} {F : ℍ → ℂ}
 
 variable (k N F) in
-/-- A positive integer `N` is **a level** of a function `F : ℍ → ℂ` that is a modular form of
-weight `k` (LMFDB `cmf.level`) if `F` is a modular form of weight `k` on a subgroup `Γ` of `SL₂(ℤ)`
-containing the principal congruence subgroup `Γ(N)`; equivalently, on `Γ(N)` itself
-(`isLevel_iff`). -/
+/-- A positive integer `N` is **a level** of a function `F : ℍ → ℂ` that is a modular form of weight
+`k` (LMFDB `cmf.level`) if `F` is a modular form of weight `k` on a subgroup `Γ` of `SL₂(ℤ)`
+containing the principal congruence subgroup `Γ(N)`; equivalently, on `Γ(N)` itself (`isLevel_iff`).
+-/
 def IsLevel : Prop :=
   0 < N ∧ ∃ Γ : Subgroup SL(2, ℤ), Gamma N ≤ Γ ∧ ∃ G : ModularForm (Γ.map (mapGL ℝ)) k, ⇑G = F
 

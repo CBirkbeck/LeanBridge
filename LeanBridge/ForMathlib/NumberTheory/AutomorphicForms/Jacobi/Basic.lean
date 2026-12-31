@@ -6,18 +6,17 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 /-!
 # Jacobi forms
 
-A Jacobi form of weight `k` and index `N` (of full level) is a holomorphic function
-`f : ℍ × ℂ → ℂ` with
-`f((aτ + b) / (cτ + d), z / (cτ + d)) = (cτ + d)^k e^{2πiNcz² / (cτ + d)} f(τ, z)` for every
-`(a, b; c, d) ∈ SL(2, ℤ)`, which has a Fourier expansion `f(τ, z) = ∑ c(n, r) e^{2πi(nτ + rz)}`
-over the integers `n, r` with `4nN - r² ≥ 0`. It is a cusp form if the expansion runs over the
-`n, r` with `4nN - r² > 0`.
+A Jacobi form of weight `k` and index `N` (of full level) is a holomorphic function `f : ℍ × ℂ → ℂ`
+with `f((aτ + b) / (cτ + d), z / (cτ + d)) = (cτ + d)^k e^{2πiNcz² / (cτ + d)} f(τ, z)` for every
+`(a, b; c, d) ∈ SL(2, ℤ)`, which has a Fourier expansion `f(τ, z) = ∑ c(n, r) e^{2πi(nτ + rz)}` over
+the integers `n, r` with `4nN - r² ≥ 0`. It is a cusp form if the expansion runs over the `n, r`
+with `4nN - r² > 0`.
 
 The usual definition (Eichler and Zagier) also asks for the elliptic transformation law
-`f(τ, z + λτ + μ) = e^{-2πiN(λ²τ + 2λz)} f(τ, z)` for `λ, μ ∈ ℤ`, which the LMFDB omits. It
-follows from the other conditions: the Fourier expansion makes `f` periodic of period `1` in `z`,
-and conjugating this periodicity by `S = (0, -1; 1, 0)` gives the law for `λ = 1`, `μ = 0`. So
-the LMFDB definition is the usual one.
+`f(τ, z + λτ + μ) = e^{-2πiN(λ²τ + 2λz)} f(τ, z)` for `λ, μ ∈ ℤ`, which the LMFDB omits. It follows
+from the other conditions: the Fourier expansion makes `f` periodic of period `1` in `z`, and
+conjugating this periodicity by `S = (0, -1; 1, 0)` gives the law for `λ = 1`, `μ = 0`. So the LMFDB
+definition is the usual one.
 
 ## Main definitions
 
@@ -32,8 +31,8 @@ the LMFDB definition is the usual one.
 
 ## Main results
 
-* `ModularForm.apply_add_intCast_of_mem_jacobiFormSpace`: Jacobi forms are periodic of period `1`
-  in `z`.
+* `ModularForm.apply_add_intCast_of_mem_jacobiFormSpace`: Jacobi forms are periodic of period `1` in
+  `z`.
 * `ModularForm.apply_add_mul_add_of_mem_jacobiFormSpace`: the elliptic transformation law
   `f(τ, z + λτ + μ) = e^{-2πiN(λ²τ + 2λz)} f(τ, z)`.
 -/
@@ -114,10 +113,10 @@ level: the holomorphic `f : ℍ × ℂ → ℂ` with
 `f(τ, z) = ∑ c(n, r) e^{2πi(nτ + rz)}` over the integers `n, r` with `4nN - r² ≥ 0` and `n ≥ 0`.
 Holomorphy is on the complex manifold `ℍ × ℂ`.
 
-The knowl writes `m` for the index `N` in the transformation law. For `N ≥ 1` the condition
-`n ≥ 0` follows from `4nN ≥ r²`; for `N = 0` the knowl's condition `r = 0` alone would allow
-`n < 0`, and `n ≥ 0` is imposed, as by Eichler and Zagier. The elliptic transformation law, which
-the knowl omits, follows (`apply_add_mul_add_of_mem_jacobiFormSpace`). -/
+The knowl writes `m` for the index `N` in the transformation law. For `N ≥ 1` the condition `n ≥ 0`
+follows from `4nN ≥ r²`; for `N = 0` the knowl's condition `r = 0` alone would allow `n < 0`, and
+`n ≥ 0` is imposed, as by Eichler and Zagier. The elliptic transformation law, which the knowl
+omits, follows (`apply_add_mul_add_of_mem_jacobiFormSpace`). -/
 def jacobiFormSpace : Submodule ℂ (ℍ × ℂ → ℂ) where
   carrier := {f | MDiff f ∧
     (∀ (γ : SL(2, ℤ)) x, f (γ • x.1, x.2 / denom γ x.1) = jacobiFactor k N x γ * f x) ∧
@@ -131,8 +130,7 @@ def jacobiFormSpace : Submodule ℂ (ℍ × ℂ → ℂ) where
 
 variable (k N) in
 /-- The space `J_{k,N}^cusp` of **Jacobi cusp forms** (LMFDB `mf.jacobi`) of weight `k` and index
-`N`: the Jacobi forms whose Fourier expansion runs over the integers `n, r` with
-`4nN - r² > 0`. -/
+`N`: the Jacobi forms whose Fourier expansion runs over the integers `n, r` with `4nN - r² > 0`. -/
 def jacobiCuspFormSpace : Submodule ℂ (ℍ × ℂ → ℂ) :=
   jacobiFormSpace k N ⊓ jacobiFourierSupported {p | p.2 ^ 2 < 4 * p.1 * N}
 

@@ -7,14 +7,14 @@ import Mathlib.RingTheory.TensorProduct.Pi
 # Quadratic étale algebras over `ℤ/Nℤ`
 
 Let `N ≥ 1`. By the Chinese remainder theorem `ℤ/Nℤ ≅ ∏_{p ∣ N} ℤ/p^{v_p(N)}ℤ`, so an algebra `A`
-over `ℤ/Nℤ` is the product of its components `ℤ/p^{v_p(N)}ℤ ⊗ A` at the primes `p ∣ N`. When `A`
-is free étale of rank `2`, each component is the split or the non-split algebra over
-`ℤ/p^{v_p(N)}ℤ`, and `A` is determined up to isomorphism by the set of primes where it is non-split.
-Every set of primes dividing `N` occurs: the quadratic algebra `(ℤ/Nℤ)[ω]`, `ω² = a + b ω`, where
-`(a, b)` is congruent modulo `p^{v_p(N)}` to the coefficients of the non-split algebra for `p` in
-the set and to `(0, 1)` otherwise, is non-split exactly at the primes of the set; its discriminant
-is a unit, and `ω² = ω` splits. So `A` can be split or non-split independently at each prime
-dividing `N` (LMFDB `gl2.cartan`).
+over `ℤ/Nℤ` is the product of its components `ℤ/p^{v_p(N)}ℤ ⊗ A` at the primes `p ∣ N`. When `A` is
+free étale of rank `2`, each component is the split or the non-split algebra over `ℤ/p^{v_p(N)}ℤ`,
+and `A` is determined up to isomorphism by the set of primes where it is non-split. Every set of
+primes dividing `N` occurs: the quadratic algebra `(ℤ/Nℤ)[ω]`, `ω² = a + b ω`, where `(a, b)` is
+congruent modulo `p^{v_p(N)}` to the coefficients of the non-split algebra for `p` in the set and to
+`(0, 1)` otherwise, is non-split exactly at the primes of the set; its discriminant is a unit, and
+`ω² = ω` splits. So `A` can be split or non-split independently at each prime dividing `N` (LMFDB
+`gl2.cartan`).
 
 ## Main definitions
 
@@ -36,11 +36,11 @@ dividing `N` (LMFDB `gl2.cartan`).
 * `Matrix.GeneralLinearGroup.isSplitAt_nonsplitAtAlgebra_iff` and
   `Matrix.GeneralLinearGroup.isNonsplitAt_nonsplitAtAlgebra_iff` (LMFDB `gl2.cartan`): every set of
   primes dividing `N` is the set of primes where some free étale algebra of rank `2` is non-split.
-* `Matrix.GeneralLinearGroup.nonempty_algEquiv_iff_forall_isSplitAt_iff`: two free étale algebras
-  of rank `2` over `ℤ/Nℤ` are isomorphic exactly when they are split at the same primes.
-* `Matrix.GeneralLinearGroup.existsUnique_nonempty_algEquiv_nonsplitAtAlgebra` (LMFDB
-  `gl2.cartan`): a free étale algebra of rank `2` over `ℤ/Nℤ` is isomorphic to
-  `NonsplitAtAlgebra N S` for exactly one set `S` of primes dividing `N`.
+* `Matrix.GeneralLinearGroup.nonempty_algEquiv_iff_forall_isSplitAt_iff`: two free étale algebras of
+  rank `2` over `ℤ/Nℤ` are isomorphic exactly when they are split at the same primes.
+* `Matrix.GeneralLinearGroup.existsUnique_nonempty_algEquiv_nonsplitAtAlgebra` (LMFDB `gl2.cartan`):
+  a free étale algebra of rank `2` over `ℤ/Nℤ` is isomorphic to `NonsplitAtAlgebra N S` for exactly
+  one set `S` of primes dividing `N`.
 -/
 
 open Module TensorProduct Algebra Ideal
@@ -68,8 +68,8 @@ lemma nonempty_algEquiv_quadraticAlgebra_zero_one :
 
 variable (N : ℕ)
 
-/-- The reduction `ℤ/Nℤ → ℤ/p^{v_p(N)}ℤ`, as an algebra structure (a local instance in this
-file). -/
+/-- The reduction `ℤ/Nℤ → ℤ/p^{v_p(N)}ℤ`, as an algebra structure (a local instance in this file).
+-/
 abbrev zmodPrimePowAlgebra (p : ℕ) : Algebra (ZMod N) (ZMod (p ^ N.factorization p)) :=
   ZMod.algebra' _ (p ^ N.factorization p) (Nat.ordProj_dvd N p)
 
@@ -79,8 +79,8 @@ section Defs
 
 variable (p : ℕ) (A : Type*) [CommRing A] [Algebra (ZMod N) A]
 
-/-- A `ℤ/Nℤ`-algebra `A` is **split at `p`** (LMFDB `gl2.cartan`): its component
-`ℤ/p^{v_p(N)}ℤ ⊗ A` at `p` is the split algebra `ℤ/p^{v_p(N)}ℤ × ℤ/p^{v_p(N)}ℤ`. -/
+/-- A `ℤ/Nℤ`-algebra `A` is **split at `p`** (LMFDB `gl2.cartan`): its component `ℤ/p^{v_p(N)}ℤ ⊗ A`
+at `p` is the split algebra `ℤ/p^{v_p(N)}ℤ × ℤ/p^{v_p(N)}ℤ`. -/
 def IsSplitAt : Prop :=
   Nonempty (ZMod (p ^ N.factorization p) ⊗[ZMod N] A ≃ₐ[ZMod (p ^ N.factorization p)]
     ZMod (p ^ N.factorization p) × ZMod (p ^ N.factorization p))
@@ -233,16 +233,16 @@ lemma algebraMap_eq_equivPi (hp : p ∈ N.primeFactors) (x : ZMod N) :
     ((Pi.evalRingHom _ ⟨p, hp⟩).comp (ZMod.equivPi N (NeZero.ne N)).toRingHom)) x
 
 variable (N) in
-/-- The coefficient `a` of `NonsplitAtAlgebra N S`: congruent modulo `p^{v_p(N)}` to the
-coefficient `a` of the non-split algebra for `p ∈ S`, and to `0` for the other primes `p ∣ N`. -/
+/-- The coefficient `a` of `NonsplitAtAlgebra N S`: congruent modulo `p^{v_p(N)}` to the coefficient
+`a` of the non-split algebra for `p ∈ S`, and to `0` for the other primes `p ∣ N`. -/
 noncomputable def nonsplitAtCoeffA (S : Finset ℕ) : ZMod N :=
   (ZMod.equivPi N (NeZero.ne N)).symm fun p ↦
     haveI : Fact (p : ℕ).Prime := ⟨Nat.prime_of_mem_primeFactors p.2⟩
     if (p : ℕ) ∈ S then ((nonsplitCartanA (p : ℕ)).val : ZMod _) else 0
 
 variable (N) in
-/-- The coefficient `b` of `NonsplitAtAlgebra N S`: congruent modulo `p^{v_p(N)}` to the
-coefficient `b` of the non-split algebra for `p ∈ S`, and to `1` for the other primes `p ∣ N`. -/
+/-- The coefficient `b` of `NonsplitAtAlgebra N S`: congruent modulo `p^{v_p(N)}` to the coefficient
+`b` of the non-split algebra for `p ∈ S`, and to `1` for the other primes `p ∣ N`. -/
 noncomputable def nonsplitAtCoeffB (S : Finset ℕ) : ZMod N :=
   (ZMod.equivPi N (NeZero.ne N)).symm fun p ↦
     haveI : Fact (p : ℕ).Prime := ⟨Nat.prime_of_mem_primeFactors p.2⟩
@@ -309,8 +309,8 @@ lemma isSplitAt_nonsplitAtAlgebra_iff (hp : p ∈ N.primeFactors) :
 
 variable [Fact p.Prime] in
 /-- **`NonsplitAtAlgebra N S` is non-split exactly at the primes of `S` dividing `N`** (LMFDB
-`gl2.cartan`): a free étale algebra of rank `2` over `ℤ/Nℤ` can be split or non-split
-independently at each prime dividing `N`. -/
+`gl2.cartan`): a free étale algebra of rank `2` over `ℤ/Nℤ` can be split or non-split independently
+at each prime dividing `N`. -/
 lemma isNonsplitAt_nonsplitAtAlgebra_iff (hp : p ∈ N.primeFactors) :
     IsNonsplitAt N p (NonsplitAtAlgebra N S) ↔ p ∈ S :=
   ⟨fun h ↦ not_not.mp fun hS ↦ not_isSplitAt_and_isNonsplitAt hp

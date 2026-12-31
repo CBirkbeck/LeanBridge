@@ -4,10 +4,10 @@ import TauCeti.NumberTheory.NumberField.Global.RayClass.Narrow.Kernel
 # The unit signature rank of a number field
 
 The signature of a unit `u` of `𝓞 K` records the sign of `σ u` at every real embedding `σ` of `K`.
-Tau Ceti's `NumberField.unitSignature` takes values in the sign group `ℝˣ ⧸ ℝˣ₊` at each real
-place, a group of order `2` which the LMFDB writes additively as `𝔽₂`, and
-`TauCeti.GlobalNumberFields.integerUnitSignatures` is the subgroup of signatures of units. This
-file defines the dimension of that subgroup over `𝔽₂`.
+Tau Ceti's `NumberField.unitSignature` takes values in the sign group `ℝˣ ⧸ ℝˣ₊` at each real place,
+a group of order `2` which the LMFDB writes additively as `𝔽₂`, and
+`TauCeti.GlobalNumberFields.integerUnitSignatures` is the subgroup of signatures of units. This file
+defines the dimension of that subgroup over `𝔽₂`.
 
 ## Main definitions
 
@@ -15,8 +15,7 @@ file defines the dimension of that subgroup over `𝔽₂`.
 
 ## Main results
 
-* `NumberField.two_pow_unitSignatureRank`: there are `2 ^ unitSignatureRank K` signatures of
-  units.
+* `NumberField.two_pow_unitSignatureRank`: there are `2 ^ unitSignatureRank K` signatures of units.
 * `NumberField.unitSignatureRank_le`: the unit signature rank is at most the number `r₁` of real
   places.
 * `NumberField.unitSignatureRank_pos`: it is positive when `K` has a real place.
@@ -42,8 +41,8 @@ noncomputable instance : Module (ZMod 2) (Additive (integerUnitSignatures (K := 
     exact Subtype.ext <| funext fun _ ↦ sq_eq_one _
 
 /-- The **unit signature rank** of a number field `K` (LMFDB `nf.unit_signature_rank`): the
-dimension over `𝔽₂` of the space of signatures of the units of `𝓞 K`, where the signature of a
-unit is its vector of signs at the real places of `K`, each sign read in `ℝˣ ⧸ ℝˣ₊ ≅ 𝔽₂`.
+dimension over `𝔽₂` of the space of signatures of the units of `𝓞 K`, where the signature of a unit
+is its vector of signs at the real places of `K`, each sign read in `ℝˣ ⧸ ℝˣ₊ ≅ 𝔽₂`.
 
 A totally complex field has no real places, so its unit signature rank is `0`, as in the LMFDB's
 convention (`unitSignatureRank_eq_zero_iff`). -/
@@ -64,8 +63,8 @@ lemma unitSignatureRank_le : unitSignatureRank K ≤ nrRealPlaces K := by
     Fintype.card_eq_nat_card, ← Units.index_posSubgroup ℝ, Subgroup.index, ← Nat.card_fun]
   exact Nat.card_le_card_of_injective _ Subtype.val_injective
 
-/-- The unit signature rank of a number field with a real place is positive, since the unit `-1`
-is negative at every real place. -/
+/-- The unit signature rank of a number field with a real place is positive, since the unit `-1` is
+negative at every real place. -/
 lemma unitSignatureRank_pos (h : 0 < nrRealPlaces K) : 0 < unitSignatureRank K := by
   rw [Nat.pos_iff_ne_zero, ← Nat.one_lt_two_pow_iff, two_pow_unitSignatureRank,
     Subgroup.one_lt_card_iff_ne_bot, Subgroup.ne_bot_iff_exists_ne_one]

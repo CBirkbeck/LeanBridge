@@ -38,8 +38,8 @@ to smooth curves in `AlgebraicGeometry/Curve/GeometricWeierstrassPointModel.lean
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Sections 3.6 and 6.2.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Sections
+  3.6 and 6.2.
 * J. Tate, *Genus change in inseparable extensions of function fields*, Proc. Amer. Math. Soc. 3
   (1952), 400–406.
 -/

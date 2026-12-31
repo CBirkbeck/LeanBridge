@@ -51,12 +51,11 @@ lemma eq_tsum_mul_tsum_of_hasSum (hσ : 1 ≤ σ) (hX : Summable fun m : 𝓜 �
   exact hy'.unique (hX'.mul hZ hy'.summable :)
 
 /-- **Comparing two Dirichlet series differing only at square factors.** Let `A ≥ 0` be supported on
-the products `m t ^ 2` of two families `𝓜`, `𝓣` of integers, with `A(m t ^ 2) = A(m) t ^ (-2σ)`,
-and let `v` be supported there too, with `v(m t ^ 2) = A(m) u(t) t ^ (-2σ)` for a function `u`
-vanishing off `𝓣`, bounded by `1`, with `u(1) = 1`. Then the sum of `v` is at least a fixed
-multiple of the sum of `A`: both are the sum of `A` over `𝓜` times a Dirichlet series in
-`t ^ (-2σ)`, the first of which is at most `ζ(2)` and the second of which is at least `2 - ζ(2)` in
-absolute value. -/
+the products `m t ^ 2` of two families `𝓜`, `𝓣` of integers, with `A(m t ^ 2) = A(m) t ^ (-2σ)`, and
+let `v` be supported there too, with `v(m t ^ 2) = A(m) u(t) t ^ (-2σ)` for a function `u` vanishing
+off `𝓣`, bounded by `1`, with `u(1) = 1`. Then the sum of `v` is at least a fixed multiple of the
+sum of `A`: both are the sum of `A` over `𝓜` times a Dirichlet series in `t ^ (-2σ)`, the first of
+which is at most `ζ(2)` and the second of which is at least `2 - ζ(2)` in absolute value. -/
 lemma mul_le_norm_of_hasSum_of_hasSum (hσ : 1 ≤ σ) (hA0 : ∀ n, 0 ≤ A n)
     (hinj : Function.Injective fun z : 𝓜 × 𝓣 ↦ (z.1 : ℕ) * (z.2 : ℕ) ^ 2)
     (hoffA : ∀ n, (∀ m ∈ 𝓜, ∀ t ∈ 𝓣, n ≠ m * t ^ 2) → A n = 0)

@@ -8,13 +8,13 @@ import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.SutherlandLabel
 
 The mod-`ℓ` image of an elliptic curve `W` over a field `F` is the image of the mod-`ℓ` Galois
 representation, a subgroup of the automorphisms of `E[ℓ]`; in a basis of `E[ℓ]` it is a subgroup of
-`GL₂(𝔽_ℓ)`, well defined up to conjugacy. The LMFDB identifies it by Sutherland's label
-`ℓS.a.b.c`, decorated by `[d]` when the determinant is not surjective, `d` being the index of the
-image of the determinant in `𝔽_ℓˣ`. A label `S.a.b.c` with `S` among `B`, `Cs`, `Ns`, `Cn`, `Nn`
-names an explicit subgroup (`Matrix.GeneralLinearGroup.SutherlandLabel.subgroup`), and the image has
-that label, in the sense of this file, when it is that subgroup in some basis; for the exceptional
-labels this file records only the type `A4`, `S4`, `A5` of the projective image. Several labels can
-name conjugate subgroups, and these relations do not choose among them. The choice of Sutherland's
+`GL₂(𝔽_ℓ)`, well defined up to conjugacy. The LMFDB identifies it by Sutherland's label `ℓS.a.b.c`,
+decorated by `[d]` when the determinant is not surjective, `d` being the index of the image of the
+determinant in `𝔽_ℓˣ`. A label `S.a.b.c` with `S` among `B`, `Cs`, `Ns`, `Cn`, `Nn` names an
+explicit subgroup (`Matrix.GeneralLinearGroup.SutherlandLabel.subgroup`), and the image has that
+label, in the sense of this file, when it is that subgroup in some basis; for the exceptional labels
+this file records only the type `A4`, `S4`, `A5` of the projective image. Several labels can name
+conjugate subgroups, and these relations do not choose among them. The choice of Sutherland's
 script, which gives every subgroup of `GL₂(𝔽_ℓ)` exactly one label
 (`Matrix.GeneralLinearGroup.existsUnique_isCanonicalSutherlandLabel`), is
 `Matrix.GeneralLinearGroup.IsCanonicalSutherlandLabel`, and the resulting label of the mod-`ℓ`

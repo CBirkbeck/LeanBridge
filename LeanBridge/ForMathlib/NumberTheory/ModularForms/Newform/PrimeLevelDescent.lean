@@ -14,8 +14,8 @@ file gives a condition on the coefficients `b_i` of `F` at `ℓ^i`, `i ≤ 3`, u
 
 `b₁ = (a_ℓ - s) b₀`, `b₂ = a_ℓ b₁ - ℓ^{k-1} b₀`, `b₃ = a_ℓ b₂ - ℓ^{k-1} b₁`, where `s² = ℓ^{k-2}`.
 
-* If `M = ℓ` then `F = α f` and `a_ℓ(f)² = ℓ^{k-2}`. The first two equations give
-  `a_ℓ(f) = a_ℓ - s` and `ℓ^{k-1} = a_ℓ(f) s`, and squaring the last one gives `ℓ² = 1`.
+* If `M = ℓ` then `F = α f` and `a_ℓ(f)² = ℓ^{k-2}`. The first two equations give `a_ℓ(f) = a_ℓ - s`
+  and `ℓ^{k-1} = a_ℓ(f) s`, and squaring the last one gives `ℓ² = 1`.
 * If `M = 1` then `F(τ) = α f(τ) + β f(ℓτ)`. By the last two equations `a_ℓ(f) ≠ a_ℓ` would imply
   `α = β = 0`.
 

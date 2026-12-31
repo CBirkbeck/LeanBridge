@@ -7,14 +7,13 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.FourierUniquen
 Let `K` be a quadratic field embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ` (an imaginary quadratic field)
 and `δ` a square root of its discriminant `Δ`. The Fourier–Bessel expansion of weight `k`
 (`HasBianchiWhittakerExpansion`) `F(x, y) = ∑_{0 ≠ α ∈ 𝒪_K} c(α) y W_k(u, 4π|μ|y) ψ(μx)`,
-`μ = σ(α) / δ`, determines its coefficients `c(α)`, `α ≠ 0`
-(`HasBianchiWhittakerExpansion.eq_zero`, `HasBianchiWhittakerExpansion.coeff_eq`). More generally,
-for `0 ≠ p ∈ 𝒪_K`, if `∑_{β ≠ 0} c(β) y W_k(u, 4π|μ|y) ψ(μx)`, `μ = σ(β) / (δ σ(p))`, vanishes
-everywhere, then at height `1` its first coordinate is a Fourier series on the torus
-`ℂ / σ(p𝒪_K)`: with an integral basis `(e_i)` of `𝒪_K` and `x = ∑ v_i σ(p e_i)`,
-`ψ(μx) = e^{2πi ∑ m_i v_i}` for the integers `m_i = Tr(β e_i / √Δ)`
-(`exists_intCast_eq_of_sq_eq_discr`), which determine `β`, and a Fourier series on `(ℝ / ℤ)²`
-which converges absolutely and vanishes everywhere has zero coefficients
+`μ = σ(α) / δ`, determines its coefficients `c(α)`, `α ≠ 0` (`HasBianchiWhittakerExpansion.eq_zero`,
+`HasBianchiWhittakerExpansion.coeff_eq`). More generally, for `0 ≠ p ∈ 𝒪_K`, if
+`∑_{β ≠ 0} c(β) y W_k(u, 4π|μ|y) ψ(μx)`, `μ = σ(β) / (δ σ(p))`, vanishes everywhere, then at height
+`1` its first coordinate is a Fourier series on the torus `ℂ / σ(p𝒪_K)`: with an integral basis
+`(e_i)` of `𝒪_K` and `x = ∑ v_i σ(p e_i)`, `ψ(μx) = e^{2πi ∑ m_i v_i}` for the integers
+`m_i = Tr(β e_i / √Δ)` (`exists_intCast_eq_of_sq_eq_discr`), which determine `β`, and a Fourier
+series on `(ℝ / ℤ)²` which converges absolutely and vanishes everywhere has zero coefficients
 (`UnitAddTorus.eq_zero_of_hasSum_mFourier`); as `W_k(u, t)₀ = (iu)^{k/2} K_{-k/2}(t) ≠ 0` for
 `t > 0`, every `c(β)` vanishes (`eq_zero_of_hasSum_smul_bianchiWhittakerFunction`).
 
@@ -41,10 +40,10 @@ newspace eigenform of weight `k` whose coefficient of `(1)` is `1` is a newform
 
 * `HyperbolicThreeSpace.eq_zero_of_hasSum_smul_bianchiWhittakerFunction`: a Fourier–Bessel series
   over `σ(𝒪_K) / (δ σ(p))` which vanishes everywhere has zero coefficients.
-* `HyperbolicThreeSpace.HasBianchiWhittakerExpansion.eq_zero`: a Fourier–Bessel expansion of `0`
-  has zero coefficients.
-* `HyperbolicThreeSpace.HasBianchiWhittakerExpansion.coeff_eq`: the coefficients of a
-  Fourier–Bessel expansion are unique.
+* `HyperbolicThreeSpace.HasBianchiWhittakerExpansion.eq_zero`: a Fourier–Bessel expansion of `0` has
+  zero coefficients.
+* `HyperbolicThreeSpace.HasBianchiWhittakerExpansion.coeff_eq`: the coefficients of a Fourier–Bessel
+  expansion are unique.
 * `HyperbolicThreeSpace.HasBianchiWhittakerExpansion.bianchiWhittakerCoeff_eq`: they are the
   Fourier–Bessel coefficients of `F`.
 * `HyperbolicThreeSpace.hasBianchiWhittakerExpansion_bianchiWhittakerCoeff`: every form of
@@ -176,8 +175,7 @@ lemma eq_zero_of_hasSum_smul_bianchiWhittakerFunction (hK : finrank ℚ K = 2) (
 
 /-- **A vanishing Fourier–Bessel expansion has zero coefficients** (LMFDB `mf.bianchi.spaces`): for
 a quadratic field `K` embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ` and `δ² = Δ`, if `0` has the
-Fourier–Bessel expansion of weight `k` with coefficients `c`, then `c(α) = 0` for every
-`α ≠ 0`. -/
+Fourier–Bessel expansion of weight `k` with coefficients `c`, then `c(α) = 0` for every `α ≠ 0`. -/
 lemma HasBianchiWhittakerExpansion.eq_zero (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0)
     (hδ : δ ^ 2 = discr K) (hc : HasBianchiWhittakerExpansion σ δ k 0 c) (hα : α ≠ 0) :
     c α = 0 := by
@@ -206,8 +204,8 @@ variable (σ δ k f) in
 /-- The **Fourier–Bessel coefficients** `c(α)` (LMFDB `mf.bianchi.spaces`, `mf.bianchi.newform`) of
 `f : ℋ₃ → ℂ^{k+1}`, given on `ℂ × ℝ`: the coefficients of a Fourier–Bessel expansion of weight `k`
 (`HasBianchiWhittakerExpansion`) `f(x, y) = ∑_{0 ≠ α ∈ 𝒪_K} c(α) y W_k(u, 4π|μ|y) ψ(μx)`,
-`μ = σ(α) / δ`, and the junk value `0` if `f` has none. For a quadratic field `K` with
-`σ(K) ⊄ ℝ` and `δ² = Δ`, the coefficients `c(α)`, `α ≠ 0`, of every expansion of `f` are these
+`μ = σ(α) / δ`, and the junk value `0` if `f` has none. For a quadratic field `K` with `σ(K) ⊄ ℝ`
+and `δ² = Δ`, the coefficients `c(α)`, `α ≠ 0`, of every expansion of `f` are these
 (`HasBianchiWhittakerExpansion.bianchiWhittakerCoeff_eq`); the expansion does not involve `c(0)`,
 which is not determined by `f`. -/
 noncomputable def bianchiWhittakerCoeff : 𝓞 K → ℂ :=
@@ -264,8 +262,8 @@ namespace BianchiNewformOfWeight
 variable [IsPrincipalIdealRing (𝓞 K)] [NeZero 𝔑] (G : BianchiNewformOfWeight σ k 𝔑)
 
 /-- **The coefficients of a newform are those of its form** (LMFDB `mf.bianchi.newform`): over an
-imaginary quadratic field, the coefficients `c(α)`, `α ≠ 0`, carried by a Bianchi newform of
-weight `k` (`BianchiNewformOfWeight`) are the Fourier–Bessel coefficients of its function `F`
+imaginary quadratic field, the coefficients `c(α)`, `α ≠ 0`, carried by a Bianchi newform of weight
+`k` (`BianchiNewformOfWeight`) are the Fourier–Bessel coefficients of its function `F`
 (`bianchiWhittakerCoeff`), so they only depend on `F`. -/
 lemma coeff_eq (hK : finrank ℚ K = 2) (hα : α ≠ 0) :
     G.coeff α = bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G.toFun) α := by
@@ -273,8 +271,8 @@ lemma coeff_eq (hK : finrank ℚ K = 2) (hα : α ≠ 0) :
   exact (G.hasWhittakerExpansion.bianchiWhittakerCoeff_eq hK hy (cpow_ofNat_inv_pow _ 2) hα).symm
 
 /-- **The form of a newform has `c(1) = 1`** (LMFDB `mf.bianchi.newform`): over an imaginary
-quadratic field, the normalisation of a Bianchi newform of weight `k` is the condition
-`c(1) = 1` on the Fourier–Bessel coefficients (`bianchiWhittakerCoeff`) of its function `F`. -/
+quadratic field, the normalisation of a Bianchi newform of weight `k` is the condition `c(1) = 1` on
+the Fourier–Bessel coefficients (`bianchiWhittakerCoeff`) of its function `F`. -/
 lemma bianchiWhittakerCoeff_one (hK : finrank ℚ K = 2) :
     bianchiWhittakerCoeff σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G.toFun) 1 = 1 :=
   (G.coeff_eq hK one_ne_zero).symm.trans G.coeff_one

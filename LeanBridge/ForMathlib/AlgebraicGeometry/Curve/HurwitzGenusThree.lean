@@ -7,12 +7,12 @@ import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL27Classes
 /-!
 # The genus `3` Hurwitz surface and the actions of `PSL(2, 7)` on it
 
-The group `PSL(2, 7)` of order `168 = 84 (3 - 1)` is a quotient of the triangle group
-`Δ(2, 3, 7)` (`Matrix.ProjectiveSpecialLinearGroup.surjective_hurwitzHomZModSeven`). By Riemann's
-existence theorem (`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass`), the action of
-`Δ(2, 3, 7)` on the cosets of the kernel `N` is the monodromy of a Belyi map `β : X → ℙ¹(ℂ)` on a
-compact connected Riemann surface `X`, of genus `3` by the Riemann–Hurwitz formula, whose
-automorphisms over `ℙ¹(ℂ)` form a group isomorphic to `Δ(2, 3, 7) / N ≃ PSL(2, 7)`
+The group `PSL(2, 7)` of order `168 = 84 (3 - 1)` is a quotient of the triangle group `Δ(2, 3, 7)`
+(`Matrix.ProjectiveSpecialLinearGroup.surjective_hurwitzHomZModSeven`). By Riemann's existence
+theorem (`TauCeti.AnalyticBelyiPair.isoClassEquivConnectedIsoClass`), the action of `Δ(2, 3, 7)` on
+the cosets of the kernel `N` is the monodromy of a Belyi map `β : X → ℙ¹(ℂ)` on a compact connected
+Riemann surface `X`, of genus `3` by the Riemann–Hurwitz formula, whose automorphisms over `ℙ¹(ℂ)`
+form a group isomorphic to `Δ(2, 3, 7) / N ≃ PSL(2, 7)`
 (`TauCeti.TriangleGroup.automorphismGroupMulEquivQuotientKer`).
 
 Every biholomorphism of `X` is one of these automorphisms: they are `168` biholomorphisms, and the
@@ -20,15 +20,15 @@ group of all biholomorphisms of `X` embeds into the group of automorphisms of th
 meromorphic functions on `X`, by pulling functions back, since meromorphic functions separate the
 points of `X`. That group has at most `84 (3 - 1) = 168` elements, by Hurwitz's bound
 (`TauCeti.card_algEquiv_le_eighty_four_mul_genus_sub_one_of_charZero`). So the group of
-biholomorphisms of `X` is isomorphic to `PSL(2, 7)`, and so is the group of automorphisms of
-`M(X)` over `ℂ`. The signature of the action of the biholomorphisms on `X` is `[0; 2, 3, 7]`
+biholomorphisms of `X` is isomorphic to `PSL(2, 7)`, and so is the group of automorphisms of `M(X)`
+over `ℂ`. The signature of the action of the biholomorphisms on `X` is `[0; 2, 3, 7]`
 (`MulAction.natCard_eq_eighty_four_mul_genus_sub_one_iff`).
 
-The actions of `PSL(2, 7)` as a Hurwitz group in genus `3` have exactly two refined passports
-(LMFDB `curve.highergenus.aut.refinedpassport`). The entries of a generating vector have orders
-`2`, `3` and `7`, the periods of the signature. In `PSL(2, 7)` the elements of order `2` form one
-conjugacy class, those of order `3` another, and those of order `7` two classes, exchanged by
-inversion and by the outer automorphism of conjugation by `diag(-1, 1)`
+The actions of `PSL(2, 7)` as a Hurwitz group in genus `3` have exactly two refined passports (LMFDB
+`curve.highergenus.aut.refinedpassport`). The entries of a generating vector have orders `2`, `3`
+and `7`, the periods of the signature. In `PSL(2, 7)` the elements of order `2` form one conjugacy
+class, those of order `3` another, and those of order `7` two classes, exchanged by inversion and by
+the outer automorphism of conjugation by `diag(-1, 1)`
 (`LeanBridge.ForMathlib.GroupTheory.SpecificGroups.PSL27Classes`). So the passport is determined by
 the class of the entry of order `7`. The action of `PSL(2, 7)` on `X` gives one of the two
 passports, and its twist by the outer automorphism gives the other.
@@ -201,15 +201,14 @@ private lemma bijective_isoToDiff : Function.Bijective isoToDiff :=
     (Nat.card_le_card_of_injective _ injective_comapAlgEquiv).trans
       (natCard_algEquiv_le.trans natCard_iso.ge)
 
-/-- **The genus `3` Hurwitz surface has `168` biholomorphisms**, the bound `84 (g - 1)` of
-Hurwitz's theorem. -/
+/-- **The genus `3` Hurwitz surface has `168` biholomorphisms**, the bound `84 (g - 1)` of Hurwitz's
+theorem. -/
 lemma natCard_diff : Nat.card (Diff 𝓘(ℂ) Surface 1) = 168 :=
   (Nat.card_congr (Equiv.ofBijective _ bijective_isoToDiff)).symm.trans natCard_iso
 
 /-- **The automorphism group of the genus `3` Hurwitz surface is `PSL(2, 7)`** (LMFDB
-`dq.curve.highergenus.aut.label`): its biholomorphisms form a group isomorphic to `PSL(2, 7)`.
-They are the automorphisms of its Belyi pair, so every biholomorphism commutes with the Belyi
-map. -/
+`dq.curve.highergenus.aut.label`): its biholomorphisms form a group isomorphic to `PSL(2, 7)`. They
+are the automorphisms of its Belyi pair, so every biholomorphism commutes with the Belyi map. -/
 lemma nonempty_mulEquiv_diff : Nonempty (PSL(2, ZMod 7) ≃* Diff 𝓘(ℂ) Surface 1) := by
   rcases nonempty_mulEquiv_iso with ⟨φ⟩
   exact ⟨(MulEquiv.inv' _).trans <| φ.symm.trans <| .ofBijective isoToDiff bijective_isoToDiff⟩
@@ -244,10 +243,10 @@ attribute [local instance] quotientChartedSpace isManifold_quotientChartedSpace 
 
 /-- **The refined passports of the actions of `PSL(2, 7)` as a Hurwitz group in genus `3`** (LMFDB
 `dq.curve.highergenus.aut.label`): the refined passports `(g, PSL(2, 7), (C₁, C₂, C₃))`
-(`RefinedPassport.ofGeneratingVector`) of the generating vectors (`MulAction.IsGeneratingTuple`)
-of the actions of `PSL(2, 7)` on compact connected Riemann surfaces `X` of genus `g = 3` with
-signature `[0; 2, 3, 7]`. Such an action is a finite group `H` of biholomorphisms of `X`, which acts
-by evaluation, with an isomorphism `ι : PSL(2, 7) ≃* H`, and the refined passport of a generating
+(`RefinedPassport.ofGeneratingVector`) of the generating vectors (`MulAction.IsGeneratingTuple`) of
+the actions of `PSL(2, 7)` on compact connected Riemann surfaces `X` of genus `g = 3` with signature
+`[0; 2, 3, 7]`. Such an action is a finite group `H` of biholomorphisms of `X`, which acts by
+evaluation, with an isomorphism `ι : PSL(2, 7) ≃* H`, and the refined passport of a generating
 vector `(s₁, s₂, s₃)` of `H` is that of `(ι⁻¹(s₁), ι⁻¹(s₂), ι⁻¹(s₃))`. -/
 def hurwitzPassports : Set (RefinedPassport PSL(2, ZMod 7) 3) :=
   {p | ∃ (X : Type) (_ : TopologicalSpace X) (_ : ChartedSpace ℂ X) (_ : IsManifold 𝓘(ℂ) 1 X)

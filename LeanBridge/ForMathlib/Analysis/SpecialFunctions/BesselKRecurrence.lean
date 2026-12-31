@@ -11,9 +11,9 @@ For `x > 0`, the `K`-Bessel function `K_ν(x) = ½ ∫₀^∞ t^(ν - 1) e^(-(x/
 (`Complex.besselK`, LMFDB `specialfunction.k_bessel`) is differentiable, with
 `K_ν' = -(K_{ν - 1} + K_{ν + 1}) / 2` (differentiation under the integral sign), and satisfies the
 recurrence `K_{ν - 1} - K_{ν + 1} = -(2ν / x) K_ν` (integration of the derivative of
-`t^ν e^(-(x/2)(t + 1/t))` over `(0, ∞)`). Together they give `K_ν' = -K_{ν + 1} + (ν / x) K_ν =
--K_{ν - 1} - (ν / x) K_ν`, the modified Bessel equation `x² K_ν'' + x K_ν' - (x² + ν²) K_ν = 0`,
-and the smoothness of `K_ν` on `(0, ∞)`.
+`t^ν e^(-(x/2)(t + 1/t))` over `(0, ∞)`). Together they give
+`K_ν' = -K_{ν + 1} + (ν / x) K_ν = -K_{ν - 1} - (ν / x) K_ν`, the modified Bessel equation
+`x² K_ν'' + x K_ν' - (x² + ν²) K_ν = 0`, and the smoothness of `K_ν` on `(0, ∞)`.
 
 ## Main results
 

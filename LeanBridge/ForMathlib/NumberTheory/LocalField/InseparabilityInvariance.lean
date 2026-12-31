@@ -6,8 +6,7 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolynomial
 Let `L / K` be a finite extension of `p`-adic fields, `K'` its maximal unramified subextension,
 `n = [L : K'] = u p ^ ν` with `p ∤ u`, and `π` a uniformiser of `L` with minimal polynomial
 `f = X ^ n + c_{n - 1} X ^ (n - 1) + ⋯ + c_0` over `K'`. Heiermann's indices of inseparability
-(LMFDB `lf.indices_of_inseparability`) are
-`i_j = min_{j ≤ j' ≤ ν} (i_{j'} ^ π + (j' - j) e_L)`, for
+(LMFDB `lf.indices_of_inseparability`) are `i_j = min_{j ≤ j' ≤ ν} (i_{j'} ^ π + (j' - j) e_L)`, for
 `i_{j'} ^ π = min {n v_{K'}(c_h) + h - n : 0 ≤ h < n, v̄_p(h) ≤ j'}`
 (`IsNonarchimedeanLocalField.inseparabilityIndex`). This file proves Heiermann's theorem that `i_j`
 does not depend on `π`, for every `j`, and the chain `0 = i_ν < i_{ν - 1} ≤ ⋯ ≤ i_0`.
@@ -17,8 +16,8 @@ minimum defining `i_j` is the least valuation `min_{1 ≤ t ≤ p ^ j} v_L(ρ_t)
 `ρ_1, …, ρ_{p ^ j}`. The terms of `π ^ n ρ_t = ∑_h binom(h, t) c_h π ^ h` have distinct valuations,
 so `v_L(π ^ n ρ_t)` is the least of them, and the binomial coefficients `binom(h, p ^ ℓ)` have the
 valuations `v_p(h) - ℓ`, which turns the minimum over `t` into the minimum over `j'` and `h`. The
-least valuation of `ρ_1, …, ρ_N` does not depend on the uniformiser: if `π' = π u`, with
-`u = V(π)` for a polynomial `V` over `𝒪_{K'}`, then the minimal polynomial `f'` of `π'` satisfies
+least valuation of `ρ_1, …, ρ_N` does not depend on the uniformiser: if `π' = π u`, with `u = V(π)`
+for a polynomial `V` over `𝒪_{K'}`, then the minimal polynomial `f'` of `π'` satisfies
 `f'(X V(X)) = f(X) H(X)`, with `H(0)` a unit since `f` and `f'` are Eisenstein. Substituting
 `X = π + π x` gives `π ^ n ρ'(Ω(x)) = π ^ n ρ(x) H(π + π x)` with `Ω(0) = 0`, so that, by induction
 on `t`, a power of `π` dividing `ρ'_1, …, ρ'_N` divides `ρ_1, …, ρ_N`. Since `i_j` does not depend
@@ -27,18 +26,18 @@ uniformiser `π`.
 
 ## Main results
 
-* `IsNonarchimedeanLocalField.dvd_coeff_of_comp_eq_mul`: the divisibility of the first
-  coefficients is preserved by such a factorisation.
+* `IsNonarchimedeanLocalField.dvd_coeff_of_comp_eq_mul`: the divisibility of the first coefficients
+  is preserved by such a factorisation.
 * `IsNonarchimedeanLocalField.inf_addVal_coeff_mongeShift_eq`: the least valuation of the first
   coefficients of `f(π + π x)` does not depend on the uniformiser `π`.
 * `IsNonarchimedeanLocalField.inf_inf_eq_inf_addVal_coeff_mongeShift`: the minimum defining the
-  index of inseparability is the least valuation of the coefficients of `f(π + π x)` of degree
-  at most `p ^ j`.
+  index of inseparability is the least valuation of the coefficients of `f(π + π x)` of degree at
+  most `p ^ j`.
 * `IsNonarchimedeanLocalField.inf_addValuation_coeff_ramificationPolynomial_eq` (LMFDB
   `lf.indices_of_inseparability`): the least valuation of `ρ_1, …, ρ_N` does not depend on the
   uniformiser.
-* `IsNonarchimedeanLocalField.inf_inf_eq_inf_addValuation_coeff`: the minimum defining the index
-  of inseparability is the least valuation of `ρ_1, …, ρ_{p ^ j}`.
+* `IsNonarchimedeanLocalField.inf_inf_eq_inf_addValuation_coeff`: the minimum defining the index of
+  inseparability is the least valuation of `ρ_1, …, ρ_{p ^ j}`.
 * `IsNonarchimedeanLocalField.inseparabilityIndex_eq_inf_addValuation_coeff` (LMFDB
   `lf.indices_of_inseparability`): `i_j = min_{1 ≤ t ≤ p ^ j} v_L(ρ_t)` for every uniformiser.
 * `IsNonarchimedeanLocalField.inseparabilityIndex_eq_inf_inseparabilityIndexOf` (Heiermann's
@@ -54,8 +53,8 @@ uniformiser `π`.
 
 ## References
 
-* V. Heiermann, *De nouveaux invariants numériques pour les extensions totalement ramifiées de
-  corps locaux*, J. Number Theory 59 (1996), 159–202.
+* V. Heiermann, *De nouveaux invariants numériques pour les extensions totalement ramifiées de corps
+  locaux*, J. Number Theory 59 (1996), 159–202.
 -/
 
 open Finset IntermediateField IsDiscreteValuationRing Polynomial TauCeti ValuativeRel
@@ -182,9 +181,8 @@ lemma inf_addVal_coeff_mongeShift_le (htr : IsTotallyRamified F L) (hϖ : Irredu
 
 /-- **The least valuation of the first coefficients of `f(π + π x)` does not depend on the
 uniformiser**: for a totally ramified extension `L / F` of nonarchimedean local fields, two
-uniformisers `ϖ`, `ϖ'` of `L` with minimal polynomials `f`, `f'` over `𝒪[F]`, and `N ≥ 0`, the
-least valuation of the coefficients of `f(ϖ + ϖ x)` of degrees `1` to `N` is that of
-`f'(ϖ' + ϖ' x)`. -/
+uniformisers `ϖ`, `ϖ'` of `L` with minimal polynomials `f`, `f'` over `𝒪[F]`, and `N ≥ 0`, the least
+valuation of the coefficients of `f(ϖ + ϖ x)` of degrees `1` to `N` is that of `f'(ϖ' + ϖ' x)`. -/
 lemma inf_addVal_coeff_mongeShift_eq (htr : IsTotallyRamified F L) (hϖ : Irreducible ϖ)
     (hϖ' : Irreducible ϖ') :
     (Icc 1 N).inf (fun t ↦ addVal 𝒪[L] ((mongeShift (minpoly 𝒪[F] ϖ) ϖ 0).coeff t)) =
@@ -467,8 +465,8 @@ variable (K) [CharZero K] in
 /-- **The minimum defining the index of inseparability is the least valuation of the first
 coefficients of the ramification polynomial**: let `L / F` be a totally ramified extension of
 `p`-adic fields over `K`, `ϖ` a uniformiser of `L` with minimal polynomial `f` over `F`, of degree
-`n = u p ^ ν` with `p ∤ u`, and `ρ` its ramification polynomial `ϖ ^ (-n) f(ϖ x + ϖ)`. For
-`j ≤ ν`, `min_{j ≤ j' ≤ ν} (i_{j'} ^ ϖ + (j' - j) e_L) = min_{1 ≤ t ≤ p ^ j} v_L(ρ_t)`. -/
+`n = u p ^ ν` with `p ∤ u`, and `ρ` its ramification polynomial `ϖ ^ (-n) f(ϖ x + ϖ)`. For `j ≤ ν`,
+`min_{j ≤ j' ≤ ν} (i_{j'} ^ ϖ + (j' - j) e_L) = min_{1 ≤ t ≤ p ^ j} v_L(ρ_t)`. -/
 lemma inf_inf_eq_inf_addValuation_coeff (htr : IsTotallyRamified F L) (hϖ : Irreducible ϖ)
     (hj : j ≤ padicValNat (ringChar 𝓀[K]) (Module.finrank F L)) :
     letI n : ℕ := Module.finrank F L
@@ -531,8 +529,8 @@ lemma inf_inseparabilityIndexOf_eq_inf_addValuation_coeff (hϖ : Irreducible ϖ)
 variable (K) [CharZero K] in
 /-- **The indices of inseparability are least valuations of coefficients of the ramification
 polynomial** (LMFDB `lf.indices_of_inseparability`): let `L / K` be a finite extension of `p`-adic
-fields with maximal unramified subextension `K'`, `n = [L : K'] = u p ^ ν` with `p ∤ u`, and `ϖ`
-any uniformiser of `L`, with minimal polynomial `f` over `K'` and ramification polynomial
+fields with maximal unramified subextension `K'`, `n = [L : K'] = u p ^ ν` with `p ∤ u`, and `ϖ` any
+uniformiser of `L`, with minimal polynomial `f` over `K'` and ramification polynomial
 `ρ(x) = ϖ ^ (-n) f(ϖ x + ϖ)`. For `j ≤ ν`, `i_j = min_{1 ≤ t ≤ p ^ j} v_L(ρ_t)`. -/
 lemma inseparabilityIndex_eq_inf_addValuation_coeff (hϖ : Irreducible ϖ)
     (hj : j ≤ padicValNat (ringChar 𝓀[K])
@@ -586,8 +584,8 @@ lemma inseparabilityIndex_pos (hj : j < padicValNat (ringChar 𝓀[K])
     (isTotallyRamified_unramifiedExtension_inertiaDegree K L) hϖ₀ hj
 
 variable (K L) [CharZero K] in
-/-- **The indices of inseparability decrease** (LMFDB `lf.indices_of_inseparability`): for a
-finite extension `L / K` of `p`-adic fields with maximal unramified subextension `K'` and
+/-- **The indices of inseparability decrease** (LMFDB `lf.indices_of_inseparability`): for a finite
+extension `L / K` of `p`-adic fields with maximal unramified subextension `K'` and
 `[L : K'] = u p ^ ν`, `p ∤ u`, `i_ν ≤ i_{ν - 1} ≤ ⋯ ≤ i_0`. -/
 lemma antitoneOn_inseparabilityIndex :
     AntitoneOn (inseparabilityIndex K L) (Set.Iic (padicValNat (ringChar 𝓀[K])

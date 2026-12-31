@@ -342,11 +342,11 @@ lemma exists_isStandardGeneratingSystem_of_diffeomorph [ChartedSpace ℂ Y]
 /-! ### Compact Riemann surfaces of genus zero -/
 
 /-- **Standard generators on a compact Riemann surface of genus `0`** (LMFDB
-`curve.highergenus.aut.generators`). Let `X` be a compact Riemann surface of genus `0`, `B` a
-finite set of points of `X` and `y₀` a point of `X - B`. Then `π₁(X - B, y₀)` has standard
-generators: for each `b ∈ B` the class of a loop that starts at `y₀` and makes a counterclockwise
-loop about `b` containing no other point of `B`, such that these classes generate `π₁(X - B, y₀)`
-and their product, in a suitable order of `B`, is `1`. -/
+`curve.highergenus.aut.generators`). Let `X` be a compact Riemann surface of genus `0`, `B` a finite
+set of points of `X` and `y₀` a point of `X - B`. Then `π₁(X - B, y₀)` has standard generators: for
+each `b ∈ B` the class of a loop that starts at `y₀` and makes a counterclockwise loop about `b`
+containing no other point of `B`, such that these classes generate `π₁(X - B, y₀)` and their
+product, in a suitable order of `B`, is `1`. -/
 lemma exists_isStandardGeneratingSystem {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X]
     [IsManifold 𝓘(ℂ) 1 X] [CompactSpace X] [T2Space X] [ConnectedSpace X] (hX : genus X = 0)
     {B : Set X} (hB : B.Finite) (y₀ : ↥Bᶜ) :

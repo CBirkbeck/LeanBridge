@@ -5,25 +5,25 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.RealWeight
 # The multiplier systems of real weight on `SL(2, ℤ)`
 
 The LMFDB's knowl on Maass forms of weight `k` (`mf.maass.mwf`) says: "If the level is equal to 1,
-the only possible multiplier systems are given by the Dedekind eta function. A compatible
-multiplier system for weight `k ∈ ℝ` is given by `v_η^{2k}` or one of its 6 conjugates." This is
-Strömberg's Remark 2.6, the source of the LMFDB's Maass forms with the eta multiplier: for every
-real `k` there are exactly six multiplier systems of weight `k` on `SL(2, ℤ)`, the
-`v_η^{2(k + r)}` for `r ∈ {0, 2, 4, 6, 8, 10}`. The "6 conjugates" are these six, `v_η^{2k}`
-among them; in the companion paper (Lemma 2.1) they are the multiplier systems `v` with
-`v(T) = ξ₆ e^{πik/6}`, `ξ₆` running over the sixth roots of unity, and `v` is determined by `v(T)`.
+the only possible multiplier systems are given by the Dedekind eta function. A compatible multiplier
+system for weight `k ∈ ℝ` is given by `v_η^{2k}` or one of its 6 conjugates." This is Strömberg's
+Remark 2.6, the source of the LMFDB's Maass forms with the eta multiplier: for every real `k` there
+are exactly six multiplier systems of weight `k` on `SL(2, ℤ)`, the `v_η^{2(k + r)}` for
+`r ∈ {0, 2, 4, 6, 8, 10}`. The "6 conjugates" are these six, `v_η^{2k}` among them; in the companion
+paper (Lemma 2.1) they are the multiplier systems `v` with `v(T) = ξ₆ e^{πik/6}`, `ξ₆` running over
+the sixth roots of unity, and `v` is determined by `v(T)`.
 
 Two multiplier systems of weight `k` differ by a character of `SL(2, ℤ)` trivial at `-I`. A
 character `χ` of `SL(2, ℤ)` is determined by `χ(T)`, since `S` and `T` generate `SL(2, ℤ)`, and the
-relations `S² = -I` and `S³TSTS = T⁻¹` give `χ(S) χ(T)³ = 1`, `χ(T)¹² = 1` and `χ(-I) = χ(T)⁶`.
-The eta multiplier of weight `1`, `v_η²`, the multiplier system of `η²`, is a character with
-`v_η²(T) = e^{πi/6}`, a primitive twelfth root of unity: the characters of `SL(2, ℤ)` are its
-twelve powers, and those trivial at `-I` are the six `v_η^{4m}`. So the multiplier systems of
-weight `k` are the `v_η^{2k} v_η^{4m} = v_η^{2(k + 2m)}`, `m = 0, …, 5`; they are distinct, since
-their values `e^{πi(k + 2m)/6}` at `T` are. The multiplier of a function on `ℍ` that is not
-identically zero and has the transformation law of weight `k`, in particular of a nonzero Maass
-form of weight `k` on `SL(2, ℤ)`, is a multiplier system of weight `k`, hence one of the six. For
-`v_η^{2k}` itself the eta Maass forms built from `y^{k/2} η(z)^{2k}` are such functions.
+relations `S² = -I` and `S³TSTS = T⁻¹` give `χ(S) χ(T)³ = 1`, `χ(T)¹² = 1` and `χ(-I) = χ(T)⁶`. The
+eta multiplier of weight `1`, `v_η²`, the multiplier system of `η²`, is a character with
+`v_η²(T) = e^{πi/6}`, a primitive twelfth root of unity: the characters of `SL(2, ℤ)` are its twelve
+powers, and those trivial at `-I` are the six `v_η^{4m}`. So the multiplier systems of weight `k`
+are the `v_η^{2k} v_η^{4m} = v_η^{2(k + 2m)}`, `m = 0, …, 5`; they are distinct, since their values
+`e^{πi(k + 2m)/6}` at `T` are. The multiplier of a function on `ℍ` that is not identically zero and
+has the transformation law of weight `k`, in particular of a nonzero Maass form of weight `k` on
+`SL(2, ℤ)`, is a multiplier system of weight `k`, hence one of the six. For `v_η^{2k}` itself the
+eta Maass forms built from `y^{k/2} η(z)^{2k}` are such functions.
 
 ## Main definitions
 
@@ -44,8 +44,8 @@ form of weight `k` on `SL(2, ℤ)`, is a multiplier system of weight `k`, hence 
 * `ModularForm.ncard_setOfPred_isMultiplierSystemOfWeight` (LMFDB `mf.maass.mwf`): there are exactly
   six multiplier systems of weight `k` on `SL(2, ℤ)`.
 * `ModularForm.IsMultiplierSystemOfWeight.ext_T`,
-  `ModularForm.IsMultiplierSystemOfWeight.pow_six_apply_T`: Strömberg's form of the
-  classification, a multiplier system `v` of weight `k` on `SL(2, ℤ)` is determined by `v(T)`, and
+  `ModularForm.IsMultiplierSystemOfWeight.pow_six_apply_T`: Strömberg's form of the classification,
+  a multiplier system `v` of weight `k` on `SL(2, ℤ)` is determined by `v(T)`, and
   `v(T)⁶ = e^{πik}`.
 * `UpperHalfPlane.IsMaassFormOfWeight.exists_eq_etaMultiplier` (LMFDB `mf.maass.mwf`): the
   multiplier of a nonzero Maass form of weight `k` on `SL(2, ℤ)` is one of the six.
@@ -195,9 +195,9 @@ lemma isMultiplierSystemOfWeight_etaMultiplier :
   rw [Subgroup.coe_mul, ← map_mul]
   exact etaMultiplier_mul_cpow_denom k γ δ z
 
-/-- **The multiplier systems of weight `k` on `SL(2, ℤ)`** (LMFDB `mf.maass.mwf`, Strömberg's
-Remark 2.6): for every real `k`, a function `v : SL(2, ℤ) → S¹` (on the image `𝒮ℒ` of `SL(2, ℤ)`
-in `GL(2, ℝ)`) is a multiplier system of weight `k` exactly when it is one of the six
+/-- **The multiplier systems of weight `k` on `SL(2, ℤ)`** (LMFDB `mf.maass.mwf`, Strömberg's Remark
+2.6): for every real `k`, a function `v : SL(2, ℤ) → S¹` (on the image `𝒮ℒ` of `SL(2, ℤ)` in
+`GL(2, ℝ)`) is a multiplier system of weight `k` exactly when it is one of the six
 `v_η^{2(k + 2m)}`, `m = 0, …, 5`, the knowl's "`v_η^{2k}` or one of its 6 conjugates". Its quotient
 by `v_η^{2k}` is a character of `SL(2, ℤ)` trivial at `-I`, so a power `v_η^{4m}` of `v_η²`, and
 `v_η^{2(k + 12)} = v_η^{2k}`. -/

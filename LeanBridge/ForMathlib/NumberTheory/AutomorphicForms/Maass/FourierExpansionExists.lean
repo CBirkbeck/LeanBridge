@@ -11,16 +11,16 @@ polynomially in `y`, uniformly in `x` (moderate growth), then `f` has a Fourier 
 `f(x + iy) = ∑_{n ∈ ℤ} a(n) √y K_{iR}(2π|n|y) e^{2πinx}` (`UpperHalfPlane.HasMaassFourierExpansion`,
 LMFDB `mf.maass.mwf.fourierexpansion`, `mf.maass.mwf.coefficients`): its Fourier series in `x`
 converges (`UpperHalfPlane.hasSum_fourierCoeffOn_mul_exp`) and its coefficients are multiples of
-`√y K_{iR}(2π|n|y)` (`UpperHalfPlane.fourierCoeff_eq_div_mul_sqrt_mul_besselK`), whose
-constant is fixed at a point where `K_{iR}` does not vanish (`Complex.exists_besselK_ne_zero`).
+`√y K_{iR}(2π|n|y)` (`UpperHalfPlane.fourierCoeff_eq_div_mul_sqrt_mul_besselK`), whose constant is
+fixed at a point where `K_{iR}` does not vanish (`Complex.exists_besselK_ne_zero`).
 
 The two hypotheses are not part of `UpperHalfPlane.IsMaassForm` or `UpperHalfPlane.maassSpace`,
 which ask for square-integrability on `Γ₀(N) \ ℍ` only. Moderate growth is replaced by
 square-integrability in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspNewformExpansion`, and the constant
 term vanishes for real `R`
-(`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ConstantTerm`); the constant newform
-`1` of level `1` (`UpperHalfPlane.isMaassNewform_const_one`, `R = ±i/2`) has no such expansion.
+(`LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.ConstantTerm`); the constant newform `1`
+of level `1` (`UpperHalfPlane.isMaassNewform_const_one`, `R = ±i/2`) has no such expansion.
 
 For an even (odd) form the coefficients satisfy `a(-n) = a(n)` (`a(-n) = -a(n)`), by the uniqueness
 of the Fourier coefficients, so that the expansion is a cosine (sine) expansion with coefficients
@@ -37,8 +37,8 @@ LMFDB (`UpperHalfPlane.HasMaassCosineExpansion.maassCoefficients_eq`,
   (odd) function is a cosine (sine) expansion.
 * `UpperHalfPlane.hasMaassCosineExpansion_maassCoefficients`,
   `UpperHalfPlane.hasMaassSineExpansion_maassCoefficients`: the cosine (sine) expansion, with the
-  coefficients `maassCoefficients R f`, of an even (odd) Maass form with vanishing constant term
-  and moderate growth.
+  coefficients `maassCoefficients R f`, of an even (odd) Maass form with vanishing constant term and
+  moderate growth.
 -/
 
 open Filter Function MeasureTheory Real Set Topology
@@ -153,9 +153,8 @@ lemma hasSum_pnat_of_hasSum_nat {u : ℕ → ℂ} {s : ℂ} (hu : HasSum u s) (h
   rw [hk0, h0]
 
 /-- **An even Fourier expansion is a cosine expansion**: if `f` has the Fourier expansion
-`∑_{n ∈ ℤ} a(n) √y K_{iR}(2π|n|y) e^{2πinx}` with `a(0) = 0` and `f` is even
-(`IsEvenMaassForm`), then `a(-n) = a(n)` and `f` has the cosine expansion with coefficients
-`2 a(n)`, `n ≥ 1`. -/
+`∑_{n ∈ ℤ} a(n) √y K_{iR}(2π|n|y) e^{2πinx}` with `a(0) = 0` and `f` is even (`IsEvenMaassForm`),
+then `a(-n) = a(n)` and `f` has the cosine expansion with coefficients `2 a(n)`, `n ≥ 1`. -/
 lemma HasMaassFourierExpansion.hasMaassCosineExpansion (h : HasMaassFourierExpansion f R a)
     (hf : IsEvenMaassForm f) (ha0 : a 0 = 0) : HasMaassCosineExpansion f R fun n ↦ 2 * a n := by
   intro z
@@ -171,8 +170,8 @@ lemma HasMaassFourierExpansion.hasMaassCosineExpansion (h : HasMaassFourierExpan
   ring1
 
 /-- **An odd Fourier expansion is a sine expansion**: if `f` has the Fourier expansion
-`∑_{n ∈ ℤ} a(n) √y K_{iR}(2π|n|y) e^{2πinx}` with `a(0) = 0` and `f` is odd (`IsOddMaassForm`),
-then `a(-n) = -a(n)` and `f` has the sine expansion with coefficients `2i a(n)`, `n ≥ 1`. -/
+`∑_{n ∈ ℤ} a(n) √y K_{iR}(2π|n|y) e^{2πinx}` with `a(0) = 0` and `f` is odd (`IsOddMaassForm`), then
+`a(-n) = -a(n)` and `f` has the sine expansion with coefficients `2i a(n)`, `n ≥ 1`. -/
 lemma HasMaassFourierExpansion.hasMaassSineExpansion (h : HasMaassFourierExpansion f R a)
     (hf : IsOddMaassForm f) (ha0 : a 0 = 0) :
     HasMaassSineExpansion f R fun n ↦ 2 * Complex.I * a n := by
@@ -192,8 +191,8 @@ lemma HasMaassFourierExpansion.hasMaassSineExpansion (h : HasMaassFourierExpansi
 
 /-- **The cosine expansion of an even Maass form** (LMFDB `mf.maass.mwf.coefficients`): a smooth
 even function `f` on the upper half-plane with `f(z + 1) = f(z)`, `(Δ + 1/4 + R²) f = 0`, vanishing
-constant term and moderate growth (as in `exists_hasMaassFourierExpansion`) has the cosine
-expansion `f(x + iy) = ∑_{n ≥ 1} c(n) √y K_{iR}(2πny) cos(2πnx)` with the coefficients
+constant term and moderate growth (as in `exists_hasMaassFourierExpansion`) has the cosine expansion
+`f(x + iy) = ∑_{n ≥ 1} c(n) √y K_{iR}(2πny) cos(2πnx)` with the coefficients
 `c = maassCoefficients R f`. -/
 lemma hasMaassCosineExpansion_maassCoefficients (hf : ContDiffOn ℝ ∞ f {z | 0 < z.im})
     (hper : ∀ z : ℂ, 0 < z.im → f (z + 1) = f z)

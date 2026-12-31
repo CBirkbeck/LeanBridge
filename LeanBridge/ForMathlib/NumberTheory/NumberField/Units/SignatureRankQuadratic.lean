@@ -21,8 +21,8 @@ unit has norm `-1`. The units are `±εⁿ`, of norm `N(ε)ⁿ`, so this happens
 
 ## Main results
 
-* `NumberField.unitSignatureRank_eq_nrRealPlaces_iff`: the unit signature rank is the number of
-  real places exactly when the units realise every sign pattern.
+* `NumberField.unitSignatureRank_eq_nrRealPlaces_iff`: the unit signature rank is the number of real
+  places exactly when the units realise every sign pattern.
 * `NumberField.Units.closure_fundSystem_sup_torsion_eq_top_of_finrank_eq_two`: in a real quadratic
   field, the unit of Mathlib's fundamental system is a fundamental unit.
 * `NumberField.unitSignatureRank_eq_two_iff` (LMFDB `nf.unit_signature_rank`): for a real quadratic
@@ -89,9 +89,9 @@ lemma exists_norm_eq_neg_one_iff_of_finrank_eq_two (hK : finrank ℚ K = 2)
     norm_num at hu
   · exact h
 
-/-- **The unit signature rank of a real quadratic field is `2` exactly when its fundamental unit
-has norm `-1`** (LMFDB `nf.unit_signature_rank`), for any unit `ε` generating the units modulo
-torsion. -/
+/-- **The unit signature rank of a real quadratic field is `2` exactly when its fundamental unit has
+norm `-1`** (LMFDB `nf.unit_signature_rank`), for any unit `ε` generating the units modulo torsion.
+-/
 lemma unitSignatureRank_eq_two_iff (hK : finrank ℚ K = 2)
     (hε : Subgroup.closure {ε} ⊔ torsion K = ⊤) :
     unitSignatureRank K = 2 ↔ Algebra.norm ℚ (ε : K) = -1 := by
@@ -108,9 +108,9 @@ lemma unitSignatureRank_eq_two_iff (hK : finrank ℚ K = 2)
     unitSignature_surjective_iff_exists_norm_eq_neg_one hmin hgen hd0,
     exists_norm_eq_neg_one_iff_of_finrank_eq_two hK hε]
 
-/-- **The unit signature rank of a real quadratic field is `1` exactly when its fundamental unit
-has norm `1`** (LMFDB `nf.unit_signature_rank`), for any unit `ε` generating the units modulo
-torsion. -/
+/-- **The unit signature rank of a real quadratic field is `1` exactly when its fundamental unit has
+norm `1`** (LMFDB `nf.unit_signature_rank`), for any unit `ε` generating the units modulo torsion.
+-/
 lemma unitSignatureRank_eq_one_iff (hK : finrank ℚ K = 2)
     (hε : Subgroup.closure {ε} ⊔ torsion K = ⊤) :
     unitSignatureRank K = 1 ↔ Algebra.norm ℚ (ε : K) = 1 := by

@@ -14,15 +14,15 @@ quantifies over the `χ_λ`, and is equivalent to the condition for every irredu
 character.
 
 The minimal supergroups of `G` are the closed subgroups of its ambient group that contain `G`
-properly with finite index and properly contain no other such supergroup; for rational `G` the
-LMFDB lists only the rational ones. A rational `G` is maximal if it has no proper finite-index
-supergroup in its ambient group, rational or not: the knowl's "has no supergroups", with the
-recorded fix "in its ambient group". This is the rule of the LMFDB's code
-(`lmfdb/sato_tate_groups/main.py`, `mu_data`), which lists only the supergroups with the same
-ambient group. `SatoTateGroup.IsMaximalOfWeight` states that rule for every closed subgroup of
-`U(d)` in a given weight, also for the groups the LMFDB lists in neither `USp(d)` nor `O(d)`, whose
-ambient group is `U(d)` by the recorded fix of LMFDB `st_group.ambient`; on Sato–Tate groups it is
-maximality in the ambient group.
+properly with finite index and properly contain no other such supergroup; for rational `G` the LMFDB
+lists only the rational ones. A rational `G` is maximal if it has no proper finite-index supergroup
+in its ambient group, rational or not: the knowl's "has no supergroups", with the recorded fix "in
+its ambient group". This is the rule of the LMFDB's code (`lmfdb/sato_tate_groups/main.py`,
+`mu_data`), which lists only the supergroups with the same ambient group.
+`SatoTateGroup.IsMaximalOfWeight` states that rule for every closed subgroup of `U(d)` in a given
+weight, also for the groups the LMFDB lists in neither `USp(d)` nor `O(d)`, whose ambient group is
+`U(d)` by the recorded fix of LMFDB `st_group.ambient`; on Sato–Tate groups it is maximality in the
+ambient group.
 
 ## Main definitions
 
@@ -75,8 +75,8 @@ namespace SatoTateGroup
 
 /-- A closed subgroup `K` of `U(d)` satisfies the **rationality condition** of LMFDB
 `st_group.rational` if for every dominant weight `λ` of `GL_d` and every connected component `C` of
-`K`, the average `∫_C χ_λ dμ / μ(C)` of the character `χ_λ` of Tau Ceti's rational Weyl module
-`V_λ` over `C`, for the Haar probability measure `μ` of `K`, is an integer. The `χ_λ` are all the
+`K`, the average `∫_C χ_λ dμ / μ(C)` of the character `χ_λ` of Tau Ceti's rational Weyl module `V_λ`
+over `C`, for the Haar probability measure `μ` of `K`, is an integer. The `χ_λ` are all the
 irreducible rational characters of `GL_d(ℂ)` (`LeanBridge.range_character_rationalWeylFDRep`), so
 this is the condition for every irreducible character, as in the knowl
 (`SatoTateGroup.isRationalSubgroup_iff_forall_character`). -/
@@ -90,9 +90,9 @@ def IsRationalSubgroup : Prop :=
         (Unitary.toUnits (x : unitaryGroup (Fin d) ℂ)) ∂haarProb K) /
       (haarProb K (connectedComponent g)).toReal = (n : ℂ)
 
-/-- **The rationality condition holds for every irreducible rational character of `GL_d(ℂ)`**
-(LMFDB `st_group.rational`): a simple finite-dimensional rational representation `V` of `GL_d(ℂ)`
-is isomorphic to a rational Weyl module `V_λ` (Tau Ceti's
+/-- **The rationality condition holds for every irreducible rational character of `GL_d(ℂ)`** (LMFDB
+`st_group.rational`): a simple finite-dimensional rational representation `V` of `GL_d(ℂ)` is
+isomorphic to a rational Weyl module `V_λ` (Tau Ceti's
 `FDRep.existsUnique_nonempty_iso_rationalWeylFDRep`), so its character is `χ_λ`; and every `V_λ` is
 simple and rational. -/
 lemma isRationalSubgroup_iff_forall_character : IsRationalSubgroup K hK ↔
@@ -109,11 +109,11 @@ lemma isRationalSubgroup_iff_forall_character : IsRationalSubgroup K hK ↔
   exact h l g
 
 /-- A Sato–Tate group `G` of degree `d` is **rational** (LMFDB `st_group.rational`) if for every
-irreducible character `χ` of `GL_d(ℂ)` and every connected component `H` of `G`, the integral of
-`χ` over `H` for the Haar measure restricted to `H` and normalised so that `H` has measure `1` is
-an integer. The irreducible characters are those of the irreducible rational representations, which
-by the highest-weight classification are the characters of Tau Ceti's rational Weyl modules `V_λ`
-for the dominant weights `λ` of `GL_d`, over which the definition quantifies
+irreducible character `χ` of `GL_d(ℂ)` and every connected component `H` of `G`, the integral of `χ`
+over `H` for the Haar measure restricted to `H` and normalised so that `H` has measure `1` is an
+integer. The irreducible characters are those of the irreducible rational representations, which by
+the highest-weight classification are the characters of Tau Ceti's rational Weyl modules `V_λ` for
+the dominant weights `λ` of `GL_d`, over which the definition quantifies
 (`SatoTateGroup.isRational_iff_forall_character`). The connected components are the cosets of the
 identity component. -/
 def IsRational : Prop :=
@@ -129,8 +129,8 @@ lemma isRational_iff_forall_character : G.IsRational ↔ ∀ (V : FDRep ℂ (GL 
   isRationalSubgroup_iff_forall_character G.toSubgroup G.isClosed
 
 /-- A subgroup `H` of `U(d)` is a **proper finite-index supergroup** of the Sato–Tate group `G` if
-it is closed, lies in the ambient group of `G`, contains `G` properly, and `G` has finite index
-in it. -/
+it is closed, lies in the ambient group of `G`, contains `G` properly, and `G` has finite index in
+it. -/
 def IsFiniteIndexSupergroup : Prop :=
   IsClosed (H : Set (unitaryGroup (Fin G.degree) ℂ)) ∧ H ≤ G.ambient ∧ G.toSubgroup < H ∧
     G.toSubgroup.relIndex H ≠ 0
@@ -143,17 +143,16 @@ def IsMinimalSupergroup : Prop :=
 
 /-- A **minimal rational supergroup** (LMFDB `st_group.supgroups`) of a Sato–Tate group `G`: a
 rational proper finite-index supergroup `H` of `G` that properly contains no other rational proper
-finite-index supergroup of `G`. For rational `G` these are the minimal supergroups the LMFDB
-lists. -/
+finite-index supergroup of `G`. For rational `G` these are the minimal supergroups the LMFDB lists.
+-/
 def IsMinimalRationalSupergroup : Prop :=
   ∃ hH : G.IsFiniteIndexSupergroup H, IsRationalSubgroup H hH.1 ∧
     ∀ H' (hH' : G.IsFiniteIndexSupergroup H'), IsRationalSubgroup H' hH'.1 → ¬H' < H
 
 /-- A rational Sato–Tate group `G` is **maximal** (LMFDB `st_group.supgroups`) if it has no proper
 finite-index supergroup in its ambient group, rational or not: the knowl's "has no supergroups",
-with the recorded fix "in its ambient group". This is the rule of the LMFDB's code, which lists
-only the supergroups with the same ambient group
-(`SatoTateGroup.isMaximal_iff_isMaximalOfWeight`). -/
+with the recorded fix "in its ambient group". This is the rule of the LMFDB's code, which lists only
+the supergroups with the same ambient group (`SatoTateGroup.isMaximal_iff_isMaximalOfWeight`). -/
 def IsMaximal : Prop :=
   G.IsRational ∧ ∀ H, ¬G.IsFiniteIndexSupergroup H
 
@@ -169,9 +168,9 @@ def IsMaximalOfWeight (w : ℕ) : Prop :=
     IsClosed (L : Set (unitaryGroup (Fin d) ℂ)) → K < L → K.relIndex L ≠ 0 →
       ¬(K ≤ ambientGroup w d → L ≤ ambientGroup w d)
 
-/-- **On Sato–Tate groups, maximality in the ambient group is the rule of the LMFDB's code**
-(LMFDB `st_group.supgroups`): a Sato–Tate group lies in its ambient group, so its supergroups with
-the same ambient group are those in `G.ambient`. -/
+/-- **On Sato–Tate groups, maximality in the ambient group is the rule of the LMFDB's code** (LMFDB
+`st_group.supgroups`): a Sato–Tate group lies in its ambient group, so its supergroups with the same
+ambient group are those in `G.ambient`. -/
 lemma isMaximal_iff_isMaximalOfWeight :
     G.IsMaximal ↔ IsMaximalOfWeight G.toSubgroup G.isClosed G.weight :=
   and_congr_right fun _ ↦ forall_congr' fun _ ↦

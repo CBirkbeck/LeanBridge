@@ -17,8 +17,8 @@ We prove that it is the ramification polygon of `I`
 `(p ^ (w - k), e m_k)` and `(e, 0)`, for every extension in the family and every uniformiser: so the
 ramification polygon of the family `I / K` is well defined, as LMFDB `lf.ramification_polygon`
 states. Its slopes between the consecutive powers of `p` are `-r_1, …, -r_w`
-(`IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon`), the negatives of
-the rams of every extension in the family, these rams being those of `I`
+(`IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon`), the negatives of the
+rams of every extension in the family, these rams being those of `I`
 (`IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.visibleRams_eq`). When `ε > 1` the
 polygon also has the horizontal segment from `(p ^ w, 0)` to `(e, 0)`
 (`IsNonarchimedeanLocalField.HerbrandInvariant.unitSlope_ramificationPolygon_of_pow_le`), whose
@@ -61,9 +61,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
 `lf.ramification_polygon`): let `E` be an extension inside `K̄` in the family `I / K`, for
 `I = (r_1, …, r_w)_ε^f` at the residue characteristic of `K`, and `K_f ⊆ E` the unramified extension
 of `K` of degree `f`, over which `E` is totally ramified. For every uniformiser `π` of `E`, the
-ramification polygon of the minimal polynomial of `π` over `𝒪_{K_f}` at `π` is the polygon of `I`
-in the sense of `IsRamificationPolygon`: the points of the ramification polynomial lie above the
-lines of slope `-r_k` through `(p ^ (w - k), e m_k)`, which they meet at the vertices. -/
+ramification polygon of the minimal polynomial of `π` over `𝒪_{K_f}` at `π` is the polygon of `I` in
+the sense of `IsRamificationPolygon`: the points of the ramification polynomial lie above the lines
+of slope `-r_k` through `(p ^ (w - k), e m_k)`, which they meet at the vertices. -/
 lemma IsInvariantOf.isRamificationPolygon_minpoly (hp : ringChar 𝓀[K] = p)
     (hE : I.IsInvariantOf K E) :
     letI : ValuativeRel (unramifiedExtension K (AlgebraicClosure K) I.f) :=
@@ -149,11 +149,10 @@ lemma IsInvariantOf.isRamificationPolygon_minpoly (hp : ringChar 𝓀[K] = p)
 of `K` of degree `f`. For every uniformiser `π` of `E`, with minimal polynomial `φ` over `𝒪_{K_f}`,
 the lower convex hull of the points `(n, v_E(ρ_n))`, for the coefficients `ρ_n ≠ 0` of the
 ramification polynomial `ρ(x) = π ^ (-e) φ(π x + π)`, is the ramification polygon of `I`. So the
-ramification polygon is the same for all the extensions in the family and all their uniformisers:
-it has the vertices `(p ^ (w - k), e m_k)` and `(e, 0)`, its slopes between the consecutive powers
-of `p` are `-r_1, …, -r_w`, and for `ε > 1` it has a horizontal segment from `(p ^ w, 0)` to
-`(e, 0)`. The LMFDB draws the reflection through the vertical axis, whose nonzero slopes are the
-rams. -/
+ramification polygon is the same for all the extensions in the family and all their uniformisers: it
+has the vertices `(p ^ (w - k), e m_k)` and `(e, 0)`, its slopes between the consecutive powers of
+`p` are `-r_1, …, -r_w`, and for `ε > 1` it has a horizontal segment from `(p ^ w, 0)` to `(e, 0)`.
+The LMFDB draws the reflection through the vertical axis, whose nonzero slopes are the rams. -/
 lemma IsInvariantOf.lowerConvexEnvelope_minpoly (hp : ringChar 𝓀[K] = p)
     (hE : I.IsInvariantOf K E) :
     letI : ValuativeRel (unramifiedExtension K (AlgebraicClosure K) I.f) :=
@@ -202,8 +201,7 @@ family** (LMFDB `lf.family_diagrams`, with "nonzero slopes" for "slopes"): the r
 `E` inside `K̄` in the family `I / K`, for `I = (r_1, …, r_w)_ε^f` at the residue characteristic of
 `K`, are the negatives of the slopes of the ramification polygon of `I` from `p ^ (w - k)` to
 `p ^ (w - k + 1)`, for `k = 1, …, w`, that is the slopes of its reflection through the vertical
-axis, which the LMFDB draws. The only other slope is the slope `0` on `[p ^ w, e]`, for
-`ε > 1`. -/
+axis, which the LMFDB draws. The only other slope is the slope `0` on `[p ^ w, e]`, for `ε > 1`. -/
 lemma IsInvariantOf.map_visibleRams_eq_map_neg_unitSlope (hp : ringChar 𝓀[K] = p)
     (hE : I.IsInvariantOf K E) : (visibleRams E).map (↑) =
     (Multiset.range I.w).map fun j ↦ -unitSlope I.ramificationPolygon (p ^ (I.w - (j + 1))) := by
@@ -212,11 +210,11 @@ lemma IsInvariantOf.map_visibleRams_eq_map_neg_unitSlope (hp : ringChar 𝓀[K] 
   rw [I.map_neg_unitSlope_ramificationPolygon, hE.visibleRams_eq rfl, Multiset.map_map]
   rfl
 
-/-- **The nonzero slopes of the ramification polygon of a family are the rams of every extension
-in the family** (LMFDB `lf.family_diagrams`, with "nonzero slopes" for "slopes"): for an extension
-`E` inside `K̄` in the family `I / K`, for `I = (r_1, …, r_w)_ε^f` at the residue characteristic of
-`K`, the nonzero slopes of the reflection through the vertical axis of the ramification polygon of
-`I`, on its edges from `n` to `n + 1` for `1 ≤ n < e`, are the rams of `E`. This polygon is the
+/-- **The nonzero slopes of the ramification polygon of a family are the rams of every extension in
+the family** (LMFDB `lf.family_diagrams`, with "nonzero slopes" for "slopes"): for an extension `E`
+inside `K̄` in the family `I / K`, for `I = (r_1, …, r_w)_ε^f` at the residue characteristic of `K`,
+the nonzero slopes of the reflection through the vertical axis of the ramification polygon of `I`,
+on its edges from `n` to `n + 1` for `1 ≤ n < e`, are the rams of `E`. This polygon is the
 ramification polygon of `E` at every uniformiser
 (`IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.lowerConvexEnvelope_minpoly`). -/
 lemma IsInvariantOf.setOfPred_neg_unitSlope_ne_zero (hp : ringChar 𝓀[K] = p)

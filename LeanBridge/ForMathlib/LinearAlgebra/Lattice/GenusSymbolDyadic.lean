@@ -8,17 +8,16 @@ In the Conway genus symbol (LMFDB `lattice.conway_genus_symbol`; Conway and Sloa
 Packings, Lattices and Groups*, Chapter 15, §7.3–7.4) of an integral lattice, every constituent
 `q f_q`, `q = 2 ^ j`, of a dyadic Jordan decomposition carries, besides its rank and its type, a
 sign `ε_q = (2 | det f_q)`, which is `+1` when `det f_q ≡ ±1 mod 8` and `-1` when
-`det f_q ≡ ±3 mod 8`, and an oddity `t_q ∈ ℤ/8`, the trace of a diagonalization of `f_q` when
-`f_q` is odd and `0` when it is even.
+`det f_q ≡ ±3 mod 8`, and an oddity `t_q ∈ ℤ/8`, the trace of a diagonalization of `f_q` when `f_q`
+is odd and `0` when it is even.
 
 The oddity is defined here intrinsically, through characteristic vectors: a vector `w` with
 `C w x ≡ C x x mod 2` for all `x`. A unimodular symmetric form over `ℤ_2` has characteristic
 vectors, any two of which have norms `C w w` congruent modulo `8`; this norm is the oddity. It is
-the trace modulo `8` of any diagonalization (`LinearMap.BilinForm.dyadicOddity_eq_sum`), `0` for
-an even form (`LinearMap.BilinForm.dyadicOddity_eq_zero_of_forall_two_dvd`), and an isometry
-invariant (`LinearMap.BilinForm.dyadicOddity_eq_of_equivalent`). Tau Ceti's `main` branch has the
-same theory of characteristic vectors (`LinearMap.BilinForm.IsCharacteristic`), not in the pinned
-version.
+the trace modulo `8` of any diagonalization (`LinearMap.BilinForm.dyadicOddity_eq_sum`), `0` for an
+even form (`LinearMap.BilinForm.dyadicOddity_eq_zero_of_forall_two_dvd`), and an isometry invariant
+(`LinearMap.BilinForm.dyadicOddity_eq_of_equivalent`). Tau Ceti's `main` branch has the same theory
+of characteristic vectors (`LinearMap.BilinForm.IsCharacteristic`), not in the pinned version.
 
 The sign and the oddity of a constituent do not depend on the choice of basis or characteristic
 vector, but they depend on the Jordan decomposition: only the total oddity of each compartment and
@@ -31,15 +30,15 @@ which lead to Conway and Sloane's canonical `2`-adic symbol. That normal form is
 
 * `LinearMap.BilinForm.IsDyadicCharacteristic`: a characteristic vector of a form over `ℤ_2`.
 * `LinearMap.BilinForm.dyadicOddity`: the oddity of a form over `ℤ_2`.
-* `LinearMap.BilinForm.IsJordanSplitting.dyadicSign` (LMFDB `lattice.conway_genus_symbol`): the
-  sign of a constituent of a dyadic Jordan splitting.
+* `LinearMap.BilinForm.IsJordanSplitting.dyadicSign` (LMFDB `lattice.conway_genus_symbol`): the sign
+  of a constituent of a dyadic Jordan splitting.
 * `LinearMap.BilinForm.IsJordanSplitting.dyadicOddity` (LMFDB `lattice.conway_genus_symbol`): the
   oddity of a constituent of a dyadic Jordan splitting.
 
 ## Main results
 
-* `LinearMap.BilinForm.dyadicOddity_eq`: the oddity of a unimodular form is the norm modulo `8`
-  of any characteristic vector.
+* `LinearMap.BilinForm.dyadicOddity_eq`: the oddity of a unimodular form is the norm modulo `8` of
+  any characteristic vector.
 * `LinearMap.BilinForm.dyadicOddity_eq_sum`: the oddity of a diagonal unimodular form is its trace
   modulo `8`.
 * `LinearMap.BilinForm.dyadicOddity_eq_zero_of_forall_two_dvd`: the oddity of an even unimodular
@@ -144,11 +143,11 @@ lemma IsDyadicCharacteristic.eight_dvd_sub (hC : C.IsPerfPair) (hCs : C.IsSymm) 
 
 open scoped Classical in
 variable (C) in
-/-- The **oddity** of a symmetric bilinear form `C` over `ℤ_2` (Conway and Sloane): the norm
-`C w w` modulo `8` of a characteristic vector `w`, and `0` if there is none. For a unimodular form
-it does not depend on `w` (`dyadicOddity_eq`), it is the trace modulo `8` of a diagonalization
-(`dyadicOddity_eq_sum`), which is Conway and Sloane's definition for an odd form, and it is `0`
-for an even form (`dyadicOddity_eq_zero_of_forall_two_dvd`). -/
+/-- The **oddity** of a symmetric bilinear form `C` over `ℤ_2` (Conway and Sloane): the norm `C w w`
+modulo `8` of a characteristic vector `w`, and `0` if there is none. For a unimodular form it does
+not depend on `w` (`dyadicOddity_eq`), it is the trace modulo `8` of a diagonalization
+(`dyadicOddity_eq_sum`), which is Conway and Sloane's definition for an odd form, and it is `0` for
+an even form (`dyadicOddity_eq_zero_of_forall_two_dvd`). -/
 noncomputable def dyadicOddity : ZMod 8 :=
   if h : ∃ w, C.IsDyadicCharacteristic w then PadicInt.toZModPow 3 (C h.choose h.choose) else 0
 
@@ -197,8 +196,8 @@ variable {M : Type*} [AddCommGroup M] [Module ℤ_[2] M] {B : BilinForm ℤ_[2] 
 variable (j) in
 /-- The **oddity** `t_q` (LMFDB `lattice.conway_genus_symbol`) of the constituent `N j`, of scale
 `q = 2 ^ j`, of a Jordan splitting `N` of a bilinear form over `ℤ_2`: the oddity of its unit form
-`C`, `B|N j = 2 ^ j • C`, which is `0` when the constituent has type `II`
-(`dyadicOddity_eq_zero`). It depends on the Jordan splitting (oddity fusion). -/
+`C`, `B|N j = 2 ^ j • C`, which is `0` when the constituent has type `II` (`dyadicOddity_eq_zero`).
+It depends on the Jordan splitting (oddity fusion). -/
 noncomputable def IsJordanSplitting.dyadicOddity (h : B.IsJordanSplitting ((2 : ℕ) : ℤ_[2]) N) :
     ZMod 8 :=
   (h.unitForm j).dyadicOddity

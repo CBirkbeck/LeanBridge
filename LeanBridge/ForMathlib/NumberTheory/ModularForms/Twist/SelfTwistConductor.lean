@@ -13,10 +13,10 @@ what the finiteness of the group of inner twists rests on. Neither strong multip
 levels nor Galois representations are used. The sharp statement, that `M ∣ N`, is not proved here.
 
 Suppose that `q` divides `M` exactly once and does not divide `N`. Let `P₀` be the product of `N`,
-of `M / q` and of the primes other than `q` at which the relation between `a_p(f)` and
-`ψ(p) a_p(f)` fails, so that `q ∤ P₀`, and let `F` be `f` with its coefficients at the indices not
-prime to `P₀` removed (`HeckeRing.GL2.Newform.coprimeFilter`), a cusp form of level `P₀²` with
-`a₁(F) = 1`. By the Hecke recursion, `ψ(n) a_n(F) = a_n(F)` for all `n` prime to `q`, against
+of `M / q` and of the primes other than `q` at which the relation between `a_p(f)` and `ψ(p) a_p(f)`
+fails, so that `q ∤ P₀`, and let `F` be `f` with its coefficients at the indices not prime to `P₀`
+removed (`HeckeRing.GL2.Newform.coprimeFilter`), a cusp form of level `P₀²` with `a₁(F) = 1`. By the
+Hecke recursion, `ψ(n) a_n(F) = a_n(F)` for all `n` prime to `q`, against
 `LeanBridge.qExpansion_coeff_one_eq_zero_of_forall_coprime_apply_mul_eq`.
 
 ## Main results

@@ -46,9 +46,9 @@ lemma IsSimpleGroup.isAlmostSimple [IsSimpleGroup G] (hG : ¬IsMulCommutative G)
   have hy : x * y * x⁻¹ = y := DFunLike.congr_fun hx y
   exact (mul_inv_eq_iff_eq_mul.mp hy).symm
 
-/-- **A group with a simple normal subgroup of trivial centraliser is almost simple**: the
-subgroup `N` is non-abelian, since an abelian `N` would lie in its own centraliser, and `G` acts
-faithfully on `N` by conjugation, through automorphisms that include the inner ones. -/
+/-- **A group with a simple normal subgroup of trivial centraliser is almost simple**: the subgroup
+`N` is non-abelian, since an abelian `N` would lie in its own centraliser, and `G` acts faithfully
+on `N` by conjugation, through automorphisms that include the inner ones. -/
 lemma IsAlmostSimple.of_centralizer_eq_bot {N : Subgroup G} [N.Normal] [IsSimpleGroup N]
     (h : centralizer (N : Set G) = ⊥) : IsAlmostSimple G := by
   refine ⟨N, inferInstance, inferInstance, fun hN ↦ ?_, MulAut.conjNormal,

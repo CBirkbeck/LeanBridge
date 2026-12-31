@@ -17,8 +17,8 @@ open BigOperators Polynomial Module
 This file contains some auxiliary lemmas mainly about subalgebras and adjoining a root.
 
 ## Note
-A similar version of some of these results can be found already in Mathlib, but here we avoid
-some assumptions, like that of some spaces being fields or integrally closed.  -/
+A similar version of some of these results can be found already in Mathlib, but here we avoid some
+assumptions, like that of some spaces being fields or integrally closed. -/
 
 lemma IsAdjoinRoot.minpoly_root {Q K : Type*} [Field Q] [CommRing K] [Algebra Q K]
     {f : Q[X]} (A : IsAdjoinRoot K f) (hf : f ≠ 0 ) :
@@ -27,8 +27,8 @@ lemma IsAdjoinRoot.minpoly_root {Q K : Type*} [Field Q] [CommRing K] [Algebra Q 
   rw [← minpoly.algEquiv_eq φ (root A), IsAdjoinRoot.algEquiv_root A (AdjoinRoot.isAdjoinRoot f)]
   exact AdjoinRoot.minpoly_root hf
 
-/-- Similar to `Polynomial.Monic.dvd_iff_fraction_map_dvd_fraction_map` but does not assume
-  that `p` is monic· -/
+/-- Similar to `Polynomial.Monic.dvd_iff_fraction_map_dvd_fraction_map` but does not assume that `p`
+  is monic· -/
 lemma Polynomial.Monic_dvd_iff_fraction_map_dvd_fraction_map' {R K : Type*}
     [CommRing R][Nontrivial R] [Field K] [Algebra R K] [IsFractionRing R K] {p q : R[X]}
     (hq : Monic q): map (algebraMap R K) q ∣ map (algebraMap R K) p ↔ q ∣ p := by
@@ -285,9 +285,9 @@ noncomputable def Subalgebra.linearEquivOfInclusion {R M : Type _} [CommRing R]
     AlgEquiv.toLinearEquiv (Subalgebra.algEquivOfInclusion _ _ hm)
   exact equiv
 
-/-- If `O ≤ O'` and a basis for `O'` is obtained from a basis `(b₁, …, bₙ)` of `O`
-  by multiplying it with a matrix `A` over `Q`. Then the inverse of `A` is given by the
-  matrix representing the inclusion map `O → O'` with respect to these bases.  -/
+/-- If `O ≤ O'` and a basis for `O'` is obtained from a basis `(b₁, …, bₙ)` of `O` by multiplying it
+  with a matrix `A` over `Q`. Then the inverse of `A` is given by the matrix representing the
+  inclusion map `O → O'` with respect to these bases. -/
 lemma inv_matrix_eq_integral_fraction_field {n : ℕ} {R Q K : Type*} [NeZero n] [CommRing R]
     [IsDomain R] [Field Q] [Algebra R Q] [IsFractionRing R Q] [CommRing K] [Algebra R K]
     [Algebra Q K] [IsScalarTower R Q K] (O O': Subalgebra R K) (hm : O ≤ O') (b : Basis (Fin n) R O)
@@ -370,8 +370,8 @@ lemma span_closed_multiplication_iff_closed_mul_mems {R M : Type*} [CommSemiring
     obtain ⟨x, hx, y, hy, hxy⟩ := Set.mem_mul.1 ha
     simpa [hxy] using h x y hx hy
 
-/-- Equivalent to span_closed_multiplication_iff_closed_mul_mems
-  but the elements of `s` are indexed by `ι`·  -/
+/-- Equivalent to span_closed_multiplication_iff_closed_mul_mems but the elements of `s` are indexed
+  by `ι`· -/
 lemma span_closed_multiplication_iff_closed_mul_mems' {R M ι: Type*} [CommSemiring R]
     [Semiring M] [Algebra R M] (v : ι → M) :
     ( ∀ (x y : M) , x ∈ Submodule.span R (Set.range v)  → y ∈ Submodule.span R (Set.range v)
@@ -390,14 +390,14 @@ lemma span_closed_multiplication_iff_closed_mul_mems' {R M ι: Type*} [CommSemir
     rw [← hi, ← hj]
     exact h i j
 
-/-- If `O` is an `R`-subalgebra of `K` and is noetherian as an `R`-module, then it is
-  contained in the integral closure of `R` in `K`· -/
+/-- If `O` is an `R`-subalgebra of `K` and is noetherian as an `R`-module, then it is contained in
+  the integral closure of `R` in `K`· -/
 lemma le_integralClosure_of_noetherian {K R: Type*} [CommRing K] [CommRing R] [Algebra R K]
     (O : Subalgebra R K) [hN : IsNoetherian R O] : O ≤ integralClosure R K :=
   fun x hx ↦ (isIntegral_of_submodule_noetherian O hN x hx)
 
-/-- If `R` is a noetherian ring and `O` is an `R`-subalgebra with a finite basis,
-  then it is a noetherian `R`-module· -/
+/-- If `R` is a noetherian ring and `O` is an `R`-subalgebra with a finite basis, then it is a
+  noetherian `R`-module· -/
 lemma subalgebraIsNoetherianOfFintypeBasis {K R ι: Type*} [Fintype ι] [CommRing K][CommRing R]
     [Algebra R K] [IsNoetherianRing R] (O : Subalgebra R K) (b : Basis ι R O ) :
     IsNoetherian R O := by
@@ -405,8 +405,8 @@ lemma subalgebraIsNoetherianOfFintypeBasis {K R ι: Type*} [Fintype ι] [CommRin
   rw [← Submodule.fg_top , ← Module.finite_def]
   exact Module.Finite.of_basis b
 
-/-- If `R` is a noetherian ring and `O` is an `R`-subalgebra with a finite basis,
-  then it is a noetherian ring· -/
+/-- If `R` is a noetherian ring and `O` is an `R`-subalgebra with a finite basis, then it is a
+  noetherian ring· -/
 lemma subalgebraIsNoetherianRingOfFintypeBasis {K R ι: Type*} [Fintype ι] [CommRing K]
   [CommRing R] [Algebra R K]
   [IsNoetherianRing R] (O : Subalgebra R K) (b : Basis ι R O ) : IsNoetherianRing O := by
@@ -418,8 +418,8 @@ lemma subalgebraIsNoetherianRingOfFintypeBasis {K R ι: Type*} [Fintype ι] [Com
     let : Module O O := Semiring.toModule
     convert @isNoetherian_of_tower R O O _ _ _ _ _ _ _ hnoeth
 
-/-- If `R` is a PID and `O` is an `R`-subalgebra contained in a finite free subalgebra,
-then `O` is a noetherian ring· -/
+/-- If `R` is a PID and `O` is an `R`-subalgebra contained in a finite free subalgebra, then `O` is
+a noetherian ring· -/
 lemma subalgebraIsNoetherianRingOfLeFreeFiniteSubalgebra {K R ι: Type*} [Fintype ι] [CommRing K]
     [CommRing R][IsDomain R][Algebra R K] [IsPrincipalIdealRing R] (O  Om : Subalgebra R K)
     (h : O ≤ Om) (b : Basis ι R Om) : IsNoetherianRing O := by
@@ -432,16 +432,16 @@ lemma subalgebraIsNoetherianRingOfLeFreeFiniteSubalgebra {K R ι: Type*} [Fintyp
   let : Module O O := Semiring.toModule
   convert @isNoetherian_of_tower R O O _ _ _ _ _ _ _ hnoeth
 
-/-- If `R` is a noetherian ring and `O` is an `R`-subalgebra of `K` with a finite basis,
-  then it is contained in the integral closure of `R` in `K`·  -/
+/-- If `R` is a noetherian ring and `O` is an `R`-subalgebra of `K` with a finite basis, then it is
+  contained in the integral closure of `R` in `K`· -/
 lemma le_integralClosure_of_basis  {K R ι: Type*} [Fintype ι] [CommRing K][CommRing R]
     [Algebra R K] [IsNoetherianRing R] (O : Subalgebra R K) (b : Basis ι R O ) :
     O ≤ integralClosure R K  := by
   have : IsNoetherian R O := subalgebraIsNoetherianOfFintypeBasis O b
   exact le_integralClosure_of_noetherian O
 
-/-- If `O` is obtained by adjoining to a domain `R` a root of a prime polynomial with
-coefficients in `R`, then it is a domain· -/
+/-- If `O` is obtained by adjoining to a domain `R` a root of a prime polynomial with coefficients
+in `R`, then it is a domain· -/
 theorem isDomainOfIsAdjointRootPrime {O R: Type _} [CommRing O][CommRing R][IsDomain R]
     [Algebra R O] (T : R[X]) (hp : Prime T) (hj : IsAdjoinRoot O T) : IsDomain O := by
   let : O ≃+* AdjoinRoot T :=
@@ -455,8 +455,8 @@ lemma rank_subalgebra_eq_card_basis {n : ℕ} {K R : Type*} [CommRing K]
   rw [rank_eq_card_basis b]
   simp only [Fintype.card_fin]
 
-/-- An auxiliary lemma to prove irreducibility· Let `p` be a polynomial that is not a unit
-in `R[X]`, and `q` a non-constant polynomial· Then `p` is irreducible if `p ∘ q` is irreducible·  -/
+/-- An auxiliary lemma to prove irreducibility· Let `p` be a polynomial that is not a unit in
+`R[X]`, and `q` a non-constant polynomial· Then `p` is irreducible if `p ∘ q` is irreducible· -/
 lemma Polynomial.irreducible_of_irreducible_comp {R : Type _}[CommRing R] [NoZeroDivisors R]
     (p q : Polynomial R) (hp : ¬ (IsUnit p)) (hgd : q.natDegree ≠ 0) :
   Irreducible (p.comp q) → Irreducible p := by

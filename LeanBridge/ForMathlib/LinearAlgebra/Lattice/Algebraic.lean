@@ -7,20 +7,20 @@ import TauCeti.LinearAlgebra.IntegralLattice.Unit
 /-!
 # Algebraic lattices
 
-A lattice is algebraic (LMFDB `lattice.algebraic`) if it can be realized as a free `ℤ`-module in
-an algebraic number field. The knowl does not say which bilinear form the number field carries;
-we take the classical one for lattices of Euclidean space, as for the algebraic lattices of coding
-theory: a number field `K` of degree `n` is embedded in `ℝⁿ = ℝ^{r₁} × ℂ^{r₂}` by its canonical
-(Minkowski) embedding `σ`, and carries the Minkowski form `(x, y) ↦ ⟨σ(x), σ(y)⟩`, which is the
-trace form `Tr_{K/ℚ}(xy)` when `K` is totally real. An integral lattice is then algebraic if it is
-isometric to a free `ℤ`-module of rank `n` in `K` with the Minkowski form; its image under `σ` is
-a lattice of `ℝⁿ`, an algebraic lattice in the sense of coding theory (Oggier and Viterbo).
-Twisted embeddings, giving the forms `Tr_{K/ℚ}(αxy)` of Bayer-Fluckiger's ideal lattices, are not
-included: the knowl realizes the lattice in the number field itself, and the twists would make the
-class much larger, every lattice `⟨a⟩` of rank `1` with `a > 0` becoming algebraic, whereas with
-the Minkowski form `⟨2⟩` is not, a lattice of rank `1` being realized in `ℚ`, as some `cℤ` of norm
-`c²`. The Minkowski form being positive definite, an algebraic lattice is positive definite. The
-lattice `ℤ` with the form `(x, y) ↦ xy` is algebraic, realized as `ℤ ⊆ ℚ`.
+A lattice is algebraic (LMFDB `lattice.algebraic`) if it can be realized as a free `ℤ`-module in an
+algebraic number field. The knowl does not say which bilinear form the number field carries; we take
+the classical one for lattices of Euclidean space, as for the algebraic lattices of coding theory: a
+number field `K` of degree `n` is embedded in `ℝⁿ = ℝ^{r₁} × ℂ^{r₂}` by its canonical (Minkowski)
+embedding `σ`, and carries the Minkowski form `(x, y) ↦ ⟨σ(x), σ(y)⟩`, which is the trace form
+`Tr_{K/ℚ}(xy)` when `K` is totally real. An integral lattice is then algebraic if it is isometric to
+a free `ℤ`-module of rank `n` in `K` with the Minkowski form; its image under `σ` is a lattice of
+`ℝⁿ`, an algebraic lattice in the sense of coding theory (Oggier and Viterbo). Twisted embeddings,
+giving the forms `Tr_{K/ℚ}(αxy)` of Bayer-Fluckiger's ideal lattices, are not included: the knowl
+realizes the lattice in the number field itself, and the twists would make the class much larger,
+every lattice `⟨a⟩` of rank `1` with `a > 0` becoming algebraic, whereas with the Minkowski form
+`⟨2⟩` is not, a lattice of rank `1` being realized in `ℚ`, as some `cℤ` of norm `c²`. The Minkowski
+form being positive definite, an algebraic lattice is positive definite. The lattice `ℤ` with the
+form `(x, y) ↦ xy` is algebraic, realized as `ℤ ⊆ ℚ`.
 
 ## Main definitions
 
@@ -47,15 +47,15 @@ namespace NumberField
 variable (K : Type*) [Field K] [NumberField K]
 
 open scoped Classical in
-/-- The **Minkowski form** `(x, y) ↦ ⟨σ(x), σ(y)⟩` of a number field `K`, where `σ` is the
-canonical embedding of `K` in `ℝ^{r₁} × ℂ^{r₂}`, a Euclidean space of dimension `[K : ℚ]`. -/
+/-- The **Minkowski form** `(x, y) ↦ ⟨σ(x), σ(y)⟩` of a number field `K`, where `σ` is the canonical
+embedding of `K` in `ℝ^{r₁} × ℂ^{r₂}`, a Euclidean space of dimension `[K : ℚ]`. -/
 noncomputable def minkowskiForm (x y : K) : ℝ :=
   ⟪(euclidean.toMixed K).symm (mixedEmbedding K x),
     (euclidean.toMixed K).symm (mixedEmbedding K y)⟫_ℝ
 
 open scoped Classical in
-/-- **The Minkowski form is `∑_{w real} w(x) w(y) + ∑_{w complex} Re(w(y) w̄(x))`**, with `w(x)`
-the image of `x` under the embedding chosen for the infinite place `w`. -/
+/-- **The Minkowski form is `∑_{w real} w(x) w(y) + ∑_{w complex} Re(w(y) w̄(x))`**, with `w(x)` the
+image of `x` under the embedding chosen for the infinite place `w`. -/
 lemma minkowskiForm_eq_sum (x y : K) : minkowskiForm K x y =
     ∑ w : {w : InfinitePlace K // IsReal w}, embedding_of_isReal w.2 x * embedding_of_isReal w.2 y +
       ∑ w : {w : InfinitePlace K // IsComplex w},
@@ -87,8 +87,8 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V)
 
-/-- An integral lattice `L` is **algebraic** (LMFDB `lattice.algebraic`) if it can be realized as
-a free `ℤ`-module of full rank in a number field `K` with its Minkowski form: there is an injective
+/-- An integral lattice `L` is **algebraic** (LMFDB `lattice.algebraic`) if it can be realized as a
+free `ℤ`-module of full rank in a number field `K` with its Minkowski form: there is an injective
 `ℤ`-linear map `f : L → K` whose image spans `K` over `ℚ` and which carries the form `B` of `L` to
 the Minkowski form, `B(x, y) = ⟨σ(f x), σ(f y)⟩` for the canonical embedding `σ` of `K` in
 `ℝ^{[K : ℚ]}`. -/

@@ -18,8 +18,8 @@ even, then `Δ ≡ -27 b₆² (mod 8)`, which is not `±1` modulo `8`. So `a₁`
 `c₄ = b₂² - 24 b₄ ≡ 1 (mod 8)`. If `3 ∤ c₄`, the factors `c₄ ∓ 12` and `c₄² ± 12 c₄ + 144` of `c₆²`
 are coprime, so `c₄ ∓ 12` is a square up to sign, but it is `5` modulo `8`. If `3 ∣ c₄`, then
 `3 ∣ b₂`, so that `c₄ = 3 c` and `c₆ = 27 g` with `c³ - 27 g² = ±64`. Then `c ∓ 4 = 9 t` and
-`t (27 t² ± 36 t + 16) = g²`, with coprime factors, the second one positive; so `t` is a square,
-but `t ≡ 7 (mod 8)`.
+`t (27 t² ± 36 t + 16) = g²`, with coprime factors, the second one positive; so `t` is a square, but
+`t ≡ 7 (mod 8)`.
 
 ## Main results
 
@@ -29,8 +29,8 @@ but `t ≡ 7 (mod 8)`.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009,
-  Chapter VIII, exercises (Tate's argument).
+* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009, Chapter
+  VIII, exercises (Tate's argument).
 -/
 
 namespace WeierstrassCurve

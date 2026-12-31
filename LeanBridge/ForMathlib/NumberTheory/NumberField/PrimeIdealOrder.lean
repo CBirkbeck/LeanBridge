@@ -15,28 +15,28 @@ primitive element (for the LMFDB the root of the reduced defining polynomial of 
 first by norm, then by ramification index, and finally, among the primes above the same `p`, by
 their `p`-adic factors: a prime `𝔭 ∣ p` corresponds to the irreducible factor `h` of the minimal
 polynomial `g` of `α` over `ℚ_p` with `h(α) = 0` in the completion `K_𝔭`, the minimal polynomial of
-`α` over `ℚ_p` in `K_𝔭`, and these factors, all in `ℤ_p[X]`, are ordered lexicographically by
-their vectors of `p`-adic digits `(a_{0,0}, a_{1,0}, …, a_{d,0}, a_{0,1}, …)`, where
+`α` over `ℚ_p` in `K_𝔭`, and these factors, all in `ℤ_p[X]`, are ordered lexicographically by their
+vectors of `p`-adic digits `(a_{0,0}, a_{1,0}, …, a_{d,0}, a_{0,1}, …)`, where
 `h = ∑ᵢ (∑ⱼ a_{i,j} pʲ) Xⁱ` with `0 ≤ a_{i,j} < p`; these conventions (the digit level varying
 slowest, the constant term first) are also those of the authors' code (`psort.py` in
-github.com/JohnCremona/Sorting). This file defines that order and proves that it is total:
-distinct primes above `p` have distinct `p`-adic factors, by the semi-local decomposition
+github.com/JohnCremona/Sorting). This file defines that order and proves that it is total: distinct
+primes above `p` have distinct `p`-adic factors, by the semi-local decomposition
 `ℚ_p ⊗ K ≅ ∏_{𝔭 ∣ p} K_𝔭` of Tau Ceti, and a `p`-adic integer is determined by its digits
 (`PadicInt.digit`, from `Padics/Expansion.lean`).
 
 ## Main definitions
 
 * `Padic.intDigit`: the digits of an element of `ℚ_[p]` that is a `p`-adic integer.
-* `Polynomial.padicDigits` (LMFDB `nf.ideal_labels`): the digit vector of a polynomial over
-  `ℚ_[p]` with `p`-adic integer coefficients.
+* `Polynomial.padicDigits` (LMFDB `nf.ideal_labels`): the digit vector of a polynomial over `ℚ_[p]`
+  with `p`-adic integer coefficients.
 * `NumberField.padicFactor` (LMFDB `nf.ideal_labels`): the `p`-adic factor of a prime above `p`,
   over the completion `ℚ_v`, and `NumberField.padicFactorPadic`, the same over `ℚ_[p]`.
-* `NumberField.primeDigits` (LMFDB `nf.ideal_labels`): the digit vector of the `p`-adic factor of
-  a prime.
+* `NumberField.primeDigits` (LMFDB `nf.ideal_labels`): the digit vector of the `p`-adic factor of a
+  prime.
 * `NumberField.primeKey` (LMFDB `nf.ideal_labels`): the key `(N(𝔭), e(𝔭), digits)` ordering the
   primes.
-* `NumberField.primeLinearOrder` (LMFDB `nf.ideal_labels`): the Cremona–Page–Sutherland order on
-  the primes of `K`.
+* `NumberField.primeLinearOrder` (LMFDB `nf.ideal_labels`): the Cremona–Page–Sutherland order on the
+  primes of `K`.
 
 ## Main results
 
@@ -129,8 +129,8 @@ variable {K : Type*} [Field K] [NumberField K] (α : 𝓞 K) (v : HeightOneSpect
 
 /-- The **`p`-adic factor** (LMFDB `nf.ideal_labels`) of a prime `𝔭` of `K` above the prime `p` of
 `ℚ` given by `v` (Cremona–Page–Sutherland, arXiv:2005.09491, §2.2): the irreducible factor over
-`ℚ_p = ℚ_v` of the minimal polynomial of `α` that corresponds to `𝔭`, the one with `h(α) = 0` in
-the completion `K_𝔭`. It is the minimal polynomial over `ℚ_v` of the image of `α` in `K_𝔭`. -/
+`ℚ_p = ℚ_v` of the minimal polynomial of `α` that corresponds to `𝔭`, the one with `h(α) = 0` in the
+completion `K_𝔭`. It is the minimal polynomial over `ℚ_v` of the image of `α` in `K_𝔭`. -/
 noncomputable def padicFactor : (v.adicCompletion ℚ)[X] :=
   minpoly (v.adicCompletion ℚ) (algebraMap K (w.1.adicCompletion K) α)
 
@@ -201,8 +201,8 @@ lemma adjoin_completion_algebraMap_eq_top (hα : ℚ⟮(α : K)⟯ = ⊤) :
   exact (Algebra.adjoin_singleton_eq_range_aeval _ _).trans ((AlgHom.range_eq_top _).2 hsurj)
 
 /-- **The degree of the `p`-adic factor of `𝔭` is `e(𝔭/p) f(𝔭/p)`** (Cremona–Page–Sutherland,
-arXiv:2005.09491, §2.2): the image of `α` generates the completion `K_𝔭` over `ℚ_p`, whose degree
-is `e f`. -/
+arXiv:2005.09491, §2.2): the image of `α` generates the completion `K_𝔭` over `ℚ_p`, whose degree is
+`e f`. -/
 lemma natDegree_padicFactor (hα : ℚ⟮(α : K)⟯ = ⊤) : (padicFactor α v w).natDegree =
     w.1.asIdeal.ramificationIdx (𝓞 ℚ) * w.1.asIdeal.inertiaDeg (𝓞 ℚ) := by
   rw [← finrank_adicCompletion v w.1 (K := ℚ) (L := K)]
@@ -211,8 +211,8 @@ lemma natDegree_padicFactor (hα : ℚ⟮(α : K)⟯ = ⊤) : (padicFactor α v 
 
 /-- **Distinct primes above `p` have distinct `p`-adic factors** (Cremona–Page–Sutherland,
 arXiv:2005.09491, §2.2, after Janusz, Theorem 3.8): the images of `α` in the completions `K_𝔭`,
-`𝔭 ∣ p`, generate `∏_{𝔭 ∣ p} K_𝔭 ≅ ℚ_p ⊗ K` over `ℚ_p`, so a polynomial vanishing at one of
-them and not at another exists. -/
+`𝔭 ∣ p`, generate `∏_{𝔭 ∣ p} K_𝔭 ≅ ℚ_p ⊗ K` over `ℚ_p`, so a polynomial vanishing at one of them and
+not at another exists. -/
 lemma padicFactor_injective (hα : ℚ⟮(α : K)⟯ = ⊤) : Function.Injective (padicFactor α v) := by
   classical
   intro w u hwu

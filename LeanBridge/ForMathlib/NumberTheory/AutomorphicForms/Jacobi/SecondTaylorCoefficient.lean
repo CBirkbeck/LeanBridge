@@ -50,8 +50,8 @@ private lemma jacobiSecondDeriv_eq_iteratedDeriv :
   rw [iteratedDeriv_succ, iteratedDeriv_one, jacobiSecondDeriv]
 
 /-- **The transformation law of `∂²φ/∂z²(τ, 0)`** for a Jacobi form `φ ∈ J_{k,N}`:
-`g(τ) = ∂²φ/∂z²(τ, 0)` satisfies
-`g(γτ) = (cτ + d)^{k+2} g(τ) + 4πiNc (cτ + d)^{k+1} φ(τ, 0)` for `γ = (a, b; c, d) ∈ SL(2, ℤ)`. -/
+`g(τ) = ∂²φ/∂z²(τ, 0)` satisfies `g(γτ) = (cτ + d)^{k+2} g(τ) + 4πiNc (cτ + d)^{k+1} φ(τ, 0)` for
+`γ = (a, b; c, d) ∈ SL(2, ℤ)`. -/
 lemma jacobiSecondDeriv_smul_eq_add (hφ : φ ∈ jacobiFormSpace k N) : jacobiSecondDeriv φ (γ • τ) =
     denom γ τ ^ (k + 2) * jacobiSecondDeriv φ τ +
       4 * π * I * N * γ 1 0 * denom γ τ ^ (k + 1) * φ (τ, 0) := by

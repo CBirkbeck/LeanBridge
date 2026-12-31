@@ -10,15 +10,15 @@ Let `B` be a quaternion algebra over `ℚ`, a central simple `ℚ`-algebra of di
 `O ⊆ O'` of `B` the discriminants differ by the square of the index: `disc(O) = [O' : O]² disc(O')`,
 so `discrd(O) = [O' : O] discrd(O')`, since a `ℤ`-basis of `O` is obtained from one of `O'` by an
 integral matrix of determinant `±[O' : O]`. As the reduced discriminant is a positive integer, an
-order lies in an order of least reduced discriminant above it, which is maximal: every order lies
-in a maximal order. An Eichler order, the intersection of two maximal orders (LMFDB
+order lies in an order of least reduced discriminant above it, which is maximal: every order lies in
+a maximal order. An Eichler order, the intersection of two maximal orders (LMFDB
 `shimcurve.eichler`), is an order.
 
 Over `ℚ`, LMFDB `shimcurve.eichler` states that the reduced discriminant of an Eichler order is
 `disc(B) M` with `M` coprime to `disc(B)`, the level `M` of the order. The level is unique when it
 exists, and it exists exactly when every prime at which `B` ramifies divides `discrd(O)` exactly
-once, as `disc(B)` is the product of the ramified primes. That every Eichler order has this
-property is proved in `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EichlerOrderLevelExistence`
+once, as `disc(B)` is the product of the ramified primes. That every Eichler order has this property
+is proved in `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EichlerOrderLevelExistence`
 (`Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel`). When no prime ramifies, as for
 `M₂(ℚ)`, every Eichler order has a level, its reduced discriminant, by a direct argument here.
 
@@ -33,8 +33,8 @@ property is proved in `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EichlerOr
   order is unique.
 * `Subalgebra.exists_isEichlerOrderOfLevel_iff` (LMFDB `shimcurve.eichler`): an Eichler order has a
   level exactly when every ramified prime divides its reduced discriminant exactly once.
-* `Subalgebra.exists_isEichlerOrderOfLevel_of_discriminant_eq_one` (LMFDB `shimcurve.eichler`):
-  when `disc(B) = 1`, every Eichler order has a level.
+* `Subalgebra.exists_isEichlerOrderOfLevel_of_discriminant_eq_one` (LMFDB `shimcurve.eichler`): when
+  `disc(B) = 1`, every Eichler order has a level.
 * `QuaternionAlgebra.discriminant_matrix`: `M₂(ℚ)` is ramified at no prime.
 * `Subalgebra.exists_isEichlerOrder_matrix` (LMFDB `shimcurve.eichler`): `M₂(ℚ)` has an Eichler
   order.

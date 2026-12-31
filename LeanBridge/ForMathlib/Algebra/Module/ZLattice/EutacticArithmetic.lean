@@ -7,23 +7,22 @@ import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 A lattice `L` in a real inner product space `E` is eutactic (LMFDB `lattice.eutactic`,
 `ZLattice.IsEutactic`) if `⟪v, v⟫ = ∑ₓ cₓ ⟪v, x⟫²` for every `v ∈ E`, with positive coefficients
-`cₓ` indexed by the minimal vectors `x` of `L`, and strongly eutactic if the coefficients are
-equal.
+`cₓ` indexed by the minimal vectors `x` of `L`, and strongly eutactic if the coefficients are equal.
 
 * **Lattices.** The minimal vectors of a eutactic `ℤ`-submodule `L` span `E`, so `L` has a minimal
-  vector when `E ≠ 0`, hence a positive minimum, so it is discrete; it spans `E`. So it is a
-  lattice of full rank, and the sublattice spanned by its minimal vectors has finite index: it is
+  vector when `E ≠ 0`, hence a positive minimum, so it is discrete; it spans `E`. So it is a lattice
+  of full rank, and the sublattice spanned by its minimal vectors has finite index: it is
   well-rounded (LMFDB `lattice.well_rounded`).
 * **Determination by the minimal vectors.** Let `g` be a linear bijection carrying the minimal
   vectors of a eutactic lattice `L` onto those of a eutactic lattice `M`, so that it multiplies
-  their norms by `k = min(M) / min(L)`. In an orthonormal basis `eᵢ` of eigenvectors of `gᵀ g`,
-  with eigenvalues `μᵢ > 0`, the eutaxy of `L` at `eᵢ` and that of `M` at `g eᵢ` give
+  their norms by `k = min(M) / min(L)`. In an orthonormal basis `eᵢ` of eigenvectors of `gᵀ g`, with
+  eigenvalues `μᵢ > 0`, the eutaxy of `L` at `eᵢ` and that of `M` at `g eᵢ` give
   `∑ₓ cₓ ⟪eᵢ, x⟫² = 1` and `∑ₓ dₓ ⟪eᵢ, x⟫² = μᵢ⁻¹`. Weighting `‖g x‖² = ∑ᵢ μᵢ ⟪eᵢ, x⟫²` and
-  `‖g x‖² = k² ‖x‖²` by `cₓ` and by `dₓ` and summing gives `∑ᵢ μᵢ = k² n` and `k² ∑ᵢ μᵢ⁻¹ = n`,
-  so `∑ᵢ (μᵢ - k²)² / μᵢ = 0`. Hence every `μᵢ` is `k²`: `g` is a similitude of ratio `k`, and `L`
-  and `M` are similar. The positivity of the coefficients is not used.
-* **Arithmeticity.** Polarising `⟪v, v⟫ = c ∑ₓ ⟪v, x⟫²` gives `v = c ∑ₓ ⟪v, x⟫ x`. In a `ℤ`-basis
-  of `L`, with Gram matrix `G`, this reads `c G N = 1`, where `N = ∑ₓ aₓ aₓᵀ` for the coordinate
+  `‖g x‖² = k² ‖x‖²` by `cₓ` and by `dₓ` and summing gives `∑ᵢ μᵢ = k² n` and `k² ∑ᵢ μᵢ⁻¹ = n`, so
+  `∑ᵢ (μᵢ - k²)² / μᵢ = 0`. Hence every `μᵢ` is `k²`: `g` is a similitude of ratio `k`, and `L` and
+  `M` are similar. The positivity of the coefficients is not used.
+* **Arithmeticity.** Polarising `⟪v, v⟫ = c ∑ₓ ⟪v, x⟫²` gives `v = c ∑ₓ ⟪v, x⟫ x`. In a `ℤ`-basis of
+  `L`, with Gram matrix `G`, this reads `c G N = 1`, where `N = ∑ₓ aₓ aₓᵀ` for the coordinate
   vectors `aₓ ∈ ℤⁿ` of the minimal vectors. So `det N ≠ 0`, and `c det(N) G = adj(N)` is an integral
   matrix: the inner products of `L`, multiplied by `|c det N|`, are integers.
 
@@ -35,11 +34,10 @@ equal.
   lattice is well-rounded.
 * `ZLattice.IsEutactic.isSimilarLattice_of_image_eq` (LMFDB `lattice.eutactic`): a eutactic lattice
   is determined up to similarity by its minimal vectors among the eutactic lattices.
-* `ZLattice.IsStronglyEutactic.isArithmetic` (LMFDB `lattice.eutactic`): a strongly eutactic
-  lattice is arithmetic.
-* `ZLattice.IsStronglyEutactic.exists_isIntegralLattice_isSimilarLattice` (LMFDB
-  `lattice.eutactic`, `lattice.arithmetic`): a strongly eutactic lattice is similar to an integral
-  lattice.
+* `ZLattice.IsStronglyEutactic.isArithmetic` (LMFDB `lattice.eutactic`): a strongly eutactic lattice
+  is arithmetic.
+* `ZLattice.IsStronglyEutactic.exists_isIntegralLattice_isSimilarLattice` (LMFDB `lattice.eutactic`,
+  `lattice.arithmetic`): a strongly eutactic lattice is similar to an integral lattice.
 
 ## References
 
@@ -69,8 +67,8 @@ lemma IsEutactic.nonempty_minimalVectors [Nontrivial E] (h : IsEutactic L) :
     rw [h v, Set.not_nonempty_iff_eq_empty.mp hS, finsum_mem_empty]
   exact hv (inner_self_eq_zero.mp h0)
 
-/-- **A eutactic `ℤ`-submodule is discrete**: it has a minimal vector when `E ≠ 0`, hence a
-positive minimum. -/
+/-- **A eutactic `ℤ`-submodule is discrete**: it has a minimal vector when `E ≠ 0`, hence a positive
+minimum. -/
 lemma IsEutactic.discreteTopology (h : IsEutactic L) : DiscreteTopology L := by
   rcases subsingleton_or_nontrivial E with _ | _
   · infer_instance

@@ -7,8 +7,8 @@ import TauCeti.Geometry.Manifold.Instances.Comap
 # Sato–Tate groups as real Lie groups
 
 A Sato–Tate group `G` of degree `d` (LMFDB `st_group.definition`) is a closed subgroup of the
-unitary group `U(d)`, so its image `K` in `GL_d(ℂ)` is a closed subgroup of a Lie group, an
-embedded Lie subgroup modelled on its Lie algebra by Cartan's closed-subgroup theorem (Tau Ceti's
+unitary group `U(d)`, so its image `K` in `GL_d(ℂ)` is a closed subgroup of a Lie group, an embedded
+Lie subgroup modelled on its Lie algebra by Cartan's closed-subgroup theorem (Tau Ceti's
 `TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`). The inclusion
 `G → K` is a homeomorphism and a group isomorphism, so the charts of `K` pull back to `G`
 (`IsLocalHomeomorph.chartedSpaceComap`, as Tau Ceti does for universal covers): this makes `G`
@@ -20,10 +20,10 @@ A continuous homomorphism of Lie groups is smooth (Tau Ceti's
 `TauCeti.Lie.contMDiff_of_continuous_monoidHom`), so an isomorphism of topological groups between
 two Sato–Tate groups is an isomorphism of real Lie groups, a diffeomorphism
 (`SatoTateGroup.diffeomorphOfContinuousMulEquiv`). In particular the Sato–Tate groups
-`{(u, uζ, uζ²)}` and `{(u, u, uζ)}` of weight `1` and degree `6`, which have different
-distributions of characteristic polynomials
-(`SatoTateGroup.charpolyDistribution_regularCubeRoots_ne`), are isomorphic as real Lie groups
-(`SatoTateGroup.regularCubeRootsDiffeomorph`, LMFDB `st_group.embedding`).
+`{(u, uζ, uζ²)}` and `{(u, u, uζ)}` of weight `1` and degree `6`, which have different distributions
+of characteristic polynomials (`SatoTateGroup.charpolyDistribution_regularCubeRoots_ne`), are
+isomorphic as real Lie groups (`SatoTateGroup.regularCubeRootsDiffeomorph`, LMFDB
+`st_group.embedding`).
 
 The Lie group `GL_d(ℂ)` is the group of units of the matrix algebra with the `L∞` operator norm,
 whose topology is the entrywise topology of the matrices but not the same instance; it is selected
@@ -163,9 +163,9 @@ instance : LieGroup 𝓘(ℝ, G.LieModel) ∞ G.toSubgroup :=
 
 variable {G₁ G₂ : SatoTateGroup} (φ : G₁.toSubgroup ≃ₜ* G₂.toSubgroup)
 
-/-- An isomorphism of topological groups between two Sato–Tate groups, as an **isomorphism of
-real Lie groups**: a diffeomorphism, as a continuous homomorphism of Lie groups is smooth (Tau
-Ceti's `TauCeti.Lie.contMDiff_of_continuous_monoidHom`). It is the group isomorphism `φ`
+/-- An isomorphism of topological groups between two Sato–Tate groups, as an **isomorphism of real
+Lie groups**: a diffeomorphism, as a continuous homomorphism of Lie groups is smooth (Tau Ceti's
+`TauCeti.Lie.contMDiff_of_continuous_monoidHom`). It is the group isomorphism `φ`
 (`SatoTateGroup.coe_diffeomorphOfContinuousMulEquiv`). -/
 noncomputable def diffeomorphOfContinuousMulEquiv :
     G₁.toSubgroup ≃ₘ^∞⟮𝓘(ℝ, G₁.LieModel), 𝓘(ℝ, G₂.LieModel)⟯ G₂.toSubgroup where
@@ -178,10 +178,10 @@ noncomputable def diffeomorphOfContinuousMulEquiv :
 lemma coe_diffeomorphOfContinuousMulEquiv : ⇑(diffeomorphOfContinuousMulEquiv φ) = ⇑φ :=
   rfl
 
-/-- The **isomorphism of real Lie groups** (LMFDB `st_group.embedding`) between the Sato–Tate
-groups `{(u, uζ, uζ²)}` and `{(u, u, uζ)}` of weight `1` and degree `6`: the group isomorphism
-`SatoTateGroup.regularCubeRootsEquiv`, `(x₀, x₁, x₂) ↦ (x₀, x₀, x₁)`, as a diffeomorphism. The
-two groups have different distributions of characteristic polynomials
+/-- The **isomorphism of real Lie groups** (LMFDB `st_group.embedding`) between the Sato–Tate groups
+`{(u, uζ, uζ²)}` and `{(u, u, uζ)}` of weight `1` and degree `6`: the group isomorphism
+`SatoTateGroup.regularCubeRootsEquiv`, `(x₀, x₁, x₂) ↦ (x₀, x₀, x₁)`, as a diffeomorphism. The two
+groups have different distributions of characteristic polynomials
 (`SatoTateGroup.charpolyDistribution_regularCubeRoots_ne`). -/
 noncomputable def regularCubeRootsDiffeomorph :
     regularCubeRoots.toSubgroup ≃ₘ^∞⟮𝓘(ℝ, regularCubeRoots.LieModel),

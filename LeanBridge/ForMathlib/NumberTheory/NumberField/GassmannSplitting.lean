@@ -9,9 +9,9 @@ import TauCeti.NumberTheory.NumberField.Frobenius.FixedField.Inertia
 Let `L / F` be a finite Galois extension of number fields with Galois group `G`, let `Q` be a prime
 of `L` above a prime `p` of `F`, with decomposition group `D`, inertia group `I` and an arithmetic
 Frobenius `φ`, so that `D = ⟨φ⟩ I`. For a subgroup `H` of `G`, the primes of the fixed field `L ^ H`
-above `p` are the `D`-orbits on `G ⧸ H` (Tau Ceti's `Ideal.orbitQuotientEquivPrimesOver`): the
-orbit of a coset has `e f` elements, `e` and `f` being the ramification index and the residue degree
-of its prime, and it splits into `f` orbits of `I`, of `e` elements each, which `φ` permutes
+above `p` are the `D`-orbits on `G ⧸ H` (Tau Ceti's `Ideal.orbitQuotientEquivPrimesOver`): the orbit
+of a coset has `e f` elements, `e` and `f` being the ramification index and the residue degree of
+its prime, and it splits into `f` orbits of `I`, of `e` elements each, which `φ` permutes
 cyclically. Counting in two ways the pairs `(i, x)` of `i ∈ I` and `x ∈ G ⧸ H` with
 `φ ^ k i • x = x` gives the twisted Burnside formula
 
@@ -277,10 +277,10 @@ end Multiset
 namespace NumberField
 
 variable [p.IsMaximal] in
-/-- **Gassmann equivalent subgroups split every prime alike.** If two subgroups `H₁` and `H₂` of
-the Galois group of a finite Galois extension `L / F` of number fields are Gassmann equivalent, then
-their fixed fields have the same multiset of residue degrees above every maximal ideal `p` of
-`𝓞 F`, whether `p` ramifies in `L` or not. -/
+/-- **Gassmann equivalent subgroups split every prime alike.** If two subgroups `H₁` and `H₂` of the
+Galois group of a finite Galois extension `L / F` of number fields are Gassmann equivalent, then
+their fixed fields have the same multiset of residue degrees above every maximal ideal `p` of `𝓞 F`,
+whether `p` ramifies in `L` or not. -/
 lemma frobeniusCycleType_fixedField_eq_of_isGassmannEquivalent {H₁ H₂ : Subgroup Gal(L/F)}
     (h : H₁.IsGassmannEquivalent H₂) :
     frobeniusCycleType (fixedField H₁) p = frobeniusCycleType (fixedField H₂) p := by

@@ -20,8 +20,8 @@ the terms in `φ₁` and `φ₂` cancel in `Ω φ_f`.
 
 ## Main results
 
-* `AdelicGL2.lieDeriv_two_adelicLift`, `AdelicGL2.lieDeriv_zero_adelicLift`: the actions of `F`
-  and `H` on `φ_f`.
+* `AdelicGL2.lieDeriv_two_adelicLift`, `AdelicGL2.lieDeriv_zero_adelicLift`: the actions of `F` and
+  `H` on `φ_f`.
 * `AdelicGL2.casimirReal_adelicLift`: the Casimir eigenvalue `k (k - 2) / 2` of `φ_f`.
 * `AdelicGL2.isCasimirFinite_adelicLift`: `φ_f` is finite under the Casimir operators.
 -/
@@ -273,9 +273,8 @@ lemma lieDeriv_two_adelicLift (hh : MDiff f)
       adelicLift_eq_of_mul_ofInf_eq hh₀ he]
     ring1
 
-/-- **The action of `H` on the adelic lift of a holomorphic function**:
-`H φ_f = k φ_f + 2 i E φ_f`. With `AdelicGL2.lieDeriv_two_adelicLift`, this says that
-`(H - i (E + F)) φ_f = 0`. -/
+/-- **The action of `H` on the adelic lift of a holomorphic function**: `H φ_f = k φ_f + 2 i E φ_f`.
+With `AdelicGL2.lieDeriv_two_adelicLift`, this says that `(H - i (E + F)) φ_f = 0`. -/
 lemma lieDeriv_zero_adelicLift (hh : MDiff f)
     (hf : ∀ g ∈ CongruenceSubgroup.Gamma1 N, f ∣[k] SpecialLinearGroup.mapGL ℝ g = f) :
     lieDeriv 0 (realUnit v) (adelicLift N k f) = (k : ℂ) • adelicLift N k f +
@@ -344,9 +343,9 @@ lemma casimirReal_adelicLift (hh : MDiff f)
   linear_combination (2 * lieDeriv 1 (realUnit v) (lieDeriv 1 (realUnit v) (adelicLift N k f)) g) *
     Complex.I_sq
 
-/-- **The adelic lift of a holomorphic function is finite under the Casimir operators**: it spans
-a line of smooth functions stable under the Casimir operator at the real place of `ℚ`, which acts
-on it by `k (k - 2) / 2`, and `ℚ` has no complex place. -/
+/-- **The adelic lift of a holomorphic function is finite under the Casimir operators**: it spans a
+line of smooth functions stable under the Casimir operator at the real place of `ℚ`, which acts on
+it by `k (k - 2) / 2`, and `ℚ` has no complex place. -/
 lemma isCasimirFinite_adelicLift (hh : MDiff f)
     (hf : ∀ g ∈ CongruenceSubgroup.Gamma1 N, f ∣[k] SpecialLinearGroup.mapGL ℝ g = f) :
     IsCasimirFinite (adelicLift N k f) := by

@@ -12,9 +12,9 @@ describes `E(K)` by a minimal `ℤ`-basis, its **Mordell–Weil generators** (LM
 `r` **non-torsion generators**, points whose classes form a `ℤ`-basis of `E(K)/E(K)_tors`, and
 **torsion generators**, a `ℤ`-basis of `E(K)_tors`: points which generate `E(K)_tors` and of which
 an integral combination vanishes only when each of its terms does, so that `E(K)_tors` is the direct
-sum of the cyclic subgroups they generate. The set is minimal: no `ℤ`-basis of `E(K)_tors` has
-fewer points. This minimal number is that of the invariant factors of `E(K)_tors`, which is also
-the minimal number of generators of `E(K)_tors`, and it is at most two, as `E(K)_tors` embeds in
+sum of the cyclic subgroups they generate. The set is minimal: no `ℤ`-basis of `E(K)_tors` has fewer
+points. This minimal number is that of the invariant factors of `E(K)_tors`, which is also the
+minimal number of generators of `E(K)_tors`, and it is at most two, as `E(K)_tors` embeds in
 `(ℚ/ℤ)²`. The first fact is not formalised; the bound is
 `WeierstrassCurve.Affine.IsMordellWeilGenerators.le_two` (characteristic zero, `E(F)` finitely
 generated).
@@ -30,10 +30,10 @@ The definitions are stated over any field `F`, for families of points indexed by
 
 ## Main results
 
-* `WeierstrassCurve.Affine.IsMordellWeilGenerators.closure_eq_top`: Mordell–Weil generators
-  generate `E(F)`.
-* `WeierstrassCurve.Affine.IsMordellWeilGenerators.finrank_eq`: the number of non-torsion
-  generators is the rank of `E(F)`.
+* `WeierstrassCurve.Affine.IsMordellWeilGenerators.closure_eq_top`: Mordell–Weil generators generate
+  `E(F)`.
+* `WeierstrassCurve.Affine.IsMordellWeilGenerators.finrank_eq`: the number of non-torsion generators
+  is the rank of `E(F)`.
 * `WeierstrassCurve.Affine.exists_isMordellWeilGenerators`: when `E(F)` is finitely generated, for
   instance over a number field, it has Mordell–Weil generators.
 -/
@@ -55,11 +55,10 @@ structure IsTorsionBasis : Prop where
 
 variable (P T) in
 /-- The families `P` and `T` of points of `W` are **Mordell–Weil generators** of `E(F)` (LMFDB
-`ec.mw_generators`), with **non-torsion generators** `P` and **torsion generators** `T`: the
-classes of the `P i` form a `ℤ`-basis of `E(F)/E(F)_tors`, the `T j` form a `ℤ`-basis of the
-torsion subgroup `E(F)_tors` (`WeierstrassCurve.Affine.IsTorsionBasis`), and no `ℤ`-basis of
-`E(F)_tors` has fewer than `s` points. Together the `P i` and the `T j` thus form a minimal
-`ℤ`-basis of `E(F)`. -/
+`ec.mw_generators`), with **non-torsion generators** `P` and **torsion generators** `T`: the classes
+of the `P i` form a `ℤ`-basis of `E(F)/E(F)_tors`, the `T j` form a `ℤ`-basis of the torsion
+subgroup `E(F)_tors` (`WeierstrassCurve.Affine.IsTorsionBasis`), and no `ℤ`-basis of `E(F)_tors` has
+fewer than `s` points. Together the `P i` and the `T j` thus form a minimal `ℤ`-basis of `E(F)`. -/
 structure IsMordellWeilGenerators : Prop where
   linearIndependent : LinearIndependent ℤ ((torsion ℤ W.Point).mkQ ∘ P)
   span_eq_top : span ℤ (Set.range ((torsion ℤ W.Point).mkQ ∘ P)) = ⊤

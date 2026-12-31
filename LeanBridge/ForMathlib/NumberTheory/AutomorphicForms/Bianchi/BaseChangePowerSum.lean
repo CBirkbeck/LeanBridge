@@ -10,13 +10,13 @@ ramifies, `a_𝔭 = a_p² - 2χ(p)p^{w-1}` if `p` is inert, `p𝒪_K = 𝔭`. Th
 `mf.base_change` asks for `L_𝔭(F, T) = L_p^{(r)}(f, T)` with `r` the residue degree of `𝔭`, whose
 coefficients of `T` are `a_𝔭 = α_p^r + β_p^r` (`HeckeRing.GL2.Newform.rootPowers_eulerFactor`). In a
 quadratic field the residue degree of a prime `𝔭 ∋ p` is `2` exactly when `p𝒪_K = 𝔭`, and `1`
-otherwise, as `N(𝔭) = p^r` divides `N(p𝒪_K) = p²`, with equality only for `𝔭 = p𝒪_K`. So the
-knowl's case distinction is the residue degree, and the base change relation of
-`mf.bianchi.base_change` is the eigenvalue part of the relation of `mf.base_change`: `a_𝔭` is the
-power sum `α_p^r + β_p^r` for the residue degree `r` of `𝔭`. With the central character
-`χ ∘ N_{K/ℚ}` of the base change, which the forms here do not determine, the whole Euler factors
-then satisfy the relation `NumberField.IsBaseChangeOfEulerFactors` of `mf.base_change` over `ℚ`, the
-residue degrees over `𝒪_ℚ` being those over `ℤ`.
+otherwise, as `N(𝔭) = p^r` divides `N(p𝒪_K) = p²`, with equality only for `𝔭 = p𝒪_K`. So the knowl's
+case distinction is the residue degree, and the base change relation of `mf.bianchi.base_change` is
+the eigenvalue part of the relation of `mf.base_change`: `a_𝔭` is the power sum `α_p^r + β_p^r` for
+the residue degree `r` of `𝔭`. With the central character `χ ∘ N_{K/ℚ}` of the base change, which
+the forms here do not determine, the whole Euler factors then satisfy the relation
+`NumberField.IsBaseChangeOfEulerFactors` of `mf.base_change` over `ℚ`, the residue degrees over
+`𝒪_ℚ` being those over `ℤ`.
 
 ## Main results
 
@@ -127,8 +127,8 @@ open scoped Classical in
 quadratic field `K`, if `Φ` is the base change of `f` (LMFDB `mf.bianchi.base_change`), then its
 good Euler factors `L_𝔮(Φ, T) = 1 - a_𝔮 T + χ(N𝔮) N𝔮^{w-1} T²`, with the central character
 `χ ∘ N_{K/ℚ}` of the base change, and those `L_p(f, T) = 1 - a_p T + χ(p) p^{w-1} T²` of `f` satisfy
-`L_𝔮(Φ, T) = L_p^{(r)}(f, T)` at all but finitely many primes `𝔮` of `K`, `p` being the prime
-below `𝔮` and `r` its residue degree (`NumberField.IsBaseChangeOfEulerFactors`). -/
+`L_𝔮(Φ, T) = L_p^{(r)}(f, T)` at all but finitely many primes `𝔮` of `K`, `p` being the prime below
+`𝔮` and `r` its residue degree (`NumberField.IsBaseChangeOfEulerFactors`). -/
 lemma IsBaseChange.isBaseChangeOfEulerFactors (hK : Module.finrank ℚ K = 2)
     (h : hΦ.IsBaseChange f) : IsBaseChangeOfEulerFactors (span {(N : 𝓞 ℚ)})
       (fun 𝔭 ↦ 1 - C ((qExpansion 1 f.toCuspForm).coeff (absNorm (under ℤ 𝔭))) * X +

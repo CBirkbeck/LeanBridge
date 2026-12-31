@@ -26,8 +26,8 @@ order the words allow: colexicographic, increasing, or comparing from `c_g` inst
 ## Main definitions
 
 * `SatoTateGroup.ambientCharacter`: the irreducible characters of the ambient group.
-* `SatoTateGroup.irreducibleCharacter` (LMFDB `st_group.moment_matrix`): an irreducible character
-  of the ambient group of a Sato–Tate group, as a random variable on the group.
+* `SatoTateGroup.irreducibleCharacter` (LMFDB `st_group.moment_matrix`): an irreducible character of
+  the ambient group of a Sato–Tate group, as a random variable on the group.
 * `SatoTateGroup.momentMatrix` (LMFDB `st_group.moment_matrix`): the moment matrix.
 * `SatoTateGroup.momentDiagonal` (LMFDB `st_group.moment_matrix`): its diagonal.
 * `SatoTateGroup.IsBeforeInDisplayOrder`: the LMFDB's order on exponent vectors, a linear order (the

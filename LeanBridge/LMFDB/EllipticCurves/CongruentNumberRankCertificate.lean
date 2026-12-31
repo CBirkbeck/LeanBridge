@@ -13,21 +13,20 @@ with the `aᵢ` not all `0`, then either all `aᵢ` are even and one can halve, 
 modulo `2` writes one of those points as twice a point. This is the elementary half of a
 `2`-descent, and it gives the lower bound `k ≤ rank E_n(ℚ)`.
 
-The test for each of those points is a certificate that one of `x`, `x - n`, `x + n` is not a
-square in `ℚ`: either it is negative, or its numerator times its denominator is not a square modulo
-some prime `p`, which `decide` checks in `ZMod p`. Since `x(P + (e, 0))` only depends on `x(P)`,
-the certificate of a point `P` covers the four points `P + t`.
+The test for each of those points is a certificate that one of `x`, `x - n`, `x + n` is not a square
+in `ℚ`: either it is negative, or its numerator times its denominator is not a square modulo some
+prime `p`, which `decide` checks in `ZMod p`. Since `x(P + (e, 0))` only depends on `x(P)`, the
+certificate of a point `P` covers the four points `P + t`.
 
 The certificates for the generators listed in the LMFDB, for `n ≤ 3000`, are in
 `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRank` (rank at least `2` and `3`),
-`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankFour` (the 31 curves of rank `4` with
-`n ≤ 10⁶`, the largest rank in the LMFDB data) and
-`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne` (rank at least `1`, by
-`one_le_finrank_congruentNumberCurve_of_y_ne_zero`: one point with `y ≠ 0` is enough, which is
-cheaper to check than the certificate), written by `scripts/congruent_number_rank.py`;
-`scripts/congruent_number_rank_curve.py` writes the file of a single curve. For each curve they also
-prove that `n` is a congruent number, from the bound on the rank and
-`Rat.isCongruentNumber_iff_finrank_pos`.
+`LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankFour` (the 31 curves of rank `4` with `n ≤ 10⁶`,
+the largest rank in the LMFDB data) and `LeanBridge.LMFDB.EllipticCurves.CongruentNumberRankOne`
+(rank at least `1`, by `one_le_finrank_congruentNumberCurve_of_y_ne_zero`: one point with `y ≠ 0` is
+enough, which is cheaper to check than the certificate), written by
+`scripts/congruent_number_rank.py`; `scripts/congruent_number_rank_curve.py` writes the file of a
+single curve. For each curve they also prove that `n` is a congruent number, from the bound on the
+rank and `Rat.isCongruentNumber_iff_finrank_pos`.
 
 ## Main definitions
 
@@ -44,8 +43,8 @@ prove that `n` is a congruent number, from the bound on the rank and
 
 ## Main results
 
-* `WeierstrassCurve.linearIndependent_of_forall_two_nsmul_ne`: elements of an abelian group none
-  of whose nonempty sums is twice an element up to torsion are linearly independent.
+* `WeierstrassCurve.linearIndependent_of_forall_two_nsmul_ne`: elements of an abelian group none of
+  whose nonempty sums is twice an element up to torsion are linearly independent.
 * `WeierstrassCurve.le_finrank_congruentNumberCurve_of_certificate` (LMFDB
   `ec.congruent_number_curve`): `k` points of `E_n` and a certificate for each of their `2 ^ k - 1`
   nonempty sums give rank at least `k`.
@@ -57,8 +56,8 @@ open WeierstrassCurve Affine
 
 namespace WeierstrassCurve
 
-/-- `X` is not the `x`-coordinate of a point of `2 E_n(ℚ)`: one of `X`, `X - n` and `X + n` is not
-a square. -/
+/-- `X` is not the `x`-coordinate of a point of `2 E_n(ℚ)`: one of `X`, `X - n` and `X + n` is not a
+square. -/
 def NotDoubleX (n X : ℚ) : Prop :=
   ¬IsSquare X ∨ ¬IsSquare (X - n) ∨ ¬IsSquare (X + n)
 
@@ -189,9 +188,9 @@ lemma exists_mem_sumCoords (hn : n ≠ 0) : ∀ (L : List (ℚ × ℚ))
       rw [h0, one_zsmul]
       exact (congrArg (_ + ·) hsum).trans (Point.add_of_X_ne (hp q hq))
 
-/-- **Rank at least `k`** (LMFDB `ec.congruent_number_curve`): `k` points of `E_n`, with
-coordinates in `L`, and a certificate for the `x`-coordinate of each of their `2 ^ k - 1` nonempty
-sums, listed in `xs` in the order of `sumCoords`. -/
+/-- **Rank at least `k`** (LMFDB `ec.congruent_number_curve`): `k` points of `E_n`, with coordinates
+in `L`, and a certificate for the `x`-coordinate of each of their `2 ^ k - 1` nonempty sums, listed
+in `xs` in the order of `sumCoords`. -/
 lemma le_finrank_congruentNumberCurve_of_certificate (hn : n ≠ 0) (L : List (ℚ × ℚ))
     (hL : ∀ p ∈ L, p.2 ^ 2 = p.1 ^ 3 - (n : ℚ) ^ 2 * p.1) (hd : ChordsDefined n L) (xs : List ℚ)
     (hxs : (sumCoords n L).map Prod.fst = xs) (hc : xs.Forall (NotDoubleModTorsion n)) :

@@ -14,8 +14,8 @@ An abelian variety of dimension `g` over a finite field `𝔽_q`, `q = p ^ r`, i
 
 * `TauCeti.AlgebraicGeometry.AbelianVariety.isOrdinary_congr`: being ordinary only depends on the
   isomorphism class of the abelian variety.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.IsOrdinary.pCorank_eq_zero`: an ordinary abelian
-  variety has `p`-corank `0`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.IsOrdinary.pCorank_eq_zero`: an ordinary abelian variety
+  has `p`-corank `0`.
 -/
 
 namespace TauCeti.AlgebraicGeometry.AbelianVariety
@@ -29,9 +29,9 @@ variable (A) in
 **ordinary** (LMFDB `av.fq.ordinary`) if its `p`-rank
 (`TauCeti.AlgebraicGeometry.AbelianVariety.pRank`) is `g`.
 
-The LMFDB considers finite fields `K = 𝔽_q`, `q = p ^ r`. For an elliptic curve this agrees with
-Tau Ceti's `WeierstrassCurve.IsOrdinary`, a nonzero geometric `p`-torsion point (not formalised
-here). -/
+The LMFDB considers finite fields `K = 𝔽_q`, `q = p ^ r`. For an elliptic curve this agrees with Tau
+Ceti's `WeierstrassCurve.IsOrdinary`, a nonzero geometric `p`-torsion point (not formalised here).
+-/
 def IsOrdinary : Prop :=
   (A.pRank : WithBot ℕ∞) = A.dim
 

@@ -8,11 +8,10 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.WorkedExamples.Basic
 
 Let `E` be an elliptic curve over a number field `K`. A **global minimal model** of `E` (LMFDB
 `ec.global_minimal_model`) is a Weierstrass equation of `E` that is integral and minimal at every
-prime of `K`: Tau Ceti's `WeierstrassCurve.IsGlobalMinimal`. Over a number field of class number
-one every elliptic curve has one
-(`WeierstrassCurve.exists_isGlobalMinimal_smul_of_classNumber_eq_one`). In general the obstruction
-is an ideal class, Tau Ceti's `WeierstrassCurve.globalMinimalityClass`, which is trivial exactly
-when `E` has a global minimal model.
+prime of `K`: Tau Ceti's `WeierstrassCurve.IsGlobalMinimal`. Over a number field of class number one
+every elliptic curve has one (`WeierstrassCurve.exists_isGlobalMinimal_smul_of_classNumber_eq_one`).
+In general the obstruction is an ideal class, Tau Ceti's `WeierstrassCurve.globalMinimalityClass`,
+which is trivial exactly when `E` has a global minimal model.
 
 A **semi-global minimal model** of `E` (LMFDB `ec.semi_global_minimal_model`) is an integral
 Weierstrass equation of `E` that is minimal at every prime except one, `v₀`, where the valuation of
@@ -55,8 +54,8 @@ class number greater than one, an elliptic curve need not have a global minimal 
 * `WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul` (LMFDB `ec.semi_global_minimal_model`,
   `ec.global_minimal_model`): every elliptic curve over a number field has a semi-global minimal
   model.
-* `NumberField.one_lt_classNumber_qSqrt65` (LMFDB `ec.semi_global_minimal_model`): the class
-  number of `ℚ(√65)` is greater than one.
+* `NumberField.one_lt_classNumber_qSqrt65` (LMFDB `ec.semi_global_minimal_model`): the class number
+  of `ℚ(√65)` is greater than one.
 
 ## References
 

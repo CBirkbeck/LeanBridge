@@ -10,10 +10,10 @@ Let `V = C₂ × C₂` (`Multiplicative (ZMod 2 × ZMod 2)`). For a stem extensi
 (LMFDB `group.stem_extension`), the kernel `K` is central and lies in `C'`, and `C' ≤ K` since `V`
 is abelian. Lift the generators of `V` to `x, y ∈ C`. Every element of `C` is one of `1, x, y, xy`
 up to a central factor, so every commutator of `C` is one of the commutators of `1, x, y, xy`, which
-are `1` and `t = ⁅x, y⁆` and `t⁻¹`; and `t² = ⁅x², y⁆ = 1` as `x²` is central. So `K = C' ≤ ⟨t⟩`
-has order at most `2`. Applied to `SchurCover V`, this shows that the Schur multiplier of `V`
-(LMFDB `group.schur_multiplier`) has order at most `2`, and the dihedral group `D₄`, a stem
-extension of `V` with kernel of order `2`, shows that it has order `2`.
+are `1` and `t = ⁅x, y⁆` and `t⁻¹`; and `t² = ⁅x², y⁆ = 1` as `x²` is central. So `K = C' ≤ ⟨t⟩` has
+order at most `2`. Applied to `SchurCover V`, this shows that the Schur multiplier of `V` (LMFDB
+`group.schur_multiplier`) has order at most `2`, and the dihedral group `D₄`, a stem extension of
+`V` with kernel of order `2`, shows that it has order `2`.
 
 So the stem extensions of `V` by their centres given by `D₄ = DihedralGroup 4` and by the quaternion
 group `Q₈ = QuaternionGroup 2` both have maximal size. Their middle groups are isoclinic
@@ -34,8 +34,8 @@ stem extension of maximal size is only determined up to isoclinism.
 * `DihedralGroup.isMaximalStem_reduceModTwoExtension`,
   `QuaternionGroup.isMaximalStem_reduceModTwoExtension` (LMFDB `group.stem_extension`): both are
   stem extensions of maximal size.
-* `GroupExtension.not_forall_nonempty_mulEquiv_of_isMaximalStem` (LMFDB `group.stem_extension`):
-  the middle group of a stem extension of maximal size is not determined up to isomorphism.
+* `GroupExtension.not_forall_nonempty_mulEquiv_of_isMaximalStem` (LMFDB `group.stem_extension`): the
+  middle group of a stem extension of maximal size is not determined up to isomorphism.
 -/
 
 open Function Subgroup groupHomology

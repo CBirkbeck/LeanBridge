@@ -71,8 +71,8 @@ variable {K} (x : K) (α : ℕ → K) (u : List ℤ)
 
 open Classical in
 /-- The **depth** `v_K(x - 1)` of an element `x ≠ 1` of a nonarchimedean local field `K`, for the
-normalized valuation `v_K` of `K`, and `0` for `x = 1`: a principal unit `x` lies in the `n`-th
-unit group `1 + 𝔪^n` exactly when `n ≤ v_K(x - 1)`. -/
+normalized valuation `v_K` of `K`, and `0` for `x = 1`: a principal unit `x` lies in the `n`-th unit
+group `1 + 𝔪^n` exactly when `n ≤ v_K(x - 1)`. -/
 noncomputable def unitDepth : ℤ :=
   if h : x - 1 = 0 then 0 else (normalizedValuation K (Units.mk0 (x - 1) h)).toAdd
 

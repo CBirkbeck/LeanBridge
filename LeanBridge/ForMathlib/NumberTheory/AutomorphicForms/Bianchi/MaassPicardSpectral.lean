@@ -14,10 +14,10 @@ is `f(x, y) = Σ_{n ∈ ℤ[i], n ≠ 0} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}`
   eigenvalue `r² + 1` of the spectral parameter `r`.
 * `HyperbolicThreeSpace.HasPicardSpectralParameter` (LMFDB `mf.maass.picard.eigenvalue`): a Maass
   form with spectral parameter `r`.
-* `HyperbolicThreeSpace.picardFourierTerm` (LMFDB `mf.maass.picard.fourierexpansion`): the terms
-  of the Fourier expansion.
-* `HyperbolicThreeSpace.HasPicardFourierExpansion` (LMFDB `mf.maass.picard.fourierexpansion`):
-  `f` has the Fourier expansion with coefficients `a`.
+* `HyperbolicThreeSpace.picardFourierTerm` (LMFDB `mf.maass.picard.fourierexpansion`): the terms of
+  the Fourier expansion.
+* `HyperbolicThreeSpace.HasPicardFourierExpansion` (LMFDB `mf.maass.picard.fourierexpansion`): `f`
+  has the Fourier expansion with coefficients `a`.
 
 ## Main results
 
@@ -49,8 +49,8 @@ LMFDB lists the positive one. -/
 def HasPicardSpectralParameter : Prop :=
   IsPicardMaassForm f (picardTrueEigenvalue r)
 
-/-- A **nonzero Maass form has a unique true eigenvalue**: if `f(p) ≠ 0` at some point `p` of
-`ℋ₃`, the eigenvalue equation at `p` determines `λ`. -/
+/-- A **nonzero Maass form has a unique true eigenvalue**: if `f(p) ≠ 0` at some point `p` of `ℋ₃`,
+the eigenvalue equation at `p` determines `λ`. -/
 lemma IsPicardMaassForm.eigenvalue_eq {a b : ℂ} (ha : IsPicardMaassForm f a)
     (hb : IsPicardMaassForm f b) (hp : 0 < p.2) (hf : f p ≠ 0) : a = b := by
   have h : (a - b) * f p = 0 := by
@@ -77,13 +77,13 @@ noncomputable def picardFourierTerm (a : GaussianInt → ℂ) (n : GaussianInt) 
 
 variable (f r) in
 /-- A function `f` on `ℋ₃` has the **Fourier expansion** (LMFDB `mf.maass.picard.fourierexpansion`)
-`f(x, y) = Σ_{n ∈ ℤ[i], n ≠ 0} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` with spectral parameter `r`
-and coefficients `a`, the series converging (unconditionally) at every point of `ℋ₃`.
+`f(x, y) = Σ_{n ∈ ℤ[i], n ≠ 0} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` with spectral parameter `r` and
+coefficients `a`, the series converging (unconditionally) at every point of `ℋ₃`.
 
 The term `n = 0` of the LMFDB's sum is undefined, as `K_{ir}(0)` diverges, so the sum runs over
 `n ≠ 0` and `a(0)` plays no role: this is the expansion of a Maass cusp form, whose constant term
-vanishes (`HasPicardFourierExpansion.integral_eq_zero`), so that the constant Maass form `1` has
-no such expansion. Every Maass cusp form with spectral parameter `r` has one, with the coefficients
+vanishes (`HasPicardFourierExpansion.integral_eq_zero`), so that the constant Maass form `1` has no
+such expansion. Every Maass cusp form with spectral parameter `r` has one, with the coefficients
 `picardMaassCoeff f r` (`IsPicardMaassCuspForm.hasPicardFourierExpansion`). -/
 def HasPicardFourierExpansion (a : GaussianInt → ℂ) : Prop :=
   ∀ p : ℂ × ℝ, 0 < p.2 →

@@ -12,8 +12,7 @@ so that the identity of Parseval on the line of height `y` gives
 and `∑_{n/2 < k ≤ n} |a(k)|² ≤ C n` with `C = π e^{8X} M² / X`. So `∑_{k ≤ n} |a(k)|² ≤ 2 C n`: the
 coefficients are bounded on average, without the conjecture of Ramanujan and Petersson. By the
 inequality of Cauchy and Schwarz, `∑_{k ≤ n} |a(k)| = O(n)`, and the Dirichlet series
-`∑ a(n) n^{-s}` converges absolutely for `Re s > 1`
-(`TauCeti.LSeriesSummable_of_sum_norm_sq_bigO`).
+`∑ a(n) n^{-s}` converges absolutely for `Re s > 1` (`TauCeti.LSeriesSummable_of_sum_norm_sq_bigO`).
 
 The coefficients of the cosine (sine) expansion of an even (odd) cusp form are `2 a(n)` (`2i a(n)`),
 so that the same holds for the L-function of the LMFDB (`mf.maass.mwf.coefficients`).

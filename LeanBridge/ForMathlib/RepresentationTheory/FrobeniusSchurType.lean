@@ -6,19 +6,19 @@ import TauCeti.RepresentationTheory.CharacterTable.Values
 # The type of an irreducible complex representation
 
 An irreducible complex representation `ρ` of a finite group is of one of three types (LMFDB
-`group.representation.type`): **real** if it is conjugate to a representation by real matrices
-(Tau Ceti's `Representation.IsRealizableOverReal`), **complex** if some character value `Tr ρ(g)`
-is not real, and **quaternionic** (or **symplectic**) if the character values are all real but `ρ`
-is not conjugate to a real representation. The types are exclusive, a representation realizable
-over `ℝ` having real character values, and exhaustive.
+`group.representation.type`): **real** if it is conjugate to a representation by real matrices (Tau
+Ceti's `Representation.IsRealizableOverReal`), **complex** if some character value `Tr ρ(g)` is not
+real, and **quaternionic** (or **symplectic**) if the character values are all real but `ρ` is not
+conjugate to a real representation. The types are exclusive, a representation realizable over `ℝ`
+having real character values, and exhaustive.
 
 The type is read off the Frobenius–Schur indicator `ν(ρ) = |G|⁻¹ ∑_g χ(g²)` (LMFDB
 `artin.frobenius_schur_indicator`, Tau Ceti's `TauCeti.Representation.frobeniusSchurIndicator`),
 which is `1`, `0` or `-1` (Tau Ceti's
 `TauCeti.Representation.frobeniusSchurIndicator_eq_one_or_eq_zero_or_eq_neg_one`): `ν(ρ) = 1`
 exactly in the real case (Tau Ceti's
-`Representation.frobeniusSchurIndicator_eq_one_iff_isRealizableOverReal`), `ν(ρ) = 0` exactly in
-the complex case, and `ν(ρ) = -1` exactly in the quaternionic case. The complex case comes from the
+`Representation.frobeniusSchurIndicator_eq_one_iff_isRealizableOverReal`), `ν(ρ) = 0` exactly in the
+complex case, and `ν(ρ) = -1` exactly in the quaternionic case. The complex case comes from the
 character table: `ρ` affords a row of the character table, whose indicator vanishes exactly when
 inversion does not fix the row (Tau Ceti's `TauCeti.frobeniusSchurIndicatorRow_eq_zero_iff`), and
 `χ(g⁻¹)` is the complex conjugate of `χ(g)`.
@@ -46,8 +46,8 @@ namespace Representation
 variable {G V : Type*} [Group G] [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
 
 /-- An irreducible complex representation `ρ` is of **complex** type (LMFDB
-`group.representation.type`) if some character value `Tr ρ(g)` is not real. For a finite group
-this is exactly when the Frobenius–Schur indicator vanishes
+`group.representation.type`) if some character value `Tr ρ(g)` is not real. For a finite group this
+is exactly when the Frobenius–Schur indicator vanishes
 (`Representation.frobeniusSchurIndicator_eq_zero_iff_isComplexType`). -/
 def IsComplexType : Prop :=
   ∃ g : G, (ρ.character g).im ≠ 0

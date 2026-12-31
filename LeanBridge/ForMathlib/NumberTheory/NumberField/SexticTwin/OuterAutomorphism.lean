@@ -15,14 +15,13 @@ automorphism of `S₆` comes from the action of `S₆` on Sylvester's synthemati
 is a partition of `{0, …, 5}` into three pairs, and a *total* is a set of five synthemes that
 together contain each of the fifteen pairs once. There are six totals, and `S₆` permutes them. The
 resulting homomorphism `S₆ → S₆` is injective, since its kernel is a normal subgroup without
-`3`-cycles, so it is an automorphism `θ`; it sends the transposition `(0 1)` to the
-fixed-point-free involution `(0 4)(1 2)(3 5)`, so it is not inner.
+`3`-cycles, so it is an automorphism `θ`; it sends the transposition `(0 1)` to the fixed-point-free
+involution `(0 4)(1 2)(3 5)`, so it is not inner.
 
-It is unique up to inner automorphisms. An automorphism `φ` of `S₆` sends `(0 1)` to an
-involution whose centralizer has order `48`, a transposition or a product of three disjoint
-transpositions. In the first case `φ` sends every transposition, a conjugate of `(0 1)`, to a
-transposition, so it is inner (`Equiv.Perm.mem_range_conj_of_forall_isSwap`); in the second case
-`θ ∘ φ` is in the first.
+It is unique up to inner automorphisms. An automorphism `φ` of `S₆` sends `(0 1)` to an involution
+whose centralizer has order `48`, a transposition or a product of three disjoint transpositions. In
+the first case `φ` sends every transposition, a conjugate of `(0 1)`, to a transposition, so it is
+inner (`Equiv.Perm.mem_range_conj_of_forall_isSwap`); in the second case `θ ∘ φ` is in the first.
 
 We label the totals `Tᵢ = (i 5) • T₅`, where `T₅` is the round-robin total whose synthemes are
 `{{r, 5}, {r + 1, r - 1}, {r + 2, r - 2}}` for `r ∈ ℤ/5`. With this labelling `θ` is an involution.
@@ -32,23 +31,23 @@ of them.
 ## Main definitions
 
 * `Equiv.Perm.synthematicTotal`: the synthematic totals `T₀, …, T₅`.
-* `Equiv.Perm.outerAutFinSix` (LMFDB `nf.sextic_twin`): the outer automorphism `θ` of `S₆`, by
-  which `σ ∈ S₆` acts on the indices of the totals: `T_{θ(σ)(i)} = σ • Tᵢ`.
+* `Equiv.Perm.outerAutFinSix` (LMFDB `nf.sextic_twin`): the outer automorphism `θ` of `S₆`, by which
+  `σ ∈ S₆` acts on the indices of the totals: `T_{θ(σ)(i)} = σ • Tᵢ`.
 
 ## Main results
 
-* `Equiv.Perm.synthematicTotal_outerAutFinSix_apply`: the defining property
-  `T_{θ(σ)(i)} = σ • Tᵢ` of `θ`.
+* `Equiv.Perm.synthematicTotal_outerAutFinSix_apply`: the defining property `T_{θ(σ)(i)} = σ • Tᵢ`
+  of `θ`.
 * `Equiv.Perm.isOuter_outerAutFinSix`: `θ` is not an inner automorphism.
 * `Equiv.Perm.outerAutFinSix_outerAutFinSix`: `θ` is an involution.
-* `Equiv.Perm.isPretransitive_map_stabilizer_outerAutFinSix`: `θ` sends the stabilizer of a point,
-  a copy of `S₅`, to a transitive subgroup of `S₆`.
-* `Equiv.Perm.mem_range_conj_of_isSwap`: an automorphism of `S₆` sending `(0 1)` to a
-  transposition is inner.
+* `Equiv.Perm.isPretransitive_map_stabilizer_outerAutFinSix`: `θ` sends the stabilizer of a point, a
+  copy of `S₅`, to a transitive subgroup of `S₆`.
+* `Equiv.Perm.mem_range_conj_of_isSwap`: an automorphism of `S₆` sending `(0 1)` to a transposition
+  is inner.
 * `Equiv.Perm.isSwap_or_isConj_apply_swap_zero_one`: an automorphism of `S₆` sends `(0 1)` to a
   transposition or to a product of three disjoint transpositions.
-* `Equiv.Perm.exists_eq_outerAutFinSix_mul_conj`: the outer automorphisms of `S₆` are the
-  composites of `θ` with inner automorphisms.
+* `Equiv.Perm.exists_eq_outerAutFinSix_mul_conj`: the outer automorphisms of `S₆` are the composites
+  of `θ` with inner automorphisms.
 * `Equiv.Perm.natCard_out_fin_six`: the outer automorphism group of `S₆` has order `2`.
 -/
 
@@ -69,8 +68,8 @@ def roundRobinTotal : Finset (Finset (Finset (Fin 6))) :=
     {{3, 5}, {4, 2}, {0, 1}}, {{4, 5}, {0, 3}, {1, 2}}}
 
 /-- The **synthematic totals** `Tᵢ = (i 5) • T₅` for `i : Fin 6`, where `T₅` is the round-robin
-total. These are Sylvester's six totals, the six partitions of the pairs of elements of `Fin 6`
-into five synthemes. -/
+total. These are Sylvester's six totals, the six partitions of the pairs of elements of `Fin 6` into
+five synthemes. -/
 def synthematicTotal : Finset (Finset (Finset (Fin 6))) :=
   swap i 5 • roundRobinTotal
 
@@ -252,8 +251,8 @@ lemma isSwap_or_isConj_apply_swap_zero_one :
     exact isConj_iff_cycleType_eq.mpr (hn.trans cycleType_swap_mul_swap_mul_swap.symm)
 
 variable {φ} in
-/-- **The outer automorphism of `S₆` is unique up to inner automorphisms**: every outer
-automorphism of `S₆` is `θ` composed with an inner automorphism. -/
+/-- **The outer automorphism of `S₆` is unique up to inner automorphisms**: every outer automorphism
+of `S₆` is `θ` composed with an inner automorphism. -/
 lemma exists_eq_outerAutFinSix_mul_conj (hφ : φ.IsOuter) :
     ∃ g, φ = outerAutFinSix * MulAut.conj g := by
   rcases isSwap_or_isConj_apply_swap_zero_one φ with h | h

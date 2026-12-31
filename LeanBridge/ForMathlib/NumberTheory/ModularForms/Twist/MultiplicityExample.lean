@@ -6,16 +6,15 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.Uniqueness
 
 The newform orbit `[g]` is a twist of the newform orbit `[f]` by the orbit `[ψ]` of a primitive
 Dirichlet character if some `g' ∈ [g]` is the twist `f ⊗ ψ'` for some `ψ' ∈ [ψ]` (LMFDB
-`cmf.twist`), and the LMFDB adds that this may occur with multiplicity: the number of the
-`ψ' ∈ [ψ]` with `f ⊗ ψ' ∈ [g]` (`HeckeRing.GL2.Newform.twistMultiplicity`, LMFDB
-`cmf.twist_multiplicity`) can exceed `1`. This file proves it.
+`cmf.twist`), and the LMFDB adds that this may occur with multiplicity: the number of the `ψ' ∈ [ψ]`
+with `f ⊗ ψ' ∈ [g]` (`HeckeRing.GL2.Newform.twistMultiplicity`, LMFDB `cmf.twist_multiplicity`) can
+exceed `1`. This file proves it.
 
 If `σ ∈ Gal(ℂ/ℚ)` fixes the coefficients of `f` but not the character `ψ`, then
 `σ(f ⊗ ψ) = f ⊗ σ(ψ)` (`HeckeRing.GL2.Newform.IsTwistBy.map`), so `ψ` and `σ(ψ) ≠ ψ` both twist `f`
-into the orbit of `f ⊗ ψ`. The newform `Δ` of level one and weight twelve has integer
-coefficients, and complex conjugation sends a character `ψ` of order `3` modulo `7` to
-`ψ⁻¹ ≠ ψ`: the orbit of `Δ ⊗ ψ` is a twist of the orbit of `Δ` by `[ψ]` with multiplicity at
-least `2`.
+into the orbit of `f ⊗ ψ`. The newform `Δ` of level one and weight twelve has integer coefficients,
+and complex conjugation sends a character `ψ` of order `3` modulo `7` to `ψ⁻¹ ≠ ψ`: the orbit of
+`Δ ⊗ ψ` is a twist of the orbit of `Δ` by `[ψ]` with multiplicity at least `2`.
 
 ## Main results
 

@@ -7,19 +7,18 @@ import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
 /-!
 # Self twists, and newforms with complex or real multiplication
 
-A newform `f` admits a *self twist* by a primitive Dirichlet character `χ` (LMFDB
-`cmf.self_twist`) if `a_p(f) = χ(p) a_p(f)` for all but finitely many primes `p`, i.e. if `f` is a
-twist of itself by `χ`. Every newform admits the self twist by the trivial character. The LMFDB
-records that a nontrivial `χ` is then the Kronecker character `(D/·)` of a quadratic field `K` of
-discriminant `D`, and says that `f` has *complex multiplication* (CM) by `K` if `D < 0`
-(LMFDB `cmf.cm_form`) and *real multiplication* (RM) by `K` if `D > 0` (LMFDB `cmf.rm_form`).
+A newform `f` admits a *self twist* by a primitive Dirichlet character `χ` (LMFDB `cmf.self_twist`)
+if `a_p(f) = χ(p) a_p(f)` for all but finitely many primes `p`, i.e. if `f` is a twist of itself by
+`χ`. Every newform admits the self twist by the trivial character. The LMFDB records that a
+nontrivial `χ` is then the Kronecker character `(D/·)` of a quadratic field `K` of discriminant `D`,
+and says that `f` has *complex multiplication* (CM) by `K` if `D < 0` (LMFDB `cmf.cm_form`) and
+*real multiplication* (RM) by `K` if `D > 0` (LMFDB `cmf.rm_form`).
 
-Quadratic fields are identified here by their discriminants, which are the fundamental
-discriminants other than `1` (Mathlib's `Int.IsFundamentalDiscr`): the negative ones for the
-imaginary quadratic fields, the positive ones for the real quadratic fields. The Kronecker
-character of the quadratic field `ℚ(√D)` of discriminant `D` is the primitive quadratic character
-`(D/·)` modulo `|D|`, Tau Ceti's `TauCeti.Multiquadratic.fundamentalDiscriminantChar`, taken here
-with complex values.
+Quadratic fields are identified here by their discriminants, which are the fundamental discriminants
+other than `1` (Mathlib's `Int.IsFundamentalDiscr`): the negative ones for the imaginary quadratic
+fields, the positive ones for the real quadratic fields. The Kronecker character of the quadratic
+field `ℚ(√D)` of discriminant `D` is the primitive quadratic character `(D/·)` modulo `|D|`, Tau
+Ceti's `TauCeti.Multiquadratic.fundamentalDiscriminantChar`, taken here with complex values.
 
 A self twist character is quadratic, with no hypothesis on `f` and with no Galois representations
 (`HeckeRing.GL2.Newform.HasSelfTwist.isQuadratic_character`, in
@@ -33,29 +32,28 @@ representations, which are not proved here.
 
 ## Main definitions
 
-* `Int.IsFundamentalDiscr.kroneckerChar`: the Kronecker character `(D/·)` of the quadratic field
-  of discriminant `D`, as a complex Dirichlet character modulo `|D|`.
-* `HeckeRing.GL2.Newform.HasSelfTwist`: the newform `f` admits a self twist by `χ`
-  (LMFDB `cmf.self_twist`).
-* `HeckeRing.GL2.Newform.HasCMBy`, `HeckeRing.GL2.Newform.HasCM`: `f` has complex multiplication
-  by the imaginary quadratic field of discriminant `D`, or by some imaginary quadratic field
-  (LMFDB `cmf.cm_form`).
-* `HeckeRing.GL2.Newform.HasRMBy`, `HeckeRing.GL2.Newform.HasRM`: `f` has real multiplication by
-  the real quadratic field of discriminant `D`, or by some real quadratic field
-  (LMFDB `cmf.rm_form`).
+* `Int.IsFundamentalDiscr.kroneckerChar`: the Kronecker character `(D/·)` of the quadratic field of
+  discriminant `D`, as a complex Dirichlet character modulo `|D|`.
+* `HeckeRing.GL2.Newform.HasSelfTwist`: the newform `f` admits a self twist by `χ` (LMFDB
+  `cmf.self_twist`).
+* `HeckeRing.GL2.Newform.HasCMBy`, `HeckeRing.GL2.Newform.HasCM`: `f` has complex multiplication by
+  the imaginary quadratic field of discriminant `D`, or by some imaginary quadratic field (LMFDB
+  `cmf.cm_form`).
+* `HeckeRing.GL2.Newform.HasRMBy`, `HeckeRing.GL2.Newform.HasRM`: `f` has real multiplication by the
+  real quadratic field of discriminant `D`, or by some real quadratic field (LMFDB `cmf.rm_form`).
 
 ## Main results
 
 * `Int.IsFundamentalDiscr.kroneckerChar_eq_fundamentalDiscriminantCharCast`: the Kronecker character
   is Tau Ceti's `TauCeti.Multiquadratic.fundamentalDiscriminantCharCast` with complex values.
 * `Int.IsFundamentalDiscr.isPrimitive_kroneckerChar`: the Kronecker character is primitive.
-* `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.map`: `σ(g)` is a twist of `σ(f)` by `σ ∘ χ`
-  when `g` is a twist of `f` by `χ`.
-* `HeckeRing.GL2.Newform.IsGaloisConjugateBy.hasSelfTwist`: `σ(f)` has a self twist by `σ ∘ χ`
-  when `f` has a self twist by `χ`.
+* `HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.map`: `σ(g)` is a twist of `σ(f)` by `σ ∘ χ` when
+  `g` is a twist of `f` by `χ`.
+* `HeckeRing.GL2.Newform.IsGaloisConjugateBy.hasSelfTwist`: `σ(f)` has a self twist by `σ ∘ χ` when
+  `f` has a self twist by `χ`.
 * `HeckeRing.GL2.Newform.HasCM.exists_hasSelfTwist`: a newform with CM has a self twist by an odd
-  quadratic character, and `HeckeRing.GL2.Newform.HasRM.exists_hasSelfTwist`: one with RM has a
-  self twist by an even nontrivial quadratic character.
+  quadratic character, and `HeckeRing.GL2.Newform.HasRM.exists_hasSelfTwist`: one with RM has a self
+  twist by an even nontrivial quadratic character.
 * `HeckeRing.GL2.Newform.IsGaloisConjugate.hasCMBy_iff`,
   `HeckeRing.GL2.Newform.IsGaloisConjugate.hasRMBy_iff`: complex and real multiplication by a given
   field are invariants of the Galois orbit.
@@ -82,8 +80,8 @@ variable {D : ℤ} (hD : D.IsFundamentalDiscr)
 /-- The **Kronecker character** `(D/·)` of the quadratic field `ℚ(√D)` of discriminant `D`, for a
 fundamental discriminant `D`: the primitive quadratic Dirichlet character modulo `|D|` with value
 the Legendre symbol `(D/q)` at an odd prime `q`, Tau Ceti's `fundamentalDiscriminantChar`, with
-complex values. It is the character of the quadratic field through which the LMFDB identifies
-self twists (`cmf.self_twist`). For `D = 1` it is the trivial character. -/
+complex values. It is the character of the quadratic field through which the LMFDB identifies self
+twists (`cmf.self_twist`). For `D = 1` it is the trivial character. -/
 noncomputable def kroneckerChar : DirichletCharacter ℂ D.natAbs :=
   (fundamentalDiscriminantChar D hD).ringHomComp (Int.castRingHom ℂ)
 
@@ -143,8 +141,8 @@ lemma IsTwistAtAlmostAllPrimes.map (hχ : f.IsTwistAtAlmostAllPrimes χ g)
   rfl
 
 variable (f χ) in
-/-- The newform `f` **admits a self twist** by the primitive Dirichlet character `χ`
-(LMFDB `cmf.self_twist`) if `a_p(f) = χ(p) a_p(f)` for all but finitely many primes `p`, i.e. if
+/-- The newform `f` **admits a self twist** by the primitive Dirichlet character `χ` (LMFDB
+`cmf.self_twist`) if `a_p(f) = χ(p) a_p(f)` for all but finitely many primes `p`, i.e. if
 `a_p(f) = 0` at almost all primes `p` with `χ(p) ≠ 1` (`hasSelfTwist_iff`). Dirichlet characters
 have positive modulus in the LMFDB, and the modulus `M = 0`, for which Mathlib's
 `DirichletCharacter.IsPrimitive` always holds, is excluded. -/
@@ -169,24 +167,24 @@ lemma IsGaloisConjugateBy.hasSelfTwist (hσ : f.IsGaloisConjugateBy σ g) (hf : 
 variable (f D) in
 /-- The newform `f` has **complex multiplication** by the imaginary quadratic field `ℚ(√D)` of
 discriminant `D` (LMFDB `cmf.cm_form`) if it admits a self twist by the Kronecker character `(D/·)`
-of that field. The imaginary quadratic fields are identified with their discriminants, the
-negative fundamental discriminants. -/
+of that field. The imaginary quadratic fields are identified with their discriminants, the negative
+fundamental discriminants. -/
 def HasCMBy : Prop :=
   ∃ hD : D.IsFundamentalDiscr, D < 0 ∧ f.HasSelfTwist hD.kroneckerChar
 
 variable (f) in
 /-- The newform `f` has **complex multiplication** (LMFDB `cmf.cm_form`) if it admits a self twist
-by the Kronecker character of an imaginary quadratic field, i.e. if it has complex multiplication
-by some imaginary quadratic field (`HasCMBy`). -/
+by the Kronecker character of an imaginary quadratic field, i.e. if it has complex multiplication by
+some imaginary quadratic field (`HasCMBy`). -/
 def HasCM : Prop :=
   ∃ D : ℤ, f.HasCMBy D
 
 variable (f D) in
-/-- The newform `f` has **real multiplication** by the real quadratic field `ℚ(√D)` of
-discriminant `D` (LMFDB `cmf.rm_form`) if it admits a self twist by the Kronecker character
-`(D/·)` of that field. The real quadratic fields are identified with their discriminants, the
-fundamental discriminants greater than `1`. Only newforms of weight one have real multiplication,
-which is not proved here. -/
+/-- The newform `f` has **real multiplication** by the real quadratic field `ℚ(√D)` of discriminant
+`D` (LMFDB `cmf.rm_form`) if it admits a self twist by the Kronecker character `(D/·)` of that
+field. The real quadratic fields are identified with their discriminants, the fundamental
+discriminants greater than `1`. Only newforms of weight one have real multiplication, which is not
+proved here. -/
 def HasRMBy : Prop :=
   ∃ hD : D.IsFundamentalDiscr, 1 < D ∧ f.HasSelfTwist hD.kroneckerChar
 
@@ -197,8 +195,8 @@ quadratic field (`HasRMBy`). -/
 def HasRM : Prop :=
   ∃ D : ℤ, f.HasRMBy D
 
-/-- **A newform with complex multiplication has a self twist by an odd quadratic character**,
-which is in particular nontrivial. -/
+/-- **A newform with complex multiplication has a self twist by an odd quadratic character**, which
+is in particular nontrivial. -/
 lemma HasCM.exists_hasSelfTwist (hf : f.HasCM) :
     ∃ (M : ℕ) (χ : DirichletCharacter ℂ M), f.HasSelfTwist χ ∧ χ.IsQuadratic ∧ χ.Odd :=
   hf.elim fun D ⟨hD, hD0, hχ⟩ ↦ ⟨D.natAbs, hD.kroneckerChar, hχ, hD.isQuadratic_kroneckerChar,

@@ -14,22 +14,22 @@ indices.
 The Pfaffian transforms by the determinant: `Pf(Bᵀ A B) = det B · Pf(A)` for all matrices `A` and
 `B`. The alternatization of the multilinear form `v ↦ ∏ i, v (inl i) ⬝ᵥ A *ᵥ v (inr i)` on
 `(R^(l ⊕ l))^(l ⊕ l)` is an alternating form of top degree, so a multiple of the determinant, the
-multiple being `pfaffianSum A`, and `Bᵀ A B` gives its composite with `B`. The Pfaffian of
-Mathlib's `J = [[0, -1], [1, 0]]` is `(-1)ᵍ`: the multilinearity in the `g` pairs and a
-transposition in each pair give `pfaffianSum (A - Aᵀ) = 2ᵍ · pfaffianSum A`, and
-`pfaffianSum [[0, 1], [0, 0]] = g!`, the only permutations contributing being the `π ⊕ π`.
+multiple being `pfaffianSum A`, and `Bᵀ A B` gives its composite with `B`. The Pfaffian of Mathlib's
+`J = [[0, -1], [1, 0]]` is `(-1)ᵍ`: the multilinearity in the `g` pairs and a transposition in each
+pair give `pfaffianSum (A - Aᵀ) = 2ᵍ · pfaffianSum A`, and `pfaffianSum [[0, 1], [0, 0]] = g!`, the
+only permutations contributing being the `π ⊕ π`.
 
 These are the properties of the Pfaffian with which the LMFDB (`group.sp2gr`) shows that a
 symplectic matrix `γ`, one with `γᵀ J γ = J`, has determinant `1`: `Pf(γᵀ J γ) = Pf(J)` and
 `Pf(γᵀ J γ) = det γ · Pf(J)`, with `Pf(J) = ±1`. The conclusion itself is Mathlib's
-`SymplecticGroup.det_eq_one`, over any commutative ring. The integral symplectic group
-`Sp(2g, ℤ)`, which the LMFDB defines as `Sp(2g, ℝ) ∩ M(2g, ℤ)`, is `symplecticGroup l ℤ`, since an
-injective ring homomorphism such as `ℤ → ℝ` reflects symplectic matrices.
+`SymplecticGroup.det_eq_one`, over any commutative ring. The integral symplectic group `Sp(2g, ℤ)`,
+which the LMFDB defines as `Sp(2g, ℝ) ∩ M(2g, ℤ)`, is `symplecticGroup l ℤ`, since an injective ring
+homomorphism such as `ℤ → ℝ` reflects symplectic matrices.
 
 ## Main definitions
 
-* `LinearMap.pairProd`: the multilinear form `v ↦ ∏ i, β (v (inl i)) (v (inr i))` of a bilinear
-  form `β`.
+* `LinearMap.pairProd`: the multilinear form `v ↦ ∏ i, β (v (inl i)) (v (inr i))` of a bilinear form
+  `β`.
 * `Matrix.pfaffianSum`, `Matrix.pairPfaffian` (LMFDB `group.sp2gr`): the Pfaffian.
 * `Matrix.pfaffianSumMultilinear`: the Pfaffian sum as a multilinear form in one matrix per pair.
 
@@ -129,8 +129,8 @@ lemma pfaffianSum_transpose_mul_mul : pfaffianSum (Bᵀ * A * B) = B.det * pfaff
   simp
 
 /-- The multilinear form `C ↦ ∑ σ, sign σ • ∏ i, C i (σ (inl i)) (σ (inr i))` in a family of
-matrices indexed by the pairs `(inl i, inr i)`, which is `pfaffianSum A` on the constant family
-`A`. -/
+matrices indexed by the pairs `(inl i, inr i)`, which is `pfaffianSum A` on the constant family `A`.
+-/
 def pfaffianSumMultilinear : (l → Matrix (l ⊕ l) (l ⊕ l) R) →ₘₗ[R] R :=
   ∑ σ : Perm (l ⊕ l), Perm.sign σ • (MultilinearMap.mkPiAlgebra R l R).compLinearMap
     fun i ↦ entryLinearMap R R (σ (.inl i)) (σ (.inr i))
@@ -218,12 +218,11 @@ lemma map_mem_symplecticGroup_iff {f : R →+* S} (hf : Injective f) :
 
 variable [Algebra ℚ R]
 
-/-- The **Pfaffian** of a square matrix `A` indexed by `l ⊕ l`, over a `ℚ`-algebra, for the
-pairing of `inl i` with `inr i`: `Pf(A) = (2ᵍ g!)⁻¹ ∑ σ, sign σ ∏ i, A (σ (inl i)) (σ (inr i))`,
-where `g` is the cardinality of `l` and `σ` runs over the permutations of `l ⊕ l`. For an
-alternating matrix it is the classical `(2ᵍ g!)⁻¹ ∑_{σ ∈ S_{2g}} sign σ ∏ i, A_{σ(2i-1), σ(2i)}`
-for the ordering `inl i₁, inr i₁, inl i₂, inr i₂, …` of `l ⊕ l`; another ordering changes its sign
-only. -/
+/-- The **Pfaffian** of a square matrix `A` indexed by `l ⊕ l`, over a `ℚ`-algebra, for the pairing
+of `inl i` with `inr i`: `Pf(A) = (2ᵍ g!)⁻¹ ∑ σ, sign σ ∏ i, A (σ (inl i)) (σ (inr i))`, where `g`
+is the cardinality of `l` and `σ` runs over the permutations of `l ⊕ l`. For an alternating matrix
+it is the classical `(2ᵍ g!)⁻¹ ∑_{σ ∈ S_{2g}} sign σ ∏ i, A_{σ(2i-1), σ(2i)}` for the ordering
+`inl i₁, inr i₁, inl i₂, inr i₂, …` of `l ⊕ l`; another ordering changes its sign only. -/
 noncomputable def pairPfaffian : R :=
   (2 ^ Fintype.card l * (Fintype.card l).factorial : ℚ)⁻¹ • pfaffianSum A
 

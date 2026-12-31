@@ -29,8 +29,8 @@ of periods of the invariant differential `ω` is
   `ec.q.real_period`): `E(ℝ)` has `W.realComponentCount` connected components.
 * `WeierstrassCurve.card_connectedComponents_of_Δ_pos` (LMFDB `ec.q.period_lattice`): if `0 < Δ`,
   then `E(ℝ)` has two connected components.
-* `WeierstrassCurve.connectedSpace_of_Δ_neg` (LMFDB `ec.q.period_lattice`): if `Δ < 0`, then
-  `E(ℝ)` is connected.
+* `WeierstrassCurve.connectedSpace_of_Δ_neg` (LMFDB `ec.q.period_lattice`): if `Δ < 0`, then `E(ℝ)`
+  is connected.
 * `WeierstrassCurve.realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod` (LMFDB
   `ec.q.real_period`): the real period of `E` is the least positive real period of its period
   lattice times the number of connected components of `E(ℝ)`.
@@ -265,9 +265,9 @@ lemma connectedSpace_of_Δ_neg (h : W.Δ < 0) : ConnectedSpace W.toProjective.Po
 
 variable [W.IsElliptic] in
 /-- **The real period of `E` is the least positive real period of its period lattice times the
-number of connected components of `E(ℝ)`** (LMFDB `ec.q.real_period`). The real period is Tau
-Ceti's `WeierstrassCurve.realPeriod`, the integral of `|ω|` over `E(ℝ)`, and the period lattice is
-Tau Ceti's `WeierstrassCurve.periodLattice`. -/
+number of connected components of `E(ℝ)`** (LMFDB `ec.q.real_period`). The real period is Tau Ceti's
+`WeierstrassCurve.realPeriod`, the integral of `|ω|` over `E(ℝ)`, and the period lattice is Tau
+Ceti's `WeierstrassCurve.periodLattice`. -/
 lemma realPeriod_eq_card_connectedComponents_mul_leastPositiveRealPeriod : W.realPeriod =
     Nat.card (ConnectedComponents W.toProjective.Point) *
         (W.map (algebraMap ℝ ℂ)).periodLattice.leastPositiveRealPeriod := by

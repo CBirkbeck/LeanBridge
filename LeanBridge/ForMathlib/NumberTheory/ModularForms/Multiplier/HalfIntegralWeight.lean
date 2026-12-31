@@ -5,8 +5,8 @@ import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
 /-!
 # Modular forms of half-integral weight
 
-For an odd integer `k`, a positive integer `N` divisible by `4` and a Dirichlet character `χ`
-modulo `N`, a modular form of weight `k/2`, level `N` and character `χ` is a holomorphic function
+For an odd integer `k`, a positive integer `N` divisible by `4` and a Dirichlet character `χ` modulo
+`N`, a modular form of weight `k/2`, level `N` and character `χ` is a holomorphic function
 `f : ℍ → ℂ` with `f(γz) = χ(d) j(γ, z)^k f(z)` for every `γ = (a, b; c, d) ∈ Γ₀(N)`, where `j` is
 the theta multiplier, which is holomorphic at the cusps. Holomorphy at the cusp `γ∞` of the
 weight-`k/2` form `f` means that `|cz + d|^(-k/2) |f(γz)|` is bounded as `Im z → ∞`; for cusp forms
@@ -34,8 +34,8 @@ variable {N : ℕ} (χ : DirichletCharacter ℂ N) (k : ℤ) (γ : SL(2, ℤ)) {
 
 variable (f) in
 /-- The function `z ↦ |cz + d|^(-k/2) f(γz)` for `γ = (a, b; c, d) ∈ SL(2, ℤ)`: up to a factor of
-absolute value `1`, the slash of `f` by `γ` in weight `k/2`, whatever branch of `(cz + d)^(k/2)`
-is chosen. -/
+absolute value `1`, the slash of `f` by `γ` in weight `k/2`, whatever branch of `(cz + d)^(k/2)` is
+chosen. -/
 noncomputable def halfIntegralWeightSlash (z : ℍ) : ℂ :=
   (‖denom γ z‖ ^ (-(k / 2 : ℝ)) : ℝ) * f (γ • z)
 
@@ -61,11 +61,10 @@ Shimura's theta multiplier `ModularForm.thetaFactor`, that are holomorphic at th
 `γ ∈ SL(2, ℤ)`, `|cz + d|^(-k/2) f(γz)` is bounded as `Im z → ∞`. The LMFDB requires `k` odd and
 `4 ∣ N` (`hasWeight_of_mem_halfIntegralWeightSpace`); the space is defined for all `k` and `N`.
 
-The LMFDB defines `j(γ, z) = θ(γz) / θ(z)`; Shimura's formula
-`j(γ, z) = (c/d) ε_d⁻¹ (cz + d)^(1/2)` for `γ ∈ Γ₀(4)` is used instead, and
-`ModularForm.thetaSeries_smul` proves `θ(γz) = j(γ, z) θ(z)` for `θ(z) = Σ_n e^{2πin²z}`. As `θ`
-has no zero on `ℍ`, the two agree (`ModularForm.thetaFactor_eq_div`,
-`ModularForm.mem_halfIntegralWeightSpace_iff`). -/
+The LMFDB defines `j(γ, z) = θ(γz) / θ(z)`; Shimura's formula `j(γ, z) = (c/d) ε_d⁻¹ (cz + d)^(1/2)`
+for `γ ∈ Γ₀(4)` is used instead, and `ModularForm.thetaSeries_smul` proves `θ(γz) = j(γ, z) θ(z)`
+for `θ(z) = Σ_n e^{2πin²z}`. As `θ` has no zero on `ℍ`, the two agree
+(`ModularForm.thetaFactor_eq_div`, `ModularForm.mem_halfIntegralWeightSpace_iff`). -/
 def halfIntegralWeightSpace : Submodule ℂ (ℍ → ℂ) where
   carrier := {f | MDiff f ∧
     (∀ γ ∈ Gamma0 N, ∀ z, f (γ • z) = χ (γ 1 1) * weightFactor k γ z * f z) ∧
@@ -85,8 +84,8 @@ def halfIntegralWeightSpace : Submodule ℂ (ℍ → ℂ) where
       exact (hf.2.2 γ).smul a⟩
 
 /-- The space `S_{k/2}(N, χ)` of **cusp forms of half-integral weight** `k/2` (LMFDB
-`mf.half_integral_weight`), level `N` and character `χ`: the `f ∈ M_{k/2}(N, χ)` that vanish at
-the cusps, that is, `|cz + d|^(-k/2) f(γz) → 0` as `Im z → ∞` for every `γ ∈ SL(2, ℤ)`. -/
+`mf.half_integral_weight`), level `N` and character `χ`: the `f ∈ M_{k/2}(N, χ)` that vanish at the
+cusps, that is, `|cz + d|^(-k/2) f(γz) → 0` as `Im z → ∞` for every `γ ∈ SL(2, ℤ)`. -/
 def halfIntegralWeightCuspSpace : Submodule ℂ (ℍ → ℂ) where
   carrier := {f | f ∈ halfIntegralWeightSpace χ k ∧
     ∀ γ, IsZeroAtImInfty (halfIntegralWeightSlash k γ f)}

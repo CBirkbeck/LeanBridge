@@ -18,8 +18,8 @@ function `height ∞ z = Im z`, `height r z = Im z / |z - r|²`, and `γ ∈ SL�
 what makes the action continuous at the cusps.
 
 The LMFDB also says that `SL₂(ℤ)` acts properly discontinuously on `ℍ` and on `ℍ*`. On `ℍ` this is
-Mathlib's instance `ProperlyDiscontinuousSMul 𝒮ℒ ℍ`, for the image `𝒮ℒ` of `SL₂(ℤ)` in `GL₂(ℝ)`.
-On `ℍ*` it is false (`not_properlyDiscontinuousSMul`): the stabiliser of the cusp `∞` contains the
+Mathlib's instance `ProperlyDiscontinuousSMul 𝒮ℒ ℍ`, for the image `𝒮ℒ` of `SL₂(ℤ)` in `GL₂(ℝ)`. On
+`ℍ*` it is false (`not_properlyDiscontinuousSMul`): the stabiliser of the cusp `∞` contains the
 infinitely many translations `z ↦ z + n`.
 
 ## Main definitions
@@ -73,8 +73,8 @@ real line at `r` (`horoball_ratCast`). -/
 noncomputable def height : ℝ :=
   c.elim z.im fun r ↦ z.im / Complex.normSq ((z : ℂ) - r)
 
-/-- The **horoball** of height `A` at a cusp `c`: the points of `ℍ` of height above `c` greater
-than `A`. -/
+/-- The **horoball** of height `A` at a cusp `c`: the points of `ℍ` of height above `c` greater than
+`A`. -/
 def horoball : Set ℍ :=
   {z | A < height c z}
 
@@ -167,8 +167,8 @@ lemma hasBasis_nhds_infty : (𝓝 (cusp ∞)).HasBasis (fun y : ℝ ↦ 0 < y) f
   hasBasis_nhds_cusp ∞
 
 /-- **The tangent disks form a fundamental system of neighbourhoods of `r ∈ ℚ`**: the sets
-`D ∪ {r}`, for `D` the open disks tangent to the real line at `r`, of centre `r + iρ` and
-radius `ρ > 0`. -/
+`D ∪ {r}`, for `D` the open disks tangent to the real line at `r`, of centre `r + iρ` and radius
+`ρ > 0`. -/
 lemma hasBasis_nhds_ratCast : (𝓝 (cusp r)).HasBasis (fun ρ : ℝ ↦ 0 < ρ) fun ρ ↦ insert (cusp r)
     (ofUpperHalfPlane '' {z : ℍ | dist (z : ℂ) (r + ρ * Complex.I) < ρ}) := by
   refine (hasBasis_nhds_cusp r).to_hasBasis (fun A hA ↦ ⟨(2 * A)⁻¹, by positivity, ?_⟩)
@@ -286,8 +286,8 @@ private lemma height_smul_ratCast_of_ne_zero (h : γ 1 0 * r + γ 1 1 ≠ 0) :
   field_simp
 
 /-- **`SL₂(ℤ)` scales the heights above the cusps**: for `γ ∈ SL₂(ℤ)` and a cusp `c` there is
-`μ > 0` with `height (γ c) (γ w) = μ · height c w` for every `w ∈ ℍ`. Hence `γ` maps the horoball
-of height `A` at `c` onto the horoball of height `μA` at `γ c`. -/
+`μ > 0` with `height (γ c) (γ w) = μ · height c w` for every `w ∈ ℍ`. Hence `γ` maps the horoball of
+height `A` at `c` onto the horoball of height `μA` at `γ c`. -/
 lemma height_smul_smul :
     ∃ μ : ℝ, 0 < μ ∧ ∀ w : ℍ, height (mapGL ℚ γ • c) (γ • w) = μ * height c w := by
   cases c with

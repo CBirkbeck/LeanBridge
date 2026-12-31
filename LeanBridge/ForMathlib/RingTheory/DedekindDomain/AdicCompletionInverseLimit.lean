@@ -6,11 +6,10 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
 
 Let `R` be a Dedekind domain with fraction field `K`, and `v` a height-one prime `𝔓` of `R` (LMFDB
 `nf.padic_completion`, for `R = 𝒪_K` the ring of integers of a number field). The inverse limit
-`lim R / 𝔓 ^ n` (Mathlib's `AdicCompletion 𝔓 R`) is isomorphic to the ring of integers `𝒪_v` of
-the completion `K_v`: the maps `R / 𝔓 ^ n → 𝒪_v / 𝔪 ^ n` induced by `R → 𝒪_v` are isomorphisms,
-since `𝔪 ^ n` is cut out by the valuation and `R` is dense in `𝒪_v` (Tau Ceti), and `𝒪_v` is
-`𝔪`-adically complete (Tau Ceti). So the inverse limit is an integral domain, with field of
-fractions `K_v`.
+`lim R / 𝔓 ^ n` (Mathlib's `AdicCompletion 𝔓 R`) is isomorphic to the ring of integers `𝒪_v` of the
+completion `K_v`: the maps `R / 𝔓 ^ n → 𝒪_v / 𝔪 ^ n` induced by `R → 𝒪_v` are isomorphisms, since
+`𝔪 ^ n` is cut out by the valuation and `R` is dense in `𝒪_v` (Tau Ceti), and `𝒪_v` is `𝔪`-adically
+complete (Tau Ceti). So the inverse limit is an integral domain, with field of fractions `K_v`.
 
 ## Main definitions
 

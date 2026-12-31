@@ -26,9 +26,9 @@ zero for its `p`-adic absolute value.
 ## Main results
 
 * `AbsoluteValue.IsLocalField.finiteDimensional_padicHom`,
-  `AbsoluteValue.IsLocalField.isModuleTopology_padicHom` (LMFDB `lf.local_field`): a
-  nonarchimedean local field of characteristic zero is a finite extension of `ℚ_p` as a
-  topological field, for `p` its residue characteristic.
+  `AbsoluteValue.IsLocalField.isModuleTopology_padicHom` (LMFDB `lf.local_field`): a nonarchimedean
+  local field of characteristic zero is a finite extension of `ℚ_p` as a topological field, for `p`
+  its residue characteristic.
 * `AbsoluteValue.IsLocalField.nonempty_finitePadicExtension` (LMFDB `lf.padic_field`): such a field
   is a `p`-adic field.
 * `AbsoluteValue.isLocalField_padic`: `ℚ_p` is a nonarchimedean local field.
@@ -61,8 +61,7 @@ lemma isEquiv_padic_comp (hna : IsNonarchimedean v) (hp : v p < 1) :
   exact hqp ▸ hwq.symm
 
 /-- **A nonarchimedean local field of characteristic zero is a `p`-adic field** (LMFDB
-`lf.padic_field`, Tau Ceti's `TauCeti.FinitePadicExtension`), for `p` its residue
-characteristic. -/
+`lf.padic_field`, Tau Ceti's `TauCeti.FinitePadicExtension`), for `p` its residue characteristic. -/
 lemma IsLocalField.nonempty_finitePadicExtension (hv : v.IsLocalField) (hna : IsNonarchimedean v) :
     letI : ValuativeRel (WithAbs v) := valuativeRel hna
     haveI : IsNonarchimedeanLocalField (WithAbs v) := hv.isNonarchimedeanLocalField hna
@@ -76,17 +75,17 @@ lemma IsLocalField.nonempty_finitePadicExtension (hv : v.IsLocalField) (hna : Is
 
 variable (hv : v.IsLocalField) (hna : IsNonarchimedean v) (hp : v p < 1)
 
-/-- The continuous ring homomorphism `ℚ_p → K` of a nonarchimedean local field `K` of
-characteristic zero, for a prime `p` with `v p < 1`, that is, `p` the residue characteristic:
-the extension of `ℚ → K`. -/
+/-- The continuous ring homomorphism `ℚ_p → K` of a nonarchimedean local field `K` of characteristic
+zero, for a prime `p` with `v p < 1`, that is, `p` the residue characteristic: the extension of
+`ℚ → K`. -/
 noncomputable def IsLocalField.padicHom : ℚ_[p] →+* WithAbs v :=
   hv.ratExtension (fun q ↦ by simp) (Padic.denseRange_ratCast p) (isEquiv_padic_comp hna hp)
 
 lemma IsLocalField.continuous_padicHom : Continuous (hv.padicHom hna hp) :=
   hv.continuous_ratExtension _ _ _
 
-/-- **A nonarchimedean local field of characteristic zero is a finite extension of `ℚ_p`**
-(LMFDB `lf.local_field`), for `p` its residue characteristic. -/
+/-- **A nonarchimedean local field of characteristic zero is a finite extension of `ℚ_p`** (LMFDB
+`lf.local_field`), for `p` its residue characteristic. -/
 lemma IsLocalField.finiteDimensional_padicHom :
     letI : Algebra ℚ_[p] (WithAbs v) := (hv.padicHom hna hp).toAlgebra
     FiniteDimensional ℚ_[p] (WithAbs v) :=

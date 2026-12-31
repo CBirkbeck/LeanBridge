@@ -6,15 +6,15 @@ import TauCeti.NumberTheory.LFunctions.DedekindZeta.PartialZeta.Basic
 /-!
 # Hecke's continuation of the Dedekind zeta function and the class number formula
 
-Tau Ceti continues the completed partial zeta function `Z(I, s)` of every ideal class to the
-whole complex plane, with simple poles at `s = 0` and `s = 1` and no others. Summed over the class
-group they give Hecke's completed Dedekind zeta function `Λ_K`, which on `Re s > 1` is
-`|d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂ ζ_K(s)` (`LeanBridge.completedDedekindZeta_eq_mul`).
-The inverse of this gamma factor is entire, and it vanishes at `s = 0` because `r₁ + r₂ ≥ 1`. So
-`Λ_K` divided by the gamma factor continues `ζ_K` to a meromorphic function on `ℂ` that is
-holomorphic away from `s = 1`: the simple pole of `Λ_K` at `s = 0` is cancelled. At `s = 1` the
-continuation keeps a simple pole. Its residue is the limit of `(s - 1) ζ_K(s)` as the real number
-`s` tends to `1` from above, which Mathlib computes as `2 ^ r₁ (2π) ^ r₂ R h / (w √|d_K|)`.
+Tau Ceti continues the completed partial zeta function `Z(I, s)` of every ideal class to the whole
+complex plane, with simple poles at `s = 0` and `s = 1` and no others. Summed over the class group
+they give Hecke's completed Dedekind zeta function `Λ_K`, which on `Re s > 1` is
+`|d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂ ζ_K(s)` (`LeanBridge.completedDedekindZeta_eq_mul`). The
+inverse of this gamma factor is entire, and it vanishes at `s = 0` because `r₁ + r₂ ≥ 1`. So `Λ_K`
+divided by the gamma factor continues `ζ_K` to a meromorphic function on `ℂ` that is holomorphic
+away from `s = 1`: the simple pole of `Λ_K` at `s = 0` is cancelled. At `s = 1` the continuation
+keeps a simple pole. Its residue is the limit of `(s - 1) ζ_K(s)` as the real number `s` tends to
+`1` from above, which Mathlib computes as `2 ^ r₁ (2π) ^ r₂ R h / (w √|d_K|)`.
 
 The continuation is Tau Ceti's `TauCeti.LFunctions.dedekindZetaC K`, the canonical meromorphic
 continuation of `ζ_K` from `Re s > 1`. This proves LeanBridge's statement of the analytic class
@@ -24,8 +24,8 @@ number formula, `NumberField.ClassNumberFormula` (LMFDB `nf.class_number_formula
 
 * `LeanBridge.classRep`: a fractional ideal in the inverse of a given ideal class.
 * `LeanBridge.dedekindGammaFactor`: the gamma factor `|d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂`.
-* `LeanBridge.completedDedekindZeta`: Hecke's completed Dedekind zeta function `Λ_K`, the sum of
-  the completed partial zeta functions over the ideal classes.
+* `LeanBridge.completedDedekindZeta`: Hecke's completed Dedekind zeta function `Λ_K`, the sum of the
+  completed partial zeta functions over the ideal classes.
 
 ## Main results
 
@@ -41,8 +41,8 @@ number formula, `NumberField.ClassNumberFormula` (LMFDB `nf.class_number_formula
 
 ## References
 
-* E. Hecke, *Über die Zetafunktion beliebiger algebraischer Zahlkörper*, Nachr. Ges. Wiss.
-  Göttingen (1917), 77–89.
+* E. Hecke, *Über die Zetafunktion beliebiger algebraischer Zahlkörper*, Nachr. Ges. Wiss. Göttingen
+  (1917), 77–89.
 * J. Neukirch, *Algebraic Number Theory*, Chapter VII, §5.
 -/
 
@@ -62,15 +62,15 @@ noncomputable def classRep : (FractionalIdeal (𝓞 K)⁰ K)ˣ :=
   FractionalIdeal.mk0 K (Function.surjInv ClassGroup.mk0_surjective c⁻¹)
 
 variable (s) in
-/-- The gamma factor `|d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂` of the Dedekind zeta function
-of `K`. -/
+/-- The gamma factor `|d_K| ^ (s / 2) Γ_ℝ(s) ^ r₁ Γ_ℂ(s) ^ r₂` of the Dedekind zeta function of `K`.
+-/
 noncomputable def dedekindGammaFactor : ℂ :=
   ((|discr K| : ℤ) : ℂ) ^ (s / 2) * Gammaℝ s ^ nrRealPlaces K * Gammaℂ s ^ nrComplexPlaces K
 
 variable (s) in
-/-- **Hecke's completed Dedekind zeta function** `Λ_K` of `K`: the sum over the ideal classes of
-the completed partial zeta functions, a meromorphic function on `ℂ`. On `Re s > 1` it is the
-gamma factor times `ζ_K(s)` (`LeanBridge.completedDedekindZeta_eq_mul`). -/
+/-- **Hecke's completed Dedekind zeta function** `Λ_K` of `K`: the sum over the ideal classes of the
+completed partial zeta functions, a meromorphic function on `ℂ`. On `Re s > 1` it is the gamma
+factor times `ζ_K(s)` (`LeanBridge.completedDedekindZeta_eq_mul`). -/
 noncomputable def completedDedekindZeta : ℂ :=
   ∑ c : ClassGroup (𝓞 K), completedPartialZeta (classRep K c) s
 
@@ -195,8 +195,8 @@ lemma dedekindZetaC_eq_dedekindZeta (hs : 1 < s.re) : dedekindZetaC K s = dedeki
     (fun _ hs ↦ completedDedekindZeta_mul_inv_eq K hs)
     (analyticOnNhd_completedDedekindZeta_mul_inv K s hs), completedDedekindZeta_mul_inv_eq K hs]
 
-/-- **Hecke's continuation of the Dedekind zeta function**: the continued Dedekind zeta function
-of `K` is holomorphic at every `s ≠ 1`. -/
+/-- **Hecke's continuation of the Dedekind zeta function**: the continued Dedekind zeta function of
+`K` is holomorphic at every `s ≠ 1`. -/
 lemma analyticAt_dedekindZetaC (hs : s ≠ 1) : AnalyticAt ℂ (dedekindZetaC K) s := by
   refine (meromorphicNFOn_dedekindZetaC K (mem_univ s)).meromorphicOrderAt_nonneg_iff_analyticAt.mp
     ?_
@@ -241,8 +241,8 @@ lemma meromorphicOrderAt_dedekindZetaC_one : meromorphicOrderAt (dedekindZetaC K
 
 /-- **The analytic class number formula** (LMFDB `nf.class_number_formula`): the Dedekind zeta
 function of `K` continues to a meromorphic function on `ℂ`, Tau Ceti's
-`TauCeti.LFunctions.dedekindZetaC K`, that is holomorphic away from `s = 1`, has a pole of order
-`1` at `s = 1`, and has residue `2 ^ r₁ (2π) ^ r₂ R h / (w √|d_K|)` there. -/
+`TauCeti.LFunctions.dedekindZetaC K`, that is holomorphic away from `s = 1`, has a pole of order `1`
+at `s = 1`, and has residue `2 ^ r₁ (2π) ^ r₂ R h / (w √|d_K|)` there. -/
 lemma classNumberFormula : ClassNumberFormula K :=
   ⟨dedekindZetaC K, differentiableOn_dedekindZetaC K, fun _ hs ↦ dedekindZetaC_eq_dedekindZeta K hs,
     meromorphicOrderAt_dedekindZetaC_one K, tendsto_sub_one_mul_dedekindZetaC K⟩

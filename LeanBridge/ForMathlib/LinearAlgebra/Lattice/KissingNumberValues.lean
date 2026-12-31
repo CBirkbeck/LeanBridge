@@ -26,8 +26,8 @@ Here, as in the LMFDB, lattices are integral.
 
 ## Main results
 
-* `EuclideanSpace.kissingNumber_eq_of_isGreatest`: the kissing number of `ℝⁿ` is the largest
-  number of points of a kissing configuration, when there is a largest.
+* `EuclideanSpace.kissingNumber_eq_of_isGreatest`: the kissing number of `ℝⁿ` is the largest number
+  of points of a kissing configuration, when there is a largest.
 * `EuclideanSpace.kissingNumber_one` and `EuclideanSpace.kissingNumber_two` (LMFDB
   `dq.lattice.source`, `rcs.source.lattice`): the kissing numbers of `ℝ` and `ℝ²` are `2` and `6`.
 * `EuclideanSpace.kissingNumber_eight` (LMFDB `dq.lattice.source`, `rcs.source.lattice`): the
@@ -93,13 +93,13 @@ lemma kissingNumber_one : kissingNumber 1 = 2 := by
 lemma kissingNumber_two : kissingNumber 2 = 6 :=
   kissingNumber_eq_of_isGreatest isGreatest_card_kissingConfiguration_two
 
-/-- **The kissing number of `ℝ⁸` is `240`** (LMFDB `dq.lattice.source`, `rcs.source.lattice`),
-a theorem of Levenshtein. -/
+/-- **The kissing number of `ℝ⁸` is `240`** (LMFDB `dq.lattice.source`, `rcs.source.lattice`), a
+theorem of Levenshtein. -/
 lemma kissingNumber_eight : kissingNumber 8 = 240 :=
   kissingNumber_eq_of_isGreatest isGreatest_card_kissingConfiguration_eight
 
-/-- **The kissing number of `ℝ²⁴` is `196560`** (LMFDB `dq.lattice.source`, `rcs.source.lattice`),
-a theorem of Odlyzko and Sloane. -/
+/-- **The kissing number of `ℝ²⁴` is `196560`** (LMFDB `dq.lattice.source`, `rcs.source.lattice`), a
+theorem of Odlyzko and Sloane. -/
 lemma kissingNumber_twentyFour : kissingNumber 24 = 196560 :=
   kissingNumber_eq_of_isGreatest isGreatest_card_kissingConfiguration_twentyFour
 
@@ -127,20 +127,20 @@ lemma latticeKissingNumber_eq_of_isKissingOptimal (hL : L.IsKissingOptimal) :
     latticeKissingNumber (finrank ℤ L) = L.kissingNumber :=
   hL.2.antisymm (kissingNumber_le_latticeKissingNumber hL.1)
 
-/-- **The root lattice `A₁` solves the lattice kissing number problem** (LMFDB
-`dq.lattice.source`, `rcs.source.lattice`). -/
+/-- **The root lattice `A₁` solves the lattice kissing number problem** (LMFDB `dq.lattice.source`,
+`rcs.source.lattice`). -/
 lemma isKissingOptimal_typeARootLattice_one : (typeARootLattice 1).IsKissingOptimal :=
   isKissingOptimal_of_kissingNumber_le (isPosDef_typeARootLattice 1) <| by
     simp [finrank_carrier, EuclideanSpace.kissingNumber_one]
 
-/-- **The root lattice `A₂` solves the lattice kissing number problem** (LMFDB
-`dq.lattice.source`, `rcs.source.lattice`). -/
+/-- **The root lattice `A₂` solves the lattice kissing number problem** (LMFDB `dq.lattice.source`,
+`rcs.source.lattice`). -/
 lemma isKissingOptimal_typeARootLattice_two : (typeARootLattice 2).IsKissingOptimal :=
   isKissingOptimal_of_kissingNumber_le (isPosDef_typeARootLattice 2) <| by
     simp [finrank_carrier, EuclideanSpace.kissingNumber_two]
 
-/-- **The root lattice `E₈` solves the lattice kissing number problem** (LMFDB
-`dq.lattice.source`, `rcs.source.lattice`). -/
+/-- **The root lattice `E₈` solves the lattice kissing number problem** (LMFDB `dq.lattice.source`,
+`rcs.source.lattice`). -/
 lemma isKissingOptimal_typeE₈RootLattice : typeE₈RootLattice.IsKissingOptimal :=
   isKissingOptimal_of_kissingNumber_le isPosDef_typeE₈RootLattice <| by
     simp [finrank_carrier, EuclideanSpace.kissingNumber_eight]

@@ -12,17 +12,17 @@ Let `F_N` be Tau Ceti's field of modular functions of level `N` with coefficient
 This file shows that `ℚ(j, j_N)` is an algebraic function field of one variable over `ℚ`: `j` is
 transcendental over `ℚ`, and `j_N` is integral over `ℚ(j)`, since it is integral over the fixed
 field of the finite image of `GL(2, ℤ/Nℤ)`, which lies in `ℚ(j)`. Tau Ceti's anti-equivalence
-between algebraic function fields and regular proper curves then gives a regular proper curve
-over `ℚ` whose function field is `ℚ(j, j_N)`. It is a model of the modular curve `X₀(N)` over
-`ℚ`; that it is `X₀(N)` itself, the coarse moduli space of pairs `(E, C)` with its cusps, is not
-formalised. That `ℚ` is algebraically closed in `ℚ(j, j_N)`, the hypothesis under which Tau Ceti's
-genus and Serre duality apply, is in `GammaZeroCurveConstants.lean`.
+between algebraic function fields and regular proper curves then gives a regular proper curve over
+`ℚ` whose function field is `ℚ(j, j_N)`. It is a model of the modular curve `X₀(N)` over `ℚ`; that
+it is `X₀(N)` itself, the coarse moduli space of pairs `(E, C)` with its cusps, is not formalised.
+That `ℚ` is algebraically closed in `ℚ(j, j_N)`, the hypothesis under which Tau Ceti's genus and
+Serre duality apply, is in `GammaZeroCurveConstants.lean`.
 
 ## Main definitions
 
 * `LeanBridge.ModularFunctionField.gammaZeroFunctionField`: the field `ℚ(j)(j_N)` inside `F_N`.
-* `LeanBridge.ModularFunctionField.gammaZeroCurve`: the regular proper curve over `ℚ` with
-  function field `ℚ(j, j_N)`.
+* `LeanBridge.ModularFunctionField.gammaZeroCurve`: the regular proper curve over `ℚ` with function
+  field `ℚ(j, j_N)`.
 * `LeanBridge.ModularFunctionField.gammaZeroCurveFunctionFieldEquiv`: the identification of its
   function field with `ℚ(j, j_N)`.
 
@@ -32,8 +32,8 @@ genus and Serre duality apply, is in `GammaZeroCurveConstants.lean`.
 * `LeanBridge.ModularFunctionField.isIntegral_modularJN`: `j_N` is integral over `ℚ(j)`.
 * `LeanBridge.ModularFunctionField.isFunctionField_gammaZeroFunctionField`: `ℚ(j, j_N)` is an
   algebraic function field over `ℚ`.
-* `LeanBridge.ModularFunctionField.mem_gammaZeroFunctionField_iff`: the function field of the
-  curve, inside `F_N`, is the fixed field of the upper triangular subgroup of `GL(2, ℤ/Nℤ)`.
+* `LeanBridge.ModularFunctionField.mem_gammaZeroFunctionField_iff`: the function field of the curve,
+  inside `F_N`, is the fixed field of the upper triangular subgroup of `GL(2, ℤ/Nℤ)`.
 -/
 
 open CongruenceSubgroup MulOpposite Subgroup.CompactifiedQuotient TauCeti TauCeti.RiemannSurface
@@ -120,8 +120,8 @@ lemma toSubfield_restrictScalars_gammaZeroFunctionField :
   exact SubfieldClass.ratCast_mem _ q
 
 /-- **The function field of `gammaZeroCurve N` is the fixed field of the Borel subgroup**: an
-element of `F_N` lies in `ℚ(j, j_N)` exactly when every upper triangular `γ ∈ GL(2, ℤ/Nℤ)` fixes
-it. -/
+element of `F_N` lies in `ℚ(j, j_N)` exactly when every upper triangular `γ ∈ GL(2, ℤ/Nℤ)` fixes it.
+-/
 lemma mem_gammaZeroFunctionField_iff {F : modularFunctionField N} : F ∈ gammaZeroFunctionField N ↔
     ∀ γ ∈ GL2Borel (ZMod N), unop (modularFunctionFieldGLAction N γ) F = F := by
   rw [forall_GL2Borel_unop_modularFunctionFieldGLAction_apply_eq_iff,

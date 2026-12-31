@@ -13,9 +13,9 @@ of `ℤ/p^eℤ × ℤ/p^eℤ` in its standard basis (`Matrix.GeneralLinearGroup.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.IsCartanSubgroup.exists_map_conj_eq` (LMFDB `gl2.cartan`): every
-  Cartan subgroup of `GL₂(ℤ/p^eℤ)` is conjugate to the diagonal torus or to the Cartan subgroup of
-  the non-split algebra.
+* `Matrix.GeneralLinearGroup.IsCartanSubgroup.exists_map_conj_eq` (LMFDB `gl2.cartan`): every Cartan
+  subgroup of `GL₂(ℤ/p^eℤ)` is conjugate to the diagonal torus or to the Cartan subgroup of the
+  non-split algebra.
 -/
 
 open Module TauCeti
@@ -26,8 +26,8 @@ variable {p e : ℕ} [Fact p.Prime] [NeZero e] {H : Subgroup (GL (Fin 2) (ZMod (
 
 /-- **The Cartan subgroups of `GL₂(ℤ/p^eℤ)`** (LMFDB `gl2.cartan`): every Cartan subgroup of
 `GL₂(ℤ/p^eℤ)` is conjugate to the diagonal torus, the Cartan subgroup of the split algebra in its
-standard basis, or to the Cartan subgroup of the non-split algebra `NonsplitCartanAlgebraPow p e`
-in its basis `(1, ω)`. -/
+standard basis, or to the Cartan subgroup of the non-split algebra `NonsplitCartanAlgebraPow p e` in
+its basis `(1, ω)`. -/
 lemma IsCartanSubgroup.exists_map_conj_eq (hH : IsCartanSubgroup H) :
     ∃ g : GL (Fin 2) (ZMod (p ^ e)), H.map (MulAut.conj g).toMonoidHom = diagonalTorus _ 2 ∨
       H.map (MulAut.conj g).toMonoidHom = cartanSubgroup (QuadraticAlgebra.basis

@@ -8,15 +8,15 @@ import TauCeti.Topology.Algebra.PointTopology.Scheme.Functor
 
 Let `X` be a scheme over a field `k` with an embedding `k → ℂ`. Its complex points `X(ℂ)`
 (`AlgebraicGeometry.Scheme.ComplexPoint`), the morphisms `Spec ℂ ⟶ X` over `Spec k`, carry the
-coarsest topology for which the complex points of every open subscheme `U` form an open set on
-which the regular functions on `U` are continuous. Tau Ceti's `ℂ`-points of `X` over `Spec k`
+coarsest topology for which the complex points of every open subscheme `U` form an open set on which
+the regular functions on `U` are continuous. Tau Ceti's `ℂ`-points of `X` over `Spec k`
 (`TauCeti.SchemePointTopology.Points`), the same morphisms, carry the chart topology
 (`TauCeti.SchemePointTopology.topology`): the finest topology for which every affine open chart
 `Spec A ⟶ X` over `Spec k` is continuous on points, where the points `A →ₐ[k] ℂ` of `Spec A` have
 the topology of pointwise convergence. Each chart is then an open embedding, and the points of
 `Spec A` are the zero set in `ℂ^ι` of the relations of any presentation of the `k`-algebra `A` with
-generators indexed by `ι`. This is the usual analytic topology of `X(ℂ)`, glued from the
-topologies of the zero sets of affine charts.
+generators indexed by `ι`. This is the usual analytic topology of `X(ℂ)`, glued from the topologies
+of the zero sets of affine charts.
 
 The two topologies agree, for every scheme `X` over `k`, without finiteness or separation
 hypotheses: the identity on the underlying morphisms is a homeomorphism. Through it, the complex
@@ -24,8 +24,8 @@ points of an affine open chart form an open subspace of `X(ℂ)` homeomorphic to
 presentation, and the Betti numbers and the topological Euler number (LMFDB
 `hmsurface.euler_number`) of `X` are those of the space of `ℂ`-points given by Tau Ceti's point
 functor `TauCeti.SchemePointTopology.pointsFunctor k ℂ`. The Euler number of a smooth projective
-variety does not depend on the embedding `k → ℂ`, by comparison with étale cohomology, although
-the space `X(ℂ)` may; this is not formalised.
+variety does not depend on the embedding `k → ℂ`, by comparison with étale cohomology, although the
+space `X(ℂ)` may; this is not formalised.
 
 ## Main definitions
 
@@ -36,9 +36,9 @@ the space `X(ℂ)` may; this is not formalised.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.ComplexPoint.isOpenEmbedding_of_presentation`: the complex points of
-  an affine open chart `Spec A ⟶ X` form an open subspace of `X(ℂ)`, homeomorphic to the zero set
-  of the relations of a presentation of `A`.
+* `AlgebraicGeometry.Scheme.ComplexPoint.isOpenEmbedding_of_presentation`: the complex points of an
+  affine open chart `Spec A ⟶ X` form an open subspace of `X(ℂ)`, homeomorphic to the zero set of
+  the relations of a presentation of `A`.
 * `AlgebraicGeometry.Scheme.bettiNumber_eq_finrank_pointsFunctor` and
   `AlgebraicGeometry.Scheme.topologicalEulerNumber_eq_sum_pointsFunctor`: the Betti numbers and the
   topological Euler number of `X` are those of Tau Ceti's space of `ℂ`-points.
@@ -55,8 +55,8 @@ set of complex points lying in its image.
 
 ## References
 
-* A. Grothendieck, M. Raynaud, *Revêtements étales et groupe fondamental* (SGA 1), Exposé XII,
-  §1.1, p. 239.
+* A. Grothendieck, M. Raynaud, *Revêtements étales et groupe fondamental* (SGA 1), Exposé XII, §1.1,
+  p. 239.
 * B. Conrad, *Weil and Grothendieck approaches to adelic points*, Enseign. Math. (2) 58 (2012),
   Prop. 2.1 and Prop. 3.1.
 -/
@@ -83,8 +83,8 @@ def equivPoints : X.ComplexPoint k ≃ Points (R := ℂ) (X ↘ Spec (.of k)) :=
 lemma eval_eq_sectionValue (h : ⊤ ≤ x.1 ⁻¹ᵁ U) : x.eval U f h = x.1.sectionValue f :=
   (x.1.sectionValue_of_preimage_eq_top (top_le_iff.mp h) f).symm
 
-/-- At the point of an affine chart `i : Spec A ⟶ X` given by `φ : A →ₐ[k] ℂ`, a regular function
-on an open subscheme containing the image of the chart takes the value of `φ` at its pull-back. -/
+/-- At the point of an affine chart `i : Spec A ⟶ X` given by `φ : A →ₐ[k] ℂ`, a regular function on
+an open subscheme containing the image of the chart takes the value of `φ` at its pull-back. -/
 private lemma sectionValue_chartPoint (hU : i ⁻¹ᵁ U = ⊤) (φ : A →ₐ[k] ℂ) :
     (chartPoint _ A i hi φ).val.sectionValue f = φ (i.sectionValue f) :=
   i.sectionValue_specMap_comp _ hU f
@@ -129,8 +129,8 @@ private lemma isOpen_preimage_equivPoints_symm {W : Set ℂ} (hW : IsOpen W) :
     (fun p hp ↦ (continuousAt_sectionValue f hp).continuousWithinAt)
     isOpen_setOfPred_closedPoint_mem hW
 
-/-- The identification of the complex points of `X` with Tau Ceti's `ℂ`-points is continuous for
-the chart topology. -/
+/-- The identification of the complex points of `X` with Tau Ceti's `ℂ`-points is continuous for the
+chart topology. -/
 private lemma continuousAt_equivPoints : ContinuousAt equivPoints x := by
   rcases exists_mem_range_chartPoint _ (equivPoints x) with ⟨A, i, hi, _, φ, hφ⟩
   have : Nonempty (A →ₐ[k] ℂ) := ⟨φ⟩
@@ -154,10 +154,10 @@ private lemma continuousAt_equivPoints : ContinuousAt equivPoints x := by
 
 /-- **The topology of the complex points `X(ℂ)` is the analytic topology** (LMFDB
 `hmsurface.euler_number`): the complex points of a scheme `X` over `k`, with the coarsest topology
-making the complex points of every open subscheme open and its regular functions continuous on
-them, are homeomorphic, through the identity on the underlying morphisms `Spec ℂ ⟶ X`, to Tau
-Ceti's `ℂ`-points of `X` over `Spec k` with the chart topology, glued from the zero sets of affine
-charts. -/
+making the complex points of every open subscheme open and its regular functions continuous on them,
+are homeomorphic, through the identity on the underlying morphisms `Spec ℂ ⟶ X`, to Tau Ceti's
+`ℂ`-points of `X` over `Spec k` with the chart topology, glued from the zero sets of affine charts.
+-/
 def homeomorphPoints : X.ComplexPoint k ≃ₜ Points (R := ℂ) (X ↘ Spec (.of k)) where
   toEquiv := equivPoints
   continuous_toFun := continuous_iff_continuousAt.2 continuousAt_equivPoints
@@ -167,8 +167,8 @@ def homeomorphPoints : X.ComplexPoint k ≃ₜ Points (R := ℂ) (X ↘ Spec (.o
 /-- **The complex points of an affine open chart are the zero set of a presentation** (LMFDB
 `hmsurface.euler_number`): for an affine open chart `i : Spec A ⟶ X` over `Spec k` and a
 presentation of the `k`-algebra `A` with generators indexed by `ι`, the zero set in `ℂ^ι` of its
-relations, paired with the unique `k`-algebra map `k → ℂ`, is an open subspace of `X(ℂ)` through
-the values of the generators. -/
+relations, paired with the unique `k`-algebra map `k → ℂ`, is an open subspace of `X(ℂ)` through the
+values of the generators. -/
 lemma isOpenEmbedding_of_presentation [IsOpenImmersion i] {ι σ : Type*}
     (P : Algebra.Presentation k A ι σ) :
     IsOpenEmbedding (homeomorphPoints.symm ∘ chartPoint _ A i hi ∘ P.pointsHomeomorph.symm) :=

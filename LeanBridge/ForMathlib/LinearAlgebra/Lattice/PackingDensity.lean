@@ -4,8 +4,8 @@ import Mathlib.Algebra.Module.ZLattice.Covolume
 /-!
 # The density of a lattice packing
 
-The density of a positive definite integral lattice `L` of rank `n` (LMFDB `lattice.density`) is
-the density of the lattice-centred sphere packing in `ℝⁿ`: realize `L` in `ℝⁿ` and place a ball of
+The density of a positive definite integral lattice `L` of rank `n` (LMFDB `lattice.density`) is the
+density of the lattice-centred sphere packing in `ℝⁿ`: realize `L` in `ℝⁿ` and place a ball of
 radius `ρ`, half the length of a shortest nonzero vector, at each lattice point. The density of the
 packing is the limit, as `R → ∞`, of the proportion of the ball `B(0, R)` covered by the balls
 `B(v, ρ)`, `v ∈ L`. This file proves that the limit exists and is the density
@@ -20,11 +20,11 @@ the sphere packing density, and so is the lattice packing density. The file also
 formulas of the knowl for the volume `V_n` of the unit ball, `π^{n/2} / (n/2)!` for even `n` and
 `2ⁿ π^{(n-1)/2} ((n-1)/2)! / n!` for odd `n`.
 
-The proof holds for any lattice `Λ` of a Euclidean space `E` of dimension `n ≥ 1` and any radius
-`r` for which the balls `B(v, r)`, `v ∈ Λ`, are disjoint. The balls centred at the `N(R - r)`
-points of `Λ` in `B̄(0, R - r)` lie in `B(0, R)`, and the part of the packing inside `B(0, R)` lies
-in the balls centred at the `N(R + r)` points of `Λ` in `B̄(0, R + r)`. Mathlib counts the points of
-a lattice in large balls: `N(R) / Rⁿ` tends to `vol(B(0, 1)) / covol(Λ)`
+The proof holds for any lattice `Λ` of a Euclidean space `E` of dimension `n ≥ 1` and any radius `r`
+for which the balls `B(v, r)`, `v ∈ Λ`, are disjoint. The balls centred at the `N(R - r)` points of
+`Λ` in `B̄(0, R - r)` lie in `B(0, R)`, and the part of the packing inside `B(0, R)` lies in the
+balls centred at the `N(R + r)` points of `Λ` in `B̄(0, R + r)`. Mathlib counts the points of a
+lattice in large balls: `N(R) / Rⁿ` tends to `vol(B(0, 1)) / covol(Λ)`
 (`ZLattice.covolume.tendsto_card_le_div'`). As `vol(B(0, R)) = Rⁿ vol(B(0, 1))`, both bounds of the
 proportion tend to `vol(B(0, r)) / covol(Λ)`.
 
@@ -37,15 +37,15 @@ proportion tend to `vol(B(0, r)) / covol(Λ)`.
   ball `B̄(0, R)`, divided by `Rⁿ`, tends to `vol(B(0, 1)) / covol(Λ)`.
 * `ZLattice.tendsto_volume_iUnion_ball_inter_ball_div`: the proportion of `B(0, R)` covered by
   disjoint balls of radius `r` centred at the points of `Λ` tends to `vol(B(0, r)) / covol(Λ)`.
-* `TauCeti.IntegralLattice.tendsto_volume_iUnion_ball_inter_ball_div` (LMFDB `lattice.density`):
-  the proportion of `B(0, R)` covered by the packing of a positive definite lattice tends to its
+* `TauCeti.IntegralLattice.tendsto_volume_iUnion_ball_inter_ball_div` (LMFDB `lattice.density`): the
+  proportion of `B(0, R)` covered by the packing of a positive definite lattice tends to its
   density.
 * `TauCeti.IntegralLattice.packingDensity_range_eq_density` (LMFDB `lattice.density`): the density
   of a positive definite lattice is the density of its sphere packing.
 * `TauCeti.IntegralLattice.density_le_spherePackingDensity` (LMFDB `lattice.density`): it is at most
   the sphere packing density.
-* `TauCeti.IntegralLattice.latticePackingDensity_le_spherePackingDensity` (LMFDB
-  `lattice.density`): the lattice packing density is at most the sphere packing density.
+* `TauCeti.IntegralLattice.latticePackingDensity_le_spherePackingDensity` (LMFDB `lattice.density`):
+  the lattice packing density is at most the sphere packing density.
 
 ## References
 

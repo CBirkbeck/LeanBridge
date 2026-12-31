@@ -6,17 +6,17 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.BaseChange
 # The projective line is an algebraic curve
 
 The projective line `ℙ¹_K = Proj K[X₀, X₁]` over a field `K`, Tau Ceti's
-`TauCeti.AlgebraicGeometry.projectiveLine K`, is geometrically integral over `K`: its base change
-to a field `L` over `K` is the projective spectrum of the symmetric algebra of `L ⊗[K] K²` (Tau
-Ceti's `AlgebraicGeometry.Proj.symmetricAlgebraBaseChangeIso`), which is integral since that
-symmetric algebra, a polynomial ring in two variables over `L`, is a domain. Being a curve over `K`
-in Tau Ceti's sense (integral, proper and of dimension one over `K`), `ℙ¹_K` is therefore an
-algebraic curve over `K` (LMFDB `ag.curve`).
+`TauCeti.AlgebraicGeometry.projectiveLine K`, is geometrically integral over `K`: its base change to
+a field `L` over `K` is the projective spectrum of the symmetric algebra of `L ⊗[K] K²` (Tau Ceti's
+`AlgebraicGeometry.Proj.symmetricAlgebraBaseChangeIso`), which is integral since that symmetric
+algebra, a polynomial ring in two variables over `L`, is a domain. Being a curve over `K` in Tau
+Ceti's sense (integral, proper and of dimension one over `K`), `ℙ¹_K` is therefore an algebraic
+curve over `K` (LMFDB `ag.curve`).
 
 ## Main results
 
-* The instance `GeometricallyIntegral (projectiveLine K ↘ Spec K)`: `ℙ¹_K` is geometrically
-  integral over `K`.
+* The instance `GeometricallyIntegral (projectiveLine K ↘ Spec K)`: `ℙ¹_K` is geometrically integral
+  over `K`.
 * The instance `(projectiveLine K).IsAlgebraicCurveOver K`: `ℙ¹_K` is an algebraic curve over `K`.
 -/
 

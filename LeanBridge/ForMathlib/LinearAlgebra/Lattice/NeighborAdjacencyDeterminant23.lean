@@ -10,21 +10,20 @@ The genus of the even binary lattice `L₂ = !![4, 1; 1, 6]` (Tau Ceti's
 `TauCeti.IntegralLattice.binaryDeterminant23`) consists of two classes, those of `L₂` and of
 `L₁ = !![2, 1; 1, 12]` (`TauCeti.IntegralLattice.binaryDeterminant23Principal`), by Tau Ceti's
 `TauCeti.IntegralLattice.genusClasses_binaryDeterminant23`. Its `3`-neighbour adjacency matrix
-(LMFDB `lattice.pneighbor_adjacency`), with the classes ordered `L₁, L₂`, is `!![0, 2; 1, 1]`. So
-it is not symmetric, and it has a self-edge at `L₂`: this is the example behind the knowl's remark
-that the matrix need not be symmetric and can contain self-edges.
+(LMFDB `lattice.pneighbor_adjacency`), with the classes ordered `L₁, L₂`, is `!![0, 2; 1, 1]`. So it
+is not symmetric, and it has a self-edge at `L₂`: this is the example behind the knowl's remark that
+the matrix need not be symmetric and can contain self-edges.
 
-The computation lists the `3`-neighbours of both lattices, whose carriers are `ℤ²`. Since `3` is
-odd and prime to `23`, a `3`-neighbour `M` of `L` is determined by any vector `y ∈ M` outside `L`
-up to adding vectors of `L` and multiplying by an integer
-(`TauCeti.IntegralLattice.IsNeighbor.eq_of_sub_zsmul_mem`). Writing `3 y = (a, b)`, the
-integrality of the norm of `y` puts `(a, b)` on one of two lines modulo `3`:
+The computation lists the `3`-neighbours of both lattices, whose carriers are `ℤ²`. Since `3` is odd
+and prime to `23`, a `3`-neighbour `M` of `L` is determined by any vector `y ∈ M` outside `L` up to
+adding vectors of `L` and multiplying by an integer
+(`TauCeti.IntegralLattice.IsNeighbor.eq_of_sub_zsmul_mem`). Writing `3 y = (a, b)`, the integrality
+of the norm of `y` puts `(a, b)` on one of two lines modulo `3`:
 * for `L₂`, of norm `4x² + 2xy + 6y²`, on `a ≡ 0` or `a ≡ b`, giving the neighbours spanned by
   `(-1, 1/3), (0, 1)`, with Gram matrix `!![4, 1; 1, 6]`, and by `(2/3, -1/3), (-1/3, -4/3)`, with
   Gram matrix `!![2, 1; 1, 12]`;
 * for `L₁`, of norm `2x² + 2xy + 12y²`, on `a ≡ 0` or `a ≡ -b`, giving the neighbours spanned by
-  `(1, 1/3), (-1, 2/3)` and by `(4/3, -1/3), (-1/3, -2/3)`, both with Gram matrix
-  `!![4, 1; 1, 6]`.
+  `(1, 1/3), (-1, 2/3)` and by `(4/3, -1/3), (-1/3, -2/3)`, both with Gram matrix `!![4, 1; 1, 6]`.
 
 ## Main results
 
@@ -385,16 +384,16 @@ private lemma neighborCount_principal_principal :
       gramMatrix_binaryDeterminant23Basis with ⟨g⟩
     exact isEmptyElim (f.symm.trans g)
 
-/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]`, entry `(L₁, L₁)`**
-(LMFDB `lattice.pneighbor_adjacency`): no `3`-neighbour of `!![2, 1; 1, 12]` is isometric to it. -/
+/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]`, entry `(L₁, L₁)`** (LMFDB
+`lattice.pneighbor_adjacency`): no `3`-neighbour of `!![2, 1; 1, 12]` is isometric to it. -/
 lemma neighborAdjacencyMatrix_binaryDeterminant23_principal_principal
     (hc : binaryDeterminant23Principal.isometryClass = c)
     (hd : binaryDeterminant23Principal.isometryClass = d) :
     binaryDeterminant23.neighborAdjacencyMatrix 3 c d = 0 :=
   (neighborAdjacencyMatrix_apply c d hc hd).trans neighborCount_principal_principal
 
-/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]`, entry `(L₁, L₂)`**
-(LMFDB `lattice.pneighbor_adjacency`): `!![2, 1; 1, 12]` has two `3`-neighbours isometric to
+/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]`, entry `(L₁, L₂)`** (LMFDB
+`lattice.pneighbor_adjacency`): `!![2, 1; 1, 12]` has two `3`-neighbours isometric to
 `!![4, 1; 1, 6]`. -/
 lemma neighborAdjacencyMatrix_binaryDeterminant23_principal_det23
     (hc : binaryDeterminant23Principal.isometryClass = c)
@@ -402,8 +401,8 @@ lemma neighborAdjacencyMatrix_binaryDeterminant23_principal_det23
     binaryDeterminant23.neighborAdjacencyMatrix 3 c d = 2 :=
   (neighborAdjacencyMatrix_apply c d hc hd).trans neighborCount_principal_det23
 
-/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]`, entry `(L₂, L₁)`**
-(LMFDB `lattice.pneighbor_adjacency`): `!![4, 1; 1, 6]` has one `3`-neighbour isometric to
+/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]`, entry `(L₂, L₁)`** (LMFDB
+`lattice.pneighbor_adjacency`): `!![4, 1; 1, 6]` has one `3`-neighbour isometric to
 `!![2, 1; 1, 12]`. -/
 lemma neighborAdjacencyMatrix_binaryDeterminant23_det23_principal
     (hc : binaryDeterminant23.isometryClass = c)
@@ -411,16 +410,16 @@ lemma neighborAdjacencyMatrix_binaryDeterminant23_det23_principal
     binaryDeterminant23.neighborAdjacencyMatrix 3 c d = 1 :=
   (neighborAdjacencyMatrix_apply c d hc hd).trans neighborCount_det23_principal
 
-/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]` has a self-edge**
-(LMFDB `lattice.pneighbor_adjacency`): its entry `(L₂, L₂)` is `1`, as `!![4, 1; 1, 6]` has one
+/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]` has a self-edge** (LMFDB
+`lattice.pneighbor_adjacency`): its entry `(L₂, L₂)` is `1`, as `!![4, 1; 1, 6]` has one
 `3`-neighbour isometric to itself. -/
 lemma neighborAdjacencyMatrix_binaryDeterminant23_det23_det23
     (hc : binaryDeterminant23.isometryClass = c) (hd : binaryDeterminant23.isometryClass = d) :
     binaryDeterminant23.neighborAdjacencyMatrix 3 c d = 1 :=
   (neighborAdjacencyMatrix_apply c d hc hd).trans neighborCount_det23_det23
 
-/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]` is not symmetric**
-(LMFDB `lattice.pneighbor_adjacency`): its entries `(L₁, L₂)` and `(L₂, L₁)` are `2` and `1`. -/
+/-- **The `3`-neighbour adjacency matrix of the genus of `!![4, 1; 1, 6]` is not symmetric** (LMFDB
+`lattice.pneighbor_adjacency`): its entries `(L₁, L₂)` and `(L₂, L₁)` are `2` and `1`. -/
 lemma not_isSymm_neighborAdjacencyMatrix_binaryDeterminant23 :
     ¬(binaryDeterminant23.neighborAdjacencyMatrix 3).IsSymm := by
   intro h

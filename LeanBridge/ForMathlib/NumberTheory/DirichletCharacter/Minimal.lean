@@ -9,15 +9,15 @@ import TauCeti.Data.ZMod.ExactDivisor
 The LMFDB chooses, among the characters of a twist class, minimal ones, to define the twist-minimal
 spaces of newforms. A character of prime power modulus is minimal when its conductor avoids the
 interval `(√N, N)` (with a further condition when `N` is a square divisible by `16`) and its order
-and conductor are minimal among the characters `χψ²` with `cond(ψ) cond(χψ) ∣ N`. A character of
-any modulus is minimal when the characters of prime power modulus into which it factors are.
+and conductor are minimal among the characters `χψ²` with `cond(ψ) cond(χψ) ∣ N`. A character of any
+modulus is minimal when the characters of prime power modulus into which it factors are.
 
 ## Main definitions
 
-* `DirichletCharacter.primePowerPart`: the factor of a character at an exact prime power divisor
-  of its modulus.
-* `DirichletCharacter.IsMinimalOfPrimePowerModulus` (LMFDB `character.dirichlet.minimal`):
-  minimal characters of prime power modulus.
+* `DirichletCharacter.primePowerPart`: the factor of a character at an exact prime power divisor of
+  its modulus.
+* `DirichletCharacter.IsMinimalOfPrimePowerModulus` (LMFDB `character.dirichlet.minimal`): minimal
+  characters of prime power modulus.
 * `DirichletCharacter.IsMinimal` (LMFDB `character.dirichlet.minimal`): minimal characters.
 
 ## Main results
@@ -53,11 +53,11 @@ lemma primePowerPart_one : primePowerPart p (1 : DirichletCharacter R N) = 1 := 
 `character.dirichlet.minimal`) if
 1. its conductor does not lie in the open interval `(√N, N)`, and if `N` is a square divisible by
    `16` then its conductor is `√N` or `N`;
-2. both its order and its conductor are minimal among the characters `χψ²`, for `ψ` running over
-   the characters modulo `N` with `cond(ψ) cond(χψ) ∣ N`.
+2. both its order and its conductor are minimal among the characters `χψ²`, for `ψ` running over the
+   characters modulo `N` with `cond(ψ) cond(χψ) ∣ N`.
 
-We read the second condition as saying that neither the order nor the conductor of `χ` exceeds
-that of such a `χψ²` (`χ` itself is one of them, for `ψ = 1`). The conditions are stated for every
+We read the second condition as saying that neither the order nor the conductor of `χ` exceeds that
+of such a `χψ²` (`χ` itself is one of them, for `ψ = 1`). The conditions are stated for every
 modulus `N`; the LMFDB uses them for prime powers. -/
 def IsMinimalOfPrimePowerModulus : Prop :=
   ¬(N < χ.conductor ^ 2 ∧ χ.conductor < N) ∧
@@ -99,8 +99,8 @@ lemma IsPrimitive.isMinimalOfPrimePowerModulus (hN : IsPrimePow N) (hχ : χ.IsP
     exact ⟨le_rfl, le_rfl⟩
 
 /-- The trivial character modulo `N` satisfies the conditions for minimality of a character of prime
-power modulus exactly when `N` is not a square divisible by `16`: the LMFDB's claim that the
-trivial character is minimal fails for the moduli `2 ^ e` with `e ≥ 4` even. -/
+power modulus exactly when `N` is not a square divisible by `16`: the LMFDB's claim that the trivial
+character is minimal fails for the moduli `2 ^ e` with `e ≥ 4` even. -/
 lemma isMinimalOfPrimePowerModulus_one_iff [NeZero N] :
     IsMinimalOfPrimePowerModulus (1 : DirichletCharacter ℂ N) ↔ ¬(IsSquare N ∧ 16 ∣ N) := by
   refine ⟨fun h ⟨hN, h16⟩ ↦ ?_, fun h ↦ ⟨fun h' ↦ ?_, fun hN h16 ↦ (h ⟨hN, h16⟩).elim,

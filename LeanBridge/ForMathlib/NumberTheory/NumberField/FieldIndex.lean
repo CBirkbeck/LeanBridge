@@ -6,8 +6,8 @@ import TauCeti.NumberTheory.NumberField.Monogenic
 
 Tau Ceti defines the index `[𝓞 K : ℤ[θ]]` of an integral primitive element `θ` of a number field `K`
 (`TauCeti.NumberField.IntegralPrimitiveElement.index`) and the common index divisors of `K`, the
-primes dividing all of these indices (`TauCeti.NumberField.IsCommonIndexDivisor`). This file
-defines their greatest common divisor, the index of `K`.
+primes dividing all of these indices (`TauCeti.NumberField.IsCommonIndexDivisor`). This file defines
+their greatest common divisor, the index of `K`.
 
 ## Main definitions
 
@@ -20,8 +20,8 @@ defines their greatest common divisor, the index of `K`.
 * `NumberField.dvd_fieldIndex_iff`: the index of `K` is the greatest common divisor of the indices
   `[𝓞 K : ℤ[θ]]`, in the sense of divisibility.
 * `NumberField.fieldIndex_pos`: the index of `K` is positive.
-* `NumberField.isCommonIndexDivisor_iff_dvd_fieldIndex`: the common index divisors are the
-  divisors of the index of `K`.
+* `NumberField.isCommonIndexDivisor_iff_dvd_fieldIndex`: the common index divisors are the divisors
+  of the index of `K`.
 * `NumberField.fieldIndex_eq_one_of_isMonogenic`: a monogenic field has index `1`.
 -/
 
@@ -45,9 +45,9 @@ lemma nonempty_integralPrimitiveElement : Nonempty (IntegralPrimitiveElement K) 
   exact (congrArg (· ∈ ℚ⟮y • α⟯) h).mp (smul_mem _ (mem_adjoin_simple_self ℚ _))
 
 /-- The **index** of a number field `K` (LMFDB `nf.zk_index`): the greatest common divisor of the
-indices `[𝓞 K : ℤ[θ]]` of the algebraic integers `θ` with `K = ℚ(θ)`, defined as the largest
-natural number dividing all of them (`dvd_fieldIndex_iff` shows that it is their greatest common
-divisor in the sense of divisibility as well). -/
+indices `[𝓞 K : ℤ[θ]]` of the algebraic integers `θ` with `K = ℚ(θ)`, defined as the largest natural
+number dividing all of them (`dvd_fieldIndex_iff` shows that it is their greatest common divisor in
+the sense of divisibility as well). -/
 noncomputable def fieldIndex : ℕ :=
   sSup {d | ∀ θ : IntegralPrimitiveElement K, d ∣ θ.index}
 

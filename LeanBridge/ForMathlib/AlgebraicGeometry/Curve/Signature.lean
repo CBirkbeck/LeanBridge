@@ -4,11 +4,10 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Monodromy
 # The signature of a group of automorphisms of a Riemann surface
 
 Let `G` be a finite group of automorphisms of a compact Riemann surface `X`, let `φ : X → Y = X/G`
-be the natural projection, `g₀` the genus of `Y` and `B = {y₁, …, y_r}` the set of branch points
-of `φ`. For standard generators `γ₁, …, γ_r` of `π₁(Y - B, y₀)` at the points of `B`, lifting
-`γ_i` to `X - φ⁻¹(B)` permutes the fibre `φ⁻¹(y₀)`; with `m₁ ≤ ⋯ ≤ m_r` the orders of these
-permutations, the signature (LMFDB `curve.highergenus.aut.signature`) of the action is
-`[g₀; m₁, …, m_r]`.
+be the natural projection, `g₀` the genus of `Y` and `B = {y₁, …, y_r}` the set of branch points of
+`φ`. For standard generators `γ₁, …, γ_r` of `π₁(Y - B, y₀)` at the points of `B`, lifting `γ_i` to
+`X - φ⁻¹(B)` permutes the fibre `φ⁻¹(y₀)`; with `m₁ ≤ ⋯ ≤ m_r` the orders of these permutations, the
+signature (LMFDB `curve.highergenus.aut.signature`) of the action is `[g₀; m₁, …, m_r]`.
 
 Here the list `m₁ ≤ ⋯ ≤ m_r` is the multiset of the orders of the monodromy permutations
 (`MulAction.monodromyGroup`) of a family `(γ_b)_{b ∈ B}` meant to be standard generators
@@ -25,8 +24,7 @@ For a compact Riemann surface `X` the signature that depends on the action alone
 
 ## Main definitions
 
-* `MulAction.signaturePeriods` (LMFDB `curve.highergenus.aut.signature`): the periods
-  `m₁, …, m_r`.
+* `MulAction.signaturePeriods` (LMFDB `curve.highergenus.aut.signature`): the periods `m₁, …, m_r`.
 * `MulAction.signature` (LMFDB `curve.highergenus.aut.signature`): the signature `[g₀; m₁, …, m_r]`.
 
 ## Main results

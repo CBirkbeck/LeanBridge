@@ -26,17 +26,17 @@ lattice argument, in `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.FuchsianGr
 
 * `ι` extends to an injective `ℝ`-algebra map from the simple ring `ℝ ⊗ B`, so a `ℤ`-basis of the
   lattice `O`, which is a `ℚ`-basis of `B`, is sent by `ι` to an `ℝ`-basis of `M₂(ℝ)`.
-* For `γ` in the normalizer of `O`, conjugation by `γ` preserves `O`, so its trace on `M₂(ℝ)`,
-  which is `tr(ι γ) tr(ι γ⁻¹) = tr(ι γ)² / det(ι γ)`, is an integer `t`.
-* If `γ` fixes `τ`, the automorphy factor `j = c τ + d` of `ι(γ) = (a b; c d)` and its conjugate
-  are the eigenvalues of `ι(γ)`, so `ζ = j / conj j` satisfies `(ζ + 1)² = t ζ`, and
-  `0 ≤ t ≤ 4` since `tr(ι γ)² - 4 det(ι γ) = -4 (im j)²`. Hence `ζ⁴ = 1` or `ζ⁶ = 1`.
-* `γ ↦ ζ` is a character of the stabilizer of `τ` whose kernel is the group of the rational
-  scalars, so `Γ_τ` is isomorphic to a finite subgroup of `ℂ^×` all of whose elements satisfy
-  `ζ⁴ = 1` or `ζ⁶ = 1`, a cyclic group of order `1`, `2`, `3`, `4` or `6`.
+* For `γ` in the normalizer of `O`, conjugation by `γ` preserves `O`, so its trace on `M₂(ℝ)`, which
+  is `tr(ι γ) tr(ι γ⁻¹) = tr(ι γ)² / det(ι γ)`, is an integer `t`.
+* If `γ` fixes `τ`, the automorphy factor `j = c τ + d` of `ι(γ) = (a b; c d)` and its conjugate are
+  the eigenvalues of `ι(γ)`, so `ζ = j / conj j` satisfies `(ζ + 1)² = t ζ`, and `0 ≤ t ≤ 4` since
+  `tr(ι γ)² - 4 det(ι γ) = -4 (im j)²`. Hence `ζ⁴ = 1` or `ζ⁶ = 1`.
+* `γ ↦ ζ` is a character of the stabilizer of `τ` whose kernel is the group of the rational scalars,
+  so `Γ_τ` is isomorphic to a finite subgroup of `ℂ^×` all of whose elements satisfy `ζ⁴ = 1` or
+  `ζ⁶ = 1`, a cyclic group of order `1`, `2`, `3`, `4` or `6`.
 
-This is the bound on the torsion of `K^× / ℚ^×` for the imaginary quadratic field `K = ℚ(γ)`:
-`ζ` is the image of the root of unity `γ / γ̄` of `K` under the embedding `K → ℂ` sending `γ` to the
+This is the bound on the torsion of `K^× / ℚ^×` for the imaginary quadratic field `K = ℚ(γ)`: `ζ` is
+the image of the root of unity `γ / γ̄` of `K` under the embedding `K → ℂ` sending `γ` to the
 eigenvalue `j`. The other geometric components of `X_H`, which need the finite adelic points `B̂^×`,
 are not covered; their groups `B^×_+ ∩ b K_H b⁻¹` consist of positive-norm elements of the
 normalizers of the orders `B ∩ b Ô b⁻¹`, to which the arithmetic part of the argument applies.
@@ -46,8 +46,8 @@ normalizers of the orders `B ∩ b Ô b⁻¹`, to which the arithmetic part of t
 * `Subalgebra.realBasis`: the `ℝ`-basis of `M₂(ℝ)` given by a `ℤ`-basis of an order.
 * `Subalgebra.shimuraStabilizerRotation`: the character `γ ↦ j(γ, τ) / conj j(γ, τ)` of the
   stabilizer of `τ` in `Γ_H^+`.
-* `Subalgebra.shimuraStabilizer` (LMFDB `shimcurve.elliptic_points`): the stabilizer group `Γ_τ`
-  of the point of `X_H` given by `τ`.
+* `Subalgebra.shimuraStabilizer` (LMFDB `shimcurve.elliptic_points`): the stabilizer group `Γ_τ` of
+  the point of `X_H` given by `τ`.
 * `Subalgebra.shimuraStabilizerOrder` (LMFDB `shimcurve.elliptic_points`): the order of the
   stabilizer group of a point of `Γ_H^+ \ ℍ`, independent of the representative.
 * `Subalgebra.shimuraStabilizerEquivRange`: the isomorphism of `Γ_τ` with the image of the
@@ -57,8 +57,8 @@ normalizers of the orders `B ∩ b Ô b⁻¹`, to which the arithmetic part of t
 
 * `AlgHom.linearIndependent_real_comp_basis`: a `ℚ`-algebra map `ι : B → M₂(ℝ)` from a central
   simple `ℚ`-algebra sends a `ℚ`-basis of `B` to `ℝ`-linearly independent matrices.
-* `Subalgebra.exists_trace_sq_eq_intCast_mul_det`: `tr(ι γ)² / det(ι γ)` is an integer for every
-  `γ` in the normalizer of an order.
+* `Subalgebra.exists_trace_sq_eq_intCast_mul_det`: `tr(ι γ)² / det(ι γ)` is an integer for every `γ`
+  in the normalizer of an order.
 * `Subalgebra.denom_div_conj_pow_four_eq_one_or_pow_six_eq_one`: for every positive-norm element of
   the normalizer of an order fixing `τ`, `j / conj j` is a root of unity of order dividing `4` or
   `6`.
@@ -180,9 +180,9 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] [IsCentral ℚ B] [IsSimpleRing B]
   (ι : B →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (x : B)
 
 /-- **A `ℚ`-algebra map `ι : B → M₂(ℝ)` from a central simple `ℚ`-algebra `B` sends a `ℚ`-basis of
-`B` to `ℝ`-linearly independent matrices**: `ι` extends to an `ℝ`-algebra map from `ℝ ⊗ B`, which
-is a simple ring (Tau Ceti's `IsSimpleRing.tensorProduct_of_isCentral_right`), so it is injective
-on `ℝ ⊗ B`, of which the elements `1 ⊗ bₖ` form an `ℝ`-basis. -/
+`B` to `ℝ`-linearly independent matrices**: `ι` extends to an `ℝ`-algebra map from `ℝ ⊗ B`, which is
+a simple ring (Tau Ceti's `IsSimpleRing.tensorProduct_of_isCentral_right`), so it is injective on
+`ℝ ⊗ B`, of which the elements `1 ⊗ bₖ` form an `ℝ`-basis. -/
 lemma linearIndependent_real_comp_basis {κ : Type*} (b : Basis κ ℚ B) :
     LinearIndependent ℝ fun k ↦ ι (b k) := by
   let ιR : ℝ ⊗[ℚ] B →ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ := lift (ofId ℝ _) ι fun r x ↦ by
@@ -298,8 +298,8 @@ lemma natCard_shimuraStabilizer_smul :
 variable (μ H ι) in
 /-- The **order of the stabilizer group** (LMFDB `shimcurve.elliptic_points`) of a point of the
 geometric component `Γ_H^+ \ ℍ` of the Shimura curve `X_H`: the order `Nat.card` of the stabilizer
-group `Γ_τ` of any representative `τ` of the orbit, which does not depend on the representative,
-the stabilizer groups of the points of an orbit being conjugate. It would be `0` for an infinite
+group `Γ_τ` of any representative `τ` of the orbit, which does not depend on the representative, the
+stabilizer groups of the points of an orbit being conjugate. It would be `0` for an infinite
 stabilizer, which does not happen for an order of a quaternion algebra over `ℚ`
 (`Subalgebra.shimuraStabilizerOrder_mem`). -/
 noncomputable def shimuraStabilizerOrder : orbitRel.Quotient (O.shimuraGammaPlus μ H ι) ℍ → ℕ :=
@@ -317,8 +317,8 @@ variable (ι) in
 /-- The **`ℝ`-basis `ι(x₁), …, ι(x₄)` of `M₂(ℝ)`** given by a `ℤ`-basis `x₁, …, x₄` of an order `O`
 of a quaternion algebra `B` over `ℚ`, for a `ℚ`-algebra map `ι : B → M₂(ℝ)`: the `ℤ`-basis is a
 `ℚ`-basis of `B` (`Module.Basis.extendOfIsFullLattice`), sent by `ι` to `ℝ`-linearly independent
-matrices (`AlgHom.linearIndependent_real_comp_basis`), so that `O` is a lattice in
-`B ⊗ ℝ ≅ M₂(ℝ)`. -/
+matrices (`AlgHom.linearIndependent_real_comp_basis`), so that `O` is a lattice in `B ⊗ ℝ ≅ M₂(ℝ)`.
+-/
 noncomputable def realBasis : Basis κ ℝ (Matrix (Fin 2) (Fin 2) ℝ) :=
   haveI : Submodule.IsFullLattice ℚ (toSubmodule O) := hO
   basisOfLinearIndependentOfCardEqFinrank' _
@@ -376,8 +376,8 @@ lemma exists_trace_sq_eq_intCast_mul_det (hB : finrank ℚ B = 4) (hO : O.IsQuat
 
 /-- **The automorphy factor of a positive-norm element of the normalizer of an order fixing `τ`
 gives a root of unity of order dividing `4` or `6`**, for an order `O` of a quaternion algebra `B`
-over `ℚ`: if `g = ι(v)`, for `v` in the normalizer `N_{B^×}(O)`, has positive determinant and
-fixes `τ`, then for `ζ = j / conj j`, `j = j(g, τ)`, the integer `t = tr(g)² / det(g)` satisfies
+over `ℚ`: if `g = ι(v)`, for `v` in the normalizer `N_{B^×}(O)`, has positive determinant and fixes
+`τ`, then for `ζ = j / conj j`, `j = j(g, τ)`, the integer `t = tr(g)² / det(g)` satisfies
 `(ζ + 1)² = t ζ` and `0 ≤ t ≤ 4`. This applies to the elements of any subgroup of positive-norm
 elements of `N_{B^×}(O)`, such as `Γ_H^+`. -/
 lemma denom_div_conj_pow_four_eq_one_or_pow_six_eq_one (hB : finrank ℚ B = 4)
@@ -472,8 +472,8 @@ lemma isCyclic_shimuraStabilizer (hB : finrank ℚ B = 4) (hO : O.IsQuaternionOr
     (O.shimuraStabilizerEquivRange μ H ι τ).symm.surjective
 
 /-- **The stabilizer group of a point of the Shimura curve `X_H` has order `1`, `2`, `3`, `4` or
-`6`** (LMFDB `shimcurve.elliptic_points`), for an order `O` of a quaternion algebra `B` over `ℚ`
-and any `ℚ`-algebra map `ι : B → M₂(ℝ)`; in particular it is finite. -/
+`6`** (LMFDB `shimcurve.elliptic_points`), for an order `O` of a quaternion algebra `B` over `ℚ` and
+any `ℚ`-algebra map `ι : B → M₂(ℝ)`; in particular it is finite. -/
 lemma natCard_shimuraStabilizer_mem (hB : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) :
     Nat.card (O.shimuraStabilizer μ H ι τ) ∈ ({1, 2, 3, 4, 6} : Finset ℕ) := by
   have : Finite (O.shimuraStabilizerRotation μ H ι τ).range :=
@@ -500,18 +500,16 @@ lemma quotientMk_mem_shimuraEllipticPoints_iff_natCard_mem (hB : finrank ℚ B =
   omega
 
 /-- **The stabilizer group of a point of the Shimura curve `X_H` has order `1`, `2`, `3`, `4` or
-`6`** (LMFDB `shimcurve.elliptic_points`), for a point `x` of the geometric component
-`Γ_H^+ \ ℍ`, an order `O` of a quaternion algebra `B` over `ℚ` and any `ℚ`-algebra map
-`ι : B → M₂(ℝ)`. -/
+`6`** (LMFDB `shimcurve.elliptic_points`), for a point `x` of the geometric component `Γ_H^+ \ ℍ`,
+an order `O` of a quaternion algebra `B` over `ℚ` and any `ℚ`-algebra map `ι : B → M₂(ℝ)`. -/
 lemma shimuraStabilizerOrder_mem (hB : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) :
     O.shimuraStabilizerOrder μ H ι x ∈ ({1, 2, 3, 4, 6} : Finset ℕ) :=
   Quotient.inductionOn x fun _ ↦ natCard_shimuraStabilizer_mem hB hO
 
 /-- **The elliptic points of the Shimura curve `X_H` are the points whose stabilizer group has order
-`2`, `3`, `4` or `6`** (LMFDB `shimcurve.elliptic_points`), on its geometric component
-`Γ_H^+ \ ℍ`, for an order `O` of a quaternion algebra `B` over `ℚ`: a point is elliptic exactly
-when its stabilizer group is nontrivial, and the stabilizer group has order `1`, `2`, `3`, `4` or
-`6`. -/
+`2`, `3`, `4` or `6`** (LMFDB `shimcurve.elliptic_points`), on its geometric component `Γ_H^+ \ ℍ`,
+for an order `O` of a quaternion algebra `B` over `ℚ`: a point is elliptic exactly when its
+stabilizer group is nontrivial, and the stabilizer group has order `1`, `2`, `3`, `4` or `6`. -/
 lemma mem_shimuraEllipticPoints_iff_shimuraStabilizerOrder_mem (hB : finrank ℚ B = 4)
     (hO : O.IsQuaternionOrder) : x ∈ O.shimuraEllipticPoints μ H ι ↔
     O.shimuraStabilizerOrder μ H ι x ∈ ({2, 3, 4, 6} : Finset ℕ) :=

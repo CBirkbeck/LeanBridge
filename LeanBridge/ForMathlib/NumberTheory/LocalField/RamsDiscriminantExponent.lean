@@ -6,14 +6,14 @@ import TauCeti.NumberTheory.LocalField.Different.Tower
 /-!
 # The discriminant exponent of an extension of local fields from its rams
 
-Let `L / K` be a finite separable extension of nonarchimedean local fields of residue
-characteristic `p`, which need not be Galois, with ramification index `e = ε p ^ w`, residue degree
-`f` and Herbrand invariant `(r_1, …, r_w)_ε^f`, whose means are
-`m_k = ∑_{j ≤ k} (p - 1) r_j / (ε p ^ j)`. Its different exponent is `d(L / K) = e - 1 + e m_w`
-and its discriminant exponent is `c = f (e - 1 + e m_w)`: so the last mean `m_w` is the mean `m` of
-`L / K` that LMFDB `lf.means` defines by `c = f (e - 1 + e m)`, and the discriminant exponent is
-determined by the Herbrand invariant, as LMFDB `lf.family_invariants` states for the extensions in
-a family `I / K`. For `L / K` Galois this is Hilbert's formula `d = ∑_{i ≥ 0} (#G_i - 1)`.
+Let `L / K` be a finite separable extension of nonarchimedean local fields of residue characteristic
+`p`, which need not be Galois, with ramification index `e = ε p ^ w`, residue degree `f` and
+Herbrand invariant `(r_1, …, r_w)_ε^f`, whose means are `m_k = ∑_{j ≤ k} (p - 1) r_j / (ε p ^ j)`.
+Its different exponent is `d(L / K) = e - 1 + e m_w` and its discriminant exponent is
+`c = f (e - 1 + e m_w)`: so the last mean `m_w` is the mean `m` of `L / K` that LMFDB `lf.means`
+defines by `c = f (e - 1 + e m)`, and the discriminant exponent is determined by the Herbrand
+invariant, as LMFDB `lf.family_invariants` states for the extensions in a family `I / K`. For
+`L / K` Galois this is Hilbert's formula `d = ∑_{i ≥ 0} (#G_i - 1)`.
 
 The proof computes in a finite Galois extension `M ⊇ L` of `K`, with group `G`, lower ramification
 groups `G_i` and `H = Gal(M / L)`, whose lower ramification groups are the `H_i = H ∩ G_i`.

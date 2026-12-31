@@ -15,8 +15,8 @@ The LMFDB describes a finite group `G` by a "Type - length" descriptor:
 * "Simple" if `G` is simple (and not of the above kinds);
 * "Non-solvable - n" otherwise, `n` the number of composition factors of `G`.
 
-The number of composition factors is the least length of a composition series of `G`; a finite
-group has one, and by the Jordan–Hölder theorem all composition series have the same length
+The number of composition factors is the least length of a composition series of `G`; a finite group
+has one, and by the Jordan–Hölder theorem all composition series have the same length
 (`Group.compositionLength_eq_length`).
 
 ## Main definitions
@@ -47,8 +47,8 @@ inductive TypeLength
 variable (G : Type*) [Group G]
 
 /-- The **composition length** of `G` (LMFDB `group.type`), its number of composition factors
-("Jordan factors"): the least length of a composition series of `G`, a subnormal series with
-simple factors (`0` if there is none). -/
+("Jordan factors"): the least length of a composition series of `G`, a subnormal series with simple
+factors (`0` if there is none). -/
 noncomputable def compositionLength : ℕ :=
   sInf {n | ∃ s : Subgroup.SubnormalSeries G, s.IsComposition ∧ s.length = n}
 

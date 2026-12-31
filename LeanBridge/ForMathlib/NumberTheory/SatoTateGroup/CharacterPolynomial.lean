@@ -11,16 +11,16 @@ Each irreducible character of `USp(2g)` is an integer polynomial in `a₁, …, 
 `E[χᵢ χⱼ]` are the integer linear combinations of the mixed moments `E[a₁^{e₁} ⋯ a_g^{e_g}]`
 corresponding to the terms of `χᵢ χⱼ` (LMFDB `st_group.moment_matrix`). The LMFDB computes the
 polynomials with the Brauer–Klimyk formula and the algorithm of Shieh, a method of computation that
-is not formalised; here they are read off the determinant of Koike and Terada, using
-`eᵢ = (-1)ⁱ aᵢ` and `e_{2g - i} = eᵢ` on `USp(2g)`. If `G` contains `-1`, the mixed moments of odd
-weighted degree vanish, so that these combinations only involve entries of the moment simplex. The
-knowls do not say why they vanish (LMFDB `st_group.moment_simplex`: "symmetry constraints") and
-a `SatoTateGroup` need not contain `-1`, the trivial group being one; but the Sato–Tate group of a
-motive of odd weight does, as its Hodge circle passes through `-1`.
+is not formalised; here they are read off the determinant of Koike and Terada, using `eᵢ = (-1)ⁱ aᵢ`
+and `e_{2g - i} = eᵢ` on `USp(2g)`. If `G` contains `-1`, the mixed moments of odd weighted degree
+vanish, so that these combinations only involve entries of the moment simplex. The knowls do not say
+why they vanish (LMFDB `st_group.moment_simplex`: "symmetry constraints") and a `SatoTateGroup` need
+not contain `-1`, the trivial group being one; but the Sato–Tate group of a motive of odd weight
+does, as its Hodge circle passes through `-1`.
 
 The coefficients `aᵢ` of the characteristic polynomial, read off Mathlib's universal characteristic
-polynomial `Matrix.charpoly.univ`, and the trace are polynomials in the entries of the matrices of
-a Sato–Tate group, and such random variables are continuous.
+polynomial `Matrix.charpoly.univ`, and the trace are polynomials in the entries of the matrices of a
+Sato–Tate group, and such random variables are continuous.
 
 ## Main definitions
 
@@ -223,9 +223,9 @@ lemma symplecticMomentMatrix_eq_sum (hw : Odd G.weight) : G.symplecticMomentMatr
 
 variable {G} {h : Circle →ₜ* G.toSubgroup} {hodge : ℕ → ℕ → ℕ} in
 /-- **In odd weight, a Hodge circle passes through `-1`**: if a continuous homomorphism
-`h : U(1) → G` has Hodge eigenvalues `h^{p,q}` vanishing off `p + q = w`, as the Hodge numbers of
-a motive of odd weight `w` do, then every eigenvalue `(-1)^{p-q}` of `h(-1)` is `-1`, and
-`h(-1)`, an involution, is `-1`. -/
+`h : U(1) → G` has Hodge eigenvalues `h^{p,q}` vanishing off `p + q = w`, as the Hodge numbers of a
+motive of odd weight `w` do, then every eigenvalue `(-1)^{p-q}` of `h(-1)` is `-1`, and `h(-1)`, an
+involution, is `-1`. -/
 lemma matrix_eq_neg_one_of_hasHodgeEigenvalues (hw : Odd G.weight)
     (hh : G.HasHodgeEigenvalues h hodge) (hpq : ∀ p q, hodge p q ≠ 0 → p + q = G.weight) :
     G.matrix (h (-1)) = -1 := by

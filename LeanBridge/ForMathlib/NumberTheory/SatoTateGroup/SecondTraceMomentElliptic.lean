@@ -7,13 +7,13 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.NormalizerCircle
 
 The second trace moment (LMFDB `st_group.second_trace_moment`) of a Sato–Tate group `G` is the
 expected value `E[t²]` of the square of the trace of a Haar-random element of `G`
-(`SatoTateGroup.secondTraceMoment`). By the knowl, for the Sato–Tate group of an abelian variety
-`A` over a number field `K` it is the dimension over `ℚ` of the endomorphism algebra `End(A) ⊗ ℚ`
-(LMFDB `ag.endomorphism_algebra`), for the endomorphisms defined over `K`. LeanBridge has no
-Sato–Tate groups of abelian varieties, but it describes those of elliptic curves explicitly, as
-LMFDB `ag.sato_tate_group` does (`WeierstrassCurve.satoTateGroup`: `SU(2)`, `U(1)` or `N(U(1))`,
-according to complex multiplication), and for them the statement is proved here, over every field
-of characteristic zero.
+(`SatoTateGroup.secondTraceMoment`). By the knowl, for the Sato–Tate group of an abelian variety `A`
+over a number field `K` it is the dimension over `ℚ` of the endomorphism algebra `End(A) ⊗ ℚ` (LMFDB
+`ag.endomorphism_algebra`), for the endomorphisms defined over `K`. LeanBridge has no Sato–Tate
+groups of abelian varieties, but it describes those of elliptic curves explicitly, as LMFDB
+`ag.sato_tate_group` does (`WeierstrassCurve.satoTateGroup`: `SU(2)`, `U(1)` or `N(U(1))`, according
+to complex multiplication), and for them the statement is proved here, over every field of
+characteristic zero.
 
 The three groups are computed first.
 * On `USp(2g)` with `g ≥ 1`, `E[t²] = 1`: the trace is the irreducible character of highest weight
@@ -155,8 +155,8 @@ lemma secondTraceMoment_satoTateU1 : satoTateU1.secondTraceMoment = 2 :=
     isSatoTateTorusMatrix_satoTateD
 
 /-- **The second trace moment of `N(U(1))` is `1`** (LMFDB `st_group.second_trace_moment`), the
-dimension of the endomorphism algebra `ℚ` of an elliptic curve with potential complex
-multiplication not defined over its field of definition. -/
+dimension of the endomorphism algebra `ℚ` of an elliptic curve with potential complex multiplication
+not defined over its field of definition. -/
 lemma secondTraceMoment_satoTateNU1 : satoTateNU1.secondTraceMoment = 1 :=
   integral_trace_sq_eq_one_of_le_ambientGroup (H := satoTateNU1.toSubgroup)
     satoTateNU1.le_ambientGroup (.inl isSatoTateTorusMatrix_satoTateD)

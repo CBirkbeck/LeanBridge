@@ -5,30 +5,30 @@ import LeanBridge.ForMathlib.GroupTheory.Complete
 /-!
 # Complete groups are the direct factors of every group containing them as normal subgroups
 
-A complete group is a direct factor of every group in which it is a normal subgroup, its
-centralizer being a normal complement (`Subgroup.isComplement'_centralizer`). Conversely (Baer), a
-group `G` that is a direct factor of every group containing it as a normal subgroup is complete.
-Its automorphisms are inner, as `G` is a direct factor of its holomorph `G ⋊ Aut(G)`
-(`Group.surjective_conj_of_isComplement'`). Its centre is trivial: a central element `z` becomes
-the commutator `c = ⁅(1, 0, 0), (0, 1, 0)⁆ = (0, 0, 1)` of the Heisenberg group `H(ℤ)`, which is
-central and of infinite order, in the central product `(G × H(ℤ)) / ⟨(z, c⁻¹)⟩`. There `G` is a
-normal subgroup, and a retraction onto `G` along a normal complement sends `H(ℤ)`, which
-centralizes `G`, into the centre of `G`, hence the commutator `c`, that is `z`, to `1`.
+A complete group is a direct factor of every group in which it is a normal subgroup, its centralizer
+being a normal complement (`Subgroup.isComplement'_centralizer`). Conversely (Baer), a group `G`
+that is a direct factor of every group containing it as a normal subgroup is complete. Its
+automorphisms are inner, as `G` is a direct factor of its holomorph `G ⋊ Aut(G)`
+(`Group.surjective_conj_of_isComplement'`). Its centre is trivial: a central element `z` becomes the
+commutator `c = ⁅(1, 0, 0), (0, 1, 0)⁆ = (0, 0, 1)` of the Heisenberg group `H(ℤ)`, which is central
+and of infinite order, in the central product `(G × H(ℤ)) / ⟨(z, c⁻¹)⟩`. There `G` is a normal
+subgroup, and a retraction onto `G` along a normal complement sends `H(ℤ)`, which centralizes `G`,
+into the centre of `G`, hence the commutator `c`, that is `z`, to `1`.
 
 Groups are embedded in groups of their own universe.
 
 ## Main results
 
-* `Group.IsComplete.isComplement'_centralizer_range` (LMFDB `group.complete`): a complete group is
-  a direct factor of every group containing it as a normal subgroup, with the centralizer as a
-  normal complement.
+* `Group.IsComplete.isComplement'_centralizer_range` (LMFDB `group.complete`): a complete group is a
+  direct factor of every group containing it as a normal subgroup, with the centralizer as a normal
+  complement.
 * `Group.center_eq_bot_of_forall_exists_isComplement'`: a group that is a direct factor of every
   group containing it as a normal subgroup has trivial centre.
 * `Group.surjective_conj_of_forall_exists_isComplement'`: all automorphisms of such a group are
   inner.
-* `Group.isComplete_iff_forall_exists_isComplement'` (LMFDB `group.complete`): **Baer's theorem**,
-  a group is complete if and only if it is a direct factor of every group containing it as a
-  normal subgroup.
+* `Group.isComplete_iff_forall_exists_isComplement'` (LMFDB `group.complete`): **Baer's theorem**, a
+  group is complete if and only if it is a direct factor of every group containing it as a normal
+  subgroup.
 
 ## References
 
@@ -47,9 +47,9 @@ namespace Group
 
 variable {G : Type u} [Group G]
 
-/-- **A complete group is a direct factor of every group containing it as a normal subgroup**
-(LMFDB `group.complete`), in any universe: the image of an injective homomorphism `f : G →* H` is
-complete, so if it is normal, its centralizer, a normal subgroup, is a complement
+/-- **A complete group is a direct factor of every group containing it as a normal subgroup** (LMFDB
+`group.complete`), in any universe: the image of an injective homomorphism `f : G →* H` is complete,
+so if it is normal, its centralizer, a normal subgroup, is a complement
 (`Subgroup.isComplement'_centralizer`). -/
 lemma IsComplete.isComplement'_centralizer_range [IsComplete G] {H : Type v} [Group H] {f : G →* H}
     (hf : Function.Injective f) [f.range.Normal] : f.range.IsComplement' (centralizer f.range) :=
@@ -68,8 +68,8 @@ private lemma zpow_heisenberg (k : ℤ) : (⟨0, 0, 1⟩ : HeisenbergGroup ℤ) 
 
 /-- **A group that is a direct factor of every group containing it as a normal subgroup has trivial
 centre.** A central element `z` is identified with the central commutator `c = (0, 0, 1)` of the
-Heisenberg group `H(ℤ)` in the central product `(G × H(ℤ)) / ⟨(z, c⁻¹)⟩`, in which `G` is normal;
-a retraction onto `G` sends `H(ℤ)` into the centre of `G`, hence `c = z` to `1`. -/
+Heisenberg group `H(ℤ)` in the central product `(G × H(ℤ)) / ⟨(z, c⁻¹)⟩`, in which `G` is normal; a
+retraction onto `G` sends `H(ℤ)` into the centre of `G`, hence `c = z` to `1`. -/
 lemma center_eq_bot_of_forall_exists_isComplement' (h : ∀ (H : Type u) [Group H] (f : G →* H),
     Function.Injective f → f.range.Normal → ∃ K : Subgroup H, K.Normal ∧ f.range.IsComplement' K) :
     center G = ⊥ := by

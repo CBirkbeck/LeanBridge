@@ -19,9 +19,9 @@ Fourier–Bessel functions of the frequencies `σ(α) / (δ σ(ϖ))` with coeffi
 `σ(𝒪_K) / (δ σ(ϖ))`, dual to `σ(ϖ𝒪_K)`, on which Fourier–Bessel series are unique
 (`eq_zero_of_hasSum_smul_bianchiWhittakerFunction`). So if
 `∑_β F ∣_k s⁻¹ (1, β; 0, ϖ) + F ∣_k s⁻¹ (ϖ, 0; 0, 1) = a F`, comparing the coefficients of the
-frequency `σ(ϖα) / (δ σ(ϖ)) = σ(α) / δ`, at which every character value `ψ(σ(αβ) / δ)` is `1`,
-gives `a c(α) = n |ϖ|^{-(k/2+1)} c(ϖα) + |ϖ|^{k/2+1} c(α / ϖ)`, `n` being the number of
-representatives `β` and `c(α / ϖ) = 0` unless `ϖ ∣ α`
+frequency `σ(ϖα) / (δ σ(ϖ)) = σ(α) / δ`, at which every character value `ψ(σ(αβ) / δ)` is `1`, gives
+`a c(α) = n |ϖ|^{-(k/2+1)} c(ϖα) + |ϖ|^{k/2+1} c(α / ϖ)`, `n` being the number of representatives
+`β` and `c(α / ϖ) = 0` unless `ϖ ∣ α`
 (`HasBianchiWhittakerExpansion.mul_coeff_eq_of_sum_bianchiSlash_eq`); in particular
 `a c(1) = n |ϖ|^{-(k/2+1)} c(ϖ)` when `ϖ` is not a unit
 (`HasBianchiWhittakerExpansion.mul_coeff_one_eq_of_sum_bianchiSlash_eq`).
@@ -44,8 +44,8 @@ prime `𝔭 ∤ 𝔑`, in every weight, the statement of LMFDB `mf.bianchi.newfo
 
 ## Main results
 
-* `HyperbolicThreeSpace.HasBianchiWhittakerExpansion.mul_coeff_eq_of_sum_bianchiSlash_eq`: the
-  Hecke relation `a c(α) = n |ϖ|^{-(k/2+1)} c(ϖα) + |ϖ|^{k/2+1} c(α / ϖ)`.
+* `HyperbolicThreeSpace.HasBianchiWhittakerExpansion.mul_coeff_eq_of_sum_bianchiSlash_eq`: the Hecke
+  relation `a c(α) = n |ϖ|^{-(k/2+1)} c(ϖα) + |ϖ|^{k/2+1} c(α / ϖ)`.
 * `HyperbolicThreeSpace.HasBianchiWhittakerExpansion.mul_coeff_one_eq_of_sum_bianchiSlash_eq`: its
   case `α = 1`, `a c(1) = n |ϖ|^{-(k/2+1)} c(ϖ)`.
 * `HyperbolicThreeSpace.HasBianchiWhittakerExpansion.mul_coeff_eq_of_bianchiHeckeTPrime`: the Hecke
@@ -303,11 +303,11 @@ variable {𝔭 : Ideal (𝓞 K)} (σ) [IsPrincipalIdealRing (𝓞 K)] [NeZero �
 
 /-- **The Hecke operator `T_𝔭` on the Fourier–Bessel coefficients of an eigenform** (LMFDB
 `mf.bianchi.newform`): for an imaginary quadratic field `K` whose ring of integers is a principal
-ideal domain, even `k`, a prime `𝔭 = (ϖ)` of `𝒪_K` with `𝔭 ⊔ 𝔑 = 𝒪_K` and a Bianchi modular form
-`F` of weight `k` and level `Γ₀(𝔑)` with Fourier–Bessel coefficients `c` (for the square root
-`Δ^{1/2}` of `BianchiNewformOfWeight`) such that `T_𝔭 F = a F` (`bianchiHeckeTPrime`), for every
-`α ≠ 0`, `a c(α) = n |ϖ|^{-(k/2+1)} c(ϖα) + |ϖ|^{k/2+1} c(α / ϖ)`, where `n` is the number of
-elements of `𝒪_K / 𝔭` and `c(α / ϖ) = 0` unless `ϖ ∣ α`. -/
+ideal domain, even `k`, a prime `𝔭 = (ϖ)` of `𝒪_K` with `𝔭 ⊔ 𝔑 = 𝒪_K` and a Bianchi modular form `F`
+of weight `k` and level `Γ₀(𝔑)` with Fourier–Bessel coefficients `c` (for the square root `Δ^{1/2}`
+of `BianchiNewformOfWeight`) such that `T_𝔭 F = a F` (`bianchiHeckeTPrime`), for every `α ≠ 0`,
+`a c(α) = n |ϖ|^{-(k/2+1)} c(ϖα) + |ϖ|^{k/2+1} c(α / ϖ)`, where `n` is the number of elements of
+`𝒪_K / 𝔭` and `c(α / ϖ) = 0` unless `ϖ ∣ α`. -/
 lemma HasBianchiWhittakerExpansion.mul_coeff_eq_of_bianchiHeckeTPrime (hK : finrank ℚ K = 2)
     (hk : Even k) {G : bianchiModularForms σ 𝔑.gamma0GL k}
     (hc : HasBianchiWhittakerExpansion σ ((discr K : ℂ) ^ (2⁻¹ : ℂ)) k (extend G) c) (h𝔭 : 𝔭 ≠ ⊥)
@@ -339,11 +339,11 @@ end
 
 variable [IsPrincipalIdealRing (𝓞 K)] [NeZero 𝔑]
 
-/-- **Bianchi newforms have even weight** (LMFDB `mf.bianchi.newform`, `mf.bianchi.weight`): over
-an imaginary quadratic field, the weight `k` of a Bianchi newform (`BianchiNewformOfWeight`) is
-even, as a form of odd weight vanishes (`IsBianchiSlashInvariant.eq_zero_of_odd`) and the
-Fourier–Bessel coefficients of `0` vanish (`HasBianchiWhittakerExpansion.eq_zero`), while a newform
-has `c(1) = 1`. -/
+/-- **Bianchi newforms have even weight** (LMFDB `mf.bianchi.newform`, `mf.bianchi.weight`): over an
+imaginary quadratic field, the weight `k` of a Bianchi newform (`BianchiNewformOfWeight`) is even,
+as a form of odd weight vanishes (`IsBianchiSlashInvariant.eq_zero_of_odd`) and the Fourier–Bessel
+coefficients of `0` vanish (`HasBianchiWhittakerExpansion.eq_zero`), while a newform has `c(1) = 1`.
+-/
 lemma BianchiNewformOfWeight.even (G : BianchiNewformOfWeight σ k 𝔑) (hK : finrank ℚ K = 2) :
     Even k := by
   rcases exists_im_ne_zero_of_isTotallyComplex σ with ⟨x, hx⟩
@@ -359,11 +359,11 @@ variable (G : BianchiNewformOfWeight σ k 𝔑) (𝔭 : {𝔭 : Ideal (𝓞 K) /
 weight `k` and level `Γ₀(𝔑)` over an imaginary quadratic field `K` of class number `1`
 (`BianchiNewformOfWeight`; `k` is even, `BianchiNewformOfWeight.even`), a prime `𝔭 = (ϖ)` of `𝒪_K`
 not dividing the level, `𝔑 ⊄ 𝔭`, and `α ≠ 0`, the eigenvalue `a_𝔭` of the arithmetic Hecke operator
-`N(𝔭)^{(k-2)/4} T_𝔭` (`bianchiHeckeTPrimeArith`) satisfies
-`a_𝔭 c(α) = c(ϖα) + N(𝔭)^{k/2} c(α / ϖ)`, where `c(α / ϖ) = 0` unless `ϖ ∣ α`: the relation of
-`HasBianchiWhittakerExpansion.mul_coeff_eq_of_bianchiHeckeTPrime`, as `𝒪_K / 𝔭` has
-`N(𝔭) = |ϖ|²` elements (`HilbertModularForm.natCard_heckeTranslations` and the product formula for
-the unique infinite place of `K`). -/
+`N(𝔭)^{(k-2)/4} T_𝔭` (`bianchiHeckeTPrimeArith`) satisfies `a_𝔭 c(α) = c(ϖα) + N(𝔭)^{k/2} c(α / ϖ)`,
+where `c(α / ϖ) = 0` unless `ϖ ∣ α`: the relation of
+`HasBianchiWhittakerExpansion.mul_coeff_eq_of_bianchiHeckeTPrime`, as `𝒪_K / 𝔭` has `N(𝔭) = |ϖ|²`
+elements (`HilbertModularForm.natCard_heckeTranslations` and the product formula for the unique
+infinite place of `K`). -/
 lemma BianchiNewformOfWeight.eigenvalue_mul_coeff_eq (hK : finrank ℚ K = 2) (h𝔭𝔑 : ¬𝔑 ≤ 𝔭.1)
     (hα : α ≠ 0) : G.eigenvalue 𝔭 * G.coeff α = G.coeff (IsPrincipal.generator 𝔭.1 * α) +
       (Ideal.absNorm 𝔭.1 : ℂ) ^ (k / 2) *

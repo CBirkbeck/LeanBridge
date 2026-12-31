@@ -38,17 +38,17 @@ is proved in `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.Killin
 
 ## Main results
 
-* `HyperbolicThreeSpace.cosh_dist` (LMFDB `mf.bianchi.hyperbolic3space`): the hyperbolic distance
-  in coordinates.
+* `HyperbolicThreeSpace.cosh_dist` (LMFDB `mf.bianchi.hyperbolic3space`): the hyperbolic distance in
+  coordinates.
 * `HyperbolicThreeSpace.quaternionEmbedding_add_mul` and
   `HyperbolicThreeSpace.quaternionEmbedding_coe` (LMFDB `mf.bianchi.hyperbolic3space`): the
   embedding sends `x + yj` to `!![x, -y; ȳ, x̄]`, and `x ∈ ℂ` to `!![x, 0; 0, x̄]`.
-* `HyperbolicThreeSpace.quaternionEmbedding_injective` (LMFDB `mf.bianchi.hyperbolic3space`): it
-  is injective.
+* `HyperbolicThreeSpace.quaternionEmbedding_injective` (LMFDB `mf.bianchi.hyperbolic3space`): it is
+  injective.
 * `HyperbolicThreeSpace.tensorQuaternionEquiv_tmul` (LMFDB `mf.bianchi.hyperbolic3space`): the
   isomorphism `ℂ ⊗_ℝ ℍ ≃ M₂(ℂ)` sends `x ⊗ q` to `x` times the image of `q` under the embedding.
-* `HyperbolicThreeSpace.quaternionEmbedding_toQuaternion` (LMFDB `mf.bianchi.hyperbolic3space`):
-  the matrix of a point `(x, y)` of `ℋ₃` is `!![x, -y; y, x̄]`.
+* `HyperbolicThreeSpace.quaternionEmbedding_toQuaternion` (LMFDB `mf.bianchi.hyperbolic3space`): the
+  matrix of a point `(x, y)` of `ℋ₃` is `!![x, -y; y, x̄]`.
 
 ## References
 
@@ -109,8 +109,8 @@ lemma quaternionEmbedding_coe : quaternionEmbedding x = !![x, 0; 0, conj x] := b
     simp [quaternionEmbedding, Basis.lift, quaternionMatrixBasis, Algebra.algebraMap_eq_smul_one,
       Complex.ext_iff]
 
-/-- **The embedding of the quaternions** (LMFDB `mf.bianchi.hyperbolic3space`): it sends
-`x + yj` to `!![x, -y; ȳ, x̄]`, for `x, y ∈ ℂ`. -/
+/-- **The embedding of the quaternions** (LMFDB `mf.bianchi.hyperbolic3space`): it sends `x + yj` to
+`!![x, -y; ȳ, x̄]`, for `x, y ∈ ℂ`. -/
 lemma quaternionEmbedding_add_mul :
     quaternionEmbedding (x + y * ⟨0, 0, 1, 0⟩) = !![x, -y; conj y, conj x] := by
   have hj : quaternionEmbedding ⟨0, 0, 1, 0⟩ = !![0, -1; 1, 0] := by
@@ -141,8 +141,8 @@ lemma tensorQuaternionEquiv_tmul (q : ℍ[ℝ]) :
     tensorQuaternionEquiv (x ⊗ₜ q) = x • quaternionEmbedding q :=
   rfl
 
-/-- **The matrix of a point of `ℋ₃`** (LMFDB `mf.bianchi.hyperbolic3space`): the quaternion
-`x + yj` of a point `(x, y)` of hyperbolic 3-space is sent to `!![x, -y; y, x̄]`. -/
+/-- **The matrix of a point of `ℋ₃`** (LMFDB `mf.bianchi.hyperbolic3space`): the quaternion `x + yj`
+of a point `(x, y)` of hyperbolic 3-space is sent to `!![x, -y; y, x̄]`. -/
 lemma quaternionEmbedding_toQuaternion : quaternionEmbedding (toQuaternion z) =
     !![z.coords.1, -(z.coords.2 : ℂ); (z.coords.2 : ℂ), conj z.coords.1] := by
   have h : toQuaternion z = z.coords.1 + (z.coords.2 : ℂ) * ⟨0, 0, 1, 0⟩ := by

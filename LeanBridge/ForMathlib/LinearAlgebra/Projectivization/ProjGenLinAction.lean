@@ -4,12 +4,11 @@ import Mathlib.LinearAlgebra.Projectivization.Action
 # `PGL(n, K)` as the group of linear automorphisms of projective space
 
 The projective general linear group `PGL(n, K) = GL(n, K) / {scalars}`, Mathlib's
-`Matrix.ProjGenLinGroup`, acts on the projective space `ℙ(Kⁿ)` of lines in `Kⁿ`, which has
-dimension `n - 1` (LMFDB `group.linear`). The action is faithful: an invertible matrix fixing every
-line has every nonzero vector as an eigenvector, so it is a scalar matrix. Hence `PGL(n, K)` is
-isomorphic to the group of the permutations of `ℙ(Kⁿ) = ℙ^{n-1}(K)` induced by the invertible
-linear maps of `Kⁿ`, the linear automorphisms of `ℙ^{n-1}(K)`; the LMFDB's "projective `n`-space"
-is off by one.
+`Matrix.ProjGenLinGroup`, acts on the projective space `ℙ(Kⁿ)` of lines in `Kⁿ`, which has dimension
+`n - 1` (LMFDB `group.linear`). The action is faithful: an invertible matrix fixing every line has
+every nonzero vector as an eigenvector, so it is a scalar matrix. Hence `PGL(n, K)` is isomorphic to
+the group of the permutations of `ℙ(Kⁿ) = ℙ^{n-1}(K)` induced by the invertible linear maps of `Kⁿ`,
+the linear automorphisms of `ℙ^{n-1}(K)`; the LMFDB's "projective `n`-space" is off by one.
 
 ## Main definitions
 
@@ -20,8 +19,8 @@ is off by one.
 
 * `Matrix.ProjGenLinGroup.toPermHom_injective` (LMFDB `group.linear`): `PGL(n, K)` acts faithfully
   on `ℙ(Kⁿ)`.
-* `Matrix.ProjGenLinGroup.range_toPermHom` (LMFDB `group.linear`): the permutations of `ℙ(Kⁿ)`
-  given by `PGL(n, K)` are those given by `GL(n, K)`.
+* `Matrix.ProjGenLinGroup.range_toPermHom` (LMFDB `group.linear`): the permutations of `ℙ(Kⁿ)` given
+  by `PGL(n, K)` are those given by `GL(n, K)`.
 -/
 
 open MulAction Projectivization
@@ -69,8 +68,8 @@ lemma range_toPermHom :
 
 variable (ι K) in
 /-- **`PGL(n, K)` is the group of linear automorphisms of `ℙ^{n-1}(K) = ℙ(Kⁿ)`** (LMFDB
-`group.linear`): the isomorphism with the group of the permutations of `ℙ(Kⁿ)` induced by
-invertible linear maps of `Kⁿ`, through the faithful action of `PGL(n, K)`. -/
+`group.linear`): the isomorphism with the group of the permutations of `ℙ(Kⁿ)` induced by invertible
+linear maps of `Kⁿ`, through the faithful action of `PGL(n, K)`. -/
 noncomputable def mulEquivRangeToPermHom : PGL(ι, K) ≃* (toPermHom (GL ι K) (ℙ K (ι → K))).range :=
   (MonoidHom.ofInjective toPermHom_injective).trans (MulEquiv.subgroupCongr range_toPermHom)
 

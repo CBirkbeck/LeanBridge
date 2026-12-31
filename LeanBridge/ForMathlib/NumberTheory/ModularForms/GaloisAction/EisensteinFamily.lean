@@ -50,8 +50,8 @@ namespace TauCeti.GaloisAction
 variable {N K : ℕ}
 
 variable (K) in
-/-- The weight on residue pairs modulo `N` of the Eisenstein series `G_a`: the indicator function
-of `a` plus `(-1)^K` times the indicator function of `-a`. -/
+/-- The weight on residue pairs modulo `N` of the Eisenstein series `G_a`: the indicator function of
+`a` plus `(-1)^K` times the indicator function of `-a`. -/
 noncomputable def symWeight (a b : Fin 2 → ZMod N) : ℂ :=
   (if b = a then 1 else 0) + (-1) ^ K * if b = -a then 1 else 0
 
@@ -68,8 +68,8 @@ noncomputable def bernoulliValue (j : ZMod N) : ℚ :=
 
 variable (N K) in
 /-- The hypothesis on the weight `K` and the level `N` under which `θ_1` is a primitive element for
-`Γ₁(N)`: `K` is odd if `N ≥ 3`, where `-1 ∉ Γ₁(N)`, and `K` is even if `N ≤ 2`, where
-`-1 ∈ Γ₁(N)`. -/
+`Γ₁(N)`: `K` is odd if `N ≥ 3`, where `-1 ∉ Γ₁(N)`, and `K` is even if `N ≤ 2`, where `-1 ∈ Γ₁(N)`.
+-/
 def IsPrimitiveWeight : Prop :=
   (Odd K ∧ 3 ≤ N) ∨ (Even K ∧ N ≤ 2)
 

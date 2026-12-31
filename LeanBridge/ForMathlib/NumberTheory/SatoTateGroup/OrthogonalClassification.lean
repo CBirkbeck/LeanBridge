@@ -19,8 +19,8 @@ Classical Groups*, Chapter V; Fulton and Harris, *Representation Theory*, §19.5
 * An exponent vector is Weyl's monomial of an irreducible character if and only if its partition
   satisfies `λ'₁ + λ'₂ ≤ d`.
 
-So in even weight the order of the rows and columns of the moment matrix of a Sato–Tate group
-(LMFDB `st_group.moment_matrix`), which is the order of Weyl's monomials, is a linear order.
+So in even weight the order of the rows and columns of the moment matrix of a Sato–Tate group (LMFDB
+`st_group.moment_matrix`), which is the order of Weyl's monomials, is a linear order.
 
 Reading the highest weight of a character of `O(d)` as Weyl's partition is a convention of this
 formalisation. The knowl's words do not force it, and the LMFDB has no data in even weight. It is

@@ -7,8 +7,8 @@ import Mathlib.RingTheory.PowerSeries.Inverse
 
 An analytic L-function of degree `d` and conductor `N` has an Euler product
 `L(s) = ∏ₚ Lₚ(p ^ (-s))⁻¹` with `Lₚ(x) = 1 + a_p x + ⋯ + (-1) ^ d χ(p) x ^ d`, and the Dirichlet
-character `χ` modulo `N` is its central character. The axioms of an analytic L-function do not
-force the top coefficients of the Euler factors to come from a Dirichlet character, so the central
+character `χ` modulo `N` is its central character. The axioms of an analytic L-function do not force
+the top coefficients of the Euler factors to come from a Dirichlet character, so the central
 character is a predicate on Dirichlet characters modulo `N`; by Dirichlet's theorem on primes in
 arithmetic progressions there is at most one.
 
@@ -38,9 +38,9 @@ namespace AnalyticLFunction
 variable (L : AnalyticLFunction) {p : ℕ} {χ χ' : DirichletCharacter ℂ L.conductor}
 
 variable (p) in
-/-- The **Euler factor** `Lₚ(x)` of an analytic L-function at `p`, as a power series: the inverse
-of the local series `∑ₖ a_{pᵏ} xᵏ`, so that `L(s) = ∏ₚ Lₚ(p ^ (-s))⁻¹`. At a prime it is a
-polynomial of degree at most the degree of the L-function (`eulerFactor_eq`). -/
+/-- The **Euler factor** `Lₚ(x)` of an analytic L-function at `p`, as a power series: the inverse of
+the local series `∑ₖ a_{pᵏ} xᵏ`, so that `L(s) = ∏ₚ Lₚ(p ^ (-s))⁻¹`. At a prime it is a polynomial
+of degree at most the degree of the L-function (`eulerFactor_eq`). -/
 noncomputable def eulerFactor : ℂ⟦X⟧ :=
   (PowerSeries.mk fun k ↦ L.coeff (p ^ k))⁻¹
 
@@ -60,11 +60,11 @@ lemma coeff_degree_eulerFactor_of_dvd (hp : p.Prime) (hpN : p ∣ L.conductor) :
 
 variable (χ) in
 /-- A Dirichlet character `χ` modulo the conductor `N` is the **central character** (LMFDB
-`lfunction.central_character`) of an analytic L-function of degree `d` when every Euler factor
-has the form `Lₚ(x) = 1 + a_p x + ⋯ + (-1) ^ d χ(p) x ^ d`. At a prime `p ∣ N` both sides of the
+`lfunction.central_character`) of an analytic L-function of degree `d` when every Euler factor has
+the form `Lₚ(x) = 1 + a_p x + ⋯ + (-1) ^ d χ(p) x ^ d`. At a prime `p ∣ N` both sides of the
 condition vanish (`coeff_degree_eulerFactor_of_dvd`), so it is a condition on the primes `p ∤ N`.
-The axioms of an analytic L-function do not imply that such a character exists, but there is at
-most one (`IsCentralCharacter.eq`). -/
+The axioms of an analytic L-function do not imply that such a character exists, but there is at most
+one (`IsCentralCharacter.eq`). -/
 def IsCentralCharacter : Prop :=
   ∀ p : ℕ, p.Prime → PowerSeries.coeff L.degree (L.eulerFactor p) = (-1) ^ L.degree * χ p
 

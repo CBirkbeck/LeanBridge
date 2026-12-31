@@ -9,15 +9,15 @@ Let `G` be a subgroup of finite index of `SL(2, ℤ)` and `v : G → S¹` any mu
 `mf.multipliersystem`), of finite or infinite order. The space `S_k(G, v)` of cusp forms of weight
 `k` and multiplier `v` is finite-dimensional. For `v` of finite order this reduces to the trivial
 multiplier on `ker v`, a subgroup of finite index; in general, `ker v` has infinite index, and we
-use the norm. Fix a nonzero `f₀ ∈ S_k(G, v)` and representatives `r_q = q.out⁻¹` of the
-cosets `G r` of `G` in `SL(2, ℤ)`. Each translate `f₀ ∣[k] r_q γ` is a multiple of some
-`f₀ ∣[k] r_{q'}` by a value of `v`, so the norm `F₀ = ∏_q f₀ ∣[k] r_q` satisfies
-`F₀ ∣[km] γ = c(γ) F₀` for every `γ ∈ SL(2, ℤ)`, with `|c(γ)| = 1`. As `F₀ ≠ 0`, `c` is a
-character of `SL(2, ℤ)`, and the relations `S⁴ = 1` and `S³TSTS = T⁻¹` give `c¹² = 1`. The partial
-product `g₀ = ∏_{q ≠ G} f₀ ∣[k] r_q` transforms under `G` by `c / v`, so `H = g₀ F₀¹¹` transforms by
-`c¹² / v = 1 / v`, and `f ↦ f H` maps `S_k(G, v)` injectively (by the identity theorem, as
-`H ≠ 0`) into a space of cusp forms with trivial multiplier on `G`, which is finite-dimensional by
-Tau Ceti's `TauCeti.finiteDimensional_cuspForm_finiteIndex`.
+use the norm. Fix a nonzero `f₀ ∈ S_k(G, v)` and representatives `r_q = q.out⁻¹` of the cosets `G r`
+of `G` in `SL(2, ℤ)`. Each translate `f₀ ∣[k] r_q γ` is a multiple of some `f₀ ∣[k] r_{q'}` by a
+value of `v`, so the norm `F₀ = ∏_q f₀ ∣[k] r_q` satisfies `F₀ ∣[km] γ = c(γ) F₀` for every
+`γ ∈ SL(2, ℤ)`, with `|c(γ)| = 1`. As `F₀ ≠ 0`, `c` is a character of `SL(2, ℤ)`, and the relations
+`S⁴ = 1` and `S³TSTS = T⁻¹` give `c¹² = 1`. The partial product `g₀ = ∏_{q ≠ G} f₀ ∣[k] r_q`
+transforms under `G` by `c / v`, so `H = g₀ F₀¹¹` transforms by `c¹² / v = 1 / v`, and `f ↦ f H`
+maps `S_k(G, v)` injectively (by the identity theorem, as `H ≠ 0`) into a space of cusp forms with
+trivial multiplier on `G`, which is finite-dimensional by Tau Ceti's
+`TauCeti.finiteDimensional_cuspForm_finiteIndex`.
 
 ## Main results
 
@@ -26,8 +26,8 @@ Tau Ceti's `TauCeti.finiteDimensional_cuspForm_finiteIndex`.
 * `ModularForm.pow_twelve_eq_one`: a character of `SL(2, ℤ)` given by the transformation of a
   nonzero function has order dividing `12`.
 * `ModularForm.finiteDimensional_multiplierCuspSpace` (LMFDB `specialfunction.poincare`):
-  `S_k(G, v)` is finite-dimensional for every multiplier `v` on a subgroup `G` of finite index,
-  also registered as the instance `FiniteDimensional ℂ (multiplierCuspSpace k (multiplierMapGL v))`.
+  `S_k(G, v)` is finite-dimensional for every multiplier `v` on a subgroup `G` of finite index, also
+  registered as the instance `FiniteDimensional ℂ (multiplierCuspSpace k (multiplierMapGL v))`.
 -/
 
 open UpperHalfPlane Filter Function Matrix SpecialLinearGroup ModularGroup MulAction Subgroup
@@ -81,10 +81,10 @@ lemma prod_slash_out_inv_ne_zero (hf : MDiff f) (hf0 : f ≠ 0) (s : Finset (SL(
   rw [← (SlashAction.slash_one k f : f ∣[k] (1 : SL(2, ℤ)) = f), ← inv_mul_cancel q.out,
     SlashAction.slash_mul, hq, SlashAction.zero_slash]
 
-/-- **Characters of `SL(2, ℤ)` given by a transformation law have order dividing `12`**: if
-`F ≠ 0` and `F ∣[w] γ = c(γ) F` with `|c(γ)| = 1` for every `γ ∈ SL(2, ℤ)`, then `c` is a
-character and `c(γ)¹² = 1`, by the relations `S⁴ = 1` and `S³TSTS = T⁻¹` between the generators
-`S` and `T` of `SL(2, ℤ)`. -/
+/-- **Characters of `SL(2, ℤ)` given by a transformation law have order dividing `12`**: if `F ≠ 0`
+and `F ∣[w] γ = c(γ) F` with `|c(γ)| = 1` for every `γ ∈ SL(2, ℤ)`, then `c` is a character and
+`c(γ)¹² = 1`, by the relations `S⁴ = 1` and `S³TSTS = T⁻¹` between the generators `S` and `T` of
+`SL(2, ℤ)`. -/
 lemma pow_twelve_eq_one {w : ℤ} (hF0 : F ≠ 0) {c : SL(2, ℤ) → Circle}
     (hc : ∀ γ : SL(2, ℤ), F ∣[w] γ = (c γ : ℂ) • F) : c γ ^ 12 = 1 := by
   have hmul (γ δ : SL(2, ℤ)) : c (γ * δ) = c γ * c δ := by
@@ -120,11 +120,11 @@ lemma isBoundedAtImInfty_prod_slash (hf : f ∈ multiplierCuspSpace k (multiplie
 
 variable (k v) in
 /-- **Cusp forms with any multiplier form a finite-dimensional space** (LMFDB
-`specialfunction.poincare`, `mf.multipliersystem`): for a subgroup `G` of finite index of
-`SL(2, ℤ)` and any multiplier `v : G → S¹`, of finite or infinite order, the space `S_k(G, v)` of
-cusp forms of weight `k` and multiplier `v` is finite-dimensional. For a nonzero `f₀ ∈ S_k(G, v)`,
-multiplication by `H = g₀ F₀¹¹`, with `F₀` the norm of `f₀` and `g₀` its product over the cosets
-other than `G`, maps `S_k(G, v)` injectively into cusp forms with trivial multiplier on `G`. -/
+`specialfunction.poincare`, `mf.multipliersystem`): for a subgroup `G` of finite index of `SL(2, ℤ)`
+and any multiplier `v : G → S¹`, of finite or infinite order, the space `S_k(G, v)` of cusp forms of
+weight `k` and multiplier `v` is finite-dimensional. For a nonzero `f₀ ∈ S_k(G, v)`, multiplication
+by `H = g₀ F₀¹¹`, with `F₀` the norm of `f₀` and `g₀` its product over the cosets other than `G`,
+maps `S_k(G, v)` injectively into cusp forms with trivial multiplier on `G`. -/
 lemma finiteDimensional_multiplierCuspSpace :
     FiniteDimensional ℂ (multiplierCuspSpace k (multiplierMapGL v)) := by
   classical

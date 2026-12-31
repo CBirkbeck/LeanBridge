@@ -33,8 +33,8 @@ orientation of a Riemann surface then shows that `H₁(X(Γ); ℚ)` has dimensio
 
 ## Main results
 
-* `ModularGroup.finiteCWType_compl_of_finite`: `X(1)` minus finitely many points has finite CW
-  type. Hence the instance `FiniteCWType` on the quotient of the free locus of the level-one group.
+* `ModularGroup.finiteCWType_compl_of_finite`: `X(1)` minus finitely many points has finite CW type.
+  Hence the instance `FiniteCWType` on the quotient of the free locus of the level-one group.
 * `ModularGroup.eulerChar_compactifiedQuotient_eq_two_mul_sub_ramificationDegree`: the
   Riemann–Hurwitz formula `χ(X(Γ)) = 2 μ - R` for `X(Γ) → X(1)`.
 * `ModularGroup.eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus`: `χ(X(Γ)) = 2 - 2 g`.
@@ -103,8 +103,8 @@ lemma riemannSurfaceGenus_eq_genus : riemannSurfaceGenus Γ = genus Γ :=
   RiemannSurface.genus_eq_of_eulerChar_eq <|
     eulerChar_compactifiedQuotient_eq_two_sub_two_mul_genus Γ
 
-/-- **The first rational Betti number of `X(Γ)` is `2 g`**, where `g` is its genus: by the
-canonical homological orientation of the Riemann surface `X(Γ)`, `χ(X(Γ)) = 2 - dim H₁(X(Γ); ℚ)`. -/
+/-- **The first rational Betti number of `X(Γ)` is `2 g`**, where `g` is its genus: by the canonical
+homological orientation of the Riemann surface `X(Γ)`, `χ(X(Γ)) = 2 - dim H₁(X(Γ); ℚ)`. -/
 lemma finrank_singularHomology_one_compactifiedQuotient : finrank ℚ
     (((singularHomologyFunctor (ModuleCat.{0} ℚ) 1).obj (ModuleCat.of ℚ ℚ)).obj
       (TopCat.of (Γ.map sl2zToPSL2R).CompactifiedQuotient)) = 2 * riemannSurfaceGenus Γ := by

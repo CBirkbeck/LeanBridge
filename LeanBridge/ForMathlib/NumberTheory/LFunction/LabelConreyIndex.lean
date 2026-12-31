@@ -9,18 +9,18 @@ The LMFDB label of an L-function `L` has the form `d-N-q.k-x-y-i` (LMFDB `lfunct
 `q.k` is the Conrey label of the primitive Dirichlet character from which the central character of
 `L` is induced. `LeanBridge.ForMathlib.NumberTheory.LFunction.Label` formalises the prefix `d-N-q`
 of an analytic L-function (`AnalyticLFunction.labelPrefix`). Here we add the Conrey index `k`
-(`DirichletCharacter.lmfdbConreyIndex`, on Tau Ceti's Conrey labelling `TauCeti.conreyCharacter`)
-of the primitive character `χ.primitiveCharacter` inducing the central character `χ`, and assemble
-the label `d-N-q.k-x-y-i` with the spectral label `x-y` (`AnalyticLFunction.spectralLabel`) and a
-given index `i`. The index `i` tells apart L-functions that would otherwise have the same label: it
-is a numbering of the database, which the knowl does not specify. The conductor is written in
-decimal; the knowl's abbreviation `men` of some perfect powers `N = m ^ n`, a display convention,
-is not reproduced.
+(`DirichletCharacter.lmfdbConreyIndex`, on Tau Ceti's Conrey labelling `TauCeti.conreyCharacter`) of
+the primitive character `χ.primitiveCharacter` inducing the central character `χ`, and assemble the
+label `d-N-q.k-x-y-i` with the spectral label `x-y` (`AnalyticLFunction.spectralLabel`) and a given
+index `i`. The index `i` tells apart L-functions that would otherwise have the same label: it is a
+numbering of the database, which the knowl does not specify. The conductor is written in decimal;
+the knowl's abbreviation `men` of some perfect powers `N = m ^ n`, a display convention, is not
+reproduced.
 
 ## Main definitions
 
-* `AnalyticLFunction.centralCharacterConreyIndex` (LMFDB `lfunction.label`): the Conrey index `k`
-  of the primitive character inducing the central character.
+* `AnalyticLFunction.centralCharacterConreyIndex` (LMFDB `lfunction.label`): the Conrey index `k` of
+  the primitive character inducing the central character.
 * `AnalyticLFunction.conreyLabelPrefix` (LMFDB `lfunction.label`): the prefix `d-N-q.k` of the
   label.
 * `AnalyticLFunction.label` (LMFDB `lfunction.label`): the label `d-N-q.k-x-y-i`, given the index
@@ -86,8 +86,8 @@ lemma conreyLabelPrefix_zeta : zeta.conreyLabelPrefix = "1-1-1.1" := by
   rw [conreyLabelPrefix, labelPrefix_zeta, centralCharacterConreyIndex_zeta]
   rfl
 
-/-- **The label of the Riemann zeta function with index `0` is `1-1-1.1-r0-0-0`**, its LMFDB
-label. -/
+/-- **The label of the Riemann zeta function with index `0` is `1-1-1.1-r0-0-0`**, its LMFDB label.
+-/
 lemma label_zeta : zeta.label 0 = "1-1-1.1-r0-0-0" := by
   rw [label, conreyLabelPrefix_zeta, spectralLabel_zeta]
   rfl

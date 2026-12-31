@@ -16,14 +16,14 @@ universal if `Q(L) = ℤ`, and even universal if `Q(L) ⊇ 2ℤ`.
 
 Taken literally, neither condition ever holds for a positive definite lattice, for which
 `Q(L) ⊆ ℤ_{≥0}`; universality of a positive definite lattice is the classical condition
-`Q(L) = ℤ_{≥0}`, that `Q` represents every positive integer. Both conditions are therefore read
-here with the sign of `Q`: `L` is universal if `Q` represents every positive integer, and every
-negative integer as well as soon as `L` has a vector of negative norm, and similarly for even
-integers. For a positive semidefinite lattice this says `Q(L) = ℤ_{≥0}` (respectively
-`Q(L) ⊇ 2ℤ_{≥0}`), and for a lattice with a vector of negative norm, an indefinite lattice for
-instance, it is literally `Q(L) = ℤ` (respectively `Q(L) ⊇ 2ℤ`). The literal reading is thus only
-changed where it can never hold; in particular a negative definite lattice, of a signature `(0, n)`
-which the LMFDB does not store (its lattices have `n₊ ≥ n₋`), is never universal, as literally.
+`Q(L) = ℤ_{≥0}`, that `Q` represents every positive integer. Both conditions are therefore read here
+with the sign of `Q`: `L` is universal if `Q` represents every positive integer, and every negative
+integer as well as soon as `L` has a vector of negative norm, and similarly for even integers. For a
+positive semidefinite lattice this says `Q(L) = ℤ_{≥0}` (respectively `Q(L) ⊇ 2ℤ_{≥0}`), and for a
+lattice with a vector of negative norm, an indefinite lattice for instance, it is literally
+`Q(L) = ℤ` (respectively `Q(L) ⊇ 2ℤ`). The literal reading is thus only changed where it can never
+hold; in particular a negative definite lattice, of a signature `(0, n)` which the LMFDB does not
+store (its lattices have `n₊ ≥ n₋`), is never universal, as literally.
 
 ## Main definitions
 
@@ -42,8 +42,8 @@ which the LMFDB does not store (its lattices have `n₊ ≥ n₋`), is never uni
   `TauCeti.IntegralLattice.IsIndefinite.isEvenUniversal_iff`: the same for even universality, with
   `2ℤ_{≥0} ⊆ Q(L)` and `2ℤ ⊆ Q(L)`.
 * `TauCeti.IntegralLattice.IsEven.not_isUniversal`: an even lattice is never universal.
-* `TauCeti.IntegralLattice.isUniversal_unitLattice_fin_four`: the lattice `ℤ⁴` with the sum of
-  four squares is universal (Lagrange).
+* `TauCeti.IntegralLattice.isUniversal_unitLattice_fin_four`: the lattice `ℤ⁴` with the sum of four
+  squares is universal (Lagrange).
 -/
 
 namespace TauCeti.IntegralLattice
@@ -81,10 +81,10 @@ def IsUniversal : Prop :=
   ∀ n : ℤ, (0 < n ∨ ∃ x : L, L.integralNorm x < 0) → L.integralNorm.Represents n
 
 /-- An integral lattice `L` is **even universal** (LMFDB `lattice.quadratic_form`) if its quadratic
-form `Q` satisfies `Q(L) ⊇ 2ℤ`, read with the sign of `Q` as for `IsUniversal`: `Q` represents
-every positive even integer, and every negative even integer as well if `L` has a vector of
-negative norm. For a positive semidefinite lattice this is `Q(L) ⊇ 2ℤ_{≥0}`, and otherwise it is
-`Q(L) ⊇ 2ℤ` (`isEvenUniversal_iff_subset_range`, `isEvenUniversal_iff_subset_range_of_exists`). -/
+form `Q` satisfies `Q(L) ⊇ 2ℤ`, read with the sign of `Q` as for `IsUniversal`: `Q` represents every
+positive even integer, and every negative even integer as well if `L` has a vector of negative norm.
+For a positive semidefinite lattice this is `Q(L) ⊇ 2ℤ_{≥0}`, and otherwise it is `Q(L) ⊇ 2ℤ`
+(`isEvenUniversal_iff_subset_range`, `isEvenUniversal_iff_subset_range_of_exists`). -/
 def IsEvenUniversal : Prop :=
   ∀ n : ℤ, Even n → (0 < n ∨ ∃ x : L, L.integralNorm x < 0) → L.integralNorm.Represents n
 

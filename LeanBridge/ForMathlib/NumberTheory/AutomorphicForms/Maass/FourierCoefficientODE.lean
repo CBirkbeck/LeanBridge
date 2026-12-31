@@ -6,18 +6,17 @@ import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 /-!
 # The differential equation of the Fourier coefficients of a Maass form
 
-Let `f` be a smooth function on the upper half-plane with `f(z + 1) = f(z)` and
-`(Δ + λ) f = 0` for the hyperbolic Laplacian `Δ = y² (∂²/∂x² + ∂²/∂y²)`
-(`UpperHalfPlane.hyperbolicLaplacian`), such as a Maass form on `Γ₀(N)` with eigenvalue `λ`. Its
-`n`-th Fourier coefficient `a_n(y) = ∫_0^1 f(t + iy) e^{-2πint} dt` (the coefficient of the
-expansion `UpperHalfPlane.hasSum_fourierCoeffOn_mul_exp`) is twice differentiable, by
-differentiation under the integral sign, and solves `y² a_n'' + (λ - 4π²n²y²) a_n = 0`, by two
-integrations by parts in `x`. For `λ = 1/4 + R²` and `n ≠ 0`, if `a_n` and `a_n'` grow at most
-polynomially, then `a_n(y)` is a multiple of `√y K_{iR}(2π|n|y)`
-(`Complex.eq_div_mul_sqrt_mul_besselK_of_ode`): this is the `n`-th term of the Fourier expansion of
-a Maass form (LMFDB `mf.maass.mwf.fourierexpansion`, `mf.maass.mwf.coefficients`). The growth
-bound is a hypothesis here; it is replaced by an integrability condition implied by
-square-integrability on `Γ₀(N) \ ℍ` in
+Let `f` be a smooth function on the upper half-plane with `f(z + 1) = f(z)` and `(Δ + λ) f = 0` for
+the hyperbolic Laplacian `Δ = y² (∂²/∂x² + ∂²/∂y²)` (`UpperHalfPlane.hyperbolicLaplacian`), such as
+a Maass form on `Γ₀(N)` with eigenvalue `λ`. Its `n`-th Fourier coefficient
+`a_n(y) = ∫_0^1 f(t + iy) e^{-2πint} dt` (the coefficient of the expansion
+`UpperHalfPlane.hasSum_fourierCoeffOn_mul_exp`) is twice differentiable, by differentiation under
+the integral sign, and solves `y² a_n'' + (λ - 4π²n²y²) a_n = 0`, by two integrations by parts in
+`x`. For `λ = 1/4 + R²` and `n ≠ 0`, if `a_n` and `a_n'` grow at most polynomially, then `a_n(y)` is
+a multiple of `√y K_{iR}(2π|n|y)` (`Complex.eq_div_mul_sqrt_mul_besselK_of_ode`): this is the `n`-th
+term of the Fourier expansion of a Maass form (LMFDB `mf.maass.mwf.fourierexpansion`,
+`mf.maass.mwf.coefficients`). The growth bound is a hypothesis here; it is replaced by an
+integrability condition implied by square-integrability on `Γ₀(N) \ ℍ` in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspNewformExpansion`.
 
 ## Main results
@@ -116,8 +115,8 @@ lemma integral_exp_mul_deriv_deriv {g g' g'' : ℝ → ℂ} (hg : ∀ t, HasDeri
   linear_combination (4 * π ^ 2 * n ^ 2 * ∫ t in (0 : ℝ)..1,
     Complex.exp (-(2 * π * Complex.I * n) * t) * g t) * Complex.I_sq
 
-/-- **The differential equation of the Fourier coefficients** of a smooth function `f` on the
-upper half-plane with `f(z + 1) = f(z)` and `(Δ + λ) f = 0`: the `n`-th Fourier coefficient
+/-- **The differential equation of the Fourier coefficients** of a smooth function `f` on the upper
+half-plane with `f(z + 1) = f(z)` and `(Δ + λ) f = 0`: the `n`-th Fourier coefficient
 `a_n(y) = ∫_0^1 f(t + iy) e^{-2πint} dt` satisfies `y² a_n''(y) + (λ - 4π²n²y²) a_n(y) = 0`, where
 `a_n''(y) = ∫_0^1 ∂²f/∂y²(t + iy) e^{-2πint} dt` is its second derivative
 (`hasDerivAt_integral_comp_add_mul_I`). -/
@@ -181,10 +180,10 @@ variable {n} in
 /-- **The Fourier coefficients of a Maass form are multiples of `√y K_{iR}(2π|n|y)`**: for `f`
 smooth on the upper half-plane with `f(z + 1) = f(z)` and `(Δ + 1/4 + R²) f = 0`, and `n ≠ 0`, if
 the `n`-th Fourier coefficient `a_n(y) = ∫_0^1 f(t + iy) e^{-2πint} dt` and its derivative grow at
-most polynomially as `y → ∞`, then
-`a_n(y) = a_n(y₀) / (√y₀ K_{iR}(2π|n|y₀)) · √y K_{iR}(2π|n|y)` for every `y₀ > 0` with
-`K_{iR}(2π|n|y₀) ≠ 0` (such a `y₀` exists, `Complex.exists_besselK_ne_zero`): the exponentially
-growing solutions of `fourierCoeff_ode` are excluded. -/
+most polynomially as `y → ∞`, then `a_n(y) = a_n(y₀) / (√y₀ K_{iR}(2π|n|y₀)) · √y K_{iR}(2π|n|y)`
+for every `y₀ > 0` with `K_{iR}(2π|n|y₀) ≠ 0` (such a `y₀` exists,
+`Complex.exists_besselK_ne_zero`): the exponentially growing solutions of `fourierCoeff_ode` are
+excluded. -/
 lemma fourierCoeff_eq_div_mul_sqrt_mul_besselK (hf : ContDiffOn ℝ ∞ f {z | 0 < z.im})
     (hper : ∀ z : ℂ, 0 < z.im → f (z + 1) = f z) {R : ℂ}
     (hΔ : ∀ z : ℂ, 0 < z.im → hyperbolicLaplacian f z + maassEigenvalue R * f z = 0) (hn : n ≠ 0)

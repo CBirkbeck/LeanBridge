@@ -86,8 +86,8 @@ lemma maassSlash_im_rpow_mul_of_slash_eq (h𝒢 : 𝒢 ≤ 𝒮ℒ) (ht : (k : �
 /-- **Cusp forms as Maass forms**: if `f` is a cusp form of weight `k ∈ ℤ` and multiplier system `v`
 on a subgroup `𝒢` of finite index in `SL(2, ℤ)`, then `y^(k/2) f` is a Maass form of weight `k`,
 multiplier `v` and eigenvalue `(k/2)(1 - k/2)` on `𝒢`. Cuspidality enters through the bound
-`|f(z)| ≤ C y^(-k/2)`, which is Mathlib's `CuspFormClass.exists_bound` for the trivial
-multiplier. -/
+`|f(z)| ≤ C y^(-k/2)`, which is Mathlib's `CuspFormClass.exists_bound` for the trivial multiplier.
+-/
 lemma isMaassFormOfWeight_im_rpow_mul [𝒢.IsArithmetic] [𝒢.HasDetOne] (h𝒢 : 𝒢 ≤ 𝒮ℒ)
     (hf : f ∈ multiplierSpace k v) (hC : ∀ z : ℍ, ‖f z‖ ≤ C / z.im ^ (k / 2 : ℝ)) :
     IsMaassFormOfWeight 𝒢 k (fun u ↦ ((u.im ^ (k / 2 : ℝ) : ℝ) : ℂ) * f (ofComplex u))

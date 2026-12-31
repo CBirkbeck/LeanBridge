@@ -45,8 +45,8 @@ classes of the members partition `I / K`.
   polynomials of a member of `I / K`, read over the residue field of `K_f`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.galoisSubfamily` (LMFDB `lf.subfamily`): the
   subfamily corresponding to `𝒜` up to the action of `Gal(K_f / K)`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.subfamilies` (LMFDB `lf.subfamily`): the
-  subfamilies of the classes of the members of `I / K`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.subfamilies` (LMFDB `lf.subfamily`): the subfamilies
+  of the classes of the members of `I / K`.
 
 ## Main results
 
@@ -78,8 +78,8 @@ classes of the members partition `I / K`.
 
 * J. Guàrdia, J. W. Jones, K. Keating, S. Pauli, D. P. Roberts and D. Roe, *Families of p-adic
   fields*, arXiv:2507.02360, §1.2 and §4.1.
-* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*,
-  Int. J. Number Theory 13 (2017); arXiv:1504.06671, Section 4.
+* S. Pauli and B. Sinclair, *Enumerating extensions of (π)-adic fields with given invariants*, Int.
+  J. Number Theory 13 (2017); arXiv:1504.06671, Section 4.
 -/
 
 open Polynomial TauCeti ValuativeRel
@@ -96,10 +96,10 @@ section Twist
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
   {E E' : IntermediateField K (AlgebraicClosure K)} (f : ℕ) (σ : E ≃ₐ[K] E')
 
-/-- The **restriction to `K_f`** of a `K`-isomorphism `σ : E ≃ E'` of extensions of a
-nonarchimedean local field `K` inside `K̄`: the restriction to the unramified extension `K_f` of `K`
-of degree `f` inside `K̄`, which is normal, of an automorphism of `K̄` extending `σ`. When `K_f ⊆ E`
-it is the restriction of `σ` to `K_f`. -/
+/-- The **restriction to `K_f`** of a `K`-isomorphism `σ : E ≃ E'` of extensions of a nonarchimedean
+local field `K` inside `K̄`: the restriction to the unramified extension `K_f` of `K` of degree `f`
+inside `K̄`, which is normal, of an automorphism of `K̄` extending `σ`. When `K_f ⊆ E` it is the
+restriction of `σ` to `K_f`. -/
 noncomputable def restrictUnramifiedExtension :
     Gal(unramifiedExtension K (AlgebraicClosure K) f/K) :=
   (σ.toAlgHom.liftNormal (AlgebraicClosure K)).restrictNormal' _
@@ -266,9 +266,9 @@ lemma IsInvariantOf.surjective_residueFieldHom : Function.Surjective
   rwa [algebraMap_residueField_eq] at hsurj
 
 /-- The **isomorphism of the residue field of `K_f` with that of an extension `E` in `I / K`**, for
-the unramified extension `K_f` of `K` of degree `f` inside `K̄`, `I = (r_1, …, r_w)_ε^f`: the map
-of residue fields induced by the inclusion `K_f ⊆ E`, which is bijective since `E` is totally
-ramified over `K_f`. -/
+the unramified extension `K_f` of `K` of degree `f` inside `K̄`, `I = (r_1, …, r_w)_ε^f`: the map of
+residue fields induced by the inclusion `K_f ⊆ E`, which is bijective since `E` is totally ramified
+over `K_f`. -/
 noncomputable def IsInvariantOf.residueFieldEquiv :
     𝓀[unramifiedExtension K (AlgebraicClosure K) I.f] ≃+* 𝓀[E] :=
   RingEquiv.ofBijective (inclusion (unramifiedExtension_le_of_isInvariantOf hE)).residueFieldHom
@@ -300,8 +300,8 @@ noncomputable def IsInvariantOf.residualClass :
     (ramificationPolynomial (minpoly (unramifiedExtension K E (inertiaDegree K E)) α) α) α
 
 /-- **The class of residual polynomials of an extension in `I / K`, read over `K_f`, is an orbit**:
-it is the orbit of the pairs `(h_i, A_i)` of `E` at `α`, read over the residue field of `K_f`,
-under the units of that field. -/
+it is the orbit of the pairs `(h_i, A_i)` of `E` at `α`, read over the residue field of `K_f`, under
+the units of that field. -/
 lemma IsInvariantOf.residualClass_eq_residualActOrbit :
     hE.residualClass α = residualActOrbit _ (hE.residualPairsOver α) := by
   rw [IsInvariantOf.residualClass, residualPolynomialClass_eq_residualActOrbit
@@ -411,11 +411,10 @@ def subfamilies : Set (ExtensionFamily K) :=
 open Set in
 /-- **The two readings of "whose list of residual polynomials is in `𝒜`" give the same subfamily**
 (LMFDB `lf.subfamily`): for every set `𝒜` of lists of polynomials over the residue field of `K_f`
-and every residue degree `f`, the subfamily of `I / K` defined with some member of a
-`K`-isomorphism class and some uniformiser is the subfamily defined up to the action of
-`Gal(K_f / K)` on the coefficients. If the list of `E` at `α` lies in the image of `𝒜` under `g`,
-then the list of the image of `E` under an automorphism of `K̄` restricting to `g⁻¹` on `K_f` lies
-in `𝒜`. -/
+and every residue degree `f`, the subfamily of `I / K` defined with some member of a `K`-isomorphism
+class and some uniformiser is the subfamily defined up to the action of `Gal(K_f / K)` on the
+coefficients. If the list of `E` at `α` lies in the image of `𝒜` under `g`, then the list of the
+image of `E` under an automorphism of `K̄` restricting to `g⁻¹` on `K_f` lies in `𝒜`. -/
 lemma subfamily_eq_galoisSubfamily : I.subfamily K 𝒜 = I.galoisSubfamily K 𝒜 := by
   refine Subset.antisymm ?_ ?_
   · rintro _ ⟨E, ⟨hE, α, hα, hmem⟩, rfl⟩
@@ -508,9 +507,9 @@ extensions in the family `I / K` inside `K̄`, for `I = (r_1, …, r_w)_ε^f` at
 characteristic of `K`, with uniformisers `α₀` and `α`. The class of `E` lies in the subfamily of
 `I / K` corresponding to the class `𝒜₀` of residual polynomials of `E₀` at `α₀`, read over the
 residue field of `K_f`, exactly when the class of `E` at `α` is the image of `𝒜₀` under an
-automorphism of the residue field induced by an element of `Gal(K_f / K)`, a power of Frobenius.
-The members of `I / K` are the images of `E` under the automorphisms of `K̄`, which twist its class
-by all these automorphisms, and two classes with the same slopes that meet are equal. -/
+automorphism of the residue field induced by an element of `Gal(K_f / K)`, a power of Frobenius. The
+members of `I / K` are the images of `E` under the automorphisms of `K̄`, which twist its class by
+all these automorphisms, and two classes with the same slopes that meet are equal. -/
 lemma mk_mem_subfamily_residualClass_iff (hp : ringChar 𝓀[K] = p) (hα : Irreducible α)
     (hα₀ : Irreducible α₀) : ⟦(⟨E, inferInstance⟩ : FiniteExtension K)⟧ ∈ I.subfamily K
       (hE₀.residualClass α₀) ↔ ∃ g : Gal(unramifiedExtension K (AlgebraicClosure K) I.f/K),

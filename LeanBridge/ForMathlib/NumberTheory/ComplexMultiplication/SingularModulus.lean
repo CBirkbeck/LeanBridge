@@ -88,8 +88,8 @@ lemma finrank_fieldRange_adjoin_weierstrassCurve_j (hK : finrank ℚ K = 2) (hσ
 
 /-- **The class number bounds the degree of the `j`-invariant** (LMFDB `ec.complex_multiplication`):
 `h(O) ≤ [ℚ(j(Λ)) : ℚ]` for every lattice `Λ` with multiplier ring `σ(O)`, so a number field contains
-the `j`-invariants of lattices with complex multiplication only by orders of bounded class
-number. -/
+the `j`-invariants of lattices with complex multiplication only by orders of bounded class number.
+-/
 lemma natCard_pic_le_finrank_adjoin_weierstrassCurve_j (hK : finrank ℚ K = 2) (hσ : ¬IsReal σ)
     (hL : L.lattice.leftOrder = O.toSubalgebra.map σ.toIntAlgHom) :
     Nat.card (Pic O) ≤ finrank ℚ ℚ⟮L.weierstrassCurve.j⟯ := by

@@ -31,8 +31,8 @@ strictly stronger condition than being perfect.
 * `ZLattice.minimalVectors_faceCentredCubicLattice`: its twelve minimal vectors.
 * `ZLattice.isPerfect_faceCentredCubicLattice` (LMFDB `lattice.perfect`,
   `lattice.spherical_design`): it is perfect.
-* `ZLattice.not_isStronglyPerfect_faceCentredCubicLattice` (LMFDB `lattice.spherical_design`): it
-  is not strongly perfect.
+* `ZLattice.not_isStronglyPerfect_faceCentredCubicLattice` (LMFDB `lattice.spherical_design`): it is
+  not strongly perfect.
 -/
 
 open MeasureTheory Metric Matrix MvPolynomial
@@ -245,10 +245,9 @@ lemma totalDegree_C_mul_X_add_C_mul_X_le (u v : ℝ) (i j : Fin 3) :
   refine (totalDegree_add _ _).trans (max_le ?_ ?_) <;> refine (totalDegree_mul _ _).trans ?_ <;>
     rw [totalDegree_C, totalDegree_X]
 
-/-- **The face-centred cubic lattice is not strongly perfect** (LMFDB
-`lattice.spherical_design`): its minimal vectors are not a spherical `4`-design, as the rotation
-`ZLattice.rotationThreeFourFive` changes the sum of `x₀⁴ + x₁⁴` over them but not its average over
-the sphere. -/
+/-- **The face-centred cubic lattice is not strongly perfect** (LMFDB `lattice.spherical_design`):
+its minimal vectors are not a spherical `4`-design, as the rotation `ZLattice.rotationThreeFourFive`
+changes the sum of `x₀⁴ + x₁⁴` over them but not its average over the sphere. -/
 lemma not_isStronglyPerfect_faceCentredCubicLattice :
     ¬IsStronglyPerfect faceCentredCubicLattice := by
   rintro ⟨-, hfin, hne, -, hpoly⟩

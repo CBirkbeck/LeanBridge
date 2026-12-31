@@ -18,9 +18,9 @@ out with the transformation laws of `φ`:
 * for `τ ∈ ℍ` there is `γ = (a, b; c, d) ∈ SL(2, ℤ)` with `Im γτ ≥ 1/2` and `|cτ + d| ≤ 1`, which
   gives `|φ(τ, u)| |cτ + d|^k ≤ C₀` for real `u`. As `|cτ + d| ≥ Im τ` when `Im τ ≤ 1`, this gives
   `|φ(τ, u)| ≤ C₀ (Im τ)^{-k}` for `k ≥ 0`, and `|φ(τ, u)| ≤ C₀` for `k ≤ 0`;
-* the coefficient `c(n, r) e^{-2πny}` is the Fourier coefficient of `(x, u) ↦ φ(x + iy, u)` on
-  the torus `(ℝ / ℤ)²`, so it is bounded by the supremum `C₀ y^{-k}`; take `y = 1/(1 + |n|)`.
-  For `k ≤ 0`, Bessel's inequality on the torus, applied to the `K` coefficients
+* the coefficient `c(n, r) e^{-2πny}` is the Fourier coefficient of `(x, u) ↦ φ(x + iy, u)` on the
+  torus `(ℝ / ℤ)²`, so it is bounded by the supremum `C₀ y^{-k}`; take `y = 1/(1 + |n|)`. For
+  `k ≤ 0`, Bessel's inequality on the torus, applied to the `K` coefficients
   `c(n + λr + Nλ², r + 2Nλ) = c(n, r)`, `0 ≤ λ < K`, gives `K |c(n, r)|² ≤ C₀² e^{4π}` for every
   `K`, so `c(n, r) = 0`.
 
@@ -575,8 +575,8 @@ private lemma natCast_mul_le_jacobiSupBound_sq (hN : 0 < N) (hφ : φ ∈ jacobi
   nlinarith [mul_le_mul_of_nonneg_left hnl Real.pi_pos.le]
 
 /-- **There are no nonzero Jacobi forms of weight `k ≤ 0` and index `N ≥ 1`**: for `k ≤ 0` the
-transformation laws give `|φ(τ, u)| ≤ C` for all `τ` and real `u`, so by Bessel's inequality on
-the torus at height `y`, `∑ |c(n_λ, r_λ)|² e^{-4πn_λ y} ≤ C²` over the `K` pairs
+transformation laws give `|φ(τ, u)| ≤ C` for all `τ` and real `u`, so by Bessel's inequality on the
+torus at height `y`, `∑ |c(n_λ, r_λ)|² e^{-4πn_λ y} ≤ C²` over the `K` pairs
 `(n_λ, r_λ) = (n + λr + Nλ², r + 2Nλ)`, `0 ≤ λ < K`, which carry the coefficient `c(n, r)`; with
 `y = 1/((|n| + |r| + N + 1) K²)` this gives `K |c(n, r)|² e^{-4π} ≤ C²` for every `K ≥ 1`. -/
 lemma eq_zero_of_mem_jacobiFormSpace_of_nonpos (hN : 0 < N) (hφ : φ ∈ jacobiFormSpace k N)

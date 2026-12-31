@@ -4,12 +4,12 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Basic
 # The image of the adelic Galois representation
 
 The image of the adelic Galois representation of an elliptic curve without potential complex
-multiplication over a number field is an open subgroup `H` of `GL₂(ℤ̂)`, here
-`∏_ℓ GL₂(ℤ_ℓ)` (`WeierstrassCurve.adelicGaloisRepresentationGL`), and the LMFDB records its level,
-its index and the genus of the modular curve `X_H`. The image depends on the bases of the Tate
-modules only up to conjugacy, and conjugation changes neither the level nor the index (this
-invariance is not formalised). The genus is not formalised: it needs the modular curve `X_H`, or the
-reduction of `H` to `GL₂(ℤ/Nℤ)` together with the coset counts of the LMFDB's genus formula.
+multiplication over a number field is an open subgroup `H` of `GL₂(ℤ̂)`, here `∏_ℓ GL₂(ℤ_ℓ)`
+(`WeierstrassCurve.adelicGaloisRepresentationGL`), and the LMFDB records its level, its index and
+the genus of the modular curve `X_H`. The image depends on the bases of the Tate modules only up to
+conjugacy, and conjugation changes neither the level nor the index (this invariance is not
+formalised). The genus is not formalised: it needs the modular curve `X_H`, or the reduction of `H`
+to `GL₂(ℤ/Nℤ)` together with the coset counts of the LMFDB's genus formula.
 
 ## Main definitions
 
@@ -54,8 +54,8 @@ noncomputable def adelicGaloisImageLevel : ℕ :=
   GeneralLinearGroup.adelicLevel ⊤ (W.adelicGaloisImage b)
 
 /-- The **index** of the adelic image (LMFDB `ec.galois_rep_adelic_image`) in `GL₂(ℤ̂)`; for an open
-image of level `N` it is the index `[GL₂(ℤ/Nℤ) : H]` of its reduction modulo `N`. It is `0` when
-the index is infinite. -/
+image of level `N` it is the index `[GL₂(ℤ/Nℤ) : H]` of its reduction modulo `N`. It is `0` when the
+index is infinite. -/
 noncomputable def adelicGaloisImageIndex : ℕ :=
   (W.adelicGaloisImage b).index
 

@@ -6,23 +6,23 @@ import Mathlib.FieldTheory.PolynomialGaloisGroup
 
 The Galois group of an irreducible separable polynomial of degree `n` acts faithfully and
 transitively on its roots (LMFDB `gg.galois_group`; Mathlib's `Polynomial.Gal.galActionHom`,
-`Polynomial.Gal.galActionHom_injective`, `Polynomial.Gal.galAction_isPretransitive`), and
-conversely every transitive subgroup `G` of `S_n` arises so. Let `G` act on the field
-`L = ℚ(x_i : i ∈ X)` of rational functions by permuting the variables and let `K = L^G` be the
-fixed field, so that `L / K` is Galois with group `G` (Artin's theorem). The minimal polynomial
-`f` of `x_{i₀}` over `K` is irreducible and separable, and its roots in `L` are the conjugates
-`g x_{i₀} = x_{g i₀}`, that is, all the `x_i`, `G` being transitive. Labelling the root `x_i` by
-`i`, the Galois group of `f`, acting on its roots, becomes `G`: an automorphism of `L / K` comes
-from some `g ∈ G` and maps `x_i` to `x_{g i}`. Its action on the roots in the splitting field of
-`f` is the same, through the Galois-equivariant bijection between the two sets of roots.
+`Polynomial.Gal.galActionHom_injective`, `Polynomial.Gal.galAction_isPretransitive`), and conversely
+every transitive subgroup `G` of `S_n` arises so. Let `G` act on the field `L = ℚ(x_i : i ∈ X)` of
+rational functions by permuting the variables and let `K = L^G` be the fixed field, so that `L / K`
+is Galois with group `G` (Artin's theorem). The minimal polynomial `f` of `x_{i₀}` over `K` is
+irreducible and separable, and its roots in `L` are the conjugates `g x_{i₀} = x_{g i₀}`, that is,
+all the `x_i`, `G` being transitive. Labelling the root `x_i` by `i`, the Galois group of `f`,
+acting on its roots, becomes `G`: an automorphism of `L / K` comes from some `g ∈ G` and maps `x_i`
+to `x_{g i}`. Its action on the roots in the splitting field of `f` is the same, through the
+Galois-equivariant bijection between the two sets of roots.
 
 ## Main results
 
 * `Subgroup.exists_galActionHom_range_eq` (LMFDB `gg.galois_group`): a transitive group `G` of
   permutations of a finite nonempty set `X` is the Galois group of an irreducible separable
   polynomial of degree `|X|`, acting on its roots, labelled by `X`.
-* `Subgroup.exists_galActionHom_range_eq_fin` (LMFDB `gg.galois_group`): the same for a
-  transitive subgroup of `S_n`, `n ≥ 1`.
+* `Subgroup.exists_galActionHom_range_eq_fin` (LMFDB `gg.galois_group`): the same for a transitive
+  subgroup of `S_n`, `n ≥ 1`.
 -/
 
 universe u
@@ -114,10 +114,10 @@ lemma exists_galActionHom_range_eq {ι : Type u} [Finite ι] [Nonempty ι]
     exact congrArg eL <| (Gal.smul_rootsEquivRoots f f.SplittingField L τ _).symm.trans <|
       congrArg (τ • ·) (Equiv.apply_symm_apply _ _)
 
-/-- **Every transitive subgroup `G` of `S_n`, `n ≥ 1`, is the Galois group of a polynomial**
-(LMFDB `gg.galois_group`): there are a field `K` and an irreducible separable polynomial `f` of
-degree `n` over `K` whose roots, in its splitting field, can be labelled by `{1, …, n}` so that the
-Galois group of `f`, acting on them, becomes `G`. -/
+/-- **Every transitive subgroup `G` of `S_n`, `n ≥ 1`, is the Galois group of a polynomial** (LMFDB
+`gg.galois_group`): there are a field `K` and an irreducible separable polynomial `f` of degree `n`
+over `K` whose roots, in its splitting field, can be labelled by `{1, …, n}` so that the Galois
+group of `f`, acting on them, becomes `G`. -/
 lemma exists_galActionHom_range_eq_fin {n : ℕ} [NeZero n] (G : Subgroup (Equiv.Perm (Fin n)))
     [MulAction.IsPretransitive G (Fin n)] : ∃ (K : Type) (_ : Field K) (f : K[X]), Irreducible f ∧
     f.Separable ∧ f.natDegree = n ∧

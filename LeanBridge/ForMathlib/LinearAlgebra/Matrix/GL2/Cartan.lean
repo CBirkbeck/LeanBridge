@@ -32,12 +32,11 @@ to a group of diagonal matrices, and **non-split** otherwise.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.canonicalInvolution_mul`: the canonical involution is
-  multiplicative.
+* `Matrix.GeneralLinearGroup.canonicalInvolution_mul`: the canonical involution is multiplicative.
 * `Matrix.GeneralLinearGroup.extendedCartanSubgroup_le_normalizer`: the extended Cartan subgroup
   normalises the Cartan subgroup.
-* `Matrix.GeneralLinearGroup.canonicalInvolutionGL_notMem_cartanSubgroup`: the canonical
-  involution is not in the Cartan subgroup unless it is the identity.
+* `Matrix.GeneralLinearGroup.canonicalInvolutionGL_notMem_cartanSubgroup`: the canonical involution
+  is not in the Cartan subgroup unless it is the identity.
 * `Matrix.GeneralLinearGroup.relIndex_cartanSubgroup_extendedCartanSubgroup`: the Cartan subgroup
   has index `2` in the extended Cartan subgroup when the canonical involution is not in it.
 -/
@@ -199,8 +198,8 @@ lemma extendedCartanSubgroup_le_normalizer :
     extendedCartanSubgroup b ≤ Subgroup.normalizer (cartanSubgroup b : Set (GL (Fin 2) R)) :=
   sup_le Subgroup.le_normalizer <| Subgroup.zpowers_le.mpr (canonicalInvolutionGL_mem_normalizer b)
 
-/-- The union of the Cartan subgroup and its coset through the canonical involution, as a
-subgroup. -/
+/-- The union of the Cartan subgroup and its coset through the canonical involution, as a subgroup.
+-/
 private def cartanSubgroupUnionCoset : Subgroup (GL (Fin 2) R) where
   carrier := {g | g * canonicalInvolutionGL b ∈ cartanSubgroup b ∨ g ∈ cartanSubgroup b}
   one_mem' := Or.inr (one_mem _)
@@ -257,8 +256,8 @@ section Field
 variable {F : Type u} [Field F] (H : Subgroup (GL (Fin 2) F))
 
 /-- A **split Cartan subgroup** of `GL₂(F)` (LMFDB `gl2.split_cartan`): a Cartan subgroup that is
-diagonalizable over `F`, that is, has a conjugate consisting of diagonal matrices. The LMFDB uses
-it for `F = 𝔽_p`. -/
+diagonalizable over `F`, that is, has a conjugate consisting of diagonal matrices. The LMFDB uses it
+for `F = 𝔽_p`. -/
 def IsSplitCartanSubgroup : Prop :=
   IsCartanSubgroup H ∧ ∃ g : GL (Fin 2) F, H.map (MulAut.conj g).toMonoidHom ≤ diagonalTorus F 2
 

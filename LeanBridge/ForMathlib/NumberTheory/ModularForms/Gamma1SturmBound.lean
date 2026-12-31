@@ -4,9 +4,9 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Analytic.SturmBound
 # The Sturm bound for `Γ₁(N)`
 
 The LMFDB's Sturm bound of the space `M_k(Γ₁(N))` of modular forms of weight `k` and level `N` is
-the integer `B = ⌊k m / 12⌋`, where `m = [SL₂(ℤ) : Γ₁(N)] = N ^ 2 ∏_{p ∣ N} (1 - 1 / p ^ 2)`
-(LMFDB `cmf.sturm_bound_gamma1`): two forms of `M_k(Γ₁(N))` whose `q`-expansions agree at every
-index up to `B` are equal, in particular two newforms of level `N` and weight `k`.
+the integer `B = ⌊k m / 12⌋`, where `m = [SL₂(ℤ) : Γ₁(N)] = N ^ 2 ∏_{p ∣ N} (1 - 1 / p ^ 2)` (LMFDB
+`cmf.sturm_bound_gamma1`): two forms of `M_k(Γ₁(N))` whose `q`-expansions agree at every index up to
+`B` are equal, in particular two newforms of level `N` and weight `k`.
 
 The closed form of the index comes from `[SL₂(ℤ) : Γ₁(N)] = φ(N) [SL₂(ℤ) : Γ₀(N)]` (Tau Ceti's
 `CongruenceSubgroup.Gamma1_index`), Dedekind's formula `[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)`
@@ -116,8 +116,8 @@ lemma eq_of_sturmBoundGamma1 (h : ∀ n : ℕ, (n : ℤ) ≤ sturmBoundGamma1 N 
   exact_mod_cast hm
 
 /-- **The Sturm bound of `M_k(N, χ)` is at most that of `M_k(Γ₁(N))`** (LMFDB
-`cmf.sturm_bound_gamma1`): `⌊k [SL₂(ℤ) : Γ₀(N)] / 12⌋ ≤ ⌊k [SL₂(ℤ) : Γ₁(N)] / 12⌋` for `k ≥ 0`.
-The smaller bound suffices for two newforms of the same level, weight and character
+`cmf.sturm_bound_gamma1`): `⌊k [SL₂(ℤ) : Γ₀(N)] / 12⌋ ≤ ⌊k [SL₂(ℤ) : Γ₁(N)] / 12⌋` for `k ≥ 0`. The
+smaller bound suffices for two newforms of the same level, weight and character
 (`HeckeRing.GL2.Newform.eq_of_sturmBoundGamma0`; Stein, Corollary 9.19), one of the better bounds
 for newforms that the LMFDB mentions. -/
 lemma sturmBoundGamma0_le_sturmBoundGamma1 (hk : 0 ≤ k) :
@@ -133,8 +133,8 @@ lemma sturmBoundGamma0_le_sturmBoundGamma1 (hk : 0 ≤ k) :
   rw [sturmBoundGamma1, Int.le_floor, le_div_iff₀ (by norm_num)]
   exact_mod_cast h
 
-/-- **The bound for a fixed character can be strictly smaller** (LMFDB `cmf.sturm_bound_gamma1`):
-in level `3` and weight `12` it is `⌊12 · 4 / 12⌋ = 4`, while the Sturm bound of `M₁₂(Γ₁(3))` is
+/-- **The bound for a fixed character can be strictly smaller** (LMFDB `cmf.sturm_bound_gamma1`): in
+level `3` and weight `12` it is `⌊12 · 4 / 12⌋ = 4`, while the Sturm bound of `M₁₂(Γ₁(3))` is
 `⌊12 · 8 / 12⌋ = 8`. -/
 lemma sturmBoundGamma0_three_twelve_lt_sturmBoundGamma1 :
     (sturmBoundGamma0 3 12 : ℤ) < sturmBoundGamma1 3 12 := by

@@ -4,13 +4,13 @@ import LeanBridge.ForMathlib.LinearAlgebra.QuadraticForm.FiniteFieldClassificati
 # The orthogonal groups over a finite field are well defined
 
 Similar quadratic forms have isomorphic orthogonal groups. If `c • Q` is isometric to `Q'` by `e`,
-then `O(Q) = O(c • Q)`, and conjugation by `e` carries it onto `O(Q')` and `SO(Q)` onto `SO(Q')`;
-it carries the scalars onto the scalars, so that `PGO(Q) ≅ PGO(Q')` and `PSO(Q) ≅ PSO(Q')` as well.
+then `O(Q) = O(c • Q)`, and conjugation by `e` carries it onto `O(Q')` and `SO(Q)` onto `SO(Q')`; it
+carries the scalars onto the scalars, so that `PGO(Q) ≅ PGO(Q')` and `PSO(Q) ≅ PSO(Q')` as well.
 
 With the classification of the nondegenerate quadratic forms over `𝔽_q`
 (`QuadraticForm.exists_equivalent_smul_parabolicForm`,
-`QuadraticForm.equivalent_hyperbolicForm_or_equivalent_ellipticForm`), this shows that the groups
-of LMFDB `group.orthogonal` do not depend on the chosen forms up to isomorphism. In odd dimension
+`QuadraticForm.equivalent_hyperbolicForm_or_equivalent_ellipticForm`), this shows that the groups of
+LMFDB `group.orthogonal` do not depend on the chosen forms up to isomorphism. In odd dimension
 `2 m + 1` the groups `O`, `SO`, `PGO`, `PSO` of every nondegenerate form are isomorphic to those of
 the parabolic form, `GO(2m + 1, q)`, `SO(2m + 1, q)`, `PGO(2m + 1, q)` and `PSO(2m + 1, q)`. In even
 dimension `2 m + 2` they are isomorphic to those of the hyperbolic form, `GO⁺(2m + 2, q)` and its
@@ -30,8 +30,8 @@ are not similar (`QuadraticForm.not_equivalent_smul_hyperbolicForm_ellipticForm`
   `QuadraticForm.nonempty_specialOrthogonalGroup_mulEquiv_parabolicForm`,
   `QuadraticForm.nonempty_projectiveOrthogonalGroup_mulEquiv_parabolicForm`,
   `QuadraticForm.nonempty_projectiveSpecialOrthogonalGroup_mulEquiv_parabolicForm` (LMFDB
-  `group.orthogonal`): `GO(n, q)`, `SO(n, q)`, `PGO(n, q)` and `PSO(n, q)`, `n` odd, are unique
-  up to isomorphism.
+  `group.orthogonal`): `GO(n, q)`, `SO(n, q)`, `PGO(n, q)` and `PSO(n, q)`, `n` odd, are unique up
+  to isomorphism.
 * `QuadraticForm.nonempty_orthogonalGroup_mulEquiv_hyperbolicForm_or_ellipticForm`,
   `QuadraticForm.nonempty_specialOrthogonalGroup_mulEquiv_hyperbolicForm_or_ellipticForm`,
   `QuadraticForm.nonempty_projectiveOrthogonalGroup_mulEquiv_hyperbolicForm_or_ellipticForm`,
@@ -81,8 +81,8 @@ noncomputable def projectiveOrthogonalGroupEquivOfSMul :
   e.toLinearEquiv.quotientScalarSubgroupEquiv (orthogonalGroupEquivOfSMul c e)
     (orthogonalGroupEquivOfSMul_apply c e)
 
-/-- **Similar quadratic forms have isomorphic projective special orthogonal groups**: conjugation
-by an isometry from `c • Q` to `Q'` carries the scalars of `SO(Q)` onto those of `SO(Q')`. -/
+/-- **Similar quadratic forms have isomorphic projective special orthogonal groups**: conjugation by
+an isometry from `c • Q` to `Q'` carries the scalars of `SO(Q)` onto those of `SO(Q')`. -/
 noncomputable def projectiveSpecialOrthogonalGroupEquivOfSMul :
     projectiveSpecialOrthogonalGroup Q ≃* projectiveSpecialOrthogonalGroup Q' :=
   e.toLinearEquiv.quotientScalarSubgroupEquiv (specialOrthogonalGroupEquivOfSMul c e)
@@ -90,9 +90,9 @@ noncomputable def projectiveSpecialOrthogonalGroupEquivOfSMul :
 
 variable [Finite F] [FiniteDimensional F V] {m : ℕ}
 
-/-- **`GO(2m + 1, q)` is unique up to isomorphism** (LMFDB `group.orthogonal`): the orthogonal
-group of every nondegenerate quadratic form of dimension `2 m + 1` over `𝔽_q` is isomorphic to that
-of the parabolic form. -/
+/-- **`GO(2m + 1, q)` is unique up to isomorphism** (LMFDB `group.orthogonal`): the orthogonal group
+of every nondegenerate quadratic form of dimension `2 m + 1` over `𝔽_q` is isomorphic to that of the
+parabolic form. -/
 lemma nonempty_orthogonalGroup_mulEquiv_parabolicForm (hQ : Q.Nondegenerate)
     (hV : finrank F V = 2 * m + 1) :
     Nonempty (orthogonalGroup Q ≃* orthogonalGroup (parabolicForm F m)) := by

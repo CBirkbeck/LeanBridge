@@ -14,11 +14,11 @@ discharged for every such prime. For a prime `𝔭 ⊇ 𝔑`, the same argument 
 operator `U_𝔭` in `Hilbert/HeckeU.lean`.
 
 The proof is elementwise and avoids counting lattices. A matrix `γ` with `γ₀₀, γ₁₁ ∈ 𝒪_F`,
-`γ₀₁ ∈ 𝔟⁻¹`, `γ₁₀ ∈ 𝔑𝔟` and `(det γ)⁻¹ ∈ 𝒪_F` totally positive lies in `Γ₀(𝔑)_𝔟`, since its
-inverse has entries of the same kind; conversely, for `𝔟` invertible, the entries of every element
-of `Γ₀(𝔑)_𝔟` are of this kind, so `Γ₀(𝔑)_𝔟` is the group of LMFDB `mf.hilbert`. For `α` in the
-Hecke set, `α (1, β; 0, π)⁻¹` has entries
-`a, π⁻¹(b - aβ), c, π⁻¹(d - cβ)` and `α (π, 0; 0, 1)⁻¹` has entries `π⁻¹a, b, π⁻¹c, d`, so:
+`γ₀₁ ∈ 𝔟⁻¹`, `γ₁₀ ∈ 𝔑𝔟` and `(det γ)⁻¹ ∈ 𝒪_F` totally positive lies in `Γ₀(𝔑)_𝔟`, since its inverse
+has entries of the same kind; conversely, for `𝔟` invertible, the entries of every element of
+`Γ₀(𝔑)_𝔟` are of this kind, so `Γ₀(𝔑)_𝔟` is the group of LMFDB `mf.hilbert`. For `α` in the Hecke
+set, `α (1, β; 0, π)⁻¹` has entries `a, π⁻¹(b - aβ), c, π⁻¹(d - cβ)` and `α (π, 0; 0, 1)⁻¹` has
+entries `π⁻¹a, b, π⁻¹c, d`, so:
 
 * if `c ∈ π𝔟` and `a ∈ 𝔭`, then `π⁻¹c ∈ π⁻¹c (𝔭 + 𝔑) ⊆ 𝔑𝔟` and `α` lies in the coset of
   `(π, 0; 0, 1)`;

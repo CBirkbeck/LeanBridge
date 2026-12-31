@@ -22,8 +22,8 @@ factors.
   with simple quotient.
 * `Subgroup.SubnormalSeries.exists_isComposition` (LMFDB `group.type`): every finite group has a
   composition series.
-* `Subgroup.SubnormalSeries.IsComposition.length_eq` (LMFDB `group.type`): two composition series
-  of a group have the same length.
+* `Subgroup.SubnormalSeries.IsComposition.length_eq` (LMFDB `group.type`): two composition series of
+  a group have the same length.
 * `Group.compositionLength_eq_length` (LMFDB `group.type`): the composition length of a group is the
   length of each of its composition series.
 * `Group.typeLength_eq_nonsolvable` (LMFDB `group.type`): a finite group that is neither solvable
@@ -98,9 +98,9 @@ namespace Group
 
 variable {s : SubnormalSeries G}
 
-/-- **The composition length of a group is the length of each of its composition series**
-(LMFDB `group.type`), its number of composition factors: all composition series have the same
-length by the Jordan–Hölder theorem, and every finite group has one. -/
+/-- **The composition length of a group is the length of each of its composition series** (LMFDB
+`group.type`), its number of composition factors: all composition series have the same length by the
+Jordan–Hölder theorem, and every finite group has one. -/
 lemma compositionLength_eq_length (hs : s.IsComposition) : compositionLength G = s.length := by
   have h : {n | ∃ t : SubnormalSeries G, t.IsComposition ∧ t.length = n} = {s.length} :=
     Set.ext fun n ↦ ⟨fun ⟨t, ht, htn⟩ ↦ htn ▸ ht.length_eq hs, fun hn ↦ ⟨s, hs, hn.symm⟩⟩

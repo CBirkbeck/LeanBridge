@@ -15,9 +15,9 @@ slopes of `L / K` are the `φ(i)`, `i ≥ 1`, each repeated `v_p(n_i / n_{i + 1}
 `n_i = [G_i : H ∩ G_i]` is a power of `p`
 (`IsNonarchimedeanLocalField.hullWildSwanSlopes_eq_visibleSwanSlopes`); they do not depend on `M`.
 For `L'` the index is `n'_i = [G_i : H' ∩ G_i] = c_i n_i` with `c_i = [H ∩ G_i : H' ∩ G_i]`, and
-`c_{i + 1} ≤ c_i`, because `(H ∩ G_{i + 1}) / (H' ∩ G_{i + 1})` embeds in
-`(H ∩ G_i) / (H' ∩ G_i)`. So `v_p(n'_i / n'_{i + 1}) = v_p(n_i / n_{i + 1}) + v_p(c_i / c_{i + 1})`:
-the slope `φ(i)` is repeated at least as often for `L'` as for `L`.
+`c_{i + 1} ≤ c_i`, because `(H ∩ G_{i + 1}) / (H' ∩ G_{i + 1})` embeds in `(H ∩ G_i) / (H' ∩ G_i)`.
+So `v_p(n'_i / n'_{i + 1}) = v_p(n_i / n_{i + 1}) + v_p(c_i / c_{i + 1})`: the slope `φ(i)` is
+repeated at least as often for `L'` as for `L`.
 
 LMFDB `lf.slopes` calls the slope of every segment of its polygon `B` an Artin slope, and that slope
 minus `1` a Swan slope, the wild ones being the Artin slopes greater than `1`; LMFDB
@@ -44,8 +44,8 @@ wild ones with their multiplicities and `0` and `1` once each
   extension inside `K̄` are the same in every finite Galois extension of `K` in `K̄` containing it.
 * `IsNonarchimedeanLocalField.hullWildSwanSlopes_le_of_le` and
   `IsNonarchimedeanLocalField.hullWildArtinSlopes_le_of_le` (LMFDB `lf.hidden_slopes`,
-  `lf.visible_slopes`): the wild Swan slopes and the wild Artin slopes of a subextension, with
-  their multiplicities, form a sub-multiset of those of the extension.
+  `lf.visible_slopes`): the wild Swan slopes and the wild Artin slopes of a subextension, with their
+  multiplicities, form a sub-multiset of those of the extension.
 * `IsNonarchimedeanLocalField.map_add_one_hullWildSwanSlopes` and
   `IsNonarchimedeanLocalField.map_add_one_hullSwanSlopeMultiset` (LMFDB `lf.slopes`): the Artin
   slopes are the Swan slopes plus `1`, for the wild slopes and for all the slopes.
@@ -161,8 +161,8 @@ Galois group `G` of a finite Galois extension `M / K` of nonarchimedean local fi
 slopes of `M^H / K`, with their multiplicities, form a sub-multiset of the Swan slopes of
 `M^{H'} / K`. The slope `φ(i)` has the multiplicities `v_p(n_i / n_{i + 1})` and
 `v_p(n'_i / n'_{i + 1})`, with `n_i = [G_i : H ∩ G_i]` and
-`n'_i = [G_i : H' ∩ G_i] = n_i [H ∩ G_i : H' ∩ G_i]`, and `[H ∩ G_i : H' ∩ G_i]` decreases with
-`i`. -/
+`n'_i = [G_i : H' ∩ G_i] = n_i [H ∩ G_i : H' ∩ G_i]`, and `[H ∩ G_i : H' ∩ G_i]` decreases with `i`.
+-/
 lemma swanSlopesOfSubgroup_le_of_le (h : H' ≤ H) :
     swanSlopesOfSubgroup K M H ≤ swanSlopesOfSubgroup K M H' :=
   sum_le_sum fun i _ ↦ Multiset.replicate_mono _ <|
@@ -318,10 +318,9 @@ lemma mem_hullArtinSlopeMultiset_iff : s ∈ hullArtinSlopeMultiset L ↔ s ∈ 
   grind [Multiset.mem_singleton, zero_mem_hullArtinSlopes_iff, one_mem_hullArtinSlopes_iff,
     eq_zero_or_eq_one_of_mem_hullArtinSlopes]
 
-/-- **The elements of the multiset of all the Swan slopes are the Swan slopes** (LMFDB
-`lf.slopes`): a real number occurs in the multiset of all the Swan slopes of a finite separable
-extension `L / K` inside `K̄` exactly when it is a Swan slope of `L / K`, an Artin slope minus
-`1`. -/
+/-- **The elements of the multiset of all the Swan slopes are the Swan slopes** (LMFDB `lf.slopes`):
+a real number occurs in the multiset of all the Swan slopes of a finite separable extension `L / K`
+inside `K̄` exactly when it is a Swan slope of `L / K`, an Artin slope minus `1`. -/
 lemma mem_hullSwanSlopeMultiset_iff : s ∈ hullSwanSlopeMultiset L ↔ s ∈ hullSwanSlopes L :=
   Multiset.mem_map.trans <| exists_congr fun _ ↦ and_congr_left' (mem_hullArtinSlopeMultiset_iff L)
 
@@ -330,8 +329,8 @@ end NonWild
 variable [FiniteDimensional K L'] [Algebra.IsSeparable K L'] in
 /-- **All the Artin slopes of a subextension** (LMFDB `lf.hidden_slopes`): for extensions `L ⊆ L'`
 of a nonarchimedean local field `K` inside `K̄`, with `L' / K` finite separable, the multiset of all
-the Artin slopes of `L / K`, the slopes `0` and `1` of the segments that are not wild included,
-is a sub-multiset of that of `L' / K`. -/
+the Artin slopes of `L / K`, the slopes `0` and `1` of the segments that are not wild included, is a
+sub-multiset of that of `L' / K`. -/
 lemma hullArtinSlopeMultiset_le_of_le (h : L ≤ L') :
     hullArtinSlopeMultiset L ≤ hullArtinSlopeMultiset L' := by
   have hfin : FiniteDimensional K L := IntermediateField.finiteDimensional_of_le h

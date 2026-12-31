@@ -13,11 +13,11 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 Lemmas to certify the kernel of a linear map.
 
 ## Main definition
-- `basisKernelOfLinearIndependentKerIm`: constructs a basis for a linear map giving
-  linearly independent vectors `v` that map to zero and vectors `v'` such that `f(v')`
-  is linearly independent.
-- `basisExtensionKernelOfLinearIndependentKerIm` : extends the above basis to a basis
-  of the whole space.
+- `basisKernelOfLinearIndependentKerIm`: constructs a basis for a linear map giving linearly
+  independent vectors `v` that map to zero and vectors `v'` such that `f(v')` is linearly
+  independent.
+- `basisExtensionKernelOfLinearIndependentKerIm` : extends the above basis to a basis of the whole
+  space.
 
 ## Main results
 - `linearIndependent_of_repr_diag` : a collection of vectors is linearly independent (over a field)
@@ -29,8 +29,8 @@ variable {A R: Type*} {n : ℕ} [AddCommGroup A]
 
 open BigOperators Module
 
-/-- If `v` is a family of vectors such that when represented with respect to a basis they
-  are in echelon form, then they are linearly independent· -/
+/-- If `v` is a family of vectors such that when represented with respect to a basis they are in
+  echelon form, then they are linearly independent· -/
 lemma linearIndependent_of_repr_diag {τ ι: Type*} [CommRing R] [Module R A] (b : Basis ι R A)
     (v : τ → A) [IsDomain R]
     (h : ∀ (i : τ), (∃ (j : ι), b.repr (v i) j ≠ 0 ∧ (∀ (k : τ), k ≠ i →  b.repr (v k) j = 0))) :
@@ -193,9 +193,9 @@ lemma basisExtensionKernelOfLinearIndependentKerIm_apply_inr {B: Type*} [Divisio
     erw [Basis.mk_apply]
     rfl
 
-/-- If `v` is a family of linear maps such that for every `i` there is an entry in the
-matrix representing `v i` such that it's different from `0`, while the same entry is `0`
-for all the other `v j's`, then the family `v` is linearly independent· -/
+/-- If `v` is a family of linear maps such that for every `i` there is an entry in the matrix
+representing `v i` such that it's different from `0`, while the same entry is `0` for all the other
+`v j's`, then the family `v` is linearly independent· -/
 lemma linearIndependent_linearMaps_of_repr_diag {R B : Type*} {τ : Type*}
     [CommRing R] [IsDomain R] [Module R A][AddCommGroup B][Module R B] {τ₁ τ₂ : Type* }
     (v : τ → (A →ₗ[R] B) ) (b : Basis τ₁ R A) (b' : Basis τ₂ R B)
@@ -218,10 +218,10 @@ lemma linearIndependent_linearMaps_of_repr_diag {R B : Type*} {τ : Type*}
       erw [FunLike.coe_smul, Pi.smul_apply, hjk2 l hlne, smul_zero]
     . simp only [hins, not_true, FunLike.coe_smul, IsEmpty.forall_iff]
 
-/-- If `f` is a linear map from `A` to `B →ₗ[R] C `, then its kernel is trivial if there exists
-a family of vectors `v` with the same cardinality as the dimension of `A` such that for every `i`
-there is an entry in the matrix representation of `f ∘ v i` different from zero and such that
-that same entry in `f ∘ v l` is zero for all `l ≠ i`· -/
+/-- If `f` is a linear map from `A` to `B →ₗ[R] C `, then its kernel is trivial if there exists a
+family of vectors `v` with the same cardinality as the dimension of `A` such that for every `i`
+there is an entry in the matrix representation of `f ∘ v i` different from zero and such that that
+same entry in `f ∘ v l` is zero for all `l ≠ i`· -/
 lemma ker_eq_bot_of_linearMap_to_linearMaps {B C : Type*} [AddCommGroup B] [AddCommGroup C]
     [Field R] [Module R A] [Module R B] [Module R C] {τ₁ τ₂ τ₃ : Type* } [Fintype τ₁]
     (f : A →ₗ[R] (B →ₗ[R] C )) (b : Basis τ₁ R A) (b' : Basis τ₂ R B) (b'' : Basis τ₃ R C)
@@ -248,9 +248,9 @@ lemma linearIndependent_of_linearIndependent_eval_repr {R B : Type*} {τ : Type*
    linearIndependent_of_linearIndependent_eval v a
   (linearIndependent_of_repr_diag b ((fun i => (v i) a)) hi)
 
-/-- If `f` is a linear map from `A` to `B →ₗ[R] C `, then its kernel is trivial if there exists
-a family of vectors `v` with the same cardinality as the dimension of `A` and an element `β` in `B`
-such that the vectors `{(f (vᵢ)) β }ᵢ` are in echelon form.  -/
+/-- If `f` is a linear map from `A` to `B →ₗ[R] C `, then its kernel is trivial if there exists a
+family of vectors `v` with the same cardinality as the dimension of `A` and an element `β` in `B`
+such that the vectors `{(f (vᵢ)) β }ᵢ` are in echelon form. -/
 lemma ker_eq_bot_of_linearMap_to_linearMaps_eval {B C : Type*} [AddCommGroup B] [AddCommGroup C]
   [Field R] [Module R A] [Module R B] [Module R C] {τ₁ τ₂ : Type* } [Fintype τ₁]
   (f : A →ₗ[R] (B →ₗ[R] C )) (b : Basis τ₁ R A) (b' : Basis τ₂ R C) (v : τ₁ → A )

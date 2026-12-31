@@ -9,8 +9,8 @@ is the non-split algebra over `ℤ/p^eℤ` (LMFDB `gl2.cartan`). It has `(p²)^e
 in it, so it is a `ℤ/p^eℤ`-algebra. The zeroth coefficient `W(𝔽_{p²}) → 𝔽_{p²}` factors through
 `W_e(𝔽_{p²})`, giving a surjection `W_e(𝔽_{p²}) → 𝔽_{p²}` whose kernel is `p W_e(𝔽_{p²})`: a Witt
 vector over the perfect field `𝔽_{p²}` with zeroth coefficient `0` is a multiple of `p` (Mathlib's
-`WittVector.ker_constantCoeff`). The non-split algebra, being formally smooth, therefore lifts to
-an isomorphism onto `W_e(𝔽_{p²})`. A ring has at most one `ℤ/p^eℤ`-algebra structure, so this ring
+`WittVector.ker_constantCoeff`). The non-split algebra, being formally smooth, therefore lifts to an
+isomorphism onto `W_e(𝔽_{p²})`. A ring has at most one `ℤ/p^eℤ`-algebra structure, so this ring
 isomorphism is an isomorphism of `ℤ/p^eℤ`-algebras.
 
 ## Main results

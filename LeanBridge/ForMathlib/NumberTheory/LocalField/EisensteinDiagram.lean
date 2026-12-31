@@ -4,10 +4,10 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.HerbrandInvariantRams
 # Eisenstein diagrams of Herbrand invariants
 
 Let `I = [s_1, …, s_w]_ε^f` be a Herbrand invariant at a prime `p`, with means `m_k`, and let
-`e = ε p ^ w`. The Eisenstein diagram of `I / K` (LMFDB `lf.eisenstein_diagram`), for `K` a
-`p`-adic field with residue field of `q` elements, places the point `P_σ = (σ mod e, σ / e)` for
-each `σ ≤ e s_w`, standing for the monomial `π^{j + 1} x^i` (`σ = j e + i`) of Monge's generic
-Eisenstein polynomial, and sorts these points into types `A, B, C, D, Z` using the bands
+`e = ε p ^ w`. The Eisenstein diagram of `I / K` (LMFDB `lf.eisenstein_diagram`), for `K` a `p`-adic
+field with residue field of `q` elements, places the point `P_σ = (σ mod e, σ / e)` for each
+`σ ≤ e s_w`, standing for the monomial `π^{j + 1} x^i` (`σ = j e + i`) of Monge's generic Eisenstein
+polynomial, and sorts these points into types `A, B, C, D, Z` using the bands
 `B_k = {m_k ≤ s < s_k}` and the index `k = w - v_p(gcd(i, p ^ w))` of `i = σ mod e`. The diagram
 depends only on `I` and on whether `gcd(ε, q ^ f - 1) > 1` (proved in
 `LeanBridge.ForMathlib.NumberTheory.LocalField.EisensteinDiagramCounts`). Colours and shapes are
@@ -33,8 +33,8 @@ extensions in `I / K`, is not formalised; the knowl's version, with `Aut(L / K)`
 
 namespace IsNonarchimedeanLocalField
 
-/-- The **types of points** of an Eisenstein diagram (LMFDB `lf.eisenstein_diagram`): the
-`D`-point `P_0`, and for `σ > 0` the `A`-, `B`-, `C`- and `Z`-points. -/
+/-- The **types of points** of an Eisenstein diagram (LMFDB `lf.eisenstein_diagram`): the `D`-point
+`P_0`, and for `σ > 0` the `A`-, `B`-, `C`- and `Z`-points. -/
 inductive EisensteinPointType
   | D | A | B | C | Z
   deriving DecidableEq
@@ -48,8 +48,8 @@ def ramificationIndex : ℕ :=
   I.ε * p ^ I.w
 
 /-- The **band** `B_k` (LMFDB `lf.eisenstein_diagram`) of a Herbrand invariant: the points `(i, s)`
-of the strip `R = [0, e) × [0, s_w]` with `m_k ≤ s < s_k` for `1 ≤ k`, and with `s = 0` for
-`k = 0`. Its vertical width `s_k - m_k` is the tiny ram `r_k'` (`tinyRam_eq_swanSlope_sub_mean`). -/
+of the strip `R = [0, e) × [0, s_w]` with `m_k ≤ s < s_k` for `1 ≤ k`, and with `s = 0` for `k = 0`.
+Its vertical width `s_k - m_k` is the tiny ram `r_k'` (`tinyRam_eq_swanSlope_sub_mean`). -/
 def band (k : ℕ) : Set (ℚ × ℚ) :=
   {x | x.1 ∈ Set.Ico 0 (I.ramificationIndex : ℚ) ∧
     if k = 0 then x.2 = 0 else x.2 ∈ Set.Ico (I.mean k) (I.swanSlope k)}

@@ -6,14 +6,14 @@ import TauCeti.NumberTheory.LocalField.FiniteExtension.IntermediateField
 # The normal closure of an extension of local fields
 
 Let `L / K` be an extension of nonarchimedean local fields. This file defines its normal closure,
-inside an algebraic closure of `L`, as a type (`IsNonarchimedeanLocalField.NormalClosure`), with
-the structures that make it a finite extension of `K` and of `L`, Galois over `K` when `L / K` is
+inside an algebraic closure of `L`, as a type (`IsNonarchimedeanLocalField.NormalClosure`), with the
+structures that make it a finite extension of `K` and of `L`, Galois over `K` when `L / K` is
 separable, and a nonarchimedean local field, for Tau Ceti's spectral-norm structure on a finite
-intermediate field, whose valuation extends those of `K` and of `L`. So a statement about the
-finite Galois extensions of `K` containing `L`, as local fields over both, applies to it. When the
-base is an intermediate field `E` of `L`, such as the maximal unramified subextension, instance
-search finds Mathlib's algebra structure of the normal closure over `E` through `L` instead of the
-one defined here; the last instances give it the same structures.
+intermediate field, whose valuation extends those of `K` and of `L`. So a statement about the finite
+Galois extensions of `K` containing `L`, as local fields over both, applies to it. When the base is
+an intermediate field `E` of `L`, such as the maximal unramified subextension, instance search finds
+Mathlib's algebra structure of the normal closure over `E` through `L` instead of the one defined
+here; the last instances give it the same structures.
 
 ## Main definitions
 

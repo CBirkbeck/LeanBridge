@@ -10,14 +10,13 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Kernel
 # The endomorphism ring of an elliptic curve in characteristic zero
 
 Let `W` be an elliptic curve over a field `F` of characteristic zero. The constant `c(f)` by which
-an endomorphism `f` scales the invariant differential is an injective ring homomorphism
-`End(W) → F` (`WeierstrassCurve.Affine.invariantDifferentialScalarHom_injective`), so `End(W)` is
-commutative, and an endomorphism whose constant is rational is an integer, the constant being an
-algebraic integer. If some endomorphism `w` is not an integer, then `End(W)` lies
-in `ℚ + ℚ w`. Indeed, for an endomorphism `f` with trace `t`, the endomorphism `u = 2 f - t` is
-anti-self-dual, so `u² = -deg u` is an integer; with `v = 2 w - t(w)`, the same holds for `v` and
-`u + v`, so `2 u v = e` is an integer, and `4 deg v • f = 2 deg v t - e v` (Silverman III.9.4, the
-argument of Tau Ceti's
+an endomorphism `f` scales the invariant differential is an injective ring homomorphism `End(W) → F`
+(`WeierstrassCurve.Affine.invariantDifferentialScalarHom_injective`), so `End(W)` is commutative,
+and an endomorphism whose constant is rational is an integer, the constant being an algebraic
+integer. If some endomorphism `w` is not an integer, then `End(W)` lies in `ℚ + ℚ w`. Indeed, for an
+endomorphism `f` with trace `t`, the endomorphism `u = 2 f - t` is anti-self-dual, so `u² = -deg u`
+is an integer; with `v = 2 w - t(w)`, the same holds for `v` and `u + v`, so `2 u v = e` is an
+integer, and `4 deg v • f = 2 deg v t - e v` (Silverman III.9.4, the argument of Tau Ceti's
 `WeierstrassCurve.exists_zsmul_mem_adjoin_ofIsogeny_frobeniusIsogeny_of_isOrdinary` for ordinary
 curves over finite fields). So `End(W)` is a finitely generated `ℤ`-module, free as it is
 torsion-free in every characteristic (Tau Ceti's `IsDomain` and `CharZero` instances), of rank `2`
@@ -38,8 +37,8 @@ of `f`, so `f` factors through `[n]` (Silverman III.4.11, Tau Ceti's
   some endomorphism is not an integer.
 * `WeierstrassCurve.Affine.exists_eq_nsmul_of_forall_pointMap_eq_zero`: over a separably closed
   field of characteristic zero, an endomorphism killing `E[n]` is `n` times an endomorphism.
-* The instances `IsMulCommutative (Hom W W)` and `Module.Finite ℤ (Hom W W)` in characteristic
-  zero, which make `Hom W W` a free `ℤ`-module.
+* The instances `IsMulCommutative (Hom W W)` and `Module.Finite ℤ (Hom W W)` in characteristic zero,
+  which make `Hom W W` a free `ℤ`-module.
 
 ## References
 
@@ -69,9 +68,9 @@ lemma mem_range_intCast_of_invariantDifferentialScalar_eq_ratCast {q : ℚ}
     Rat.cast_intCast]
 
 /-- **Four times the degree of `2 w - t(w)` multiplies every endomorphism into `ℤ + ℤ w`**
-(Silverman III.9.4): for `u = 2 f - t(f)` and `v = 2 w - t(w)`, which are anti-self-dual, `u²`,
-`v²` and `(u + v)²` are integers, hence so is `2 u v = e` (the endomorphism ring is commutative),
-and multiplying by `v` gives `4 deg v • f = 2 deg v t(f) - e v`. -/
+(Silverman III.9.4): for `u = 2 f - t(f)` and `v = 2 w - t(w)`, which are anti-self-dual, `u²`, `v²`
+and `(u + v)²` are integers, hence so is `2 u v = e` (the endomorphism ring is commutative), and
+multiplying by `v` gives `4 deg v • f = 2 deg v t(f) - e v`. -/
 lemma four_mul_degree_zsmul_mem_span : (4 * ((2 • w -
     QuadraticMap.polar (fun h : Hom W W ↦ (h.degree : ℤ)) w 1 • 1 : Hom W W).degree : ℤ)) • f ∈
       Submodule.span ℤ {1, w} := by

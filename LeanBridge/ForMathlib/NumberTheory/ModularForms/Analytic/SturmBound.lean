@@ -6,13 +6,13 @@ import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 /-!
 # The Sturm bound of a space of modular forms with character
 
-The LMFDB's Sturm bound of the space `M_k(N, χ)` is `⌊k m / 12⌋`, where `m = [SL₂(ℤ) : Γ₀(N)]`:
-two forms of `M_k(N, χ)` whose `q`-expansions agree up to that index are equal. Tau Ceti proves
-this for `Γ₀(N)`, that is for the trivial character (`ModularForm.eq_of_sturm_bound`), and
-for a general character only the weaker bound of `Γ₁(N)`. Here it is proved for every character
-`χ` by the classical argument: if `h ∈ M_k(N, χ)` vanishes at `∞` to order greater than
-`k m / 12`, then `h^r`, for `r` the order of `(ℤ/Nℤ)ˣ`, has trivial character, weight `r k` and
-order greater than `r k m / 12`, so it vanishes by the bound for `Γ₀(N)`, and so does `h`.
+The LMFDB's Sturm bound of the space `M_k(N, χ)` is `⌊k m / 12⌋`, where `m = [SL₂(ℤ) : Γ₀(N)]`: two
+forms of `M_k(N, χ)` whose `q`-expansions agree up to that index are equal. Tau Ceti proves this for
+`Γ₀(N)`, that is for the trivial character (`ModularForm.eq_of_sturm_bound`), and for a general
+character only the weaker bound of `Γ₁(N)`. Here it is proved for every character `χ` by the
+classical argument: if `h ∈ M_k(N, χ)` vanishes at `∞` to order greater than `k m / 12`, then `h^r`,
+for `r` the order of `(ℤ/Nℤ)ˣ`, has trivial character, weight `r k` and order greater than
+`r k m / 12`, so it vanishes by the bound for `Γ₀(N)`, and so does `h`.
 
 ## Main definitions
 
@@ -81,9 +81,9 @@ namespace ModularForm
 variable (N : ℕ) (k : ℤ)
 
 /-- The **Sturm bound** (LMFDB `cmf.sturm_bound`) of the spaces `M_k(N, χ)` of modular forms of
-level `N` and weight `k`: the integer `⌊k m / 12⌋`, where `m = [SL₂(ℤ) : Γ₀(N)]`. It does not
-depend on the character `χ`, and two forms of `M_k(N, χ)` whose `q`-expansions agree up to it are
-equal (`ModularForm.eq_of_sturmBoundGamma0`).
+level `N` and weight `k`: the integer `⌊k m / 12⌋`, where `m = [SL₂(ℤ) : Γ₀(N)]`. It does not depend
+on the character `χ`, and two forms of `M_k(N, χ)` whose `q`-expansions agree up to it are equal
+(`ModularForm.eq_of_sturmBoundGamma0`).
 
 The LMFDB also writes `m = N ∏_{p ∣ N} (1 + 1/p)` (`CongruenceSubgroup.index_Gamma0_eq_mul_prod`),
 so that `B = ⌊k N ∏_{p ∣ N} (1 + 1/p) / 12⌋` in weight `k ≥ 0` (`ModularForm.sturmBoundGamma0_eq`).
@@ -153,8 +153,8 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-/-- **Newforms agreeing up to the Sturm bound are equal**: two newforms of level `N`, weight `k`
-and the same character whose `q`-expansions agree in every coefficient of index at most
+/-- **Newforms agreeing up to the Sturm bound are equal**: two newforms of level `N`, weight `k` and
+the same character whose `q`-expansions agree in every coefficient of index at most
 `ModularForm.sturmBoundGamma0 N k` are equal. -/
 lemma eq_of_sturmBoundGamma0 {f g : Newform N k} (hχ : f.χ = g.χ)
     (h : ∀ n ≤ ModularForm.sturmBoundGamma0 N k,

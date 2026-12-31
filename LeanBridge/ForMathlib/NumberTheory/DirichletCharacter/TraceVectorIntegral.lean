@@ -4,8 +4,8 @@ import LeanBridge.ForMathlib.NumberTheory.DirichletCharacter.GaloisOrbitLabel
 # The trace vectors of Dirichlet characters are integral
 
 The LMFDB orders the Galois orbits of the Dirichlet characters of modulus `q` by the lexicographic
-order of their trace vectors `t([χ]) = (n, t₁, …, t_{q-1}) ∈ ℤ^q`, where `n` is the order of `χ`
-and `tᵢ` is the trace of `χ i` from the field of values `ℚ(χ)` of `χ` to `ℚ` (LMFDB
+order of their trace vectors `t([χ]) = (n, t₁, …, t_{q-1}) ∈ ℤ^q`, where `n` is the order of `χ` and
+`tᵢ` is the trace of `χ i` from the field of values `ℚ(χ)` of `χ` to `ℚ` (LMFDB
 `character.dirichlet.galois_orbit_index`). LeanBridge keeps the trace vector in `ℚ`
 (`DirichletCharacter.galoisOrbitTraceVector`). Its entries are rational integers: the values of `χ`
 are `0` or roots of unity, hence algebraic integers, the trace of an algebraic integer is integral
@@ -46,8 +46,8 @@ lemma isIntegral_toFieldOfValues (x : ZMod q) : IsIntegral ℤ (χ.toFieldOfValu
   · rw [χ.toFieldOfValues.map_nonunit hx]
     exact isIntegral_zero
 
-/-- **The traces `tᵢ` are rational integers** (LMFDB `character.dirichlet.galois_orbit_index`):
-the trace of `χ x` from the field of values of `χ` to `ℚ` is the integer given by its numerator, as
+/-- **The traces `tᵢ` are rational integers** (LMFDB `character.dirichlet.galois_orbit_index`): the
+trace of `χ x` from the field of values of `χ` to `ℚ` is the integer given by its numerator, as
 `χ x` is an algebraic integer. -/
 lemma intCast_num_valueTrace (x : ZMod q) : ((χ.valueTrace x).num : ℚ) = χ.valueTrace x := by
   have : FiniteDimensional ℚ (adjoin ℚ (Set.range χ)) := finiteDimensional_adjoin_range
@@ -83,16 +83,16 @@ lemma intTraceVector_lt_intTraceVector_iff :
 
 variable [NeZero q] in
 /-- **The trace vector in `ℤ^q` depends only on the Galois orbit and determines it**: two Dirichlet
-characters of nonzero modulus have the same trace vector exactly when they lie in one Galois
-orbit. -/
+characters of nonzero modulus have the same trace vector exactly when they lie in one Galois orbit.
+-/
 lemma intTraceVector_eq_iff : ψ.intTraceVector = χ.intTraceVector ↔ ψ ∈ χ.galoisOrbit := by
   rw [← galoisOrbitTraceVector_eq_iff, ← map_intCast_intTraceVector, ← map_intCast_intTraceVector]
   exact (List.map_injective_iff.mpr Int.cast_injective).eq_iff.symm
 
 variable (χ) in
 /-- **The orbit index is the position of the trace vector in `ℤ^q`** (LMFDB
-`character.dirichlet.galois_orbit_index`): it is one more than the number of trace vectors in
-`ℤ^q` of the characters of modulus `q` that are lexicographically smaller than that of `χ`. -/
+`character.dirichlet.galois_orbit_index`): it is one more than the number of trace vectors in `ℤ^q`
+of the characters of modulus `q` that are lexicographically smaller than that of `χ`. -/
 lemma orbitIndex_eq_ncard_intTraceVector : χ.orbitIndex =
     {t | t ∈ Set.range (intTraceVector (q := q)) ∧ t < χ.intTraceVector}.ncard + 1 := by
   have h : {t | t ∈ Set.range (galoisOrbitTraceVector (q := q)) ∧ t < χ.galoisOrbitTraceVector} =

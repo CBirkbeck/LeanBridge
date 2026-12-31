@@ -7,10 +7,10 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrderDiscrimina
 Let `B` be a quaternion algebra over `ℚ`, a central simple `ℚ`-algebra of dimension `4`, with its
 reduced trace `trd` and reduced norm `nrd` (`QuaternionAlgebra.ratReducedTrace`,
 `QuaternionAlgebra.reducedNorm`: half the trace of left multiplication, and
-`(trd(x)² - trd(x²)) / 2`). This file collects the algebra of `trd` and `nrd` that the arithmetic
-of the orders of `B` uses: every `x` satisfies `x² = trd(x) x - nrd(x)`, the reduced norm is
-multiplicative, the trace of `z ↦ x z y` on `B` is `trd(x) trd(y)`, and an element commuting with
-a `μ` such that `μ²` is a negative rational number lies in `ℚ + ℚ μ`. On an order `O` of `B` the
+`(trd(x)² - trd(x²)) / 2`). This file collects the algebra of `trd` and `nrd` that the arithmetic of
+the orders of `B` uses: every `x` satisfies `x² = trd(x) x - nrd(x)`, the reduced norm is
+multiplicative, the trace of `z ↦ x z y` on `B` is `trd(x) trd(y)`, and an element commuting with a
+`μ` such that `μ²` is a negative rational number lies in `ℚ + ℚ μ`. On an order `O` of `B` the
 reduced norm is an integer, and a `ℚ`-linear endomorphism of `B` that maps `O` into itself has an
 integral trace.
 

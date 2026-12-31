@@ -8,15 +8,14 @@ The LMFDB labels a nonzero ideal `I` of the ring of integers `𝒪_K` of a numbe
 `nf.ideal_labels`) by `N.i`, where `N = [𝒪_K : I]` is its absolute norm and `i` is the position of
 `I` in a sorted list of the finitely many ideals of norm `N`. The ordering of the ideals of a given
 norm is that of Cremona, Page and Sutherland, which depends only on the integral primitive element
-`α` of `K`, for the LMFDB the root of the polredabs polynomial of `K`
-(`NumberField.polredabs`): it orders the primes above `p` through the factors of the minimal
-polynomial of `α` over `ℤ_p` and extends this to all ideals. The knowl does not state that
-ordering; it is `NumberField.IdealLT`, with the labels `NumberField.idealLabel` and
-`NumberField.lmfdbIdealLabel` (`LeanBridge.ForMathlib.NumberTheory.NumberField.IdealLabelOrder`).
-Here the label is defined relative to any strict total order `r` on the ideals, only its
-restriction to the ideals of each norm mattering. For every such order
-the labels identify the ideals (`Ideal.normLabel_injective`) and take exactly the values `N.i`,
-`1 ≤ i ≤ #{J | N(J) = N}` (`Ideal.exists_normLabel_eq`).
+`α` of `K`, for the LMFDB the root of the polredabs polynomial of `K` (`NumberField.polredabs`): it
+orders the primes above `p` through the factors of the minimal polynomial of `α` over `ℤ_p` and
+extends this to all ideals. The knowl does not state that ordering; it is `NumberField.IdealLT`,
+with the labels `NumberField.idealLabel` and `NumberField.lmfdbIdealLabel`
+(`LeanBridge.ForMathlib.NumberTheory.NumberField.IdealLabelOrder`). Here the label is defined
+relative to any strict total order `r` on the ideals, only its restriction to the ideals of each
+norm mattering. For every such order the labels identify the ideals (`Ideal.normLabel_injective`)
+and take exactly the values `N.i`, `1 ≤ i ≤ #{J | N(J) = N}` (`Ideal.exists_normLabel_eq`).
 
 ## Main definitions
 
@@ -29,8 +28,7 @@ the labels identify the ideals (`Ideal.normLabel_injective`) and take exactly th
 * `Ideal.normLabel_injective`: an ideal is determined by its label.
 * `Ideal.normLabelIndex_le`: the index of an ideal of norm `N` is at most the number of ideals of
   norm `N`.
-* `Ideal.exists_normLabel_eq`: every `N.i` with `1 ≤ i ≤ #{J | N(J) = N}` is the label of an
-  ideal.
+* `Ideal.exists_normLabel_eq`: every `N.i` with `1 ≤ i ≤ #{J | N(J) = N}` is the label of an ideal.
 -/
 
 open Ring
@@ -49,8 +47,8 @@ noncomputable def normLabelIndex : ℕ :=
 
 /-- The **ideal label** `N.i` (LMFDB `nf.ideal_labels`) of an ideal `I` of a ring of integers `S`,
 as the pair `(N, i)`: its absolute norm `N = [S : I]` and its index `i` among the ideals of norm `N`
-for an ordering `r` of the ideals (`normLabelIndex`). The LMFDB labels the nonzero ideals; the
-zero ideal, the only one of norm `0`, has the label `(0, 1)`. -/
+for an ordering `r` of the ideals (`normLabelIndex`). The LMFDB labels the nonzero ideals; the zero
+ideal, the only one of norm `0`, has the label `(0, 1)`. -/
 noncomputable def normLabel : ℕ × ℕ :=
   (absNorm I, normLabelIndex r I)
 

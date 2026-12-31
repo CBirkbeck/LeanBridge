@@ -5,8 +5,8 @@ import LeanBridge.ForMathlib.GroupTheory.GassmannSupergroups
 # The Gassmann class of the linear subgroup of `Hol(C₈)`
 
 The holomorph `Hol(C₈) = C₈ ⋊ C₈ˣ`, Tau Ceti's affine group of `ZMod 8` (LMFDB `32.43`), acts on
-`ZMod 8` by `x ↦ b + a x`; the stabiliser of `0` is the linear subgroup `H₀ = {(0, a)}`. The
-twisted subgroup `K₀ = {(c(a), a)}` of `LeanBridge.ForMathlib.GroupTheory.GassmannSupergroups`, with
+`ZMod 8` by `x ↦ b + a x`; the stabiliser of `0` is the linear subgroup `H₀ = {(0, a)}`. The twisted
+subgroup `K₀ = {(c(a), a)}` of `LeanBridge.ForMathlib.GroupTheory.GassmannSupergroups`, with
 `c(3) = c(5) = 4` and `c(1) = c(7) = 0`, is Gassmann equivalent to `H₀` and not conjugate to it. We
 show that these are the only two conjugacy classes of subgroups in the Gassmann class of `H₀`.
 
@@ -33,8 +33,8 @@ up to isomorphism (`LeanBridge.ForMathlib.NumberTheory.NumberField.Arithmeticall
   `gg.arithmetically_equivalent`): the arithmetically equivalent siblings of `H₀` are the class of
   `K₀`.
 * `TauCeti.AffineGroup.arithmeticallyEquivalentCount_zmod_eight` (LMFDB
-  `gg.arithmetically_equivalent`, `gg.arithmetically_equiv_input`): `Hol(C₈)` acting on `ZMod 8`
-  has exactly one arithmetically equivalent sibling.
+  `gg.arithmetically_equivalent`, `gg.arithmetically_equiv_input`): `Hol(C₈)` acting on `ZMod 8` has
+  exactly one arithmetically equivalent sibling.
 -/
 
 open MulAction Multiplicative SemidirectProduct Subgroup
@@ -113,9 +113,9 @@ lemma conj_smul_range_eq (hs : Function.Injective s) (hH : Nat.card H = 4) {a b 
   · rw [hH, ← Nat.card_congr (equivSMul (MulAut.conj c) s.range).toEquiv, natCard_range_eq_four hs]
 
 variable (H) in
-/-- **The Gassmann class of the linear subgroup of `Hol(C₈)` has two conjugacy classes**: a
-subgroup of the affine group of `ZMod 8` is Gassmann equivalent to the linear subgroup `H₀` if and
-only if it is conjugate to `H₀` or to the twisted subgroup `K₀`. -/
+/-- **The Gassmann class of the linear subgroup of `Hol(C₈)` has two conjugacy classes**: a subgroup
+of the affine group of `ZMod 8` is Gassmann equivalent to the linear subgroup `H₀` if and only if it
+is conjugate to `H₀` or to the twisted subgroup `K₀`. -/
 lemma isGassmannEquivalent_affineLinearSubgroup_iff :
     H.IsGassmannEquivalent (affineLinearSubgroup (ZMod 8)) ↔
       (affineLinearSubgroup (ZMod 8)).IsConjugate H ∨ zmodEightTwistedSubgroup.IsConjugate H := by

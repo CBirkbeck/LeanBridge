@@ -4,20 +4,19 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.SlopePolygonMeans
 /-!
 # The subextensions of an extension of `p`-adic fields cut out by its rams
 
-Let `L / K` be a finite separable extension of nonarchimedean local fields of residue
-characteristic `p`, inside `K̄`, with residue degree `f`, ramification index `e = ε p ^ w`, maximal
-unramified subextension `K_f` and Herbrand invariant `(r_1, …, r_w)_ε^f`, with means `m_k`. Let `M`
-be the Galois closure of `L` in `K̄`, with group `G`, lower ramification groups `G_t` and
-`H = Gal(M / L)`, and let `φ_{M/L}(t) = (#H_1 + ⋯ + #H_t) / #H_0` be the Herbrand function of
-`M / L`, so that the rams of `L / K` are the `φ_{M/L}(t)`, `t ≥ 1`, at which `[G_t : H ∩ G_t]`
-drops.
+Let `L / K` be a finite separable extension of nonarchimedean local fields of residue characteristic
+`p`, inside `K̄`, with residue degree `f`, ramification index `e = ε p ^ w`, maximal unramified
+subextension `K_f` and Herbrand invariant `(r_1, …, r_w)_ε^f`, with means `m_k`. Let `M` be the
+Galois closure of `L` in `K̄`, with group `G`, lower ramification groups `G_t` and `H = Gal(M / L)`,
+and let `φ_{M/L}(t) = (#H_1 + ⋯ + #H_t) / #H_0` be the Herbrand function of `M / L`, so that the
+rams of `L / K` are the `φ_{M/L}(t)`, `t ≥ 1`, at which `[G_t : H ∩ G_t]` drops.
 
 For `t ≥ 0` the fixed field of `H G_t` is a subextension of `L / K_f`
 (`IsNonarchimedeanLocalField.lowerSubextension`), equal to `K_f` for `t = 0` and to `L` for large
 `t`. For a rational number `u ≥ 0` let `L^(u)` be the fixed field of `H G_{t + 1}` for the largest
 `t` with `φ_{M/L}(t) ≤ u` (`IsNonarchimedeanLocalField.ramSubextension`): the subfield of `L` fixed
-by the ramification groups of lower index greater than `u`, in Deligne's lower numbering of
-`L / K`. With `k` the number of rams at most `u`, we prove that `[L^(u) : K_f] = ε p ^ k`,
+by the ramification groups of lower index greater than `u`, in Deligne's lower numbering of `L / K`.
+With `k` the number of rams at most `u`, we prove that `[L^(u) : K_f] = ε p ^ k`,
 `[L : L^(u)] = p ^ (w - k)`, `[L^(u) : K] = f ε p ^ k`, and that the height of `L^(u) / K` (LMFDB
 `lf.heights`) is `ε p ^ k m_k`, the ordinate of the vertex of abscissa `ε p ^ k` of the slope
 polygon of LMFDB `lf.means`. In particular, if `r_i < r_{i + 1}` then `L^(r_i)` is an intermediate
@@ -33,9 +32,8 @@ fact of LMFDB `lf.rams`, which states the degree `ε p ^ i` over `K` and so hold
 
 ## Main results
 
-* `IsNonarchimedeanLocalField.extensionHeight_eq_subgroupMeanOrdinate`: the height of a
-  subextension of `L / K` containing `K_f` is the ordinate of its point in the slope polygon of
-  LMFDB `lf.means`.
+* `IsNonarchimedeanLocalField.extensionHeight_eq_subgroupMeanOrdinate`: the height of a subextension
+  of `L / K` containing `K_f` is the ordinate of its point in the slope polygon of LMFDB `lf.means`.
 * `IsNonarchimedeanLocalField.relfinrank_ramSubextension`: `[L^(u) : K_f] = ε p ^ k`.
 * `IsNonarchimedeanLocalField.relfinrank_ramSubextension_le`: `[L : L^(u)] = p ^ (w - k)`.
 * `IsNonarchimedeanLocalField.finrank_ramSubextension`: `[L^(u) : K] = f ε p ^ k`.
@@ -48,8 +46,8 @@ fact of LMFDB `lf.rams`, which states the degree `ε p ^ i` over `K` and so hold
   `r_i < r_{i + 1}` then `L / K` has an intermediate field `L_i` with `[L_i : K_f] = ε p ^ i` and
   `[L_i : K] = f ε p ^ i`.
 * `IsNonarchimedeanLocalField.relfinrank_ramSubextension_ram_le` and
-  `IsNonarchimedeanLocalField.extensionHeight_ramSubextension_ram` (LMFDB `lf.heights`): at a
-  vertex `k`, `[L : L_k] = p ^ (w - k)` and `H(L_k / K) = ε p ^ k m_k`.
+  `IsNonarchimedeanLocalField.extensionHeight_ramSubextension_ram` (LMFDB `lf.heights`): at a vertex
+  `k`, `[L : L_k] = p ^ (w - k)` and `H(L_k / K) = ε p ^ k m_k`.
 
 ## References
 
@@ -87,8 +85,8 @@ with `M` the Galois closure of `L` in `K̄`, `G_t` the lower ramification groups
 for the largest `t` with `φ_{M/L}(t) ≤ u`. It is the subfield of `L` fixed by the ramification
 groups of lower index greater than `u`, in Deligne's lower numbering of `L / K`; for `u ≥ 0` its
 degree over the maximal unramified subextension `K_f` is `ε p ^ k`, with `k` the number of rams of
-`L / K` at most `u` (`IsNonarchimedeanLocalField.relfinrank_ramSubextension`). So `L^(0)` is
-the maximal tamely ramified subextension, and `L^(u) = L` when `u` is at least the largest ram. -/
+`L / K` at most `u` (`IsNonarchimedeanLocalField.relfinrank_ramSubextension`). So `L^(0)` is the
+maximal tamely ramified subextension, and `L^(u) = L` when `u` is at least the largest ram. -/
 noncomputable def ramSubextension : IntermediateField K (AlgebraicClosure K) :=
   lowerSubextension L (Nat.findGreatest (fun t ↦ herbrandOfSubgroup K (Algebra.galoisClosure K L)
     (fixingSubgroup (Algebra.galoisClosure K L ≃ₐ[K] Algebra.galoisClosure K L)
@@ -167,8 +165,8 @@ variable {L' : IntermediateField K (AlgebraicClosure K)} [FiniteDimensional K L'
   [Algebra.IsSeparable K L'] in
 /-- **The height of a subextension is the ordinate of its point in the slope polygon** (LMFDB
 `lf.heights`, `lf.means`): for a finite separable extension `L / K` inside `K̄` with maximal
-unramified subextension `K_f`, and a subextension `K_f ⊆ L' ⊆ L` with group `J = Gal(M / L')` in
-the Galois closure `M` of `L`, the height `H(L' / K)` is `c(J) / f - [L' : K_f] + 1`, the ordinate
+unramified subextension `K_f`, and a subextension `K_f ⊆ L' ⊆ L` with group `J = Gal(M / L')` in the
+Galois closure `M` of `L`, the height `H(L' / K)` is `c(J) / f - [L' : K_f] + 1`, the ordinate
 `e' m'` of the point of `L'` in the slope polygon of LMFDB `lf.means`. -/
 lemma extensionHeight_eq_subgroupMeanOrdinate
     (h : unramifiedExtension K (AlgebraicClosure K) (inertiaDegree K L) ≤ L') (hL' : L' ≤ L) :
@@ -328,8 +326,8 @@ lemma ramSubextension_eq_self (hu : 0 ≤ u) (hk : (visibleHerbrandInvariant L).
     relfinrank_ramSubextension_le L hu, Nat.sub_eq_zero_of_le hk, pow_zero, mul_one]
 
 /-- **The subextensions `L^(u)` grow strictly at the rams**: for a finite separable extension
-`L / K` inside `K̄`, `0 ≤ u < v` and `v` a ram of `L / K`, `L^(u)` is strictly contained in
-`L^(v)`. -/
+`L / K` inside `K̄`, `0 ≤ u < v` and `v` a ram of `L / K`, `L^(u)` is strictly contained in `L^(v)`.
+-/
 lemma ramSubextension_lt_ramSubextension (hu : 0 ≤ u) (huv : u < v) (hv : v ∈
     (Finset.Icc 1 (visibleHerbrandInvariant L).w).image (visibleHerbrandInvariant L).ram) :
     ramSubextension L u < ramSubextension L v := by
@@ -392,8 +390,8 @@ lemma relfinrank_ramSubextension_ram_le (hk : k ≤ (visibleHerbrandInvariant L)
     hv.ramCountLT_add_ramMultiplicity hk]
 
 /-- **The heights of the intermediate fields at the vertices** (LMFDB `lf.heights`): for a vertex
-`k ≤ w` of the Herbrand invariant `(r_1, …, r_w)_ε^f` of a finite separable extension `L / K`
-inside `K̄`, the height of `L_k = L^(r_k)` over `K` is `ε p ^ k m_k`, for the mean `m_k`. -/
+`k ≤ w` of the Herbrand invariant `(r_1, …, r_w)_ε^f` of a finite separable extension `L / K` inside
+`K̄`, the height of `L_k = L^(r_k)` over `K` is `ε p ^ k m_k`, for the mean `m_k`. -/
 lemma extensionHeight_ramSubextension_ram (hk : k ≤ (visibleHerbrandInvariant L).w)
     (hv : (visibleHerbrandInvariant L).IsVertex k) :
     extensionHeight K (ramSubextension L ((visibleHerbrandInvariant L).ram k)) =

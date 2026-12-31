@@ -14,9 +14,9 @@ the Dirichlet series `∑ a_n(F) conj(a_n(G)) Γ(s) (4 π n) ^ (-s)`, for `s = k
 * `(σ - 1) I_σ(F, G) → 0` if `χ₁ ≠ χ₂`, as the Petersson integrand then has a nontrivial character;
 * `(σ - 1) I_σ(F, F)` stays above a positive constant if `F ≠ 0`.
 
-This is a weak form of the Rankin–Selberg method, with no analytic continuation, functional
-equation or Euler product, and with no information on `I_σ(F, G)` when `χ₁ = χ₂` and `F ≠ G`. In
-particular it says nothing on the nonvanishing of the Rankin–Selberg `L`-function at `s = 1`.
+This is a weak form of the Rankin–Selberg method, with no analytic continuation, functional equation
+or Euler product, and with no information on `I_σ(F, G)` when `χ₁ = χ₂` and `F ≠ G`. In particular
+it says nothing on the nonvanishing of the Rankin–Selberg `L`-function at `s = 1`.
 
 ## Main results
 
@@ -135,8 +135,8 @@ lemma hasNebentypus_petersson (hF : F ∈ cuspFormCharSpace k χ₁) (hG : G ∈
 variable [NeZero L]
 
 /-- **Rankin–Selberg for two forms of different nebentypus**: `(σ - 1)` times the Rankin–Selberg
-integral of `F ∈ S_k(Γ₁(L), χ₁)` against `G ∈ S_k(Γ₁(L), χ₂)`, `χ₁ ≠ χ₂`, tends to `0` as
-`σ → 1⁺`. -/
+integral of `F ∈ S_k(Γ₁(L), χ₁)` against `G ∈ S_k(Γ₁(L), χ₂)`, `χ₁ ≠ χ₂`, tends to `0` as `σ → 1⁺`.
+-/
 lemma tendsto_sub_one_mul_integral_stripFun_petersson (hF : F ∈ cuspFormCharSpace k χ₁)
     (hG : G ∈ cuspFormCharSpace k χ₂) (hχ : χ₁ ≠ χ₂) :
     Tendsto (fun σ : ℝ ↦ ((σ - 1 : ℝ) : ℂ) * ∫ τ, stripFun (petersson k G F) σ τ) (𝓝[>] 1) (𝓝 0) :=
@@ -165,9 +165,9 @@ lemma exists_le_sub_one_mul_re_integral_stripFun_petersson (hF : F ∈ cuspFormC
   exact exists_le_sub_one_mul_re_integral_stripFun hucont
     (fun τ ↦ mul_nonneg (by positivity) (zpow_nonneg τ.im_pos.le k)) hh hdec hτ₀ hpos
 
-/-- **Two forms whose Rankin–Selberg integrals are comparable have the same nebentypus**: if
-`F ≠ 0` lies in `S_k(Γ₁(L), χ₁)`, `G` lies in `S_k(Γ₁(L), χ₂)` and `δ I_σ(F, F) ≤ |I_σ(F, G)|` for
-some `δ > 0` and all `σ ∈ (1, 2]`, then `χ₁ = χ₂`. -/
+/-- **Two forms whose Rankin–Selberg integrals are comparable have the same nebentypus**: if `F ≠ 0`
+lies in `S_k(Γ₁(L), χ₁)`, `G` lies in `S_k(Γ₁(L), χ₂)` and `δ I_σ(F, F) ≤ |I_σ(F, G)|` for some
+`δ > 0` and all `σ ∈ (1, 2]`, then `χ₁ = χ₂`. -/
 lemma eq_of_forall_mul_re_integral_le_norm_integral {δ : ℝ} (hδ : 0 < δ)
     (hF : F ∈ cuspFormCharSpace k χ₁) (hG : G ∈ cuspFormCharSpace k χ₂) (hF0 : F ≠ 0)
     (h : ∀ σ ∈ Ioc (1 : ℝ) 2, δ * (∫ τ, stripFun (petersson k F F) σ τ).re ≤

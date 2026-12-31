@@ -10,8 +10,8 @@ Let `A` and `B` be abelian varieties of dimension one over a field `K`. A nonzer
 `A ⟶ B` is surjective, since its image is an abelian subvariety of `B` of dimension one, hence all
 of `B`; so it is an isogeny. In particular, `A` and `B` are isogenous as soon as there is a nonzero
 homomorphism between them, and a nonzero endomorphism of `A` becomes invertible with rational
-coefficients. Every nonzero element of the rational endomorphism algebra `End0 A = ℚ ⊗ End(A)` is
-a nonzero rational multiple of such an endomorphism, hence a unit, over any field. So `End0 A` is a
+coefficients. Every nonzero element of the rational endomorphism algebra `End0 A = ℚ ⊗ End(A)` is a
+nonzero rational multiple of such an endomorphism, hence a unit, over any field. So `End0 A` is a
 division algebra once it is nonzero, as it is in characteristic zero
 (`TauCeti.AlgebraicGeometry.AbelianVariety.nontrivial_end0`).
 

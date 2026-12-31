@@ -7,27 +7,26 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Hilbert.HeckeIdeal
 Let `F` be a totally real field, `𝔑` a nonzero ideal of `𝒪_F`, `𝔟` an invertible fractional ideal
 and `𝔭 = (π)` an ideal with `π` totally positive. The Hecke operator `T_𝔭` of
 `HilbertModularForm.heckeIdealOperator` is `ψ ↦ ∑ ψ ∣ₖ α` over representatives `α` of the right
-cosets `Γ₀(𝔑)_𝔟 α` of `Δ = HilbertModularGroup.heckeSet 𝔑 𝔭 𝔟 𝔟`. For a prime `𝔭 ∤ 𝔑`, these
-cosets are represented by `(π, 0; 0, 1)` and the `(1, b; 0, π)` with `b ∈ 𝔟⁻¹ / π 𝔟⁻¹`, each
-exactly once. This coset decomposition (`HilbertModularForm.IsHeckeCosetDecomposition`) is a
-hypothesis of the results below; it is proved for such primes in
-`Hilbert/HeckeCosetDecomposition.lean` (`HilbertModularForm.isHeckeCosetDecomposition`). For a
-prime `𝔭 ⊇ 𝔑`, the operator `U_𝔭`, whose cosets are those of the `(1, b; 0, π)` only, is in
-`Hilbert/HeckeU.lean`.
+cosets `Γ₀(𝔑)_𝔟 α` of `Δ = HilbertModularGroup.heckeSet 𝔑 𝔭 𝔟 𝔟`. For a prime `𝔭 ∤ 𝔑`, these cosets
+are represented by `(π, 0; 0, 1)` and the `(1, b; 0, π)` with `b ∈ 𝔟⁻¹ / π 𝔟⁻¹`, each exactly once.
+This coset decomposition (`HilbertModularForm.IsHeckeCosetDecomposition`) is a hypothesis of the
+results below; it is proved for such primes in `Hilbert/HeckeCosetDecomposition.lean`
+(`HilbertModularForm.isHeckeCosetDecomposition`). For a prime `𝔭 ⊇ 𝔑`, the operator `U_𝔭`, whose
+cosets are those of the `(1, b; 0, π)` only, is in `Hilbert/HeckeU.lean`.
 
 On Fourier expansions `ψ(z) = ∑ a(ν) e^{2πi Tr(νz)}` over `ν ∈ (𝔟⁻¹)^∨`, in parallel weight `m`,
 `ψ ∣ (1, b; 0, π)` has coefficients `N(𝔭)^{-m/2} a(ν) e^{2πi Tr(π⁻¹νb)}` at `π⁻¹ν`, and the sum over
-`b` is a character sum over `𝔟⁻¹ / π 𝔟⁻¹`, a group of order `N(𝔭)`, which is `N(𝔭)` or `0`
-according as `π⁻¹ν ∈ (𝔟⁻¹)^∨` or not; `ψ ∣ (π, 0; 0, 1)` has coefficients `N(𝔭)^{m/2} a(ν)` at
-`πν`. Hence `T_𝔭 ψ` has coefficients `N(𝔭)^{1 - m/2} (a(πμ) + N(𝔭)^{m - 1} a(π⁻¹μ))`. The LMFDB's
-(and Shimura's) `T_𝔭` is therefore `N(𝔭)^{m/2 - 1} T_𝔭`, for which
+`b` is a character sum over `𝔟⁻¹ / π 𝔟⁻¹`, a group of order `N(𝔭)`, which is `N(𝔭)` or `0` according
+as `π⁻¹ν ∈ (𝔟⁻¹)^∨` or not; `ψ ∣ (π, 0; 0, 1)` has coefficients `N(𝔭)^{m/2} a(ν)` at `πν`. Hence
+`T_𝔭 ψ` has coefficients `N(𝔭)^{1 - m/2} (a(πμ) + N(𝔭)^{m - 1} a(π⁻¹μ))`. The LMFDB's (and
+Shimura's) `T_𝔭` is therefore `N(𝔭)^{m/2 - 1} T_𝔭`, for which
 `C(𝔪, T_𝔭 f) = C(𝔪𝔭, f) + N(𝔭)^{m - 1} C(𝔪𝔭⁻¹, f)`, and the eigenvalue of a normalised eigenform
 (`a_(1) = 1`) for it is `a_𝔭`.
 
 Only narrow-principal `𝔭` are treated: then `T_𝔭` maps each component to itself. For other `𝔭` the
 operator permutes the components, and the term `C(𝔪𝔭⁻¹, f)` lives on the component of `c [𝔭]`, which
-is related to the source component `c [𝔭]⁻¹` only through the central character, which the tuples
-of `HilbertModularForm` do not constrain.
+is related to the source component `c [𝔭]⁻¹` only through the central character, which the tuples of
+`HilbertModularForm` do not constrain.
 
 ## Main definitions
 
@@ -181,8 +180,8 @@ variable (𝔟 : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (π)
 abbrev translationLattice : Submodule (𝓞 F) F :=
   ((↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F) : Submodule (𝓞 F) F)
 
-/-- The subgroup `π 𝔟⁻¹ ∩ 𝔟⁻¹` of the translation lattice `𝔟⁻¹`: the `b ∈ 𝔟⁻¹` with
-`π⁻¹ b ∈ 𝔟⁻¹`. -/
+/-- The subgroup `π 𝔟⁻¹ ∩ 𝔟⁻¹` of the translation lattice `𝔟⁻¹`: the `b ∈ 𝔟⁻¹` with `π⁻¹ b ∈ 𝔟⁻¹`.
+-/
 def heckeTranslationSubgroup : AddSubgroup (translationLattice 𝔟) where
   carrier := {b | (π : F)⁻¹ * b ∈ translationLattice 𝔟}
   add_mem' ha hb := by
@@ -406,8 +405,8 @@ lemma det_heckeCosetRep (r : Option (HeckeTranslations π 𝔟)) :
 
 variable (𝔑 : Ideal (𝓞 F))
 
-/-- The **coset decomposition** of the Hecke operator `T_𝔭` on the component of `𝔟`, for
-`𝔭 = (π)` with `π` totally positive: the right cosets `Γ₀(𝔑)_𝔟 α` of the matrices `α` of
+/-- The **coset decomposition** of the Hecke operator `T_𝔭` on the component of `𝔟`, for `𝔭 = (π)`
+with `π` totally positive: the right cosets `Γ₀(𝔑)_𝔟 α` of the matrices `α` of
 `HilbertModularGroup.heckeSet 𝔑 𝔭 𝔟 𝔟` are the cosets of `(π, 0; 0, 1)` and of the `(1, b; 0, π)`,
 `b ∈ 𝔟⁻¹ / π 𝔟⁻¹`, each exactly once. It holds for a prime `𝔭 ∤ 𝔑`: see
 `HilbertModularForm.isHeckeCosetDecomposition` in `Hilbert/HeckeCosetDecomposition.lean`. -/

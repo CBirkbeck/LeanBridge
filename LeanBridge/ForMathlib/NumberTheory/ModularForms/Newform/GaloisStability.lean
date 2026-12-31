@@ -6,12 +6,12 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.NewformSubspace
 The rational Hecke algebra `T_ℚ` of the newspace (`LeanBridge.heckeCuspNewRationalAlgebra`) is a
 `ℚ`-form of its complex span, the complex newspace Hecke algebra `T_ℂ`: the natural map
 `ℂ ⊗_ℚ T_ℚ → End_ℂ(S_k(Γ₁(N))ⁿᵉʷ)` is injective, i.e. operators of `T_ℚ` that are linearly
-independent over `ℚ` stay linearly independent over `ℂ`. Classically this comes from a
-`ℚ`-structure on `S_k(Γ₁(N))` stable under the Hecke and diamond operators, such as the forms with
-rational Fourier coefficients (Shimura, *Introduction to the arithmetic theory of automorphic
-functions*, Theorem 3.52), or from the Eichler–Shimura isomorphism. Here it follows from the theorem
-that the Galois conjugates of newforms are newforms: the characters of the newforms embed `T_ℚ` into
-the product of the coefficient fields of the Galois orbits, of total degree the number of newforms,
+independent over `ℚ` stay linearly independent over `ℂ`. Classically this comes from a `ℚ`-structure
+on `S_k(Γ₁(N))` stable under the Hecke and diamond operators, such as the forms with rational
+Fourier coefficients (Shimura, *Introduction to the arithmetic theory of automorphic functions*,
+Theorem 3.52), or from the Eichler–Shimura isomorphism. Here it follows from the theorem that the
+Galois conjugates of newforms are newforms: the characters of the newforms embed `T_ℚ` into the
+product of the coefficient fields of the Galois orbits, of total degree the number of newforms,
 which is the dimension of `T_ℂ`.
 
 The rational Hecke algebra cuts the newspace into the pieces of the LMFDB decomposition (LMFDB
@@ -181,10 +181,10 @@ lemma isGaloisConjugate_iff_ker_heckeCuspNewRationalCharacter_eq : f.IsGaloisCon
     fun h ↦ isGaloisConjugate_iff_ker_heckeCuspNewRationalCharacter_le.mpr h.le⟩
 
 variable (f) in
-/-- **The newspace breaks up under the rational Hecke algebra into the spans of the Galois
-orbits**, in every weight: the piece of the newspace cut out by the kernel of the character of the
-rational Hecke algebra `T_ℚ` on a newform `f` is the newform subspace of `f`, the span of its Galois
-orbit (LMFDB `cmf.decomposition.new.gamma0chi`, `cmf.newspaces`). -/
+/-- **The newspace breaks up under the rational Hecke algebra into the spans of the Galois orbits**,
+in every weight: the piece of the newspace cut out by the kernel of the character of the rational
+Hecke algebra `T_ℚ` on a newform `f` is the newform subspace of `f`, the span of its Galois orbit
+(LMFDB `cmf.decomposition.new.gamma0chi`, `cmf.newspaces`). -/
 lemma map_heckeCuspNewPiece_ker : (heckeCuspNewPiece N k
     (RingHom.ker (f.heckeCuspNewRationalCharacter : heckeCuspNewRationalAlgebra N k →+* ℂ))).map
       (cuspFormsNew N k).subtype = f.newformSubspace := by

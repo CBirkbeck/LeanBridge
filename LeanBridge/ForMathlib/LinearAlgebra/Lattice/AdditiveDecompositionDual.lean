@@ -70,8 +70,8 @@ namespace LeanBridge.IntegralLattice
 
 /-- **A dual vector representing `B₁(e, ·)` has norm at most `B₁(e, e)`** when `0 ≤ B₁ ≤ B` on the
 diagonal: if `B(v, y) = B₁(e, y)` for every `y ∈ L`, a nonzero multiple `w = n v` lies in `L`, and
-Cauchy–Schwarz for `B₁` gives
-`n² B(v, v)² = B₁(e, w)² ≤ B₁(e, e) B₁(w, w) ≤ B₁(e, e) n² B(v, v)`. -/
+Cauchy–Schwarz for `B₁` gives `n² B(v, v)² = B₁(e, w)² ≤ B₁(e, e) B₁(w, w) ≤ B₁(e, e) n² B(v, v)`.
+-/
 lemma form_self_le_of_forall_form_eq (h₁ : B₁.IsSymm) (hB₁ : ∀ x, 0 ≤ B₁ x x)
     (hle : ∀ x, B₁ x x ≤ L.integralForm x x) {e : L} {v : V} (hv : ∀ y : L, L.form v y = B₁ e y) :
     L.form v v ≤ B₁ e e := by

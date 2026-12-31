@@ -8,8 +8,8 @@ import TauCeti.NumberTheory.ModularForms.Parity
 A multiplier system of weight `k ∈ ℤ` for a subgroup `Γ` of `GL(2, ℝ)` is a homomorphism
 `v : Γ → S¹` with `v(-I) = (-1) ^ k` when `-I ∈ Γ`: it is the factor in the transformation law
 `f ∣[k] γ = v(γ) f` of modular forms with multiplier. The condition at `-I` is forced by every
-nonzero function satisfying that law, since `-I` fixes every point of `ℍ` and slashes by
-`(-1) ^ k`. The nebentypus law `f ∣[k] γ = χ(d) f` on `Γ₀(N)` is the law of such a multiplier.
+nonzero function satisfying that law, since `-I` fixes every point of `ℍ` and slashes by `(-1) ^ k`.
+The nebentypus law `f ∣[k] γ = χ(d) f` on `Γ₀(N)` is the law of such a multiplier.
 
 ## Main definitions
 
@@ -25,8 +25,8 @@ nonzero function satisfying that law, since `-I` fixes every point of `ℍ` and 
   `f ∣[k] γ = v(γ) f` for every `γ ∈ Γ`, then `v` is a multiplier system of weight `k`.
 * `CongruenceSubgroup.mem_modFormCharSpace_iff_slash_eq_smul`: a modular form for `Γ₁(N)` lies in
   `M_k(Γ₁(N), χ)` exactly when it transforms under `Γ₀(N)` with the nebentypus multiplier of `χ`.
-* `CongruenceSubgroup.isMultiplierSystem_nebentypusMultiplier_iff`: the nebentypus multiplier of
-  `χ` is a multiplier system of weight `k` exactly when `χ(-1) = (-1) ^ k`.
+* `CongruenceSubgroup.isMultiplierSystem_nebentypusMultiplier_iff`: the nebentypus multiplier of `χ`
+  is a multiplier system of weight `k` exactly when `χ(-1) = (-1) ^ k`.
 -/
 
 open Matrix SpecialLinearGroup TauCeti
@@ -40,16 +40,16 @@ variable {Γ : Subgroup (GL (Fin 2) ℝ)} (v w : Γ →* Circle) {k l : ℤ} {G 
 
 variable (k) in
 /-- A homomorphism `v : Γ → S¹` from a subgroup `Γ` of `GL(2, ℝ)` to the unit circle is a
-**multiplier system** (LMFDB `mf.multipliersystem`) of weight `k ∈ ℤ` if `v(-I) = (-1) ^ k`
-whenever `-I ∈ Γ`. This is the LMFDB's notion, for integral weight, where multiplier systems are
+**multiplier system** (LMFDB `mf.multipliersystem`) of weight `k ∈ ℤ` if `v(-I) = (-1) ^ k` whenever
+`-I ∈ Γ`. This is the LMFDB's notion, for integral weight, where multiplier systems are
 homomorphisms; the multipliers of non-integral weight, such as that of the Dedekind eta function
 (`ModularForm.etaMultiplier`), are not homomorphisms and are not covered. -/
 def IsMultiplierSystem : Prop :=
   ∀ h : (-1 : GL (Fin 2) ℝ) ∈ Γ, v ⟨-1, h⟩ = (-1) ^ k
 
-/-- **The condition at `-I` is forced by the transformation law**: if a nonzero function
-`f : ℍ → ℂ` satisfies `f ∣[k] γ = v(γ) f` for every `γ ∈ Γ`, then `v` is a multiplier system of
-weight `k`, since `-I` slashes by `(-1) ^ k`. -/
+/-- **The condition at `-I` is forced by the transformation law**: if a nonzero function `f : ℍ → ℂ`
+satisfies `f ∣[k] γ = v(γ) f` for every `γ ∈ Γ`, then `v` is a multiplier system of weight `k`,
+since `-I` slashes by `(-1) ^ k`. -/
 lemma isMultiplierSystem_of_slash_eq_smul {f : ℍ → ℂ} (hf : f ≠ 0)
     (h : ∀ γ : Γ, f ∣[k] (γ : GL (Fin 2) ℝ) = (v γ : ℂ) • f) : v.IsMultiplierSystem k :=
   fun h1 ↦ Circle.ext <| by
@@ -99,9 +99,9 @@ lemma coe_nebentypusMultiplier_apply_mapGL (γ : Gamma0 N) :
   exact congrArg (fun g ↦ (χ ((Gamma0Map N).toHomUnits g) : ℂ)) <|
     ((Gamma0 N).equivMapOfInjective (mapGL ℝ) mapGL_injective).symm_apply_apply γ
 
-/-- **The nebentypus law is the law of the nebentypus multiplier**: a modular form for `Γ₁(N)`
-lies in Tau Ceti's `M_k(Γ₁(N), χ)` exactly when `f ∣[k] γ = v(γ) f` for every `γ ∈ Γ₀(N)`, where
-`v` is the nebentypus multiplier of `χ`. -/
+/-- **The nebentypus law is the law of the nebentypus multiplier**: a modular form for `Γ₁(N)` lies
+in Tau Ceti's `M_k(Γ₁(N), χ)` exactly when `f ∣[k] γ = v(γ) f` for every `γ ∈ Γ₀(N)`, where `v` is
+the nebentypus multiplier of `χ`. -/
 lemma mem_modFormCharSpace_iff_slash_eq_smul : f ∈ modFormCharSpace k χ ↔
     ∀ γ : (Gamma0 N).map (mapGL ℝ), ⇑f ∣[k] (γ : GL (Fin 2) ℝ) =
       (nebentypusMultiplier χ γ : ℂ) • ⇑f := by

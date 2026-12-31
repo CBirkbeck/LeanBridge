@@ -22,8 +22,7 @@ size.
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.adelicCyclotomicCharacter`: the cyclotomic character
-  `Gal(ℚ̄/ℚ) → ℤ̂ˣ`.
+* `Matrix.GeneralLinearGroup.adelicCyclotomicCharacter`: the cyclotomic character `Gal(ℚ̄/ℚ) → ℤ̂ˣ`.
 * `Matrix.GeneralLinearGroup.adelicDiag`: the homomorphism `ℤ̂ˣ → GL₂(ℤ̂)`, `e ↦ [[e, 0], [0, 1]]`.
 * `Matrix.GeneralLinearGroup.cuspGaloisRel`: the relation `c ~ ±Hgχ(σ)⟨δ⟩` on the cusps.
 * `Matrix.GeneralLinearGroup.CuspOrbit` (LMFDB `modcurve.cusp_orbits`): the Galois orbits of the
@@ -73,8 +72,8 @@ it. -/
 noncomputable def cuspOrbitSize (o : CuspOrbit H) : ℕ :=
   Nat.card {c : adelicCusps H // Quot.mk _ c = o}
 
-/-- The **number of cusp orbits of size `n`** (LMFDB `modcurve.cusp_orbits`): the exponent of `n`
-in the multiset of the sizes of the Galois orbits of the cusps, written `2^2⋅4^3` for two orbits of
+/-- The **number of cusp orbits of size `n`** (LMFDB `modcurve.cusp_orbits`): the exponent of `n` in
+the multiset of the sizes of the Galois orbits of the cusps, written `2^2⋅4^3` for two orbits of
 size `2` and three of size `4`. -/
 noncomputable def numCuspOrbitsOfSize (n : ℕ) : ℕ :=
   Nat.card {o : CuspOrbit H // cuspOrbitSize H o = n}

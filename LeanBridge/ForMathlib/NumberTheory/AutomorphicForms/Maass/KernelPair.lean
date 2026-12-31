@@ -209,11 +209,11 @@ lemma re_kernelPair_doubleChain_le (hF : F ∈ maassSpace N χ (l : ℂ)) :
     linarith
 
 variable (m) in
-/-- **The average of a Maass form over a small ball is close to the form**: for `F` in
-`M(N, χ, l)`, `l` real, and `E = ‖F‖² > 0`, `E ≤ Re B(P_{2m + 1}; F, F) + 2 |l| E / (m + 1)`, for
-the kernel `P_n = coshDistNormalBump n`. The differences of the pairings with the consecutive
-kernels of the chain `doubleChain m` are given by Green's identity, in terms of the kernels
-`radialGreen` of small mass, and Fatou's lemma passes to the limit along the chain. -/
+/-- **The average of a Maass form over a small ball is close to the form**: for `F` in `M(N, χ, l)`,
+`l` real, and `E = ‖F‖² > 0`, `E ≤ Re B(P_{2m + 1}; F, F) + 2 |l| E / (m + 1)`, for the kernel
+`P_n = coshDistNormalBump n`. The differences of the pairings with the consecutive kernels of the
+chain `doubleChain m` are given by Green's identity, in terms of the kernels `radialGreen` of small
+mass, and Fatou's lemma passes to the limit along the chain. -/
 lemma le_re_kernelPair_add (hF : F ∈ maassSpace N χ (l : ℂ))
     (hE : 0 < ∫ z in gammaZeroDomain N, ‖F z‖ ^ 2) : ∫ z in gammaZeroDomain N, ‖F z‖ ^ 2 ≤
       (kernelPair N (coshDistNormalBump (2 * m + 1)) F F).re +
@@ -428,8 +428,8 @@ lemma re_maassPetersson_nonpos (hF : F ∈ maassSpace N χ a) (hG : G ∈ maassS
 
 /-- **Maass forms with different eigenvalues are orthogonal**: for `F` in `M(N, χ, a)` and `G` in
 `M(N, χ, b)` with `a ≠ conj b`, `⟨F, G⟩ = 0`, with no cuspidality or decay hypothesis. The pairing
-`B(φ; F, ωG)` vanishes for every kernel `φ`, so that Fatou's lemma gives
-`‖ωG + F‖² ≤ ‖G‖² + ‖F‖²` for `ω` in `{1, -1, i, -i}`. -/
+`B(φ; F, ωG)` vanishes for every kernel `φ`, so that Fatou's lemma gives `‖ωG + F‖² ≤ ‖G‖² + ‖F‖²`
+for `ω` in `{1, -1, i, -i}`. -/
 lemma maassPetersson_eq_zero_of_ne (hF : F ∈ maassSpace N χ a) (hG : G ∈ maassSpace N χ b)
     (hab : a ≠ conj b) : maassPetersson N F G = 0 := by
   have h (c : ℂ) : (conj c * maassPetersson N F G).re ≤ 0 := by

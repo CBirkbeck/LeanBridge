@@ -7,15 +7,15 @@ import TauCeti.RepresentationTheory.CharacterTable.FieldOfValues
 
 ## Main definitions
 
-* `FDRep.IsRationalCharacter` (LMFDB `group.representation.rational_character`): a complex
-  character with values in `ℚ`.
+* `FDRep.IsRationalCharacter` (LMFDB `group.representation.rational_character`): a complex character
+  with values in `ℚ`.
 * `FDRep.galoisConjugates`, `FDRep.rationalCharacter` (LMFDB
   `group.representation.rational_character`): the Galois conjugates of a complex character and their
   sum, the irreducible rational character of an irreducible representation.
 * `Group.IsRational` (LMFDB `group.rational_group`): a group all of whose complex characters are
   rational valued.
-* `FDRep.characterConductor` (LMFDB `group.representation.cyclotomic_n`): the conductor of the
-  field of values `ℚ(χ)` of a complex character.
+* `FDRep.characterConductor` (LMFDB `group.representation.cyclotomic_n`): the conductor of the field
+  of values `ℚ(χ)` of a complex character.
 
 ## Main results
 
@@ -23,8 +23,8 @@ import TauCeti.RepresentationTheory.CharacterTable.FieldOfValues
   finite group is a number field.
 * `FDRep.finite_galoisConjugates`: a complex character of a finite group has finitely many Galois
   conjugates.
-* `FDRep.characterConductor_pos`: the field of values of a complex character of a finite group
-  lies in a cyclotomic field, so its conductor is positive.
+* `FDRep.characterConductor_pos`: the field of values of a complex character of a finite group lies
+  in a cyclotomic field, so its conductor is positive.
 -/
 
 open IntermediateField
@@ -91,7 +91,7 @@ lemma characterConductor_pos : 0 < X.characterConductor := by
 
 end FDRep
 
-/-- A group `G` is **rational** (LMFDB `group.rational_group`) if all of its complex characters
-are rational valued. -/
+/-- A group `G` is **rational** (LMFDB `group.rational_group`) if all of its complex characters are
+rational valued. -/
 def Group.IsRational (G : Type) [Group G] : Prop :=
   ∀ X : FDRep ℂ G, X.IsRationalCharacter

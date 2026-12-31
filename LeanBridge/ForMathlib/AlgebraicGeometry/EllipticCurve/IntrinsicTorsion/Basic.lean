@@ -10,16 +10,16 @@ import TauCeti.FieldTheory.FunctionField.Divisor.ProductFormula
 # The intrinsic subgroup of the torsion of an elliptic curve
 
 For torsion points `P` and `Q` of an elliptic curve `E` over a field `k`, the intrinsic pairing of
-Yamazaki et al. (arXiv:2512.00787) is `⟨P, Q⟩ = ∏ⱼ N_{k(Qⱼ)/k}(f(Qⱼ)) ^ eⱼ ⊗ 1/n` in `kˣ ⊗ ℚ/ℤ`,
-for a nonzero integer `n` with `nP = O`, a function `f` with divisor `n(P) - n(O)` and a divisor
+Yamazaki et al. (arXiv:2512.00787) is `⟨P, Q⟩ = ∏ⱼ N_{k(Qⱼ)/k}(f(Qⱼ)) ^ eⱼ ⊗ 1/n` in `kˣ ⊗ ℚ/ℤ`, for
+a nonzero integer `n` with `nP = O`, a function `f` with divisor `n(P) - n(O)` and a divisor
 `D = ∑ eⱼ Qⱼ` linearly equivalent to `(Q) - (O)` whose support avoids `P` and `O`. Such data always
-exist, by the Abel–Jacobi theorem and the moving lemma of Tau Ceti, and the value does not depend
-on `n` and `f`. The intrinsic subgroup, the torsion points pairing trivially with all torsion
-points, is defined here as a set, by requiring the value to vanish for all admissible data. The
-value does not depend on `D` either, by Weil reciprocity on `E`, and the pairing is symmetric and
-biadditive, so that this set is the LMFDB's subgroup; both facts are proved in
-`IntrinsicTorsion/Pairing.lean`. The divisors of `E` are the divisors of its function field over
-`k`, and its closed points are the places, of any degree.
+exist, by the Abel–Jacobi theorem and the moving lemma of Tau Ceti, and the value does not depend on
+`n` and `f`. The intrinsic subgroup, the torsion points pairing trivially with all torsion points,
+is defined here as a set, by requiring the value to vanish for all admissible data. The value does
+not depend on `D` either, by Weil reciprocity on `E`, and the pairing is symmetric and biadditive,
+so that this set is the LMFDB's subgroup; both facts are proved in `IntrinsicTorsion/Pairing.lean`.
+The divisors of `E` are the divisors of its function field over `k`, and its closed points are the
+places, of any degree.
 
 ## Main definitions
 
@@ -28,8 +28,8 @@ biadditive, so that this set is the LMFDB's subgroup; both facts are proved in
   `⟨P, Q⟩`.
 * `WeierstrassCurve.Affine.intrinsicPairingValue` (LMFDB `ec.intrinsic_torsion`): the value
   `f(D) ⊗ 1/n` of the intrinsic pairing computed from such data.
-* `WeierstrassCurve.Affine.intrinsicTorsion` (LMFDB `ec.intrinsic_torsion`): the intrinsic
-  subgroup, as a set of points.
+* `WeierstrassCurve.Affine.intrinsicTorsion` (LMFDB `ec.intrinsic_torsion`): the intrinsic subgroup,
+  as a set of points.
 
 ## Main results
 
@@ -102,11 +102,11 @@ lemma exists_units_algebraMap_eq_of_principal_eq_zero
   exact ⟨c, Units.ext <| by rw [hc, Units.val_one, mul_one, Units.coe_map, MonoidHom.coe_ofClass]⟩
 
 variable (W n f D) in
-/-- The **value of the intrinsic pairing** `⟨P, Q⟩ = ∏ⱼ N_{k(Qⱼ)/k}(f(Qⱼ)) ^ eⱼ ⊗ 1/n` in
-`kˣ ⊗ ℚ/ℤ` (LMFDB `ec.intrinsic_torsion`) computed from data `n`, `f` and `D = ∑ eⱼ Qⱼ`, admissible
-for `P` and `Q` (`WeierstrassCurve.Affine.IsIntrinsicPairingDatum`), with `ℚ/ℤ` the additive
-circle `AddCircle (1 : ℚ)`. The product is Tau Ceti's evaluation `TauCeti.Divisor.eval` of `f` at
-`D` (`WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_eq_prod`). -/
+/-- The **value of the intrinsic pairing** `⟨P, Q⟩ = ∏ⱼ N_{k(Qⱼ)/k}(f(Qⱼ)) ^ eⱼ ⊗ 1/n` in `kˣ ⊗ ℚ/ℤ`
+(LMFDB `ec.intrinsic_torsion`) computed from data `n`, `f` and `D = ∑ eⱼ Qⱼ`, admissible for `P` and
+`Q` (`WeierstrassCurve.Affine.IsIntrinsicPairingDatum`), with `ℚ/ℤ` the additive circle
+`AddCircle (1 : ℚ)`. The product is Tau Ceti's evaluation `TauCeti.Divisor.eval` of `f` at `D`
+(`WeierstrassCurve.Affine.IsIntrinsicPairingDatum.intrinsicPairingValue_eq_prod`). -/
 noncomputable def intrinsicPairingValue : Additive Fˣ ⊗[ℤ] AddCircle (1 : ℚ) :=
   Additive.ofMul (D.eval f) ⊗ₜ (((n : ℚ)⁻¹ : ℚ) : AddCircle (1 : ℚ))
 
@@ -115,8 +115,8 @@ variable [DecidableEq F]
 variable (P Q n f D) in
 /-- **Admissible data for the intrinsic pairing** `⟨P, Q⟩` of two points `P` and `Q` of an elliptic
 curve `E` over a field `k` (LMFDB `ec.intrinsic_torsion`): a nonzero integer `n` with `nP = O`, a
-function `f` on `E` with divisor `n(P) - n(O)`, and a divisor `D = ∑ eⱼ Qⱼ` on `E`, a finite
-integer combination of closed points `Qⱼ` (places of the function field `k(E)` over `k`), linearly
+function `f` on `E` with divisor `n(P) - n(O)`, and a divisor `D = ∑ eⱼ Qⱼ` on `E`, a finite integer
+combination of closed points `Qⱼ` (places of the function field `k(E)` over `k`), linearly
 equivalent to `(Q) - (O)` (so of degree `0`) and whose support avoids `P` and `O`. -/
 structure IsIntrinsicPairingDatum : Prop where
   /-- The integer `n` is nonzero. -/

@@ -99,8 +99,8 @@ def parentDir (path : String) : String :=
   | some p => p.toString
   | none => "."
 
-/-- Build a PATH environment string that includes the bin directory of a given executable.
-    This ensures that related tools (like Singular for Sage) are discoverable. -/
+/-- Build a PATH environment string that includes the bin directory of a given executable. This
+    ensures that related tools (like Singular for Sage) are discoverable. -/
 def buildEnvPath (execPath : String) : IO String := do
   let binDir := parentDir execPath
   let currentPath := (← IO.getEnv "PATH").getD ""
@@ -108,8 +108,8 @@ def buildEnvPath (execPath : String) : IO String := do
     return currentPath
   return s!"{binDir}:{currentPath}"
 
-/-- Run a Python script with the correct environment for Sage/LMFDB dependencies.
-    Automatically sets PATH to include the Python executable's bin directory. -/
+/-- Run a Python script with the correct environment for Sage/LMFDB dependencies. Automatically sets
+    PATH to include the Python executable's bin directory. -/
 def runPythonScript (pythonCmd : String) (scriptPath : String) (args : Array String)
     : IO IO.Process.Output := do
   let envPath ← buildEnvPath pythonCmd

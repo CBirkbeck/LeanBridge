@@ -35,8 +35,8 @@ its open compact subgroups make sense, is `Subalgebra.enhancedGroupTopology`, in
 
 ## Main results
 
-* `Subalgebra.enhancedGroupKernel_le_of_level_pos`: a subgroup of positive level contains the
-  kernel of reduction modulo its level.
+* `Subalgebra.enhancedGroupKernel_le_of_level_pos`: a subgroup of positive level contains the kernel
+  of reduction modulo its level.
 -/
 
 open Ideal
@@ -112,8 +112,8 @@ noncomputable def enhancedGroupKernel (n : ℕ+) : Subgroup (O.EnhancedGroup μ)
 
 /-- The **level** (LMFDB `shimcurve.level`) of a subgroup `H` of the enhanced group
 `Aut_{±μ}(O) ⋉ Ô^×`: the least positive integer `N` such that `H` contains the kernel of
-`Ô^× → (O/NO)^×`, and `0` if there is none. For an open subgroup there is one, and the level is
-the least such `N` (`Subalgebra.isLeast_enhancedGroupLevel`). -/
+`Ô^× → (O/NO)^×`, and `0` if there is none. For an open subgroup there is one, and the level is the
+least such `N` (`Subalgebra.isLeast_enhancedGroupLevel`). -/
 noncomputable def enhancedGroupLevel (H : Subgroup (O.EnhancedGroup μ)) : ℕ :=
   sInf {n | ∃ N : ℕ+, (N : ℕ) = n ∧ O.enhancedGroupKernel μ N ≤ H}
 

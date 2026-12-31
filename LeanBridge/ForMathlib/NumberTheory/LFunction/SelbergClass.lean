@@ -12,24 +12,23 @@ Selberg's axioms for a Dirichlet series `F(s) = ∑ aₙ n ^ (-s)` are:
 
 1. analyticity: `(s - 1) ^ m F(s)` is an entire function of finite order for some `m ∈ ℕ`;
 2. the Ramanujan hypothesis: `aₙ = O(n ^ ε)` for every `ε > 0`;
-3. a functional equation: `Λ(s) = γ(s) F(s)` satisfies `Λ(s) = conj (Λ (1 - conj s))` for a
-  gamma factor `γ(s) = ε Q ^ s ∏ᵢ Γ(λᵢ s + μᵢ)` with `|ε| = 1`, `Q > 0`, `λᵢ > 0` and
-  `re μᵢ ≥ 0`;
+3. a functional equation: `Λ(s) = γ(s) F(s)` satisfies `Λ(s) = conj (Λ (1 - conj s))` for a gamma
+  factor `γ(s) = ε Q ^ s ∏ᵢ Γ(λᵢ s + μᵢ)` with `|ε| = 1`, `Q > 0`, `λᵢ > 0` and `re μᵢ ≥ 0`;
 4. an Euler product: `a₁ = 1` and `log F(s) = ∑ bₙ n ^ (-s)`, where `bₙ = 0` unless `n` is a
   positive power of a prime and `bₙ = O(n ^ θ)` for some `θ < 1 / 2`.
 
-The Dirichlet series that satisfy them form the Selberg class. Dirichlet series are encoded by
-their coefficients `a : ℕ → ℂ`, as for Mathlib's `LSeries` (the value `a 0` plays no role). As a
-check of the formalisation, the constant series `1` satisfies all four axioms, so the Selberg class
-is not empty, and the Riemann zeta function satisfies the Ramanujan hypothesis, the functional
-equation with `γ(s) = π ^ (-s / 2) Γ(s / 2)` and the Euler product axiom with `bₙ = Λ(n) / log n`;
-that `(s - 1) ζ(s)` has finite order is not proved here.
+The Dirichlet series that satisfy them form the Selberg class. Dirichlet series are encoded by their
+coefficients `a : ℕ → ℂ`, as for Mathlib's `LSeries` (the value `a 0` plays no role). As a check of
+the formalisation, the constant series `1` satisfies all four axioms, so the Selberg class is not
+empty, and the Riemann zeta function satisfies the Ramanujan hypothesis, the functional equation
+with `γ(s) = π ^ (-s / 2) Γ(s / 2)` and the Euler product axiom with `bₙ = Λ(n) / log n`; that
+`(s - 1) ζ(s)` has finite order is not proved here.
 
 ## Main definitions
 
-* `LSeries.SelbergAnalyticity`, `LSeries.RamanujanHypothesis`,
-  `LSeries.SelbergFunctionalEquation` and `LSeries.SelbergEulerProduct`: the four axioms, with
-  the gamma factors `LSeries.SelbergGammaFactor` of the functional equation.
+* `LSeries.SelbergAnalyticity`, `LSeries.RamanujanHypothesis`, `LSeries.SelbergFunctionalEquation`
+  and `LSeries.SelbergEulerProduct`: the four axioms, with the gamma factors
+  `LSeries.SelbergGammaFactor` of the functional equation.
 * `LSeries.SelbergAxioms` (LMFDB `lfunction.selberg_class.axioms`): the Selberg axioms.
 * `LSeries.selbergClass` (LMFDB `lfunction.selberg_class`): the Selberg class.
 * `LSeries.SelbergGammaFactor.zeta`: the gamma factor `π ^ (-s / 2) Γ(s / 2)` of the Riemann zeta
@@ -53,8 +52,8 @@ namespace LSeries
 
 /-- The data `(ε, Q, (λᵢ, μᵢ)ᵢ)` of a **gamma factor** `γ(s) = ε Q ^ s ∏ᵢ Γ(λᵢ s + μᵢ)` in the
 functional equation of the Selberg class (LMFDB `lfunction.selberg_class.axioms`), with `|ε| = 1`,
-`Q > 0`, `λᵢ > 0` and `re μᵢ ≥ 0`. The finite family of pairs `(λᵢ, μᵢ)` is a multiset, as the
-order of the factors does not matter. -/
+`Q > 0`, `λᵢ > 0` and `re μᵢ ≥ 0`. The finite family of pairs `(λᵢ, μᵢ)` is a multiset, as the order
+of the factors does not matter. -/
 structure SelbergGammaFactor where
   /-- The constant `ε`, of absolute value `1`. -/
   ε : ℂ

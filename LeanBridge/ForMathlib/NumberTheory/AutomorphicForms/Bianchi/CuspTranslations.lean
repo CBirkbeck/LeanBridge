@@ -42,8 +42,8 @@ variable {K : Type*} [Field K] {σ : K →+* ℂ} {k : ℕ} {F : HyperbolicThree
   (g : SL(2, K)) {y : ℝ} (x : ℂ) {𝔑 : Ideal (𝓞 K)} {a : K}
 
 variable (𝔑) in
-/-- The `𝒪_K`-module of the translations of `Γ₀(𝔑)` at the cusp `g ∞`, for `g ∈ SL₂(K)`: the
-`a ∈ K` such that `g (1, a; 0, 1) g⁻¹ ∈ Γ₀(𝔑)`, that is, such that the matrix `a g E g⁻¹`,
+/-- The `𝒪_K`-module of the translations of `Γ₀(𝔑)` at the cusp `g ∞`, for `g ∈ SL₂(K)`: the `a ∈ K`
+such that `g (1, a; 0, 1) g⁻¹ ∈ Γ₀(𝔑)`, that is, such that the matrix `a g E g⁻¹`,
 `E = (0, 1; 0, 0)`, has integral entries, with lower left entry in `𝔑`
 (`mem_cuspTranslationSubmodule_iff`). -/
 noncomputable def cuspTranslationSubmodule : Submodule (𝓞 K) K where

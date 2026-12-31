@@ -4,21 +4,20 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.HarmonicOneFo
 # Hodge harmonicity and the Casimir equations in weight 2
 
 LMFDB `mf.bianchi.weight2` describes a weight 2 Bianchi modular form as a real analytic
-`F : ℋ₃ → ℂ³` whose 1-form `F₁β₁ + F₂β₂ + F₃β₃` (`weightTwoOneForm`) is harmonic and invariant,
-and LMFDB `mf.bianchi` as a function `y⁻¹ F` killed by both Casimir operators of `SL(2, ℂ)`
+`F : ℋ₃ → ℂ³` whose 1-form `F₁β₁ + F₂β₂ + F₃β₃` (`weightTwoOneForm`) is harmonic and invariant, and
+LMFDB `mf.bianchi` as a function `y⁻¹ F` killed by both Casimir operators of `SL(2, ℂ)`
 (`IsBianchiHarmonic 2`). The two descriptions agree once these harmonicity conditions do
-(`isBianchiWeightTwoForm_iff_isBianchiModularForm`). For a single function they do not: the
-1-form `x₂ dx₁`, `x = x₁ + i x₂`, has vanishing Hodge Laplacian `dδ + δd`, as `δ(x₂ dx₁) = 0` and
+(`isBianchiWeightTwoForm_iff_isBianchiModularForm`). For a single function they do not: the 1-form
+`x₂ dx₁`, `x = x₁ + i x₂`, has vanishing Hodge Laplacian `dδ + δd`, as `δ(x₂ dx₁) = 0` and
 `δ(dx₂ ∧ dx₁) = 0`, but it is not closed, and the first Casimir operator `Ψ` does not kill the lift
 of the corresponding `y⁻¹ F`: on the middle coordinate of that lift, `Φ₁ = αβ` with
 `α(g) = Im(a c̄ + b d̄)` and `β(g) = Re(c d) / (|c|² + |d|²)³` for `g = (a, b; c, d)`, both
 vanishing at the identity, so `ΨΦ₁(1) = ∑ (X α)(Y β) + (Y α)(X β)` over the terms `XY` of `Ψ`, which
 is `-i/2`. Numerically, `Ψ + Ψ'` vanishes on this lift and `Ψ - Ψ'` does not: the Casimir equations
-seem to be the Hodge harmonicity together with closedness, as for the cuspidal forms of the
-knowl, whose harmonic 1-forms are closed (not proved here). The 1-form `x₂ dx₁` is not invariant
-under any lattice of translations of `ℂ`, so it only shows that the two conditions differ for
-functions on `ℋ₃`; whether they agree for `Γ`-invariant forms of moderate growth is not decided
-here.
+seem to be the Hodge harmonicity together with closedness, as for the cuspidal forms of the knowl,
+whose harmonic 1-forms are closed (not proved here). The 1-form `x₂ dx₁` is not invariant under any
+lattice of translations of `ℂ`, so it only shows that the two conditions differ for functions on
+`ℋ₃`; whether they agree for `Γ`-invariant forms of moderate growth is not decided here.
 
 ## Main definitions
 
@@ -28,8 +27,8 @@ here.
 ## Main results
 
 * `HyperbolicThreeSpace.isHarmonicOneForm_nonClosedHarmonicFunction`: `x₂ dx₁` is harmonic.
-* `HyperbolicThreeSpace.not_isBianchiHarmonic_nonClosedHarmonicFunction`: the Casimir equations
-  fail for `y⁻¹ F`.
+* `HyperbolicThreeSpace.not_isBianchiHarmonic_nonClosedHarmonicFunction`: the Casimir equations fail
+  for `y⁻¹ F`.
 * `HyperbolicThreeSpace.not_forall_isHarmonicOneForm_iff_isBianchiHarmonic`: the harmonicity of
   `F₁β₁ + F₂β₂ + F₃β₃` is not equivalent to `IsBianchiHarmonic 2` for `y⁻¹ F`.
 -/

@@ -25,8 +25,8 @@ open scoped MatrixGroups
 
 variable {k : ℤ}
 
-/-- **Two-form Sturm bound.** Two level-1 weight-`k` modular forms whose q-expansions agree
-on every coefficient `q^i` with `12 i ≤ k` are equal. -/
+/-- **Two-form Sturm bound.** Two level-1 weight-`k` modular forms whose q-expansions agree on every
+coefficient `q^i` with `12 i ≤ k` are equal. -/
 lemma eq_of_sturm_bound_levelOne (f g : ModularForm 𝒮ℒ k) (h : ∀ i : ℕ, 12 * (i : ℤ) ≤ k →
     (PowerSeries.coeff (R := ℂ) i) (qExpansion 1 (f : ℍ → ℂ)) =
       (PowerSeries.coeff (R := ℂ) i) (qExpansion 1 (g : ℍ → ℂ))) : f = g := by

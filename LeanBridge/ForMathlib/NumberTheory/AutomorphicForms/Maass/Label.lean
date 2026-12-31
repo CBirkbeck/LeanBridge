@@ -5,8 +5,8 @@ import Mathlib.Order.PiLex
 # The labels of Maass newforms
 
 The label of a Maass newform `f ∈ M_k(Γ₀(N), χ)` (LMFDB `mf.maass.label`) is `N.k.a.m.d`, or `N.m`
-when `k = 0`, `a = 1` and `d = 1`, where `N` is the level, `k` the weight, `N.a` the Conrey label
-of the Dirichlet character `χ`, `m` the spectral index of the eigenvalue `λ` of `f`
+when `k = 0`, `a = 1` and `d = 1`, where `N` is the level, `k` the weight, `N.a` the Conrey label of
+the Dirichlet character `χ`, `m` the spectral index of the eigenvalue `λ` of `f`
 (`UpperHalfPlane.maassSpectralIndexLabel`, LMFDB `mf.maass.spectral_index`), and `d` the index of
 `f` among the finitely many Maass newforms of level `N`, character `χ` and eigenvalue `λ`, ordered
 lexicographically by the sequences `(Re a(n), Im a(n))_{n ≥ 1}` of their coefficients.

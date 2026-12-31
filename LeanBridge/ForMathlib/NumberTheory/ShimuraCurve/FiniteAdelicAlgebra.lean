@@ -180,8 +180,8 @@ lemma span_natCast_le_comap_unitsNormalizerConj (N : ℕ) :
     RingEquiv.toRingHom_eq_coe, map_natCast]
   exact Ideal.mem_span_singleton_self _
 
-/-- Conjugation `x ↦ γ x γ⁻¹` by an element `γ` of the normalizer `N_{B^×}(O)` on
-`Ô = lim_N O/NO`, componentwise on the `O/NO`, which `γ` preserves. -/
+/-- Conjugation `x ↦ γ x γ⁻¹` by an element `γ` of the normalizer `N_{B^×}(O)` on `Ô = lim_N O/NO`,
+componentwise on the `O/NO`, which `γ` preserves. -/
 noncomputable def completedOrderConj : O.completedOrder →+* O.completedOrder :=
   ((RingHom.pi fun N : ℕ+ ↦ (Ideal.quotientMap _ _ (O.span_natCast_le_comap_unitsNormalizerConj γ
     N)).comp (Pi.evalRingHom _ N)).comp O.completedOrder.subtype).codRestrict _

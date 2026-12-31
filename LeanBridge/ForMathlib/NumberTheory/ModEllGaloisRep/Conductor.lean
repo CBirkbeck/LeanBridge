@@ -5,12 +5,11 @@ import LeanBridge.ForMathlib.NumberTheory.Artin.Conductor
 
 Let `K/ℚ` be a finite Galois extension, `ρ` a representation of `Gal(K/ℚ)` on a finite-dimensional
 vector space `V` over a field `k`, typically `𝔽_ℓ`, and `Q` a prime of `𝓞 K` above a prime number
-`p`. As for Artin representations (`Representation.artinConductor`, where `k = ℂ`), the exponent
-of the conductor at `p` is `f(ρ, p) = ∑_{i ≥ 0} (g_i / g_0) (dim V - dim V^{G_i})`, where `G_i` is
-the `i`-th ramification group of `Q` (Tau Ceti's `Ideal.ramificationGroup`), the ramification group
-in the lower numbering of the completion `K_Q/ℚ_p`, and `g_i = |G_i|`; it does not depend on `Q`.
-The conductor of a mod-`ℓ` representation is the product `∏_{p ≠ ℓ} p^f(ρ, p)` over the primes
-`p ≠ ℓ`.
+`p`. As for Artin representations (`Representation.artinConductor`, where `k = ℂ`), the exponent of
+the conductor at `p` is `f(ρ, p) = ∑_{i ≥ 0} (g_i / g_0) (dim V - dim V^{G_i})`, where `G_i` is the
+`i`-th ramification group of `Q` (Tau Ceti's `Ideal.ramificationGroup`), the ramification group in
+the lower numbering of the completion `K_Q/ℚ_p`, and `g_i = |G_i|`; it does not depend on `Q`. The
+conductor of a mod-`ℓ` representation is the product `∏_{p ≠ ℓ} p^f(ρ, p)` over the primes `p ≠ ℓ`.
 
 The exponents are defined as rational numbers and the conductor as a real number. Over a field `k`
 of characteristic `ℓ`, the exponents `f(ρ, p)`, `p ≠ ℓ`, are natural numbers and the conductor is a
@@ -21,8 +20,8 @@ and `Representation.modEllConductor_eq_natCast`, in `ModEllGaloisRep/ConductorIn
 
 * `Representation.finrankInvariantsField`: the dimension of the vectors fixed by a subgroup.
 * `Representation.conductorExponentAt`: the exponent `f(ρ, Q)` at a prime `Q` of `𝓞 K`.
-* `Representation.conductorExponent` (LMFDB `modlgal.conductor`): the exponent `f(ρ, p)` at a
-  prime number `p`.
+* `Representation.conductorExponent` (LMFDB `modlgal.conductor`): the exponent `f(ρ, p)` at a prime
+  number `p`.
 * `Representation.modEllConductor` (LMFDB `modlgal.conductor`): the conductor `∏_{p ≠ ℓ} p^f(ρ, p)`.
 
 ## Main results
@@ -90,8 +89,8 @@ lemma conductorExponentAt_smul (σ : Gal(K/ℚ)) :
       (MulAut.conj σ).injective, finrankInvariantsField_map_conj]
 
 /-- The **exponent `f(ρ, p)` of the conductor** (LMFDB `modlgal.conductor`) of a representation `ρ`
-of `Gal(K/ℚ)` over a field `k` at a prime number `p`: the exponent `f(ρ, Q)` at a prime `Q` of
-`𝓞 K` above `p`, which does not depend on `Q` (`Representation.conductorExponent_eq`). -/
+of `Gal(K/ℚ)` over a field `k` at a prime number `p`: the exponent `f(ρ, Q)` at a prime `Q` of `𝓞 K`
+above `p`, which does not depend on `Q` (`Representation.conductorExponent_eq`). -/
 noncomputable def conductorExponent : ℚ :=
   haveI : (Ideal.span {(p : ℤ)}).IsPrime := isPrime_span_natCast p
   ρ.conductorExponentAt (Classical.arbitrary (Ideal.primesOver (Ideal.span {(p : ℤ)}) (𝓞 K))).1

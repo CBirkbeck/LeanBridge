@@ -8,9 +8,9 @@ import TauCeti.NumberTheory.ModularForms.Newforms.AnalyticInvariants
 
 The LMFDB attaches to a newform `f ∈ S_k^new(N, χ)` the positive real number
 `N (exp (ψ (k / 2)) / (2π))²`, where `ψ = Γ' / Γ` is the digamma function. It depends on `f` only
-through its level and weight. Mathlib's digamma function `Complex.digamma` is complex-valued, so
-the definition takes the real part of `ψ (k / 2)`; `Complex.digamma_ofReal_im` shows that nothing
-is lost.
+through its level and weight. Mathlib's digamma function `Complex.digamma` is complex-valued, so the
+definition takes the real part of `ψ (k / 2)`; `Complex.digamma_ofReal_im` shows that nothing is
+lost.
 
 ## Main definitions
 
@@ -23,8 +23,8 @@ is lost.
   number `N (exp (ψ (k / 2)) / (2π))²`.
 * `HeckeRing.GL2.Newform.analyticConductorLMFDB_pos`: it is positive.
 * `HeckeRing.GL2.Newform.analyticConductorLMFDB_two_mul_add_two`: its value
-  `N (exp (H_n - γ) / (2π))²` in even weight `2n + 2`, where `H_n` is the `n`-th harmonic number
-  and `γ` the Euler–Mascheroni constant.
+  `N (exp (H_n - γ) / (2π))²` in even weight `2n + 2`, where `H_n` is the `n`-th harmonic number and
+  `γ` the Euler–Mascheroni constant.
 -/
 
 open scoped ComplexConjugate Real
@@ -41,14 +41,14 @@ namespace HeckeRing.GL2.Newform
 
 variable (N : ℕ) (k : ℤ)
 
-/-- The **analytic conductor** (LMFDB `cmf.analytic_conductor`) of a newform of level `N` and
-weight `k`: the positive real number `N (exp (ψ (k / 2)) / (2π))²`, where `ψ = Γ' / Γ` is the
-digamma function. It depends on the newform only through `N` and `k`, which are therefore its only
+/-- The **analytic conductor** (LMFDB `cmf.analytic_conductor`) of a newform of level `N` and weight
+`k`: the positive real number `N (exp (ψ (k / 2)) / (2π))²`, where `ψ = Γ' / Γ` is the digamma
+function. It depends on the newform only through `N` and `k`, which are therefore its only
 arguments.
 
-Mathlib's digamma function is complex-valued, so the definition uses the real part of
-`ψ (k / 2)`, which is `ψ (k / 2)` itself (`ofReal_analyticConductorLMFDB`). This is the LMFDB's
-normalisation, not the Iwaniec–Kowalski conductor `N (|k / 2| + 3) (|k / 2 + 1| + 3)` of Tau Ceti's
+Mathlib's digamma function is complex-valued, so the definition uses the real part of `ψ (k / 2)`,
+which is `ψ (k / 2)` itself (`ofReal_analyticConductorLMFDB`). This is the LMFDB's normalisation,
+not the Iwaniec–Kowalski conductor `N (|k / 2| + 3) (|k / 2 + 1| + 3)` of Tau Ceti's
 `HeckeRing.GL2.Newform.analyticConductor`. -/
 noncomputable def analyticConductorLMFDB : ℝ :=
   N * (Real.exp (Complex.digamma (k / 2)).re / (2 * π)) ^ 2

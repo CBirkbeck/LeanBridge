@@ -8,11 +8,11 @@ import TauCeti.NumberTheory.LocalField.Unramified.Existence
 
 Let `p` be a prime, `e ≥ 1` and `Ω` a separably closed extension of `ℚ_p`. The unramified quadratic
 extension of `ℚ_p` in `Ω` is Tau Ceti's `TauCeti.unramifiedExtension ℚ_[p] Ω 2`, and its ring of
-integers `𝒪` is the degree `2` unramified extension of `ℤ_p`. Then `𝒪/p^e𝒪` is the non-split
-algebra `NonsplitCartanAlgebraPow p e` over `ℤ/p^eℤ` (LMFDB `gl2.cartan`). Indeed `𝒪` is a free
-`ℤ_p`-module of rank `[L : ℚ_p] = 2` (Tau Ceti's `TauCeti.finrank_integerRing`), and the uniformizer
-`p` of `ℚ_p` stays a uniformizer of the unramified extension, so `p 𝒪` is the maximal ideal of `𝒪`,
-a prime ideal; this is the case of
+integers `𝒪` is the degree `2` unramified extension of `ℤ_p`. Then `𝒪/p^e𝒪` is the non-split algebra
+`NonsplitCartanAlgebraPow p e` over `ℤ/p^eℤ` (LMFDB `gl2.cartan`). Indeed `𝒪` is a free `ℤ_p`-module
+of rank `[L : ℚ_p] = 2` (Tau Ceti's `TauCeti.finrank_integerRing`), and the uniformizer `p` of `ℚ_p`
+stays a uniformizer of the unramified extension, so `p 𝒪` is the maximal ideal of `𝒪`, a prime
+ideal; this is the case of
 `Matrix.GeneralLinearGroup.nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_padicInt`.
 
 As in Tau Ceti, the statements hold for any structure of nonarchimedean local field on the
@@ -36,9 +36,9 @@ variable {p e : ℕ} [Fact p.Prime] {Ω : Type*} [Field Ω] [Algebra ℚ_[p] Ω]
   [IsNonarchimedeanLocalField (unramifiedExtension ℚ_[p] Ω 2)]
   [ValuativeExtension ℚ_[p] (unramifiedExtension ℚ_[p] Ω 2)]
 
-/-- **`p` is inert in the unramified quadratic extension of `ℤ_p`**: the ideal `p 𝒪` of the ring
-of integers `𝒪` of `TauCeti.unramifiedExtension ℚ_[p] Ω 2` is its maximal ideal, as the uniformizer
-`p` of `ℚ_p` stays a uniformizer in an unramified extension; so it is prime. -/
+/-- **`p` is inert in the unramified quadratic extension of `ℤ_p`**: the ideal `p 𝒪` of the ring of
+integers `𝒪` of `TauCeti.unramifiedExtension ℚ_[p] Ω 2` is its maximal ideal, as the uniformizer `p`
+of `ℚ_p` stays a uniformizer in an unramified extension; so it is prime. -/
 lemma isPrime_span_natCast_integerRing_unramifiedExtension :
     (Ideal.span {(p : 𝒪[unramifiedExtension ℚ_[p] Ω 2])}).IsPrime := by
   have : IsUnramified ℚ_[p] (unramifiedExtension ℚ_[p] Ω 2) :=
@@ -53,8 +53,8 @@ variable [NeZero e]
 
 /-- **`𝒪/p^e𝒪` for the unramified quadratic extension `𝒪` of `ℤ_p`** (LMFDB `gl2.cartan`): for the
 ring of integers `𝒪` of the unramified quadratic extension `TauCeti.unramifiedExtension ℚ_[p] Ω 2`
-of `ℚ_p`, `𝒪/p^e𝒪` is isomorphic to the non-split algebra `NonsplitCartanAlgebraPow p e`. A ring
-has at most one `ℤ/p^eℤ`-algebra structure, so this is an isomorphism of `ℤ/p^eℤ`-algebras. -/
+of `ℚ_p`, `𝒪/p^e𝒪` is isomorphic to the non-split algebra `NonsplitCartanAlgebraPow p e`. A ring has
+at most one `ℤ/p^eℤ`-algebra structure, so this is an isomorphism of `ℤ/p^eℤ`-algebras. -/
 lemma nonempty_ringEquiv_nonsplitCartanAlgebraPow_of_unramifiedExtension :
     Nonempty (𝒪[unramifiedExtension ℚ_[p] Ω 2] ⧸
       Ideal.span {(p : 𝒪[unramifiedExtension ℚ_[p] Ω 2]) ^ e} ≃+*

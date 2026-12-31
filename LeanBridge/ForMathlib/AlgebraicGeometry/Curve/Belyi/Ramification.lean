@@ -4,14 +4,14 @@ import TauCeti.FieldTheory.FunctionField.Belyi.Invariants
 /-!
 # The ramification of a Belyi map over `ℂ` and its permutation triple
 
-The local data of an algebraic Belyi pair over the marked place numbered `i` of `ℂ(t)` are the
-pairs `(e, f)` of ramification indices and relative degrees at the places above it
-(`TauCeti.AlgebraicBelyiPair.IsoClass.localData`). This file shows that, for an algebraic Belyi
-pair over `ℂ`, they are the cycle lengths of the permutation numbered `i` of any of its
-permutation triples, each with relative degree `1`. For the field of meromorphic functions of an
-analytic Belyi pair, the places above the marked place are the places at the points of the fibre
-over the marked point `0`, `1` or `∞`, with ramification index the local multiplicity of the Belyi
-map there, and these local multiplicities are the cycle lengths of the monodromy.
+The local data of an algebraic Belyi pair over the marked place numbered `i` of `ℂ(t)` are the pairs
+`(e, f)` of ramification indices and relative degrees at the places above it
+(`TauCeti.AlgebraicBelyiPair.IsoClass.localData`). This file shows that, for an algebraic Belyi pair
+over `ℂ`, they are the cycle lengths of the permutation numbered `i` of any of its permutation
+triples, each with relative degree `1`. For the field of meromorphic functions of an analytic Belyi
+pair, the places above the marked place are the places at the points of the fibre over the marked
+point `0`, `1` or `∞`, with ramification index the local multiplicity of the Belyi map there, and
+these local multiplicities are the cycle lengths of the monodromy.
 
 ## Main definitions
 
@@ -20,20 +20,19 @@ map there, and these local multiplicities are the cycle lengths of the monodromy
 ## Main results
 
 * `TauCeti.AlgebraicBelyiPair.IsoClass.localData_mk_toAlgebraicBelyiPair`: the local data of the
-  field of meromorphic functions of an analytic Belyi pair are the local multiplicities of its
-  Belyi map.
-* `TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.localData_eq`: the local data of a class
-  of algebraic Belyi pairs over `ℂ` are the cycle lengths of its permutation triples.
+  field of meromorphic functions of an analytic Belyi pair are the local multiplicities of its Belyi
+  map.
+* `TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.localData_eq`: the local data of a class of
+  algebraic Belyi pairs over `ℂ` are the cycle lengths of its permutation triples.
 * `TauCeti.AlgebraicBelyiPair.IsoClass.IsMonodromyTriple.cycleData_eq`: classes with the same local
   data have permutation triples with the same cycle types.
 * `TauCeti.AlgebraicBelyiPair.IsoClass.orderTriple_eq_lcm_localData`: the `(a, b, c)` triple of a
-  Belyi map consists of the least common multiples of its ramification indices (LMFDB
-  `belyi.abc`).
+  Belyi map consists of the least common multiples of its ramification indices (LMFDB `belyi.abc`).
 
 ## References
 
-* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
-  d'Enfants*, LMS Student Texts 79, Cambridge University Press, 2012, §1.3 and §4.2.
+* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+  LMS Student Texts 79, Cambridge University Press, 2012, §1.3 and §4.2.
 -/
 
 open Equiv Function Set TauCeti RiemannSurface MeromorphicFunction ThricePuncturedSphere
@@ -59,8 +58,8 @@ namespace IsoClass
 
 /-- **The local data of an analytic Belyi pair are the local multiplicities of its Belyi map**: the
 places of its field of meromorphic functions above the marked place numbered `i` are the places at
-the points over the marked point numbered `i`, with ramification index the local multiplicity of
-the Belyi map and relative degree `1`. -/
+the points over the marked point numbered `i`, with ramification index the local multiplicity of the
+Belyi map and relative degree `1`. -/
 lemma localData_mk_toAlgebraicBelyiPair (P : AnalyticBelyiPair.{0}) :
     (mk P.toAlgebraicBelyiPair).localData i = ((P.β.finite_fiber (markedPoint i)).toFinset.val.map
       (localMultiplicity P.β)).map fun e ↦ (e, 1) := by
@@ -99,9 +98,9 @@ lemma localData_mk_toAlgebraicBelyiPair (P : AnalyticBelyiPair.{0}) :
   simp [ramificationIdx_place P.β rfl x, (mul_eq_one.mp hdeg.symm).2]
 
 /-- **The ramification of a Belyi map over `ℂ` is the cycle structure of its permutation triple**:
-the ramification indices at the places above the marked place numbered `i` are the cycle lengths
-of the permutation numbered `i` of any permutation triple of the class, fixed points included, and
-the relative degrees are `1`. -/
+the ramification indices at the places above the marked place numbered `i` are the cycle lengths of
+the permutation numbered `i` of any permutation triple of the class, fixed points included, and the
+relative degrees are `1`. -/
 lemma IsMonodromyTriple.localData_eq (h : c.IsMonodromyTriple t) :
     c.localData i = (![t.σ0, t.σ1, t.σinf] i).fullCycleType.map fun e ↦ (e, 1) := by
   rcases h.exists_analytic with ⟨P, ν, rfl, rfl⟩

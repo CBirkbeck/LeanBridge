@@ -7,9 +7,9 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.WorkedExamples.Canon
 
 Every elliptic curve over `ℚ` has a short Weierstrass equation `y² = x³ + Ax + B` with `A, B ∈ ℤ`
 (Mathlib's `WeierstrassCurve.toShortNF`, and Tau Ceti's minimal-pair equation
-`WeierstrassCurve.minimalPairModel`). A Weierstrass equation `W` with integer coefficients has
-**bad reduction** at a prime `p` (`WeierstrassCurve.HasBadReductionAt`) if its reduction modulo `p`
-is singular, which is to say that `p` divides its discriminant
+`WeierstrassCurve.minimalPairModel`). A Weierstrass equation `W` with integer coefficients has **bad
+reduction** at a prime `p` (`WeierstrassCurve.HasBadReductionAt`) if its reduction modulo `p` is
+singular, which is to say that `p` divides its discriminant
 (`WeierstrassCurve.hasBadReductionAt_iff`).
 
 A short equation over `ℤ` always has bad reduction at `2`, its discriminant being
@@ -45,10 +45,10 @@ namespace WeierstrassCurve
 
 variable (W : WeierstrassCurve ℤ) (p : ℕ)
 
-/-- A Weierstrass equation `W` with integer coefficients has **bad reduction** at a prime `p`
-(LMFDB `ec.simple_equation`, `ec.bad_reduction`): its reduction modulo `p` is singular, that is,
-it has a singular point over `𝔽_p`. As `𝔽_p` is perfect, a singular point over an algebraic
-closure of `𝔽_p` is already one over `𝔽_p`. The equation need not be minimal. -/
+/-- A Weierstrass equation `W` with integer coefficients has **bad reduction** at a prime `p` (LMFDB
+`ec.simple_equation`, `ec.bad_reduction`): its reduction modulo `p` is singular, that is, it has a
+singular point over `𝔽_p`. As `𝔽_p` is perfect, a singular point over an algebraic closure of `𝔽_p`
+is already one over `𝔽_p`. The equation need not be minimal. -/
 def HasBadReductionAt : Prop :=
   ∃ x y : ZMod p, (W.map (Int.castRingHom (ZMod p))).toAffine.IsSingular x y
 
@@ -59,8 +59,8 @@ lemma hasBadReductionAt_iff [Fact p.Prime] : W.HasBadReductionAt p ↔ (p : ℤ)
   rw [HasBadReductionAt, ← Affine.Δ_eq_zero_iff_exists_isSingular, map_Δ, eq_intCast,
     ZMod.intCast_zmod_eq_zero_iff_dvd]
 
-/-- **A short Weierstrass equation over `ℤ` has bad reduction at `2`** (LMFDB
-`ec.simple_equation`): its discriminant `-16 (4 A³ + 27 B²)` is even. -/
+/-- **A short Weierstrass equation over `ℤ` has bad reduction at `2`** (LMFDB `ec.simple_equation`):
+its discriminant `-16 (4 A³ + 27 B²)` is even. -/
 lemma hasBadReductionAt_two_of_isShortNF [W.IsShortNF] : W.HasBadReductionAt 2 :=
   hasBadReductionAt_iff.mpr ⟨-8 * (4 * W.a₄ ^ 3 + 27 * W.a₆ ^ 2), by rw [Δ_of_isShortNF]; ring1⟩
 

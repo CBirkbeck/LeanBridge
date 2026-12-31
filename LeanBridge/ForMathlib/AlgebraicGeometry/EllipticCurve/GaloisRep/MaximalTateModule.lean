@@ -4,9 +4,9 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GaloisRep.Maximal
 # Maximal `ℓ`-adic Galois representations without complex multiplication
 
 Without potential complex multiplication the geometric endomorphisms of an elliptic curve are the
-integers, which act on the Tate module `T_ℓ E` by scalars. So `Aut_O(T_ℓ E)` is all of
-`Aut(T_ℓ E)`, and the `ℓ`-adic representation is maximal exactly when its image contains
-`SL₂(ℤ_ℓ)`, the first definition of the LMFDB.
+integers, which act on the Tate module `T_ℓ E` by scalars. So `Aut_O(T_ℓ E)` is all of `Aut(T_ℓ E)`,
+and the `ℓ`-adic representation is maximal exactly when its image contains `SL₂(ℤ_ℓ)`, the first
+definition of the LMFDB.
 
 ## Main results
 
@@ -46,8 +46,8 @@ lemma tateModuleGeometricEndCentralizer_eq_top (h : ¬W.HasGeometricCM) :
   rw [tateModuleGeometricEndCentralizer, hS, Submonoid.units_top]
 
 /-- **Without potential complex multiplication, the `ℓ`-adic representation is maximal exactly when
-its image contains `SL₂(ℤ_ℓ)`**, that is, every automorphism of the Tate module of determinant
-`1`. -/
+its image contains `SL₂(ℤ_ℓ)`**, that is, every automorphism of the Tate module of determinant `1`.
+-/
 lemma isMaximalTateModuleGaloisRepresentation_iff_of_not_hasGeometricCM (h : ¬W.HasGeometricCM) :
     W.IsMaximalTateModuleGaloisRepresentation ℓ ↔ (Units.map LinearMap.det).ker ≤
     (W.tateModuleGaloisRepresentation (K := SeparableClosure F) ℓ).asGroupHom.range := by

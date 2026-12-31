@@ -9,14 +9,14 @@ import Mathlib.NumberTheory.ModularForms.Bounds
 # The analytic L-function of a newform
 
 Let `f` be a newform of level `N`, weight `k ≥ 1` and nebentypus `χ` (Tau Ceti's
-`HeckeRing.GL2.Newform`), with `q`-expansion `f = ∑ Aₙ qⁿ`. Its L-function
-`L(s, f) = ∑ aₙ n ^ (-s)` in the analytic normalisation, with `aₙ = Aₙ / n ^ ((k - 1) / 2)`, is an
-analytic L-function in the sense of the LMFDB (LMFDB `lfunction`, `cmf.lfunction`), of degree `2`
-and conductor `N`, with the Euler factors `1 - a_p T + χ(p) T²`, the gamma factor
-`Γ_ℂ(s + (k - 1) / 2)` and the sign `ε = i ^ k λ_N(f)`, where `λ_N(f)` is the Fricke
-pseudo-eigenvalue of `f`. The continuation, the completion and the functional equation are those
-of `LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LFunctionSign`, built on Hecke's
-functional equation in Tau Ceti.
+`HeckeRing.GL2.Newform`), with `q`-expansion `f = ∑ Aₙ qⁿ`. Its L-function `L(s, f) = ∑ aₙ n ^ (-s)`
+in the analytic normalisation, with `aₙ = Aₙ / n ^ ((k - 1) / 2)`, is an analytic L-function in the
+sense of the LMFDB (LMFDB `lfunction`, `cmf.lfunction`), of degree `2` and conductor `N`, with the
+Euler factors `1 - a_p T + χ(p) T²`, the gamma factor `Γ_ℂ(s + (k - 1) / 2)` and the sign
+`ε = i ^ k λ_N(f)`, where `λ_N(f)` is the Fricke pseudo-eigenvalue of `f`. The continuation, the
+completion and the functional equation are those of
+`LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.LFunctionSign`, built on Hecke's functional
+equation in Tau Ceti.
 
 The remaining input is the absolute convergence of the Dirichlet series for `re s > 1`, where
 Hecke's bound `Aₙ = O(n ^ (k / 2))` only gives `re s > 3 / 2`. Mathlib's mean-square bound
@@ -30,42 +30,40 @@ its analytic rank is the analytic rank of the newform, the order of vanishing of
 `∑ Aₙ n ^ (-s)` at the central point `s = k / 2` (LMFDB `cmf.analytic_rank`). A self-dual newform
 has real coefficients, so the sign of its functional equation is `(-1) ^ r`, `r` the analytic rank
 (LMFDB `cmf.analytic_rank`). For trivial nebentypus the weight is even and the sign is `i ^ (-k)`
-times the eigenvalue of the Fricke involution `w_N`, so that in weight `2` the analytic rank is
-even exactly when `w_N f = -f`, and odd exactly when `w_N f = f` (LMFDB `cmf.fricke`). The
-nebentypus is the central character of the L-function (LMFDB `lfunction.central_character`).
-Newforms of positive weight exist, such as the newform `Δ` of level `1` and weight `12`
-(`HeckeRing.GL2.deltaNewform`).
+times the eigenvalue of the Fricke involution `w_N`, so that in weight `2` the analytic rank is even
+exactly when `w_N f = -f`, and odd exactly when `w_N f = f` (LMFDB `cmf.fricke`). The nebentypus is
+the central character of the L-function (LMFDB `lfunction.central_character`). Newforms of positive
+weight exist, such as the newform `Δ` of level `1` and weight `12` (`HeckeRing.GL2.deltaNewform`).
 
 ## Main definitions
 
-* `AnalyticLFunction.SelbergData.newform`: the Selberg data `(2, N, (μ : ν), ε)` of the
-  L-function of a newform.
+* `AnalyticLFunction.SelbergData.newform`: the Selberg data `(2, N, (μ : ν), ε)` of the L-function
+  of a newform.
 * `HeckeRing.GL2.Newform.eulerPolynomial`: the Euler factor `1 - a_p T + χ(p) T²`.
-* `HeckeRing.GL2.Newform.analyticLFunction` (LMFDB `cmf.lfunction`, `lfunction`): the L-function
-  of a newform as an analytic L-function.
+* `HeckeRing.GL2.Newform.analyticLFunction` (LMFDB `cmf.lfunction`, `lfunction`): the L-function of
+  a newform as an analytic L-function.
 
 ## Main results
 
 * `CuspFormClass.LSeriesSummable_qExpansion_coeff`: the Dirichlet series of a cusp form of weight
   `k` converges absolutely for `re s > (k + 1) / 2`.
-* `HeckeRing.GL2.Newform.LSeriesSummable_analyticCoeff`: the Dirichlet series of the L-function of
-  a newform converges absolutely for `re s > 1`.
+* `HeckeRing.GL2.Newform.LSeriesSummable_analyticCoeff`: the Dirichlet series of the L-function of a
+  newform converges absolutely for `re s > 1`.
 * `HeckeRing.GL2.Newform.analyticL_eq_LSeries`: `L(s, f) = ∑ aₙ n ^ (-s)` for `re s > 1`.
 * `HeckeRing.GL2.Newform.conductor_analyticLFunction` (LMFDB `lfunction.conductor`): the conductor
   of the L-function of a newform is its level.
 * `HeckeRing.GL2.Newform.analyticRank_analyticLFunction` (LMFDB `cmf.analytic_rank`): the analytic
   rank of the L-function of a newform is the analytic rank of the newform.
 * `HeckeRing.GL2.Newform.IsSelfDual.rootNumber_eq_neg_one_pow_analyticRank` (LMFDB
-  `cmf.analytic_rank`): the sign of a self-dual newform determines the parity of its analytic
-  rank.
+  `cmf.analytic_rank`): the sign of a self-dual newform determines the parity of its analytic rank.
 * `HeckeRing.GL2.Newform.rootNumber_eq_I_zpow_neg_mul_frickeSign` (LMFDB `cmf.fricke`): for trivial
   nebentypus, the sign is `i ^ (-k)` times the eigenvalue of the Fricke involution.
 * `HeckeRing.GL2.Newform.isCentralCharacter_analyticLFunction` (LMFDB
   `lfunction.central_character`): the nebentypus is the central character of the L-function.
 * `HeckeRing.GL2.Newform.even_analyticRank_iff_frickeSign_eq_neg_one` (LMFDB `cmf.fricke`): in
   weight `2` and trivial nebentypus, the analytic rank is even exactly when `w_N f = -f`.
-* `HeckeRing.GL2.Newform.odd_analyticRank_iff_frickeSign_eq_one` (LMFDB `cmf.fricke`): in weight
-  `2` and trivial nebentypus, the analytic rank is odd exactly when `w_N f = f`.
+* `HeckeRing.GL2.Newform.odd_analyticRank_iff_frickeSign_eq_one` (LMFDB `cmf.fricke`): in weight `2`
+  and trivial nebentypus, the analytic rank is odd exactly when `w_N f = f`.
 
 ## References
 
@@ -133,10 +131,10 @@ namespace AnalyticLFunction.SelbergData
 
 variable (N : ℕ) [NeZero N] (k : ℤ) (ε : ℂ)
 
-/-- The **Selberg data** `(2, N, (μ : ν), ε)` of the L-function of a newform of level `N` and
-weight `k ≥ 1`, with the sign `ε`. Its gamma factor is `Γ_ℂ(s + (k - 1) / 2)`, with the spectral
-parameter `ν = (k - 1) / 2` for `k ≥ 2`; for `k = 1` it is `Γ_ℝ(s) Γ_ℝ(s + 1)`, with `μ = (0, 1)`,
-since the LMFDB's normalisation asks for `re ν > 0`. -/
+/-- The **Selberg data** `(2, N, (μ : ν), ε)` of the L-function of a newform of level `N` and weight
+`k ≥ 1`, with the sign `ε`. Its gamma factor is `Γ_ℂ(s + (k - 1) / 2)`, with the spectral parameter
+`ν = (k - 1) / 2` for `k ≥ 2`; for `k = 1` it is `Γ_ℝ(s) Γ_ℝ(s + 1)`, with `μ = (0, 1)`, since the
+LMFDB's normalisation asks for `re ν > 0`. -/
 noncomputable def newform : SelbergData where
   conductor := N
   μ := if k ≤ 1 then {0, 1} else 0
@@ -197,8 +195,8 @@ lemma LSeriesSummable_qExpansion_coeff (hk : 0 < k) (hs : ((k : ℝ) + 1) / 2 < 
   exact CuspFormClass.LSeriesSummable_qExpansion_coeff f.toCuspForm one_pos
     (one_mem_strictPeriods_Gamma1_map N) (by simpa using hs)
 
-/-- **The Dirichlet series of the L-function of a newform converges absolutely for `re s > 1`**,
-in the analytic normalisation `aₙ = Aₙ / n ^ ((k - 1) / 2)`. -/
+/-- **The Dirichlet series of the L-function of a newform converges absolutely for `re s > 1`**, in
+the analytic normalisation `aₙ = Aₙ / n ^ ((k - 1) / 2)`. -/
 lemma LSeriesSummable_analyticCoeff (hk : 0 < k) (hs : 1 < s.re) :
     LSeriesSummable f.analyticCoeff s := by
   rw [analyticCoeff_eq_mul_cpow_neg, LSeriesSummable,
@@ -244,9 +242,9 @@ lemma analyticCoeff_mul (h : m.Coprime n) :
     mul_div_mul_comm]
 
 variable (p) in
-/-- The **Euler factor** `1 - a_p T + χ(p) T²` of the L-function of a newform at a prime `p`, in
-the analytic normalisation `a_p = A_p / p ^ ((k - 1) / 2)`, with the nebentypus `χ` extended by
-`0` at the primes dividing the level. -/
+/-- The **Euler factor** `1 - a_p T + χ(p) T²` of the L-function of a newform at a prime `p`, in the
+analytic normalisation `a_p = A_p / p ^ ((k - 1) / 2)`, with the nebentypus `χ` extended by `0` at
+the primes dividing the level. -/
 noncomputable def eulerPolynomial : ℂ[X] :=
   1 - C (f.analyticCoeff p) * X + C (f.dirichletLift p) * X ^ 2
 
@@ -334,9 +332,9 @@ lemma sign_analyticLFunction (hk : 0 < k) : (f.analyticLFunction hk).sign = f.ro
 lemma degree_analyticLFunction (hk : 0 < k) : (f.analyticLFunction hk).degree = 2 :=
   SelbergData.degree_newform ..
 
-/-- **The analytic rank of the L-function of a newform is the analytic rank of the newform**
-(LMFDB `cmf.analytic_rank`, `lfunction.analytic_rank`): the order of vanishing of `L(s, f)` at
-`s = 1 / 2` is the order of vanishing of the continuation of `∑ Aₙ n ^ (-s)` at `s = k / 2`. -/
+/-- **The analytic rank of the L-function of a newform is the analytic rank of the newform** (LMFDB
+`cmf.analytic_rank`, `lfunction.analytic_rank`): the order of vanishing of `L(s, f)` at `s = 1 / 2`
+is the order of vanishing of the continuation of `∑ Aₙ n ^ (-s)` at `s = k / 2`. -/
 lemma analyticRank_analyticLFunction (hk : 0 < k) :
     (f.analyticLFunction hk).analyticRank = f.analyticRank hk := by
   have h :
@@ -368,8 +366,8 @@ lemma IsSelfDual.rootNumber_eq_neg_one_pow_analyticRank (hf : f.IsSelfDual) (hk 
 
 /-- **For trivial nebentypus the sign is `i ^ (-k)` times the Fricke eigenvalue** (LMFDB
 `cmf.fricke`): the sign of the functional equation of the L-function of a newform
-`f ∈ S_k^new(Γ₀(N))` is `i ^ (-k)` times the eigenvalue of the Fricke involution `w_N` on `f`.
-The weight `k` is then even, so that `i ^ (-k) = i ^ k`. -/
+`f ∈ S_k^new(Γ₀(N))` is `i ^ (-k)` times the eigenvalue of the Fricke involution `w_N` on `f`. The
+weight `k` is then even, so that `i ^ (-k) = i ^ k`. -/
 lemma rootNumber_eq_I_zpow_neg_mul_frickeSign (hχ : f.χ = 1) :
     f.rootNumber = I ^ (-k) * f.frickeSign hχ := by
   have heven : Even k :=

@@ -15,9 +15,9 @@ Int. J. Number Theory 10 (2014), p. 3) is `Φ(T) = y ^ (-n) f(y T + y) = ∑_r c
 for a uniformiser `y`, whose Newton polygon is the **ramification polygon** of `L / K`.
 
 The polynomial `f(y + T)` splits over `𝒪[M]` with the roots `σ y - y`, one for each coset `σ H`, and
-the Gauss norm is multiplicative, so that the valuations of the `c_r` determine the
-`v_M(σ y - y)`. Serre's computation (*Local Fields*, IV, Proposition 3) gives
-`v_M(σ y - y) = ∑_{τ ∈ H} i_G(σ τ)`, without using that `L / K` is normal, whence the formula
+the Gauss norm is multiplicative, so that the valuations of the `c_r` determine the `v_M(σ y - y)`.
+Serre's computation (*Local Fields*, IV, Proposition 3) gives `v_M(σ y - y) = ∑_{τ ∈ H} i_G(σ τ)`,
+without using that `L / K` is normal, whence the formula
 `min_r ((x + 1) r + v_L(c_r)) = e(L / K) (φ_{L / K}(x) + 1)` for the values `x = φ_{M / L}(t)`,
 `t ∈ ℕ`, which include all the natural numbers and all the rams of `L / K`. This is Monge's
 Proposition 1 (p. 4). Together with the results of

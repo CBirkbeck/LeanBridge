@@ -5,13 +5,13 @@ import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Index
 /-!
 # The index of `Γ₁(N)` in `SL₂(ℤ)`
 
-The group `Γ₁(N)` is the kernel of the surjective homomorphism `Γ₀(N) → (ℤ/Nℤ)ˣ` to the lower
-right entry, so `[Γ₀(N) : Γ₁(N)] = φ(N)` and `[SL₂(ℤ) : Γ₁(N)] = [SL₂(ℤ) : Γ₀(N)] φ(N)` for
-`N ≥ 1`. With Tau Ceti's `[SL₂(ℤ) : Γ₀(pᵏ)] = p ^ (k - 1) (p + 1)`, this gives the index
+The group `Γ₁(N)` is the kernel of the surjective homomorphism `Γ₀(N) → (ℤ/Nℤ)ˣ` to the lower right
+entry, so `[Γ₀(N) : Γ₁(N)] = φ(N)` and `[SL₂(ℤ) : Γ₁(N)] = [SL₂(ℤ) : Γ₀(N)] φ(N)` for `N ≥ 1`. With
+Tau Ceti's `[SL₂(ℤ) : Γ₀(pᵏ)] = p ^ (k - 1) (p + 1)`, this gives the index
 `[SL₂(ℤ) : Γ₁(N)] = N ^ 2 ∏_{p ∣ N} (1 - 1 / p ^ 2)` in the LMFDB's Sturm bound
 `⌊k [SL₂(ℤ) : Γ₁(N)] / 12⌋` (LMFDB `cmf.sturm_bound_gamma1`) at prime power levels `N = pᵏ`. At
-every level it follows from Dedekind's formula `[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)`
-(Tau Ceti's `CongruenceSubgroup.Gamma0_index_mul_prod_primeFactors`):
+every level it follows from Dedekind's formula `[SL₂(ℤ) : Γ₀(N)] = N ∏_{p ∣ N} (1 + 1 / p)` (Tau
+Ceti's `CongruenceSubgroup.Gamma0_index_mul_prod_primeFactors`):
 `CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod`, in
 `LeanBridge.ForMathlib.NumberTheory.ModularForms.Gamma1SturmBound`.
 

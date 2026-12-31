@@ -9,9 +9,9 @@ reflections in the hyperplanes orthogonal to the roots generate a finite group, 
 that the Weyl group is a subgroup of the automorphism group of the root lattice. The automorphism
 group of a lattice `L` (LMFDB `lattice.automorphism_group`) is the group of its isometries, the
 automorphisms `σ` of `L` with `Q(σ v) = Q(v)` (LMFDB `lattice.isometry`), here for the quadratic
-form `Q(v) = ⟪v, v⟫` of `E`. The root lattice need not be integral for the inner product of `E`
-(the roots `±α` with `⟪α, α⟫ = 1/3` give `ℤα` with `Q(α) = 1/3`), so its isometries are taken for
-that real form.
+form `Q(v) = ⟪v, v⟫` of `E`. The root lattice need not be integral for the inner product of `E` (the
+roots `±α` with `⟪α, α⟫ = 1/3` give `ℤα` with `Q(α) = 1/3`), so its isometries are taken for that
+real form.
 
 The reflection in the hyperplane orthogonal to a root `α` maps `β` to `β - 2 ⟪α, β⟫ / ⟪α, α⟫ • α`,
 so it permutes `Φ`; so does every element of the Weyl group. An isometry of `E` is determined by its
@@ -23,15 +23,14 @@ the root lattice.
 ## Main definitions
 
 * `EuclideanRootSystem.weylGroup` (LMFDB `lattice.root_lattice`): the Weyl group.
-* `EuclideanRootSystem.rootLatticeAut` (LMFDB `lattice.automorphism_group`): the automorphism
-  group of the root lattice.
+* `EuclideanRootSystem.rootLatticeAut` (LMFDB `lattice.automorphism_group`): the automorphism group
+  of the root lattice.
 * `IsEuclideanRootSystem.weylGroupToRootLatticeAut`: restriction of the Weyl group to the root
   lattice.
 
 ## Main results
 
-* `IsEuclideanRootSystem.finite_weylGroup` (LMFDB `lattice.root_lattice`): the Weyl group is
-  finite.
+* `IsEuclideanRootSystem.finite_weylGroup` (LMFDB `lattice.root_lattice`): the Weyl group is finite.
 * `IsEuclideanRootSystem.weylGroupToRootLatticeAut_injective` (LMFDB `lattice.root_lattice`): the
   Weyl group is a subgroup of the automorphism group of the root lattice.
 * `IsEuclideanRootSystem.toRootPairing_reflection_eq`: the reflections of the Weyl group are those

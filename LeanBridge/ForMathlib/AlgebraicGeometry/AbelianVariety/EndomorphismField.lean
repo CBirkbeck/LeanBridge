@@ -6,10 +6,10 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 Let `A` be an abelian variety over a field `K`. For field extensions `K ⊆ L ⊆ M`, the base change
 `(A_L)_M` of `A_L` to `M` is canonically isomorphic to `A_M`, by the transitivity of pullbacks, so
-base change from `L` to `M` gives the natural inclusion `End(A_L) ⊆ End(A_M)` of endomorphism
-rings, compatible with the inclusions `End(A) ⊆ End(A_L)`. For a field `L` between `K` and an
-algebraic closure `K̄` of `K`, the image of `End(A_L)` in `End(A_K̄)` is the ring of endomorphisms
-of `A_K̄` defined over `L`.
+base change from `L` to `M` gives the natural inclusion `End(A_L) ⊆ End(A_M)` of endomorphism rings,
+compatible with the inclusions `End(A) ⊆ End(A_L)`. For a field `L` between `K` and an algebraic
+closure `K̄` of `K`, the image of `End(A_L)` in `End(A_K̄)` is the ring of endomorphisms of `A_K̄`
+defined over `L`.
 
 The endomorphism field of `A` is the smallest field `L` between `K` and `K̄` with
 `End(A_L) = End(A_K̄)`, over which all the endomorphisms of `A_K̄` are defined, and the endomorphism
@@ -60,9 +60,9 @@ lemma baseChangeFunctor_comp_inducedFunctor : baseChangeFunctor L ⋙
     (commGrpMk_baseChange_toOver B L) (commGrpMk_baseChange_toOver C L)).mp rfl
 
 /-- The natural isomorphism `(A_L)_M ≅ A_M` between the base change to `M` of the base change of an
-abelian variety `A` over `K` to `L` and its base change to `M`, for a tower of fields
-`K ⊆ L ⊆ M`: the transitivity of pullbacks (`CategoryTheory.Over.pullbackComp`), on the commutative
-group schemes underlying the abelian varieties. -/
+abelian variety `A` over `K` to `L` and its base change to `M`, for a tower of fields `K ⊆ L ⊆ M`:
+the transitivity of pullbacks (`CategoryTheory.Over.pullbackComp`), on the commutative group schemes
+underlying the abelian varieties. -/
 noncomputable def baseChangeFunctorCompIso :
     baseChangeFunctor L ⋙ baseChangeFunctor M ≅ (baseChangeFunctor M : AbelianVariety K ⥤ _) :=
   ((fullyFaithfulInducedFunctor _).whiskeringRight _).preimageIso <| Functor.associator _ _ _ ≪≫
@@ -130,8 +130,8 @@ noncomputable def endomorphismField : IntermediateField K (AlgebraicClosure K) :
 /-- The **endomorphism lattice** (LMFDB `g2c.jac_end_lattice`) of an abelian variety `A` over a
 field `K`: the set of the rings `End(A_F)` (`TauCeti.AlgebraicGeometry.AbelianVariety.endRange`),
 for the fields `F` between `K` and the endomorphism field `L` of `A`
-(`TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismField`), ordered by inclusion as subrings
-of `End(A_L) = End(A_K̄)`, for an algebraic closure `K̄` of `K`. By Galois descent,
+(`TauCeti.AlgebraicGeometry.AbelianVariety.endomorphismField`), ordered by inclusion as subrings of
+`End(A_L) = End(A_K̄)`, for an algebraic closure `K̄` of `K`. By Galois descent,
 `End(A_F) = End(A_L)^{Gal(L / F)}`, so these rings form a lattice (not formalised here). The LMFDB
 considers the Jacobians of genus `2` curves. -/
 noncomputable def endomorphismLattice : Set (Subring (End (A.baseChange (AlgebraicClosure K)))) :=
@@ -149,8 +149,8 @@ variable {A F}
 lemma endomorphismField_le (hF : A.endRange F = ⊤) : A.endomorphismField ≤ F :=
   sInf_le hF
 
-/-- If all the endomorphisms of `A_K̄` are defined over `K`, the endomorphism field of `A` is
-`K`. -/
+/-- If all the endomorphisms of `A_K̄` are defined over `K`, the endomorphism field of `A` is `K`.
+-/
 lemma endomorphismField_eq_bot (hA : (End.baseChange A (AlgebraicClosure K)).range = ⊤) :
     A.endomorphismField = ⊥ :=
   le_bot_iff.mp <| endomorphismField_le <| top_le_iff.mp <| hA ▸ A.range_baseChange_le_endRange ⊥

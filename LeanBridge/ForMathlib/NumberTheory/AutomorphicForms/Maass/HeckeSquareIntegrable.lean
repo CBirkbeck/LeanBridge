@@ -9,18 +9,17 @@ For a Maass form `F` in `M(N, χ, λ)` (`UpperHalfPlane.maassSpace`) and `β ∈
 fundamental domain: `β` conjugates `SL(2, ℤ) ∩ β⁻¹ Γ₀(N) β` onto the congruence subgroup
 `Γ₀(N) ∩ β SL(2, ℤ) β⁻¹` of `Γ₀(N)`, whose fundamental domain made of finitely many translates of
 `𝒟ᵒ` carries `|F|²` with a finite integral. The Hecke operator `T_p` of `maassHeckeOperator` is a
-sum of such functions, so `T_p F` is square-integrable on `Γ₀(N) \ ℍ`. With its
-`Γ₀(N)`-invariance (`UpperHalfPlane.maassHeckeOperator_smul_eq`) and its eigenvalue
-(`UpperHalfPlane.hyperbolicLaplacian_maassHeckeOperator_add_mul_eq_zero`), `T_p` preserves the
-space `M(N, 1, λ)` of Maass forms of trivial character for every prime `p ∤ N`, `N ≠ 0`, and so
-the Maass forms on `Γ₀(N)` of `UpperHalfPlane.IsMaassForm`.
+sum of such functions, so `T_p F` is square-integrable on `Γ₀(N) \ ℍ`. With its `Γ₀(N)`-invariance
+(`UpperHalfPlane.maassHeckeOperator_smul_eq`) and its eigenvalue
+(`UpperHalfPlane.hyperbolicLaplacian_maassHeckeOperator_add_mul_eq_zero`), `T_p` preserves the space
+`M(N, 1, λ)` of Maass forms of trivial character for every prime `p ∤ N`, `N ≠ 0`, and so the Maass
+forms on `Γ₀(N)` of `UpperHalfPlane.IsMaassForm`.
 
 ## Main results
 
-* `UpperHalfPlane.integrableOn_norm_sq_comp_smul`: `F(βz)` is square-integrable on every
-  `σ 𝒟ᵒ` when `SL(2, ℤ) ∩ β SL(2, ℤ) β⁻¹` has finite index, for instance for `β ∈ GL(2, ℚ)`.
-* `UpperHalfPlane.integrableOn_maassHeckeOperator`: `T_p F` is square-integrable on
-  `Γ₀(N) \ ℍ`.
+* `UpperHalfPlane.integrableOn_norm_sq_comp_smul`: `F(βz)` is square-integrable on every `σ 𝒟ᵒ` when
+  `SL(2, ℤ) ∩ β SL(2, ℤ) β⁻¹` has finite index, for instance for `β ∈ GL(2, ℚ)`.
+* `UpperHalfPlane.integrableOn_maassHeckeOperator`: `T_p F` is square-integrable on `Γ₀(N) \ ℍ`.
 * `UpperHalfPlane.maassHeckeOperator_mem_maassSpace`: `T_p` preserves `M(N, 1, λ)` for primes
   `p ∤ N`.
 * `UpperHalfPlane.IsMaassForm.maassHeckeOperator_isMaassForm`: `T_p` preserves the Maass forms on
@@ -83,9 +82,9 @@ lemma norm_comp_smul_smul (hF : F ∈ maassSpace N χ eigenvalue) (hx : x ∈ co
     one_mul]
 
 variable [NeZero N] in
-/-- **Compositions with rational matrices are square-integrable on the translates of `𝒟ᵒ`**: for
-`F` in `M(N, χ, λ)`, `N ≠ 0`, and `b ∈ GL(2, ℝ)` such that `SL(2, ℤ) ∩ b SL(2, ℤ) b⁻¹` has finite
-index (as for `b ∈ GL(2, ℚ)`), `|F(bz)|²` is integrable on `σ 𝒟ᵒ` for every `σ ∈ SL(2, ℤ)`. -/
+/-- **Compositions with rational matrices are square-integrable on the translates of `𝒟ᵒ`**: for `F`
+in `M(N, χ, λ)`, `N ≠ 0`, and `b ∈ GL(2, ℝ)` such that `SL(2, ℤ) ∩ b SL(2, ℤ) b⁻¹` has finite index
+(as for `b ∈ GL(2, ℚ)`), `|F(bz)|²` is integrable on `σ 𝒟ᵒ` for every `σ ∈ SL(2, ℤ)`. -/
 lemma integrableOn_norm_sq_comp_smul (hF : F ∈ maassSpace N χ eigenvalue)
     (hb : (conjGL ⊤ b⁻¹).FiniteIndex) : IntegrableOn (fun z ↦ ‖F (b • z)‖ ^ 2) (σ • fdo) := by
   have hcan : IntegrableOn (fun z ↦ ‖F (b • z)‖ ^ 2)
@@ -197,8 +196,8 @@ lemma IsMaassFormWithCharacter.congr (hf : IsMaassFormWithCharacter N χ f eigen
 
 variable [NeZero N] in
 /-- **The Hecke operators preserve the Maass forms on `Γ₀(N)`** of `IsMaassForm`: for a Maass form
-`f` on `Γ₀(N)`, `N ≠ 0`, with eigenvalue `λ` and a prime `p ∤ N`, `T_p f` is a Maass form on
-`Γ₀(N)` with eigenvalue `λ`, including its square-integrability on `Γ₀(N) \ ℍ`. -/
+`f` on `Γ₀(N)`, `N ≠ 0`, with eigenvalue `λ` and a prime `p ∤ N`, `T_p f` is a Maass form on `Γ₀(N)`
+with eigenvalue `λ`, including its square-integrability on `Γ₀(N) \ ℍ`. -/
 lemma IsMaassForm.maassHeckeOperator_isMaassForm
     (hf : IsMaassForm ((Gamma0 N).map (mapGL ℝ)) f eigenvalue) (hp : p.Prime) (hpN : p.Coprime N) :
     IsMaassForm ((Gamma0 N).map (mapGL ℝ)) (maassHeckeOperator p f) eigenvalue := by

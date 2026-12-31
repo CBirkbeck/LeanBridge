@@ -4,16 +4,16 @@ import Mathlib.Data.Nat.Factorization.Basic
 /-!
 # The common order of the elements of a conjugacy class
 
-The LMFDB draws a finite group as disks, one for each conjugacy class, coloured and placed
-according to the order `o` of the elements of the class (LMFDB `group.picture_description`). That
-order is well defined: all elements of a conjugacy class have the same order, LeanBridge's
-`IsConj.orderOf_eq`, so that a class `c` has an order `c.elementOrder`
-(`ConjClasses.elementOrder`, `ConjClasses.orderOf_eq_elementOrder`). The colour is read off the
-decomposition `o = 2 ^ A × (odd)` with `A = v₂(o)`: in a finite group `o` is positive, so its part
-prime to `2` is odd. The disks are placed by the number of prime factors of `o`, counted with
-multiplicity, with the identity at the centre: its class is the only one of order `1`
-(`ConjClasses.elementOrder_eq_one_iff`), the only order without a prime factor. The rest of the
-knowl, the sizes, colours and positions of the disks, is a display convention.
+The LMFDB draws a finite group as disks, one for each conjugacy class, coloured and placed according
+to the order `o` of the elements of the class (LMFDB `group.picture_description`). That order is
+well defined: all elements of a conjugacy class have the same order, LeanBridge's
+`IsConj.orderOf_eq`, so that a class `c` has an order `c.elementOrder` (`ConjClasses.elementOrder`,
+`ConjClasses.orderOf_eq_elementOrder`). The colour is read off the decomposition `o = 2 ^ A × (odd)`
+with `A = v₂(o)`: in a finite group `o` is positive, so its part prime to `2` is odd. The disks are
+placed by the number of prime factors of `o`, counted with multiplicity, with the identity at the
+centre: its class is the only one of order `1` (`ConjClasses.elementOrder_eq_one_iff`), the only
+order without a prime factor. The rest of the knowl, the sizes, colours and positions of the disks,
+is a display convention.
 
 ## Main results
 

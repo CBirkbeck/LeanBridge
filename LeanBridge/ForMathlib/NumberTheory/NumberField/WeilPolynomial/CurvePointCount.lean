@@ -34,8 +34,8 @@ with the point counts of an actual curve.
 
 ## Main results
 
-* `Polynomial.Monic.algebraMap_rootPowerSum`: for a monic polynomial which splits, `rootPowerSum`
-  is the power sum of its roots.
+* `Polynomial.Monic.algebraMap_rootPowerSum`: for a monic polynomial which splits, `rootPowerSum` is
+  the power sum of its roots.
 * `Polynomial.Monic.virtualPointCount_eq`: the virtual point counts of a monic integer polynomial
   are `qⁿ + 1 - ∑ αᵢⁿ`, over its complex roots `αᵢ`.
 * `Polynomial.IsWeilPolynomial.virtualPointCount_eq`: the virtual point counts of a Weil
@@ -96,12 +96,12 @@ lemma Monic.algebraMap_rootPowerSum (hp : p.Monic) (hs : (p.map (algebraMap R A)
 /-- The **virtual point counts** (LMFDB `av.fq.curve_point_counts`) of a Weil `q`-polynomial `h`:
 the integers `Nₙ = qⁿ + 1 - ∑ αᵢⁿ`, over the complex roots `αᵢ` of `h` with multiplicity
 (`Polynomial.Monic.virtualPointCount_eq`). When `h` is the Weil polynomial of the Jacobian of a
-curve `X` over `𝔽_q`, `Nₙ` is the number of points of `X` over `𝔽_{qⁿ}`, for `n ≥ 1`: this is
-proved here for `g = 1` (`WeierstrassCurve.virtualPointCount_eq_pointCount`), while for `g ≥ 2` it
-needs the zeta function of curves, which is not available. The LMFDB computes `Nₙ` for every
-isogeny class of abelian varieties over `𝔽_q`, as the point count of a virtual curve, which
-certifies that the isogeny class contains no Jacobian when it is negative or smaller than `N_d` for
-some divisor `d` of `n`. The definition makes sense for every integer polynomial. -/
+curve `X` over `𝔽_q`, `Nₙ` is the number of points of `X` over `𝔽_{qⁿ}`, for `n ≥ 1`: this is proved
+here for `g = 1` (`WeierstrassCurve.virtualPointCount_eq_pointCount`), while for `g ≥ 2` it needs
+the zeta function of curves, which is not available. The LMFDB computes `Nₙ` for every isogeny class
+of abelian varieties over `𝔽_q`, as the point count of a virtual curve, which certifies that the
+isogeny class contains no Jacobian when it is negative or smaller than `N_d` for some divisor `d` of
+`n`. The definition makes sense for every integer polynomial. -/
 noncomputable def virtualPointCount : ℤ :=
   q ^ n + 1 - h.rootPowerSum n
 
@@ -210,10 +210,10 @@ lemma virtualPointCount_nonneg : 0 ≤
 
 variable {E} in
 /-- **The virtual point counts of an elliptic curve increase along extensions** (LMFDB
-`av.fq.curve_point_counts`): if a finite extension `E` of `F` embeds in another `E'`, as
-`𝔽_{q^d}` does in `𝔽_{qⁿ}` for `d ∣ n`, the virtual point count over `E` is at most that over `E'`,
-since the points over `E` are points over `E'`. Elliptic curves thus pass the LMFDB's test for
-Jacobians, the virtual counts being nonnegative and increasing along divisibility. -/
+`av.fq.curve_point_counts`): if a finite extension `E` of `F` embeds in another `E'`, as `𝔽_{q^d}`
+does in `𝔽_{qⁿ}` for `d ∣ n`, the virtual point count over `E` is at most that over `E'`, since the
+points over `E` are points over `E'`. Elliptic curves thus pass the LMFDB's test for Jacobians, the
+virtual counts being nonnegative and increasing along divisibility. -/
 lemma virtualPointCount_le_virtualPointCount (φ : E →ₐ[F] E') :
     (X ^ 2 - C W.frobeniusTrace * X + C (Nat.card F : ℤ)).virtualPointCount (Nat.card F)
       (Module.finrank F E) ≤ (X ^ 2 - C W.frobeniusTrace * X + C (Nat.card F : ℤ)).virtualPointCount

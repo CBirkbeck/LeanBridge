@@ -15,12 +15,12 @@ automorphy factor is `∏ᵢ (vᵢ(c) zᵢ + vᵢ(d)) ^ kᵢ · vᵢ(det γ) ^ (
 of `𝒪_F` and an invertible fractional ideal `𝔟`, the group `Γ₀(𝔑)_𝔟` is
 `HilbertModularGroup.gammaZero 𝔟 (HilbertModularGroup.glPlus 𝔟) 𝔑`: the matrices with `a, d ∈ 𝒪_F`,
 `b ∈ 𝔟⁻¹`, `c ∈ 𝔑𝔟` and totally positive unit determinant. A Hilbert modular form of weight `k` and
-level `𝔑` is a tuple `(f_𝔟)` of holomorphic functions on `ℍⁿ`, indexed by representatives `𝔟` of
-the narrow class group, with `f_𝔟(γ z)` equal to the automorphy factor times `f_𝔟(z)` for
-`γ ∈ Γ₀(𝔑)_𝔟`; it is a cusp form if each `f_𝔟` vanishes at every cusp.
+level `𝔑` is a tuple `(f_𝔟)` of holomorphic functions on `ℍⁿ`, indexed by representatives `𝔟` of the
+narrow class group, with `f_𝔟(γ z)` equal to the automorphy factor times `f_𝔟(z)` for `γ ∈ Γ₀(𝔑)_𝔟`;
+it is a cusp form if each `f_𝔟` vanishes at every cusp.
 
-Holomorphy at the cusps is imposed as boundedness of every slash `f ∣ α`, `α ∈ SL₂(F)`, when all
-the imaginary parts tend to infinity: for `n > 1` it is automatic (Koecher principle,
+Holomorphy at the cusps is imposed as boundedness of every slash `f ∣ α`, `α ∈ SL₂(F)`, when all the
+imaginary parts tend to infinity: for `n > 1` it is automatic (Koecher principle,
 `HilbertModularForm.isBoundedAtCusps_of_mem_slashInvariants`), as the LMFDB assumes, and for `n = 1`
 it is needed, as otherwise unbounded functions such as `exp ∘ j` would be modular forms. Vanishing
 at the cusps is formalised as: for every `α ∈ SL₂(F)`, the slash `f ∣ α` tends to `0` when all the
@@ -66,8 +66,8 @@ variable (k : {w : InfinitePlace F // w.IsReal} → ℤ) (g : GL (Fin 2) F)
 noncomputable def mapGL (w : {w : InfinitePlace F // w.IsReal}) : GL (Fin 2) F →* GL (Fin 2) ℝ :=
   GeneralLinearGroup.map (embedding_of_isReal w.2)
 
-/-- The action of `GL₂(F)` on `ℍⁿ`, `n` the number of real places of `F`: the matrix `g` acts on
-the coordinate of the real place `w` through its image `w(g)` in `GL₂(ℝ)`. -/
+/-- The action of `GL₂(F)` on `ℍⁿ`, `n` the number of real places of `F`: the matrix `g` acts on the
+coordinate of the real place `w` through its image `w(g)` in `GL₂(ℝ)`. -/
 noncomputable def smul : {w : InfinitePlace F // w.IsReal} → ℍ :=
   fun w ↦ mapGL w g • z w
 
@@ -91,8 +91,8 @@ noncomputable def automorphyFactor : ℂ :=
   ∏ w, denom (mapGL w g) (z w) ^ k w *
     ((embedding_of_isReal w.2 g.det.val ^ (-(k w : ℝ) / 2) : ℝ) : ℂ)
 
-/-- A function on `ℍⁿ` is **holomorphic** if it is complex differentiable on the open subset `ℍⁿ`
-of `ℂⁿ`. -/
+/-- A function on `ℍⁿ` is **holomorphic** if it is complex differentiable on the open subset `ℍⁿ` of
+`ℂⁿ`. -/
 def IsHolomorphic : Prop :=
   DifferentiableOn ℂ (fun z : {w : InfinitePlace F // w.IsReal} → ℂ ↦ f fun w ↦ ofComplex (z w))
     {z | ∀ w, 0 < (z w).im}
@@ -139,8 +139,8 @@ end HilbertModularForm
 
 variable [NumberField F]
 
-/-- A **Hilbert modular form** (LMFDB `mf.hilbert`) of weight `k = (k_w)` and level `𝔑`, relative
-to a family `𝔟` of representatives of the narrow class group of `F` (`h𝔟`): a tuple `(f_c)` of
+/-- A **Hilbert modular form** (LMFDB `mf.hilbert`) of weight `k = (k_w)` and level `𝔑`, relative to
+a family `𝔟` of representatives of the narrow class group of `F` (`h𝔟`): a tuple `(f_c)` of
 holomorphic functions on `ℍⁿ`, indexed by the narrow classes `c`, bounded at the cusps, such that
 `f_c(γ z) = automorphyFactor k γ z · f_c(z)` for every `γ ∈ Γ₀(𝔑)_{𝔟 c}`. Boundedness at the cusps
 is automatic in degree `n > 1` (Koecher principle), which the LMFDB assumes; it is imposed so that
@@ -167,8 +167,8 @@ variable {𝔑 : Ideal (𝓞 F)} {k : {w : InfinitePlace F // w.IsReal} → ℤ}
   {𝔟 : NarrowClassGroup F → (FractionalIdeal (𝓞 F)⁰ F)ˣ} {h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c}
   (f : HilbertModularForm 𝔑 k 𝔟 h𝔟)
 
-/-- A Hilbert modular form is a **Hilbert cusp form** (LMFDB `mf.hilbert`) if each of its
-components vanishes at every cusp. -/
+/-- A Hilbert modular form is a **Hilbert cusp form** (LMFDB `mf.hilbert`) if each of its components
+vanishes at every cusp. -/
 def IsCuspForm : Prop :=
   ∀ c, VanishesAtCusps k (f.toFun c)
 
@@ -183,13 +183,13 @@ of its level. -/
 noncomputable def levelNorm : ℕ :=
   Ideal.absNorm f.level
 
-/-- The **weight** (LMFDB `mf.hilbert.weight_vector`) of a Hilbert modular form: the vector
-`(k_w)` of integers, indexed by the real places, of its transformation law. -/
+/-- The **weight** (LMFDB `mf.hilbert.weight_vector`) of a Hilbert modular form: the vector `(k_w)`
+of integers, indexed by the real places, of its transformation law. -/
 def weight (_ : HilbertModularForm 𝔑 k 𝔟 h𝔟) : {w : InfinitePlace F // w.IsReal} → ℤ :=
   k
 
-/-- A Hilbert modular form has **parallel weight** `m` (LMFDB `mf.hilbert.weight_vector`) if all
-the entries of its weight are equal to `m`. -/
+/-- A Hilbert modular form has **parallel weight** `m` (LMFDB `mf.hilbert.weight_vector`) if all the
+entries of its weight are equal to `m`. -/
 def IsParallelWeight (m : ℤ) : Prop :=
   ∀ w, f.weight w = m
 

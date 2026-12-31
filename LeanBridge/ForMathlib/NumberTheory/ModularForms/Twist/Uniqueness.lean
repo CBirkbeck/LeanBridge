@@ -6,10 +6,10 @@ import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Nebentyp
 # The twist of a newform is unique and has its weight
 
 For a newform `f` of level `N` and weight `k` and a primitive Dirichlet character `ψ` of positive
-modulus `M`, the twist `f ⊗ ψ` (LMFDB `cmf.twist`) is the newform `g` with `aₙ(g) = ψ(n) aₙ(f)`
-for every `n` prime to `N` and `M` (`HeckeRing.GL2.Newform.IsTwistBy`). It exists
-(`HeckeRing.GL2.Newform.exists_isTwistBy`). This file proves that it has the weight of `f`, that
-it is unique among the newforms of all levels and weights, and that it is Tau Ceti's primitive twist
+modulus `M`, the twist `f ⊗ ψ` (LMFDB `cmf.twist`) is the newform `g` with `aₙ(g) = ψ(n) aₙ(f)` for
+every `n` prime to `N` and `M` (`HeckeRing.GL2.Newform.IsTwistBy`). It exists
+(`HeckeRing.GL2.Newform.exists_isTwistBy`). This file proves that it has the weight of `f`, that it
+is unique among the newforms of all levels and weights, and that it is Tau Ceti's primitive twist
 `HeckeRing.GL2.Newform.primitiveTwist f ψ`. It also proves that LeanBridge's twist equivalence,
 defined through `a_p(g) = ψ(p) a_p(f)` at almost all primes
 (`HeckeRing.GL2.Newform.IsTwistEquivalent`), is the LMFDB's relation `g = f ⊗ ψ` for some `ψ`
@@ -34,14 +34,14 @@ those of LeanBridge's `HeckeRing.GL2.Newform.twistEquivalence` among the newform
 ## Main results
 
 * `HeckeRing.GL2.Newform.IsTwistBy.weight_eq`: a twist of `f` has the weight of `f`.
-* `HeckeRing.GL2.Newform.isTwistBy_primitiveTwist`: Tau Ceti's primitive twist of `f` by `ψ` is
-  the twist `f ⊗ ψ`.
-* `HeckeRing.GL2.Newform.IsTwistBy.sigma_eq`: the twist `f ⊗ ψ` is unique among the newforms of
-  all levels and weights.
+* `HeckeRing.GL2.Newform.isTwistBy_primitiveTwist`: Tau Ceti's primitive twist of `f` by `ψ` is the
+  twist `f ⊗ ψ`.
+* `HeckeRing.GL2.Newform.IsTwistBy.sigma_eq`: the twist `f ⊗ ψ` is unique among the newforms of all
+  levels and weights.
 * `HeckeRing.GL2.Newform.isTwistBy_iff_isTwistAtAlmostAllPrimes`: for `g` of the weight of `f`, of
   any level, `g = f ⊗ ψ` exactly when `a_p(g) = ψ(p) a_p(f)` at almost all primes.
-* `HeckeRing.GL2.Newform.isTwistEquivalent_iff_exists_isTwistBy`: twist equivalence is the
-  LMFDB's relation.
+* `HeckeRing.GL2.Newform.isTwistEquivalent_iff_exists_isTwistBy`: twist equivalence is the LMFDB's
+  relation.
 * `HeckeRing.GL2.Newform.mem_twistClass_iff_exists_isTwistBy`: the twist class of `f` is the set of
   the twists of `f`.
 * `HeckeRing.GL2.Newform.equivalence_exists_isTwistBy`: the LMFDB's twist equivalence is an
@@ -79,8 +79,8 @@ private lemma norm_apply_natCast_eq_one {L p : ℕ} (χ : DirichletCharacter ℂ
 /-- **A twist of `f` has the weight of `f`** (LMFDB `cmf.twist`): if the newform `g` of weight `k'`
 is the twist `f ⊗ ψ` of the newform `f` of weight `k`, then `k' = k`. At a prime `p` not dividing
 `N`, `M` and the level of `g`, the twist condition at `p` and at `p²` and the Hecke recurrence
-`a_{p²} = a_p² - χ(p) p^{k-1}` of `f` and of `g` give `χ_g(p) p^{k'-1} = ψ(p)² χ_f(p) p^{k-1}`,
-and the character values have absolute value `1`. -/
+`a_{p²} = a_p² - χ(p) p^{k-1}` of `f` and of `g` give `χ_g(p) p^{k'-1} = ψ(p)² χ_f(p) p^{k-1}`, and
+the character values have absolute value `1`. -/
 lemma IsTwistBy.weight_eq {k' : ℤ} {g : Newform N' k'} (hg : f.IsTwistBy ψ g) : k' = k := by
   rcases Nat.exists_infinite_primes (N * M * N' + 1) with ⟨p, hpL, hp⟩
   have hpc : p.Coprime (N * M * N') :=
@@ -149,8 +149,8 @@ lemma isTwistBy_iff_isTwistAtAlmostAllPrimes (hM : M ≠ 0) (hψ : ψ.IsPrimitiv
     rw [hp₁ hp, hp₂ hp]
   exact ⟨hM, hψ, fun n hn ↦ hcoe ▸ hf.2.2 n hn⟩
 
-/-- **Twist equivalence is the LMFDB's** (LMFDB `cmf.twist`): a newform `g` of the weight of `f`
-and of any level is twist equivalent to `f` exactly when it is the twist `f ⊗ ψ` of `f` by some
+/-- **Twist equivalence is the LMFDB's** (LMFDB `cmf.twist`): a newform `g` of the weight of `f` and
+of any level is twist equivalent to `f` exactly when it is the twist `f ⊗ ψ` of `f` by some
 character `ψ`, primitive and of positive modulus as `IsTwistBy` requires. -/
 lemma isTwistEquivalent_iff_exists_isTwistBy :
     f.IsTwistEquivalent g₁ ↔ ∃ (L : ℕ) (χ : DirichletCharacter ℂ L), f.IsTwistBy χ g₁ :=
@@ -159,9 +159,9 @@ lemma isTwistEquivalent_iff_exists_isTwistBy :
     exact ⟨L, χ, (isTwistBy_iff_isTwistAtAlmostAllPrimes L.ne_zero hχ).mpr hg⟩,
     fun ⟨_, _, hg⟩ ↦ hg.isTwistEquivalent⟩
 
-/-- **The twist class of `f` is the set of its twists** (LMFDB `cmf.twist`): a newform of the
-weight of `f` lies in the twist class of `f` exactly when it is a twist `f ⊗ ψ` of `f`. Every twist
-of `f` has the weight of `f` (`IsTwistBy.weight_eq`). -/
+/-- **The twist class of `f` is the set of its twists** (LMFDB `cmf.twist`): a newform of the weight
+of `f` lies in the twist class of `f` exactly when it is a twist `f ⊗ ψ` of `f`. Every twist of `f`
+has the weight of `f` (`IsTwistBy.weight_eq`). -/
 lemma mem_twistClass_iff_exists_isTwistBy {x : Σ L : ℕ+, Newform L k} :
     x ∈ f.twistClass ↔ ∃ (L : ℕ) (χ : DirichletCharacter ℂ L), f.IsTwistBy χ x.2 :=
   mem_twistClass.trans isTwistEquivalent_iff_exists_isTwistBy

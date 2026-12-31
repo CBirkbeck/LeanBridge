@@ -11,8 +11,8 @@ import Mathlib.FieldTheory.Separable
 # Separability of the reduction of an integer polynomial modulo a prime
 
 We prove `separable_map_of_discr_ne_zero`: if a prime `p` does not divide the discriminant of a
-monic integer polynomial `f` (equivalently, the image of `f.discr` in `ZMod p` is nonzero), then
-the reduction `f mod p` is a separable polynomial over the field `ZMod p`.
+monic integer polynomial `f` (equivalently, the image of `f.discr` in `ZMod p` is nonzero), then the
+reduction `f mod p` is a separable polynomial over the field `ZMod p`.
 
 This fills an API gap needed for the Dedekind cycle-type theorem (`L_b3`).
 
@@ -38,8 +38,8 @@ variable {K : Type*} [Field K]
 /-- If a ring hom `φ : ℤ →+* K` into a field sends the discriminant of a monic integer polynomial
 `f` to a nonzero element, then `f.map φ` is separable. Two uses in the Galois-certificate layer:
 `φ = algebraMap ℤ ℚ` gives `disc f ≠ 0 ⟹ f` separable over `ℚ` (whence `IsGalois` of the splitting
-field); `φ = Int.castRingHom (ZMod p)` gives `p ∤ disc f ⟹ f mod p` separable (the `hsepf` of
-R3). -/
+field); `φ = Int.castRingHom (ZMod p)` gives `p ∤ disc f ⟹ f mod p` separable (the `hsepf` of R3).
+-/
 theorem separable_map_of_discr_ne_zero (f : Polynomial ℤ) (hf : f.Monic)
     (hdeg : f.natDegree ≠ 0) (φ : ℤ →+* K) (hdisc : φ f.discr ≠ 0) :
     (f.map φ).Separable := by

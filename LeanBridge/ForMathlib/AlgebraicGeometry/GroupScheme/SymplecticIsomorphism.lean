@@ -8,8 +8,8 @@ import TauCeti.CategoryTheory.Monoidal.Cartesian.Bilinear
 # Symplectic isomorphisms of finite étale group schemes
 
 LMFDB `alg.symplectic_isomorphism` defines symplectic structures on free `ℤ/Nℤ`-modules `M` of rank
-two, as isomorphisms `⋀²M ≃ μ_N` or equivalently nondegenerate alternating pairings
-`M × M → μ_N`, and symplectic isomorphisms between them (`LinearEquiv.IsSymplectic`,
+two, as isomorphisms `⋀²M ≃ μ_N` or equivalently nondegenerate alternating pairings `M × M → μ_N`,
+and symplectic isomorphisms between them (`LinearEquiv.IsSymplectic`,
 `rootsOfUnity.exteriorSquareEquivPairing`, and for Galois modules `LinearEquiv.IsGaloisSymplectic`).
 It adds that the same definition makes sense when `M` is replaced by a finite étale group scheme
 that is `(ℤ/Nℤ)²` étale locally. This file gives that definition, through nondegenerate alternating
@@ -37,8 +37,8 @@ and the identity is a symplectic isomorphism.
 * `AlgebraicGeometry.Scheme.rootsOfUnityGroupScheme`: the group scheme `μ_N` over `S`.
 * `AlgebraicGeometry.Scheme.IsEtaleLocallyZModSq` (LMFDB `alg.symplectic_isomorphism`): a group
   scheme that is `(ℤ/Nℤ)²` étale locally.
-* `AlgebraicGeometry.Scheme.IsSymplecticPairing` (LMFDB `alg.symplectic_isomorphism`): a
-  symplectic structure, a nondegenerate alternating pairing `G ×_S G ⟶ μ_N`.
+* `AlgebraicGeometry.Scheme.IsSymplecticPairing` (LMFDB `alg.symplectic_isomorphism`): a symplectic
+  structure, a nondegenerate alternating pairing `G ×_S G ⟶ μ_N`.
 * `AlgebraicGeometry.Scheme.IsSymplecticIso` (LMFDB `alg.symplectic_isomorphism`): a symplectic
   isomorphism of group schemes.
 
@@ -64,8 +64,8 @@ namespace AlgebraicGeometry.Scheme
 variable {S : Scheme.{u}} (N : ℕ)
 
 variable (S) in
-/-- The group scheme `μ_N` of `N`-th roots of unity over a scheme `S`: the base change to `S` of
-Tau Ceti's group scheme `μ_N` over `Spec ℤ` (`TauCeti.RootsOfUnityGroup.groupScheme`). -/
+/-- The group scheme `μ_N` of `N`-th roots of unity over a scheme `S`: the base change to `S` of Tau
+Ceti's group scheme `μ_N` over `Spec ℤ` (`TauCeti.RootsOfUnityGroup.groupScheme`). -/
 noncomputable def rootsOfUnityGroupScheme : Grp (Over S) :=
   (Over.pullback (specULiftZIsTerminal.from S)).mapGrp.obj
     (RootsOfUnityGroup.groupScheme (ULift.{u} ℤ) N)
@@ -73,8 +73,8 @@ noncomputable def rootsOfUnityGroupScheme : Grp (Over S) :=
 variable [NeZero N] in
 /-- A group scheme `G` over `S` is **`(ℤ/Nℤ)²` étale locally** (LMFDB `alg.symplectic_isomorphism`)
 if every point of `S` lies in the image of an étale morphism `g : Spec A → S` such that the base
-change of `G` along `g` is isomorphic, as a group scheme over `Spec A`, to the constant group
-scheme `(ℤ/Nℤ)²` (Tau Ceti's `TauCeti.ConstantGroup.groupScheme`). -/
+change of `G` along `g` is isomorphic, as a group scheme over `Spec A`, to the constant group scheme
+`(ℤ/Nℤ)²` (Tau Ceti's `TauCeti.ConstantGroup.groupScheme`). -/
 def IsEtaleLocallyZModSq (G : Grp (Over S)) : Prop :=
   ∀ s : S, ∃ (A : Type u) (_ : CommRing A) (g : Spec (.of A) ⟶ S), Etale g ∧ s ∈ Set.range g ∧
     Nonempty ((Over.pullback g).mapGrp.obj G ≅
@@ -84,11 +84,11 @@ variable {N} {G G' : Grp (Over S)} (e : G.X ⊗ G.X ⟶ (rootsOfUnityGroupScheme
   (e' : G'.X ⊗ G'.X ⟶ (rootsOfUnityGroupScheme S N).X)
 
 /-- A **symplectic structure** (LMFDB `alg.symplectic_isomorphism`) on a group scheme `G` over `S`,
-such as a finite étale group scheme that is `(ℤ/Nℤ)²` étale locally: a morphism
-`e : G ×_S G ⟶ μ_N` that is bilinear and alternating (Tau Ceti's
-`TauCeti.CategoryTheory.IsBilinear` and `TauCeti.CategoryTheory.IsAlternating`) and nondegenerate
-at every geometric point `t : Spec Ω → S`, `Ω` algebraically closed: if `e (x, y) = 1` for all the
-`Ω`-points `y` of `G` over `t`, then `x = 1`, and symmetrically. -/
+such as a finite étale group scheme that is `(ℤ/Nℤ)²` étale locally: a morphism `e : G ×_S G ⟶ μ_N`
+that is bilinear and alternating (Tau Ceti's `TauCeti.CategoryTheory.IsBilinear` and
+`TauCeti.CategoryTheory.IsAlternating`) and nondegenerate at every geometric point `t : Spec Ω → S`,
+`Ω` algebraically closed: if `e (x, y) = 1` for all the `Ω`-points `y` of `G` over `t`, then
+`x = 1`, and symmetrically. -/
 structure IsSymplecticPairing : Prop where
   /-- The pairing is bilinear. -/
   isBilinear : IsBilinear e
@@ -102,8 +102,8 @@ structure IsSymplecticPairing : Prop where
     (y : Over.mk t ⟶ G.X) : (∀ x : Over.mk t ⟶ G.X, lift x y ≫ e = 1) → y = 1
 
 /-- An isomorphism `φ : G ≅ G'` of group schemes over `S` with symplectic structures
-`e : G ×_S G ⟶ μ_N` and `e' : G' ×_S G' ⟶ μ_N` is a **symplectic isomorphism**
-(LMFDB `alg.symplectic_isomorphism`) if `e' (φ x, φ y) = e (x, y)`, that is `(φ × φ) ≫ e' = e`: the
+`e : G ×_S G ⟶ μ_N` and `e' : G' ×_S G' ⟶ μ_N` is a **symplectic isomorphism** (LMFDB
+`alg.symplectic_isomorphism`) if `e' (φ x, φ y) = e (x, y)`, that is `(φ × φ) ≫ e' = e`: the
 isomorphism it induces between the symplectic structures is the identity of `μ_N`
 (`AlgebraicGeometry.Scheme.isSymplecticIso_iff`). -/
 def IsSymplecticIso (φ : G ≅ G') : Prop :=
@@ -154,8 +154,8 @@ instance : IsFinite (Grp.trivial (Over S)).X.hom :=
 instance : Etale (Grp.trivial (Over S)).X.hom :=
   inferInstanceAs (Etale (𝟙 S))
 
-/-- **The trivial group scheme over `S` is `(ℤ/1ℤ)²` étale locally**: over every affine open of
-`S`, it is the constant group scheme of the trivial group `(ℤ/1ℤ)²`. -/
+/-- **The trivial group scheme over `S` is `(ℤ/1ℤ)²` étale locally**: over every affine open of `S`,
+it is the constant group scheme of the trivial group `(ℤ/1ℤ)²`. -/
 lemma isEtaleLocallyZModSq_trivial : IsEtaleLocallyZModSq 1 (Grp.trivial (Over S)) := by
   intro s
   rcases Hom.exists_split_etaleLocally (𝟙 S) s with ⟨A, g, hg, a, rfl, -⟩

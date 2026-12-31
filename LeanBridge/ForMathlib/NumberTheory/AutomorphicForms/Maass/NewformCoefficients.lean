@@ -11,10 +11,10 @@ is even, a cosine expansion `f(x + iy) = ∑_{n ≥ 1} a(n) √y K_{iR}(2πny) c
 odd, a sine expansion `f(x + iy) = ∑_{n ≥ 1} a(n) √y K_{iR}(2πny) sin(2πnx)`; the `a(n)` are its
 coefficients, real numbers, and define its `L`-function `L(f, s) = ∑ a(n) n^{-s}`.
 
-The coefficients are defined here from the expansion, when there is one, and they are unique:
-two cosine expansions of `f`, or two absolutely convergent sine expansions, have the same
-coefficients, as soon as the `K`-Bessel function `K_{iR}` does not vanish identically on
-`(0, ∞)`. They do not depend on the sign of `R`.
+The coefficients are defined here from the expansion, when there is one, and they are unique: two
+cosine expansions of `f`, or two absolutely convergent sine expansions, have the same coefficients,
+as soon as the `K`-Bessel function `K_{iR}` does not vanish identically on `(0, ∞)`. They do not
+depend on the sign of `R`.
 
 Proved elsewhere: the non-vanishing of `K_{iR}` somewhere on `(0, ∞)`
 (`Complex.exists_besselK_ne_zero` in
@@ -147,8 +147,8 @@ lemma HasMaassSineExpansion.eq_of_besselK_ne_zero (h : HasMaassSineExpansion f r
         (div_pos hx <| by positivity : 0 < x / (2 * π * n))
   exact (div_left_inj₀ <| by simp).mp <| mul_right_cancel₀ hK key
 
-/-- **The coefficients of a cosine expansion are `maassCoefficients`**, provided `K_{iR}(x) ≠ 0`
-for some `x > 0`. -/
+/-- **The coefficients of a cosine expansion are `maassCoefficients`**, provided `K_{iR}(x) ≠ 0` for
+some `x > 0`. -/
 lemma maassCoefficients_eq_of_hasMaassCosineExpansion (h : HasMaassCosineExpansion f r c)
     (hx : 0 < x) (hK : (Complex.I * r).besselK x ≠ 0) : maassCoefficients r f = c := by
   have hc : ∃ c, HasMaassCosineExpansion f r c := ⟨c, h⟩
@@ -181,8 +181,8 @@ lemma maassCoefficients_eq_of_hasMaassSineExpansion (h : HasMaassSineExpansion f
   rw [maassCoefficients, dite_eq_right hc, dite_eq_left hc']
   exact hc'.choose_spec.eq_of_besselK_ne_zero (hs _ hc'.choose_spec) h (hs c h) hx hK
 
-/-- **The coefficients do not depend on the sign of the spectral parameter**, since
-`K_{-ν} = K_ν`. -/
+/-- **The coefficients do not depend on the sign of the spectral parameter**, since `K_{-ν} = K_ν`.
+-/
 lemma maassCoefficients_neg : maassCoefficients (-r) f = maassCoefficients r f := by
   have hK (x : ℝ) : (Complex.I * -r).besselK x = (Complex.I * r).besselK x := by
     rw [mul_neg, Complex.besselK_neg]

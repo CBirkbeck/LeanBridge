@@ -7,9 +7,9 @@ import Mathlib.Topology.Algebra.InfiniteSum.Defs
 /-!
 # Poincaré series
 
-For a subgroup `G` of `SL(2, ℤ)`, a multiplier system `v` on `G`, a cusp `s = γ_s ∞` of `G` of
-width `w` with stabiliser `G_s` in `G`, an integer `n` and a weight `k ≥ 3`, the `n`-th Poincaré
-series at `s` is `P(z) = Σ_{g ∈ G_s \ G} conj(v(g)) e^{2πi (n/w) γ_s⁻¹ g z} j(γ_s⁻¹ g, z)^{-k}`.
+For a subgroup `G` of `SL(2, ℤ)`, a multiplier system `v` on `G`, a cusp `s = γ_s ∞` of `G` of width
+`w` with stabiliser `G_s` in `G`, an integer `n` and a weight `k ≥ 3`, the `n`-th Poincaré series at
+`s` is `P(z) = Σ_{g ∈ G_s \ G} conj(v(g)) e^{2πi (n/w) γ_s⁻¹ g z} j(γ_s⁻¹ g, z)^{-k}`.
 
 ## Main definitions
 
@@ -41,13 +41,13 @@ noncomputable def poincareTerm (v : G →* Circle) (k n : ℤ) (w : ℕ) (z : �
 /-- The `n`-th **Poincaré series** (LMFDB `specialfunction.poincare`)
 `P_k^n(G, v; z; s) = Σ_{g ∈ G_s \ G} conj(v(g)) e^{2πi (n/w) γ_s⁻¹ g z} j(γ_s⁻¹ g, z)^{-k}` of
 weight `k` and multiplier `v` on `G ≤ SL(2, ℤ)`, at the cusp `s = γ_s ∞` of width `w`, as an
-unconditional sum (`tsum`, `0` when not summable) over the right cosets `G_s g`, each represented
-by a chosen element; the definition imposes no hypothesis. For `G` of finite index, `k ≥ 3`, `w` the
+unconditional sum (`tsum`, `0` when not summable) over the right cosets `G_s g`, each represented by
+a chosen element; the definition imposes no hypothesis. For `G` of finite index, `k ≥ 3`, `w` the
 width of `s` and `v(h) = (±1)^k` for `h ∈ G_s` with `γ_s⁻¹ h γ_s = ±T^b` (the corrected form of the
 LMFDB's "`v` trivial on `G_s`", which fails at `-I` for odd `k`), the terms do not depend on the
 representatives (`PoincareConvergence.lean`), the series converges absolutely to a holomorphic
-function (`PoincareHolomorphic.lean`), and for `n ≥ 1` it is a cusp form
-(`PoincareCuspForm.lean`). -/
+function (`PoincareHolomorphic.lean`), and for `n ≥ 1` it is a cusp form (`PoincareCuspForm.lean`).
+-/
 noncomputable def poincareSeries (v : G →* Circle) (k n : ℤ) (w : ℕ) (z : ℍ) : ℂ :=
   ∑' q : Quotient (QuotientGroup.rightRel (cuspStabilizer G γ)), poincareTerm γ v k n w z q.out
 

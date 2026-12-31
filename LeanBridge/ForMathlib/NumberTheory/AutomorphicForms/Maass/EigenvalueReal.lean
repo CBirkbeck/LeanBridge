@@ -250,8 +250,8 @@ lemma kernelPair_radialLaplacian (hF : F ∈ maassSpace N χ a) (hG : G ∈ maas
   ring1
 
 /-- **If the eigenvalues differ, all the pairings vanish**: for `a ≠ conj b`, `B(φ; F, G) = 0` for
-every smooth kernel `φ` vanishing on `[C, ∞)`, the operator with kernel `radialLaplacian φ`
-acting on `F` by `-a` and on `G` by `-b`. -/
+every smooth kernel `φ` vanishing on `[C, ∞)`, the operator with kernel `radialLaplacian φ` acting
+on `F` by `-a` and on `G` by `-b`. -/
 lemma kernelPair_eq_zero (hF : F ∈ maassSpace N χ a) (hG : G ∈ maassSpace N χ b)
     (hφ : ContDiff ℝ ∞ φ) (hφ0 : ∀ c, C ≤ c → φ c = 0) (hab : a ≠ conj b) :
     kernelPair N φ F G = 0 := by
@@ -371,8 +371,8 @@ lemma ofReal_le_lintegral_kernel_mul (hφ : Continuous φ) (hφ0 : ∀ c, C ≤ 
   · exact mul_le_mul_of_nonneg_left (hm w h0) (hnn _)
 
 variable (n) in
-/-- The smooth bump `c ↦ smoothTransition(2 - (n + 1)(c - 1))`, equal to `1` for
-`c ≤ 1 + 1/(n + 1)` and to `0` for `c ≥ 1 + 2/(n + 1)`. -/
+/-- The smooth bump `c ↦ smoothTransition(2 - (n + 1)(c - 1))`, equal to `1` for `c ≤ 1 + 1/(n + 1)`
+and to `0` for `c ≥ 1 + 2/(n + 1)`. -/
 noncomputable def coshDistBump (c : ℝ) : ℝ :=
   smoothTransition (2 - (n + 1) * (c - 1))
 
@@ -516,8 +516,8 @@ lemma le_of_forall_re_kernelPair_le (hF : F ∈ maassSpace N χ a)
 
 /-- **Every eigenvalue of a square-integrable Maass form is real**: if `F ≠ 0` lies in `M(N, χ, λ)`,
 then `λ` is real. If not, the pairing of `F` with every point-pair invariant vanishes
-(`kernelPair_eq_zero`), so that `∫∫ φ(cosh d(z, w)) |F(z) + F(w)|² = 2 ‖F‖²` for every smooth
-kernel of mass `1`; letting the support of the kernel shrink to the diagonal, Fatou's lemma gives
+(`kernelPair_eq_zero`), so that `∫∫ φ(cosh d(z, w)) |F(z) + F(w)|² = 2 ‖F‖²` for every smooth kernel
+of mass `1`; letting the support of the kernel shrink to the diagonal, Fatou's lemma gives
 `4 ‖F‖² ≤ 2 ‖F‖²`, so `F = 0`. No cuspidality or decay at the cusps is used: Green's identity is
 only applied on `ℍ` to the compactly supported kernels. -/
 lemma conj_eigenvalue_of_mem_maassSpace (hF : F ∈ maassSpace N χ eigenvalue) (hF0 : F ≠ 0) :

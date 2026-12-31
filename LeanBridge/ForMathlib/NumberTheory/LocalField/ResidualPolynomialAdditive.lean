@@ -5,8 +5,8 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.ResidualPolynomialInvarianc
 
 Let `L / K` be a totally ramified extension of nonarchimedean local fields with residue
 characteristic `p`, `α` a uniformiser of `L` with minimal polynomial `φ` over `K`, and `ρ` the
-ramification polynomial `α ^ (-n) φ(α x + α)`, whose coefficients lie in `𝒪_L`. For a segment `S`
-of the ramification polygon with right end `(-k, v_L(ρ_k))` and slope `h / m > 0`, the knowl LMFDB
+ramification polynomial `α ^ (-n) φ(α x + α)`, whose coefficients lie in `𝒪_L`. For a segment `S` of
+the ramification polygon with right end `(-k, v_L(ρ_k))` and slope `h / m > 0`, the knowl LMFDB
 `lf.residual_polynomials` says that `x ^ k A(x ^ m)` is an additive polynomial, for the residual
 polynomial `A` of `S`. This file proves it: the coefficient of `x ^ (k + j m)` is the residue of
 `ρ_{k + j m} α ^ (j h - v_L(ρ_k))`, which is nonzero only when the point
@@ -255,8 +255,8 @@ ramified extension `L / K` of nonarchimedean local fields, a uniformiser `α` an
 ramification polygon with right end `(-k, v_L(ρ_k))` and slope `h / m > 0`, the polynomial
 `B(x) = x ^ k A(x ^ m)` over the residue field, for the residual polynomial `A` of the segment,
 satisfies `B(x + y) = B(x) + B(y)` in every commutative algebra over the residue field, such as the
-polynomials in `x` and `y`: its monomials are the `x ^ (p ^ e)` for the residue characteristic
-`p`. -/
+polynomials in `x` and `y`: its monomials are the `x ^ (p ^ e)` for the residue characteristic `p`.
+-/
 lemma aeval_add_X_pow_mul_comp_residualPolynomial (hKL : IsTotallyRamified K L) (hα : Irreducible α)
     (hkl : kl ∈ residualSegments (ramificationPolynomial (minpoly K (α : L)) (α : L)))
     (hpos : 0 < residualSlope (ramificationPolynomial (minpoly K (α : L)) (α : L)) kl.1 kl.2)

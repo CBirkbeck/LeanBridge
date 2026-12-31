@@ -6,19 +6,18 @@ import Mathlib.NumberTheory.ZetaValues
 /-!
 # The radius of convergence of the Bernoulli series
 
-The Bernoulli numbers `Bₙ` (LMFDB `af.bernoulli_numbers`, Mathlib's `bernoulli`, with
-`B₁ = -1/2`) are the coefficients of the formal power series
-`T / (e^T - 1) = ∑ Bₙ Tⁿ / n!` (Mathlib's `bernoulliPowerSeries` and
-`bernoulliPowerSeries_mul_exp_sub_one`). This power series has radius of convergence `2π`
-(`radius_bernoulliSeries`). Indeed `B₂ₖ` is given by `ζ(2k)` (Mathlib's `hasSum_zeta_nat`):
-`|B₂ₖ| / (2k)! = 2 ζ(2k) / (2π)^{2k}` for `k ≥ 1`, with `1 ≤ ζ(2k) ≤ ζ(2) = π² / 6 ≤ 2`, while
-`B₁ = -1/2` and `Bₙ = 0` for odd `n ≥ 3`. So `|Bₙ / n!| rⁿ` is bounded for `r < 2π` and unbounded
-for `r > 2π`.
+The Bernoulli numbers `Bₙ` (LMFDB `af.bernoulli_numbers`, Mathlib's `bernoulli`, with `B₁ = -1/2`)
+are the coefficients of the formal power series `T / (e^T - 1) = ∑ Bₙ Tⁿ / n!` (Mathlib's
+`bernoulliPowerSeries` and `bernoulliPowerSeries_mul_exp_sub_one`). This power series has radius of
+convergence `2π` (`radius_bernoulliSeries`). Indeed `B₂ₖ` is given by `ζ(2k)` (Mathlib's
+`hasSum_zeta_nat`): `|B₂ₖ| / (2k)! = 2 ζ(2k) / (2π)^{2k}` for `k ≥ 1`, with
+`1 ≤ ζ(2k) ≤ ζ(2) = π² / 6 ≤ 2`, while `B₁ = -1/2` and `Bₙ = 0` for odd `n ≥ 3`. So `|Bₙ / n!| rⁿ`
+is bounded for `r < 2π` and unbounded for `r > 2π`.
 
 ## Main definitions
 
-* `bernoulliSeries` (LMFDB `af.bernoulli_numbers`): the power series `∑ Bₙ Tⁿ / n!` over `ℂ`, as
-  a formal multilinear series.
+* `bernoulliSeries` (LMFDB `af.bernoulli_numbers`): the power series `∑ Bₙ Tⁿ / n!` over `ℂ`, as a
+  formal multilinear series.
 
 ## Main results
 
@@ -30,9 +29,9 @@ open FormalMultilinearSeries NNReal Real
 
 open scoped Nat
 
-/-- The power series `∑ Bₙ Tⁿ / n!` (LMFDB `af.bernoulli_numbers`) over `ℂ`, as a formal
-multilinear series: its coefficients are those of Mathlib's `bernoulliPowerSeries ℂ`, the formal
-power series of `T / (e^T - 1)`. -/
+/-- The power series `∑ Bₙ Tⁿ / n!` (LMFDB `af.bernoulli_numbers`) over `ℂ`, as a formal multilinear
+series: its coefficients are those of Mathlib's `bernoulliPowerSeries ℂ`, the formal power series of
+`T / (e^T - 1)`. -/
 noncomputable def bernoulliSeries : FormalMultilinearSeries ℂ ℂ ℂ :=
   ofScalars ℂ fun n ↦ PowerSeries.coeff n (bernoulliPowerSeries ℂ)
 
@@ -89,8 +88,8 @@ lemma norm_bernoulliSeries_mul_pow_le {r : ℝ≥0} (hr : (r : ℝ) < 2 * π) (n
       norm_num
 
 /-- **The power series `∑ Bₙ Tⁿ / n!` of `T / (e^T - 1)` has radius of convergence `2π`** (LMFDB
-`af.bernoulli_numbers`): `|B₂ₖ| / (2k)! = 2 ζ(2k) / (2π)^{2k}` with `1 ≤ ζ(2k) ≤ 2` for `k ≥ 1`,
-and the odd Bernoulli numbers vanish beyond `B₁`. -/
+`af.bernoulli_numbers`): `|B₂ₖ| / (2k)! = 2 ζ(2k) / (2π)^{2k}` with `1 ≤ ζ(2k) ≤ 2` for `k ≥ 1`, and
+the odd Bernoulli numbers vanish beyond `B₁`. -/
 lemma radius_bernoulliSeries : bernoulliSeries.radius = ENNReal.ofReal (2 * π) := by
   refine le_antisymm ?_ (ENNReal.le_of_forall_nnreal_lt fun r hr ↦ ?_)
   · by_contra! h

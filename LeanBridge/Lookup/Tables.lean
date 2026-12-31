@@ -3,8 +3,8 @@ import LeanBridge.Lookup.Basic
 /-! # LMFDB table registry
 
 The object families `lookup` knows about. To add a family, add a `TableInfo` here and list it in
-`tables`. To teach a family a new column or property, add a recogniser to its `scalars`/`props`
-with the combinators from `LeanBridge.Lookup.Basic`. -/
+`tables`. To teach a family a new column or property, add a recogniser to its `scalars`/`props` with
+the combinators from `LeanBridge.Lookup.Basic`. -/
 
 open Lean
 

@@ -4,13 +4,13 @@ import LeanBridge.ForMathlib.GroupTheory.Coxeter.SignedPermutation
 /-!
 # The Coxeter group of type `Dₙ` is the even-sign hyperoctahedral group
 
-The Coxeter group `W(Dₙ)` of LMFDB `group.coxeter` has order `2ⁿ⁻¹ n!` and the structure
-`C₂ⁿ⁻¹.Sₙ`: it is the group of signed permutations of `n` coordinates with an even number of sign
-changes, Tau Ceti's `TauCeti.DynkinType.typeDWeylSubgroup n`. The isomorphism sends the first
-`n - 1` generators of Mathlib's `CoxeterMatrix.D n` to the transpositions of adjacent coordinates
-and the last one to the transposition of the last two coordinates followed by the change of both
-their signs. These are the reflections in the vectors `eₖ - eₖ₊₁` and `eₙ₋₂ + eₙ₋₁` of `ℝⁿ`, whose
-Gram matrix is `-2 cos (π / mᵢⱼ)`, and the argument is that of type `Bₙ`.
+The Coxeter group `W(Dₙ)` of LMFDB `group.coxeter` has order `2ⁿ⁻¹ n!` and the structure `C₂ⁿ⁻¹.Sₙ`:
+it is the group of signed permutations of `n` coordinates with an even number of sign changes, Tau
+Ceti's `TauCeti.DynkinType.typeDWeylSubgroup n`. The isomorphism sends the first `n - 1` generators
+of Mathlib's `CoxeterMatrix.D n` to the transpositions of adjacent coordinates and the last one to
+the transposition of the last two coordinates followed by the change of both their signs. These are
+the reflections in the vectors `eₖ - eₖ₊₁` and `eₙ₋₂ + eₙ₋₁` of `ℝⁿ`, whose Gram matrix is
+`-2 cos (π / mᵢⱼ)`, and the argument is that of type `Bₙ`.
 
 The underlying permutation of the coordinates maps `W(Dₙ)` onto `Sₙ`, and its kernel, the even sign
 changes, is the group `C₂ⁿ⁻¹ = (ℤˣ)ⁿ⁻¹` of the signs of the first `n - 1` coordinates, since the
@@ -107,8 +107,8 @@ noncomputable def basisD (hn : 2 ≤ n) : Basis (Fin n) ℝ (Fin n → ℝ) :=
 lemma basisD_apply (hn : 2 ≤ n) (i : Fin n) : basisD hn i = rootD n i :=
   Basis.mk_apply ..
 
-/-- The signed permutations `CoxeterMatrix.signedPermD n i` satisfy the Coxeter relations of
-`Dₙ`. -/
+/-- The signed permutations `CoxeterMatrix.signedPermD n i` satisfy the Coxeter relations of `Dₙ`.
+-/
 lemma isLiftable_signedPermD (hn : 2 ≤ n) : (CoxeterMatrix.D n).IsLiftable (signedPermD n) :=
   isLiftable_of_basis (b := dotProductBilin ℝ ℝ) (v := basisD hn)
     WreathProduct.toModuleEnd_injective (fun i j ↦ by simpa using rootD_dotProduct_rootD hn i j)
@@ -119,8 +119,8 @@ end CoxeterMatrix
 namespace LeanBridge.WreathProduct
 
 /-- A subgroup of `ℤˣ ≀ Sₙ` containing all permutations of the coordinates and the change of the
-signs of two distinct coordinates contains the change of the signs of any two distinct
-coordinates. -/
+signs of two distinct coordinates contains the change of the signs of any two distinct coordinates.
+-/
 lemma inl_mulSingle_mul_mulSingle_mem {H : Subgroup (WreathProduct ℤˣ (Fin n))}
     (hinr : ∀ σ : Equiv.Perm (Fin n), SemidirectProduct.inr σ ∈ H) {a b : Fin n} (hab : a ≠ b)
     (h : SemidirectProduct.inl (Pi.mulSingle a (-1) * Pi.mulSingle b (-1)) ∈ H) {i j : Fin n}
@@ -140,9 +140,9 @@ lemma inl_mulSingle_mul_mulSingle_mem {H : Subgroup (WreathProduct ℤˣ (Fin n)
   simpa only [Equiv.swap_apply_left, Equiv.swap_apply_of_ne_of_ne hb hij] using
     hconj (.swap (Equiv.swap a i b) j) (hconj (.swap a i) h)
 
-/-- **Generators of the even-sign subgroup.** A subgroup of `ℤˣ ≀ Sₙ` containing the
-transpositions of adjacent coordinates and the transposition of the last two coordinates with both
-signs changed contains the signed permutations with an even number of sign changes. -/
+/-- **Generators of the even-sign subgroup.** A subgroup of `ℤˣ ≀ Sₙ` containing the transpositions
+of adjacent coordinates and the transposition of the last two coordinates with both signs changed
+contains the signed permutations with an even number of sign changes. -/
 lemma typeDWeylSubgroup_le (hn : 2 ≤ n) {H : Subgroup (WreathProduct ℤˣ (Fin n))}
     (hswap : ∀ (k : Fin n) (hk : (k : ℕ) + 1 < n), SemidirectProduct.inr (.swap k ⟨k + 1, hk⟩) ∈ H)
     (hneg : negSwap ⟨n - 2, by omega⟩ ⟨n - 1, by omega⟩ ∈ H) : typeDWeylSubgroup n ≤ H := by
@@ -166,8 +166,8 @@ lemma lift_signedPermD_injective (cs : CoxeterSystem (CoxeterMatrix.D n) W) (hn 
     (fun i j ↦ by simpa using CoxeterMatrix.rootD_dotProduct_rootD hn i j)
     (fun i x ↦ by simpa using CoxeterMatrix.toModuleEnd_signedPermD hn i x) _
 
-/-- The image of a Coxeter group of type `Dₙ` in the signed permutations is the even-sign
-subgroup. -/
+/-- The image of a Coxeter group of type `Dₙ` in the signed permutations is the even-sign subgroup.
+-/
 lemma range_lift_signedPermD (cs : CoxeterSystem (CoxeterMatrix.D n) W) (hn : 2 ≤ n) :
     (cs.lift ⟨_, CoxeterMatrix.isLiftable_signedPermD hn⟩).range = typeDWeylSubgroup n := by
   refine le_antisymm ?_ <| WreathProduct.typeDWeylSubgroup_le hn (fun k hk ↦ ⟨cs.simple k, ?_⟩)
@@ -182,8 +182,8 @@ lemma range_lift_signedPermD (cs : CoxeterSystem (CoxeterMatrix.D n) W) (hn : 2 
     exact dite_eq_right (by rw [Fin.val_mk]; omega)
 
 /-- **`W(Dₙ)` is the group of even signed permutations** (LMFDB `group.coxeter`): for `2 ≤ n`, a
-Coxeter group of type `Dₙ` is isomorphic to the group of signed permutations of `n` coordinates
-with an even number of sign changes. -/
+Coxeter group of type `Dₙ` is isomorphic to the group of signed permutations of `n` coordinates with
+an even number of sign changes. -/
 noncomputable def mulEquivTypeDWeylSubgroup (cs : CoxeterSystem (CoxeterMatrix.D n) W)
     (hn : 2 ≤ n) : W ≃* typeDWeylSubgroup n :=
   (MonoidHom.ofInjective (cs.lift_signedPermD_injective hn)).trans
@@ -202,8 +202,8 @@ lemma nat_card_of_D (cs : CoxeterSystem (CoxeterMatrix.D n) W) (hn : 2 ≤ n) :
     Nat.card W = 2 ^ (n - 1) * n.factorial := by
   rw [Nat.card_congr (cs.mulEquivTypeDWeylSubgroup hn).toEquiv, card_typeDWeylSubgroup (by omega)]
 
-/-- The homomorphism from a Coxeter group of type `Dₙ` onto `Sₙ`: the permutation of the
-coordinates underlying the corresponding even signed permutation. -/
+/-- The homomorphism from a Coxeter group of type `Dₙ` onto `Sₙ`: the permutation of the coordinates
+underlying the corresponding even signed permutation. -/
 noncomputable def toPermOfD (cs : CoxeterSystem (CoxeterMatrix.D n) W) (hn : 2 ≤ n) :
     W →* Equiv.Perm (Fin n) :=
   SemidirectProduct.rightHom.comp ((typeDWeylSubgroup n).subtype.comp
@@ -248,8 +248,8 @@ noncomputable def kerToPermOfDToPi (cs : CoxeterSystem (CoxeterMatrix.D n) W) (h
       have hw : (cs.mulEquivTypeDWeylSubgroup hn w : WreathProduct ℤˣ (Fin n)).right = 1 := w.2
       simp [hw]
 
-/-- `CoxeterSystem.kerToPermOfDToPi` is injective: the sign of the last coordinate is the product
-of the others. -/
+/-- `CoxeterSystem.kerToPermOfDToPi` is injective: the sign of the last coordinate is the product of
+the others. -/
 lemma kerToPermOfDToPi_injective (cs : CoxeterSystem (CoxeterMatrix.D n) W) (hn : 2 ≤ n) :
     Function.Injective (cs.kerToPermOfDToPi hn) := by
   refine (injective_iff_map_eq_one _).mpr fun w h ↦ Subtype.ext <|

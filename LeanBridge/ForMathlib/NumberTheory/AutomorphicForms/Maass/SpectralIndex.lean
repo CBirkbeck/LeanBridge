@@ -99,8 +99,8 @@ noncomputable def maassSpectralIndex : ℕ :=
   else if eigenvalue < 1 / 4 then (S ∩ Ico eigenvalue (1 / 4)).ncard else 0
 
 variable (eigenvalue) in
-/-- The **spectral index** of an eigenvalue `λ` in a set `S` of eigenvalues as written in the
-labels of Maass forms (LMFDB `mf.maass.spectral_index`, `mf.maass.label`): the spectral index
+/-- The **spectral index** of an eigenvalue `λ` in a set `S` of eigenvalues as written in the labels
+of Maass forms (LMFDB `mf.maass.spectral_index`, `mf.maass.label`): the spectral index
 `UpperHalfPlane.maassSpectralIndex` in decimal for `λ ≥ 1/4`, and in base `26` with the letters
 `a, …, z` for the digits (`DirichletCharacter.letterCode`) for an exceptional eigenvalue `λ < 1/4`,
 so that the first exceptional eigenvalue has index `b`. -/
@@ -138,9 +138,9 @@ lemma maassSpectralIndex_lt_maassSpectralIndex (hS : ∀ x : ℝ, (S ∩ Iic x).
   exact hlt.not_ge hm.2.2
 
 /-- **The spectral index is strictly decreasing in the exceptional eigenvalues**: in a set `S` of
-eigenvalues with finitely many elements below every bound, an exceptional eigenvalue `λ ∈ S`
-smaller than `λ' < 1/4` has a larger spectral index. In particular the spectral index determines
-an exceptional eigenvalue of `S`. -/
+eigenvalues with finitely many elements below every bound, an exceptional eigenvalue `λ ∈ S` smaller
+than `λ' < 1/4` has a larger spectral index. In particular the spectral index determines an
+exceptional eigenvalue of `S`. -/
 lemma maassSpectralIndex_lt_maassSpectralIndex_of_lt_quarter (hS : ∀ x : ℝ, (S ∩ Iic x).Finite)
     (h : eigenvalue ∈ S) (hlt : eigenvalue < eigenvalue') (h' : eigenvalue' < 1 / 4) :
     maassSpectralIndex S eigenvalue' < maassSpectralIndex S eigenvalue := by

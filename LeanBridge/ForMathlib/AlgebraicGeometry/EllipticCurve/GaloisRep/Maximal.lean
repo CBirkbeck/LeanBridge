@@ -10,11 +10,11 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Torsion
 Let `W` be an elliptic curve over a field `F`, with separable closure `F^s`, and let `O` be its
 geometric endomorphism ring `WeierstrassCurve.GeometricEnd W`, the endomorphisms over `F^s`. Then
 `O` acts on `E[ℓ]` and on the Tate module `T_ℓ E`, and `Aut_O` denotes the automorphisms commuting
-with this action. The mod-`ℓ` (respectively `ℓ`-adic) Galois representation is maximal if its
-image contains the automorphisms of determinant `1` in `Aut_O(E[ℓ])` (respectively
-`Aut_O(T_ℓ E)`). Without potential complex multiplication `O = ℤ` acts by scalars, `Aut_O` is all of
-`Aut(E[ℓ])`, and maximality says that the image contains `SL₂(𝔽_ℓ)`. The LMFDB states this for
-number fields `F`; the definitions make sense over any field.
+with this action. The mod-`ℓ` (respectively `ℓ`-adic) Galois representation is maximal if its image
+contains the automorphisms of determinant `1` in `Aut_O(E[ℓ])` (respectively `Aut_O(T_ℓ E)`).
+Without potential complex multiplication `O = ℤ` acts by scalars, `Aut_O` is all of `Aut(E[ℓ])`, and
+maximality says that the image contains `SL₂(𝔽_ℓ)`. The LMFDB states this for number fields `F`; the
+definitions make sense over any field.
 
 ## Main definitions
 
@@ -43,8 +43,8 @@ namespace WeierstrassCurve
 variable {F : Type*} [Field F] [DecidableEq (SeparableClosure F)] (W : WeierstrassCurve F)
   [W.IsElliptic] (ℓ : ℕ)
 
-/-- `Aut_O(E[ℓ])`: the `𝔽_ℓ`-linear automorphisms of the `ℓ`-torsion of `W` over a separable
-closure that commute with the action of the geometric endomorphism ring `O`. -/
+/-- `Aut_O(E[ℓ])`: the `𝔽_ℓ`-linear automorphisms of the `ℓ`-torsion of `W` over a separable closure
+that commute with the action of the geometric endomorphism ring `O`. -/
 noncomputable def torsionGeometricEndCentralizer : Subgroup (LinearMap.GeneralLinearGroup (ZMod ℓ)
     (AddSubgroup.torsionBy (W⁄(SeparableClosure F)).toAffine.Point (ℓ : ℤ))) :=
   (Submonoid.centralizer
@@ -58,8 +58,8 @@ def IsMaximalModGaloisRepresentation : Prop :=
   (Units.map LinearMap.det).ker ⊓ W.torsionGeometricEndCentralizer ℓ ≤
     (W.modGaloisRepresentation (K := SeparableClosure F) ℓ).range
 
-/-- **Without potential complex multiplication, `Aut_O(E[ℓ])` is all of `Aut(E[ℓ])`**: the
-geometric endomorphisms are integers, which act on `E[ℓ]` by scalars. -/
+/-- **Without potential complex multiplication, `Aut_O(E[ℓ])` is all of `Aut(E[ℓ])`**: the geometric
+endomorphisms are integers, which act on `E[ℓ]` by scalars. -/
 lemma torsionGeometricEndCentralizer_eq_top (h : ¬W.HasGeometricCM) :
     W.torsionGeometricEndCentralizer ℓ = ⊤ := by
   have hS : Submonoid.centralizer
@@ -89,8 +89,8 @@ noncomputable def tateModuleGeometricEndCentralizer : Subgroup (LinearMap.Genera
 
 /-- The `ℓ`-adic Galois representation of `W` is **maximal**, and `ℓ` is a **maximal prime** for `W`
 (LMFDB `ec.maximal_elladic_galois_rep`), if its image contains `SL₂(ℤ_ℓ) ∩ Aut_O(T_ℓ E)`, the
-automorphisms of the Tate module of determinant `1` commuting with the geometric endomorphisms.
-The LMFDB phrases it on `E[ℓ^∞]`, whose automorphisms are those of `T_ℓ E`. -/
+automorphisms of the Tate module of determinant `1` commuting with the geometric endomorphisms. The
+LMFDB phrases it on `E[ℓ^∞]`, whose automorphisms are those of `T_ℓ E`. -/
 def IsMaximalTateModuleGaloisRepresentation : Prop :=
   (Units.map LinearMap.det).ker ⊓ W.tateModuleGeometricEndCentralizer ℓ ≤
     (W.tateModuleGaloisRepresentation (K := SeparableClosure F) ℓ).asGroupHom.range

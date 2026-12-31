@@ -6,20 +6,20 @@ import TauCeti.FieldTheory.FunctionField.Consequences.PointSeparation
 
 A closed point `x` of degree `d` on a curve `C` over a field `k` is isolated (LMFDB
 `ag.isolated_point`) if it is not contained in a family of effective divisors of degree `d`
-parametrized by `ℙ¹` or by a positive-rank abelian variety (Bourdon, Ejder, Liu, Odumodu and
-Viray): `x` is neither `ℙ¹`-parametrized nor AV-parametrized. This file formalises the first
-condition. The second asks for a positive-rank abelian subvariety `A` of the Jacobian with
-`[x] + A ⊆ W_d`, the image of the `d`-th symmetric power of `C` in `Pic^d`, and needs the Jacobian
-of `C`, its abelian subvarieties and their Mordell–Weil ranks, which are out of reach.
+parametrized by `ℙ¹` or by a positive-rank abelian variety (Bourdon, Ejder, Liu, Odumodu and Viray):
+`x` is neither `ℙ¹`-parametrized nor AV-parametrized. This file formalises the first condition. The
+second asks for a positive-rank abelian subvariety `A` of the Jacobian with `[x] + A ⊆ W_d`, the
+image of the `d`-th symmetric power of `C` in `Pic^d`, and needs the Jacobian of `C`, its abelian
+subvarieties and their Mordell–Weil ranks, which are out of reach.
 
 The closed points of a smooth projective curve `C` over `k` with function field `F = k(C)` are the
 places of `F / k` (Tau Ceti's `TauCeti.Place`), and a closed point `x` of degree `d` is the
 effective divisor `x` of degree `d`. A family of effective divisors parametrized by `ℙ¹` containing
-`x` lies in a linear system, as there is no nonconstant map from `ℙ¹` to an abelian variety, so
-`x` is `ℙ¹`-parametrized exactly when it moves in its linear system `|x|`, that is, when its
+`x` lies in a linear system, as there is no nonconstant map from `ℙ¹` to an abelian variety, so `x`
+is `ℙ¹`-parametrized exactly when it moves in its linear system `|x|`, that is, when its
 Riemann–Roch space `L(x)` has dimension `ℓ(x) ≥ 2`. Equivalently, over an exact constant field,
-there is a nonconstant function `f` with `div f + x ≥ 0`: a morphism `f : C → ℙ¹` of degree `d`
-with `f^* ∞ = x`, which is the definition of Bourdon et al.
+there is a nonconstant function `f` with `div f + x ≥ 0`: a morphism `f : C → ℙ¹` of degree `d` with
+`f^* ∞ = x`, which is the definition of Bourdon et al.
 
 ## Main definitions
 
@@ -32,8 +32,8 @@ with `f^* ∞ = x`, which is the definition of Bourdon et al.
   `ℙ¹`-parametrized exactly when some nonconstant function has its poles bounded by `x`.
 * `TauCeti.Place.isP1Parametrized_of_genus_eq_zero`: on a curve of genus `0`, every closed point is
   `ℙ¹`-parametrized.
-* `TauCeti.Place.not_isP1Parametrized_of_genus_pos`: on a curve of positive genus, no rational
-  point is `ℙ¹`-parametrized.
+* `TauCeti.Place.not_isP1Parametrized_of_genus_pos`: on a curve of positive genus, no rational point
+  is `ℙ¹`-parametrized.
 -/
 
 open TauCeti AlgebraicGeometry

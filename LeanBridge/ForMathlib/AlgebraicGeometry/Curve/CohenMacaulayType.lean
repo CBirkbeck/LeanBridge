@@ -6,24 +6,24 @@ import TauCeti.NumberTheory.NumberField.Global.Orders.Gorenstein
 
 An order `R` in an étale algebra `K` over `ℚ`, a finite product of number fields, is a subring of
 `K` whose additive group is a lattice of full rank, such as an order in a number field or an
-overorder of the Frobenius order of an isogeny class of abelian varieties over a finite field. It
-is a one-dimensional Noetherian ring, the coordinate ring of an affine arithmetic curve, and its
-trace dual `Rᵗ = {a ∈ K | Tr(aR) ⊆ ℤ}` is a canonical module. The Cohen–Macaulay type of `R` is the
+overorder of the Frobenius order of an isogeny class of abelian varieties over a finite field. It is
+a one-dimensional Noetherian ring, the coordinate ring of an affine arithmetic curve, and its trace
+dual `Rᵗ = {a ∈ K | Tr(aR) ⊆ ℤ}` is a canonical module. The Cohen–Macaulay type of `R` is the
 minimal number of generators of a canonical module, read locally: at a maximal ideal `𝔩`, the
 minimal number of generators of `Rᵗ_𝔩` over `R_𝔩` is, by Nakayama's lemma, the dimension of
-`Rᵗ / 𝔩Rᵗ` over `R / 𝔩`, and the type of `R` is the largest of these. The definitions make sense
-for any subring of a commutative `ℚ`-algebra; their basic properties are proved in
+`Rᵗ / 𝔩Rᵗ` over `R / 𝔩`, and the type of `R` is the largest of these. The definitions make sense for
+any subring of a commutative `ℚ`-algebra; their basic properties are proved in
 `LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.GorensteinOrder`, for all orders in
 étale `ℚ`-algebras and, among them, for orders in number fields, Tau Ceti's
-`TauCeti.GlobalNumberFields.NumberFieldOrder`, whose trace dual is the trace dual here. That `Rᵗ`
-is a canonical module of every order in an étale `ℚ`-algebra, so that the type is the largest
-minimal number of generators of the localisations of any canonical module, is proved in
+`TauCeti.GlobalNumberFields.NumberFieldOrder`, whose trace dual is the trace dual here. That `Rᵗ` is
+a canonical module of every order in an étale `ℚ`-algebra, so that the type is the largest minimal
+number of generators of the localisations of any canonical module, is proved in
 `LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.TraceDualCanonical`.
 
-An invertible fractional ideal `I` has `I / 𝔩I` of dimension at most one at every maximal ideal
-`𝔩`. For a fractional ideal `I` of a Noetherian domain, the dimension is at least one if `I ≠ 0`,
-and conversely a nonzero `I` with `I / 𝔩I` of dimension at most one at every maximal ideal is
-locally principal by Nakayama's lemma, hence invertible. These are cases of the lemmas of
+An invertible fractional ideal `I` has `I / 𝔩I` of dimension at most one at every maximal ideal `𝔩`.
+For a fractional ideal `I` of a Noetherian domain, the dimension is at least one if `I ≠ 0`, and
+conversely a nonzero `I` with `I / 𝔩I` of dimension at most one at every maximal ideal is locally
+principal by Nakayama's lemma, hence invertible. These are cases of the lemmas of
 `LeanBridge.ForMathlib.RingTheory.FractionalIdeal.LocallyPrincipalInvertible`.
 
 ## Main definitions
@@ -68,8 +68,8 @@ namespace Subalgebra
 variable {K : Type*} [CommRing K] [Algebra ℚ K] (R : Subalgebra ℤ K)
 
 /-- The **trace dual** `Iᵗ = {x ∈ K | Tr(xI) ⊆ ℤ}` of an `R`-submodule `I` of `K`, for a subring `R`
-of a commutative `ℚ`-algebra `K` and the trace `Tr` of `K` over `ℚ`, as an `R`-submodule of `K`.
-For `I = R` it is the trace dual `Rᵗ` of `R` (`Subalgebra.traceDual`). -/
+of a commutative `ℚ`-algebra `K` and the trace `Tr` of `K` over `ℚ`, as an `R`-submodule of `K`. For
+`I = R` it is the trace dual `Rᵗ` of `R` (`Subalgebra.traceDual`). -/
 noncomputable def traceDualSubmodule (I : Submodule R K) : Submodule R K where
   __ := (Algebra.traceForm ℚ K).dualSubmodule (I.restrictScalars ℤ)
   smul_mem' c x hx a ha := by
@@ -110,12 +110,12 @@ for `𝔩` running over the maximal ideals of `R` and `Rᵗ = {a ∈ K | Tr(aR) 
 LMFDB defines it as the minimal number of generators of a canonical module of `R`, which `Rᵗ` is,
 and computes it by this formula; that minimal number must be read locally, as the largest of the
 minimal numbers of generators of the localisations `Rᵗ_𝔩` (`Subalgebra.cohenMacaulayTypeAt`), since
-a canonical module is only determined up to an invertible module, which need not be principal.
-The formula is the definition, here for any subring of a commutative `ℚ`-algebra. For an order in
-an étale algebra, `Rᵗ` is a canonical module (`Subalgebra.isCanonicalModule_traceDual`), the type
-is the largest minimal number of generators of the localisations of any canonical module
-(`Subalgebra.cohenMacaulayType_eq_iSup_spanFinrank`), and, as the trace form is nondegenerate,
-`Rᵗ` is a finitely generated `R`-module and the supremum is attained
+a canonical module is only determined up to an invertible module, which need not be principal. The
+formula is the definition, here for any subring of a commutative `ℚ`-algebra. For an order in an
+étale algebra, `Rᵗ` is a canonical module (`Subalgebra.isCanonicalModule_traceDual`), the type is
+the largest minimal number of generators of the localisations of any canonical module
+(`Subalgebra.cohenMacaulayType_eq_iSup_spanFinrank`), and, as the trace form is nondegenerate, `Rᵗ`
+is a finitely generated `R`-module and the supremum is attained
 (`Subalgebra.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType_of_isLattice`). -/
 noncomputable def cohenMacaulayType : ℕ :=
   ⨆ 𝔩 : MaximalSpectrum R, R.cohenMacaulayTypeAt 𝔩.asIdeal

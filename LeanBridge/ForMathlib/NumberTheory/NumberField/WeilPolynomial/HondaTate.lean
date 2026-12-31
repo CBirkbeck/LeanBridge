@@ -25,12 +25,12 @@ This condition is formalised here as a predicate on polynomials. The places of `
 above `p` correspond to the monic irreducible factors `f` of `m` over `ℚ_p`, with completion
 `ℚ_p[x] / (f)`; the norm of `π` from this completion to `ℚ_p` is `±f(0)`, so that the local
 invariant at the place of `f` is `v_p(f(0)) / r`, for the `p`-adic valuation `v_p` normalised by
-`v_p(p) = 1`. The real places of `ℚ(π)` correspond to the real roots of `m`. So the condition on
-`m` and `k` is that `k` is even if `m` has a real root, and that `r` divides `k v_p(f(0))` for every
+`v_p(p) = 1`. The real places of `ℚ(π)` correspond to the real roots of `m`. So the condition on `m`
+and `k` is that `k` is even if `m` has a real root, and that `r` divides `k v_p(f(0))` for every
 monic irreducible factor `f` of `m` over `ℚ_p`. The theorem itself, and its complement that `A` is
 isogenous to an abelian subvariety of `B` if and only if the Weil polynomial of `A` divides that of
-`B`, are not formalised: the Weil polynomial of an abelian variety is only available relative to
-its Tate modules (`TauCeti.AlgebraicGeometry.AbelianVariety.HasWeilPolynomial`), and Tate's isogeny
+`B`, are not formalised: the Weil polynomial of an abelian variety is only available relative to its
+Tate modules (`TauCeti.AlgebraicGeometry.AbelianVariety.HasWeilPolynomial`), and Tate's isogeny
 theorem and Honda's construction are out of reach.
 
 ## Main definitions
@@ -130,8 +130,8 @@ lemma normalizedFactors_X_sub_C_natCast (n : ℕ) :
 
 variable (p)
 
-/-- **The Weil polynomial `(x - √q)²` satisfies the Honda–Tate condition** for `q = p ^ (2s)`: it
-is the Weil polynomial of a supersingular elliptic curve over `𝔽_q` all of whose endomorphisms are
+/-- **The Weil polynomial `(x - √q)²` satisfies the Honda–Tate condition** for `q = p ^ (2s)`: it is
+the Weil polynomial of a supersingular elliptic curve over `𝔽_q` all of whose endomorphisms are
 defined over `𝔽_q`, whose endomorphism algebra is the quaternion algebra over `ℚ` ramified at `p`
 and `∞`, of local invariants `1/2`. -/
 lemma isHondaTate_X_sub_C_sq (s : ℕ) : ((X - C ((p ^ s : ℕ) : ℤ)) ^ 2).IsHondaTate p (2 * s) := by

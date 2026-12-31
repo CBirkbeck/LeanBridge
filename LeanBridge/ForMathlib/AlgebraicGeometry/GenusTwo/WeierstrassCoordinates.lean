@@ -5,15 +5,14 @@ import TauCeti.RingTheory.Polynomial.DegreeLT
 # Weierstrass equations of hyperelliptic function fields
 
 Let `F / K` be a function field of genus `g` with exact constant field `K`, and `x ∈ F` a function
-with `[F : K(x)] = 2`. The pole divisor `A = (x)_∞` has degree two, so that `ℓ(nA) = 2n + 1 - g`
-for `n ≥ g` by Riemann–Roch. Hence `L(gA)` consists of the polynomials of degree at most `g` in
-`x`, while `L((g + 1)A)` contains a function `y ∉ K(x)`, and the functions `xⁱ` (`i ≤ 2g + 2`) and
-`xʲy` (`j ≤ g + 1`) form a basis of `L((2g + 2)A)`. Writing `y²` in this basis gives a
-**Weierstrass equation** `y² + h(x)y = f(x)` with `deg h ≤ g + 1` and `deg f ≤ 2g + 2`, in every
-characteristic, and `F` is isomorphic over `K` to the function field
-`K(x)[Y] / (Y² + h(x)Y - f(x))` of the equation. A function field of genus two has such a function
-`x`, so that it is the function field of an equation with `deg h ≤ 3` and `deg f ≤ 6` (LMFDB
-`g2c.g2curve`).
+with `[F : K(x)] = 2`. The pole divisor `A = (x)_∞` has degree two, so that `ℓ(nA) = 2n + 1 - g` for
+`n ≥ g` by Riemann–Roch. Hence `L(gA)` consists of the polynomials of degree at most `g` in `x`,
+while `L((g + 1)A)` contains a function `y ∉ K(x)`, and the functions `xⁱ` (`i ≤ 2g + 2`) and `xʲy`
+(`j ≤ g + 1`) form a basis of `L((2g + 2)A)`. Writing `y²` in this basis gives a **Weierstrass
+equation** `y² + h(x)y = f(x)` with `deg h ≤ g + 1` and `deg f ≤ 2g + 2`, in every characteristic,
+and `F` is isomorphic over `K` to the function field `K(x)[Y] / (Y² + h(x)Y - f(x))` of the
+equation. A function field of genus two has such a function `x`, so that it is the function field of
+an equation with `deg h ≤ 3` and `deg f ≤ 6` (LMFDB `g2c.g2curve`).
 
 Conversely, the equation of such Weierstrass coordinates has `deg h = g + 1` or `deg f ≥ 2g + 1`:
 otherwise `y` would lie in `L(gA) ⊆ K(x)`. Away from characteristic two, the same argument applied
@@ -25,15 +24,15 @@ nonzero.
 
 * `HyperellipticEquation.IsWeierstrassCoordinates` (LMFDB `g2c.g2curve`): a function `x` with
   `[F : K(x)] = 2` and a function `y ∉ K(x)` satisfying `y² + h(x)y = f(x)`.
-* `HyperellipticEquation.IsWeierstrassCoordinates.algEquiv`: the isomorphism from the function
-  field of the equation to `F`.
+* `HyperellipticEquation.IsWeierstrassCoordinates.algEquiv`: the isomorphism from the function field
+  of the equation to `F`.
 
 ## Main results
 
 * `LeanBridge.exists_aeval_eq_of_mem_adjoin_of_mem_riemannRochSpace`: a rational function of `x`
   with poles bounded by `n (x)_∞` is a polynomial of degree at most `n` in `x`.
-* `LeanBridge.mem_riemannRochSpace_zsmul_poles_of_sq_add_mul_eq`: a root of `Z² + a(x)Z - b(x)`
-  with `deg a ≤ n` and `deg b ≤ 2n` lies in `L(n (x)_∞)`.
+* `LeanBridge.mem_riemannRochSpace_zsmul_poles_of_sq_add_mul_eq`: a root of `Z² + a(x)Z - b(x)` with
+  `deg a ≤ n` and `deg b ≤ 2n` lies in `L(n (x)_∞)`.
 * `HyperellipticEquation.exists_isWeierstrassCoordinates`: a function `x` with `[F : K(x)] = 2` is
   the first of some Weierstrass coordinates for an equation of the genus of `F`, in every
   characteristic.
@@ -45,16 +44,16 @@ nonzero.
   characteristic two, `4f + h²` is squarefree.
 * `HyperellipticEquation.IsWeierstrassCoordinates.discriminant_ne_zero` (LMFDB `g2c.g2curve`): over
   a perfect field in which `2` is invertible, the equation has nonzero discriminant.
-* `HyperellipticEquation.exists_algEquiv_functionField_of_genus_eq_two` (LMFDB `g2c.g2curve`):
-  every genus two function field with exact constants is the function field of an equation with
+* `HyperellipticEquation.exists_algEquiv_functionField_of_genus_eq_two` (LMFDB `g2c.g2curve`): every
+  genus two function field with exact constants is the function field of an equation with
   `deg h = 3` or `deg f ∈ {5, 6}`.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Section 6.2.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford Graduate Texts in Mathematics 6,
-  Oxford University Press, 2002, Proposition 7.4.24.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Section
+  6.2.
+* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Oxford Graduate Texts in Mathematics 6, Oxford
+  University Press, 2002, Proposition 7.4.24.
 -/
 
 open Polynomial TauCeti AlgebraicGeometry
@@ -102,8 +101,8 @@ lemma mem_integers_of_sq_add_mul_eq {c d : F} (hc : c ∈ P.integers) (hd : d �
   P.mem_integers_of_isIntegral (R := P.integers) (fun r ↦ r.2)
     ⟨X ^ 2 + C ⟨c, hc⟩ * X - C ⟨d, hd⟩, by monicity!, by simp [h]⟩
 
-/-- **A root of `Z² + a(x)Z - b(x)` with `deg a ≤ n` and `deg b ≤ 2n` lies in `L(n (x)_∞)`**: it
-is regular wherever `x` is, and at a pole of `x` its quotient by `xⁿ` is a root of
+/-- **A root of `Z² + a(x)Z - b(x)` with `deg a ≤ n` and `deg b ≤ 2n` lies in `L(n (x)_∞)`**: it is
+regular wherever `x` is, and at a pole of `x` its quotient by `xⁿ` is a root of
 `Z² + (a(x) / xⁿ)Z - b(x) / x²ⁿ`, whose coefficients are regular there. -/
 lemma mem_riemannRochSpace_zsmul_poles_of_sq_add_mul_eq (hF : IsFunctionField K F)
     (hx : Transcendental K x) (ha : a.natDegree ≤ n) (hb : b.natDegree ≤ 2 * n)
@@ -415,8 +414,8 @@ lemma injective_algHom (hW : E.IsWeierstrassCoordinates x y) : Function.Injectiv
   have : Fact (Irreducible E.equationPolynomial) := ⟨hW.irreducible_equationPolynomial⟩
   exact hW.algHom.toRingHom.injective
 
-/-- **The map from the function field of the equation is surjective**: `1` and `y` form a basis
-of `F` over `K(x)`. -/
+/-- **The map from the function field of the equation is surjective**: `1` and `y` form a basis of
+`F` over `K(x)`. -/
 lemma surjective_algHom (hW : E.IsWeierstrassCoordinates x y) : Function.Surjective hW.algHom := by
   have : FiniteDimensional K⟮x⟯ F := Module.finite_of_finrank_eq_succ hW.finrank_adjoin
   have hli : LinearIndependent K⟮x⟯ ![(1 : F), y] := by

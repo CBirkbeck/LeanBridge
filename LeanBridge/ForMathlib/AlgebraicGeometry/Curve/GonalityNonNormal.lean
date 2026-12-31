@@ -5,10 +5,10 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.Curve.GonalityBaseChange
 # Every integral curve has a dominant morphism to the projective line
 
 Every integral curve `X` over a field `k`, an integral separated scheme of finite type and dimension
-one over `k`, normal or not, has a dominant `k`-morphism `X ⟶ ℙ¹_k`. So the gonality of `X`
-(LMFDB `ag.gonality`), the minimal degree of a dominant `k`-morphism `X ⟶ ℙ¹_k`, exists and is
-positive, and so does the geometric gonality of an algebraic curve (LMFDB `ag.gonality_geom`), that
-of its base change `X_k̄` to an algebraic closure, which is at most the gonality.
+one over `k`, normal or not, has a dominant `k`-morphism `X ⟶ ℙ¹_k`. So the gonality of `X` (LMFDB
+`ag.gonality`), the minimal degree of a dominant `k`-morphism `X ⟶ ℙ¹_k`, exists and is positive,
+and so does the geometric gonality of an algebraic curve (LMFDB `ag.gonality_geom`), that of its
+base change `X_k̄` to an algebraic closure, which is at most the gonality.
 
 The local rings of `X` are valuation rings outside finitely many closed points. On an affine open
 set with coordinate ring `A`, a finitely generated domain over `k`, some `c ≠ 0` in `A` multiplies
@@ -32,13 +32,12 @@ back the rational function `X₁ / X₀` to `t`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.RationalMap.mem_domain_ofFunctionField_of_valuationRing`: a rational
-  map to a universally closed scheme is defined at every point whose local ring is a valuation
-  ring.
+* `AlgebraicGeometry.Scheme.RationalMap.mem_domain_ofFunctionField_of_valuationRing`: a rational map
+  to a universally closed scheme is defined at every point whose local ring is a valuation ring.
 * `AlgebraicGeometry.Scheme.exists_isAffineOpen_forall_notMem_valuationRing`: the local rings of an
   integral curve are valuation rings outside a nonempty affine open set.
-* `AlgebraicGeometry.Scheme.exists_isDominant_toProjectiveLine`: every integral curve has a
-  dominant morphism to the projective line.
+* `AlgebraicGeometry.Scheme.exists_isDominant_toProjectiveLine`: every integral curve has a dominant
+  morphism to the projective line.
 * `AlgebraicGeometry.Scheme.isLeast_morphismGonality` and
   `AlgebraicGeometry.Scheme.morphismGonality_pos_of_topologicalKrullDim_eq_one` (LMFDB
   `ag.gonality`): the gonality of every integral curve is the minimal degree of a dominant morphism
@@ -46,9 +45,9 @@ back the rational function `X₁ / X₀` to `t`.
 * `AlgebraicGeometry.Scheme.geometricMorphismGonality_le_morphismGonality_of_isAlgebraicCurveOver`
   (LMFDB `ag.gonality`): the geometric gonality of every algebraic curve is at most its gonality.
 * `AlgebraicGeometry.Scheme.isLeast_geometricMorphismGonality` and
-  `AlgebraicGeometry.Scheme.geometricMorphismGonality_pos` (LMFDB `ag.gonality_geom`): the
-  geometric gonality of every algebraic curve is the minimal degree of a dominant morphism from its
-  base change to the projective line, and it is positive.
+  `AlgebraicGeometry.Scheme.geometricMorphismGonality_pos` (LMFDB `ag.gonality_geom`): the geometric
+  gonality of every algebraic curve is the minimal degree of a dominant morphism from its base
+  change to the projective line, and it is positive.
 
 ## References
 
@@ -113,9 +112,9 @@ variable [IsIntegral X] {U : X.Opens} [Nonempty U]
   (hV : ∀ x ∉ U, ValuationRing (X.presheaf.stalk x)) {t : Γ(X, U)}
   (ht : Transcendental K (X.germToFunctionField U t))
 
-/-- **A rational map is defined where the local ring is a valuation ring**: the rational map from
-an integral scheme `X` to a scheme `Y` universally closed and locally of finite type over `S` given
-by a morphism from the spectrum of the function field of `X` is defined at every point of `X` whose
+/-- **A rational map is defined where the local ring is a valuation ring**: the rational map from an
+integral scheme `X` to a scheme `Y` universally closed and locally of finite type over `S` given by
+a morphism from the spectrum of the function field of `X` is defined at every point of `X` whose
 local ring is a valuation ring. It is the step that Tau Ceti's
 `AlgebraicGeometry.Scheme.RationalMap.domain_ofFunctionField_eq_top` takes at every point, through
 `AlgebraicGeometry.Scheme.exists_partialMap_of_valuationRing`. -/
@@ -313,8 +312,8 @@ lemma exists_isDominant_toProjectiveLine (hX : topologicalKrullDim X = 1) :
 variable (K) in
 /-- **The gonality of an integral curve is the minimal degree of a dominant morphism to the
 projective line** (LMFDB `ag.gonality`): for an integral separated scheme `X` of finite type and
-dimension one over `K`, normal or not, some dominant `K`-morphism `X ⟶ ℙ¹_K` has degree the
-gonality `X.morphismGonality K`, and every other has at least this degree. -/
+dimension one over `K`, normal or not, some dominant `K`-morphism `X ⟶ ℙ¹_K` has degree the gonality
+`X.morphismGonality K`, and every other has at least this degree. -/
 lemma isLeast_morphismGonality (hX : topologicalKrullDim X = 1) : IsLeast
     {n | ∃ (f : X ⟶ projectiveLine K) (_ : f.IsOver (Spec (.of K))) (_ : IsDominant f),
       f.functionFieldDegree = n} (X.morphismGonality K) := by
@@ -338,9 +337,9 @@ variable [X.IsAlgebraicCurveOver K]
 
 variable (K X) in
 /-- **The geometric gonality is the minimal degree of a dominant morphism `X_K̄ ⟶ ℙ¹_K̄`** (LMFDB
-`ag.gonality_geom`): for an algebraic curve `X` over `K`, normal or not, some dominant
-`K̄`-morphism from the base change `X_K̄` of `X` to an algebraic closure `K̄` to `ℙ¹_K̄` has degree
-the geometric gonality `X.geometricMorphismGonality K`, and every other has at least this degree. -/
+`ag.gonality_geom`): for an algebraic curve `X` over `K`, normal or not, some dominant `K̄`-morphism
+from the base change `X_K̄` of `X` to an algebraic closure `K̄` to `ℙ¹_K̄` has degree the geometric
+gonality `X.geometricMorphismGonality K`, and every other has at least this degree. -/
 lemma isLeast_geometricMorphismGonality : IsLeast
     {n | ∃ (f : (X.geometricBaseChange K).left ⟶ projectiveLine (AlgebraicClosure K))
       (_ : f.IsOver (Spec (.of (AlgebraicClosure K)))) (_ : IsDominant f),

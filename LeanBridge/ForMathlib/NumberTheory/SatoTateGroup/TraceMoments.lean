@@ -12,20 +12,19 @@ power `(ℂ^d)^{⊗n}` of the standard representation of `G` is `tⁿ`, so `E[t�
 a character, which is the dimension of the invariants of `G` in `(ℂ^d)^{⊗n}` (Tau Ceti's
 `ContRepresentation.integral_character_eq_finrank_invariants`): it is a nonnegative integer.
 
-The knowl also says that in odd weight `t = -a₁` (`SatoTateGroup.charpolyCoeff_one_eq_neg_trace`,
-in every weight and degree), and that the moment sequences of `t` and `a₁` coincide because their
+The knowl also says that in odd weight `t = -a₁` (`SatoTateGroup.charpolyCoeff_one_eq_neg_trace`, in
+every weight and degree), and that the moment sequences of `t` and `a₁` coincide because their
 distributions are symmetric about zero. The distribution of `t` is symmetric when `-1 ∈ G`
-(`SatoTateGroup.traceDistribution_map_neg`), and then the moment sequences of `t` and `a₁`
-coincide (`SatoTateGroup.moment_charpolyCoeff_one_eq_traceMoment`). The Sato–Tate group of a
-motive of odd weight contains `-1`, the image of `-1` under its Hodge circle, but this is not part
-of LeanBridge's `SatoTateGroup`, a closed subgroup of the ambient group: the trivial subgroup of
-`USp(2)`, of weight `1`, has `E[t] = 2` and `E[a₁] = -2`. The Hodge condition
-(`SatoTateGroup.HodgeCondition`) gives `-1 ∈ G` in odd weight.
+(`SatoTateGroup.traceDistribution_map_neg`), and then the moment sequences of `t` and `a₁` coincide
+(`SatoTateGroup.moment_charpolyCoeff_one_eq_traceMoment`). The Sato–Tate group of a motive of odd
+weight contains `-1`, the image of `-1` under its Hodge circle, but this is not part of LeanBridge's
+`SatoTateGroup`, a closed subgroup of the ambient group: the trivial subgroup of `USp(2)`, of weight
+`1`, has `E[t] = 2` and `E[a₁] = -2`. The Hodge condition (`SatoTateGroup.HodgeCondition`) gives
+`-1 ∈ G` in odd weight.
 
 ## Main definitions
 
-* `SatoTateGroup.traceDistribution` (LMFDB `st_group.trace_moments`): the distribution of the
-  trace.
+* `SatoTateGroup.traceDistribution` (LMFDB `st_group.trace_moments`): the distribution of the trace.
 * `SatoTateGroup.tensorPowerRep`: the `n`th tensor power of the standard representation of a
   Sato–Tate group.
 
@@ -33,8 +32,8 @@ of LeanBridge's `SatoTateGroup`, a closed subgroup of the ambient group: the tri
 
 * `SatoTateGroup.traceMoment_eq_integral_traceDistribution`: `E[tⁿ]` is the `n`th moment of the
   distribution of `t`.
-* `SatoTateGroup.traceMoment_eq_finrank_invariants` (LMFDB `st_group.trace_moments`): `E[tⁿ]` is
-  the dimension of the invariants of `G` in `(ℂ^d)^{⊗n}`, a nonnegative integer.
+* `SatoTateGroup.traceMoment_eq_finrank_invariants` (LMFDB `st_group.trace_moments`): `E[tⁿ]` is the
+  dimension of the invariants of `G` in `(ℂ^d)^{⊗n}`, a nonnegative integer.
 * `SatoTateGroup.charpolyCoeff_one_eq_neg_trace`: `a₁ = -t`.
 * `SatoTateGroup.traceDistribution_map_neg`: the distribution of `t` is symmetric about zero when
   `-1 ∈ G`.
@@ -136,8 +135,8 @@ lemma moment_charpolyCoeff_one : G.moment (G.charpolyCoeff 1) n = (-1) ^ n * G.t
   rw [Pi.pow_apply, Pi.pow_apply, charpolyCoeff_one_eq_neg_trace, neg_pow]
 
 variable (n) in
-/-- **The moment sequences of `t` and `a₁` coincide for a Sato–Tate group containing `-1`**
-(LMFDB `st_group.trace_moments`): `a₁ = -t` and the odd moments of `t` vanish. -/
+/-- **The moment sequences of `t` and `a₁` coincide for a Sato–Tate group containing `-1`** (LMFDB
+`st_group.trace_moments`): `a₁ = -t` and the odd moments of `t` vanish. -/
 lemma moment_charpolyCoeff_one_eq_traceMoment (h : -1 ∈ G.toSubgroup) :
     G.moment (G.charpolyCoeff 1) n = G.traceMoment n := by
   rw [moment_charpolyCoeff_one]

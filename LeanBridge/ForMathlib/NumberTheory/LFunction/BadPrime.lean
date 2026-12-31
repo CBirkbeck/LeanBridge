@@ -7,9 +7,9 @@ The bad primes of an analytic L-function are the primes that divide its conducto
 determined by the L-function itself, although the conductor is part of its Selberg data: the Euler
 factor `Fₚ` at a prime `p` has degree at most the degree `d` of the L-function, with equality
 exactly when `p ∤ N`, so `p ∣ N` exactly when the coefficient of `x ^ d` of `Fₚ` vanishes, and both
-`Fₚ` (the inverse of `∑ₖ a_{pᵏ} xᵏ`) and `d` are determined by the Dirichlet coefficients `aₙ`.
-This rests on the axiom `AnalyticLFunction.exists_eulerFactor` on the degrees of the Euler factors,
-the shape of the Euler product that the LMFDB only expects (LMFDB `lfunction.euler_product`), and so
+`Fₚ` (the inverse of `∑ₖ a_{pᵏ} xᵏ`) and `d` are determined by the Dirichlet coefficients `aₙ`. This
+rests on the axiom `AnalyticLFunction.exists_eulerFactor` on the degrees of the Euler factors, the
+shape of the Euler product that the LMFDB only expects (LMFDB `lfunction.euler_product`), and so
 holds for the analytic L-functions in the sense of `AnalyticLFunction`.
 
 ## Main definitions
@@ -77,8 +77,8 @@ lemma coeff_eq_of_toFun_eq (h : ∀ s : ℂ, 1 < s.re → L.toFun s = L'.toFun s
     simpa using hx
   rw [← L.toFun_eq_LSeries hx', ← L'.toFun_eq_LSeries hx', h x hx']
 
-/-- **The bad primes are determined by the L-function**: two analytic L-functions that agree on
-the half-plane `re s > 1` have the same bad primes. -/
+/-- **The bad primes are determined by the L-function**: two analytic L-functions that agree on the
+half-plane `re s > 1` have the same bad primes. -/
 lemma badPrimes_eq_of_toFun_eq (h : ∀ s : ℂ, 1 < s.re → L.toFun s = L'.toFun s) :
     L.badPrimes = L'.badPrimes :=
   L.badPrimes_eq_of_coeff_eq fun _ hn ↦ L.coeff_eq_of_toFun_eq h hn

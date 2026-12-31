@@ -33,8 +33,8 @@ namespace AnalyticLFunction
 
 variable (L : AnalyticLFunction) {p : ℕ} {s : ℂ}
 
-/-- **At a prime dividing the conductor there are fewer than `d` reciprocal roots**, `d` the
-degree: the Euler factor then has degree `d_p < d`. -/
+/-- **At a prime dividing the conductor there are fewer than `d` reciprocal roots**, `d` the degree:
+the Euler factor then has degree `d_p < d`. -/
 lemma card_satakeParameters_lt (hp : p.Prime) (hpN : p ∣ L.conductor) :
     (L.satakeParameters p).card < L.degree := by
   rcases L.exists_eulerFactor p hp with ⟨F, hFd, hFN, hF⟩
@@ -57,9 +57,9 @@ lemma tsum_term_prime_pow_eq_prod (hs : 1 < s.re) (hp : p.Prime) :
   simp
 
 /-- **The Euler product of an analytic L-function** (LMFDB `lfunction.euler_product`): for
-`re s > 1`, `L(s) = ∏ₚ L_p(s)` with Euler factors `L_p(s) = ∏ₙ (1 - αₙ(p) p ^ (-s))⁻¹`, the
-product over the `d_p` reciprocal roots `αₙ(p)` of the polynomial Euler factor, where `d_p` is the
-degree `d` for `p` not dividing the conductor (`card_satakeParameters`) and `d_p < d` otherwise
+`re s > 1`, `L(s) = ∏ₚ L_p(s)` with Euler factors `L_p(s) = ∏ₙ (1 - αₙ(p) p ^ (-s))⁻¹`, the product
+over the `d_p` reciprocal roots `αₙ(p)` of the polynomial Euler factor, where `d_p` is the degree
+`d` for `p` not dividing the conductor (`card_satakeParameters`) and `d_p < d` otherwise
 (`card_satakeParameters_lt`). The bounds `|αₙ(p)| = 1` for `p ∤ N` and `|αₙ(p)| ≤ 1` for `p ∣ N`
 that the LMFDB expects are the Ramanujan conjecture, `AnalyticLFunction.RamanujanConjecture`. -/
 lemma hasProd_prod_satakeParameters (hs : 1 < s.re) : HasProd (fun p : Nat.Primes ↦

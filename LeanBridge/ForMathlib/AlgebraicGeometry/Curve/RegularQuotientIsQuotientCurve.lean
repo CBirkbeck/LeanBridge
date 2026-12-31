@@ -18,10 +18,10 @@ by `TauCeti.AlgebraicGeometry.RegularProperCurveCat.geometricallyIntegral_quotie
 Every automorphism of `X` as a scheme over `k` is an automorphism of the regular proper curve `X`,
 so every finite group of automorphisms of `X` over `k` has a quotient curve. In particular, every
 algebraic curve over `k` in the sense of `AlgebraicGeometry.Scheme.IsAlgebraicCurveOver` that is
-proper and regular, such as a smooth projective curve, has a quotient curve by every finite group
-of its automorphisms. As two quotient curves of `X` by `H` are uniquely isomorphic, the projection
-onto any quotient curve of `X` is surjective and its fibres are the `H`-orbits, so that the
-quotient curve is obtained from `X` by identifying the points of each `H`-orbit, as in the knowl.
+proper and regular, such as a smooth projective curve, has a quotient curve by every finite group of
+its automorphisms. As two quotient curves of `X` by `H` are uniquely isomorphic, the projection onto
+any quotient curve of `X` is surjective and its fibres are the `H`-orbits, so that the quotient
+curve is obtained from `X` by identifying the points of each `H`-orbit, as in the knowl.
 
 The quotient of an algebraic curve that is not regular or not proper is constructed in
 `LeanBridge.ForMathlib.AlgebraicGeometry.Curve.QuotientExistence`
@@ -40,8 +40,8 @@ quotients of its members.
 ## Main results
 
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.isQuotientCurve_toQuotient` (LMFDB
-  `ag.quotient_curve`): the projection `X ⟶ X / H` exhibits `X / H` as the quotient curve of `X`
-  by `H`.
+  `ag.quotient_curve`): the projection `X ⟶ X / H` exhibits `X / H` as the quotient curve of `X` by
+  `H`.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.isQuotientCurve_toQuotient_comap`: the same for
   any finite group of automorphisms of `X` over `k`.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.isQuotientCurve_toQuotient_of_isProper` (LMFDB
@@ -49,8 +49,8 @@ quotients of its members.
   group of its automorphisms.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.surjective_left_of_isQuotientCurve`: the
   projection onto a quotient curve is surjective.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.left_apply_eq_iff_of_isQuotientCurve`: the
-  fibres of the projection onto a quotient curve are the `H`-orbits.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.left_apply_eq_iff_of_isQuotientCurve`: the fibres
+  of the projection onto a quotient curve are the `H`-orbits.
 -/
 
 open CategoryTheory Over AlgebraicGeometry Scheme
@@ -98,12 +98,12 @@ instance : Finite (H'.comap ((toOver k).mapAut X)) :=
 
 variable (H : Subgroup (Aut X)) [Finite H] [GeometricallyIntegral (X.toScheme ↘ Spec (.of k))]
 
-/-- **The quotient of a regular proper curve is a quotient curve** (LMFDB `ag.quotient_curve`):
-for a geometrically integral regular proper curve `X` over `k`, such as a smooth projective curve,
-and a finite group `H` of automorphisms of `X`, the projection `X ⟶ X / H` onto the regular proper
-curve with function field `k(X)^H` satisfies `AlgebraicGeometry.Scheme.IsQuotientCurve`: `X / H`
-is an algebraic curve over `k`, and every morphism over `k` from `X` to a scheme over `k`
-invariant under `H` factors uniquely through the projection. -/
+/-- **The quotient of a regular proper curve is a quotient curve** (LMFDB `ag.quotient_curve`): for
+a geometrically integral regular proper curve `X` over `k`, such as a smooth projective curve, and a
+finite group `H` of automorphisms of `X`, the projection `X ⟶ X / H` onto the regular proper curve
+with function field `k(X)^H` satisfies `AlgebraicGeometry.Scheme.IsQuotientCurve`: `X / H` is an
+algebraic curve over `k`, and every morphism over `k` from `X` to a scheme over `k` invariant under
+`H` factors uniquely through the projection. -/
 lemma isQuotientCurve_toQuotient :
     IsQuotientCurve (H.map ((toOver k).mapAut X)) ((toOver k).map (toQuotient H)) where
   isAlgebraicCurveOver_left :=
@@ -141,8 +141,8 @@ variable {Y : Over (Spec (.of k))} {π : (toOver k).obj X ⟶ Y}
 
 /-- **The projection onto a quotient curve is surjective**: if `π : X ⟶ Y` exhibits `Y` as the
 quotient curve of a geometrically integral regular proper curve `X` by a finite group `H'` of
-automorphisms of `X` over `k`, in the sense of `AlgebraicGeometry.Scheme.IsQuotientCurve`, then
-`π` is surjective, since `Y` is isomorphic to `X / H'` compatibly with the projections. -/
+automorphisms of `X` over `k`, in the sense of `AlgebraicGeometry.Scheme.IsQuotientCurve`, then `π`
+is surjective, since `Y` is isomorphic to `X / H'` compatibly with the projections. -/
 lemma surjective_left_of_isQuotientCurve (hπ : IsQuotientCurve H' π) : Surjective π.left := by
   rw [← (isQuotientCurve_toQuotient_comap H').comp_uniqueUpToIso_hom hπ, Over.comp_left,
     MorphismProperty.cancel_right_of_respectsIso @Surjective]
@@ -151,8 +151,8 @@ lemma surjective_left_of_isQuotientCurve (hπ : IsQuotientCurve H' π) : Surject
 /-- **The fibres of the projection onto a quotient curve are the orbits**: if `π : X ⟶ Y` exhibits
 `Y` as the quotient curve of a geometrically integral regular proper curve `X` by a finite group
 `H'` of automorphisms of `X` over `k`, in the sense of `AlgebraicGeometry.Scheme.IsQuotientCurve`,
-then two points of `X` have the same image exactly when an element of `H'` maps one to the other,
-so that `Y` is obtained from `X` by identifying the points of each orbit. -/
+then two points of `X` have the same image exactly when an element of `H'` maps one to the other, so
+that `Y` is obtained from `X` by identifying the points of each orbit. -/
 lemma left_apply_eq_iff_of_isQuotientCurve (hπ : IsQuotientCurve H' π) {x y : X.toScheme} :
     π.left x = π.left y ↔ ∃ σ ∈ H', σ.asIso.hom.left x = y := by
   let e : (toOver k).obj (quotient (H'.comap ((toOver k).mapAut X))) ≅ Y :=

@@ -9,12 +9,12 @@ The Mordell–Weil group `A(K)` of an abelian variety `A` over a number field `K
 generated abelian group (the Mordell–Weil theorem, not formalised here), so that
 `A(K) ≅ ℤ ^ r × A(K)_tors` for the rank `r` of `A(K)` and its finite torsion subgroup. The LMFDB
 describes `A(K)` by a minimal `ℤ`-basis, its **Mordell–Weil generators** (LMFDB `g2c.mw_generator`):
-`r` points whose classes form a `ℤ`-basis of `A(K)/A(K)_tors`, and a `ℤ`-basis of `A(K)_tors` of
-the least possible size, points which generate `A(K)_tors` and of which an integral combination
-vanishes only when each of its terms does. The points `A(K)` are the morphisms `Spec K ⟶ A` over
-`Spec K` (`TauCeti.AlgebraicGeometry.AbelianVariety.RationalPoint`), a commutative group under the
-group law of `A`, written additively here as `Additive A.RationalPoint`. For elliptic curves these
-are LeanBridge's `WeierstrassCurve.Affine.IsMordellWeilGenerators`.
+`r` points whose classes form a `ℤ`-basis of `A(K)/A(K)_tors`, and a `ℤ`-basis of `A(K)_tors` of the
+least possible size, points which generate `A(K)_tors` and of which an integral combination vanishes
+only when each of its terms does. The points `A(K)` are the morphisms `Spec K ⟶ A` over `Spec K`
+(`TauCeti.AlgebraicGeometry.AbelianVariety.RationalPoint`), a commutative group under the group law
+of `A`, written additively here as `Additive A.RationalPoint`. For elliptic curves these are
+LeanBridge's `WeierstrassCurve.Affine.IsMordellWeilGenerators`.
 
 When `A` is the Jacobian of a genus 2 curve `X`, the LMFDB writes a point of `A(ℚ)` as the class of
 a divisor `D₀ - nD_∞` on `X`, with `D₀` given by its Mumford representation, which is formalised at
@@ -26,8 +26,8 @@ divisor classes of `X` are not related to its points, so neither is the Mumford 
 
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsTorsionBasis`: the family `T` is a `ℤ`-basis of
   `A(K)_tors`.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.IsMordellWeilGenerators` (LMFDB `g2c.mw_generator`):
-  the families `P` and `T` are Mordell–Weil generators of `A(K)`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.IsMordellWeilGenerators` (LMFDB `g2c.mw_generator`): the
+  families `P` and `T` are Mordell–Weil generators of `A(K)`.
 
 ## Main results
 

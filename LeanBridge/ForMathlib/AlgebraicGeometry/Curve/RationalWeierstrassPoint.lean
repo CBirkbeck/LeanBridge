@@ -10,16 +10,15 @@ For a regular proper curve `X` over a field `k`, such as a smooth projective cur
 points of `X` are its codimension-one points, which correspond to the places of its function field
 `k(X)` (Tau Ceti's `TauCeti.AlgebraicGeometry.CodimensionOnePoint.equivPlace`), the degree of a
 place being the residue degree of its point. The `k`-rational points of `X` are its closed points
-with residue field `k`, those of residue degree one, so they correspond to the places of degree
-one. Hence the rational Weierstrass points of `k(X)` (LMFDB `g2c.num_rat_wpts`) are the
-`k`-rational points of `X` whose place ramifies in a double cover of the projective line defined
-over `k`.
+with residue field `k`, those of residue degree one, so they correspond to the places of degree one.
+Hence the rational Weierstrass points of `k(X)` (LMFDB `g2c.num_rat_wpts`) are the `k`-rational
+points of `X` whose place ramifies in a double cover of the projective line defined over `k`.
 
 ## Main results
 
 * `LeanBridge.ncard_setOfPred_toPlace_mem_weierstrassPlaces_and_residueDegree_eq_one` (LMFDB
-  `g2c.num_rat_wpts`): the `k`-rational points of `X` that are Weierstrass points are as many as
-  the rational Weierstrass points of `k(X)`.
+  `g2c.num_rat_wpts`): the `k`-rational points of `X` that are Weierstrass points are as many as the
+  rational Weierstrass points of `k(X)`.
 
 ## References
 

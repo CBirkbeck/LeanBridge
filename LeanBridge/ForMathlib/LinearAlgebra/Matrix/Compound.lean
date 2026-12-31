@@ -9,9 +9,9 @@ The `n`th compound matrix `Cₙ(A)` of a square matrix `A`, indexed by a finite 
 `I`, is the matrix of the map that `A` induces on the `n`th exterior power, in the basis of the
 wedges `e_{i₁} ∧ ⋯ ∧ e_{iₙ}`, `i₁ < ⋯ < iₙ`, of the standard basis vectors, indexed by the
 `n`-element subsets of `I`. Its entries are the `n × n` minors of `A` (Tau Ceti's
-`Module.Basis.toMatrix_exteriorPower_map`), and `A ↦ Cₙ(A)` is multiplicative, by the
-functoriality of the exterior power: this is the Cauchy–Binet formula. Its trace is the sum of the
-principal `n × n` minors of `A`, which is the coefficient of `Xⁿ` in `det(1 + X A)` (Mathlib's
+`Module.Basis.toMatrix_exteriorPower_map`), and `A ↦ Cₙ(A)` is multiplicative, by the functoriality
+of the exterior power: this is the Cauchy–Binet formula. Its trace is the sum of the principal
+`n × n` minors of `A`, which is the coefficient of `Xⁿ` in `det(1 + X A)` (Mathlib's
 `Matrix.coeff_det_one_add_X_smul_eq_sum_minors`), the `n`th elementary symmetric function of the
 eigenvalues of `A`.
 
@@ -21,8 +21,8 @@ eigenvalues of `A`.
 
 ## Main results
 
-* `Matrix.trace_compoundMonoidHom_eq_sum`: the trace of `Cₙ(A)` is the sum of the principal
-  `n × n` minors of `A`.
+* `Matrix.trace_compoundMonoidHom_eq_sum`: the trace of `Cₙ(A)` is the sum of the principal `n × n`
+  minors of `A`.
 * `Matrix.trace_compoundMonoidHom`: it is the coefficient of `Xⁿ` in `det(1 + X A)`.
 -/
 

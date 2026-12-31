@@ -7,21 +7,21 @@ import TauCeti.RingTheory.Henselian.Basic
 # The Conway genus symbol at the odd primes determines the localizations
 
 The Conway genus symbol (LMFDB `lattice.conway_genus_symbol`) of a nondegenerate integral lattice,
-together with its signature, determines its genus (Conway and Sloane, *Sphere Packings, Lattices
-and Groups*, Chapter 15, Theorem 10). This file proves the part of this theorem that concerns the
-odd primes: at an odd prime `p`, the ranks `n_q` and signs `ε_q` of the Jordan constituents
-determine the localization `L ⊗ ℤ_p` up to isometry. Over `ℤ_p`, `p` odd, unimodular forms of the
-same rank whose determinants have the same Legendre symbol are isometric (Tau Ceti's
-classification of unimodular forms over Henselian rings, and Hensel's lemma for the square
-classes), so the constituents of two Jordan splittings with the same ranks and signs are isometric
-one by one, and so are the orthogonal sums.
+together with its signature, determines its genus (Conway and Sloane, *Sphere Packings, Lattices and
+Groups*, Chapter 15, Theorem 10). This file proves the part of this theorem that concerns the odd
+primes: at an odd prime `p`, the ranks `n_q` and signs `ε_q` of the Jordan constituents determine
+the localization `L ⊗ ℤ_p` up to isometry. Over `ℤ_p`, `p` odd, unimodular forms of the same rank
+whose determinants have the same Legendre symbol are isometric (Tau Ceti's classification of
+unimodular forms over Henselian rings, and Hensel's lemma for the square classes), so the
+constituents of two Jordan splittings with the same ranks and signs are isometric one by one, and so
+are the orthogonal sums.
 
 Consequently two nondegenerate lattices are in the same genus exactly when the formalised part of
 their Conway genus symbols (`TauCeti.IntegralLattice.ConwayGenusSymbolSigned`: type, signature,
 Jordan ranks, signs at the odd primes and dyadic types) agree and their dyadic localizations are
-isometric (`TauCeti.IntegralLattice.sameGenus_iff_conwayGenusSymbolSigned_eq`). What remains of
-the theorem is the dyadic part: that the canonical `2`-adic symbol, with its compartment oddities
-and train signs, determines the dyadic localization.
+isometric (`TauCeti.IntegralLattice.sameGenus_iff_conwayGenusSymbolSigned_eq`). What remains of the
+theorem is the dyadic part: that the canonical `2`-adic symbol, with its compartment oddities and
+train signs, determines the dyadic localization.
 
 ## Main results
 

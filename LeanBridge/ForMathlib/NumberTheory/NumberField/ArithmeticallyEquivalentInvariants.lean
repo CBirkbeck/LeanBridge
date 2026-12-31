@@ -21,8 +21,8 @@ degree, signature, discriminant and Galois group:
 
 So a number field arithmetically equivalent to `K` and not isomorphic to `K` is a sibling of `K`
 (LMFDB `nf.sibling`). Such a sibling exists exactly when `K` has an arithmetically equivalent field
-other than itself, which depends only on the Galois group of `K` as a permutation group, the
-action of `Aut(K^gal/ℚ)` on the embeddings of `K`.
+other than itself, which depends only on the Galois group of `K` as a permutation group, the action
+of `Aut(K^gal/ℚ)` on the embeddings of `K`.
 
 ## Main definitions
 
@@ -40,12 +40,12 @@ action of `Aut(K^gal/ℚ)` on the embeddings of `K`.
 * `NumberField.nonempty_mulEquiv_of_dedekindZeta_eq`: they have isomorphic Galois groups.
 * `NumberField.isSibling_of_dedekindZeta_eq`: a number field arithmetically equivalent to `K` and
   not isomorphic to `K` is a sibling of `K`.
-* `NumberField.hasArithmeticallyEquivalentSibling_iff`: `K` has an arithmetically equivalent
-  sibling exactly when `NumberField.arithmeticallyEquivalentFieldCount K ≠ 0`.
+* `NumberField.hasArithmeticallyEquivalentSibling_iff`: `K` has an arithmetically equivalent sibling
+  exactly when `NumberField.arithmeticallyEquivalentFieldCount K ≠ 0`.
 * `NumberField.hasArithmeticallyEquivalentSibling_iff_of_mulEquiv`: the existence of an
   arithmetically equivalent sibling depends only on the Galois group as a permutation group.
-* `NumberField.hasArithmeticallyEquivalentSibling_qEighthRootThree`: `ℚ(⁸√3)` has an
-  arithmetically equivalent sibling, `ℚ(⁸√48)`.
+* `NumberField.hasArithmeticallyEquivalentSibling_qEighthRootThree`: `ℚ(⁸√3)` has an arithmetically
+  equivalent sibling, `ℚ(⁸√48)`.
 
 ## References
 
@@ -69,8 +69,8 @@ lemma dedekindZetaC_eq_of_dedekindZeta_eq (h : dedekindZeta F = dedekindZeta K) 
     dedekindZetaC F = dedekindZetaC K :=
   congrArg (meromorphicContinuation 1) h
 
-/-- **Arithmetically equivalent number fields have the same number of complex places**, the order
-of the trivial zero of their Dedekind zeta function at `s = -1`. -/
+/-- **Arithmetically equivalent number fields have the same number of complex places**, the order of
+the trivial zero of their Dedekind zeta function at `s = -1`. -/
 lemma nrComplexPlaces_eq_of_dedekindZeta_eq (h : dedekindZeta F = dedekindZeta K) :
     nrComplexPlaces F = nrComplexPlaces K := by
   have h' : ((nrComplexPlaces F : ℤ) : WithTop ℤ) = (nrComplexPlaces K : ℤ) := by
@@ -170,8 +170,8 @@ lemma isSibling_of_dedekindZeta_eq (h : dedekindZeta F = dedekindZeta K)
 
 variable (K) in
 /-- A number field `K` **has an arithmetically equivalent sibling** if some number field with the
-same Dedekind zeta function as `K` (LMFDB `nf.arithmetically_equivalent`) is a sibling of `K`
-(LMFDB `nf.sibling`), that is, is not isomorphic to `K` and has an isomorphic Galois closure. -/
+same Dedekind zeta function as `K` (LMFDB `nf.arithmetically_equivalent`) is a sibling of `K` (LMFDB
+`nf.sibling`), that is, is not isomorphic to `K` and has an isomorphic Galois closure. -/
 def HasArithmeticallyEquivalentSibling : Prop :=
   ∃ (E : Type) (_ : Field E) (_ : NumberField E), dedekindZeta E = dedekindZeta K ∧ IsSibling ℚ E K
 
@@ -188,8 +188,8 @@ lemma hasArithmeticallyEquivalentSibling_iff :
 /-- **The existence of an arithmetically equivalent sibling depends only on the Galois group, as a
 permutation group**: if `K` and `K'` embed into finite Galois extensions `L` and `L'` of `ℚ`, and an
 isomorphism `α : Gal(L/ℚ) ≃* Gal(L'/ℚ)` is compatible with a bijection `β` between the embeddings
-`K → L` and `K' → L'`, then `K` has an arithmetically equivalent sibling exactly when `K'` has
-one. -/
+`K → L` and `K' → L'`, then `K` has an arithmetically equivalent sibling exactly when `K'` has one.
+-/
 lemma hasArithmeticallyEquivalentSibling_iff_of_mulEquiv (φ : K →ₐ[ℚ] L) (α : Gal(L/ℚ) ≃* Gal(L'/ℚ))
     (β : (K →ₐ[ℚ] L) ≃ (K' →ₐ[ℚ] L'))
     (hβ : ∀ (σ : Gal(L/ℚ)) (ψ : K →ₐ[ℚ] L), β (σ • ψ) = α σ • β ψ) :

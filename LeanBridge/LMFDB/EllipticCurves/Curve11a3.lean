@@ -70,8 +70,8 @@ lemma card_point_zmod_two :
   rw [card_point_zmod]
   decide
 
-/-- **The reduction of 11.a3 modulo `3` has `5` points**, the point at infinity included: the
-affine points are `(x, y)` with `x ∈ {0, 1}` and `y ∈ {0, 2}`. -/
+/-- **The reduction of 11.a3 modulo `3` has `5` points**, the point at infinity included: the affine
+points are `(x, y)` with `x ∈ {0, 1}` and `y ∈ {0, 2}`. -/
 lemma card_point_zmod_three :
     Nat.card (curve11a3.map (Int.castRingHom (ZMod 3))).toAffine.Point = 5 := by
   rw [card_point_zmod]

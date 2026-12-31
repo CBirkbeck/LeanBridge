@@ -6,8 +6,8 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 /-!
 # The group of the modular curve `X_arith(N)`
 
-The modular curve `X_arith(N)` is the modular curve `X_H` for `H ≤ GL₂(ℤ̂)` the inverse image of
-the subgroup `!![1, 0; 0, *]` of `GL₂(ℤ/Nℤ)`: the invertible diagonal matrices with upper left entry
+The modular curve `X_arith(N)` is the modular curve `X_H` for `H ≤ GL₂(ℤ̂)` the inverse image of the
+subgroup `!![1, 0; 0, *]` of `GL₂(ℤ/Nℤ)`: the invertible diagonal matrices with upper left entry
 `1`. The determinant maps it isomorphically onto `(ℤ/Nℤ)ˣ`, so `det(H) = ℤ̂ˣ` (not formalised),
 while the group of the full modular curve `X(N)`, the inverse image of the trivial subgroup, has
 trivial determinant modulo `N`; for `N ≤ 2`, where `(ℤ/Nℤ)ˣ` is trivial, the two groups coincide.

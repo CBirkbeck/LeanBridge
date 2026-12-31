@@ -11,15 +11,14 @@ successive minima of `L` (LMFDB `lattice.gram`, after van der Waerden). As in Ta
 reduction theory, the successive minima are norms `β(v, v)`; LMFDB `lattice.successive_minima`
 measures them through the unit ball, as lengths, whose squares these are.
 
-Let `y` be a vector of norm at most `λᵢ` outside the span of `b₀, …, b_{i-1}`, and `m ≥ i` the
-last index at which the coordinate `c` of `y` is nonzero. If `c = ±1`, then `b₀, …, b_{m-1}, y`
-extends to a basis, so `β(b_m, b_m) ≤ β(y, y)`. Otherwise `y = c a` with
-`a = b_m + ∑_{j<m} (y_j / c) b_j` in the rational span. Rounding the coefficients `-y_j / c` one at
-a time, each step costing at most `β(b_j, b_j) / 4` (the better of the two nearest integers), turns
-`a` into a lattice vector `v = b_m - ∑_{j<m} n_j b_j` with
-`β(v, v) ≤ β(a, a) + ∑_{j<m} β(b_j, b_j) / 4`. As `m ≤ 3` and the norms of a reduced basis
-increase, this is at most `β(a, a) + 3 β(b_m, b_m) / 4`, while reduction gives
-`β(b_m, b_m) ≤ β(v, v)`. So `β(a, a) ≥ β(b_m, b_m) / 4` and
+Let `y` be a vector of norm at most `λᵢ` outside the span of `b₀, …, b_{i-1}`, and `m ≥ i` the last
+index at which the coordinate `c` of `y` is nonzero. If `c = ±1`, then `b₀, …, b_{m-1}, y` extends
+to a basis, so `β(b_m, b_m) ≤ β(y, y)`. Otherwise `y = c a` with `a = b_m + ∑_{j<m} (y_j / c) b_j`
+in the rational span. Rounding the coefficients `-y_j / c` one at a time, each step costing at most
+`β(b_j, b_j) / 4` (the better of the two nearest integers), turns `a` into a lattice vector
+`v = b_m - ∑_{j<m} n_j b_j` with `β(v, v) ≤ β(a, a) + ∑_{j<m} β(b_j, b_j) / 4`. As `m ≤ 3` and the
+norms of a reduced basis increase, this is at most `β(a, a) + 3 β(b_m, b_m) / 4`, while reduction
+gives `β(b_m, b_m) ≤ β(v, v)`. So `β(a, a) ≥ β(b_m, b_m) / 4` and
 `β(y, y) = c² β(a, a) ≥ β(b_m, b_m)`. In both cases `β(bᵢ, bᵢ) ≤ β(b_m, b_m) ≤ β(y, y) ≤ λᵢ`.
 
 Minkowski reduction is not unique. A basis of minimal vectors is reduced, and the root lattice `A₃`

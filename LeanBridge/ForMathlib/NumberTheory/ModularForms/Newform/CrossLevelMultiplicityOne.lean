@@ -8,17 +8,17 @@ import TauCeti.NumberTheory.ModularForms.Newforms.RingEigenvalue
 
 `HeckeRing.GL2.Newform.CrossLevelMultiplicityOne N k` is strong multiplicity one across the levels
 dividing `N` (Atkin–Lehner, Li; Miyake, Theorem 4.6.19): two newforms of weight `k` and levels
-`M₁, M₂ ∣ N`, whose nebentypes induce the same character modulo `N` and whose eigenvalues agree
-at every prime not dividing `N`, have the same level and are the same function. It is the
-hypothesis under which the old-space decompositions (LMFDB `cmf.decomposition.old.gamma1` and
+`M₁, M₂ ∣ N`, whose nebentypes induce the same character modulo `N` and whose eigenvalues agree at
+every prime not dividing `N`, have the same level and are the same function. It is the hypothesis
+under which the old-space decompositions (LMFDB `cmf.decomposition.old.gamma1` and
 `cmf.decomposition.old.gamma0chi`) are direct.
 
 This file proves it whenever one of the two levels divides the other, with agreement asked only at
 the primes not dividing `N`; Tau Ceti's
 `HeckeRing.GL2.Newform.level_eq_of_dvd_of_forall_prime_eigenvalue_eq` asks for agreement at every
-prime prime to the larger level.
-For `M₁ ∣ M₂`, the difference `g₂ - g₁` at level `M₂` is a good Hecke eigenvector with `a₁ = 0`,
-so its coefficients vanish at every index coprime to `N`, hence (Main Lemma away from the level,
+prime prime to the larger level. For `M₁ ∣ M₂`, the difference `g₂ - g₁` at level `M₂` is a good
+Hecke eigenvector with `a₁ = 0`, so its coefficients vanish at every index coprime to `N`, hence
+(Main Lemma away from the level,
 `LeanBridge.qExpansion_coeff_eq_zero_of_forall_coprime_qExpansion_coeff_eq_zero`) at every index
 coprime to `M₂`, and it is old. If `M₁ ≠ M₂`, `g₁` is old at level `M₂`, so `g₂` is old and new,
 which is absurd; if `M₁ = M₂`, the difference is also new, hence zero.
@@ -41,15 +41,15 @@ incomparable-level statement for `χ` alone, and is unconditional when those lev
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.eq_of_dvd_of_forall_prime_eigenvalue_eq`: strong multiplicity one when
-  one level divides the other.
+* `HeckeRing.GL2.Newform.eq_of_dvd_of_forall_prime_eigenvalue_eq`: strong multiplicity one when one
+  level divides the other.
 * `HeckeRing.GL2.Newform.eq_of_forall_prime_notMem_eigenvalue_eq`: strong multiplicity one at a
   fixed level, with finitely many exceptional primes (Miyake, Theorem 4.6.12).
 * `HeckeRing.GL2.Newform.crossLevelMultiplicityOne_iff`: `CrossLevelMultiplicityOne N k` is
   equivalent to `IncomparableLevelMultiplicityOne N k`.
 * `HeckeRing.GL2.Newform.crossLevelMultiplicityOne_of_dvd_or_dvd`,
-  `HeckeRing.GL2.Newform.crossLevelMultiplicityOne_of_isPrimePow`: it holds when the divisors of
-  `N` form a chain, in particular at prime-power level.
+  `HeckeRing.GL2.Newform.crossLevelMultiplicityOne_of_isPrimePow`: it holds when the divisors of `N`
+  form a chain, in particular at prime-power level.
 * `HeckeRing.GL2.Newform.isInternal_newformLevelRaise_of_isPrimePow`,
   `HeckeRing.GL2.Newform.iSupIndep_newformCharLevelRaise_of_isPrimePow`: the old-space
   decompositions at prime-power level (LMFDB `cmf.decomposition.old.gamma1`,
@@ -62,9 +62,8 @@ incomparable-level statement for `χ` alone, and is unconditional when those lev
   `HeckeRing.GL2.Newform.iSupIndep_newformCharLevelRaise_of_incomparableLevelMultiplicityOneChar`:
   the level-raised newforms of nebentypus inducing `χ` are independent, and so are the images
   `α_{M,d}(S_k^new(M, χ_M))`, given the remaining case for `χ`.
-* `HeckeRing.GL2.Newform.iSupIndep_newformCharLevelRaise_of_dvd_or_dvd`: the old-space
-  decomposition of `S_k(N, χ)`, unconditionally when the levels through which `χ` factors form a
-  chain.
+* `HeckeRing.GL2.Newform.iSupIndep_newformCharLevelRaise_of_dvd_or_dvd`: the old-space decomposition
+  of `S_k(N, χ)`, unconditionally when the levels through which `χ` factors form a chain.
 -/
 
 open Matrix SpecialLinearGroup CongruenceSubgroup UpperHalfPlane LeanBridge TauCeti Module
@@ -128,11 +127,11 @@ lemma eq_of_dvd_of_forall_prime_eigenvalue_eq {M₁ M₂ : ℕ} [NeZero M₁] [N
       (sub_add_cancel g₂.toCuspForm _ ▸ Submodule.add_mem _ hDold
         (levelRaise_mem_cuspFormsOld h1 hM k g₁.toCuspForm)) g₂.isNew) g₂.ne_zero
 
-/-- **Strong multiplicity one with finitely many exceptional primes** (Miyake, Theorem 4.6.12):
-two newforms of level `M` with the same nebentypus whose eigenvalues agree at every prime not
-dividing `M` outside a finite set are equal. Tau Ceti's
-`HeckeRing.GL2.Newform.eq_of_forall_notMem_eigenvalue_eq` allows finitely many exceptional
-indices, not primes. -/
+/-- **Strong multiplicity one with finitely many exceptional primes** (Miyake, Theorem 4.6.12): two
+newforms of level `M` with the same nebentypus whose eigenvalues agree at every prime not dividing
+`M` outside a finite set are equal. Tau Ceti's
+`HeckeRing.GL2.Newform.eq_of_forall_notMem_eigenvalue_eq` allows finitely many exceptional indices,
+not primes. -/
 lemma eq_of_forall_prime_notMem_eigenvalue_eq {M : ℕ} [NeZero M] {f g : Newform M k}
     (hχ : f.χ = g.χ) {S : Finset ℕ} (h : ∀ (p : ℕ) (hp : p.Prime) (hpM : p.Coprime M), p ∉ S →
       f.eigenvalue ⟨p, hp.pos⟩ hpM = g.eigenvalue ⟨p, hp.pos⟩ hpM) : f = g := by
@@ -144,13 +143,13 @@ lemma eq_of_forall_prime_notMem_eigenvalue_eq {M : ℕ} [NeZero M] {f g : Newfor
         ((Finset.dvd_prod_of_mem id (Finset.mem_filter.mpr ⟨hpS, hp⟩)).mul_left M))).2
 
 variable (N k) in
-/-- **Strong multiplicity one across incomparable levels**: there are no two newforms of weight
-`k` and levels `M₁, M₂ ∣ N`, neither of which divides the other, whose nebentypes induce the same
-character modulo `N` and whose eigenvalues agree at every prime not dividing `N`. It is the case
-of `HeckeRing.GL2.Newform.CrossLevelMultiplicityOne` that this file leaves open
+/-- **Strong multiplicity one across incomparable levels**: there are no two newforms of weight `k`
+and levels `M₁, M₂ ∣ N`, neither of which divides the other, whose nebentypes induce the same
+character modulo `N` and whose eigenvalues agree at every prime not dividing `N`. It is the case of
+`HeckeRing.GL2.Newform.CrossLevelMultiplicityOne` that this file leaves open
 (`HeckeRing.GL2.Newform.crossLevelMultiplicityOne_iff`), a consequence of strong multiplicity one
-across levels (Atkin–Lehner, Li; Miyake, Theorem 4.6.19) that is not proved here; it holds
-trivially when the divisors of `N` form a chain. -/
+across levels (Atkin–Lehner, Li; Miyake, Theorem 4.6.19) that is not proved here; it holds trivially
+when the divisors of `N` form a chain. -/
 def IncomparableLevelMultiplicityOne : Prop :=
   ∀ (M₁ M₂ : ℕ) [NeZero M₁] [NeZero M₂] (h₁ : M₁ ∣ N) (h₂ : M₂ ∣ N), ¬M₁ ∣ M₂ → ¬M₂ ∣ M₁ →
     ∀ (g₁ : Newform M₁ k) (g₂ : Newform M₂ k),
@@ -160,8 +159,8 @@ def IncomparableLevelMultiplicityOne : Prop :=
       False
 
 /-- **Strong multiplicity one across levels reduces to incomparable levels**:
-`CrossLevelMultiplicityOne N k` holds exactly when `IncomparableLevelMultiplicityOne N k` does,
-the comparable case being `HeckeRing.GL2.Newform.eq_of_dvd_of_forall_prime_eigenvalue_eq`. -/
+`CrossLevelMultiplicityOne N k` holds exactly when `IncomparableLevelMultiplicityOne N k` does, the
+comparable case being `HeckeRing.GL2.Newform.eq_of_dvd_of_forall_prime_eigenvalue_eq`. -/
 lemma crossLevelMultiplicityOne_iff :
     CrossLevelMultiplicityOne N k ↔ IncomparableLevelMultiplicityOne N k := by
   refine ⟨fun h M₁ M₂ _ _ h₁ h₂ h₁₂ _ g₁ g₂ hχ heig ↦
@@ -192,16 +191,16 @@ lemma crossLevelMultiplicityOne_of_isPrimePow (hN : IsPrimePow N) :
   exact (le_total i j).imp (pow_dvd_pow p) (pow_dvd_pow p)
 
 /-- **The old-space decomposition of `S_k(Γ₁(N))` at prime-power level** (LMFDB
-`cmf.decomposition.old.gamma1`; Diamond–Shurman, Theorem 5.8.3): for a prime power `N`,
-`S_k(Γ₁(N))` is the internal direct sum of the images `α_{M,t}(S_k^new(Γ₁(M)))` over the pairs
-`(M, t)` with `t M ∣ N`. -/
+`cmf.decomposition.old.gamma1`; Diamond–Shurman, Theorem 5.8.3): for a prime power `N`, `S_k(Γ₁(N))`
+is the internal direct sum of the images `α_{M,t}(S_k^new(Γ₁(M)))` over the pairs `(M, t)` with
+`t M ∣ N`. -/
 lemma isInternal_newformLevelRaise_of_isPrimePow (hN : IsPrimePow N) :
     DirectSum.IsInternal (newformLevelRaise N k) :=
   isInternal_newformLevelRaise (crossLevelMultiplicityOne_of_isPrimePow hN)
 
 /-- **The old-space decomposition of `S_k(N, χ)` at prime-power level** (LMFDB
-`cmf.decomposition.old.gamma0chi`): for a prime power `N`, the images `α_{M,d}(S_k^new(M, χ_M))`
-are independent; they span `S_k(N, χ)` by `HeckeRing.GL2.Newform.iSup_newformCharLevelRaise`. -/
+`cmf.decomposition.old.gamma0chi`): for a prime power `N`, the images `α_{M,d}(S_k^new(M, χ_M))` are
+independent; they span `S_k(N, χ)` by `HeckeRing.GL2.Newform.iSup_newformCharLevelRaise`. -/
 lemma iSupIndep_newformCharLevelRaise_of_isPrimePow (hN : IsPrimePow N) :
     iSupIndep (newformCharLevelRaise k χ) :=
   iSupIndep_newformCharLevelRaise χ (crossLevelMultiplicityOne_of_isPrimePow hN)
@@ -213,10 +212,10 @@ lemma isInternal_newformLevelRaise_of_incomparableLevelMultiplicityOne
   isInternal_newformLevelRaise (crossLevelMultiplicityOne_iff.mpr h)
 
 variable (k) in
-/-- **Strong multiplicity one across incomparable levels, for one character** `χ` modulo `N`:
-there are no two newforms of weight `k` and levels `M₁, M₂ ∣ N`, neither of which divides the
-other, whose nebentypes both induce `χ` and whose eigenvalues agree at every prime not dividing
-`N`. Only the levels through which `χ` factors occur, so this is the case of
+/-- **Strong multiplicity one across incomparable levels, for one character** `χ` modulo `N`: there
+are no two newforms of weight `k` and levels `M₁, M₂ ∣ N`, neither of which divides the other, whose
+nebentypes both induce `χ` and whose eigenvalues agree at every prime not dividing `N`. Only the
+levels through which `χ` factors occur, so this is the case of
 `HeckeRing.GL2.Newform.IncomparableLevelMultiplicityOne` that the decomposition of `S_k(N, χ)`
 needs; it holds trivially when those levels form a chain under divisibility. -/
 def IncomparableLevelMultiplicityOneChar : Prop :=
@@ -227,22 +226,21 @@ def IncomparableLevelMultiplicityOneChar : Prop :=
         (hpN.coprime_dvd_right h₁) = g₂.eigenvalue ⟨p, hp.pos⟩ (hpN.coprime_dvd_right h₂)) →
       False
 
-/-- **Strong multiplicity one across levels implies its incomparable-level case for one
-character**: `CrossLevelMultiplicityOne N k` (equivalently `IncomparableLevelMultiplicityOne N k`)
-implies `IncomparableLevelMultiplicityOneChar k χ`, since two nebentypes that both induce `χ`
-induce the same character modulo `N`. -/
+/-- **Strong multiplicity one across levels implies its incomparable-level case for one character**:
+`CrossLevelMultiplicityOne N k` (equivalently `IncomparableLevelMultiplicityOne N k`) implies
+`IncomparableLevelMultiplicityOneChar k χ`, since two nebentypes that both induce `χ` induce the
+same character modulo `N`. -/
 lemma incomparableLevelMultiplicityOneChar_of_crossLevelMultiplicityOne
     (h : CrossLevelMultiplicityOne N k) : IncomparableLevelMultiplicityOneChar k χ :=
   fun M₁ M₂ _ _ h₁ h₂ h₁₂ h₂₁ g₁ g₂ hχ₁ hχ₂ ↦ crossLevelMultiplicityOne_iff.mp h M₁ M₂ h₁ h₂ h₁₂ h₂₁
     g₁ g₂ (hχ₁.trans hχ₂.symm)
 
 /-- **The level-raised newforms of nebentypus inducing `χ` are linearly independent**, given the
-incomparable-level case of strong multiplicity one for `χ`: the forms `f(q^t)`, for the newforms
-`f` of the levels `M` whose nebentypus induces `χ` and the `t` with `t M ∣ N`, are linearly
-independent. Eigenvectors of the good Hecke operators with different eigenvalues are
-independent; those with the same eigenvalues come from a single newform `f` (by strong
-multiplicity one across comparable levels and the hypothesis), and the `f(q^t)` are independent
-by their `q`-expansions. -/
+incomparable-level case of strong multiplicity one for `χ`: the forms `f(q^t)`, for the newforms `f`
+of the levels `M` whose nebentypus induces `χ` and the `t` with `t M ∣ N`, are linearly independent.
+Eigenvectors of the good Hecke operators with different eigenvalues are independent; those with the
+same eigenvalues come from a single newform `f` (by strong multiplicity one across comparable levels
+and the hypothesis), and the `f(q^t)` are independent by their `q`-expansions. -/
 lemma linearIndependent_levelRaise_of_incomparableLevelMultiplicityOneChar
     (h : IncomparableLevelMultiplicityOneChar k χ) :
     LinearIndependent ℂ fun j : {j : Σ i : LevelRaiseIndex N, Newform i.1.1 k //

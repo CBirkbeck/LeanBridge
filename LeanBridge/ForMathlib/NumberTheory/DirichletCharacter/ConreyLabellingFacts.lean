@@ -11,12 +11,11 @@ is some `χ_q(n, ·)`, and Tau Ceti proves the symmetry `χ_q(m, n) = χ_q(n, m)
 other facts that the knowl states about the labelling.
 
 * The LMFDB label `q.n`, with `1 ≤ n < max(q, 2)` and `n` coprime to `q`, identifies the character
-  `χ_q(n, ·)`: the map `n ↦ χ_q(n, ·)` is a bijection from these `n` onto the characters
-  modulo `q`.
+  `χ_q(n, ·)`: the map `n ↦ χ_q(n, ·)` is a bijection from these `n` onto the characters modulo `q`.
 * `χ_q(m, ·)` is real when `m ^ 2 ≡ 1 mod q`: it is quadratic, so its values lie in `{0, ±1}`.
 * `χ_4(3, ·)` is the unique nontrivial character modulo `4`.
-* For an odd prime `p`, the Conrey generator `g_p` is the least positive integer that is a
-  primitive root modulo every power of `p`.
+* For an odd prime `p`, the Conrey generator `g_p` is the least positive integer that is a primitive
+  root modulo every power of `p`.
 
 ## Main results
 
@@ -69,8 +68,8 @@ lemma bijective_conreyCharacter_unitOfCoprime : Function.Bijective
 lemma isQuadratic_conreyCharacter (hm : m ^ 2 = 1) : (conreyCharacter q m).IsQuadratic :=
   MulChar.isQuadratic_iff_sq_eq_one.mpr <| by rw [← map_pow, hm, map_one]
 
-/-- **A Conrey character with `m ^ 2 = 1` is real** (LMFDB `character.dirichlet.conrey`): the
-values of `χ_q(m, ·)` lie in `ℝ`. -/
+/-- **A Conrey character with `m ^ 2 = 1` is real** (LMFDB `character.dirichlet.conrey`): the values
+of `χ_q(m, ·)` lie in `ℝ`. -/
 lemma range_conreyCharacter_subset (hm : m ^ 2 = 1) :
     Set.range (conreyCharacter q m) ⊆ Set.range ((↑) : ℝ → ℂ) :=
   isQuadratic_iff_range_subset.mp (isQuadratic_conreyCharacter hm)
@@ -84,8 +83,8 @@ lemma ne_one_iff_eq_conreyCharacter_four_three (χ : DirichletCharacter ℂ 4) :
   revert u
   decide
 
-/-- **The Conrey generator is the least positive primitive root modulo every power of `p`**
-(LMFDB `character.dirichlet.conrey`), for an odd prime `p`. -/
+/-- **The Conrey generator is the least positive primitive root modulo every power of `p`** (LMFDB
+`character.dirichlet.conrey`), for an odd prime `p`. -/
 lemma isLeast_conreyGenerator {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) : IsLeast
     {g : ℕ | 0 < g ∧ ∀ e, orderOf (g : ZMod (p ^ e)) = (p ^ e).totient} (conreyGenerator p) := by
   have : Fact p.Prime := ⟨hp⟩

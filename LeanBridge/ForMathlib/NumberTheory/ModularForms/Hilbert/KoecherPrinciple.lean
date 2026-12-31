@@ -234,8 +234,8 @@ lemma hasHilbertFourierExpansion_toFun (c : NarrowClassGroup F) :
 variable [IsTotallyReal F] [NeZero 𝔑] in
 /-- **The `T_𝔭`-eigenvalues of a normalised eigenform are its Fourier coefficients** (LMFDB
 `mf.hilbert.q_expansion`, `mf.hilbert.eigenvalue`), with no hypothesis on Fourier expansions: for
-`F` totally real, a normalised Hecke eigenform `ψ` of parallel weight `m` and a prime `𝔭 = (ϖ)`,
-`ϖ` totally positive, with `𝔭 + 𝔑 = 𝒪_F`, the normalised eigenvalue of `T_𝔭` is `a_𝔭`. -/
+`F` totally real, a normalised Hecke eigenform `ψ` of parallel weight `m` and a prime `𝔭 = (ϖ)`, `ϖ`
+totally positive, with `𝔭 + 𝔑 = 𝒪_F`, the normalised eigenvalue of `T_𝔭` is `a_𝔭`. -/
 lemma IsHeckeIdealEigenform.heckeIdealEigenvalueNormalised_eq_idealCoeff (hk : ∀ w, k w = m)
     (hψ : ψ.IsHeckeIdealEigenform) (hn : ψ.IsNormalised) (h𝔭 : (𝔭 : Ideal (𝓞 F)).IsPrime)
     (h𝔭𝔑 : (𝔭 : Ideal (𝓞 F)) ⊔ 𝔑 = ⊤) (hϖ : IsTotallyPositive (ϖ : F))

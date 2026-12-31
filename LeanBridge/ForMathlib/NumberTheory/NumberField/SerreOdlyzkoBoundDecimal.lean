@@ -4,12 +4,12 @@ import TauCeti.NumberTheory.Harmonic.Remainder
 /-!
 # The decimal value of the Serre–Odlyzko bound
 
-The Serre–Odlyzko bound `Ω = 8 π e ^ γ`, where `γ` is the Euler–Mascheroni constant, is
-`44.76323…`. This file proves `44.7632 < Ω < 44.7633`, the digits `Ω ≈ 44.7632` of the LMFDB knowl
+The Serre–Odlyzko bound `Ω = 8 π e ^ γ`, where `γ` is the Euler–Mascheroni constant, is `44.76323…`.
+This file proves `44.7632 < Ω < 44.7633`, the digits `Ω ≈ 44.7632` of the LMFDB knowl
 `nf.serre_odlyzko_bound`.
 
-The constant `γ` is bracketed by Tau Ceti's bounds `1 / (2n + 2/5) ≤ H_n - log n - γ ≤ 1 / (2n)`
-for the harmonic numbers `H_n` (`TauCeti.harmonic_sub_log_sub_eulerMascheroniConstant_le` and
+The constant `γ` is bracketed by Tau Ceti's bounds `1 / (2n + 2/5) ≤ H_n - log n - γ ≤ 1 / (2n)` for
+the harmonic numbers `H_n` (`TauCeti.harmonic_sub_log_sub_eulerMascheroniConstant_le` and
 `TauCeti.one_div_two_mul_add_le_harmonic_sub_log_sub_eulerMascheroniConstant`) at `n = 512 = 2⁹`.
 The kernel computes `H_512` exactly in `ℚ`, and `log 512 = 9 log 2` is bounded by Mathlib's
 nine-digit bounds for `log 2`, which gives `0.5772153 < γ < 0.5772158`. Then `e ^ γ` is bounded by

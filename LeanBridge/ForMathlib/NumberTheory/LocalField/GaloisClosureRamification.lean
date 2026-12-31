@@ -9,9 +9,9 @@ Let `E / K` be a finite separable extension of nonarchimedean local fields. Its 
 `Algebra.galoisClosure K E`, the compositum in `K̄` of the images of the `K`-embeddings of `E`, is
 unramified (tamely ramified) over `K` exactly when `E` is: one way because `E` embeds in it, the
 other because a compositum of unramified (tamely ramified) extensions is unramified (tamely
-ramified), by Tau Ceti. So the top Artin slope of `E / K` (LMFDB `lf.top_slope`), that of its
-Galois closure, is `0` exactly when `E / K` is unramified, at most `1` exactly when `E / K` is
-tamely ramified, and `1` exactly when `E / K` is tamely ramified but not unramified (LMFDB
+ramified), by Tau Ceti. So the top Artin slope of `E / K` (LMFDB `lf.top_slope`), that of its Galois
+closure, is `0` exactly when `E / K` is unramified, at most `1` exactly when `E / K` is tamely
+ramified, and `1` exactly when `E / K` is tamely ramified but not unramified (LMFDB
 `modlgal.top_slope`).
 
 The Galois closure carries Tau Ceti's spectral-norm structure of nonarchimedean local field, as in
@@ -28,14 +28,14 @@ field extending that of `K` (mathematically there is only one, which is not used
   degree divide the Galois unramified degree and the Galois tame degree.
 * `IsNonarchimedeanLocalField.isUnramified_galoisClosure_iff`: the Galois closure of `E / K` is
   unramified exactly when `E / K` is.
-* `IsNonarchimedeanLocalField.isTamelyRamified_galoisClosure_iff`: the Galois closure of `E / K`
-  is tamely ramified exactly when `E / K` is.
+* `IsNonarchimedeanLocalField.isTamelyRamified_galoisClosure_iff`: the Galois closure of `E / K` is
+  tamely ramified exactly when `E / K` is.
 * `IsNonarchimedeanLocalField.topArtinSlope_eq_zero_iff_isUnramified`,
   `IsNonarchimedeanLocalField.topArtinSlope_le_one_iff_isTamelyRamified`,
   `IsNonarchimedeanLocalField.topArtinSlope_eq_one_iff_isTamelyRamified` (LMFDB
-  `modlgal.top_slope`): the top Artin slope of `E / K` is `0` exactly when `E / K` is unramified,
-  at most `1` exactly when it is tamely ramified, and `1` exactly when it is tamely ramified but
-  not unramified.
+  `modlgal.top_slope`): the top Artin slope of `E / K` is `0` exactly when `E / K` is unramified, at
+  most `1` exactly when it is tamely ramified, and `1` exactly when it is tamely ramified but not
+  unramified.
 -/
 
 open ValuativeRel TauCeti IntermediateField LocalFieldsRamification
@@ -153,8 +153,8 @@ lemma isUnramified_normalClosure [IsUnramified K E] :
   exact hPt.of_algEquiv topEquiv
 
 /-- **The Galois closure of an extension of local fields is unramified exactly when the extension
-is**: `E` embeds in its Galois closure, and the Galois closure is a compositum of conjugates of
-`E`. -/
+is**: `E` embeds in its Galois closure, and the Galois closure is a compositum of conjugates of `E`.
+-/
 lemma isUnramified_galoisClosure_iff :
     IsUnramified K (Algebra.galoisClosure K E) ↔ IsUnramified K E := by
   refine ⟨fun h ↦ ?_, fun h ↦ (isUnramified_normalClosure K E).of_algEquiv

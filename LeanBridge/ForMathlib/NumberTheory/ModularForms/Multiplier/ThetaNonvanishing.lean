@@ -7,21 +7,21 @@ import TauCeti.NumberTheory.ModularForms.Norm.Valence
 /-!
 # The theta function has no zero on the upper half-plane
 
-The theta function `θ(z) = ∑_{n ∈ ℤ} e^{2πin²z}` (`ModularForm.thetaSeries`) does not vanish on
-`ℍ`. So the automorphy factor `j(γ, z) = θ(γz) / θ(z)` of the LMFDB knowl `mf.half_integral_weight`
-is defined for all `γ ∈ Γ₀(4)` and `z ∈ ℍ`, and by the transformation law `θ(γz) = j(γ, z) θ(z)`
+The theta function `θ(z) = ∑_{n ∈ ℤ} e^{2πin²z}` (`ModularForm.thetaSeries`) does not vanish on `ℍ`.
+So the automorphy factor `j(γ, z) = θ(γz) / θ(z)` of the LMFDB knowl `mf.half_integral_weight` is
+defined for all `γ ∈ Γ₀(4)` and `z ∈ ℍ`, and by the transformation law `θ(γz) = j(γ, z) θ(z)`
 (`ModularForm.thetaSeries_smul`) it is Shimura's theta multiplier
 `j(γ, z) = (c/d) ε_d⁻¹ (cz + d)^(1/2)` (`ModularForm.thetaFactor`). The spaces `M_{k/2}(N, χ)` of
 `ModularForm.halfIntegralWeightSpace`, defined with Shimura's factor, are therefore the spaces of
 the knowl, defined with `θ(γz) / θ(z)`.
 
-The proof uses no product formula for `θ`. For `γ ∈ Γ₁(4)` we have `d ≡ 1 (mod 4)`, hence
-`ε_d = 1` and `j(γ, z)² = cz + d` (`ModularForm.thetaFactor_sq`), so `θ²` is a modular form of
-weight `1` on `Γ₁(4)`. That group has index `12` in `SL(2, ℤ)` and no point has a nontrivial
-stabiliser in it (Tau Ceti's `TauCeti.eq_one_of_mem_Gamma1_of_smul_eq_self`). The valence formula
-at general level (Tau Ceti's `TauCeti.ModularForm.valence_formula_finiteIndex_norm`) bounds the
-order of vanishing of a nonzero form of weight `k` on `Γ` at a point `P` by
-`k [SL(2, ℤ) : Γ] |Stab_Γ(P)| / 24`, which is `1 · 12 · 1 / 24 < 1` for `θ²`.
+The proof uses no product formula for `θ`. For `γ ∈ Γ₁(4)` we have `d ≡ 1 (mod 4)`, hence `ε_d = 1`
+and `j(γ, z)² = cz + d` (`ModularForm.thetaFactor_sq`), so `θ²` is a modular form of weight `1` on
+`Γ₁(4)`. That group has index `12` in `SL(2, ℤ)` and no point has a nontrivial stabiliser in it (Tau
+Ceti's `TauCeti.eq_one_of_mem_Gamma1_of_smul_eq_self`). The valence formula at general level (Tau
+Ceti's `TauCeti.ModularForm.valence_formula_finiteIndex_norm`) bounds the order of vanishing of a
+nonzero form of weight `k` on `Γ` at a point `P` by `k [SL(2, ℤ) : Γ] |Stab_Γ(P)| / 24`, which is
+`1 · 12 · 1 / 24 < 1` for `θ²`.
 
 ## Main definitions
 
@@ -30,8 +30,8 @@ order of vanishing of a nonzero form of weight `k` on `Γ` at a point `P` by
 ## Main results
 
 * `ModularForm.thetaSeries_apply_ne_zero`: `θ(z) ≠ 0` for every `z ∈ ℍ`.
-* `ModularForm.thetaFactor_eq_div` (LMFDB `mf.half_integral_weight`): `j(γ, z) = θ(γz) / θ(z)`
-  for `γ ∈ Γ₀(4)`.
+* `ModularForm.thetaFactor_eq_div` (LMFDB `mf.half_integral_weight`): `j(γ, z) = θ(γz) / θ(z)` for
+  `γ ∈ Γ₀(4)`.
 * `ModularForm.mem_halfIntegralWeightSpace_iff` (LMFDB `mf.half_integral_weight`): for odd `k` and
   `4 ∣ N`, `f ∈ M_{k/2}(N, χ)` exactly when `f` is holomorphic on `ℍ` and at the cusps and
   `f(γz) = χ(d) (θ(γz) / θ(z))^k f(z)` for every `γ ∈ Γ₀(N)`, the definition of the knowl.
@@ -147,10 +147,10 @@ lemma weightFactor_eq_div_pow (hk : Odd k) (hγ : γ ∈ Gamma0 4) :
     weightFactor k γ z = (thetaSeries (γ • z) / thetaSeries z) ^ k := by
   simp [weightFactor, Int.not_even_iff_odd.mpr hk, thetaFactor_eq_div z hγ]
 
-/-- **The knowl's definition of `M_{k/2}(N, χ)`** (LMFDB `mf.half_integral_weight`): for odd `k`
-and `4 ∣ N`, a function `f : ℍ → ℂ` lies in `M_{k/2}(N, χ)` exactly when it is holomorphic,
-satisfies `f(γz) = χ(d) j(γ, z)^k f(z)` for every `γ = (a, b; c, d) ∈ Γ₀(N)` with
-`j(γ, z) = θ(γz) / θ(z)`, and is holomorphic at the cusps. -/
+/-- **The knowl's definition of `M_{k/2}(N, χ)`** (LMFDB `mf.half_integral_weight`): for odd `k` and
+`4 ∣ N`, a function `f : ℍ → ℂ` lies in `M_{k/2}(N, χ)` exactly when it is holomorphic, satisfies
+`f(γz) = χ(d) j(γ, z)^k f(z)` for every `γ = (a, b; c, d) ∈ Γ₀(N)` with `j(γ, z) = θ(γz) / θ(z)`,
+and is holomorphic at the cusps. -/
 lemma mem_halfIntegralWeightSpace_iff (hk : Odd k) (hN : 4 ∣ N) : f ∈ halfIntegralWeightSpace χ k ↔
     MDiff f ∧ (∀ γ ∈ Gamma0 N, ∀ z, f (γ • z) =
       χ (γ 1 1) * (thetaSeries (γ • z) / thetaSeries z) ^ k * f z) ∧

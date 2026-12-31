@@ -6,8 +6,8 @@ import Mathlib.Geometry.Manifold.Diffeomorph
 /-!
 # Hermitian symmetric domains
 
-A connected complex manifold `M` is a **Hermitian symmetric domain** (LMFDB `ag.shimura_variety`)
-if every point of `M` is the only fixed point of some holomorphic involution of `M`, and `M` is
+A connected complex manifold `M` is a **Hermitian symmetric domain** (LMFDB `ag.shimura_variety`) if
+every point of `M` is the only fixed point of some holomorphic involution of `M`, and `M` is
 biholomorphic to a bounded open subset of `ℂⁿ` for some `n`. For a bounded domain, a holomorphic
 involution with an isolated fixed point is an isometry of the Bergman metric, so no Hermitian metric
 is part of the definition, as in the knowl. The unit polydisc `𝔻ⁿ`, biholomorphic to `ℍⁿ`, is a
@@ -135,8 +135,8 @@ private noncomputable abbrev polydisc : Opens (Fin n → ℂ) :=
 
 variable (p : polydisc n)
 
-/-- The holomorphic involution of `𝔻ⁿ` whose only fixed point is `p`: `discSymm` in each
-coordinate. -/
+/-- The holomorphic involution of `𝔻ⁿ` whose only fixed point is `p`: `discSymm` in each coordinate.
+-/
 private noncomputable def polydiscSymm (v : polydisc n) : polydisc n :=
   ⟨fun i ↦ discSymm (p.1 i) (v.1 i), mem_ball_iff.mpr fun i ↦
     normSq_discSymm_lt_one (mem_ball_iff.mp p.2 i) (mem_ball_iff.mp v.2 i)⟩
@@ -153,11 +153,11 @@ private lemma contMDiff_polydiscSymm :
         (contDiffAt_discSymm (mem_ball_iff.mp p.2 i) (mem_ball_iff.mp v.2 i)).fun_comp v.1
           (contDiffAt_apply ℂ (fun _ ↦ ℂ) i v.1)
 
-/-- **The unit polydisc `𝔻ⁿ = {z ∈ ℂⁿ : |zᵢ| < 1}` is a Hermitian symmetric domain**: it is the
-open unit ball of `ℂⁿ` for the sup norm, and the geodesic symmetry of the disc at `pᵢ` in each
-coordinate is a holomorphic involution whose only fixed point is `p`. It is biholomorphic to `ℍⁿ`,
-the Hermitian symmetric domain of the Hilbert modular varieties, `ℍ²` for the Hilbert modular
-surfaces. -/
+/-- **The unit polydisc `𝔻ⁿ = {z ∈ ℂⁿ : |zᵢ| < 1}` is a Hermitian symmetric domain**: it is the open
+unit ball of `ℂⁿ` for the sup norm, and the geodesic symmetry of the disc at `pᵢ` in each coordinate
+is a holomorphic involution whose only fixed point is `p`. It is biholomorphic to `ℍⁿ`, the
+Hermitian symmetric domain of the Hilbert modular varieties, `ℍ²` for the Hilbert modular surfaces.
+-/
 lemma isHermitianSymmetricDomain_polydisc :
     IsHermitianSymmetricDomain (E := Fin n → ℂ) (⟨ball 0 1, isOpen_ball⟩ : Opens (Fin n → ℂ)) := by
   refine ⟨inferInstance, isConnected_iff_connectedSpace.mp <|

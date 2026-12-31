@@ -13,8 +13,8 @@ When `j(W) ∉ {0, 1728}`, the twists of `W` are `W` and its quadratic twists
 `WeierstrassCurve.quadraticTwist` by the separable quadratic extensions `L/K`, two of which are
 isomorphic over `K` exactly when the extensions are equal: this is Tau Ceti's
 `WeierstrassCurve.exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_j_eq` and
-`WeierstrassCurve.exists_smul_quadraticTwist_eq_quadraticTwist_iff`. In characteristic not `2`
-these extensions are the `K(√d)` for `d` in `K*/(K*)²`. The quartic twists of the curves with
+`WeierstrassCurve.exists_smul_quadraticTwist_eq_quadraticTwist_iff`. In characteristic not `2` these
+extensions are the `K(√d)` for `d` in `K*/(K*)²`. The quartic twists of the curves with
 `j`-invariant `1728` and the sextic twists of the curves with `j`-invariant `0` are in
 `LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.Twist.QuarticSextic`. In general, Tau Ceti's
 `WeierstrassCurve.VariableChange.twistCohomologyClass` attaches to a twist its class in
@@ -37,9 +37,9 @@ variable {K : Type*} [Field K] {W W' W'' : WeierstrassCurve K}
 
 variable (W W') in
 /-- A Weierstrass curve `W'` over a field `K` is a **twist** (LMFDB `ec.twists`) of `W` if it is
-isomorphic to `W` over an algebraic closure `K̄` of `K`: a change of variables over `K̄` carries
-`W` to `W'`. Two elliptic curves are twists of each other exactly when they have the same
-`j`-invariant (`isTwist_iff_j_eq`). -/
+isomorphic to `W` over an algebraic closure `K̄` of `K`: a change of variables over `K̄` carries `W`
+to `W'`. Two elliptic curves are twists of each other exactly when they have the same `j`-invariant
+(`isTwist_iff_j_eq`). -/
 def IsTwist : Prop :=
   ∃ C : VariableChange (AlgebraicClosure K), C • W.map (algebraMap K (AlgebraicClosure K)) =
     W'.map (algebraMap K (AlgebraicClosure K))
@@ -62,9 +62,8 @@ lemma isTwist_smul (C : VariableChange K) : W.IsTwist (C • W) :=
 
 variable [W.IsElliptic]
 
-/-- **Two elliptic curves are twists of each other exactly when they have the same
-`j`-invariant**: over the algebraically closed field `K̄`, curves with the same `j`-invariant are
-isomorphic. -/
+/-- **Two elliptic curves are twists of each other exactly when they have the same `j`-invariant**:
+over the algebraically closed field `K̄`, curves with the same `j`-invariant are isomorphic. -/
 lemma isTwist_iff_j_eq [W'.IsElliptic] : W.IsTwist W' ↔ W.j = W'.j := by
   refine ⟨fun ⟨C, hC⟩ ↦ (algebraMap K (AlgebraicClosure K)).injective ?_, fun h ↦
     exists_variableChange_of_j_eq _ _ <| by rw [map_j, map_j, h]⟩

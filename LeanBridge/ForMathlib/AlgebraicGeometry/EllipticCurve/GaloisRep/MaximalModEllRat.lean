@@ -18,8 +18,8 @@ knowl states it, in every basis of `E[ℓ]`:
 * without complex multiplication (`O = ℤ`) the image contains `SL₂(𝔽_ℓ)` and its determinant, the
   cyclotomic character, is surjective, so the image is `GL₂(𝔽_ℓ)`;
 * with complex multiplication, by an order `O` of an imaginary quadratic field `K`, the subgroup
-  `G_K` of the automorphisms fixing `K` acts through `Aut_O(E[ℓ]) = (O/ℓO)ˣ`, the Cartan subgroup
-  of `O/ℓO`, and reaches all of it: maximality gives the elements of determinant `1`, and the
+  `G_K` of the automorphisms fixing `K` acts through `Aut_O(E[ℓ]) = (O/ℓO)ˣ`, the Cartan subgroup of
+  `O/ℓO`, and reaches all of it: maximality gives the elements of determinant `1`, and the
   determinant of `G_K` covers the determinants of `(O/ℓO)ˣ`. The other automorphisms act
   semilinearly through the conjugation of `O`. So, according to the decomposition of `ℓ` in `O`:
   - if `ℓ` splits or is inert, `O/ℓO` is `𝔽_ℓ × 𝔽_ℓ` or `𝔽_{ℓ²}`, the conjugation is not trivial on
@@ -51,10 +51,10 @@ automorphisms, which lie in `G_K` (an index-`2` subgroup).
   `WeierstrassCurve.isBorelSubgroup_modGaloisImageGL_iff` (LMFDB `ec.maximal_galois_rep`): for `ℓ`
   ramified in `O`, the image is conjugate to the group of matrices `(a b; 0 ±a)`, and it is a Borel
   subgroup exactly when `ℓ ≤ 3`.
-* `WeierstrassCurve.torsionGeometricEndCentralizer_le_range`: a maximal image contains
-  `Aut_O(E[ℓ])` as soon as the determinants of `Aut_O(E[ℓ])` are those of elements of `G_K`.
-* `WeierstrassCurve.exists_mem_geometricEndFixingSubgroup_det_eq_of_discr`: for `ℓ` odd and
-  `w ∈ O` of discriminant prime to `ℓ`, the determinant of `G_K` is onto `𝔽_ℓˣ` (`K ⊄ ℚ(ζ_ℓ)`).
+* `WeierstrassCurve.torsionGeometricEndCentralizer_le_range`: a maximal image contains `Aut_O(E[ℓ])`
+  as soon as the determinants of `Aut_O(E[ℓ])` are those of elements of `G_K`.
+* `WeierstrassCurve.exists_mem_geometricEndFixingSubgroup_det_eq_of_discr`: for `ℓ` odd and `w ∈ O`
+  of discriminant prime to `ℓ`, the determinant of `G_K` is onto `𝔽_ℓˣ` (`K ⊄ ℚ(ζ_ℓ)`).
 * `WeierstrassCurve.modGaloisRepresentation_notMem_torsionGeometricEndCentralizer` and
   `WeierstrassCurve.relIndex_torsionGeometricEndCentralizer_range`: for `ℓ` unramified, the
   automorphisms outside `G_K` are not `O`-linear on `E[ℓ]`, and `Aut_O(E[ℓ])` has index `2` in the
@@ -183,8 +183,8 @@ lemma exists_basis_of_isRamifiedIn (hW : W.HasGeometricCM) (hℓ : ℓ.IsRamifie
   · simp
 
 /-- **With complex multiplication, every prime splits, is inert or ramifies in the geometric
-endomorphism ring** (LMFDB `ec.maximal_galois_rep`): the geometric endomorphism ring is free of
-rank `2` over `ℤ`. -/
+endomorphism ring** (LMFDB `ec.maximal_galois_rep`): the geometric endomorphism ring is free of rank
+`2` over `ℤ`. -/
 lemma isSplitIn_or_isInertIn_or_isRamifiedIn_geometricEnd (hW : W.HasGeometricCM) :
     ℓ.IsSplitIn W.GeometricEnd ∨ ℓ.IsInertIn W.GeometricEnd ∨ ℓ.IsRamifiedIn W.GeometricEnd := by
   rcases hW with ⟨w, hw⟩
@@ -219,11 +219,11 @@ lemma modGaloisImageGL_eq_top_of_not_hasGeometricCM (hW : ¬W.HasGeometricCM)
 variable {W ℓ} {e : ZMod ℓ ⊗[ℤ] W.GeometricEnd ≃ₗ[ZMod ℓ]
   AddSubgroup.torsionBy (W⁄(SeparableClosure ℚ)).toAffine.Point (ℓ : ℤ)}
 
-/-- **For an unramified `ℓ`, the automorphisms outside `G_K` are not `O`-linear on `E[ℓ]`**
-(LMFDB `ec.maximal_galois_rep`): otherwise every `f` and its dual `t - f` would act alike, so that
-`2 x` would be a scalar for every `x ∈ O/ℓO`. For `ℓ` odd this makes `O/ℓO = 𝔽_ℓ`; for `ℓ = 2` it
-makes `x + n` nilpotent for some integer `n`, which cannot happen in the reduced ring `O/2O` unless
-`x` is a scalar. -/
+/-- **For an unramified `ℓ`, the automorphisms outside `G_K` are not `O`-linear on `E[ℓ]`** (LMFDB
+`ec.maximal_galois_rep`): otherwise every `f` and its dual `t - f` would act alike, so that `2 x`
+would be a scalar for every `x ∈ O/ℓO`. For `ℓ` odd this makes `O/ℓO = 𝔽_ℓ`; for `ℓ = 2` it makes
+`x + n` nilpotent for some integer `n`, which cannot happen in the reduced ring `O/2O` unless `x` is
+a scalar. -/
 lemma modGaloisRepresentation_notMem_torsionGeometricEndCentralizer (hW : W.HasGeometricCM)
     (hℓ : ℓ.IsSplitIn W.GeometricEnd ∨ ℓ.IsInertIn W.GeometricEnd)
     (hσ : σ ∉ W.geometricEndFixingSubgroup) :
@@ -275,11 +275,11 @@ lemma relIndex_torsionGeometricEndCentralizer_range (hW : W.HasGeometricCM)
       (mul_mem_geometricEndFixingSubgroup hσ hτ)
 
 /-- **The cyclotomic character is onto on `G_K`, for `ℓ` odd and unramified** (`K ⊄ ℚ(ζ_ℓ)`): if
-some `w ∈ O` has discriminant `t(w)² - 4 deg w` prime to `ℓ`, every unit of `𝔽_ℓ` is
-`det ρ̄(σ)` for some `σ ∈ G_K`. Otherwise `σ ∈ G_K` exactly when `det ρ̄(σ)` is a square, so
-`δ = c(w) - c(ŵ)` and the quadratic Gauss sum `g` are both multiplied by the Legendre symbol of
-`det ρ̄(σ)`; `δ g` is then rational, and `±(t(w)² - 4 deg w) ℓ`, its square, is the square of an
-integer, which forces `ℓ` to divide the discriminant. -/
+some `w ∈ O` has discriminant `t(w)² - 4 deg w` prime to `ℓ`, every unit of `𝔽_ℓ` is `det ρ̄(σ)` for
+some `σ ∈ G_K`. Otherwise `σ ∈ G_K` exactly when `det ρ̄(σ)` is a square, so `δ = c(w) - c(ŵ)` and
+the quadratic Gauss sum `g` are both multiplied by the Legendre symbol of `det ρ̄(σ)`; `δ g` is then
+rational, and `±(t(w)² - 4 deg w) ℓ`, its square, is the square of an integer, which forces `ℓ` to
+divide the discriminant. -/
 lemma exists_mem_geometricEndFixingSubgroup_det_eq_of_discr (hℓ : ℓ ≠ 2) {w : W.GeometricEnd}
     (hw : ((QuadraticMap.polar (fun h : W.GeometricEnd ↦ (h.degree : ℤ)) w 1 ^ 2 -
       4 * w.degree : ℤ) : ZMod ℓ) ≠ 0) : ∃ σ ∈ W.geometricEndFixingSubgroup,
@@ -573,9 +573,9 @@ lemma exists_modGaloisImageGL_eq_map_conj_upperTriangularPlusMinus (hW : W.HasGe
   rcases W.exists_modGaloisImageGL_eq_map_conj ℓ (bA.map e) b with ⟨P, hP⟩
   exact ⟨P, hP.trans (congrArg _ key)⟩
 
-/-- **For a prime `ℓ` ramified in the CM order, a maximal image over `ℚ` is a Borel subgroup
-exactly when `ℓ ≤ 3`** (LMFDB `ec.maximal_galois_rep`, corrected): it is conjugate to the group of
-matrices `(a b; 0 ±a)`, which is the whole Borel subgroup only for `ℓ ≤ 3`. -/
+/-- **For a prime `ℓ` ramified in the CM order, a maximal image over `ℚ` is a Borel subgroup exactly
+when `ℓ ≤ 3`** (LMFDB `ec.maximal_galois_rep`, corrected): it is conjugate to the group of matrices
+`(a b; 0 ±a)`, which is the whole Borel subgroup only for `ℓ ≤ 3`. -/
 lemma isBorelSubgroup_modGaloisImageGL_iff (hW : W.HasGeometricCM)
     (hℓ : ℓ.IsRamifiedIn W.GeometricEnd) (hmax : W.IsMaximalModGaloisRepresentation ℓ) :
     IsBorelSubgroup (W.modGaloisImageGL ℓ b) ↔ ℓ ≤ 3 := by

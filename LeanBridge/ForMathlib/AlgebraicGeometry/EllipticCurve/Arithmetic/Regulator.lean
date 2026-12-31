@@ -4,18 +4,18 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
 /-!
 # The regulator of an elliptic curve over a number field
 
-Tau Ceti's `WeierstrassCurve.Affine.regulator` is the absolute determinant of the Gram matrix of
-the Néron–Tate pairing `⟨P, Q⟩ = (ĥ(P + Q) - ĥ(P) - ĥ(Q)) / 2` on a basis of `E(K)/E(K)_tors`.
-Over a number field `K` its canonical height `ĥ` is built from Mathlib's height
+Tau Ceti's `WeierstrassCurve.Affine.regulator` is the absolute determinant of the Gram matrix of the
+Néron–Tate pairing `⟨P, Q⟩ = (ĥ(P + Q) - ĥ(P) - ĥ(Q)) / 2` on a basis of `E(K)/E(K)_tors`. Over a
+number field `K` its canonical height `ĥ` is built from Mathlib's height
 `Height.logHeight₁ x = ∑ᵥ [K_v : ℚ_v] log⁺ |x|_v`, which is relative to `K`: it is the
 **non-normalised** canonical height of LMFDB `ec.canonical_height`. So Tau Ceti's regulator is the
 Néron–Tate regulator `Reg_NT(E/K)` of LMFDB `ec.regulator`, the one in the conjecture of Birch and
-Swinnerton-Dyer. The regulator `Reg(E/K)` recorded by the LMFDB is taken with respect to the
-height `ĥ / [K : ℚ]`, which is invariant under base change, and
-`Reg_NT(E/K) = [K : ℚ] ^ r Reg(E/K)` for the rank `r` of `E(K)`.
+Swinnerton-Dyer. The regulator `Reg(E/K)` recorded by the LMFDB is taken with respect to the height
+`ĥ / [K : ℚ]`, which is invariant under base change, and `Reg_NT(E/K) = [K : ℚ] ^ r Reg(E/K)` for
+the rank `r` of `E(K)`.
 
-The pairing is positive definite on `E(K) ⊗ ℝ`, so both regulators are positive. Positivity of
-`ĥ` on the nonzero points of the lattice `E(K)/E(K)_tors` would not suffice for this; what does is
+The pairing is positive definite on `E(K) ⊗ ℝ`, so both regulators are positive. Positivity of `ĥ`
+on the nonzero points of the lattice `E(K)/E(K)_tors` would not suffice for this; what does is
 Northcott finiteness for `ĥ` over a number field, through Tau Ceti's
 `WeierstrassCurve.Affine.posDef_neronTateGramMatrix` and `WeierstrassCurve.Affine.regulator_pos`.
 
@@ -27,8 +27,8 @@ Northcott finiteness for `ĥ` over a number field, through Tau Ceti's
 
 * `WeierstrassCurve.Affine.regulator_eq_pow_mul_normalizedRegulator`:
   `Reg_NT(E/K) = [K : ℚ] ^ r Reg(E/K)`.
-* `WeierstrassCurve.Affine.normalizedRegulator_eq_abs_det`: `Reg(E/K)` is the absolute
-  determinant of the Gram matrix of the normalised height pairing on any basis of `E(K)/E(K)_tors`.
+* `WeierstrassCurve.Affine.normalizedRegulator_eq_abs_det`: `Reg(E/K)` is the absolute determinant
+  of the Gram matrix of the normalised height pairing on any basis of `E(K)/E(K)_tors`.
 * `WeierstrassCurve.Affine.normalizedRegulator_pos`: `Reg(E/K) > 0`.
 * `WeierstrassCurve.Affine.normalizedRegulator_eq_one_of_finrank_eq_zero`: in rank `0`,
   `Reg(E/K) = 1`.
@@ -62,8 +62,8 @@ lemma regulator_eq_pow_mul_normalizedRegulator :
 
 variable [DecidableEq ι] in
 /-- **The normalised regulator is a volume**: on any basis `b` of `E(K)/E(K)_tors` it is the
-absolute determinant of the Gram matrix of the normalised height pairing
-`[K : ℚ]⁻¹ ⟨-, -⟩`. In particular it does not depend on the basis. -/
+absolute determinant of the Gram matrix of the normalised height pairing `[K : ℚ]⁻¹ ⟨-, -⟩`. In
+particular it does not depend on the basis. -/
 lemma normalizedRegulator_eq_abs_det :
     W.normalizedRegulator = |((finrank ℚ K : ℝ)⁻¹ • W.neronTateGramMatrix b).det| := by
   rw [Matrix.det_smul, abs_mul, abs_pow, abs_inv, Nat.abs_cast, normalizedRegulator,
@@ -82,8 +82,8 @@ lemma normalizedRegulator_eq_one_of_finrank_eq_zero (h : finrank ℤ (PointModTo
     W.normalizedRegulator = 1 := by
   rw [normalizedRegulator, W.regulator_eq_one_of_finrank_eq_zero h, h, pow_zero, div_one]
 
-/-- **The rank-one case**: when `E(K)` has rank `1` and the class of `P` generates
-`E(K)/E(K)_tors`, the regulator is the normalised canonical height `ĥ(P) / [K : ℚ]` of `P`. -/
+/-- **The rank-one case**: when `E(K)` has rank `1` and the class of `P` generates `E(K)/E(K)_tors`,
+the regulator is the normalised canonical height `ĥ(P) / [K : ℚ]` of `P`. -/
 lemma normalizedRegulator_eq_canonicalHeight_div (h : finrank ℤ (PointModTorsion W) = 1)
     {P : W.Point} (hP : span ℤ {(torsion ℤ W.Point).mkQ P} = ⊤) :
     W.normalizedRegulator = P.canonicalHeight / finrank ℚ K := by

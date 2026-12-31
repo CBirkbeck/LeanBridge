@@ -18,8 +18,8 @@ arithmetic normalisation of any motivic weight (`AdelicGL2.isBaseChangeOf_arithm
 subfield of `K`.
 
 If `g` is a base change from `F`, then `a_{σ(𝔮)}(g) = a_𝔮(g)` at almost all primes `𝔮` of `K`, for
-every automorphism `σ` of `𝒪_K` over `𝒪_F`, in particular for all `σ ∈ Aut(K)` if `F = ℚ`. For
-every prime this needs strong multiplicity one, which is not proved here.
+every automorphism `σ` of `𝒪_K` over `𝒪_F`, in particular for all `σ ∈ Aut(K)` if `F = ℚ`. For every
+prime this needs strong multiplicity one, which is not proved here.
 
 ## Main definitions
 
@@ -30,9 +30,9 @@ every prime this needs strong multiplicity one, which is not proved here.
 
 * `AdelicGL2.isBaseChangeOf_arithmetic_iff`: the base change relation in the arithmetic
   normalisation of any weight is the same as in the analytic one.
-* `AdelicGL2.IsBaseChangeOf.eventually_heckeEigenvalue_smul_eq` (LMFDB `mf.base_change`): the
-  Hecke eigenvalues of a base change from `F` are invariant under the automorphisms over `F`, at
-  almost all primes.
+* `AdelicGL2.IsBaseChangeOf.eventually_heckeEigenvalue_smul_eq` (LMFDB `mf.base_change`): the Hecke
+  eigenvalues of a base change from `F` are invariant under the automorphisms over `F`, at almost
+  all primes.
 * `AdelicGL2.IsBaseChangeOf.eventually_heckeEigenvalue_aut_smul_eq` (LMFDB `mf.base_change`): the
   last sentence of the knowl, at almost all primes: the Hecke eigenvalues of a base change from `ℚ`
   are invariant under `Aut(K)`.
@@ -150,10 +150,10 @@ private lemma absNorm_smul (σ : G) (𝔮 : Ideal (𝓞 K)) : Ideal.absNorm (σ 
   exact Ideal.absNorm_comap_of_ringEquiv _ _
 
 /-- **The Hecke eigenvalues of a base change are invariant under the automorphisms of the field**
-(LMFDB `mf.base_change`): if `g` is a base change of `f`, then `a_{σ(𝔮)}(g) = a_𝔮(g)` for almost
-all primes `𝔮` of `K` and every automorphism `σ` of `𝒪_K` over `𝒪_F`, given by the action of a
-group `G` such as `Aut(K / F)`. For `F = ℚ`, these are all the automorphisms of `K`. The knowl
-states this at every prime, which follows by strong multiplicity one, not proved here. -/
+(LMFDB `mf.base_change`): if `g` is a base change of `f`, then `a_{σ(𝔮)}(g) = a_𝔮(g)` for almost all
+primes `𝔮` of `K` and every automorphism `σ` of `𝒪_K` over `𝒪_F`, given by the action of a group `G`
+such as `Aut(K / F)`. For `F = ℚ`, these are all the automorphisms of `K`. The knowl states this at
+every prime, which follows by strong multiplicity one, not proved here. -/
 lemma IsBaseChangeOf.eventually_heckeEigenvalue_smul_eq [SMulCommClass G (𝓞 F) (𝓞 K)]
     (h : IsBaseChangeOf 𝔑 ω_f f ω_g g) (σ : G) : ∀ᶠ 𝔮 in cofinite,
       ∀ v v' : HeightOneSpectrum (𝓞 K), v.asIdeal = 𝔮 → v'.asIdeal = σ • 𝔮 →

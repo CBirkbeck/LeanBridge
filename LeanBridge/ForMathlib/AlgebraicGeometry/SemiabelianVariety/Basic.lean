@@ -11,16 +11,16 @@ variety `G` over `K` which is an extension of an abelian variety by a torus: the
 sequence `1 → T → G → A → 1` of commutative group schemes with `A` an abelian variety and `T` a
 torus. Group schemes over `K` are the group objects of `Over (Spec K)`, as for Tau Ceti's abelian
 varieties (`TauCeti.AlgebraicGeometry.AbelianVariety`); a group variety is one that is of finite
-type and geometrically integral over `K` (hence smooth, being a group scheme); the exactness is
-that `G → A` is a faithfully flat homomorphism whose scheme-theoretic kernel (Tau Ceti's kernel in
+type and geometrically integral over `K` (hence smooth, being a group scheme); the exactness is that
+`G → A` is a faithfully flat homomorphism whose scheme-theoretic kernel (Tau Ceti's kernel in
 `Grp (Over (Spec K))`, the fibre over the identity) is `T`. A torus is an affine group scheme
 `Spec H` whose coordinate Hopf algebra `H` is a torus in Tau Ceti's sense
 (`TauCeti.torusCommHopfAlgProperty`): of finite type, and a split torus `K̄[ℤⁿ]` over an algebraic
 closure `K̄`; group schemes are compared with Hopf algebras through Mathlib's `Spec` functor
 `AlgebraicGeometry.hopfSpec`.
 
-Every abelian variety is a semiabelian variety, with the trivial torus (the split torus of rank
-`0`) as kernel of the identity.
+Every abelian variety is a semiabelian variety, with the trivial torus (the split torus of rank `0`)
+as kernel of the identity.
 
 ## Main definitions
 
@@ -37,8 +37,8 @@ Every abelian variety is a semiabelian variety, with the trivial torus (the spli
 * `TauCeti.AlgebraicGeometry.isZero_hopfSpec_self`: the spectrum of the trivial Hopf algebra `K` is
   the trivial group scheme.
 * `TauCeti.AlgebraicGeometry.isTorusGroupScheme_of_isZero`: the trivial group scheme is a torus.
-* The instance `Smooth G.toGrp.X.hom`: a semiabelian variety is smooth over `K`, as a
-  geometrically reduced group scheme locally of finite type over a field.
+* The instance `Smooth G.toGrp.X.hom`: a semiabelian variety is smooth over `K`, as a geometrically
+  reduced group scheme locally of finite type over a field.
 -/
 
 open CategoryTheory Limits AlgebraicGeometry Opposite CartesianMonoidalCategory
@@ -86,10 +86,10 @@ lemma isTorusGroupScheme_of_isZero (hT : IsZero T) : IsTorusGroupScheme K T :=
     ⟨hT.iso (isZero_hopfSpec_self K)⟩⟩
 
 /-- A **semiabelian variety** (LMFDB `av.semiabelian_variety`) over a field `K`: a commutative group
-variety `G` over `K`, i.e. a commutative group scheme over `Spec K` of finite type and
-geometrically integral, together with its presentation as an extension `1 → T → G → A → 1` of an
-abelian variety `A` by a torus `T`: a homomorphism `G → A` of group schemes that is flat and
-surjective, hence faithfully flat, whose kernel `T` is a torus (`IsTorusGroupScheme`). -/
+variety `G` over `K`, i.e. a commutative group scheme over `Spec K` of finite type and geometrically
+integral, together with its presentation as an extension `1 → T → G → A → 1` of an abelian variety
+`A` by a torus `T`: a homomorphism `G → A` of group schemes that is flat and surjective, hence
+faithfully flat, whose kernel `T` is a torus (`IsTorusGroupScheme`). -/
 structure SemiabelianVariety where
   /-- The underlying group scheme `G` over `Spec K`. -/
   toGrp : Grp (Over (Spec (.of K)))
@@ -122,9 +122,9 @@ namespace AbelianVariety
 
 variable {K}
 
-/-- An **abelian variety as a semiabelian variety** (LMFDB `av.semiabelian_variety`): the
-extension of `A` by the trivial torus, through the identity of `A`, whose kernel is the trivial
-group scheme. -/
+/-- An **abelian variety as a semiabelian variety** (LMFDB `av.semiabelian_variety`): the extension
+of `A` by the trivial torus, through the identity of `A`, whose kernel is the trivial group scheme.
+-/
 noncomputable def toSemiabelianVariety (A : AbelianVariety K) : SemiabelianVariety K where
   toGrp := Grp.mk A.toOver
   isCommMonObj := A.isCommMonObj

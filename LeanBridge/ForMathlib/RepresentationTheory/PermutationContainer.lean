@@ -11,8 +11,8 @@ an irreducible representation is contained in it exactly when it occurs in such 
 
 The permutation representation `k[G ⧸ H]` contains an irreducible representation `σ` exactly when
 `σ` has a nonzero `H`-invariant linear form (Frobenius reciprocity). For `H = ⊥` this is the regular
-representation, which therefore contains every irreducible representation of a finite group, so
-that there is a smallest degree of a transitive permutation representation containing it.
+representation, which therefore contains every irreducible representation of a finite group, so that
+there is a smallest degree of a transitive permutation representation containing it.
 
 ## Main definitions
 
@@ -43,13 +43,13 @@ private lemma exists_ne_zero_of_isIrreducible {k G W : Type*} [Field k] [Group G
 variable {k G V W : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V] [AddCommGroup W]
   [Module k W] (ρ : Representation k G V) (σ : Representation k G W) (H : Subgroup G)
 
-/-- A representation `ρ` **contains** a representation `σ` (LMFDB `artin.permutation_container`)
-if `σ` is isomorphic to a subrepresentation of `ρ`, that is, if there is an injective intertwining
-map from `σ` to `ρ`. For an irreducible `σ`, a nonzero intertwining map suffices
+/-- A representation `ρ` **contains** a representation `σ` (LMFDB `artin.permutation_container`) if
+`σ` is isomorphic to a subrepresentation of `ρ`, that is, if there is an injective intertwining map
+from `σ` to `ρ`. For an irreducible `σ`, a nonzero intertwining map suffices
 (`Representation.contains_iff_exists_ne_zero`). For a representation of a finite group in
-characteristic zero, which is a direct sum of irreducible representations by Maschke's theorem,
-this says that `σ` is a direct summand of `ρ`; for an irreducible `σ`, that it occurs in a
-decomposition of `ρ` into irreducible representations, as in the LMFDB. -/
+characteristic zero, which is a direct sum of irreducible representations by Maschke's theorem, this
+says that `σ` is a direct summand of `ρ`; for an irreducible `σ`, that it occurs in a decomposition
+of `ρ` into irreducible representations, as in the LMFDB. -/
 def Contains : Prop :=
   ∃ f : IntertwiningMap σ ρ, Function.Injective f
 
@@ -58,8 +58,8 @@ def Contains : Prop :=
 permutation representation `k[G ⧸ H]` contains `σ`, or `0` if there is none.
 
 A permutation representation `k[X]` of a finite `G`-set `X` is the direct sum of the transitive ones
-`k[G ⧸ H]` given by its orbits, so an irreducible representation contained in `k[X]` is contained
-in one of these, of smaller degree: the least degree of a permutation representation containing an
+`k[G ⧸ H]` given by its orbits, so an irreducible representation contained in `k[X]` is contained in
+one of these, of smaller degree: the least degree of a permutation representation containing an
 irreducible `σ` is attained by a transitive one. For a finite group it exists and is at most `|G|`
 (`Representation.contains_ofMulAction_quotient_bot`). Among the subgroups attaining it, the LMFDB
 chooses one whose image in the symmetric group has the smallest T-number, a database ordering not

@@ -8,9 +8,9 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.PSL.Action
 /-!
 # The Fuchsian group of the Shimura curve `X_H`
 
-Let `B` be a quaternion algebra over `ℚ` with a `ℚ`-algebra map `ι : B → M₂(ℝ)`, `O` an order of
-`B` and `Γ_H^+ ⊆ N_{B^×}(O)` the group of the geometric component `Γ_H^+ \ ℍ` of the Shimura curve
-`X_H` through the points `[τ, 1]` (`LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EllipticPoint`).
+Let `B` be a quaternion algebra over `ℚ` with a `ℚ`-algebra map `ι : B → M₂(ℝ)`, `O` an order of `B`
+and `Γ_H^+ ⊆ N_{B^×}(O)` the group of the geometric component `Γ_H^+ \ ℍ` of the Shimura curve `X_H`
+through the points `[τ, 1]` (`LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.EllipticPoint`).
 Normalizing `ι(γ)` by `√det ι(γ)` sends `Γ_H^+` to `SL₂(ℝ)`, hence to `PSL₂(ℝ)`, with kernel the
 rational scalars: its image is the group `Γ_H^+ / ℚ^×` acting on `ℍ`, the Fuchsian group of this
 component of `X_H`. This file proves that it is discrete in `PSL₂(ℝ)`, and that the elliptic points
@@ -20,9 +20,9 @@ orbits of this Fuchsian group in the sense of Tau Ceti (`Subgroup.ellipticOrbits
 Discreteness: a `ℤ`-basis `x₁, …, x₄` of `O` gives an `ℝ`-basis `ι(x₁), …, ι(x₄)` of `M₂(ℝ)`
 (`Subalgebra.realBasis`), in which conjugation by `ι(γ)`, `γ ∈ Γ_H^+`, has an integral matrix since
 it preserves `O`. The matrix of conjugation by `s ∈ SL₂(ℝ)` in this basis depends continuously on
-`s` and only on the class of `s` in `PSL₂(ℝ)`, and it is the identity matrix at `s = 1`. In the
-open neighbourhood of `1` where its entries are within `1/2` of those of the identity, an element of
-the image of `Γ_H^+` has an integral matrix, hence the identity matrix, hence is central, that is,
+`s` and only on the class of `s` in `PSL₂(ℝ)`, and it is the identity matrix at `s = 1`. In the open
+neighbourhood of `1` where its entries are within `1/2` of those of the identity, an element of the
+image of `Γ_H^+` has an integral matrix, hence the identity matrix, hence is central, that is,
 trivial in `PSL₂(ℝ)`.
 
 ## Main definitions
@@ -36,11 +36,11 @@ trivial in `PSL₂(ℝ)`.
 
 * `Subalgebra.shimuraGammaPlusToPSL_smul`: `Γ_H^+` acts on `ℍ` through its image in `PSL₂(ℝ)`.
 * `Subalgebra.ker_shimuraGammaPlusToPSL`: the kernel is the group of the rational scalars.
-* `Subalgebra.discreteTopology_shimuraFuchsianGroup`: the image of `Γ_H^+` in `PSL₂(ℝ)` is
-  discrete, for an order `O` of a quaternion algebra `B` over `ℚ`.
+* `Subalgebra.discreteTopology_shimuraFuchsianGroup`: the image of `Γ_H^+` in `PSL₂(ℝ)` is discrete,
+  for an order `O` of a quaternion algebra `B` over `ℚ`.
 * `Subalgebra.quotientMk_mem_ellipticOrbits_shimuraFuchsianGroup_iff` (LMFDB
-  `shimcurve.elliptic_points`): the elliptic orbits of the Fuchsian group are the elliptic points
-  of `X_H`.
+  `shimcurve.elliptic_points`): the elliptic orbits of the Fuchsian group are the elliptic points of
+  `X_H`.
 * `Subalgebra.natCard_stabilizer_shimuraFuchsianGroup_mem` (LMFDB `shimcurve.elliptic_points`): the
   point stabilizers of the Fuchsian group have order `1`, `2`, `3`, `4` or `6`.
 -/
@@ -99,8 +99,8 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] {O : Subalgebra ℤ B} {μ : B}
   (γ : O.shimuraGammaPlus μ H ι) (τ : ℍ)
 
 variable (μ H ι) in
-/-- The homomorphism `Γ_H^+ → GL₂(ℝ)^+` given by the `ℚ`-algebra map `ι : B → M₂(ℝ)`, the
-elements of `Γ_H^+` having positive norm. -/
+/-- The homomorphism `Γ_H^+ → GL₂(ℝ)^+` given by the `ℚ`-algebra map `ι : B → M₂(ℝ)`, the elements
+of `Γ_H^+` having positive norm. -/
 noncomputable def shimuraGammaPlusToGLPos : O.shimuraGammaPlus μ H ι →* GL(2, ℝ)⁺ :=
   ((O.normalizerToGL ι).comp (O.shimuraGammaPlus μ H ι).subtype).codRestrict _
     fun γ ↦ (Subgroup.mem_inf.mp γ.2).2
@@ -131,16 +131,16 @@ lemma shimuraGammaPlusToPSL_eq_one_iff :
   simp only [← shimuraGammaPlusToPSL_smul]
   exact ⟨fun h τ ↦ by rw [h, one_smul], fun h ↦ eq_of_smul_eq_smul fun τ ↦ by rw [h, one_smul]⟩
 
-/-- **The kernel of `Γ_H^+ → PSL₂(ℝ)` is the group of the rational scalars**, for `B` central
-simple over `ℚ`, so that the Fuchsian group of `X_H` is `Γ_H^+ / ℚ^×`. -/
+/-- **The kernel of `Γ_H^+ → PSL₂(ℝ)` is the group of the rational scalars**, for `B` central simple
+over `ℚ`, so that the Fuchsian group of `X_H` is `Γ_H^+ / ℚ^×`. -/
 lemma ker_shimuraGammaPlusToPSL : (O.shimuraGammaPlusToPSL μ H ι).ker =
     O.normalizerRatUnits.subgroupOf (O.shimuraGammaPlus μ H ι) := by
   ext γ
   rw [MonoidHom.mem_ker, shimuraGammaPlusToPSL_eq_one_iff, Subgroup.mem_subgroupOf]
 
-/-- **The Fuchsian group of the Shimura curve `X_H` is discrete**: the image of `Γ_H^+` in
-`PSL₂(ℝ)` is a discrete subgroup, for an order `O` of a quaternion algebra `B` over `ℚ` and any
-`ℚ`-algebra map `ι : B → M₂(ℝ)`. -/
+/-- **The Fuchsian group of the Shimura curve `X_H` is discrete**: the image of `Γ_H^+` in `PSL₂(ℝ)`
+is a discrete subgroup, for an order `O` of a quaternion algebra `B` over `ℚ` and any `ℚ`-algebra
+map `ι : B → M₂(ℝ)`. -/
 lemma discreteTopology_shimuraFuchsianGroup (hB : finrank ℚ B = 4) (hO : O.IsQuaternionOrder) :
     DiscreteTopology (O.shimuraFuchsianGroup μ H ι) := by
   have : IsFullLattice ℚ (toSubmodule O) := hO

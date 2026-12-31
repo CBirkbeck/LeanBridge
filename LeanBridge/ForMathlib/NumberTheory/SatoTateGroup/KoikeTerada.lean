@@ -4,11 +4,11 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.MomentMatrix
 # The Koike–Terada determinant is Weyl's character formula for `USp(2g)`
 
 Let `λ` be a partition with at most `g` parts, `λ'` its conjugate, and let `e_k` be the elementary
-symmetric functions of `x₁^{±1}, …, x_g^{±1}`. This file proves the identity
-`det(e_{λ'ᵢ - i + j} - e_{λ'ᵢ - i - j}) · det(x_j^{g - i + 1} - x_j^{-(g - i + 1)}) =
-det(x_j^{λᵢ + g - i + 1} - x_j^{-(λᵢ + g - i + 1)})`
-(`SatoTateGroup.symplecticSchur_mul_det`) of Koike and Terada: the symplectic Schur function
-`SatoTateGroup.symplecticSchur` is the quotient in Weyl's character formula for `USp(2g)`.
+symmetric functions of `x₁^{±1}, …, x_g^{±1}`. This file proves the identity `det(e_{λ'ᵢ - i + j} -
+e_{λ'ᵢ - i - j}) · det(x_j^{g - i + 1} - x_j^{-(g - i + 1)}) = det(x_j^{λᵢ + g - i + 1} -
+x_j^{-(λᵢ + g - i + 1)})` (`SatoTateGroup.symplecticSchur_mul_det`) of Koike and Terada: the
+symplectic Schur function `SatoTateGroup.symplecticSchur` is the quotient in Weyl's character
+formula for `USp(2g)`.
 
 The proof is linear algebra. With `ẽ_m = e_{g + m}`, the semi-infinite symmetric matrix
 `B_{a, b} = ẽ_{a - b} - ẽ_{a + b}`, `a, b ≥ 1`, has `(-1)^b (x_k^b - x_k^{-b})` in its kernel for
@@ -619,11 +619,11 @@ lemma prod_neg_one_pow_add_one : ∏ i : Fin (∑ k, c k), (-1 : ℂ) ^ (g + (i 
   simp only [conjugatePosition]
   omega
 
-/-- **The identity of Koike and Terada**: the symplectic Schur function of `x₁^{±1}, …, x_g^{±1}`
-is the quotient in Weyl's character formula for `USp(2g)`, for the dominant weight with exponent
-vector `c`, that is,
-`sp_λ · det(x_j^{g - i} - x_j^{-(g - i)}) = det(x_j^{λᵢ + g - i} - x_j^{-(λᵢ + g - i)})`
-with `0`-based indices `i`. -/
+/-- **The identity of Koike and Terada**: the symplectic Schur function of `x₁^{±1}, …, x_g^{±1}` is
+the quotient in Weyl's character formula for `USp(2g)`, for the dominant weight with exponent vector
+`c`, that is,
+`sp_λ · det(x_j^{g - i} - x_j^{-(g - i)}) = det(x_j^{λᵢ + g - i} - x_j^{-(λᵢ + g - i)})` with
+`0`-based indices `i`. -/
 lemma symplecticSchur_mul_det (hx : ∀ j, x j ≠ 0) :
     symplecticSchur c (torusEigenvalues x) * (of fun i j : Fin g ↦ weylEntry x j (g - i)).det =
       (of fun i j : Fin g ↦ weylEntry x j (highestWeight c i + g - i)).det := by

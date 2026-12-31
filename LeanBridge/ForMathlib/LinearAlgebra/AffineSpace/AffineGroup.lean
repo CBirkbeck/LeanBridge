@@ -53,8 +53,8 @@ lemma mem_affineSpecialLinearGroup_iff {g : V ≃ᵃ[R] V} :
   rw [affineSpecialLinearGroup, MonoidHom.mem_ker, MonoidHom.comp_apply, linearHom_apply,
     Units.ext_iff, LinearEquiv.coe_det, Units.val_one]
 
-/-- **An affine automorphism of `R^ι` is `x ↦ M x + v`**, with `M` the matrix of its linear part
-and `v` the image of `0`. -/
+/-- **An affine automorphism of `R^ι` is `x ↦ M x + v`**, with `M` the matrix of its linear part and
+`v` the image of `0`. -/
 lemma apply_eq_mulVec_add (x : ι → R) :
     f x = LinearMap.toMatrix' (f.linear : (ι → R) →ₗ[R] (ι → R)) *ᵥ x + f 0 := by
   rw [LinearMap.toMatrix'_mulVec]
@@ -79,13 +79,13 @@ lemma mem_affineSpecialLinearGroup_iff_det : f ∈ affineSpecialLinearGroup R (�
 
 variable (l R) in
 /-- The **affine symplectic group** `ASp(2m, R)` (LMFDB `group.affine_symplectic`) of
-`R^{2m} = R^{l ⊕ l}`, `m` the cardinality of `l`: the subgroup of the affine general linear group
-of the affine automorphisms `x ↦ M x + v` whose linear part `M` lies in the symplectic group
+`R^{2m} = R^{l ⊕ l}`, `m` the cardinality of `l`: the subgroup of the affine general linear group of
+the affine automorphisms `x ↦ M x + v` whose linear part `M` lies in the symplectic group
 `Sp(2m, R)` (Mathlib's `Matrix.symplecticGroup l R`, the matrices with `M J Mᵀ = J`, as Tau Ceti's
 subgroup `TauCeti.GLSymplectic l R` of `GL_{2m}(R)`). Mathlib's `J` is minus the LMFDB's example
 form `Ω`, and `M J Mᵀ = J` is equivalent to `Mᵀ J M = J`, so this is the LMFDB's condition
-`Mᵀ Ω M = Ω`. For `R = GaloisField p r` with `r ≠ 0` and `l = Fin m`, it is the LMFDB's
-`ASp(n, q)` with `n = 2m` and `q = p ^ r`. -/
+`Mᵀ Ω M = Ω`. For `R = GaloisField p r` with `r ≠ 0` and `l = Fin m`, it is the LMFDB's `ASp(n, q)`
+with `n = 2m` and `q = p ^ r`. -/
 def affineSymplecticGroup : Subgroup ((l ⊕ l → R) ≃ᵃ[R] (l ⊕ l → R)) :=
   (TauCeti.GLSymplectic l R).comap linearMatrixHom
 

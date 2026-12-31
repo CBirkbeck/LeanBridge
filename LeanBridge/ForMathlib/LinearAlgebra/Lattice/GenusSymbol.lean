@@ -6,18 +6,18 @@ import TauCeti.NumberTheory.IntegralLattice.Localization.Ideals
 # The Conway genus symbol of an integral lattice: type, signature and Jordan ranks
 
 The Conway genus symbol (LMFDB `lattice.conway_genus_symbol`; Conway and Sloane, *Sphere Packings,
-Lattices and Groups*, Chapter 15, §7) of a nondegenerate integral lattice `L` is an invariant of
-its genus, written `I_{r,s}(⋯)` or `II_{r,s}(⋯)`: the Roman numeral is the type of `L`, `II` when
-`L` is even and `I` when it is odd, `(r, s)` is the signature of `L`, and `(⋯)` collects, for each
-prime `p`, the `p`-adic symbol of `L`. For a `p`-adic Jordan decomposition
-`L ⊗ ℤ_p = ⊕_q q f_q`, over the powers `q = p^k`, with unimodular forms `f_q`, the `p`-adic symbol
-records for each `q` the rank `n_q` of `f_q` and a sign `ε_q`, the Legendre symbol of `det f_q`
-(the Jacobi symbol `(2 | det f_q)` when `p = 2`), and when `p = 2` the type `I` or `II` of `f_q`
-and the oddity of `f_q` if it has type `I`, up to the rules of Conway and Sloane (compartments,
-trains, oddity fusion and sign walking) which make it a genus invariant.
+Lattices and Groups*, Chapter 15, §7) of a nondegenerate integral lattice `L` is an invariant of its
+genus, written `I_{r,s}(⋯)` or `II_{r,s}(⋯)`: the Roman numeral is the type of `L`, `II` when `L` is
+even and `I` when it is odd, `(r, s)` is the signature of `L`, and `(⋯)` collects, for each prime
+`p`, the `p`-adic symbol of `L`. For a `p`-adic Jordan decomposition `L ⊗ ℤ_p = ⊕_q q f_q`, over the
+powers `q = p^k`, with unimodular forms `f_q`, the `p`-adic symbol records for each `q` the rank
+`n_q` of `f_q` and a sign `ε_q`, the Legendre symbol of `det f_q` (the Jacobi symbol `(2 | det f_q)`
+when `p = 2`), and when `p = 2` the type `I` or `II` of `f_q` and the oddity of `f_q` if it has type
+`I`, up to the rules of Conway and Sloane (compartments, trains, oddity fusion and sign walking)
+which make it a genus invariant.
 
-Only part of the symbol is formalised here: the type, the signature and the ranks `n_q`, which
-Tau Ceti shows not to depend on the Jordan decomposition. All three are genus invariants
+Only part of the symbol is formalised here: the type, the signature and the ranks `n_q`, which Tau
+Ceti shows not to depend on the Jordan decomposition. All three are genus invariants
 (`TauCeti.IntegralLattice.SameGenus.conwayGenusSymbolCore_eq`; for the type, this is Tau Ceti's
 `TauCeti.IntegralLattice.SameGenus.isEven_iff`). The signs `ε_q` at the odd primes and the dyadic
 types are genus invariants by `LeanBridge.ForMathlib.LinearAlgebra.Lattice.GenusSymbolSign`, and so
@@ -40,8 +40,8 @@ signature determine the genus is proved at the odd primes
 ## Main results
 
 * `TauCeti.IntegralLattice.jordanRank_eq`: the Jordan ranks can be read off any Jordan splitting.
-* `TauCeti.IntegralLattice.SameGenus.conwayGenusSymbolCore_eq`: the type, signature and Jordan
-  ranks are genus invariants.
+* `TauCeti.IntegralLattice.SameGenus.conwayGenusSymbolCore_eq`: the type, signature and Jordan ranks
+  are genus invariants.
 -/
 
 open Module
@@ -70,31 +70,30 @@ inductive ConwayType
   deriving DecidableEq
 
 open scoped Classical in
-/-- The type `I` or `II` of an integral lattice `L` in its Conway genus symbol: `II` if `L` is
-even, `I` if it is odd. -/
+/-- The type `I` or `II` of an integral lattice `L` in its Conway genus symbol: `II` if `L` is even,
+`I` if it is odd. -/
 noncomputable def conwayType : ConwayType :=
   if L.IsEven then .II else .I
 
 /-- The part of the **Conway genus symbol** `I_{r,s}(⋯)` or `II_{r,s}(⋯)` (LMFDB
 `lattice.conway_genus_symbol`) formalised here: the type, the signature `(r, s)`, and for every
 prime `p` and `k ≥ 0` the rank `n_q` of the `q`-modular constituent of the `p`-adic Jordan
-decompositions, `q = p ^ k`. The signs `ε_q` and the dyadic types and oddities are not
-included. -/
+decompositions, `q = p ^ k`. The signs `ε_q` and the dyadic types and oddities are not included. -/
 @[ext]
 structure ConwayGenusSymbolCore where
   /-- The type, `I` or `II`. -/
   type : ConwayType
   /-- The signature `(r, s)`. -/
   signature : ℕ × ℕ
-  /-- The rank `n_q` of the constituent of scale `q = p ^ k` of the `p`-adic Jordan
-  decompositions. -/
+  /-- The rank `n_q` of the constituent of scale `q = p ^ k` of the `p`-adic Jordan decompositions.
+  -/
   jordanRank : Nat.Primes → ℕ → ℕ
 
 variable [L.IsNondegenerate] [M.IsNondegenerate] (p : ℕ) [Fact p.Prime] (k : ℕ)
 
 /-- The **Jordan rank** `n_q` of a nondegenerate integral lattice `L` at `q = p ^ k`: the rank of
-the `p ^ k`-modular constituent of a `p`-adic Jordan splitting of `L`, which does not depend on
-the splitting (`jordanRank_eq`). -/
+the `p ^ k`-modular constituent of a `p`-adic Jordan splitting of `L`, which does not depend on the
+splitting (`jordanRank_eq`). -/
 noncomputable def jordanRank : ℕ :=
   finrank ℤ_[p] ((L.exists_isJordanSplitting_localIntegralForm p L.form_nondegenerate).choose k)
 

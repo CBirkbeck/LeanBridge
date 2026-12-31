@@ -6,30 +6,29 @@ import TauCeti.NumberTheory.ModularForms.Newforms.Fricke
 /-!
 # The functional equation of the L-function of a newform
 
-Let `f ∈ S_k^new(N, χ)` be a newform with `q`-expansion `f(z) = ∑ aₙ n^((k-1)/2) qⁿ`. Its
-L-function in the analytic normalisation is `L(s, f) = ∑ aₙ n^(-s)`, and its completed L-function
+Let `f ∈ S_k^new(N, χ)` be a newform with `q`-expansion `f(z) = ∑ aₙ n^((k-1)/2) qⁿ`. Its L-function
+in the analytic normalisation is `L(s, f) = ∑ aₙ n^(-s)`, and its completed L-function
 `Λ(s, f) = N^(s/2) Γ_ℂ(s + (k-1)/2) L(s, f)` satisfies the functional equation
 `Λ(s, f) = ε Λ̄(1 - s, f)`, where `Λ̄(s, f) = conj (Λ(conj s, f))` is the completed L-function of
-the dual form `f_ρ`, the newform with the complex-conjugate coefficients, and `ε` is the sign of
-the functional equation (LMFDB `cmf.lfunction`). Here `ε = i^k λ_N(f)`, where `λ_N(f)` is the
+the dual form `f_ρ`, the newform with the complex-conjugate coefficients, and `ε` is the sign of the
+functional equation (LMFDB `cmf.lfunction`). Here `ε = i^k λ_N(f)`, where `λ_N(f)` is the
 pseudo-eigenvalue of the Fricke involution, `𝒲_N f = λ_N(f) f_ρ` (Tau Ceti's
 `HeckeRing.GL2.Newform.frickePseudoEigenvalue`).
 
-The functional equation follows from Hecke's two-form equation
-`Λ_N(k - s, f) = i^k Λ_N(s, 𝒲_N f)` of Tau Ceti
-(`CuspForm.frickeCompletedL_functional_equation_gamma1`) in the classical normalisation, the
-pseudo-eigenvalue equation, and the fact that the completed L-function of `f_ρ` is the reflection
-of that of `f`: on the imaginary axis `f_ρ(it) = conj (f(it))`, so the Mellin transforms are
-conjugate. The Euler product is Tau Ceti's `HeckeRing.GL2.Newform.L_eulerProduct_tprod`, in the
+The functional equation follows from Hecke's two-form equation `Λ_N(k - s, f) = i^k Λ_N(s, 𝒲_N f)`
+of Tau Ceti (`CuspForm.frickeCompletedL_functional_equation_gamma1`) in the classical normalisation,
+the pseudo-eigenvalue equation, and the fact that the completed L-function of `f_ρ` is the
+reflection of that of `f`: on the imaginary axis `f_ρ(it) = conj (f(it))`, so the Mellin transforms
+are conjugate. The Euler product is Tau Ceti's `HeckeRing.GL2.Newform.L_eulerProduct_tprod`, in the
 classical normalisation, rewritten here in the analytic one.
 
-The LMFDB says that the sign is `±1` for trivial character, proved here, and that "in general it
-is a root of unity". The latter is not true: what holds is `|ε| = 1`, proved here. For a newform
-`f` of level `1` and a primitive character `ψ` modulo a prime `p`, the twist `f ⊗ ψ` is a newform
-of level `p²` whose sign is a root of unity times `τ(ψ)² / p` (Atkin–Li), and for the cubic
-characters `ψ` modulo `7`, `τ(ψ)² / 7` is not a root of unity: its cube is `J(ψ, ψ)² / 7`, which
-is not an algebraic integer, as the Jacobi sum `J(ψ, ψ)` generates one of the two distinct primes
-of `ℤ[ζ₃]` above `7`.
+The LMFDB says that the sign is `±1` for trivial character, proved here, and that "in general it is
+a root of unity". The latter is not true: what holds is `|ε| = 1`, proved here. For a newform `f` of
+level `1` and a primitive character `ψ` modulo a prime `p`, the twist `f ⊗ ψ` is a newform of level
+`p²` whose sign is a root of unity times `τ(ψ)² / p` (Atkin–Li), and for the cubic characters `ψ`
+modulo `7`, `τ(ψ)² / 7` is not a root of unity: its cube is `J(ψ, ψ)² / 7`, which is not an
+algebraic integer, as the Jacobi sum `J(ψ, ψ)` generates one of the two distinct primes of `ℤ[ζ₃]`
+above `7`.
 
 ## Main definitions
 
@@ -89,25 +88,25 @@ namespace HeckeRing.GL2.Newform
 
 variable {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k)
 
-/-- The **normalised coefficients** `aₙ = Aₙ / n^((k-1)/2)` (LMFDB `cmf.lfunction`) of a newform
-`f` of weight `k` with `q`-expansion `f = ∑ Aₙ qⁿ`, so that `f(z) = ∑ aₙ n^((k-1)/2) qⁿ`. -/
+/-- The **normalised coefficients** `aₙ = Aₙ / n^((k-1)/2)` (LMFDB `cmf.lfunction`) of a newform `f`
+of weight `k` with `q`-expansion `f = ∑ Aₙ qⁿ`, so that `f(z) = ∑ aₙ n^((k-1)/2) qⁿ`. -/
 noncomputable def analyticCoeff (n : ℕ) : ℂ :=
   (UpperHalfPlane.qExpansion 1 f.toCuspForm).coeff n / (n : ℂ) ^ (((k : ℂ) - 1) / 2)
 
-/-- The **L-function** `L(s, f)` (LMFDB `cmf.lfunction`) of a newform `f` of positive weight `k`,
-in the analytic normalisation: `L(s, f) = ∑ aₙ n^(-s)` for the normalised coefficients
-`aₙ = Aₙ / n^((k-1)/2)` (`analyticCoeff`, `hasSum_analyticL`), continued to an entire function.
-It is Mathlib's `ModularForm.L`, in the classical normalisation, at `s + (k-1)/2`. -/
+/-- The **L-function** `L(s, f)` (LMFDB `cmf.lfunction`) of a newform `f` of positive weight `k`, in
+the analytic normalisation: `L(s, f) = ∑ aₙ n^(-s)` for the normalised coefficients
+`aₙ = Aₙ / n^((k-1)/2)` (`analyticCoeff`, `hasSum_analyticL`), continued to an entire function. It
+is Mathlib's `ModularForm.L`, in the classical normalisation, at `s + (k-1)/2`. -/
 noncomputable def analyticL (hk : 0 < k) (s : ℂ) : ℂ :=
   ModularForm.L hk f.toCuspForm (s + ((k : ℂ) - 1) / 2)
 
 /-- The **completed L-function** `Λ(s, f) = N^(s/2) Γ_ℂ(s + (k-1)/2) L(s, f)` (LMFDB
 `cmf.lfunction`) of a newform `f` of level `N` and weight `k`, in the analytic normalisation
 (`analyticCompletedL_eq_cpow_mul_Gammaℂ_mul_analyticL`). It is defined through Tau Ceti's entire
-completed L-function `Λ_N(s, f) = N^(s/2) (2π)^(-s) Γ(s) L(s, f)` of the classical
-normalisation, as `Λ(s, f) = 2 N^(-(k-1)/4) Λ_N(s + (k-1)/2, f)`: this is the product formula
-wherever `Γ_ℂ(s + (k-1)/2)` has no pole, and its entire continuation elsewhere, where the product
-formula would take Mathlib's junk value of `Γ` at its poles. -/
+completed L-function `Λ_N(s, f) = N^(s/2) (2π)^(-s) Γ(s) L(s, f)` of the classical normalisation, as
+`Λ(s, f) = 2 N^(-(k-1)/4) Λ_N(s + (k-1)/2, f)`: this is the product formula wherever
+`Γ_ℂ(s + (k-1)/2)` has no pole, and its entire continuation elsewhere, where the product formula
+would take Mathlib's junk value of `Γ` at its poles. -/
 noncomputable def analyticCompletedL (s : ℂ) : ℂ :=
   2 * ((N : ℝ) ^ (-((k : ℝ) - 1) / 4) : ℝ) *
     f.toCuspForm.frickeCompletedL (N.toPNat (NeZero.pos N)) (s + ((k : ℂ) - 1) / 2)
@@ -183,8 +182,8 @@ lemma analyticL_eulerProduct (hk : 0 < k) (hs : 3 / 2 < s.re) : ∏' p : Nat.Pri
   rw [analyticCoeff, mul_assoc (f.dirichletLift p.val), h₂, h₁]
   ring1
 
-/-- **The completed L-function is `N^(s/2) Γ_ℂ(s + (k-1)/2) L(s, f)`** wherever
-`Γ_ℂ(s + (k-1)/2)` has no pole, that is unless `s + (k-1)/2` is an integer `≤ 0`. -/
+/-- **The completed L-function is `N^(s/2) Γ_ℂ(s + (k-1)/2) L(s, f)`** wherever `Γ_ℂ(s + (k-1)/2)`
+has no pole, that is unless `s + (k-1)/2` is an integer `≤ 0`. -/
 lemma analyticCompletedL_eq_cpow_mul_Gammaℂ_mul_analyticL (hk : 0 < k)
     (hs : ∀ m : ℕ, s + ((k : ℂ) - 1) / 2 ≠ -m) : f.analyticCompletedL s =
     (N : ℂ) ^ (s / 2) * Gammaℂ (s + ((k : ℂ) - 1) / 2) * f.analyticL hk s := by

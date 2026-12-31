@@ -10,32 +10,32 @@ import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 
 Let `M_k(N, χ)` be the space of modular forms of weight `k`, level `N` and character `χ`. Its old
 subspace `M_k^old(N, χ)` is the span of the images of the maps `M_k(M, χ_M) → M_k(N, χ)`,
-`f(z) ↦ f(dz)`, for the proper divisors `M` of `N`, the characters `χ_M` modulo `M` inducing `χ`
-and the divisors `d` of `N / M`. The old Eisenstein subspace `E_k^old(N, χ)` is the span of the
-images of the Eisenstein subspaces `E_k(M, χ_M)` under the same maps, and the new Eisenstein
-subspace `E_k^new(N, χ)` is the span of the Eisenstein series `E_k^{χ₁, χ₂}` with `χ₁ χ₂ = χ`
-whose levels `N₁ N₂` are exactly `N`. In weight `2` and trivial character the series `E_2^{1, 1}`
-is not holomorphic, and the LMFDB says that `E_2^new(N, 1)` is spanned by `E₂(z) - p E₂(pz)` when
-`N = p` is prime and is zero otherwise. That is only its part coming from `E_2^{1, 1}`: it also
-contains the `E_2^{ψ, ψ⁻¹}` for the nontrivial primitive characters `ψ` of conductor `m` with
-`m² = N`, so that for example `E_2^new(9, 1)` is spanned by `E_2^{ψ, ψ}` for the quadratic
-character `ψ` modulo `3`. The Eisenstein newforms are the normalised Hecke eigenforms in
-`E_k^new(N, χ)` (`ModularForm.EisensteinNewform`, in every weight).
+`f(z) ↦ f(dz)`, for the proper divisors `M` of `N`, the characters `χ_M` modulo `M` inducing `χ` and
+the divisors `d` of `N / M`. The old Eisenstein subspace `E_k^old(N, χ)` is the span of the images
+of the Eisenstein subspaces `E_k(M, χ_M)` under the same maps, and the new Eisenstein subspace
+`E_k^new(N, χ)` is the span of the Eisenstein series `E_k^{χ₁, χ₂}` with `χ₁ χ₂ = χ` whose levels
+`N₁ N₂` are exactly `N`. In weight `2` and trivial character the series `E_2^{1, 1}` is not
+holomorphic, and the LMFDB says that `E_2^new(N, 1)` is spanned by `E₂(z) - p E₂(pz)` when `N = p`
+is prime and is zero otherwise. That is only its part coming from `E_2^{1, 1}`: it also contains the
+`E_2^{ψ, ψ⁻¹}` for the nontrivial primitive characters `ψ` of conductor `m` with `m² = N`, so that
+for example `E_2^new(9, 1)` is spanned by `E_2^{ψ, ψ}` for the quadratic character `ψ` modulo `3`.
+The Eisenstein newforms are the normalised Hecke eigenforms in `E_k^new(N, χ)`
+(`ModularForm.EisensteinNewform`, in every weight).
 
-The cuspidal old and new subspaces, and the decomposition `S_k(N, χ) = S_k^old ⊕ S_k^new`, are
-Tau Ceti's `TauCeti.cuspFormsOld`, `TauCeti.cuspFormsNew` and
-`TauCeti.sup_cuspFormsOld_cuspFormsNew_inf_cuspFormCharSpace`, at a fixed character by
-intersection with `cuspFormCharSpace k χ`.
+The cuspidal old and new subspaces, and the decomposition `S_k(N, χ) = S_k^old ⊕ S_k^new`, are Tau
+Ceti's `TauCeti.cuspFormsOld`, `TauCeti.cuspFormsNew` and
+`TauCeti.sup_cuspFormsOld_cuspFormsNew_inf_cuspFormCharSpace`, at a fixed character by intersection
+with `cuspFormCharSpace k χ`.
 
-The new Eisenstein subspace is defined here only from Tau Ceti's Eisenstein series `E_k^{χ₁, χ₂}`
-in weight at least `3` (`TauCeti.EisensteinSeries.CharIndex.form`) and the corrected series
+The new Eisenstein subspace is defined here only from Tau Ceti's Eisenstein series `E_k^{χ₁, χ₂}` in
+weight at least `3` (`TauCeti.EisensteinSeries.CharIndex.form`) and the corrected series
 `E₂(z) - t E₂(tz)` in weight `2` (`TauCeti.EisensteinSeries.correctedE2`). With the Eisenstein
 subspace read as the span of the Eisenstein series, the old and new Eisenstein subspaces in every
 weight and the decomposition `E_k(N, χ) = E_k^old ⊕ E_k^new` are in
 `LeanBridge.ForMathlib.NumberTheory.ModularForms.Eisenstein.SpanNewOld`
 (`ModularForm.eisensteinSpanOld`, `ModularForm.eisensteinSpanNew`). For the Petersson-orthogonal
-complement of the cusp forms the decomposition also needs the Petersson orthogonality of
-Eisenstein series and cusp forms, which is proved in every weight `k ≥ 1`
+complement of the cusp forms the decomposition also needs the Petersson orthogonality of Eisenstein
+series and cusp forms, which is proved in every weight `k ≥ 1`
 (`ModularForm.comap_eisensteinSpan_eq_eisensteinFormCharSpace_of_ne_zero`);
 `ModularForm.eisensteinFormsOld` is then `ModularForm.eisensteinSpanOld`
 (`ModularForm.eisensteinFormsOld_eq_eisensteinSpanOld`).
@@ -43,8 +43,8 @@ Eisenstein series and cusp forms, which is proved in every weight `k ≥ 1`
 ## Main definitions
 
 * `ModularForm.modFormsOld` (LMFDB `cmf.subspaces`): the old subspace `M_k^old(N, χ)`.
-* `ModularForm.eisensteinFormsOld` (LMFDB `cmf.eisenstein_newspace`): the old Eisenstein
-  subspace `E_k^old(N, χ)`.
+* `ModularForm.eisensteinFormsOld` (LMFDB `cmf.eisenstein_newspace`): the old Eisenstein subspace
+  `E_k^old(N, χ)`.
 * `ModularForm.eisensteinFormsNewWeightTwo` (LMFDB `cmf.eisenstein_newspace`): the part of the new
   Eisenstein subspace `E_2^new(N, 1)` of weight `2` and trivial character coming from `E₂`.
 
@@ -55,8 +55,8 @@ Eisenstein newforms of LMFDB `cmf.eisenstein_newform` are `ModularForm.Eisenstei
 ## Main results
 
 * `ModularForm.modFormsOld_le_modFormCharSpace`: `M_k^old(N, χ) ⊆ M_k(N, χ)`.
-* `ModularForm.map_cuspFormsOld_inf_le_modFormsOld`: the cuspidal old forms of character `χ` are
-  old forms.
+* `ModularForm.map_cuspFormsOld_inf_le_modFormsOld`: the cuspidal old forms of character `χ` are old
+  forms.
 * `ModularForm.eisensteinFormsOld_le_modFormsOld`: `E_k^old(N, χ) ⊆ M_k^old(N, χ)`.
 * `ModularForm.eisensteinFormsNewWeightTwo_le_modFormCharSpace`: `E_2^new(N, 1) ⊆ M_2(N, 1)`.
 -/
@@ -149,13 +149,13 @@ variable (k : ℕ) (χ : (ZMod N)ˣ →* ℂˣ) (hk : 3 ≤ (k : ℤ))
 
 /-- The **new Eisenstein subspace** `E_k^new(N, χ)` (LMFDB `cmf.eisenstein_newspace`) in weight
 `k ≥ 3`: the span of the Eisenstein series `E_k^{χ₁, χ₂}` (Tau Ceti's
-`TauCeti.EisensteinSeries.CharIndex.form`, normalised to have first Fourier coefficient `1`) for
-the pairs of primitive characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂` with `N₁ N₂ = N`,
-`χ₁ χ₂ = χ` and the parity of weight `k`, not raised to a higher level. It lies in `M_k(N, χ)`
+`TauCeti.EisensteinSeries.CharIndex.form`, normalised to have first Fourier coefficient `1`) for the
+pairs of primitive characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂` with `N₁ N₂ = N`, `χ₁ χ₂ = χ`
+and the parity of weight `k`, not raised to a higher level. It lies in `M_k(N, χ)`
 (`eisensteinFormsNew_le_modFormCharSpace`); that it lies in `E_k(N, χ)` is the Petersson
 orthogonality of Eisenstein series and cusp forms
-(`ModularForm.eisensteinSpanNew_le_eisensteinFormSubmodule`). It is the new subspace of the span
-of the Eisenstein series, `ModularForm.eisensteinSpanNew`, defined in every weight
+(`ModularForm.eisensteinSpanNew_le_eisensteinFormSubmodule`). It is the new subspace of the span of
+the Eisenstein series, `ModularForm.eisensteinSpanNew`, defined in every weight
 (`ModularForm.eisensteinSpanNew_eq_eisensteinFormsNew`). -/
 @[deprecated "use `ModularForm.eisensteinSpanNew`" (since := "2026-12-02")]
 noncomputable def eisensteinFormsNew : Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) k) :=
@@ -174,12 +174,12 @@ lemma eisensteinFormsNew_le_modFormCharSpace :
 set_option linter.deprecated false in
 /-- A form of weight `k ≥ 3`, level `N` and character `χ` in the new Eisenstein subspace
 `E_k^new(N, χ)` that is an eigenform of the double-coset operators `T(1, n)` of `Γ₁(N)`, `n ≥ 1`
-(Tau Ceti's `HeckeRing.GL2.heckeTNat`, which is `U_p` at the primes `p ∣ N`), normalised so that
-its first Fourier coefficient is `1`. These are the Hecke operators `T_n` of LMFDB
-`cmf.hecke_operator` at the primes and at the `n` whose prime factors divide `N`, but not at the
-`n` divisible by the square of a prime `p ∤ N`. The **Eisenstein newforms** of LMFDB
-`cmf.eisenstein_newform`, in every weight, are `ModularForm.EisensteinNewform`, and a form
-satisfying this predicate is one (`ModularForm.EisensteinNewform.ofIsEisensteinNewform`). -/
+(Tau Ceti's `HeckeRing.GL2.heckeTNat`, which is `U_p` at the primes `p ∣ N`), normalised so that its
+first Fourier coefficient is `1`. These are the Hecke operators `T_n` of LMFDB `cmf.hecke_operator`
+at the primes and at the `n` whose prime factors divide `N`, but not at the `n` divisible by the
+square of a prime `p ∤ N`. The **Eisenstein newforms** of LMFDB `cmf.eisenstein_newform`, in every
+weight, are `ModularForm.EisensteinNewform`, and a form satisfying this predicate is one
+(`ModularForm.EisensteinNewform.ofIsEisensteinNewform`). -/
 @[deprecated "use `ModularForm.EisensteinNewform`" (since := "2026-12-02")]
 def IsEisensteinNewform (f : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) : Prop :=
   f ∈ eisensteinFormsNew k χ hk ∧ (∀ (n : ℕ) [NeZero n], ∃ c : ℂ, GL2.heckeTNat k n f = c • f) ∧
@@ -200,8 +200,8 @@ noncomputable def eisensteinFormsNewWeightTwo :
     Submodule ℂ (ModularForm ((Gamma1 N).map (mapGL ℝ)) 2) :=
   ⨆ _ : N.Prime, ℂ ∙ (correctedE2 N).restrict (Gamma1_map_le_Gamma0_map N)
 
-/-- **The new Eisenstein forms of weight `2` have trivial character**:
-`E_2^new(N, 1) ⊆ M_2(N, 1)`. -/
+/-- **The new Eisenstein forms of weight `2` have trivial character**: `E_2^new(N, 1) ⊆ M_2(N, 1)`.
+-/
 lemma eisensteinFormsNewWeightTwo_le_modFormCharSpace :
     eisensteinFormsNewWeightTwo N ≤ modFormCharSpace 2 (1 : (ZMod N)ˣ →* ℂˣ) :=
   iSup_le fun _ ↦ (Submodule.span_singleton_le_iff_mem _ _).mpr

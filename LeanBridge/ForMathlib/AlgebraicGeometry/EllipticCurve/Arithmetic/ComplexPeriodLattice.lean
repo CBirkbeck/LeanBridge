@@ -71,8 +71,8 @@ namespace PeriodPair
 lemma measurableSet_periodParallelogram (a : ℂ) : MeasurableSet (L.periodParallelogram a) :=
   (ZSpan.fundamentalDomain_measurableSet L.basis).preimage (measurable_sub_const a)
 
-/-- On the Weierstrass curve `y² = x³ - (g₂/4) x - g₃/4` of a lattice,
-`Ψ₂Sq(x) = 4x³ - g₂x - g₃`. -/
+/-- On the Weierstrass curve `y² = x³ - (g₂/4) x - g₃/4` of a lattice, `Ψ₂Sq(x) = 4x³ - g₂x - g₃`.
+-/
 lemma eval_Ψ₂Sq_weierstrassCurve (x : ℂ) :
     L.weierstrassCurve.Ψ₂Sq.eval x = 4 * x ^ 3 - L.g₂ * x - L.g₃ := by
   rw [WeierstrassCurve.eval_Ψ₂Sq_of_isCharNeTwoNF, weierstrassCurve_a₂, weierstrassCurve_a₄,

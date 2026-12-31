@@ -16,9 +16,9 @@ and they form a group under the law of the LMFDB, in which `χ σ(χ')` is the p
 inducing the product of `χ` and `σ ∘ χ'`. The group laws reduce to identities between values of
 primitive characters at almost all primes, as primitive Dirichlet characters that agree at almost
 all primes are equal (`DirichletCharacter.eq_of_isPrimitive_of_eventually_eq`, by Dirichlet's
-theorem on primes in arithmetic progressions). The projection to `σ` is a homomorphism to
-`Gal(ℂ/ℚ)` whose kernel consists of the self twists, and more generally the pairs `(χ, σ)` with `σ`
-trivial on the coefficients of `f` are the self twists of `f`; for `σ = 1` the law is the product of
+theorem on primes in arithmetic progressions). The projection to `σ` is a homomorphism to `Gal(ℂ/ℚ)`
+whose kernel consists of the self twists, and more generally the pairs `(χ, σ)` with `σ` trivial on
+the coefficients of `f` are the self twists of `f`; for `σ = 1` the law is the product of
 characters. The Galois conjugate `σ(f)` is a newform `g`
 (`HeckeRing.GL2.Newform.exists_isGaloisConjugateBy`, in `Newform/GaloisConjugateExists.lean`), and
 the inner twist pair `(χ, σ)` is the inner twist `(χ, g)` of `HeckeRing.GL2.Newform.innerTwists`;
@@ -39,8 +39,8 @@ itself and that `χ` takes values in `K`, so that the law descends to the pairs 
 
 ## Main definitions
 
-* `HeckeRing.GL2.Newform.innerTwistPairs`: the inner twist pairs `(χ, σ)` of `f`
-  (LMFDB `cmf.inner_twist_group`).
+* `HeckeRing.GL2.Newform.innerTwistPairs`: the inner twist pairs `(χ, σ)` of `f` (LMFDB
+  `cmf.inner_twist_group`).
 * `HeckeRing.GL2.Newform.innerTwistMul`, `HeckeRing.GL2.Newform.innerTwistOne`,
   `HeckeRing.GL2.Newform.innerTwistInv`: the group law of the LMFDB, its identity and inverses.
 * The instance `Group f.innerTwistPairs`: the group of inner twist pairs, which maps onto the group
@@ -72,11 +72,11 @@ variable {N : ℕ} [NeZero N] {k : ℤ} {f g : Newform N k} {χ : Σ M : ℕ+, D
   {x y z : (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ)} {σ : Gal(ℂ/ℚ)} {p : ℕ}
 
 variable (f) in
-/-- The **inner twist pairs** of the newform `f` (LMFDB `cmf.inner_twist_group`): the pairs
-`(χ, σ)` of a primitive Dirichlet character `χ` of positive modulus and an automorphism `σ` of `ℂ`
-with `σ(a_p(f)) = χ(p) a_p(f)` for all but finitely many primes `p`, i.e. such that the Galois
-conjugate `σ(f)` is a twist of `f` by `χ`. The LMFDB takes `σ` in `Aut_ℚ(K)` for the coefficient
-field `K` of `f`; only the restriction of `σ` to `K` enters the condition. -/
+/-- The **inner twist pairs** of the newform `f` (LMFDB `cmf.inner_twist_group`): the pairs `(χ, σ)`
+of a primitive Dirichlet character `χ` of positive modulus and an automorphism `σ` of `ℂ` with
+`σ(a_p(f)) = χ(p) a_p(f)` for all but finitely many primes `p`, i.e. such that the Galois conjugate
+`σ(f)` is a twist of `f` by `χ`. The LMFDB takes `σ` in `Aut_ℚ(K)` for the coefficient field `K` of
+`f`; only the restriction of `σ` to `K` enters the condition. -/
 def innerTwistPairs : Set ((Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ)) :=
   {x | x.1.2.IsPrimitive ∧ ∀ᶠ p in Filter.cofinite, p.Prime →
     x.2 ((qExpansion 1 f.toCuspForm).coeff p) = x.1.2 p * (qExpansion 1 f.toCuspForm).coeff p}
@@ -88,16 +88,16 @@ noncomputable def innerTwistOne : (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal
 
 variable (x y) in
 /-- The **product of inner twists** (LMFDB `cmf.inner_twist_group`):
-`(χ, σ) (χ', σ') = (χ σ(χ'), σ σ')`, where `χ σ(χ')` is the primitive character inducing the
-product of `χ` and `σ ∘ χ'` (Mathlib's `DirichletCharacter.primitive_mul`). -/
+`(χ, σ) (χ', σ') = (χ σ(χ'), σ σ')`, where `χ σ(χ')` is the primitive character inducing the product
+of `χ` and `σ ∘ χ'` (Mathlib's `DirichletCharacter.primitive_mul`). -/
 noncomputable def innerTwistMul : (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ) :=
   haveI : NeZero (Nat.lcm x.1.1 y.1.1) := ⟨Nat.lcm_ne_zero x.1.1.ne_zero y.1.1.ne_zero⟩
   (⟨⟨_, Nat.pos_of_ne_zero (conductor_ne_zero _)⟩,
     x.1.2.primitive_mul (y.1.2.ringHomComp (x.2 : ℂ →+* ℂ))⟩, x.2 * y.2)
 
 variable (x) in
-/-- The **inverse of an inner twist** (LMFDB `cmf.inner_twist_group`):
-`(χ, σ)⁻¹ = (σ⁻¹(χ)⁻¹, σ⁻¹)`. -/
+/-- The **inverse of an inner twist** (LMFDB `cmf.inner_twist_group`): `(χ, σ)⁻¹ = (σ⁻¹(χ)⁻¹, σ⁻¹)`.
+-/
 noncomputable def innerTwistInv : (Σ M : ℕ+, DirichletCharacter ℂ M) × Gal(ℂ/ℚ) :=
   (⟨x.1.1, (x.1.2.ringHomComp ((x.2⁻¹ : Gal(ℂ/ℚ)) : ℂ →+* ℂ))⁻¹⟩, x.2⁻¹)
 
@@ -212,8 +212,8 @@ noncomputable instance : Group f.innerTwistPairs where
 
 variable (f) in
 /-- The **projection** `(χ, σ) ↦ σ` of the group of inner twist pairs of `f` to `Gal(ℂ/ℚ)` (LMFDB
-`cmf.inner_twist_group`), a homomorphism. The LMFDB projects to `Aut_ℚ(K)`, through the
-restriction of `σ` to the coefficient field `K` of `f`. -/
+`cmf.inner_twist_group`), a homomorphism. The LMFDB projects to `Aut_ℚ(K)`, through the restriction
+of `σ` to the coefficient field `K` of `f`. -/
 def innerTwistPairsToGal : f.innerTwistPairs →* Gal(ℂ/ℚ) where
   toFun x := x.1.2
   map_one' := rfl

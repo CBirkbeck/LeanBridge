@@ -4,8 +4,8 @@ import LeanBridge.ForMathlib.GroupTheory.SpecificGroups.GL2LabelClassification
 /-!
 # The Sutherland label of the mod-`ℓ` image of an elliptic curve
 
-Every subgroup of `GL₂(𝔽_ℓ)` has exactly one Sutherland label, and two subgroups have the same
-label exactly when they are conjugate
+Every subgroup of `GL₂(𝔽_ℓ)` has exactly one Sutherland label, and two subgroups have the same label
+exactly when they are conjugate
 (`Matrix.GeneralLinearGroup.sutherlandLabel_eq_sutherlandLabel_iff`). So the mod-`ℓ` image of an
 elliptic curve is identified by a single label (LMFDB `ec.galois_rep_modell_image`), which does not
 depend on the basis of `E[ℓ]`, and over `ℚ` this label has `d = 1` and class outside `A4`, `A5`.
@@ -65,9 +65,8 @@ lemma modGaloisImageLabel_eq_iff {F' K' : Type*} [Field F'] [Field K'] [Decidabl
       W'.modGaloisImageGL ℓ b' ∈ GeneralLinearGroup.subgroupConjClass ℓ (W.modGaloisImageGL ℓ b) :=
   GeneralLinearGroup.sutherlandLabel_eq_sutherlandLabel_iff
 
-/-- **The label has class `G` exactly when the image contains `SL₂(𝔽_ℓ)`**: the classes of the
-other images are `B`, `Cs`, `Cn`, `Ns`, `Nn`, `A4`, `S4`, `A5` (LMFDB
-`ec.galois_rep_modell_image`). -/
+/-- **The label has class `G` exactly when the image contains `SL₂(𝔽_ℓ)`**: the classes of the other
+images are `B`, `Cs`, `Cn`, `Ns`, `Nn`, `A4`, `S4`, `A5` (LMFDB `ec.galois_rep_modell_image`). -/
 lemma modGaloisImageLabel_cls_eq_G_iff :
     (W.modGaloisImageLabel ℓ b).cls = .G ↔ GeneralLinearGroup.det.ker ≤ W.modGaloisImageGL ℓ b :=
   GeneralLinearGroup.cls_sutherlandLabel_eq_G_iff

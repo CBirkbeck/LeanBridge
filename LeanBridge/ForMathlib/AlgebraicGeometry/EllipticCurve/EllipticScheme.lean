@@ -20,9 +20,9 @@ rational point (`AlgebraicGeometry.Scheme.isEllipticCurve_iff_isWeierstrassEllip
 
 The definition is literal: it asks nothing of `π` beyond the knowl's text. Tau Ceti's
 `TauCeti.AlgebraicGeometry.EllipticCurveGeom` imposes instead a Zariski-local Weierstrass atlas
-compatible with the section, and its elliptic curves are elliptic schemes in this sense. That
-every elliptic scheme has such an atlas (Katz–Mazur 2.2, through relative Riemann–Roch) is not
-proved here.
+compatible with the section, and its elliptic curves are elliptic schemes in this sense. That every
+elliptic scheme has such an atlas (Katz–Mazur 2.2, through relative Riemann–Roch) is not proved
+here.
 
 ## Main definitions
 
@@ -35,19 +35,17 @@ proved here.
 
 ## Main results
 
-* `AlgebraicGeometry.IsWeierstrassEllipticCurve.isEllipticScheme`: a Weierstrass elliptic curve
-  over a commutative ring `R` is an elliptic scheme over `Spec R`.
-* `AlgebraicGeometry.IsEllipticScheme.of_isPullback`: elliptic schemes are stable under base
-  change.
+* `AlgebraicGeometry.IsWeierstrassEllipticCurve.isEllipticScheme`: a Weierstrass elliptic curve over
+  a commutative ring `R` is an elliptic scheme over `Spec R`.
+* `AlgebraicGeometry.IsEllipticScheme.of_isPullback`: elliptic schemes are stable under base change.
 * `AlgebraicGeometry.IsEllipticScheme.of_iso`: elliptic schemes are stable under isomorphism over
   `S`.
-* `AlgebraicGeometry.isEllipticScheme_iff_isWeierstrassEllipticCurve`: over a field `K`, an
-  elliptic scheme is exactly an elliptic curve over `K` with its origin.
-* `WeierstrassCurve.isEllipticScheme_projModelOver`: the projective model of an elliptic
-  Weierstrass curve over any commutative ring `R`, with its zero section, is an elliptic scheme
-  over `Spec R`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isEllipticScheme`: Tau Ceti's elliptic curves over
-  a scheme are elliptic schemes.
+* `AlgebraicGeometry.isEllipticScheme_iff_isWeierstrassEllipticCurve`: over a field `K`, an elliptic
+  scheme is exactly an elliptic curve over `K` with its origin.
+* `WeierstrassCurve.isEllipticScheme_projModelOver`: the projective model of an elliptic Weierstrass
+  curve over any commutative ring `R`, with its zero section, is an elliptic scheme over `Spec R`.
+* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isEllipticScheme`: Tau Ceti's elliptic curves over a
+  scheme are elliptic schemes.
 
 ## References
 
@@ -154,11 +152,11 @@ lemma isWeierstrassEllipticCurve_fiber_of_isPullback_of_isIso (hp : IsPullback f
 variable (π zero) in
 /-- An **elliptic scheme** over a scheme `S` (LMFDB `ec.scheme`, with the recorded fix that adds the
 section): a smooth proper morphism `π : X ⟶ S` together with a section `zero : S ⟶ X`, whose fibres
-are elliptic curves with origin given by `zero`. For every point `s` of `S`, the fibre
-`π.fiber s`, a scheme over `Spec κ(s)`, with the point `π.fiberSection zero_comp s` given by
-`zero`, is a Weierstrass elliptic curve over the residue field `κ(s)`: it is isomorphic over
-`Spec κ(s)` to the projective Weierstrass model of an elliptic Weierstrass curve over `κ(s)`, by an
-isomorphism carrying the point given by `zero` to `[0 : 1 : 0]`. -/
+are elliptic curves with origin given by `zero`. For every point `s` of `S`, the fibre `π.fiber s`,
+a scheme over `Spec κ(s)`, with the point `π.fiberSection zero_comp s` given by `zero`, is a
+Weierstrass elliptic curve over the residue field `κ(s)`: it is isomorphic over `Spec κ(s)` to the
+projective Weierstrass model of an elliptic Weierstrass curve over `κ(s)`, by an isomorphism
+carrying the point given by `zero` to `[0 : 1 : 0]`. -/
 structure IsEllipticScheme : Prop where
   /-- The morphism is smooth. -/
   smooth : Smooth π

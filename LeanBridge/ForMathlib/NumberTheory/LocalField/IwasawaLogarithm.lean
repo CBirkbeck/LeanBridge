@@ -5,13 +5,13 @@ import TauCeti.NumberTheory.LocalField.MultiplicativeGroup
 # The `p`-adic (Iwasawa) logarithm on a finite extension of `ℚ_p`
 
 Let `K` be a finite extension of `ℚ_p` with absolute ramification index `e`. The `p`-adic logarithm
-is the series `log (1 + z) = ∑_{n ≥ 1} (-1) ^ (n + 1) z ^ n / n` (Mathlib's `NormedSpace.log`,
-whose convergence on `U(K, 1)` is `TauCeti.hasSum_log_of_mem_unitFiltration_one`), extended to `Kˣ`
-by `log_p p = 0` and `log_p ζ = 0` for roots of unity `ζ`.
+is the series `log (1 + z) = ∑_{n ≥ 1} (-1) ^ (n + 1) z ^ n / n` (Mathlib's `NormedSpace.log`, whose
+convergence on `U(K, 1)` is `TauCeti.hasSum_log_of_mem_unitFiltration_one`), extended to `Kˣ` by
+`log_p p = 0` and `log_p ζ = 0` for roots of unity `ζ`.
 
-We define the extension through Tau Ceti's `exists_forall_pow_eq_mem_unitFiltration_mul_zpow`:
-there is `M ≠ 0` such that every `u : Kˣ` satisfies `u ^ M = w * p ^ k` for a deep unit `w`, on
-which the logarithm is a homomorphism; then `log_p u = log w / M`.
+We define the extension through Tau Ceti's `exists_forall_pow_eq_mem_unitFiltration_mul_zpow`: there
+is `M ≠ 0` such that every `u : Kˣ` satisfies `u ^ M = w * p ^ k` for a deep unit `w`, on which the
+logarithm is a homomorphism; then `log_p u = log w / M`.
 
 ## Main definitions
 
@@ -31,8 +31,8 @@ which the logarithm is a homomorphism; then `log_p u = log w / M`.
 * `IsNonarchimedeanLocalField.iwasawaLog_eq_of_pow_eq`: `log_p u = log w / M` for any
   `u ^ M = w * p ^ k` with `w` a deep unit, so `log_p` does not depend on the choices made.
 
-The image statement `log_p (1 + 𝔪) = 𝔪` for `e < p - 1` is Tau Ceti's
-`TauCeti.deepUnitExpLogEquiv` at depth `1`.
+The image statement `log_p (1 + 𝔪) = 𝔪` for `e < p - 1` is Tau Ceti's `TauCeti.deepUnitExpLogEquiv`
+at depth `1`.
 -/
 
 open ValuativeRel NormedSpace TauCeti
@@ -170,8 +170,8 @@ lemma iwasawaLog_of_mem_unitFiltration {i : ℕ} (hi : absoluteRamificationIndex
     (by rw [zpow_zero, mul_one]), log_pow_of_mem_unitFiltration p hi hu,
     mul_div_cancel_left₀ _ (Nat.cast_ne_zero.mpr (iwasawaLogExponent_ne_zero p))]
 
-/-- **The Iwasawa logarithm does not depend on the choices made**: whenever `u ^ M = w * p ^ k`
-with `M ≠ 0` and `w` a deep unit in `U(K, i)` with `e < (p - 1) i`, `log_p u = log w / M`. -/
+/-- **The Iwasawa logarithm does not depend on the choices made**: whenever `u ^ M = w * p ^ k` with
+`M ≠ 0` and `w` a deep unit in `U(K, i)` with `e < (p - 1) i`, `log_p u = log w / M`. -/
 lemma iwasawaLog_eq_of_pow_eq {i : ℕ} (hi : absoluteRamificationIndex K p < (p - 1) * i) {u w : Kˣ}
     (hw : w ∈ unitFiltration K i) {M : ℕ} (hM : M ≠ 0) {k : ℤ} (h : u ^ M = w * primeUnit p ^ k) :
     iwasawaLog p u = log (w : K) / M := by

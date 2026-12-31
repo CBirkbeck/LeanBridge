@@ -4,8 +4,8 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAdmissible
 # Which indices are levels, and the surjectivity of Monge's additive polynomials
 
 Let `g` be an Eisenstein polynomial with root `π` whose ramification polygon is that of a Herbrand
-invariant `I`. This file determines Monge's level of `g` at a natural number `m`, the valuation
-of the additive part of the shifted polynomial `g(π + π ^ (m + 1) T)`, and proves what the reduction
+invariant `I`. This file determines Monge's level of `g` at a natural number `m`, the valuation of
+the additive part of the shifted polynomial `g(π + π ^ (m + 1) T)`, and proves what the reduction
 algorithm of Monge (arXiv:1109.4617, Algorithms 1 and 2, p. 7) needs to know about it: the level at
 `r_k ≤ m ≤ r_{k + 1}` is `e m_k + p ^ (w - k) m + e`, which is attained by the term of degree
 `p ^ (w - k)`, and this is the only term when `r_k < m < r_{k + 1}` (the second statement of Monge's
@@ -15,8 +15,8 @@ of ramification breaks).
 
 ## Main results
 
-* `IsNonarchimedeanLocalField.HerbrandInvariant.mongeLevel_eq_of_mem_segment` (Monge's
-  Proposition 1): the level at `m`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.mongeLevel_eq_of_mem_segment` (Monge's Proposition
+  1): the level at `m`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.pow_succ_dvd_coeff_mongeShift_of_ne` (Monge's
   Proposition 2): the shifted polynomial has only one monomial away from the breaks.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.exists_coeff_mongeShift_eq`: the coefficient at the

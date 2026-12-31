@@ -21,8 +21,8 @@ integral over `ℚ`.
 ## Main results
 
 * `LeanBridge.AlgebraicGeometry.geometricallyIntegral_of_isIntegrallyClosedIn_functionField`: an
-  integral scheme over a perfect field `k`, with `k` algebraically closed in its function field,
-  is geometrically integral over `k`.
+  integral scheme over a perfect field `k`, with `k` algebraically closed in its function field, is
+  geometrically integral over `k`.
 * `LeanBridge.ModularFunctionField.geometricallyIntegral_gammaZeroCurve`: `gammaZeroCurve N` is
   geometrically integral over `ℚ`.
 -/

@@ -14,8 +14,8 @@ and tame for the motive `H(A, B, t)` if it is not wild and `v_p(t) ≠ 0` or `v_
 
 ## Main results
 
-* `Hypergeometric.Parameters.isTamePrime_iff_padicValRat`: for `t ≠ 1`, the valuation condition
-  in terms of `padicValRat`.
+* `Hypergeometric.Parameters.isTamePrime_iff_padicValRat`: for `t ≠ 1`, the valuation condition in
+  terms of `padicValRat`.
 -/
 
 namespace Hypergeometric.Parameters

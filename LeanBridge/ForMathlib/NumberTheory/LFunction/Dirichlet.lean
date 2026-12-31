@@ -5,16 +5,16 @@ import TauCeti.NumberTheory.LSeries.Conjugate
 /-!
 # Dirichlet L-functions as analytic L-functions
 
-The L-function `L(s, χ) = ∑ χ(n) n ^ (-s)` of a primitive Dirichlet character `χ` modulo `N`
-(LMFDB `lfunction.dirichlet`) is the analytic L-function of degree `1` and conductor `N` with Euler
-factors `(1 - χ(p) p ^ (-s))⁻¹`, spectral parameter `μ = δ` and sign the root number `ε_χ`, where
-`δ` is `0` for even `χ` and `1` for odd `χ`: its completion
-`Λ(s, χ) = N ^ (s / 2) Γ_ℝ(s + δ) L(s, χ)` satisfies `Λ(s, χ) = ε_χ conj (Λ(1 - conj s, χ))`. This
-combines Mathlib's functional equation `DirichletCharacter.IsPrimitive.completedLFunction_one_sub`,
-which relates `Λ(1 - s, χ)` and `Λ(s, χ⁻¹)`, with the conjugation symmetry
-`Λ(conj s, χ) = conj (Λ(s, χ⁻¹))`, which holds for `re s > 1` by the Dirichlet series and then for
-every `s ≠ 1` by the identity theorem. Hence the root number of a primitive character has absolute
-value `1`, and for the trivial character modulo `1` this is the Riemann zeta function.
+The L-function `L(s, χ) = ∑ χ(n) n ^ (-s)` of a primitive Dirichlet character `χ` modulo `N` (LMFDB
+`lfunction.dirichlet`) is the analytic L-function of degree `1` and conductor `N` with Euler factors
+`(1 - χ(p) p ^ (-s))⁻¹`, spectral parameter `μ = δ` and sign the root number `ε_χ`, where `δ` is `0`
+for even `χ` and `1` for odd `χ`: its completion `Λ(s, χ) = N ^ (s / 2) Γ_ℝ(s + δ) L(s, χ)`
+satisfies `Λ(s, χ) = ε_χ conj (Λ(1 - conj s, χ))`. This combines Mathlib's functional equation
+`DirichletCharacter.IsPrimitive.completedLFunction_one_sub`, which relates `Λ(1 - s, χ)` and
+`Λ(s, χ⁻¹)`, with the conjugation symmetry `Λ(conj s, χ) = conj (Λ(s, χ⁻¹))`, which holds for
+`re s > 1` by the Dirichlet series and then for every `s ≠ 1` by the identity theorem. Hence the
+root number of a primitive character has absolute value `1`, and for the trivial character modulo
+`1` this is the Riemann zeta function.
 
 The LMFDB states the functional equation with the gamma factor `Γ_ℝ(s)` for every Dirichlet
 character `χ`, with `q` the conductor of `χ`. The gamma factor of an odd character is `Γ_ℝ(s + 1)`,
@@ -273,8 +273,8 @@ lemma eulerPolynomial_dirichlet (hp : p.Prime) :
     (dirichlet hχ).eulerPolynomial p = 1 - C (χ p) * X :=
   eulerPolynomial_eq hp one_sub_C_mul_X_mul_mk_eq_one
 
-/-- **Modulo `1`, the Dirichlet L-function is the Riemann zeta function**
-`AnalyticLFunction.zeta`. -/
+/-- **Modulo `1`, the Dirichlet L-function is the Riemann zeta function** `AnalyticLFunction.zeta`.
+-/
 lemma dirichlet_eq_zeta (hN : N = 1) : dirichlet hχ = zeta := by
   subst hN
   rcases level_one χ with rfl
@@ -294,8 +294,8 @@ end AnalyticLFunction
 namespace DirichletCharacter
 
 variable [NeZero N] in
-/-- **The root number of a primitive Dirichlet character has absolute value `1`**: it is the sign
-of the functional equation of `AnalyticLFunction.dirichlet`. -/
+/-- **The root number of a primitive Dirichlet character has absolute value `1`**: it is the sign of
+the functional equation of `AnalyticLFunction.dirichlet`. -/
 lemma IsPrimitive.norm_rootNumber (hχ : χ.IsPrimitive) : ‖rootNumber χ‖ = 1 :=
   (AnalyticLFunction.dirichlet hχ).norm_sign
 

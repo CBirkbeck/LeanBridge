@@ -19,8 +19,8 @@ if it is squarefree over an algebraic closure of its base field.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenyDecomposition_trivial_nil`: the trivial
-  abelian variety has the empty isogeny decomposition.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenyDecomposition_trivial_nil`: the trivial abelian
+  variety has the empty isogeny decomposition.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogenyDecomposition_congr`,
   `TauCeti.AlgebraicGeometry.AbelianVariety.isSquarefree_congr` and
   `TauCeti.AlgebraicGeometry.AbelianVariety.isGeometricallySquarefree_congr`: these notions only

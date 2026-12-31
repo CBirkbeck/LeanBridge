@@ -12,8 +12,8 @@ import Mathlib.GroupTheory.Transfer
 
 A finite subgroup of `PGL₂(ℂ)` acts on the projective line `ℙ¹(ℂ)` so that every nontrivial element
 has exactly two fixed points and every point stabiliser is cyclic. This file classifies the finite
-groups `G` with such an action on a set `X` (`MulAction.HasTwoFixedPoints`): `G` is cyclic,
-dihedral of order `2n` with `n ≥ 2`, or isomorphic to `A₄`, `S₄` or `A₅`.
+groups `G` with such an action on a set `X` (`MulAction.HasTwoFixedPoints`): `G` is cyclic, dihedral
+of order `2n` with `n ≥ 2`, or isomorphic to `A₄`, `S₄` or `A₅`.
 
 The proof is the classical one. The **poles** (`MulAction.poles`) are the points fixed by a
 nontrivial element. Counting the pairs of a nontrivial element and a pole fixed by it (Burnside's
@@ -681,9 +681,9 @@ lemma HasTwoFixedPoints.nonempty_mulEquiv_of_le (hG : HasTwoFixedPoints G X) (hx
       (by rw [← ho₃, ho, hn₃]) fun y hy ↦ by rcases hstab y hy with h | h | h <;> omega
 
 /-- **Classification of the finite groups acting with two fixed points**: such a group is cyclic,
-dihedral of order `2n` with `n ≥ 2`, or isomorphic to `A₄`, `S₄` or `A₅`. A group that fixes a
-point is the stabiliser of that point, which is cyclic; otherwise there are three orbits of poles,
-with stabilisers of orders `(2, 2, n)`, `(2, 3, 3)`, `(2, 3, 4)` or `(2, 3, 5)`. -/
+dihedral of order `2n` with `n ≥ 2`, or isomorphic to `A₄`, `S₄` or `A₅`. A group that fixes a point
+is the stabiliser of that point, which is cyclic; otherwise there are three orbits of poles, with
+stabilisers of orders `(2, 2, n)`, `(2, 3, 3)`, `(2, 3, 4)` or `(2, 3, 5)`. -/
 lemma HasTwoFixedPoints.classification (hG : HasTwoFixedPoints G X) : IsCyclic G ∨
     (∃ n, 2 ≤ n ∧ Nonempty (G ≃* DihedralGroup n)) ∨ Nonempty (G ≃* alternatingGroup (Fin 4)) ∨
       Nonempty (G ≃* Perm (Fin 4)) ∨ Nonempty (G ≃* alternatingGroup (Fin 5)) := by

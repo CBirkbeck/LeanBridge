@@ -11,18 +11,18 @@ import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 
 An open subgroup `H` of a profinite group `G` (LMFDB `gl2.open`) has finite index, `G` being compact
 (Tau Ceti's instance `OpenSubgroup.finiteIndex_toSubgroup`), and it contains an open normal subgroup
-`N`, so it is the inverse image of its image in the finite quotient `G ⧸ N`. The converse fails:
-not every subgroup of finite index of a profinite group is open. In the profinite group
+`N`, so it is the inverse image of its image in the finite quotient `G ⧸ N`. The converse fails: not
+every subgroup of finite index of a profinite group is open. In the profinite group
 `∏_{n ∈ ℕ} ℤ/2ℤ`, the finitely supported functions form a dense subgroup `W` not containing the
 constant function `1`, and the kernel of a linear form vanishing on `W` but not at `1` has index
 `2`. It is not open: an open subgroup contains the functions vanishing on some finite set `I` of
-coordinates, among them the indicator of the complement of `I`, which differs from `1` by an
-element of `W`.
+coordinates, among them the indicator of the complement of `I`, which differs from `1` by an element
+of `W`.
 
 ## Main results
 
-* `ProfiniteGrp.exists_comap_map_mk_eq` (LMFDB `gl2.open`): an open subgroup of a profinite group
-  is the inverse image of its image in the quotient by an open normal subgroup, a finite group.
+* `ProfiniteGrp.exists_comap_map_mk_eq` (LMFDB `gl2.open`): an open subgroup of a profinite group is
+  the inverse image of its image in the quotient by an open normal subgroup, a finite group.
 * `ProfiniteGrp.exists_finiteIndex_not_isOpen` (LMFDB `gl2.open`): not every subgroup of finite
   index of a profinite group is open, as in `∏_{n ∈ ℕ} ℤ/2ℤ`, written multiplicatively.
 -/
@@ -31,9 +31,9 @@ open Topology
 
 namespace ProfiniteGrp
 
-/-- **An open subgroup of a profinite group is the inverse image of its image in a finite
-quotient** (LMFDB `gl2.open`): it contains an open normal subgroup `N`, so that `G ⧸ N` is finite,
-and is the inverse image of its image in `G ⧸ N`. -/
+/-- **An open subgroup of a profinite group is the inverse image of its image in a finite quotient**
+(LMFDB `gl2.open`): it contains an open normal subgroup `N`, so that `G ⧸ N` is finite, and is the
+inverse image of its image in `G ⧸ N`. -/
 lemma exists_comap_map_mk_eq {G : ProfiniteGrp} (H : OpenSubgroup G) : ∃ N : OpenNormalSubgroup G,
     Finite (G ⧸ N.toSubgroup) ∧ ((H : Subgroup G).map (QuotientGroup.mk' N.toSubgroup)).comap
     (QuotientGroup.mk' N.toSubgroup) = H := by

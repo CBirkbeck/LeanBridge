@@ -23,8 +23,8 @@ theorem of Poonen and Stoll nor that for elliptic curves (Cassels) is formalised
 
 * `TauCeti.AlgebraicGeometry.AbelianVariety.pointRes`: the restriction
   `H¹(G_K, A(Kˢ)) → H¹(G_L, A(Lˢ))` along an embedding `Kˢ → Lˢ`.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.tateShafarevichGroup` (LMFDB `ag.tate_shafarevich`):
-  the Tate–Shafarevich group `Ш(A / K)`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.tateShafarevichGroup` (LMFDB `ag.tate_shafarevich`): the
+  Tate–Shafarevich group `Ш(A / K)`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.HasSquareSha` (LMFDB `g2c.has_square_sha`): `Ш(A / K)`
   is finite, of square order.
 
@@ -93,8 +93,8 @@ lemma mem_tateShafarevichGroup_iff (ρ : ∀ v : HeightOneSpectrum (𝓞 K), Sep
     A.pointRes_eq_pointRes _ (ρ _), A.pointRes_eq_pointRes _ (ρ' _)]
 
 /-- An abelian variety `A` over a number field `K` **has square Ш** (LMFDB `g2c.has_square_sha`) if
-its Tate–Shafarevich group `Ш(A / K)` (`tateShafarevichGroup`) is finite, of square order. The
-LMFDB records this for the Jacobian `J` of a genus `2` curve `X` over `ℚ`, an abelian surface with
+its Tate–Shafarevich group `Ш(A / K)` (`tateShafarevichGroup`) is finite, of square order. The LMFDB
+records this for the Jacobian `J` of a genus `2` curve `X` over `ℚ`, an abelian surface with
 `J.IsJacobian X` (`TauCeti.AlgebraicGeometry.AbelianVariety.IsJacobian`), assuming, as the knowl
 does, that `Ш(J / ℚ)` is finite, as it is conjectured to be. The finiteness is part of the
 definition, so that an infinite `Ш(A / K)`, which has no order, does not count as square (its

@@ -16,10 +16,10 @@ integral ideals in their standard order.
 
 The index of `𝔑` among the ideals of the same norm, and the standard order of ideals on which the
 suffix rests, follow the LMFDB's labelling of ideals, which depends on the LMFDB's choice of a
-defining polynomial and which the knowl does not specify: they are database numberings, with
-nothing to formalise in them. Bianchi newforms are moreover not formalised (only Bianchi modular
-forms and their spaces are). The mathematically defined part of the label is the prefix `d.r.D` of
-the label of `K`, which is `NumberField.labelPrefix K` and determines `d`, `r` and `D`
+defining polynomial and which the knowl does not specify: they are database numberings, with nothing
+to formalise in them. Bianchi newforms are moreover not formalised (only Bianchi modular forms and
+their spaces are). The mathematically defined part of the label is the prefix `d.r.D` of the label
+of `K`, which is `NumberField.labelPrefix K` and determines `d`, `r` and `D`
 (`NumberField.labelPrefix_eq_iff`), and `N`; for imaginary quadratic `K`, the prefix determines the
 whole label of `K`. That an imaginary quadratic field is determined by its discriminant is not
 formalised. The knowl's example, the level `(219 - 117i)` of norm `219² + 117² = 61650` over `ℚ(i)`
@@ -39,10 +39,10 @@ namespace HyperbolicThreeSpace
 
 /-- The mathematically defined part of the **label** `field-level-suffix` (LMFDB
 `mf.bianchi.labels`) of a Bianchi newform over a field `K`: the prefix `d.r.D` of the label
-`d.r.D.i` of `K`, which records its degree `d`, its number `r` of real places and the absolute
-value `D` of its discriminant (the label is `2.0.D.1` for imaginary quadratic `K`), and the norm
-`N` of the level, from its label `N.i`. The index `i` of the level and the suffix are database
-numberings. -/
+`d.r.D.i` of `K`, which records its degree `d`, its number `r` of real places and the absolute value
+`D` of its discriminant (the label is `2.0.D.1` for imaginary quadratic `K`), and the norm `N` of
+the level, from its label `N.i`. The index `i` of the level and the suffix are database numberings.
+-/
 structure BianchiLabel where
   /-- The prefix `d.r.D` of the label of the base field (`NumberField.labelPrefix`), which
   determines `d`, `r` and `D` (`NumberField.labelPrefix_eq_iff`). -/

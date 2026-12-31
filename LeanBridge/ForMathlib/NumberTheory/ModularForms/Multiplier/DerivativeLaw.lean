@@ -8,8 +8,8 @@ import TauCeti.NumberTheory.ModularForms.Basic
 /-!
 # New modular forms from given ones: products and derivatives
 
-The modular forms of weight `k ∈ ℤ` and multiplier system `v` on a subgroup `Γ` of `SL(2, ℝ)` form
-a complex vector space (`ModularForm.multiplierSpace`), and those with trivial multiplier form a
+The modular forms of weight `k ∈ ℤ` and multiplier system `v` on a subgroup `Γ` of `SL(2, ℝ)` form a
+complex vector space (`ModularForm.multiplierSpace`), and those with trivial multiplier form a
 graded ring (Mathlib's instance `DirectSum.GCommRing (ModularForm Γ)`). This file proves the other
 ways of creating new modular forms from given ones on the same group that the LMFDB lists (LMFDB
 `mf.gl2.history.new`): products, and the derivative with its repairs.
@@ -21,14 +21,14 @@ form of weight `k + 2` and depth at most `1`, and a modular form of weight `2` i
 LMFDB's formula omits the factor `c` of the second term, without which it fails already for
 translations. The defect of modularity is repaired in three ways.
 
-* By the auxiliary function `1 / y`: the Maass–Shimura derivative `f' + k f / (2iy)` transforms
-  with weight `k + 2`.
+* By the auxiliary function `1 / y`: the Maass–Shimura derivative `f' + k f / (2iy)` transforms with
+  weight `k + 2`.
 * By the Eisenstein series `E₂`: on subgroups of `SL(2, ℤ)`, the Serre derivative
   `D f - (k / 12) E₂ f` is a modular form of weight `k + 2` with the multiplier of `f`.
-* By combinations: if `g` has weight `ℓ` and multiplier `w`, then `f^ℓ / g^k` transforms with
-  weight `0`, so its derivative transforms with weight `2`; it is
-  `f^(ℓ - 1) g^(-k - 1) (ℓ f' g - k f g')`, and `ℓ f' g - k f g'`, the first Rankin–Cohen bracket,
-  is a modular form of weight `k + ℓ + 2` and multiplier `v w`.
+* By combinations: if `g` has weight `ℓ` and multiplier `w`, then `f^ℓ / g^k` transforms with weight
+  `0`, so its derivative transforms with weight `2`; it is `f^(ℓ - 1) g^(-k - 1) (ℓ f' g - k f g')`,
+  and `ℓ f' g - k f g'`, the first Rankin–Cohen bracket, is a modular form of weight `k + ℓ + 2` and
+  multiplier `v w`.
 
 ## Main definitions
 
@@ -63,8 +63,8 @@ translations. The defect of modularity is repaired in three ways.
 
 ## References
 
-* H. Cohen and F. Strömberg, *Modular forms: a classical approach*, Graduate Studies in
-  Mathematics 179, AMS, 2017.
+* H. Cohen and F. Strömberg, *Modular forms: a classical approach*, Graduate Studies in Mathematics
+  179, AMS, 2017.
 * D. Zagier, *Elliptic modular forms and their applications*, in *The 1-2-3 of Modular Forms*,
   Universitext, Springer, 2008, §5.
 -/
@@ -195,8 +195,8 @@ lemma derivOfComplex_slash_eq (hf : f ∈ multiplierSpace k v) :
 
 /-- **The transformation law of the derivative** (LMFDB `mf.gl2.history.new`): if `f` is a modular
 form of weight `k` and multiplier system `v` on `Γ`, then
-`f'(γz) = v(γ) ((cz + d)^(k + 2) f'(z) + k c (cz + d)^(k + 1) f(z))` for `γ = (a, b; c, d) ∈ Γ`.
-The LMFDB's formula lacks the factor `c` of the second term. -/
+`f'(γz) = v(γ) ((cz + d)^(k + 2) f'(z) + k c (cz + d)^(k + 1) f(z))` for `γ = (a, b; c, d) ∈ Γ`. The
+LMFDB's formula lacks the factor `c` of the second term. -/
 lemma derivOfComplex_smul (hf : f ∈ multiplierSpace k v) :
     derivOfComplex f ((γ : GL (Fin 2) ℝ) • z) = v γ * (denom γ z ^ (k + 2) * derivOfComplex f z +
       k * (γ : GL (Fin 2) ℝ) 1 0 * denom γ z ^ (k + 1) * f z) := by
@@ -251,10 +251,10 @@ usual `D f - k f / (4πy)`. -/
 noncomputable def maassShimura : ℂ :=
   derivOfComplex f z + k / (2 * I * z.im) * f z
 
-/-- **The Maass–Shimura derivative transforms with weight `k + 2`** (LMFDB `mf.gl2.history.new`):
-if `f` is a modular form of weight `k` and multiplier system `v` on `Γ`, then
-`f' + k f / (2iy)` satisfies the functional equation of weight `k + 2` and multiplier system `v`.
-It is not holomorphic. -/
+/-- **The Maass–Shimura derivative transforms with weight `k + 2`** (LMFDB `mf.gl2.history.new`): if
+`f` is a modular form of weight `k` and multiplier system `v` on `Γ`, then `f' + k f / (2iy)`
+satisfies the functional equation of weight `k + 2` and multiplier system `v`. It is not
+holomorphic. -/
 lemma maassShimura_slash (hf : f ∈ multiplierSpace k v) :
     maassShimura k f ∣[k + 2] (γ : GL (Fin 2) ℝ) = (v γ : ℂ) • maassShimura k f := by
   ext z
@@ -344,8 +344,8 @@ variable (k l f g) in
 `[f, g]ₙ = ∑_{r + s = n} (-1)^r C(k + n - 1, s) C(ℓ + n - 1, r) f^(r) g^(s)` of functions `f` and
 `g` on the upper half-plane, taken in weights `k` and `ℓ`, where `f^(r)` is the `r`-th derivative:
 the series of bilinear operators of which `ℓ f' g - k f g'` is, up to sign, the case `n = 1` (LMFDB
-`mf.gl2.history.new`). That `[f, g]ₙ` is a modular form of weight `k + ℓ + 2n` for modular forms
-`f` and `g` (Cohen) is `ModularForm.rankinCohenBracket_mem_multiplierSpace`. -/
+`mf.gl2.history.new`). That `[f, g]ₙ` is a modular form of weight `k + ℓ + 2n` for modular forms `f`
+and `g` (Cohen) is `ModularForm.rankinCohenBracket_mem_multiplierSpace`. -/
 noncomputable def rankinCohenBracket (n : ℕ) : ℍ → ℂ :=
   ∑ r ∈ Finset.range (n + 1),
     ((-1) ^ r * Ring.choose (k + n - 1) (n - r) * Ring.choose (l + n - 1) r : ℤ) •

@@ -30,9 +30,9 @@ namespace MulAction
 variable (G X : Type*) [Group G] [MulAction G X] [Finite G] [TopologicalSpace X]
   [ContinuousConstSMul G X] [T2Space X] [LocallyCompactSpace X]
 
-/-- **If `X - φ⁻¹(B)` is path-connected, the monodromy group acts transitively on the fibre**
-(LMFDB `curve.highergenus.aut.monodromy`): a path between two points of the fibre over `y₀`
-projects to a loop at `y₀` whose monodromy sends the first point to the second. -/
+/-- **If `X - φ⁻¹(B)` is path-connected, the monodromy group acts transitively on the fibre** (LMFDB
+`curve.highergenus.aut.monodromy`): a path between two points of the fibre over `y₀` projects to a
+loop at `y₀` whose monodromy sends the first point to the second. -/
 lemma isPretransitive_monodromyGroup
     [PathConnectedSpace (Quotient.mk'' ⁻¹' (branchPoints G X)ᶜ : Set X)]
     (y₀ : ↥(branchPoints G X)ᶜ) :

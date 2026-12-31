@@ -6,19 +6,19 @@ import Mathlib.GroupTheory.SpecificGroups.Dihedral
 /-!
 # A-groups: closure properties, nilpotent A-groups and examples
 
-An A-group (LMFDB `group.a_group`) is a group all of whose Sylow subgroups are abelian. Subgroups
-of A-groups and quotients of finite A-groups are A-groups, and a finite nilpotent A-group is
-abelian, being the product of its Sylow subgroups. So a finite A-group that is nilpotent of class
-at most two modulo a normal subgroup is abelian modulo that subgroup: this is the group theory in
-the proof that solvable A-groups are monomial.
+An A-group (LMFDB `group.a_group`) is a group all of whose Sylow subgroups are abelian. Subgroups of
+A-groups and quotients of finite A-groups are A-groups, and a finite nilpotent A-group is abelian,
+being the product of its Sylow subgroups. So a finite A-group that is nilpotent of class at most two
+modulo a normal subgroup is abelian modulo that subgroup: this is the group theory in the proof that
+solvable A-groups are monomial.
 
 ## Main results
 
 * `IsAGroup.of_injective`, `IsAGroup.of_surjective`: subgroups of A-groups and quotients of finite
   A-groups are A-groups.
 * `IsAGroup.isMulCommutative_of_isNilpotent`: a finite nilpotent A-group is abelian.
-* `IsAGroup.commutatorElement_mem_of_forall_commutatorElement_mem`: if all commutators
-  `⁅⁅a, b⁆, c⁆` of a finite A-group lie in a normal subgroup `K`, then so do all `⁅a, b⁆`.
+* `IsAGroup.commutatorElement_mem_of_forall_commutatorElement_mem`: if all commutators `⁅⁅a, b⁆, c⁆`
+  of a finite A-group lie in a normal subgroup `K`, then so do all `⁅a, b⁆`.
 * `IsAGroup.of_forall_not_pow_three_dvd_card`: a finite group of cube-free order is an A-group.
 * `IsKleinFour.isAGroup`, `not_forall_isZGroup_of_isAGroup` (LMFDB `group.a_group`): the Klein
   four-group is an A-group but not a Z-group, so not every finite A-group is a Z-group.
@@ -43,8 +43,8 @@ lemma of_injective [IsAGroup G] {f : H →* G} (hf : Injective f) : IsAGroup H :
     mul_comm' _ _
   simpa using congrArg Subtype.val h
 
-/-- **A quotient of a finite A-group is an A-group**: its Sylow subgroups are the images of those
-of the group. -/
+/-- **A quotient of a finite A-group is an A-group**: its Sylow subgroups are the images of those of
+the group. -/
 lemma of_surjective [Finite G] [IsAGroup G] {f : G →* H} (hf : Surjective f) : IsAGroup H := by
   refine ⟨fun p hp Q ↦ ?_⟩
   have : Fact p.Prime := ⟨hp⟩
@@ -89,8 +89,8 @@ lemma commutatorElement_mem_of_forall_commutatorElement_mem [Finite G] [IsAGroup
     exact mul_comm' _ _
   exact (QuotientGroup.eq_one_iff _).mp h1
 
-/-- **A finite group of cube-free order is an A-group**: its Sylow `p`-subgroups have order `1`,
-`p` or `p ^ 2`, and groups of these orders are abelian. -/
+/-- **A finite group of cube-free order is an A-group**: its Sylow `p`-subgroups have order `1`, `p`
+or `p ^ 2`, and groups of these orders are abelian. -/
 lemma of_forall_not_pow_three_dvd_card [Finite G] (h : ∀ p : ℕ, p.Prime → ¬p ^ 3 ∣ Nat.card G) :
     IsAGroup G := by
   refine ⟨fun p hp P ↦ ?_⟩

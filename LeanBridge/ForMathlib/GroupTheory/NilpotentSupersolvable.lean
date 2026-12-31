@@ -19,8 +19,8 @@ but its centre is trivial, so it is not nilpotent.
 
 * `Group.IsNilpotent.isSupersolvable` (LMFDB `group.nilpotent`): a finite nilpotent group is
   supersolvable.
-* `DihedralGroup.not_isNilpotent` (LMFDB `group.nilpotent`): `Dₙ` is not nilpotent for odd
-  `n ≠ 1`, for instance `D₃ ≅ S₃`.
+* `DihedralGroup.not_isNilpotent` (LMFDB `group.nilpotent`): `Dₙ` is not nilpotent for odd `n ≠ 1`,
+  for instance `D₃ ≅ S₃`.
 * `DihedralGroup.isNilpotent_dihedralRotations`,
   `DihedralGroup.isNilpotent_quotient_dihedralRotations` (LMFDB `group.nilpotent`): the rotation
   subgroup `Cₙ` of `Dₙ` and the quotient `Dₙ ⧸ Cₙ ≅ C₂` are nilpotent.
@@ -61,8 +61,8 @@ lemma exists_relSeries_last_eq_top [Finite G] [IsNilpotent G] (H : Subgroup G)
     · exact hKn
 
 /-- **A finite nilpotent group is supersolvable** (LMFDB `group.nilpotent`): it has a normal series
-`⊥ = N₀ ≤ N₁ ≤ ⋯ ≤ Nₖ = ⊤` with cyclic factors and all terms normal in `G`, obtained by adjoining
-at each step an element whose image in `G ⧸ Nᵢ` is a nontrivial central element. -/
+`⊥ = N₀ ≤ N₁ ≤ ⋯ ≤ Nₖ = ⊤` with cyclic factors and all terms normal in `G`, obtained by adjoining at
+each step an element whose image in `G ⧸ Nᵢ` is a nontrivial central element. -/
 lemma IsNilpotent.isSupersolvable [Finite G] [IsNilpotent G] : IsSupersolvable G := by
   have hb : ∀ K ∈ RelSeries.singleton {p : Subgroup G × Subgroup G | ∃ x : G, p.2 = zpowers x ⊔ p.1}
       ⊥, K.Normal := by
@@ -93,9 +93,9 @@ lemma not_isNilpotent (hodd : Odd n) (hn : n ≠ 1) : ¬Group.IsNilpotent (Dihed
 lemma isNilpotent_dihedralRotations : Group.IsNilpotent (dihedralRotations n) :=
   inferInstance
 
-/-- **The quotient `Dₙ ⧸ Cₙ ≅ C₂` is nilpotent** (LMFDB `group.nilpotent`), being of order `2`.
-With `DihedralGroup.isNilpotent_dihedralRotations` and `DihedralGroup.not_isNilpotent`, this shows
-that an extension of nilpotent groups need not be nilpotent. -/
+/-- **The quotient `Dₙ ⧸ Cₙ ≅ C₂` is nilpotent** (LMFDB `group.nilpotent`), being of order `2`. With
+`DihedralGroup.isNilpotent_dihedralRotations` and `DihedralGroup.not_isNilpotent`, this shows that
+an extension of nilpotent groups need not be nilpotent. -/
 lemma isNilpotent_quotient_dihedralRotations :
     Group.IsNilpotent (DihedralGroup n ⧸ dihedralRotations n) := by
   have : IsCyclic (DihedralGroup n ⧸ dihedralRotations n) :=

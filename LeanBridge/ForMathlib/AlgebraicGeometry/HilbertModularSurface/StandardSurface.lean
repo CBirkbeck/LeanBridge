@@ -6,32 +6,32 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.Label
 Let `F` be a number field, real quadratic for the LMFDB, `𝔟` a fractional ideal of `F` (the
 component ideal) and `𝔑` an ideal of `𝒪_F` (the level). The Hilbert modular surface `X_0(𝔑)_𝔟`
 (LMFDB `hmsurface.x0`) is the surface `X(Γ)` of the subgroup `Γ = Γ₀(𝔑)_𝔟` of `GL⁺(𝒪_F ⊕ 𝔟)`, and
-`X_0^1(𝔑)_𝔟` (LMFDB `hmsurface.x01`) that of the subgroup `Γ₀¹(𝔑)_𝔟` of `SL(𝒪_F ⊕ 𝔟)`: in both
-cases the inverse image of the upper triangular matrices `(∗ ∗; 0 ∗)` under reduction modulo `𝔑`,
-from `GL(𝒪_F ⊕ 𝔟)` to `GL(𝒪_F/𝔑 ⊕ 𝔟/𝔑𝔟)`. A matrix `g = (a, b; c, d)` of `GL(𝒪_F ⊕ 𝔟)`, acting on
-column vectors, has `a ∈ 𝒪_F`, `b𝔟 ⊆ 𝒪_F`, `c ∈ 𝔟` and `d𝔟 ⊆ 𝔟`, and the lower left entry of its
-reduction is the map `𝒪_F/𝔑 → 𝔟/𝔑𝔟`, `x ↦ c x`, so that the reduction is upper triangular exactly
-when `c ∈ 𝔑𝔟`.
+`X_0^1(𝔑)_𝔟` (LMFDB `hmsurface.x01`) that of the subgroup `Γ₀¹(𝔑)_𝔟` of `SL(𝒪_F ⊕ 𝔟)`: in both cases
+the inverse image of the upper triangular matrices `(∗ ∗; 0 ∗)` under reduction modulo `𝔑`, from
+`GL(𝒪_F ⊕ 𝔟)` to `GL(𝒪_F/𝔑 ⊕ 𝔟/𝔑𝔟)`. A matrix `g = (a, b; c, d)` of `GL(𝒪_F ⊕ 𝔟)`, acting on column
+vectors, has `a ∈ 𝒪_F`, `b𝔟 ⊆ 𝒪_F`, `c ∈ 𝔟` and `d𝔟 ⊆ 𝔟`, and the lower left entry of its reduction
+is the map `𝒪_F/𝔑 → 𝔟/𝔑𝔟`, `x ↦ c x`, so that the reduction is upper triangular exactly when
+`c ∈ 𝔑𝔟`.
 
 LeanBridge defines these groups as the stabilisers `HilbertModularGroup.gammaZero` of the lattice
 `𝒪_F ⊕ 𝔑𝔟` in `GL⁺(𝒪_F ⊕ 𝔟)` and in `SL(𝒪_F ⊕ 𝔟)`
 (`HilbertModularGroup.SurfaceType.congruenceSubgroup`). The main result
 `HilbertModularGroup.mem_gammaZero_iff` shows that they are the knowls' groups: an element of
-`GL(𝒪_F ⊕ 𝔟)` stabilises `𝒪_F ⊕ 𝔑𝔟` if and only if `c ∈ 𝔑𝔟`. For the converse, the lower left
-entry `c'` of `g⁻¹ = (a', b'; c', d')` is `-a' (d' c) + (b' c') c`, since `g⁻¹ g = 1`, and so lies
-in `𝔑𝔟` with `c`.
+`GL(𝒪_F ⊕ 𝔟)` stabilises `𝒪_F ⊕ 𝔑𝔟` if and only if `c ∈ 𝔑𝔟`. For the converse, the lower left entry
+`c'` of `g⁻¹ = (a', b'; c', d')` is `-a' (d' c) + (b' c') c`, since `g⁻¹ g = 1`, and so lies in `𝔑𝔟`
+with `c`.
 
-The surfaces themselves and their moduli interpretations are not available: `X_0(𝔑)_𝔟`
-parametrizes the triples `(A, ι, φ)` of an abelian surface `A` whose polarization module is
-isomorphic to `(𝔡_F 𝔟)⁻¹`, an embedding `ι : 𝒪_F → End(A_{ℚ̄})` and an isogeny `φ : A → A'` with
-kernel isomorphic to `𝒪_F/𝔑` compatible with `ι`, and `X_0^1(𝔑)_𝔟` the quadruples `(A, ι, λ, φ)`
-with a polarization `λ` whose polarization module is isomorphic to `(𝔡_F 𝔟)⁻¹`; this needs dual
-abelian varieties and polarizations.
+The surfaces themselves and their moduli interpretations are not available: `X_0(𝔑)_𝔟` parametrizes
+the triples `(A, ι, φ)` of an abelian surface `A` whose polarization module is isomorphic to
+`(𝔡_F 𝔟)⁻¹`, an embedding `ι : 𝒪_F → End(A_{ℚ̄})` and an isogeny `φ : A → A'` with kernel isomorphic
+to `𝒪_F/𝔑` compatible with `ι`, and `X_0^1(𝔑)_𝔟` the quadruples `(A, ι, λ, φ)` with a polarization
+`λ` whose polarization module is isomorphic to `(𝔡_F 𝔟)⁻¹`; this needs dual abelian varieties and
+polarizations.
 
 ## Main results
 
-* `HilbertModularGroup.mem_gammaZero_iff` (LMFDB `hmsurface.x0`, `hmsurface.x01`): `Γ₀(𝔑)_𝔟` is
-  the inverse image of the upper triangular matrices modulo `𝔑`.
+* `HilbertModularGroup.mem_gammaZero_iff` (LMFDB `hmsurface.x0`, `hmsurface.x01`): `Γ₀(𝔑)_𝔟` is the
+  inverse image of the upper triangular matrices modulo `𝔑`.
 * `HilbertModularGroup.SurfaceType.mem_congruenceSubgroup_iff` (LMFDB `hmsurface.x0`,
   `hmsurface.x01`): the congruence subgroups of `X_0(𝔑)_𝔟` and `X_0^1(𝔑)_𝔟` are the matrices
   `(a, b; c, d)` of `GL⁺(𝒪_F ⊕ 𝔟)` and of `SL(𝒪_F ⊕ 𝔟)` with `c ∈ 𝔑𝔟`.
@@ -100,9 +100,9 @@ lemma inv_apply_one_zero_mem (hg : g ∈ gl 𝔟) (hc : g.val 1 0 ∈ 𝔑 • (
   exact add_mem (neg_mem <| Submodule.smul_mem _ r h₂) (Submodule.smul_mem _ s hc)
 
 /-- **`Γ₀(𝔑)_𝔟` is the inverse image of the upper triangular matrices modulo `𝔑`**: for a subgroup
-`G` of `GL(𝒪_F ⊕ 𝔟)`, such as `GL⁺(𝒪_F ⊕ 𝔟)` or `SL(𝒪_F ⊕ 𝔟)`, the stabiliser in `G` of the
-lattice `𝒪_F ⊕ 𝔑𝔟` consists of the matrices `(a, b; c, d)` of `G` with `c ∈ 𝔑𝔟`, those whose
-reduction modulo `𝔑`, acting on `𝒪_F/𝔑 ⊕ 𝔟/𝔑𝔟`, is upper triangular. -/
+`G` of `GL(𝒪_F ⊕ 𝔟)`, such as `GL⁺(𝒪_F ⊕ 𝔟)` or `SL(𝒪_F ⊕ 𝔟)`, the stabiliser in `G` of the lattice
+`𝒪_F ⊕ 𝔑𝔟` consists of the matrices `(a, b; c, d)` of `G` with `c ∈ 𝔑𝔟`, those whose reduction
+modulo `𝔑`, acting on `𝒪_F/𝔑 ⊕ 𝔟/𝔑𝔟`, is upper triangular. -/
 lemma mem_gammaZero_iff (hG : G ≤ gl 𝔟) :
     g ∈ gammaZero 𝔟 G 𝔑 ↔ g ∈ G ∧ g.val 1 0 ∈ 𝔑 • (𝔟 : Submodule (𝓞 F) F) := by
   refine ⟨fun hg ↦ ⟨hg.1, ?_⟩, fun hg ↦ ⟨hg.1, fun v ↦ ⟨fun hv ↦ ?_, fun hv ↦ ?_⟩⟩⟩

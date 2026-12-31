@@ -24,8 +24,8 @@ statements hold for every exact divisor `Q ∥ N`; the Fricke involution is the 
 * `TauCeti.Nat.IsExactDivisor.finrank_eigenspace_add_finrank_eigenspace` (LMFDB `cmf.display_dim`):
   the dimension of `S_k(Γ₀(N))` is the sum of the dimensions of its plus and minus subspaces.
 * `TauCeti.Nat.IsExactDivisor.finrank_inf_eigenspace_add_finrank_inf_eigenspace` (LMFDB
-  `cmf.display_dim`): the dimension of `S_k^new(Γ₀(N))` is the sum of the dimensions of its plus
-  and minus subspaces.
+  `cmf.display_dim`): the dimension of `S_k^new(Γ₀(N))` is the sum of the dimensions of its plus and
+  minus subspaces.
 -/
 
 open CongruenceSubgroup LeanBridge Matrix SpecialLinearGroup Module TauCeti

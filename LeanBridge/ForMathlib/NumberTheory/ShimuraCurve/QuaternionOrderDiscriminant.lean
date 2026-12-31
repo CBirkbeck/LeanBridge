@@ -8,12 +8,11 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrder
 
 Let `O` be an order of a quaternion algebra `B` over `ℚ`, with `ℤ`-basis `x₁, …, x₄`. Its
 discriminant is `disc(O) = |det (trd(x_i x_j))|` and its reduced discriminant `discrd(O)` is the
-positive integer with `discrd(O)² = disc(O)` (LMFDB `shimcurve.disco`,
-`Subalgebra.quaternionDisc`, `Subalgebra.quaternionDiscrd`). This file proves the facts that make
-these definitions meaningful.
+positive integer with `discrd(O)² = disc(O)` (LMFDB `shimcurve.disco`, `Subalgebra.quaternionDisc`,
+`Subalgebra.quaternionDiscrd`). This file proves the facts that make these definitions meaningful.
 
-* An order has a `ℤ`-basis of four elements: it is a free `ℤ`-module of rank `4`, and a `ℤ`-basis
-  of it is a `ℚ`-basis of `B` (Mathlib's `Module.Basis.extendOfIsFullLattice`).
+* An order has a `ℤ`-basis of four elements: it is a free `ℤ`-module of rank `4`, and a `ℤ`-basis of
+  it is a `ℚ`-basis of `B` (Mathlib's `Module.Basis.extendOfIsFullLattice`).
 * The reduced trace is an integer on an order: for `x ∈ O`, integral over `ℤ`, the minimal
   polynomial `X² - trd(x) X + nrd(x)` over `ℚ` (when `x ∉ ℚ`) divides a monic integer polynomial, so
   it has integer coefficients by Gauss's lemma. So `disc(O)` is an integer.
@@ -40,8 +39,8 @@ these definitions meaningful.
 * `Subalgebra.exists_quaternionDisc_eq_natCast` (LMFDB `shimcurve.disco`): the discriminant is an
   integer.
 * `Subalgebra.exists_quaternionDiscrd_eq_natCast`, `Subalgebra.quaternionDiscrd_pos`,
-  `Subalgebra.quaternionDiscrd_sq` (LMFDB `shimcurve.disco`): the reduced discriminant is a
-  positive integer whose square is the discriminant.
+  `Subalgebra.quaternionDiscrd_sq` (LMFDB `shimcurve.disco`): the reduced discriminant is a positive
+  integer whose square is the discriminant.
 -/
 
 open Module Matrix Polynomial QuaternionAlgebra

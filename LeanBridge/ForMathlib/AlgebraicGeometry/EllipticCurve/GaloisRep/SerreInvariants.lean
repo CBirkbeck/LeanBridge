@@ -29,8 +29,8 @@ level `M` in the weights `k + j (ℓ - 1)`. Its claim that the invariants are `(
 `ℓ > 7` of good reduction is false too: if `p ∥ N` and `ℓ` divides the valuation at `p` of the
 minimal discriminant, then `ρ̄_{E,ℓ}` is unramified at `p` and, when it is irreducible, `M ∣ N / p`
 by Ribet's level lowering. The facts that `2 ∣ k`, `M ∣ N` and that only finitely many primes are
-exceptional are not proved, and neither is the existence of a congruent newform (the newform of
-`E`, by modularity), without which both invariants are `0`.
+exceptional are not proved, and neither is the existence of a congruent newform (the newform of `E`,
+by modularity), without which both invariants are `0`.
 
 ## Main definitions
 
@@ -58,8 +58,8 @@ variable (E : WeierstrassCurve ℚ) [E.IsElliptic] (ℓ : ℕ) {M : ℕ} [NeZero
 modulo a prime above `ℓ` (LMFDB `ec.q.serre_invariants`) if some prime ideal `𝔩` of the ring of
 integers of the coefficient field `ℚ_f` contains `ℓ` and `a_p(f) ≡ a_p(E) mod 𝔩` at every prime
 `p ∤ ℓNM`, `N` the conductor of `E`. By the knowl, this means that the mod-`ℓ` representation of `f`
-is isomorphic to that of `E`, `ρ̄_{E,ℓ}`. Here `a_p(f)` is the `p`-th Fourier coefficient of `f`,
-an algebraic integer, and `a_p(E)` is the `p`-th coefficient of the L-function of `E`. -/
+is isomorphic to that of `E`, `ρ̄_{E,ℓ}`. Here `a_p(f)` is the `p`-th Fourier coefficient of `f`, an
+algebraic integer, and `a_p(E)` is the `p`-th coefficient of the L-function of `E`. -/
 def IsCongruentNewform {k : ℤ} (f : Newform M k) : Prop :=
   ∃ 𝔩 : Ideal (integralClosure ℤ (CoefficientField f)), 𝔩.IsPrime ∧
     (ℓ : integralClosure ℤ (CoefficientField f)) ∈ 𝔩 ∧ ∀ p : ℕ, p.Prime →
@@ -102,8 +102,8 @@ lemma serreWeight_le [NeZero (E.serreConductor ℓ)] {g : Newform (E.serreConduc
 
 /-- **The Serre invariants are attained**: if some newform of level `M` and weight at least `2` is
 congruent to `E` modulo a prime above `ℓ`, then the Serre conductor is positive and some newform of
-level the Serre conductor and weight the Serre weight is congruent to `E` modulo a prime above
-`ℓ`. -/
+level the Serre conductor and weight the Serre weight is congruent to `E` modulo a prime above `ℓ`.
+-/
 lemma exists_isCongruentNewform_serreWeight (hk : 2 ≤ k) (hf : E.IsCongruentNewform ℓ f) :
     ∃ (_ : NeZero (E.serreConductor ℓ)) (g : Newform (E.serreConductor ℓ) (E.serreWeight ℓ)),
     E.IsCongruentNewform ℓ g := by

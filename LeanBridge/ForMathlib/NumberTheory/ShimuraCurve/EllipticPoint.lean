@@ -74,10 +74,10 @@ noncomputable def enhancedGroupOfUnits :
 
 variable (H : Subgroup (O.EnhancedGroup μ))
 
-/-- The group `Γ_H ⊆ N_{B^×}(O) / ℚ^×` of a subgroup `H` of the enhanced group
-`Aut_{±μ}(O) ⋉ Ô^×`: the image under `f : Aut_{±μ}(O) ⋉ O^× → N_{B^×}(O) / ℚ^×`, `(w, x) ↦ w x`,
-of the inverse image of `H` in `Aut_{±μ}(O) ⋉ O^×`. It is `(B^× ∩ K_H) / ℚ^×` for the inverse image
-`K_H ⊆ B̂^×` of `f(H)`, the group of the points `[τ, 1]` of the Shimura curve `X_H`. -/
+/-- The group `Γ_H ⊆ N_{B^×}(O) / ℚ^×` of a subgroup `H` of the enhanced group `Aut_{±μ}(O) ⋉ Ô^×`:
+the image under `f : Aut_{±μ}(O) ⋉ O^× → N_{B^×}(O) / ℚ^×`, `(w, x) ↦ w x`, of the inverse image of
+`H` in `Aut_{±μ}(O) ⋉ O^×`. It is `(B^× ∩ K_H) / ℚ^×` for the inverse image `K_H ⊆ B̂^×` of `f(H)`,
+the group of the points `[τ, 1]` of the Shimura curve `X_H`. -/
 noncomputable def shimuraGamma : Subgroup O.NormalizerModScalars :=
   (H.comap (O.enhancedGroupOfUnits μ)).map (O.autPmMuMul μ)
 
@@ -109,8 +109,8 @@ noncomputable def shimuraEllipticPoints : Set (orbitRel.Quotient (O.shimuraGamma
 
 variable {O μ H ι} (τ : ℍ)
 
-/-- **The scalars act trivially on the upper half-plane**: an element of `Γ_H^+` in `ℚ^×` is sent
-by `ι` to a scalar matrix. -/
+/-- **The scalars act trivially on the upper half-plane**: an element of `Γ_H^+` in `ℚ^×` is sent by
+`ι` to a scalar matrix. -/
 lemma smul_eq_self_of_mem_normalizerRatUnits {γ : O.shimuraGammaPlus μ H ι}
     (hγ : (γ : O.unitsNormalizer) ∈ O.normalizerRatUnits) : γ • τ = τ := by
   rcases Subgroup.mem_subgroupOf.mp hγ with ⟨q, hq⟩

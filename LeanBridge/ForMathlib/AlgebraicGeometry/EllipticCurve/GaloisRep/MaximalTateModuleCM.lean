@@ -19,9 +19,9 @@ injective ring homomorphism `O → F^s`. That `F` contains `O` means that `O` em
 homomorphism `O → F`. Two ring homomorphisms out of `O` agree up to the conjugation `x ↦ t - x` of
 the characteristic polynomial `X² - t X + deg f`, so then every `c(f)` lies in `F`. For
 `σ ∈ Gal(F^s/F)` the conjugate of `f`, its base change along `σ`, scales the invariant differential
-by `σ(c(f)) = c(f)`, so it is `f` again: `f(σ P) = σ(f P)` for every point `P` (Silverman,
-*Advanced Topics*, II.2.2). On the torsion points this makes `ρ_{E,ℓ}(σ)` commute with the action of
-`f` on `T_ℓ E`.
+by `σ(c(f)) = c(f)`, so it is `f` again: `f(σ P) = σ(f P)` for every point `P` (Silverman, *Advanced
+Topics*, II.2.2). On the torsion points this makes `ρ_{E,ℓ}(σ)` commute with the action of `f` on
+`T_ℓ E`.
 
 The hypothesis is met with complex multiplication: the curve `y² = x³ - x` over a field of
 characteristic zero containing a square root `i` of `-1`, such as `ℚ(i)`, has geometric complex
@@ -45,8 +45,8 @@ are both roots of integer quadratic polynomials, which forces `c(f) ∈ ℚ(i)`.
   every `c(f)` lies in `F`.
 * `WeierstrassCurve.pointMap_map_of_map_invariantDifferentialScalar_eq`: if `σ(c(φ)) = c(ψ)`, then
   `ψ (σ P) = σ (φ P)` for every point `P`.
-* `WeierstrassCurve.pointMap_map_of_invariantDifferentialScalar_mem_range`: a geometric
-  endomorphism whose constant lies in `F` commutes with the Galois action on points.
+* `WeierstrassCurve.pointMap_map_of_invariantDifferentialScalar_mem_range`: a geometric endomorphism
+  whose constant lies in `F` commutes with the Galois action on points.
 * `WeierstrassCurve.invariantDifferentialScalar_mem_range_of_ringHom`: if `O` embeds in `F`, every
   `c(f)` lies in `F`.
 * `WeierstrassCurve.hasGeometricCM_curveX3SubX`: the curve `y² = x³ - x` has geometric complex
@@ -55,8 +55,8 @@ are both roots of integer quadratic polynomials, which forces `c(f) ∈ ℚ(i)`.
   `WeierstrassCurve.range_tateModuleGaloisRepresentation_curveX3SubX_le`: for `y² = x³ - x` over a
   field of characteristic zero containing `i`, every `c(f)` lies in `F`, so the image of `ρ_{E,ℓ}`
   lies in `Aut_O(T_ℓ E)`.
-* `WeierstrassCurve.range_tateModuleGaloisRepresentation_curveX3SubX_adjoin_I_le`: the same over
-  the number field `ℚ(i) = ℚ⟮i⟯ ⊆ ℂ`.
+* `WeierstrassCurve.range_tateModuleGaloisRepresentation_curveX3SubX_adjoin_I_le`: the same over the
+  number field `ℚ(i) = ℚ⟮i⟯ ⊆ ℂ`.
 
 ## References
 
@@ -93,8 +93,8 @@ lemma pointMap_map_of_map_invariantDifferentialScalar_eq {φ ψ : Hom (W⁄L).to
       (heq_of_invariantDifferentialScalar_eq (W.map_baseChange σ) hc), Hom.pointMap_map]
 
 variable [Algebra F L] [DecidableEq L] [CharZero L] in
-/-- **A geometric endomorphism whose constant lies in the base field commutes with the Galois
-action on points** (Silverman, *Advanced Topics*, II.2.2): if `g` is an endomorphism of `W` over an
+/-- **A geometric endomorphism whose constant lies in the base field commutes with the Galois action
+on points** (Silverman, *Advanced Topics*, II.2.2): if `g` is an endomorphism of `W` over an
 extension `L` of `F` with `g^*ω = c ω` for some `c ∈ F`, then `g(σ P) = σ(g P)` for every
 `σ : L →ₐ[F] L` and every point `P` over `L`. The base change of `g` along `σ` scales `ω` by
 `σ(c) = c`, so it is `g` again. -/
@@ -134,8 +134,8 @@ variable [DecidableEq (SeparableClosure F)]
 /-- The **action of the geometric endomorphism ring `O` on the Tate module** `T_ℓ E`, as a ring
 homomorphism `O →+* End_{ℤ_ℓ}(T_ℓ E)`, `f ↦ T_ℓ(f)`: this makes `T_ℓ E` an `O`-module (LMFDB
 `ec.maximal_elladic_galois_rep`), and `Aut_O(T_ℓ E)`
-(`WeierstrassCurve.tateModuleGeometricEndCentralizer`) consists of the automorphisms commuting
-with it. -/
+(`WeierstrassCurve.tateModuleGeometricEndCentralizer`) consists of the automorphisms commuting with
+it. -/
 noncomputable def tateModuleGeometricEndAction :
     W.GeometricEnd →+* Module.End ℤ_[ℓ] (TateModule ℓ (W⁄(SeparableClosure F)).toAffine.Point) where
   toFun f := TateModule.mapLinearMap f.pointMapHom

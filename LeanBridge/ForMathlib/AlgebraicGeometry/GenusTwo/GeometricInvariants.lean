@@ -8,8 +8,8 @@ import TauCeti.Data.Fintype.Fiber
 The Igusa–Clebsch invariants `I₂, I₄, I₆, I₁₀`, the Igusa invariants `J₂, …, J₁₀` and the
 G2-invariants `g₁, g₂, g₃` of a genus two curve are invariants of its geometric isomorphism class
 (LMFDB `g2c.geometric_invariants`). If two genus two Weierstrass equations over a field `K` of
-characteristic not two define curves that become isomorphic over a field `L` containing `K`, such
-as an algebraic closure of `K`, then their Igusa–Clebsch invariants, read in `L` through any
+characteristic not two define curves that become isomorphic over a field `L` containing `K`, such as
+an algebraic closure of `K`, then their Igusa–Clebsch invariants, read in `L` through any
 `K`-embeddings of the splitting fields where they are defined, satisfy `I₂ₖ' = λᵏ I₂ₖ` for some
 `λ ≠ 0`: they are equivalent under the action of weights `1, 2, 3, 5` that defines weighted
 projective space. The same holds for the Igusa invariants, of weights `1, …, 5`, and the
@@ -60,11 +60,10 @@ as for the LMFDB's curves over `ℚ`.
   `I₂ₖ(μ F(ax + bz, cx + dz)) = μ^(2k) (ad - bc)^(6k) I₂ₖ(F)`, for factorisations into linear forms.
 * `Polynomial.igusaClebsch_eq_of_map_eq`: the covariance of the Igusa–Clebsch invariants of two
   polynomials over `K` whose images in `L` are related by such a substitution.
-* `HyperellipticEquation.exists_igusaClebsch_eq_of_algEquiv` (LMFDB `g2c.geometric_invariants`):
-  the Igusa–Clebsch invariants are weighted projective invariants of the geometric isomorphism
-  class.
-* `HyperellipticEquation.exists_igusa_eq_of_algEquiv` (LMFDB `g2c.geometric_invariants`): so are
-  the Igusa invariants.
+* `HyperellipticEquation.exists_igusaClebsch_eq_of_algEquiv` (LMFDB `g2c.geometric_invariants`): the
+  Igusa–Clebsch invariants are weighted projective invariants of the geometric isomorphism class.
+* `HyperellipticEquation.exists_igusa_eq_of_algEquiv` (LMFDB `g2c.geometric_invariants`): so are the
+  Igusa invariants.
 * `HyperellipticEquation.g2Invariants_eq_of_algEquiv` (LMFDB `g2c.geometric_invariants`): the
   G2-invariants are absolute invariants of the geometric isomorphism class.
 

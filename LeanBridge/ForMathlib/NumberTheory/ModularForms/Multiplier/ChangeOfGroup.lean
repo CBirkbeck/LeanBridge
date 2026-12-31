@@ -14,42 +14,41 @@ import TauCeti.NumberTheory.ModularForms.Twist.Basic
 This file proves the ways of creating new modular forms from given ones that change the group on
 which they are modular (LMFDB `mf.gl2.history.new`).
 
-* **Dilation.** If `f` is a modular form of weight `k` and multiplier system `v` on `Γ`, and `α`
-  has positive determinant, then `f ∣[k] α` is a modular form of weight `k` on `α⁻¹ Γ α`, with
+* **Dilation.** If `f` is a modular form of weight `k` and multiplier system `v` on `Γ`, and `α` has
+  positive determinant, then `f ∣[k] α` is a modular form of weight `k` on `α⁻¹ Γ α`, with
   multiplier system `δ ↦ v(α δ α⁻¹)`. For `α = diag(m, 1)` with `m ∈ ℚ` positive this is, up to a
-  constant, `z ↦ f(mz)`, and `α⁻¹ Γ α` is arithmetic if `Γ` is. The LMFDB allows every
-  `m ∈ ℚ^×`, but `mz` lies in the upper half-plane only for `m > 0`.
+  constant, `z ↦ f(mz)`, and `α⁻¹ Γ α` is arithmetic if `Γ` is. The LMFDB allows every `m ∈ ℚ^×`,
+  but `mz` lies in the upper half-plane only for `m > 0`.
 * **Sub-series and twists.** If `f = ∑ aₙ q^(n/N)` is a modular form on `Γ`, where `q^(1/N)` is
   `e^(2πiz/N)` and `N` is a strict period of `Γ`, and `ψ` is a function on `ℤ / M`, then
-  `∑ ψ(n) aₙ q^(n/N)` is the modular form `M⁻¹ ∑_{a mod M} 𝓕ψ(a) f(z + aN/M)` on the intersection
-  of the conjugates of `Γ` by the translations by `aN/M`, which is arithmetic if `Γ` is. For the
+  `∑ ψ(n) aₙ q^(n/N)` is the modular form `M⁻¹ ∑_{a mod M} 𝓕ψ(a) f(z + aN/M)` on the intersection of
+  the conjugates of `Γ` by the translations by `aN/M`, which is arithmetic if `Γ` is. For the
   indicator function of `r` this is the sub-series `∑_{n ≡ r (M)} aₙ q^(n/N)`. On `Γ₁(N)`, with
   `q = e^(2πiz)`, Tau Ceti's `ModularForm.twist` is this twist as a form on `Γ₁(L)` for an explicit
   `L`. The same sum of translates twists a function that is only invariant under the weight `k`
-  action of `Γ`, with any expansion `∑_{n ∈ ℤ} aₙ q^(n/N)`: this covers poles at the cusp, that
-  is, expansions over `n ≥ n₀` with `n₀ < 0`. It is holomorphic if `f` is.
+  action of `Γ`, with any expansion `∑_{n ∈ ℤ} aₙ q^(n/N)`: this covers poles at the cusp, that is,
+  expansions over `n ≥ n₀` with `n₀ < 0`. It is holomorphic if `f` is.
 * **Traces.** If `f` is a modular form on `H` and `G = ⨆ᵢ (H ∩ G) γᵢ` is a finite disjoint union,
   then `∑ᵢ f ∣[k] γᵢ` is Mathlib's trace `ModularForm.trace`, a modular form on `G`.
 * **Hecke operators.** Tau Ceti's Hecke operator `T_p` on `Γ₁(N)` is the trace of the translate by
-  `diag(1, p)`, so it combines the two methods. For a modular form `f` of weight `k` on
-  `SL(2, ℤ)` and a prime `p`, `T_p f = (∑_{j < p} f((z + j)/p) + p^k f(pz)) / p`. Here `z ↦ f(pz)`
-  is a modular form on `Γ₀(p)` (Tau Ceti's `ModularForm.levelRaise`) and `z ↦ f((z + j)/p)` is
-  `p^k` times its translate by `S T^j`, a modular form on the conjugate `(S T^j)⁻¹ Γ₀(p) S T^j`.
-  None of them is modular on `SL(2, ℤ)` in general: `Δ(pz)` is not invariant under `S`, and
-  `Δ((z + j)/p)` is not invariant under `T`. The LMFDB says that the functions `f((z + j)/p)` are
-  modular on `Γ₀(p)` as well, which fails for the same reason, since `T ∈ Γ₀(p)`.
+  `diag(1, p)`, so it combines the two methods. For a modular form `f` of weight `k` on `SL(2, ℤ)`
+  and a prime `p`, `T_p f = (∑_{j < p} f((z + j)/p) + p^k f(pz)) / p`. Here `z ↦ f(pz)` is a modular
+  form on `Γ₀(p)` (Tau Ceti's `ModularForm.levelRaise`) and `z ↦ f((z + j)/p)` is `p^k` times its
+  translate by `S T^j`, a modular form on the conjugate `(S T^j)⁻¹ Γ₀(p) S T^j`. None of them is
+  modular on `SL(2, ℤ)` in general: `Δ(pz)` is not invariant under `S`, and `Δ((z + j)/p)` is not
+  invariant under `T`. The LMFDB says that the functions `f((z + j)/p)` are modular on `Γ₀(p)` as
+  well, which fails for the same reason, since `T ∈ Γ₀(p)`.
 
 ## Main definitions
 
 * `ModularForm.conjMultiplier`: the multiplier system `δ ↦ v(α δ α⁻¹)` on `α⁻¹ Γ α`.
 * `ModularForm.dilationGL`: the matrix `diag(m, 1)` for a nonzero rational `m`.
-* `ModularForm.twistLevel`: the intersection of the conjugates of `Γ` by the translations by
-  `aN/M`.
+* `ModularForm.twistLevel`: the intersection of the conjugates of `Γ` by the translations by `aN/M`.
 * `ModularForm.twistOfWidth`: the twist `∑ ψ(n) aₙ q^(n/N)` of a modular form on `Γ`.
 * `SlashInvariantForm.twistOfWidth`: the twist of a function invariant under the weight `k` action
   of `Γ`.
-* `HeckeRing.GL2.upperTriTranslate`: `z ↦ f((z + j)/p)` as a modular form on a conjugate of
-  `Γ₀(p)`, for `f` of level `1`.
+* `HeckeRing.GL2.upperTriTranslate`: `z ↦ f((z + j)/p)` as a modular form on a conjugate of `Γ₀(p)`,
+  for `f` of level `1`.
 
 ## Main results
 
@@ -65,10 +64,9 @@ which they are modular (LMFDB `mf.gl2.history.new`).
 * `HeckeRing.GL2.Gamma0_map_le_conjAct_scaleGL_one`: `diag(p, 1)` conjugates `Γ₀(p)` into
   `SL(2, ℤ)`, so that `z ↦ f(pz)` is modular on `Γ₀(p)`.
 * `HeckeRing.GL2.upperTriTranslate_apply`: the values of `upperTriTranslate`.
-* `HeckeRing.GL2.heckeTNat_apply_of_level_one`:
-  `T_p f = (∑_{j < p} f((z + j)/p) + p^k f(pz)) / p` at level `1`.
-* `HeckeRing.GL2.heckeTNat_eq_trace_translate`: `T_p` is the trace of the translate by
-  `diag(1, p)`.
+* `HeckeRing.GL2.heckeTNat_apply_of_level_one`: `T_p f = (∑_{j < p} f((z + j)/p) + p^k f(pz)) / p`
+  at level `1`.
+* `HeckeRing.GL2.heckeTNat_eq_trace_translate`: `T_p` is the trace of the translate by `diag(1, p)`.
 * `HeckeRing.GL2.qExpansion_coeff_one_eq_zero_of_slash_upperTriTranslate`,
   `HeckeRing.GL2.not_forall_slash_upperTriTranslate_discriminant`: `z ↦ f((z + j)/p)` is invariant
   under `T` only if the first Fourier coefficient of `f` vanishes, so `Δ((z + j)/p)` is not modular
@@ -79,8 +77,8 @@ which they are modular (LMFDB `mf.gl2.history.new`).
 
 ## References
 
-* H. Cohen and F. Strömberg, *Modular forms: a classical approach*, Graduate Studies in
-  Mathematics 179, AMS, 2017.
+* H. Cohen and F. Strömberg, *Modular forms: a classical approach*, Graduate Studies in Mathematics
+  179, AMS, 2017.
 * F. Diamond and J. Shurman, *A first course in modular forms*, GTM 228, Springer, 2005, §5.2.
 -/
 
@@ -140,11 +138,11 @@ lemma coe_dilationGL_smul (hm : 0 < (m : ℚ)) (z : ℍ) : ((dilationGL m • z 
   simp [dilationGL, num, denom]
 
 variable [Γ.HasDetOne] in
-/-- **Dilating a modular form** (LMFDB `mf.gl2.history.new`): if `f` is a modular form of weight
-`k` and multiplier system `v` on `Γ` and `m` is a positive rational number, then `z ↦ f(mz)` is a
+/-- **Dilating a modular form** (LMFDB `mf.gl2.history.new`): if `f` is a modular form of weight `k`
+and multiplier system `v` on `Γ` and `m` is a positive rational number, then `z ↦ f(mz)` is a
 modular form of weight `k` on `α⁻¹ Γ α`, where `α = diag(m, 1)`, with multiplier system
-`δ ↦ v(α δ α⁻¹)`. This group is arithmetic if `Γ` is. The LMFDB allows every `m ∈ ℚ^×`, but
-`mz` lies in the upper half-plane only for `m > 0`. -/
+`δ ↦ v(α δ α⁻¹)`. This group is arithmetic if `Γ` is. The LMFDB allows every `m ∈ ℚ^×`, but `mz`
+lies in the upper half-plane only for `m > 0`. -/
 lemma comp_dilationGL_smul_mem_multiplierSpace (hf : f ∈ multiplierSpace k v) (hm : 0 < (m : ℚ)) :
     (fun z ↦ f (dilationGL m • z)) ∈ multiplierSpace k (conjMultiplier v (dilationGL m)) := by
   have hα : 0 < (dilationGL m).val.det := val_det_dilationGL_pos m hm
@@ -163,8 +161,8 @@ instance [Γ.IsArithmetic] : (toConjAct (dilationGL m)⁻¹ • Γ).IsArithmetic
 
 variable (Γ M N) in
 /-- The **level of a twist**: the intersection of the conjugates of `Γ` by the translations
-`z ↦ z + aN/M` for `a` modulo `M`, on which the twists by functions modulo `M` of the modular
-forms on `Γ` with expansions in `q^(1/N)` are modular. -/
+`z ↦ z + aN/M` for `a` modulo `M`, on which the twists by functions modulo `M` of the modular forms
+on `Γ` with expansions in `q^(1/N)` are modular. -/
 noncomputable def twistLevel : Subgroup (GL (Fin 2) ℝ) :=
   ⨅ a : ZMod M, toConjAct (upperRightHom ((a.val : ℝ) * N / M))⁻¹ • Γ
 
@@ -311,8 +309,8 @@ lemma mdifferentiable_twistOfWidth (hE : MDiff E) : MDiff (twistOfWidth N Φ E) 
 /-- **The expansion of a twist, with poles at the cusp allowed** (LMFDB `mf.gl2.history.new`): if a
 function `f` on the upper half-plane, invariant under the weight `k` action of `Γ`, has an expansion
 `f = ∑_{n ∈ ℤ} aₙ q^(n/N)`, for instance `∑_{n ≥ n₀} aₙ q^(n/N)` with `n₀ < 0`, then for every
-function `ψ` modulo `M` the function `∑ ψ(n) aₙ q^(n/N)` is `twistOfWidth N ψ f`, which is
-invariant under the weight `k` action of `twistLevel Γ M N`, and holomorphic if `f` is. -/
+function `ψ` modulo `M` the function `∑ ψ(n) aₙ q^(n/N)` is `twistOfWidth N ψ f`, which is invariant
+under the weight `k` action of `twistLevel Γ M N`, and holomorphic if `f` is. -/
 lemma hasSum_twistOfWidth {c : ℤ → ℂ} (hN : N ≠ 0)
     (hE : ∀ τ : ℍ, HasSum (fun n : ℤ ↦ c n * 𝕢 N τ ^ n) (E τ)) (τ : ℍ) :
     HasSum (fun n : ℤ ↦ Φ n * c n * 𝕢 N τ ^ n) (twistOfWidth N Φ E τ) :=
@@ -361,10 +359,10 @@ lemma upperTriTranslate_apply (j : Fin p) (z : ℍ) : upperTriTranslate f j z =
     ← zpow_add₀ hp0, add_sub_cancel, zpow_one, mul_inv_cancel₀ hp0, one_mul]
 
 /-- **The Hecke operator `T(p)` at level `1`** (LMFDB `mf.gl2.history.new`): for a modular form `f`
-of weight `k` on `SL(2, ℤ)` and a prime `p`,
-`T_p f = (∑_{0 ≤ j < p} f((z + j)/p) + p^k f(pz)) / p`, where `T_p` is Tau Ceti's Hecke operator,
-`(z + j)/p` is the image of `z` under `!![1, j; 0, p]` (`coe_upperTriRep_smul`) and `pz` its image
-under `diag(p, 1)` (`coe_scaleGL_smul`). So the sum is again a modular form on `SL(2, ℤ)`. -/
+of weight `k` on `SL(2, ℤ)` and a prime `p`, `T_p f = (∑_{0 ≤ j < p} f((z + j)/p) + p^k f(pz)) / p`,
+where `T_p` is Tau Ceti's Hecke operator, `(z + j)/p` is the image of `z` under `!![1, j; 0, p]`
+(`coe_upperTriRep_smul`) and `pz` its image under `diag(p, 1)` (`coe_scaleGL_smul`). So the sum is
+again a modular form on `SL(2, ℤ)`. -/
 lemma heckeTNat_apply_of_level_one (hp : p.Prime) (z : ℍ) : heckeTNat k p f z =
     (∑ j : Fin p, f (GeneralLinearGroup.map (algebraMap ℚ ℝ) (upperTriRep p j) • z) +
       p ^ k * f (scaleGL p • z)) / p := by
@@ -383,8 +381,8 @@ variable {N : ℕ} [NeZero N] (g : ModularForm ((Gamma1 N).map (mapGL ℝ)) k) i
 /-- **The Hecke operator is the trace of a translate** (LMFDB `mf.gl2.history.new`): for a modular
 form `g` on `Γ₁(N)` and every `p ≥ 1`, Tau Ceti's Hecke operator `T_p g` is the trace to `Γ₁(N)` of
 the translate `g ∣[k] diag(1, p)` of `g`, a modular form on `diag(1, p)⁻¹ Γ₁(N) diag(1, p)`. So the
-Hecke operators are constructed by combining the two methods: changing the group, then enlarging
-it by a sum over coset representatives. For cusp forms this is Tau Ceti's
+Hecke operators are constructed by combining the two methods: changing the group, then enlarging it
+by a sum over coset representatives. For cusp forms this is Tau Ceti's
 `TauCeti.heckeTCuspNat_eq_trace_translate`. -/
 lemma heckeTNat_eq_trace_translate : heckeTNat k p g = ModularForm.trace ((Gamma1 N).map (mapGL ℝ))
     (translate g (GeneralLinearGroup.map (algebraMap ℚ ℝ) (natDiagGL 2 ![1, p]))) := by
@@ -395,9 +393,9 @@ lemma heckeTNat_eq_trace_translate : heckeTNat k p g = ModularForm.trace ((Gamma
   rw [doubleCoset_out_diagCosetGamma1_eq_doubleCoset_natDiagGL]
   exact DoubleCoset.mem_doubleCoset_self _ _ _
 
-/-- **`z ↦ f((z + j)/p)` is not modular on `Γ₀(p)` in general**: if a modular form `f` on
-`SL(2, ℤ)` is such that `z ↦ f((z + j)/p)` is invariant under the weight `k` action of
-`T ∈ Γ₀(p)`, where `p > 1`, then the first Fourier coefficient of `f` vanishes. Indeed
+/-- **`z ↦ f((z + j)/p)` is not modular on `Γ₀(p)` in general**: if a modular form `f` on `SL(2, ℤ)`
+is such that `z ↦ f((z + j)/p)` is invariant under the weight `k` action of `T ∈ Γ₀(p)`, where
+`p > 1`, then the first Fourier coefficient of `f` vanishes. Indeed
 `f((z + j)/p) = ∑ aₙ e^(2πin(z + j)/p)` has period `1` only if `aₙ = 0` for all `n` prime to `p`. -/
 lemma qExpansion_coeff_one_eq_zero_of_slash_upperTriTranslate (hp : 1 < p) (j : Fin p)
     (h : ⇑(upperTriTranslate f j) ∣[k] mapGL ℝ T = upperTriTranslate f j) :
@@ -444,10 +442,10 @@ lemma qExpansion_coeff_one_eq_zero_of_slash_upperTriTranslate (hp : 1 < p) (j : 
   rw [pow_one, mul_left_eq_self₀] at h1
   exact h1.resolve_left hζ
 
-/-- **`z ↦ f(pz)` is not modular on `SL(2, ℤ)` in general**: if a modular form `f` on `SL(2, ℤ)`
-is such that `z ↦ f(pz)` is invariant under the weight `k` action of `S`, where `p > 1`, then the
-first Fourier coefficient of `f` vanishes. Indeed `z ↦ f(z/p)` is then `p^k f(pz)`, which has period
-`1`. -/
+/-- **`z ↦ f(pz)` is not modular on `SL(2, ℤ)` in general**: if a modular form `f` on `SL(2, ℤ)` is
+such that `z ↦ f(pz)` is invariant under the weight `k` action of `S`, where `p > 1`, then the first
+Fourier coefficient of `f` vanishes. Indeed `z ↦ f(z/p)` is then `p^k f(pz)`, which has period `1`.
+-/
 lemma qExpansion_coeff_one_eq_zero_of_slash_levelRaise (hp : 1 < p)
     (h : ⇑(ModularForm.levelRaise p (Gamma0_map_le_conjAct_scaleGL_one p) f) ∣[k] mapGL ℝ S =
       ModularForm.levelRaise p (Gamma0_map_le_conjAct_scaleGL_one p) f) :

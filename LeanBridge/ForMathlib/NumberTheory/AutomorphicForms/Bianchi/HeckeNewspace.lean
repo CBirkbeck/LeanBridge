@@ -59,8 +59,8 @@ variable {K : Type*} [Field K] {σ : K →+* ℂ} {δ : ℂ} {x : K} {k : ℕ} {
   {c c' : 𝓞 K → ℂ} {F G : HyperbolicThreeSpace → Fin (k + 1) → ℂ} {p q α : 𝓞 K} {d N : (𝓞 K)⁰}
 
 variable (σ k) in
-/-- The action on Fourier–Bessel coefficients of the Hecke operators of `ϖ`, with parameters `n`
-and `e`: `a(α) ↦ n |σ(ϖ)|^{-(k/2+1)} a(ϖα) + e |σ(ϖ)|^{k/2+1} a(α / ϖ)`, with `a(α / ϖ) = 0` unless
+/-- The action on Fourier–Bessel coefficients of the Hecke operators of `ϖ`, with parameters `n` and
+`e`: `a(α) ↦ n |σ(ϖ)|^{-(k/2+1)} a(ϖα) + e |σ(ϖ)|^{k/2+1} a(α / ϖ)`, with `a(α / ϖ) = 0` unless
 `ϖ ∣ α`. Here `n = N((ϖ))`, and `e = 1` for `ϖ` prime to the level, `e = 0` otherwise; the
 parameters `n = 0` and `e = 1` give the action of the level raising `F ↦ F ∣ (ϖ, 0; 0, 1)`. -/
 noncomputable def bianchiCoeffHecke (ϖ : 𝓞 K) (n e : ℂ) (a : 𝓞 K → ℂ) : 𝓞 K → ℂ :=

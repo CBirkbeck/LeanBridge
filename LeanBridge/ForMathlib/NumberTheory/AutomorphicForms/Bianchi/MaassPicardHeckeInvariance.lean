@@ -26,8 +26,8 @@ fundamental domain, the last condition for `T_ϖ f` to be a Maass cusp form, is 
 
 ## Main results
 
-* `HyperbolicThreeSpace.exists_eq_mul_picardHeckeMatrix`: every matrix of determinant `ϖ` is
-  `γ M`, `γ ∈ SL(2, ℤ[i])`.
+* `HyperbolicThreeSpace.exists_eq_mul_picardHeckeMatrix`: every matrix of determinant `ϖ` is `γ M`,
+  `γ ∈ SL(2, ℤ[i])`.
 * `HyperbolicThreeSpace.eq_of_mul_picardHeckeMatrix_eq`: the left cosets of the `M` are distinct.
 * `HyperbolicThreeSpace.picardHeckeOperator_smul_eq` (LMFDB `mf.maass.picard.fourierexpansion`):
   `T_ϖ` preserves the invariance under the Picard group.
@@ -207,8 +207,8 @@ lemma picardHeckeOperator_coords_eq_sum [Fintype (GaussianInt ⧸ Ideal.span {ϖ
     coords_picardHeckeSL_none_smul]
   simp only [coords_picardHeckeSL_some_smul]
 
-/-- **The Hecke operators preserve the invariance under the Picard group**: for a Gaussian prime
-`ϖ` and a function `f` invariant under `PSL(2, ℤ[i])`, `T_ϖ f` (`picardHeckeOperator`) is invariant
+/-- **The Hecke operators preserve the invariance under the Picard group**: for a Gaussian prime `ϖ`
+and a function `f` invariant under `PSL(2, ℤ[i])`, `T_ϖ f` (`picardHeckeOperator`) is invariant
 under `PSL(2, ℤ[i])`, as right multiplication by `γ ∈ SL(2, ℤ[i])` permutes the left cosets of the
 Hecke matrices (`exists_eq_mul_picardHeckeMatrix`, `eq_of_mul_picardHeckeMatrix_eq`). -/
 lemma picardHeckeOperator_smul_eq (hϖ : Prime ϖ)
@@ -291,8 +291,8 @@ lemma contDiffOn_picardHeckeOperator (hϖ : ϖ ≠ 0) (hf : ContDiffOn ℝ ∞ f
     contDiffOn_const.mul (contDiffOn_comp_affine _ hf (picardHeckeUnit_ne_zero hϖ j))
 
 /-- **`T_ϖ` commutes with the hyperbolic Laplacian** on smooth functions: `T_ϖ f` is a combination
-of compositions of `f` with the similarities `(x, y) ↦ (ϖx, |ϖ|y)` and
-`(x, y) ↦ ((x + β)/ϖ, y/|ϖ|)` of `ℋ₃` (`laplacian_comp_affine`). -/
+of compositions of `f` with the similarities `(x, y) ↦ (ϖx, |ϖ|y)` and `(x, y) ↦ ((x + β)/ϖ, y/|ϖ|)`
+of `ℋ₃` (`laplacian_comp_affine`). -/
 lemma laplacian_picardHeckeOperator (hϖ : ϖ ≠ 0) (hf : ContDiffOn ℝ ∞ f {p | 0 < p.2})
     (hp : 0 < p.2) :
     laplacian (picardHeckeOperator ϖ f) p = picardHeckeOperator ϖ (laplacian f) p := by

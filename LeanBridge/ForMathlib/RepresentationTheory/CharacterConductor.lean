@@ -12,8 +12,8 @@ least `n` such that `ℚ(χ) ⊆ ℚ(ζ_n)`, where `ℚ(ζ_n)` is the subfield o
 roots of unity. The two readings agree because `ℚ(ζ_n)` is a normal extension of `ℚ`: if a subfield
 `K` of `ℂ` embeds in `ℚ(ζ_n)` by `ψ`, then every `x ∈ K` is a root of the minimal polynomial of
 `ψ x`, which splits in `ℚ(ζ_n)`, so `x ∈ ℚ(ζ_n)`. Hence `ℚ(χ) ⊆ ℚ(ζ_n)` exactly when the conductor
-of `χ` divides `n`, and the conductor is the least such `n`. As `ℚ(χ)` embeds in a cyclotomic
-field, it is an abelian extension of `ℚ`.
+of `χ` divides `n`, and the conductor is the least such `n`. As `ℚ(χ)` embeds in a cyclotomic field,
+it is an abelian extension of `ℚ`.
 
 The LMFDB says "a group `G`", but for an infinite group `ℚ(χ)` need not be abelian, or even
 algebraic over `ℚ` (`ℤ` acting on `ℂ` by the powers of `π`), so the results are stated for finite
@@ -21,8 +21,8 @@ groups.
 
 ## Main results
 
-* `IntermediateField.nonempty_algHom_cyclotomicField_iff_le`: a subfield of `ℂ` embeds in the
-  `n`-th cyclotomic field exactly when it lies in the subfield `ℚ(ζ_n)` of `ℂ`.
+* `IntermediateField.nonempty_algHom_cyclotomicField_iff_le`: a subfield of `ℂ` embeds in the `n`-th
+  cyclotomic field exactly when it lies in the subfield `ℚ(ζ_n)` of `ℂ`.
 * `FDRep.isAbelianGalois_characterField` (LMFDB `group.representation.cyclotomic_n`): the field of
   values of a complex character of a finite group is an abelian extension of `ℚ`.
 * `FDRep.characterField_le_adjoin_nth_roots_iff` (LMFDB `group.representation.cyclotomic_n`):

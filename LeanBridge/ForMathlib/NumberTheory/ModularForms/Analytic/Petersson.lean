@@ -4,15 +4,14 @@ import TauCeti.NumberTheory.ModularForms.Petersson.Adjoint
 /-!
 # The Petersson scalar product of two modular forms
 
-For modular forms `f` and `g` of weight `k` for a finite-index subgroup `Γ` of `SL₂(ℤ)`, the
-LMFDB's Petersson scalar product is
-`⟨f, g⟩_Γ = [SL₂(ℤ) : Γ]⁻¹ ∫_𝔉 f(z) conj(g(z)) y^k dμ`,
-where `𝔉` is a fundamental domain for `Γ` and `dμ = dx dy / y²`; it exists when one of `f`, `g` is
-a cusp form. Mathlib has only the integrand `UpperHalfPlane.petersson`, which conjugates the first
-function, and Tau Ceti has the unnormalised pairing `CuspForm.peterssonInnerCosets` of two cusp
-forms, conjugate-linear in the first argument. Here the integral is taken over the tiling of a
-fundamental domain by translates of the open standard domain `𝒟ᵒ`, and shown to be the same over
-every fundamental domain.
+For modular forms `f` and `g` of weight `k` for a finite-index subgroup `Γ` of `SL₂(ℤ)`, the LMFDB's
+Petersson scalar product is `⟨f, g⟩_Γ = [SL₂(ℤ) : Γ]⁻¹ ∫_𝔉 f(z) conj(g(z)) y^k dμ`, where `𝔉` is a
+fundamental domain for `Γ` and `dμ = dx dy / y²`; it exists when one of `f`, `g` is a cusp form.
+Mathlib has only the integrand `UpperHalfPlane.petersson`, which conjugates the first function, and
+Tau Ceti has the unnormalised pairing `CuspForm.peterssonInnerCosets` of two cusp forms,
+conjugate-linear in the first argument. Here the integral is taken over the tiling of a fundamental
+domain by translates of the open standard domain `𝒟ᵒ`, and shown to be the same over every
+fundamental domain.
 
 ## Main definitions
 
@@ -45,20 +44,20 @@ namespace ModularForm
 variable {Γ : Subgroup SL(2, ℤ)} {k : ℤ} (f f' g g' : ModularForm (Γ.map (mapGL ℝ)) k) (a : ℂ)
     (c c' : CuspForm (Γ.map (mapGL ℝ)) k) {𝔉 : Set ℍ}
 
-/-- The **Petersson scalar product** (LMFDB `cmf.petersson_scalar_product`) of two modular forms
-`f` and `g` of weight `k` for a finite-index subgroup `Γ` of `SL₂(ℤ)`:
+/-- The **Petersson scalar product** (LMFDB `cmf.petersson_scalar_product`) of two modular forms `f`
+and `g` of weight `k` for a finite-index subgroup `Γ` of `SL₂(ℤ)`:
 `⟨f, g⟩_Γ = [SL₂(ℤ) : Γ]⁻¹ ∫_𝔉 f(z) conj(g(z)) y^k dμ`, where `dμ = dx dy / y²` and `𝔉` is a
 fundamental domain for `Γ`, here the union of the translates `q⁻¹ 𝒟ᵒ` of the open standard domain
 over the cosets `q` of `Γ·{±1}` (`peterssonScalarProduct_eq_integral` shows that any fundamental
-domain gives the same value). As in the LMFDB it is linear in `f` and conjugate-linear in `g`,
-the opposite of Mathlib's integrand `UpperHalfPlane.petersson` and of Tau Ceti's pairing
+domain gives the same value). As in the LMFDB it is linear in `f` and conjugate-linear in `g`, the
+opposite of Mathlib's integrand `UpperHalfPlane.petersson` and of Tau Ceti's pairing
 `CuspForm.peterssonInnerCosets`.
 
-The integral converges when `f` or `g` is a cusp form (`integrableOn_of_isCuspForm`); otherwise
-the value is that of Mathlib's Bochner integral and carries no meaning. The normalisation is the
-LMFDB's `1 / [SL₂(ℤ) : Γ]`. Since `-1` acts trivially on the upper half-plane, a fundamental domain
-for `Γ` is one for `Γ·{±1}`; when `-1 ∉ Γ` the index `[SL₂(ℤ) : Γ]` is twice
-`[SL₂(ℤ) : Γ·{±1}]`, so that the product is then half of the volume-normalised one. -/
+The integral converges when `f` or `g` is a cusp form (`integrableOn_of_isCuspForm`); otherwise the
+value is that of Mathlib's Bochner integral and carries no meaning. The normalisation is the LMFDB's
+`1 / [SL₂(ℤ) : Γ]`. Since `-1` acts trivially on the upper half-plane, a fundamental domain for `Γ`
+is one for `Γ·{±1}`; when `-1 ∉ Γ` the index `[SL₂(ℤ) : Γ]` is twice `[SL₂(ℤ) : Γ·{±1}]`, so that
+the product is then half of the volume-normalised one. -/
 noncomputable def peterssonScalarProduct : ℂ :=
   (Γ.index : ℂ)⁻¹ * peterssonInner k (⋃ q : SL(2, ℤ) ⧸ Γ.withCenter, q.out⁻¹ • fdo) ⇑g ⇑f
 
@@ -127,8 +126,8 @@ lemma peterssonScalarProduct_add_right (hg : IsCuspForm g) (hg' : IsCuspForm g')
     exact integrableOn_of_isCuspForm f (isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter Γ)
       (Or.inr ‹_›)
 
-/-- **On cusp forms the Petersson scalar product is Tau Ceti's pairing**, with the arguments
-swapped and divided by `[SL₂(ℤ) : Γ]`. -/
+/-- **On cusp forms the Petersson scalar product is Tau Ceti's pairing**, with the arguments swapped
+and divided by `[SL₂(ℤ) : Γ]`. -/
 lemma peterssonScalarProduct_coe_coe : peterssonScalarProduct (c : ModularForm (Γ.map (mapGL ℝ)) k)
     c' = (Γ.index : ℂ)⁻¹ * c'.peterssonInnerCosets c := by
   rw [peterssonScalarProduct, CuspForm.peterssonInnerCosets_eq_peterssonInner]
@@ -146,8 +145,8 @@ lemma re_peterssonScalarProduct_coe_self_nonneg :
     Complex.re_ofReal_mul]
   exact mul_nonneg (by positivity) c.peterssonInnerCosets_self_re_nonneg
 
-/-- The Petersson scalar product of a modular form and a cusp form, as a sesquilinear map: linear
-in the modular form and conjugate-linear in the cusp form. -/
+/-- The Petersson scalar product of a modular form and a cusp form, as a sesquilinear map: linear in
+the modular form and conjugate-linear in the cusp form. -/
 noncomputable def peterssonScalarProductₛₗ :
     ModularForm (Γ.map (mapGL ℝ)) k →ₗ[ℂ] CuspForm (Γ.map (mapGL ℝ)) k →ₗ⋆[ℂ] ℂ :=
   LinearMap.mk₂'ₛₗ (RingHom.id ℂ) (starRingEnd ℂ) (fun f c ↦ peterssonScalarProduct f c)

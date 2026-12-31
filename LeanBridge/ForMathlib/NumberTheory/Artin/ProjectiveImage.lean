@@ -20,8 +20,8 @@ image, whose stabilisers in a finite subgroup of `PGL₂(ℂ)` are cyclic
 (`Matrix.ProjGenLinGroup.isCyclic_stabilizer`). By the classification of the finite subgroups of
 `PGL₂(ℂ)` (`Matrix.ProjGenLinGroup.classification`), the projective image of such a representation
 is then isomorphic to the dihedral group `D_m` of order `2m` for some `m ≥ 2` (`D₂` being the Klein
-four-group), to `A₄`, to `S₄` or to `A₅` if and only if the representation is irreducible: these
-are the types of `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType` (LMFDB
+four-group), to `A₄`, to `S₄` or to `A₅` if and only if the representation is irreducible: these are
+the types of `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType` (LMFDB
 `artin.projective_image_type`), and the type is unique
 (`HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType.IsTypeOf.eq`). The LMFDB states the
 classification for every two-dimensional Artin representation, but the projective image of a
@@ -81,17 +81,17 @@ noncomputable def toPGL : G →* PGL(ι, k) :=
   ProjGenLinGroup.mk.comp (ρ.toGL b)
 
 /-- The **projective image** (LMFDB `artin.projective_image`) of a representation `ρ` in a basis
-`b`: the image of its projective representation, a subgroup of `PGL_ι(k)`. It does not depend on
-`b` up to isomorphism (`Representation.nonempty_mulEquiv_projectiveImage`). -/
+`b`: the image of its projective representation, a subgroup of `PGL_ι(k)`. It does not depend on `b`
+up to isomorphism (`Representation.nonempty_mulEquiv_projectiveImage`). -/
 noncomputable def projectiveImage : Subgroup PGL(ι, k) :=
   (ρ.toPGL b).range
 
 instance [Finite G] : Finite (ρ.projectiveImage b) :=
   Finite.of_surjective _ (ρ.toPGL b).rangeRestrict_surjective
 
-/-- **The projective image does not depend on the basis**, up to isomorphism: the matrices of `ρ`
-in two bases are conjugate by the change of basis matrix, so the two projective images are
-conjugate in `PGL_ι(k)`. -/
+/-- **The projective image does not depend on the basis**, up to isomorphism: the matrices of `ρ` in
+two bases are conjugate by the change of basis matrix, so the two projective images are conjugate in
+`PGL_ι(k)`. -/
 lemma nonempty_mulEquiv_projectiveImage (b' : Basis ι k V) :
     Nonempty (ρ.projectiveImage b ≃* ρ.projectiveImage b') := by
   let P : GL ι k := ⟨b'.toMatrix b, b.toMatrix b', b'.toMatrix_mul_toMatrix_flip b,

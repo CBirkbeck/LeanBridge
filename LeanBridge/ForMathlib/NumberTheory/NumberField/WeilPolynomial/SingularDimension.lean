@@ -9,10 +9,9 @@ Let `R` be an order in an étale `ℚ`-algebra `K`, a finite product of number f
 fractional `R`-ideal, a finitely generated `R`-submodule of `K` containing a non-zero-divisor of `K`
 (LMFDB `av.fq.singular_dimensions`). For every maximal ideal `𝔓` of `R`, the residue field `R / 𝔓`
 is finite and `I / 𝔓I` is a finite-dimensional vector space over it. Its dimension is `1` exactly
-when the localisation `I_𝔓` is a principal `R_𝔓`-submodule of `K_𝔓`; `I` is invertible exactly
-when it is locally principal at every maximal ideal; and if `I` is not locally principal at `𝔓`,
-then `𝔓` is a singular prime of `R`, since the maximal ideals not containing the conductor are
-invertible.
+when the localisation `I_𝔓` is a principal `R_𝔓`-submodule of `K_𝔓`; `I` is invertible exactly when
+it is locally principal at every maximal ideal; and if `I` is not locally principal at `𝔓`, then `𝔓`
+is a singular prime of `R`, since the maximal ideals not containing the conductor are invertible.
 
 The primes `𝔓` of the knowl are the maximal ideals of `R` ("a maximal ideal, or prime", LMFDB
 `av.fq.singular_primes`), those with finite residue field: an order has dimension one, its other
@@ -33,8 +32,8 @@ file says when instance search finds them.
 * `Subalgebra.finite_quotient_of_isLattice`: the residue fields of an order are finite.
 * `FractionalIdeal.finite_quotient_smul_top_of_isLattice`: `I / 𝔓I` is a finite-dimensional vector
   space over `R / 𝔓`.
-* `FractionalIdeal.residueFinrank_eq_one_iff_isPrincipal_localized`: `I / 𝔓I` has dimension `1`
-  over `R / 𝔓` if and only if `I_𝔓` is principal.
+* `FractionalIdeal.residueFinrank_eq_one_iff_isPrincipal_localized`: `I / 𝔓I` has dimension `1` over
+  `R / 𝔓` if and only if `I_𝔓` is principal.
 * `FractionalIdeal.isUnit_iff_forall_isPrincipal_localized`: `I` is invertible if and only if it is
   locally principal at every maximal ideal.
 * `FractionalIdeal.isUnit_iff_forall_isPrime_isPrincipal_localized`: the same at every prime ideal.
@@ -76,8 +75,8 @@ lemma exists_isUnit_mem_of_isLattice (hI : ∃ x ∈ I, x ∈ K⁰) : ∃ u ∈ 
 
 variable (I) in
 /-- **The quotient `I / 𝔓I` of a fractional ideal of an order is a finite-dimensional vector space
-over the residue field `R / 𝔓`** (LMFDB `av.fq.singular_dimensions`), as `I` is finitely
-generated. -/
+over the residue field `R / 𝔓`** (LMFDB `av.fq.singular_dimensions`), as `I` is finitely generated.
+-/
 lemma finite_quotient_smul_top_of_isLattice : Module.Finite (R ⧸ 𝔓) (I ⧸ 𝔓 • (⊤ : Submodule R I)) :=
   (fg_coe_of_isNoetherianRing I).finite_quotient_smul_top
 

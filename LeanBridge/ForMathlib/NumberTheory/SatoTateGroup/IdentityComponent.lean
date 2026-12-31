@@ -5,9 +5,9 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Label
 
 The Sato–Tate group `ST(A)` of an abelian variety `A` (LMFDB `g2c.st_group`) is a compact Lie group,
 not necessarily connected. Its identity component `ST⁰(A)` (LMFDB `g2c.st_group_identity_component`,
-`st_group.identity_component`), the connected component of the identity, is a closed normal
-subgroup (`Subgroup.connectedComponentOfOne`, `Subgroup.normal_connectedComponentOfOne`), the
-identity element of the component group `ST(A) / ST⁰(A)` (LMFDB `st_group.component_group`,
+`st_group.identity_component`), the connected component of the identity, is a closed normal subgroup
+(`Subgroup.connectedComponentOfOne`, `Subgroup.normal_connectedComponentOfOne`), the identity
+element of the component group `ST(A) / ST⁰(A)` (LMFDB `st_group.component_group`,
 `SatoTateGroup.componentGroup`). It is itself a Sato–Tate group of the same weight and degree,
 closed in the unitary group, and the LMFDB labels it as such.
 
@@ -28,8 +28,7 @@ endomorphism field of `A`, an isomorphism in dimension at most `3`.
 
 ## Main results
 
-* The instance `ConnectedSpace G.identityComponent.toSubgroup`: the identity component is
-  connected.
+* The instance `ConnectedSpace G.identityComponent.toSubgroup`: the identity component is connected.
 * `SatoTateGroup.numComponents_identityComponent`: the identity component has one component.
 -/
 

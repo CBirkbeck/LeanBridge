@@ -8,8 +8,8 @@ import Mathlib.LinearAlgebra.SymplecticGroup
 # The spectral theorem for the compact symplectic group
 
 Every matrix of the compact symplectic group `USp(2g)` is conjugate, in `USp(2g)`, to a matrix
-`diag(x₁, …, x_g, x₁⁻¹, …, x_g⁻¹)` of the torus. The proof is the usual one: the group commutes
-with the quaternionic structure `v ↦ J v̄` of `ℂ^{2g}`, so that the eigenvectors come in pairs `v`,
+`diag(x₁, …, x_g, x₁⁻¹, …, x_g⁻¹)` of the torus. The proof is the usual one: the group commutes with
+the quaternionic structure `v ↦ J v̄` of `ℂ^{2g}`, so that the eigenvectors come in pairs `v`,
 `J v̄` of orthogonal eigenvectors, and we pick one pair after another.
 
 ## Main definitions

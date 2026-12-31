@@ -3,8 +3,8 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 /-!
 # The `K`-Bessel function
 
-For `x > 0` and `ν ∈ ℂ`, the `K`-Bessel function (the modified Bessel function of the second
-kind) is `K_ν(x) = ½ ∫₀^∞ t^(ν - 1) e^(-(x/2)(t + 1/t)) dt`.
+For `x > 0` and `ν ∈ ℂ`, the `K`-Bessel function (the modified Bessel function of the second kind)
+is `K_ν(x) = ½ ∫₀^∞ t^(ν - 1) e^(-(x/2)(t + 1/t)) dt`.
 
 ## Main definitions
 

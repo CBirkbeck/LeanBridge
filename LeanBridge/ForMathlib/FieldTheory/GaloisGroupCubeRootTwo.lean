@@ -24,8 +24,8 @@ several Galois groups." (LMFDB `nf.galois_group.name`). The smallest example is 
 The Galois group of `X³ - 2` has order `6` (Tau Ceti's `TauCeti.natCard_gal_X_pow_three_sub_two`)
 and acts faithfully on the three complex roots, so it is the full symmetric group on them. The
 Galois group of the minimal polynomial `g` of a primitive element `y` of `L` is the automorphism
-group of the normal closure of `ℚ(y) = L` (Tau Ceti's `TauCeti.galEquivNormalClosure`), which is
-the Galois group of `X³ - 2`. A primitive element exists (`Field.exists_primitive_element`), so the
+group of the normal closure of `ℚ(y) = L` (Tau Ceti's `TauCeti.galEquivNormalClosure`), which is the
+Galois group of `X³ - 2`. A primitive element exists (`Field.exists_primitive_element`), so the
 abstract group `S₃` is the Galois group of an irreducible cubic and of an irreducible sextic
 polynomial over `ℚ`, with faithful transitive actions on three and on six roots
 (`Polynomial.Gal.galActionHom_injective`, `Polynomial.Gal.galAction_isPretransitive`).
@@ -39,16 +39,16 @@ polynomial over `ℚ`, with faithful transitive actions on three and on six root
 ## Main results
 
 * `Polynomial.card_rootSet_X_pow_three_sub_two`: `X³ - 2` has three complex roots.
-* `Polynomial.bijective_galActionHom_X_pow_three_sub_two` (LMFDB `nf.galois_group.name`): the
-  Galois group of `X³ - 2` acts as the full symmetric group on its three complex roots.
+* `Polynomial.bijective_galActionHom_X_pow_three_sub_two` (LMFDB `nf.galois_group.name`): the Galois
+  group of `X³ - 2` acts as the full symmetric group on its three complex roots.
 * `Polynomial.finrank_splittingField_X_pow_three_sub_two`: the splitting field of `X³ - 2` is a
   sextic field.
 * `Polynomial.card_rootSet_minpoly_splittingField_X_pow_three_sub_two` (LMFDB
   `nf.galois_group.name`): the Galois group of a defining polynomial of the splitting field of
   `X³ - 2` acts on six complex roots.
-* `Polynomial.exists_card_rootSet_eq_six_and_nonempty_gal_mulEquiv` (LMFDB
-  `nf.galois_group.name`): the group `S₃` is also the Galois group of an irreducible polynomial
-  over `ℚ` with six complex roots.
+* `Polynomial.exists_card_rootSet_eq_six_and_nonempty_gal_mulEquiv` (LMFDB `nf.galois_group.name`):
+  the group `S₃` is also the Galois group of an irreducible polynomial over `ℚ` with six complex
+  roots.
 -/
 
 open IntermediateField
@@ -91,9 +91,8 @@ lemma natDegree_minpoly_splittingField_X_pow_three_sub_two (hy : ℚ⟮y⟯ = �
   ((Field.primitive_element_iff_minpoly_natDegree_eq ℚ y).mp hy).trans
     finrank_splittingField_X_pow_three_sub_two
 
-/-- The Galois group of the minimal polynomial of a primitive element `y` of the splitting field
-of `X³ - 2`, the Galois group of the sextic Galois closure of `ℚ(∛2)`, is the symmetric group
-`S₃`. -/
+/-- The Galois group of the minimal polynomial of a primitive element `y` of the splitting field of
+`X³ - 2`, the Galois group of the sextic Galois closure of `ℚ(∛2)`, is the symmetric group `S₃`. -/
 noncomputable def galMinpolySplittingFieldXPowThreeSubTwoMulEquiv (hy : ℚ⟮y⟯ = ⊤) :
     (minpoly ℚ y).Gal ≃* Equiv.Perm (Fin 3) :=
   (TauCeti.galEquivNormalClosure (.of_finite ℚ y) (Normal.splits' y)).trans <|
@@ -113,8 +112,8 @@ lemma card_rootSet_minpoly_splittingField_X_pow_three_sub_two (hy : ℚ⟮y⟯ =
 /-- **An abstract group may have more than one representation as a Galois group** (LMFDB
 `nf.galois_group.name`): the symmetric group `S₃`, the Galois group of the irreducible cubic
 `X³ - 2` acting on its three complex roots, is also the Galois group of an irreducible polynomial
-over `ℚ` acting on six complex roots, the minimal polynomial of a primitive element of the
-splitting field of `X³ - 2`. -/
+over `ℚ` acting on six complex roots, the minimal polynomial of a primitive element of the splitting
+field of `X³ - 2`. -/
 lemma exists_card_rootSet_eq_six_and_nonempty_gal_mulEquiv : ∃ g : ℚ[X], Irreducible g ∧
     Fintype.card (g.rootSet ℂ) = 6 ∧ Nonempty (g.Gal ≃* Equiv.Perm (Fin 3)) := by
   rcases Field.exists_primitive_element ℚ (X ^ 3 - 2 : ℚ[X]).SplittingField with ⟨y, hy⟩

@@ -20,10 +20,10 @@ namespace Hypergeometric
 
 variable (d : ℕ)
 
-/-- A **cusp-index** of degree `d` (LMFDB `hgm.cusp_index`): a weakly increasing list
-`[u₁, …, u_k]` of positive integers with `φ(u₁) + ⋯ + φ(u_k) = d`, where `φ` is Euler's totient
-function. Being weakly increasing, the list is the sorted presentation of a multiset of positive
-integers, which is how the LMFDB knowl `hgm.familes` describes it. -/
+/-- A **cusp-index** of degree `d` (LMFDB `hgm.cusp_index`): a weakly increasing list `[u₁, …, u_k]`
+of positive integers with `φ(u₁) + ⋯ + φ(u_k) = d`, where `φ` is Euler's totient function. Being
+weakly increasing, the list is the sorted presentation of a multiset of positive integers, which is
+how the LMFDB knowl `hgm.familes` describes it. -/
 @[ext]
 structure CuspIndex where
   /-- The entries `u₁ ≤ ⋯ ≤ u_k`. -/

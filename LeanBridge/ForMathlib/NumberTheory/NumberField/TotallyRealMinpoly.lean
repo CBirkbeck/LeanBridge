@@ -13,11 +13,10 @@ particular the first one does not depend on the choice of `α`.
 
 ## Main results
 
-* `NumberField.isTotallyReal_iff_forall_range_subset` (LMFDB `nf.totally_real`): `K` is totally
-  real exactly when every embedding `K → ℂ` has image in `ℝ`.
-* `NumberField.isTotallyReal_iff_rootSet_minpoly_subset` (LMFDB `nf.totally_real`): for
-  `K = ℚ(α)`, `K` is totally real exactly when all the complex roots of the minimal polynomial of
-  `α` are real.
+* `NumberField.isTotallyReal_iff_forall_range_subset` (LMFDB `nf.totally_real`): `K` is totally real
+  exactly when every embedding `K → ℂ` has image in `ℝ`.
+* `NumberField.isTotallyReal_iff_rootSet_minpoly_subset` (LMFDB `nf.totally_real`): for `K = ℚ(α)`,
+  `K` is totally real exactly when all the complex roots of the minimal polynomial of `α` are real.
 -/
 
 open scoped IntermediateField
@@ -30,8 +29,8 @@ lemma isTotallyReal_iff_forall_isReal :
     IsTotallyReal K ↔ ∀ φ : K →+* ℂ, ComplexEmbedding.IsReal φ :=
   ⟨fun h ↦ h.complexEmbedding_isReal, fun h ↦ ⟨fun _ ↦ InfinitePlace.isReal_iff.mpr <| h _⟩⟩
 
-/-- **A number field is totally real exactly when all its embeddings have real image**
-(LMFDB `nf.totally_real`). -/
+/-- **A number field is totally real exactly when all its embeddings have real image** (LMFDB
+`nf.totally_real`). -/
 lemma isTotallyReal_iff_forall_range_subset :
     IsTotallyReal K ↔ ∀ φ : K →+* ℂ, Set.range φ ⊆ Set.range ((↑) : ℝ → ℂ) := by
   simp_rw [isTotallyReal_iff_forall_isReal, ComplexEmbedding.isReal_iff_range_subset]

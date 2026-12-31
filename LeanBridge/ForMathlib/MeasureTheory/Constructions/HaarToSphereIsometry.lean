@@ -36,8 +36,8 @@ namespace LinearIsometryEquiv
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : E ≃ₗᵢ[ℝ] E)
 
-/-- The homeomorphism of the unit sphere of `E` induced by a linear isometry equivalence `g` of
-`E`. -/
+/-- The homeomorphism of the unit sphere of `E` induced by a linear isometry equivalence `g` of `E`.
+-/
 def sphereHomeomorph : sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1 :=
   g.toHomeomorph.subtype fun x ↦ by simp
 

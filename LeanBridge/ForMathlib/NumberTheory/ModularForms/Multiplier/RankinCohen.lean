@@ -18,13 +18,13 @@ The bracket commutes with the slash action of the matrices `γ = (a, b; c, d)` o
 Indeed the holomorphic functions on the upper half-plane form a differential ring, in which the
 function `x = c / (cz + d)` satisfies `x' = -x²`, and the slashes `f^(r) ∣[k + 2r] γ` of the
 derivatives of `f` are the iterated covariant derivatives of `f ∣[k] γ`, by the formula for the
-derivative of a slash. So the bracket of the slashes of the derivatives is the bracket of
-`f ∣[k] γ` and `g ∣[ℓ] γ` (`Differential.aeval_rankinCohenPoly`).
+derivative of a slash. So the bracket of the slashes of the derivatives is the bracket of `f ∣[k] γ`
+and `g ∣[ℓ] γ` (`Differential.aeval_rankinCohenPoly`).
 
 ## Main definitions
 
-* `ModularForm.holomorphicSubalgebra`: the algebra of holomorphic functions on the upper
-  half-plane, a differential ring for the derivative `f ↦ f'` (the instance
+* `ModularForm.holomorphicSubalgebra`: the algebra of holomorphic functions on the upper half-plane,
+  a differential ring for the derivative `f ↦ f'` (the instance
   `Differential holomorphicSubalgebra`).
 * `ModularForm.slashDefect`: the holomorphic function `z ↦ c / (cz + d)`.
 
@@ -36,8 +36,8 @@ derivative of a slash. So the bracket of the slashes of the derivatives is the b
 
 ## References
 
-* H. Cohen, *Sums involving the values at negative integers of L-functions of quadratic
-  characters*, Math. Ann. 217 (1975), 271–285.
+* H. Cohen, *Sums involving the values at negative integers of L-functions of quadratic characters*,
+  Math. Ann. 217 (1975), 271–285.
 * D. Zagier, *Elliptic modular forms and their applications*, in *The 1-2-3 of Modular Forms*,
   Universitext, Springer, 2008, §5.2.
 -/
@@ -76,8 +76,8 @@ lemma isBoundedAtImInfty_rankinCohenBracket (hf : MDiff f) (hg : MDiff g)
   exact BoundedAtFilter.sum fun i _ ↦ ((isBoundedAtImInfty_iterate_derivOfComplex i hf hbf).mul
     (isBoundedAtImInfty_iterate_derivOfComplex (n - i) hg hbg)).const_smul_left _
 
-/-- The **algebra of holomorphic functions** on the upper half-plane. With the derivative
-`f ↦ f'` it is a differential ring. -/
+/-- The **algebra of holomorphic functions** on the upper half-plane. With the derivative `f ↦ f'`
+it is a differential ring. -/
 def holomorphicSubalgebra : Subalgebra ℂ (ℍ → ℂ) where
   carrier := {f | MDiff f}
   mul_mem' hf hg := hf.mul hg
@@ -113,9 +113,8 @@ lemma coe_rankinCohenBracket :
 end holomorphicSubalgebra
 
 variable (α) in
-/-- The holomorphic function `z ↦ c / (cz + d)` on the upper half-plane, for `γ = (a, b; c, d)`:
-the defect of the derivative of a slash,
-`(f ∣[k] γ)' = f' ∣[k + 2] γ - k (c / (cz + d)) (f ∣[k] γ)`. -/
+/-- The holomorphic function `z ↦ c / (cz + d)` on the upper half-plane, for `γ = (a, b; c, d)`: the
+defect of the derivative of a slash, `(f ∣[k] γ)' = f' ∣[k + 2] γ - k (c / (cz + d)) (f ∣[k] γ)`. -/
 noncomputable def slashDefect : holomorphicSubalgebra :=
   ⟨fun z ↦ (α 1 0 : ℂ) / denom α z,
     mdifferentiable_const.div (mdifferentiable_denom α) (denom_ne_zero α)⟩
@@ -181,8 +180,8 @@ lemma coe_aeval_rankinCohenPoly (hf : MDiff f) (hg : MDiff g) (hα : α.det = 1)
   simp only [Pi.smul_apply, Pi.mul_apply, slash_apply_of_det_eq_one hd, hz]
   ring1
 
-/-- **The Rankin–Cohen brackets commute with the slash action**: for holomorphic `f` and `g` and
-`γ` of determinant `1`, `[f, g]ₙ ∣[k + ℓ + 2n] γ = [f ∣[k] γ, g ∣[ℓ] γ]ₙ`. -/
+/-- **The Rankin–Cohen brackets commute with the slash action**: for holomorphic `f` and `g` and `γ`
+of determinant `1`, `[f, g]ₙ ∣[k + ℓ + 2n] γ = [f ∣[k] γ, g ∣[ℓ] γ]ₙ`. -/
 lemma rankinCohenBracket_slash (hf : MDiff f) (hg : MDiff g) (hα : α.det = 1) :
     rankinCohenBracket k l f g n ∣[k + l + 2 * n] α =
       rankinCohenBracket k l (f ∣[k] α) (g ∣[l] α) n := by

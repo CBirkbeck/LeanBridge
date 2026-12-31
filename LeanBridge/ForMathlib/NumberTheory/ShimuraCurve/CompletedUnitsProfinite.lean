@@ -20,8 +20,8 @@ and the topology of `Ô^×` is not the one a topology on the quaternion algebra 
 
 ## Main definitions
 
-* `Subalgebra.completedUnitsTopology` (LMFDB `shimcurve.enhanced_group`): the inverse limit
-  topology on `Ô^×`.
+* `Subalgebra.completedUnitsTopology` (LMFDB `shimcurve.enhanced_group`): the inverse limit topology
+  on `Ô^×`.
 * `Subalgebra.completedUnitsProfinite` (LMFDB `shimcurve.enhanced_group`, `gl2.profinite`): `Ô^×` as
   a profinite group, for an order `O`.
 
@@ -41,9 +41,9 @@ namespace Subalgebra
 
 variable {B : Type*} [Ring B] (O : Subalgebra ℤ B)
 
-/-- The **inverse limit topology** on `Ô^× = lim_N (O/NO)^×` (LMFDB `shimcurve.enhanced_group`):
-the subspace topology of the product `∏_N (O/NO)^×` of the groups `(O/NO)^×` with the discrete
-topology. -/
+/-- The **inverse limit topology** on `Ô^× = lim_N (O/NO)^×` (LMFDB `shimcurve.enhanced_group`): the
+subspace topology of the product `∏_N (O/NO)^×` of the groups `(O/NO)^×` with the discrete topology.
+-/
 @[instance_reducible]
 def completedUnitsTopology : TopologicalSpace O.completedUnits :=
   letI _ : ∀ N : ℕ+, TopologicalSpace (O ⧸ Ideal.span {((N : ℕ) : O)})ˣ := fun _ ↦ ⊥

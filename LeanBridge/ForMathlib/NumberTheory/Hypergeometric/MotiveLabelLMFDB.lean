@@ -15,8 +15,8 @@ label of that motive is `A3.3_B4.2.2_t-1.3`.
   `B`, and `make_abt_label` appends `_t` and `t = n / k` in lowest terms with `k > 0`, written
   `n.k`: `Hypergeometric.abLabel` and `Hypergeometric.abtLabel`. These strings determine what they
   encode: `Hypergeometric.parseFamilyLabel` and `Hypergeometric.parseMotiveLabel` read it back.
-* The normalisers `normalize_family` and `normalize_motive` of the site sort the entries of `A`
-  and of `B` in decreasing order, keep `(A, B, t)` if `1 ∈ B` or `max A < max B`
+* The normalisers `normalize_family` and `normalize_motive` of the site sort the entries of `A` and
+  of `B` in decreasing order, keep `(A, B, t)` if `1 ∈ B` or `max A < max B`
   (`Hypergeometric.Parameters.IsNormal`), and replace it by `(B, A, 1 / t)` otherwise:
   `Hypergeometric.Parameters.normalize` and `Hypergeometric.normalizeMotive`.
 
@@ -52,8 +52,8 @@ the label `A1.1_B2.2`, while the import scripts (`orderAB` of `scripts/hypergm/i
 
 ## Main results
 
-* `Hypergeometric.parseFamilyLabel_abLabel`, `Hypergeometric.parseMotiveLabel_abtLabel`: the
-  strings determine the lists and the parameter `t` that they encode.
+* `Hypergeometric.parseFamilyLabel_abLabel`, `Hypergeometric.parseMotiveLabel_abtLabel`: the strings
+  determine the lists and the parameter `t` that they encode.
 * `Hypergeometric.Parameters.normalize_normalize`, `Hypergeometric.normalizeMotive_normalizeMotive`:
   the normal forms are idempotent.
 * `Hypergeometric.Parameters.lmfdbMotiveLabel_eq`: the label of a motive starts with that of its
@@ -61,16 +61,15 @@ the label `A1.1_B2.2`, while the import scripts (`orderAB` of `scripts/hypergm/i
 * `Hypergeometric.Parameters.lmfdbLabel_eq_lmfdbLabel_iff`,
   `Hypergeometric.Parameters.lmfdbMotiveLabel_eq_lmfdbMotiveLabel_iff`: the labels determine the
   normal forms.
-* `Hypergeometric.Parameters.normalize_swap`: the normal form is canonical when `1` is not an
-  entry.
+* `Hypergeometric.Parameters.normalize_swap`: the normal form is canonical when `1` is not an entry.
 * `Hypergeometric.normalizeMotive_exampleParameters`: the knowl's example is in normal form.
 * `Hypergeometric.lmfdbMotiveLabel_exampleParameters`,
   `Hypergeometric.lmfdbLabel_exampleParameters`: its labels are `A3.3_B4.2.2_t-1.3` and
   `A3.3_B4.2.2`.
 * `Hypergeometric.motiveLabel_exampleParameters`, `Hypergeometric.label_exampleParameters`: the
   increasing order gives the knowl's `A3.3_B2.2.4_t-1.3` and `A3.3_B2.2.4`.
-* `Hypergeometric.lmfdbLabel_swap_jumpExampleParameters`: the swap of `([2, 2], [1, 1])` is
-  normal, with label `A1.1_B2.2`.
+* `Hypergeometric.lmfdbLabel_swap_jumpExampleParameters`: the swap of `([2, 2], [1, 1])` is normal,
+  with label `A1.1_B2.2`.
 
 ## References
 
@@ -109,21 +108,21 @@ LMFDB's `lmfdb/hypergm/main.py`. -/
 def entriesLabel : String :=
   ".".intercalate (l.map toString)
 
-/-- The string `A⟨a⟩_B⟨b⟩` (LMFDB `hgm.field.label`) of two lists `a` and `b` of natural numbers,
-as `ab_label` of the LMFDB's `lmfdb/hypergm/main.py` writes it: `A` followed by the entries of `a`
-in decimal, separated by dots, then `_B` followed by the entries of `b`. -/
+/-- The string `A⟨a⟩_B⟨b⟩` (LMFDB `hgm.field.label`) of two lists `a` and `b` of natural numbers, as
+`ab_label` of the LMFDB's `lmfdb/hypergm/main.py` writes it: `A` followed by the entries of `a` in
+decimal, separated by dots, then `_B` followed by the entries of `b`. -/
 def abLabel : String :=
   "A" ++ entriesLabel a ++ "_B" ++ entriesLabel b
 
 /-- The string `A⟨a⟩_B⟨b⟩_t⟨n⟩.⟨k⟩` (LMFDB `hgm.field.label`) of two lists `a` and `b` of natural
-numbers and a rational number `t`, as `make_abt_label` of the LMFDB's `lmfdb/hypergm/main.py`
-writes it: `abLabel a b`, then `_t` followed by `t = n / k` in lowest terms with `k > 0`, written
-`n.k` in decimal. -/
+numbers and a rational number `t`, as `make_abt_label` of the LMFDB's `lmfdb/hypergm/main.py` writes
+it: `abLabel a b`, then `_t` followed by `t = n / k` in lowest terms with `k > 0`, written `n.k` in
+decimal. -/
 def abtLabel : String :=
   abLabel a b ++ "_t" ++ toString t.num ++ "." ++ toString t.den
 
-/-- The list of natural numbers written in decimal and separated by dots in a list of characters,
-if it is one, and the empty list for the empty list: it reads back `entriesLabel`. -/
+/-- The list of natural numbers written in decimal and separated by dots in a list of characters, if
+it is one, and the empty list for the empty list: it reads back `entriesLabel`. -/
 def parseEntries (s : List Char) : Option (List ℕ) :=
   if s = [] then some [] else ((s.splitOn '.').map String.ofList).mapM String.toNat?
 
@@ -133,8 +132,8 @@ def parseFamilyLabel (s : String) : Option (List ℕ × List ℕ) :=
   | ['A' :: u, 'B' :: v] => (parseEntries u).bind fun A ↦ (parseEntries v).map (A, ·)
   | _ => none
 
-/-- The lists `a` and `b` and the number `n / k` of a string `A⟨a⟩_B⟨b⟩_t⟨n⟩.⟨k⟩`, if it is one:
-it reads back `abtLabel`. -/
+/-- The lists `a` and `b` and the number `n / k` of a string `A⟨a⟩_B⟨b⟩_t⟨n⟩.⟨k⟩`, if it is one: it
+reads back `abtLabel`. -/
 def parseMotiveLabel (s : String) : Option (List ℕ × List ℕ × ℚ) :=
   match s.toList.splitOn '_' with
   | ['A' :: u, 'B' :: v, 't' :: w] =>
@@ -186,8 +185,8 @@ lemma splitOn_toList_abLabel : (abLabel a b).toList.splitOn '_' = ['A' :: (entri
   rw [toList_abLabel, List.splitOn_append_cons_self_of_not_mem, List.splitOn_eq_singleton]
   all_goals simpa using underscore_notMem_toList_entriesLabel _
 
-/-- **The string `A⟨a⟩_B⟨b⟩` determines the lists `a` and `b`**: `parseFamilyLabel` reads them
-back. -/
+/-- **The string `A⟨a⟩_B⟨b⟩` determines the lists `a` and `b`**: `parseFamilyLabel` reads them back.
+-/
 lemma parseFamilyLabel_abLabel : parseFamilyLabel (abLabel a b) = some (a, b) := by
   rw [parseFamilyLabel, splitOn_toList_abLabel]
   simp [parseEntries_entriesLabel]
@@ -239,8 +238,8 @@ instance : Decidable P.IsNormal :=
   inferInstanceAs <| Decidable (_ ∨ _)
 
 /-- The **normal form** of the defining parameters `(A, B)` of a hypergeometric family, as
-`normalize_family` of the LMFDB's `lmfdb/hypergm/main.py` computes it: `(A, B)` if it is normal,
-and `(B, A)` otherwise. -/
+`normalize_family` of the LMFDB's `lmfdb/hypergm/main.py` computes it: `(A, B)` if it is normal, and
+`(B, A)` otherwise. -/
 def Parameters.normalize : Parameters d :=
   if P.IsNormal then P else P.swap
 
@@ -376,8 +375,8 @@ lemma motiveLabel_exampleParameters :
 lemma label_exampleParameters : exampleParameters.label = "A3.3_B2.2.4" := by
   decide
 
-/-- The defining parameters `([2, 2], [1, 1])` of the family of the jump example `A2.2_B1.1_t1.2`
-of the LMFDB's pages of hypergeometric motives. -/
+/-- The defining parameters `([2, 2], [1, 1])` of the family of the jump example `A2.2_B1.1_t1.2` of
+the LMFDB's pages of hypergeometric motives. -/
 def jumpExampleParameters : Parameters 2 :=
   ⟨⟨[2, 2], by decide, by decide, by decide⟩, ⟨[1, 1], by decide, by decide, by decide⟩, by simp⟩
 

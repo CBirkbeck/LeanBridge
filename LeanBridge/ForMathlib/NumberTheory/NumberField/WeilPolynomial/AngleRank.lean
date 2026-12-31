@@ -7,8 +7,8 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial
 
 The complex roots `α₁, …, α_{2g}` of a Weil `q`-polynomial have absolute value `√q`, so they are
 determined by their arguments, the Frobenius angles. The angle rank of a set of nonzero complex
-numbers is the dimension of the `ℚ`-span of their normalised arguments `Arg(αᵢ) / 2π` and `1`,
-minus `1`, and the angle corank of a Weil polynomial of degree `2g` is `g` minus its angle rank. An
+numbers is the dimension of the `ℚ`-span of their normalised arguments `Arg(αᵢ) / 2π` and `1`, minus
+`1`, and the angle corank of a Weil polynomial of degree `2g` is `g` minus its angle rank. An
 irreducible Weil polynomial defines a number field.
 
 The LMFDB attaches these to an isogeny class of abelian varieties over `𝔽_q` through its Weil

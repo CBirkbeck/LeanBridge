@@ -26,20 +26,20 @@ a lift of a generator of a cyclic projective image is an eigenvector of every `�
 ## Main definitions
 
 * `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType.order`: the order of the groups of a type.
-* `HeckeRing.GL2.Newform.GaloisRep.projectiveImageType`: the type of the projective image
-  (LMFDB `cmf.projective_image`), given that it has one.
+* `HeckeRing.GL2.Newform.GaloisRep.projectiveImageType`: the type of the projective image (LMFDB
+  `cmf.projective_image`), given that it has one.
 
 ## Main results
 
-* `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType.IsTypeOf.eq`: a finite subgroup of
-  `PGL₂(ℂ)` has at most one type.
-* `HeckeRing.GL2.Newform.GaloisRep.exists_mulVec_eq_smul_of_isCyclic`: a Galois representation
-  with cyclic projective image has a common eigenvector, so it is reducible.
+* `HeckeRing.GL2.Newform.GaloisRep.ProjectiveImageType.IsTypeOf.eq`: a finite subgroup of `PGL₂(ℂ)`
+  has at most one type.
+* `HeckeRing.GL2.Newform.GaloisRep.exists_mulVec_eq_smul_of_isCyclic`: a Galois representation with
+  cyclic projective image has a common eigenvector, so it is reducible.
 * `HeckeRing.GL2.Newform.GaloisRep.not_isCyclic_projectiveImage`: the projective image of an
   irreducible Galois representation is not cyclic.
 * `HeckeRing.GL2.Newform.GaloisRep.exists_isTypeOf_projectiveImage`: the projective image of an
-  irreducible Galois representation has a type, given the classification of the finite subgroups
-  of `PGL₂(ℂ)`.
+  irreducible Galois representation has a type, given the classification of the finite subgroups of
+  `PGL₂(ℂ)`.
 -/
 
 open DihedralGroup Equiv Matrix Module
@@ -117,8 +117,8 @@ end ProjectiveImageType
 /-- The **type** of the projective image of a weight-one newform (LMFDB `cmf.projective_image`),
 given that it has one: the type `t`, unique by `ProjectiveImageType.IsTypeOf.eq`, such that the
 projective image is isomorphic to `D_n` (`n ≥ 2`), `A₄`, `S₄` or `A₅` as `t` says. That the
-projective image has a type is the classification of the finite subgroups of `PGL₂(ℂ)` together
-with the irreducibility of `ρ`, which enter here as the hypothesis `h` (both are discharged in
+projective image has a type is the classification of the finite subgroups of `PGL₂(ℂ)` together with
+the irreducibility of `ρ`, which enter here as the hypothesis `h` (both are discharged in
 `LeanBridge.ForMathlib.NumberTheory.ModularForms.SatoTate.ProjectiveImageClassification`, given the
 irreducibility of `ρ`). -/
 noncomputable def projectiveImageType
@@ -134,8 +134,8 @@ lemma projectiveImageType_eq (h : ∃ t : ProjectiveImageType, t.IsTypeOf ρ.pro
   (ρ.isTypeOf_projectiveImageType h).eq ht
 
 /-- **A Galois representation with cyclic projective image is reducible**: an eigenvector `v` of a
-lift `A ∈ GL₂(ℂ)` of a generator of the projective image is an eigenvector of every `ρ(σ)`, which
-is a scalar multiple of a power of `A`. -/
+lift `A ∈ GL₂(ℂ)` of a generator of the projective image is an eigenvector of every `ρ(σ)`, which is
+a scalar multiple of a power of `A`. -/
 lemma exists_mulVec_eq_smul_of_isCyclic [IsCyclic ρ.projectiveImage] :
     ∃ v : Fin 2 → ℂ, v ≠ 0 ∧ ∀ σ : Gal(AlgebraicClosure ℚ/ℚ), ∃ c : ℂ,
       (ρ.toMonoidHom σ : Matrix (Fin 2) (Fin 2) ℂ) *ᵥ v = c • v := by

@@ -17,11 +17,11 @@ read over `ℝ` (it is congruent over `ℚ` to a diagonal matrix), and over `ℝ
 eigenvalues of `G` by the spectral theorem and Sylvester's law of inertia. In particular the
 eigenvalue counts do not depend on the Gram matrix.
 
-The same indices are those of the real quadratic space `ℝ ⊗ L` at the real place of `ℚ` (Tau
-Ceti's `QuadraticForm.realSignature`), so the signature classifies nondegenerate lattices up to
-isometry over the real numbers (LMFDB `lattice.signature`), and the triple `(n₊, n₀, n₋)` classifies
-all of them, by Tau Ceti's real classification of quadratic forms (Sylvester's law of inertia). For
-a nondegenerate lattice of rank `n`, the signature is `(n, 0)` exactly when the lattice is positive
+The same indices are those of the real quadratic space `ℝ ⊗ L` at the real place of `ℚ` (Tau Ceti's
+`QuadraticForm.realSignature`), so the signature classifies nondegenerate lattices up to isometry
+over the real numbers (LMFDB `lattice.signature`), and the triple `(n₊, n₀, n₋)` classifies all of
+them, by Tau Ceti's real classification of quadratic forms (Sylvester's law of inertia). For a
+nondegenerate lattice of rank `n`, the signature is `(n, 0)` exactly when the lattice is positive
 definite, `(0, n)` exactly when it is negative definite, and anything else exactly when it is
 indefinite, as the knowl says. The knowl's nondegeneracy, the vanishing of
 `{w ∈ L | B(v, w) = 0 for all v ∈ L}`, is Tau Ceti's nondegeneracy of the ambient rational form.
@@ -45,9 +45,8 @@ indefinite, as the knowl says. The knowl's nondegeneracy, the vanishing of
   `TauCeti.IntegralLattice.isIndefinite_iff_signature_ne` (LMFDB `lattice.signature`): a
   nondegenerate lattice of rank `n` is positive definite, negative definite or indefinite exactly
   when its signature is `(n, 0)`, `(0, n)` or neither.
-* `TauCeti.IntegralLattice.isNondegenerate_iff_forall_form_eq_zero` (LMFDB
-  `lattice.nondegenerate`): `L` is nondegenerate exactly when no nonzero vector of `L` is
-  orthogonal to all of `L`.
+* `TauCeti.IntegralLattice.isNondegenerate_iff_forall_form_eq_zero` (LMFDB `lattice.nondegenerate`):
+  `L` is nondegenerate exactly when no nonzero vector of `L` is orthogonal to all of `L`.
 -/
 
 open Module QuadraticMap Matrix NumberField

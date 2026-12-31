@@ -9,17 +9,17 @@ import LeanBridge.ForMathlib.RingTheory.Artinian.Module
 
 Let `R` be an order in an étale `ℚ`-algebra `K`, a subring whose additive group is finitely
 generated and spans `K` over `ℚ`, `𝒪_K` the maximal order, the integral closure of `ℤ` in `K`, and
-`𝔣_R = (R : 𝒪_K)` the conductor of `R` (LMFDB `av.endomorphism_ring_conductor`). A maximal ideal
-`𝔪` of `R` is non-invertible, as a fractional ideal, exactly when `𝔣_R ⊆ 𝔪`.
+`𝔣_R = (R : 𝒪_K)` the conductor of `R` (LMFDB `av.endomorphism_ring_conductor`). A maximal ideal `𝔪`
+of `R` is non-invertible, as a fractional ideal, exactly when `𝔣_R ⊆ 𝔪`.
 
-* If `𝔣_R ⊆ 𝔪` and `𝔪 J = R`, then `J 𝔣_R ⊆ 𝔣_R`, as `𝔣_R` is an `𝒪_K`-ideal contained in `R`;
-  `𝔣_R` is a finitely generated abelian group containing the unit `[𝒪_K : R]` of `K`, so `J` is
-  integral, `J ⊆ 𝒪_K`, and `1 ∈ 𝔪 J ⊆ 𝔪 𝒪_K`, which Nakayama's lemma forbids: `𝒪_K` is a finitely
-  generated `R`-module.
-* If `c ∈ 𝔣_R \ 𝔪`, write `1 = r c + a` with `a ∈ 𝔪`. As `𝒪_K` is a product of Dedekind domains,
-  the rings of integers of the factors `K ⧸ 𝔐` of `K`, there is `z ∉ 𝒪_K` with `z 𝔪 ⊆ 𝒪_K`: in a
-  factor where `𝔪` generates a proper ideal of the ring of integers, `z` comes from the inverse of
-  that ideal. Then `w = c z` satisfies `w 𝔪 ⊆ R` but not `w 𝔪 ⊆ 𝔪`, since otherwise `w ∈ 𝒪_K` and
+* If `𝔣_R ⊆ 𝔪` and `𝔪 J = R`, then `J 𝔣_R ⊆ 𝔣_R`, as `𝔣_R` is an `𝒪_K`-ideal contained in `R`; `𝔣_R`
+  is a finitely generated abelian group containing the unit `[𝒪_K : R]` of `K`, so `J` is integral,
+  `J ⊆ 𝒪_K`, and `1 ∈ 𝔪 J ⊆ 𝔪 𝒪_K`, which Nakayama's lemma forbids: `𝒪_K` is a finitely generated
+  `R`-module.
+* If `c ∈ 𝔣_R \ 𝔪`, write `1 = r c + a` with `a ∈ 𝔪`. As `𝒪_K` is a product of Dedekind domains, the
+  rings of integers of the factors `K ⧸ 𝔐` of `K`, there is `z ∉ 𝒪_K` with `z 𝔪 ⊆ 𝒪_K`: in a factor
+  where `𝔪` generates a proper ideal of the ring of integers, `z` comes from the inverse of that
+  ideal. Then `w = c z` satisfies `w 𝔪 ⊆ R` but not `w 𝔪 ⊆ 𝔪`, since otherwise `w ∈ 𝒪_K` and
   `z = r w + z a ∈ 𝒪_K`. So `𝔪 (R + R w)` is an ideal of `R` strictly containing `𝔪`, hence `R`.
 
 The components are those of the decomposition `IsArtinianRing.equivPi` of a reduced Artinian ring

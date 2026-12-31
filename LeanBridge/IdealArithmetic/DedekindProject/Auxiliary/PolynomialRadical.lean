@@ -18,16 +18,16 @@ open scoped BigOperators
 /-!
 # The radical part
 
-In this document we define what it means to be the radical part (squarefree part)
-of an element in a commutative ring.
+In this document we define what it means to be the radical part (squarefree part) of an element in a
+commutative ring.
 
 ## Main definition:
 - `IsRadicalPart` : predicate characterizing the radical of an element.
 
 ## Main results:
 - `isRadicalPart_of_coprime_derivative_of_dvd_of_dvd_pow` : certifies the radical of a polynomial.
-- `self_isRadicalPart_of_coprime'` : gives conditions that guarantee that the
-  reduction of a polynomial is its own radical.  -/
+- `self_isRadicalPart_of_coprime'` : gives conditions that guarantee that the reduction of a
+  polynomial is its own radical. -/
 
 variable {R : Type*} [CommMonoidWithZero R]
 
@@ -119,8 +119,8 @@ lemma dvd_pow_of_isRadicalPart {R : Type*} [Nontrivial R] [CommMonoidWithZero R]
   nlinarith
   refine pow_ne_zero _ this
 
-/-- If `b` is the radical part of `a`, and every prime that divides `a` also divides `c`,
-  then `b` divides `c`.-/
+/-- If `b` is the radical part of `a`, and every prime that divides `a` also divides `c`, then `b`
+  divides `c`.-/
 lemma isRadicalPart_dvd_of_prime_dvd {R : Type*} [Nontrivial R] [CommMonoidWithZero R]
      [UniqueFactorizationMonoid R] {a b c : R}
     (hr : IsRadicalPart b a) (hpdvd : ∀ p : R, Prime p → p ∣ a → p ∣ c) : b ∣ c := by
@@ -169,8 +169,8 @@ lemma isRadicalPart_dvd_of_dvd_pow {n : ℕ} {R : Type*} [Nontrivial R] [CommMon
   intro a hap hadvdf
   exact Prime.dvd_of_dvd_pow hap (dvd_trans hadvdf hfdvd)
 
-/--  The radical part of the product of two coprime elements
-  is the product of the radical parts of each of these elements· -/
+/--  The radical part of the product of two coprime elements is the product of the radical parts of
+  each of these elements· -/
 lemma mul_isRadicalPart_mul {R : Type*} [CommSemiring R] [IsDomain R] [DecompositionMonoid R]
     (a b c d : R) (hgcd : IsRelPrime b d) (hr1 : IsRadicalPart b a ) (hr2 : IsRadicalPart d c) :
     IsRadicalPart (b * d) (a * c) := by
@@ -216,8 +216,8 @@ lemma IsRadicalPart_unique {M : Type*} [CommMonoidWithZero M] [NormalizationMono
   exact IsRadicalPart_dvd h1 h2
   exact IsRadicalPart_dvd h2 h1
 
-/-- Mathlib now has the definition of the radical in a ufd with a normalization.
-  We prove that it satisfies the predicate `IsRadicalPart`. -/
+/-- Mathlib now has the definition of the radical in a ufd with a normalization. We prove that it
+  satisfies the predicate `IsRadicalPart`. -/
 lemma radical_isRadicalPart {M : Type*} [CommMonoidWithZero M]
   [NormalizationMonoid M] [UniqueFactorizationMonoid M] {a : M} (ha : a ≠ 0) :
   IsRadicalPart (radical a) a := by
@@ -227,16 +227,15 @@ lemma radical_isRadicalPart {M : Type*} [CommMonoidWithZero M]
     refine UniqueFactorizationMonoid.dvd_radical_iff (Prime.isRadical hp) ha
   · exact UniqueFactorizationMonoid.squarefree_radical
 
-/-- We prove that the radical is associated to an element satisfying the predicate
-`IsRadicalPart`. -/
+/-- We prove that the radical is associated to an element satisfying the predicate `IsRadicalPart`.
+-/
 lemma IsRadicalPart_associated_radical {M : Type*} [CommMonoidWithZero M]
   [NormalizationMonoid M] [UniqueFactorizationMonoid M] {a b : M} (ha : a ≠ 0)
     (h : IsRadicalPart b a) : Associated b (radical a) := by
   exact IsRadicalPart_unique (radical_isRadicalPart ha) h
 
-/-- A certificate for the radical part of polynomials:
-  `k` is the radical of `f` if `k ∣ f`, there is `n` such that `f ∣ k ^ n `,
-  and `k` and the derivative of `k` are coprime.  -/
+/-- A certificate for the radical part of polynomials: `k` is the radical of `f` if `k ∣ f`, there
+  is `n` such that `f ∣ k ^ n `, and `k` and the derivative of `k` are coprime. -/
 lemma isRadicalPart_of_coprime_derivative_of_dvd_of_dvd_pow {K : Type*}
     [CommSemiring K] [DecidableEq K] (f k : Polynomial K)
     (h : k ∣ f ) (h2 : ∃ n : ℕ, f ∣ k ^ n) (h3 : ∃ a b , a * k + b * derivative k = 1) :
@@ -316,8 +315,8 @@ lemma self_isRadicalPart_of_coprime' {K R : Type*} [CommRing R] [CommRing K] [De
   rw [Ideal.isCoprime_span_singleton_iff]
   exact hc
 
-/-- If `f` is a polynomial in `ZMod p` with derivative `0`,
-then the radical part of `f` is the radical part of the `p`-th root of `f`· -/
+/-- If `f` is a polynomial in `ZMod p` with derivative `0`, then the radical part of `f` is the
+radical part of the `p`-th root of `f`· -/
 lemma radical_pth_power {p : ℕ} [hp : Fact <| Nat.Prime p] (f g : Polynomial <| ZMod p)
     (h1 : derivative f = 0 ) (h2 : IsRadicalPart g (Polynomial.contract p f)) :
     IsRadicalPart g f := by

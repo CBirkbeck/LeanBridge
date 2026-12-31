@@ -14,16 +14,16 @@ even after an automorphism of `V₄` (Mazur and Ullom, Remark 1). It also proves
 behind their Theorem 1, by which the units of a field of each basic type are isomorphic to the
 module of that type (`Units/BiquadraticGaloisModule.lean`).
 
-We take `V₄ = ℤˣ × ℤˣ`, with nontrivial elements `σ₀ = (1, -1)`, `σ₁ = (-1, 1)`, `σ₂ = (-1, -1)`
-and nontrivial characters `χ₀ (a, b) = a`, `χ₁ (a, b) = b`, `χ₂ (a, b) = a b`, so that `χⱼ σᵢ` is
-`1` for `i = j` and `-1` otherwise. Mazur and Ullom's `Aⱼ` is `ℤ` with `V₄` acting through `χⱼ`,
-and each of the four modules is a sublattice of `A₀ ⊕ A₁ ⊕ A₂ = ℤ³`, on which `g` multiplies the
-`j`-th coordinate by `χⱼ g`:
+We take `V₄ = ℤˣ × ℤˣ`, with nontrivial elements `σ₀ = (1, -1)`, `σ₁ = (-1, 1)`, `σ₂ = (-1, -1)` and
+nontrivial characters `χ₀ (a, b) = a`, `χ₁ (a, b) = b`, `χ₂ (a, b) = a b`, so that `χⱼ σᵢ` is `1`
+for `i = j` and `-1` otherwise. Mazur and Ullom's `Aⱼ` is `ℤ` with `V₄` acting through `χⱼ`, and
+each of the four modules is a sublattice of `A₀ ⊕ A₁ ⊕ A₂ = ℤ³`, on which `g` multiplies the `j`-th
+coordinate by `χⱼ g`:
 * type I: `ℤ³ = A₀ ⊕ A₁ ⊕ A₂`;
 * type II: `{v | v₀ ≡ v₁ mod 2} = B₂ ⊕ A₂`, where `B₂` has the basis `(1, 1, 0)`, `(1, -1, 0)`;
 * type III: `{v | v₀ + v₁ + v₂ ≡ 0 mod 2}`, isomorphic to the augmentation ideal of `ℤ[V₄]`;
-* type IV: `{v | v₀ ≡ v₁ ≡ v₂ mod 2}`, isomorphic to `ℤ[V₄]/(ν)` for `ν = Σ_{g ∈ V₄} g`.
-The last three descriptions are proved in `Units/MazurUllomModuleGroupRing.lean`.
+* type IV: `{v | v₀ ≡ v₁ ≡ v₂ mod 2}`, isomorphic to `ℤ[V₄]/(ν)` for `ν = Σ_{g ∈ V₄} g`. The last
+three descriptions are proved in `Units/MazurUllomModuleGroupRing.lean`.
 
 The vectors of the module of type `T` fixed by `σᵢ` are the multiples of `mᵢ eᵢ`, for
 `m = (1, 1, 1)`, `(2, 2, 1)`, `(2, 2, 2)`, `(2, 2, 2)` as `T` is I, II, III or IV, and the vector
@@ -135,8 +135,8 @@ lemma mem_lattice : v ∈ T.lattice ↔ T.Cond v :=
 
 variable {u : T.lattice}
 
-/-- The nontrivial characters `χ₀, χ₁, χ₂` of the Klein four-group `V₄ = ℤˣ × ℤˣ`:
-`χ₀ (a, b) = a`, `χ₁ (a, b) = b` and `χ₂ (a, b) = a b`. -/
+/-- The nontrivial characters `χ₀, χ₁, χ₂` of the Klein four-group `V₄ = ℤˣ × ℤˣ`: `χ₀ (a, b) = a`,
+`χ₁ (a, b) = b` and `χ₂ (a, b) = a b`. -/
 def kleinChar : Fin 3 → ℤˣ × ℤˣ →* ℤˣ :=
   ![MonoidHom.fst ℤˣ ℤˣ, MonoidHom.snd ℤˣ ℤˣ, MonoidHom.fst ℤˣ ℤˣ * MonoidHom.snd ℤˣ ℤˣ]
 
@@ -350,9 +350,9 @@ lemma eq_of_forall_apply_rep (ψ : ℤˣ × ℤˣ ≃* ℤˣ × ℤˣ) (α : T.l
   rw [π.apply_symm_apply]
   rcases hc₁ (π.symm j) with h' | h' <;> rw [h'] <;> omega
 
-/-- **The four modules of Mazur and Ullom are pairwise non-isomorphic, even after an automorphism
-of `V₄`** (their Remark 1): if the module of type `T` is isomorphic as a `ℤ[V₄]`-module to the
-module of type `T'` twisted by an automorphism `ψ` of `V₄ = ℤˣ × ℤˣ`, then `T = T'`. -/
+/-- **The four modules of Mazur and Ullom are pairwise non-isomorphic, even after an automorphism of
+`V₄`** (their Remark 1): if the module of type `T` is isomorphic as a `ℤ[V₄]`-module to the module
+of type `T'` twisted by an automorphism `ψ` of `V₄ = ℤˣ × ℤˣ`, then `T = T'`. -/
 lemma eq_of_equiv (ψ : ℤˣ × ℤˣ ≃* ℤˣ × ℤˣ) (e : T.rep.Equiv (T'.rep.comp ψ.toMonoidHom)) : T = T' :=
   T.eq_of_forall_apply_rep ψ e.toLinearEquiv fun g u ↦ LinearMap.congr_fun (e.isIntertwining' g) u
 

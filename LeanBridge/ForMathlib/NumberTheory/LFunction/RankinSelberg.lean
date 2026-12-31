@@ -50,16 +50,16 @@ namespace AnalyticLFunction
 variable {L L' M : AnalyticLFunction} {p : ℕ}
 
 variable (L L' p) in
-/-- The **Satake parameters of the Rankin–Selberg product** (LMFDB `lfunction.underlying_object`)
-of two analytic L-functions `L` and `L'` at `p`: the products `αᵢ βⱼ` of a Satake parameter `αᵢ`
-of `L` and a Satake parameter `βⱼ` of `L'` at `p`, one for each pair `(i, j)` of indices. -/
+/-- The **Satake parameters of the Rankin–Selberg product** (LMFDB `lfunction.underlying_object`) of
+two analytic L-functions `L` and `L'` at `p`: the products `αᵢ βⱼ` of a Satake parameter `αᵢ` of `L`
+and a Satake parameter `βⱼ` of `L'` at `p`, one for each pair `(i, j)` of indices. -/
 noncomputable def rankinSelbergSatakeParameters : Multiset ℂ :=
   (L.satakeParameters p ×ˢ L'.satakeParameters p).map fun x ↦ x.1 * x.2
 
 variable (L L' p) in
 /-- The **Euler factor of the Rankin–Selberg product** (LMFDB `lfunction.underlying_object`) of two
-analytic L-functions `L` and `L'` at a prime `p` dividing neither conductor:
-`∏ᵢ ∏ⱼ (1 - αᵢ βⱼ T)`, for the Satake parameters `αᵢ` of `L` and `βⱼ` of `L'` at `p`. -/
+analytic L-functions `L` and `L'` at a prime `p` dividing neither conductor: `∏ᵢ ∏ⱼ (1 - αᵢ βⱼ T)`,
+for the Satake parameters `αᵢ` of `L` and `βⱼ` of `L'` at `p`. -/
 noncomputable def rankinSelbergEulerFactor : ℂ[X] :=
   ((L.rankinSelbergSatakeParameters L' p).map fun m ↦ 1 - C m * X).prod
 

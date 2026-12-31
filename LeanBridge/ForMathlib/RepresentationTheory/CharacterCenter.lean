@@ -36,9 +36,9 @@ lemma norm_character_eq_finrank_iff :
   · rw [character, h, map_smul, LinearMap.trace_one, smul_eq_mul, norm_mul, hμ, one_mul,
       Complex.norm_natCast]
 
-/-- The **center** of the character `χ` of a complex representation `V` of a finite group `G`
-(LMFDB `group.representation.center`): the subgroup `Z(χ) = {g ∈ G : |χ(g)| = χ(1)}` of the
-elements acting on `V` by a scalar. -/
+/-- The **center** of the character `χ` of a complex representation `V` of a finite group `G` (LMFDB
+`group.representation.center`): the subgroup `Z(χ) = {g ∈ G : |χ(g)| = χ(1)}` of the elements acting
+on `V` by a scalar. -/
 def characterCenter : Subgroup G where
   carrier := {g | ‖V.character g‖ = finrank ℂ V}
   mul_mem' {g h} hg hh := by

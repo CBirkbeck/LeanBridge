@@ -29,8 +29,8 @@ of the Rouse label.
 
 ## Main results
 
-* `WeierstrassCurve.exists_tateModuleGaloisImage_eq_map_conj`: the `ℓ`-adic images in two bases
-  are conjugate.
+* `WeierstrassCurve.exists_tateModuleGaloisImage_eq_map_conj`: the `ℓ`-adic images in two bases are
+  conjugate.
 * `Matrix.GeneralLinearGroup.padicLevel_map_conj`: conjugate subgroups of `GL_n(ℤ_ℓ)` have the same
   level.
 * `WeierstrassCurve.tateModuleGaloisImageLevel_eq` and
@@ -79,9 +79,9 @@ lemma exists_tateModuleGaloisImage_eq_map_conj : ∃ P : GL (Fin 2) ℤ_[ℓ],
     (congr_arg MonoidHom.range (MonoidHom.ext hP)).trans (MonoidHom.range_comp _ _)
 
 /-- The **level** of the `ℓ`-adic image (LMFDB `ec.galois_rep_elladic_image`, `gl2.level`): the
-least positive integer `N` such that the image is the inverse image of its reduction modulo `N`,
-its level `GeneralLinearGroup.padicLevel` as a subgroup of `GL₂(ℤ_ℓ)`, a power of `ℓ` when the image
-is open. It is `0` when there is no such `N`, as when the image is not open. -/
+least positive integer `N` such that the image is the inverse image of its reduction modulo `N`, its
+level `GeneralLinearGroup.padicLevel` as a subgroup of `GL₂(ℤ_ℓ)`, a power of `ℓ` when the image is
+open. It is `0` when there is no such `N`, as when the image is not open. -/
 noncomputable def tateModuleGaloisImageLevel : ℕ :=
   GeneralLinearGroup.padicLevel ℓ ⊤ (W.tateModuleGaloisImage ℓ b)
 

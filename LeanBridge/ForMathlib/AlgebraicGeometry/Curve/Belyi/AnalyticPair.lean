@@ -5,17 +5,15 @@ import TauCeti.FieldTheory.RatFunc.Automorphism
 # The analytic Belyi pair of an algebraic Belyi pair over `ℂ`
 
 Let `X` be an algebraic Belyi pair over `ℂ`, and let `S` be a compact connected Riemann surface
-whose field of meromorphic functions is identified with `X` by an isomorphism
-`e : M(S) ≃ₐ[ℂ] X` of `ℂ`-algebras. The function `t` of `X` is then a nonconstant meromorphic
-function on `S`, that is a finite holomorphic map `S → ℙ¹`. Its branch values lie in `{0, 1, ∞}`:
-with `ℂ(t)` acting on `M(S)` by pullback, `e` is an isomorphism over `ℂ(t)`, so `M(S)` is an
-algebraic Belyi pair, and the ramification index at the place of a point of `S` is the local
-multiplicity of the map there. So `S` with this map is an analytic Belyi pair, whose function field
-is `X` over `ℂ(t)`.
+whose field of meromorphic functions is identified with `X` by an isomorphism `e : M(S) ≃ₐ[ℂ] X` of
+`ℂ`-algebras. The function `t` of `X` is then a nonconstant meromorphic function on `S`, that is a
+finite holomorphic map `S → ℙ¹`. Its branch values lie in `{0, 1, ∞}`: with `ℂ(t)` acting on `M(S)`
+by pullback, `e` is an isomorphism over `ℂ(t)`, so `M(S)` is an algebraic Belyi pair, and the
+ramification index at the place of a point of `S` is the local multiplicity of the map there. So `S`
+with this map is an analytic Belyi pair, whose function field is `X` over `ℂ(t)`.
 
-Such a surface exists for every `X`, by the analytification of the smooth proper curve with
-function field `X`; this is used in
-`LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification`.
+Such a surface exists for every `X`, by the analytification of the smooth proper curve with function
+field `X`; this is used in `LeanBridge.ForMathlib.AlgebraicGeometry.Curve.Belyi.Analytification`.
 
 ## Main definitions
 
@@ -31,8 +29,8 @@ function field `X`; this is used in
 
 ## References
 
-* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
-  d'Enfants*, LMS Student Texts 79, Cambridge University Press, 2012, §1.3.
+* E. Girondo and G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins d'Enfants*,
+  LMS Student Texts 79, Cambridge University Press, 2012, §1.3.
 -/
 
 open TauCeti RiemannSurface MeromorphicFunction ThricePuncturedSphere
@@ -61,8 +59,8 @@ noncomputable def belyiMap : FiniteHolomorphicMap S (OnePoint ℂ) :=
       rw [← (algebraMap (RatFunc ℂ) X).injective h]
       exact isAlgebraic_algebraMap c
 
-/-- Pulling a rational function back along the Belyi map and identifying meromorphic functions
-with `X` by `e` is the action of `ℂ(t)` on `X`. -/
+/-- Pulling a rational function back along the Belyi map and identifying meromorphic functions with
+`X` by `e` is the action of `ℂ(t)` on `X`. -/
 lemma algEquiv_comap (r : RatFunc ℂ) :
     e (comap (belyiMap e) (belyiMap e).holomorphic (belyiMap e).nonconstant (ratFuncEquiv r)) =
       algebraMap (RatFunc ℂ) X r := by

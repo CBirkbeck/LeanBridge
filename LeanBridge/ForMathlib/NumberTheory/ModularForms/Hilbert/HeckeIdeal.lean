@@ -17,14 +17,14 @@ The coset space `Γ₀(𝔑)_{𝔟_{c'}} \ Δ` is finite: `α ↦ (α⁻¹ L, α
 differ, so the finite quotient is used directly rather than a Hecke pair. Since `Δ` contains
 `diag(1, δ)` for a totally positive generator `δ` of `𝔫 𝔟_{c'} 𝔟_c⁻¹`, the sums are not empty.
 
-For a prime `𝔭 ∤ 𝔑` this is the Hecke operator `T_𝔭`, and for `𝔫` coprime to `𝔑` Shimura's
-`T(𝔫)`, as a sum over all matrices of determinant `𝔫`. When `𝔭 = (π)` with `π` totally positive,
-the double coset `Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟` of `HilbertModularGroup.heckeT` lies in `Δ`. For a
-prime `𝔭 ∤ 𝔑`, the right cosets of `Δ` are determined in `Hilbert/HeckeCosetDecomposition.lean`
+For a prime `𝔭 ∤ 𝔑` this is the Hecke operator `T_𝔭`, and for `𝔫` coprime to `𝔑` Shimura's `T(𝔫)`,
+as a sum over all matrices of determinant `𝔫`. When `𝔭 = (π)` with `π` totally positive, the double
+coset `Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟` of `HilbertModularGroup.heckeT` lies in `Δ`. For a prime `𝔭 ∤ 𝔑`,
+the right cosets of `Δ` are determined in `Hilbert/HeckeCosetDecomposition.lean`
 (`HilbertModularForm.isHeckeCosetDecomposition`); that `Δ` is this one double coset is not proved,
 so the agreement with `heckeTSpace` is not formalised. The operator is not normalised: the LMFDB's
-`T_𝔫` differs by a power of `N(𝔫)` and by a rescaling of the components, which changes eigenforms
-by that rescaling and eigenvalues by that power. For a prime `𝔭 ⊇ 𝔑`, Shimura's `T(𝔭)` (the operator
+`T_𝔫` differs by a power of `N(𝔫)` and by a rescaling of the components, which changes eigenforms by
+that rescaling and eigenvalues by that power. For a prime `𝔭 ⊇ 𝔑`, Shimura's `T(𝔭)` (the operator
 `U_𝔭`) uses the matrices of `Δ` with `a` a unit modulo `𝔑`; it is in `Hilbert/HeckeU.lean`.
 
 ## Main definitions
@@ -44,8 +44,8 @@ by that rescaling and eigenvalues by that power. For a prime `𝔭 ⊇ 𝔑`, Sh
 
 * `HilbertModularGroup.finite_heckeCosets`: `Γ₀(𝔑)_{𝔟_{c'}} \ Δ` is finite.
 * `HilbertModularGroup.doubleCoset_subset_heckeSet`: `Δ` is a union of double cosets.
-* `HilbertModularGroup.doubleCoset_heckeDiagonal_subset_heckeSet`: the narrow-principal `T_𝔭`
-  double coset lies in `Δ`.
+* `HilbertModularGroup.doubleCoset_heckeDiagonal_subset_heckeSet`: the narrow-principal `T_𝔭` double
+  coset lies in `Δ`.
 * `HilbertModularForm.heckeCosets_nonempty`: the sums defining `T_𝔫` are not empty.
 * `HilbertModularForm.IsCuspForm.heckeIdealForm`: `T_𝔫` maps cusp forms to cusp forms.
 * `HilbertModularForm.HasHeckeIdealEigenvalue.eq`: the eigenvalue of a nonzero form is unique.
@@ -164,9 +164,9 @@ variable [NumberField F]
 variable (𝔑 𝔫 𝔟 𝔠) in
 /-- The set of matrices of the **Hecke operator `T_𝔫`** from the component of `𝔠` to the component
 of `𝔟`: the `α ∈ GL₂(F)` with totally positive determinant mapping `𝒪_F ⊕ 𝔟` into `𝒪_F ⊕ 𝔠` and
-`𝒪_F ⊕ 𝔑𝔟` into `𝒪_F ⊕ 𝔑𝔠`, with `(det α) 𝔟 = 𝔫 𝔠`. Equivalently, `α = (a, b; c, d)` with
-`a ∈ 𝒪_F`, `b ∈ 𝔟⁻¹`, `c ∈ 𝔑𝔠`, `d ∈ 𝔠𝔟⁻¹` and `(det α) = 𝔫𝔠𝔟⁻¹`. It is nonempty exactly when
-`[𝔟] = [𝔫][𝔠]` in the narrow class group. -/
+`𝒪_F ⊕ 𝔑𝔟` into `𝒪_F ⊕ 𝔑𝔠`, with `(det α) 𝔟 = 𝔫 𝔠`. Equivalently, `α = (a, b; c, d)` with `a ∈ 𝒪_F`,
+`b ∈ 𝔟⁻¹`, `c ∈ 𝔑𝔠`, `d ∈ 𝔠𝔟⁻¹` and `(det α) = 𝔫𝔠𝔟⁻¹`. It is nonempty exactly when `[𝔟] = [𝔫][𝔠]` in
+the narrow class group. -/
 def heckeSet : Set (GL (Fin 2) F) :=
   {α | IsTotallyPositive α.det.val ∧ (∀ v ∈ lattice 𝔟, α.val *ᵥ v ∈ lattice 𝔠) ∧
     (∀ v ∈ gammaZeroLattice 𝔟 𝔑, α.val *ᵥ v ∈ gammaZeroLattice 𝔠 𝔑) ∧
@@ -393,12 +393,12 @@ lemma slash_out_mk {φ : ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ}
 variable [NeZero 𝔟] [NeZero 𝔑] [NeZero 𝔫]
 
 variable (k 𝔑 𝔫 𝔟 𝔠) in
-/-- The **Hecke operator `T_𝔫`** from the component of `𝔠` to the component of `𝔟`, on the
-functions satisfying the transformation law of weight `k`: `φ ↦ ∑_α φ ∣ₖ α`, where `α` runs over
+/-- The **Hecke operator `T_𝔫`** from the component of `𝔠` to the component of `𝔟`, on the functions
+satisfying the transformation law of weight `k`: `φ ↦ ∑_α φ ∣ₖ α`, where `α` runs over
 representatives of the finitely many right cosets `Γ₀(𝔑)_𝔠 α ⊆ heckeSet 𝔑 𝔫 𝔟 𝔠`
-(`finite_heckeCosets`). The sum does not depend on the representatives, since `φ` is invariant
-under `Γ₀(𝔑)_𝔠`, and it satisfies the transformation law for `Γ₀(𝔑)_𝔟`, since right
-multiplication by `Γ₀(𝔑)_𝔟` permutes these cosets. -/
+(`finite_heckeCosets`). The sum does not depend on the representatives, since `φ` is invariant under
+`Γ₀(𝔑)_𝔠`, and it satisfies the transformation law for `Γ₀(𝔑)_𝔟`, since right multiplication by
+`Γ₀(𝔑)_𝔟` permutes these cosets. -/
 noncomputable def heckeIdealOperator : slashInvariants k (gammaZero 𝔠 (glPlus 𝔠) 𝔑) →ₗ[ℂ]
     slashInvariants k (gammaZero 𝔟 (glPlus 𝔟) 𝔑) where
   toFun φ := ⟨∑ q ∈ (finite_heckeCosets (NeZero.ne 𝔟) (NeZero.ne 𝔑) (NeZero.ne 𝔫)).toFinset,
@@ -505,9 +505,9 @@ lemma heckeCosets_nonempty (h𝔟 : ∀ c, NarrowClassGroup.mk (𝔟 c) = c) (c 
 variable [NeZero 𝔑]
 
 /-- The **Hecke operator `T_𝔞`** of a nonzero ideal `𝔞` of `𝒪_F` on the space of Hilbert modular
-forms of weight `k` and level `𝔑`: `(T_𝔞 f)_c = ∑_α f_{c'} ∣ₖ α`, where `c' = c [𝔞]⁻¹` in the
-narrow class group and `α` runs over representatives of `Γ₀(𝔑)_{𝔟_{c'}} \ heckeSet 𝔑 𝔞 𝔟_c 𝔟_{c'}`.
-It permutes the components by `c' ↦ c' [𝔞]`. -/
+forms of weight `k` and level `𝔑`: `(T_𝔞 f)_c = ∑_α f_{c'} ∣ₖ α`, where `c' = c [𝔞]⁻¹` in the narrow
+class group and `α` runs over representatives of `Γ₀(𝔑)_{𝔟_{c'}} \ heckeSet 𝔑 𝔞 𝔟_c 𝔟_{c'}`. It
+permutes the components by `c' ↦ c' [𝔞]`. -/
 noncomputable def heckeIdealSpace : Module.End ℂ (space k 𝔑 𝔟) where
   toFun f := ⟨fun c ↦ (heckeIdealOperator k 𝔑 𝔞 (𝔟 c) (𝔟 (c * (NarrowClassGroup.mk0 𝔞)⁻¹))
       ⟨f.1 (c * (NarrowClassGroup.mk0 𝔞)⁻¹), (f.2 _).2.2⟩ :
@@ -555,8 +555,8 @@ lemma HasHeckeIdealEigenvalue.eq (hψ : ψ.toFun ≠ 0) {a b : ℂ} (ha : ψ.Has
     (hb : ψ.HasHeckeIdealEigenvalue 𝔞 b) : a = b :=
   smul_left_injective ℂ hψ <| ha.symm.trans hb
 
-/-- `ψ` is a **Hecke eigenform** for the Hecke operators `T_𝔞` coprime to the level: `ψ ≠ 0` and
-`ψ` is an eigenvector of `T_𝔞` for every nonzero ideal `𝔞` with `𝔞 + 𝔑 = 𝒪_F`. -/
+/-- `ψ` is a **Hecke eigenform** for the Hecke operators `T_𝔞` coprime to the level: `ψ ≠ 0` and `ψ`
+is an eigenvector of `T_𝔞` for every nonzero ideal `𝔞` with `𝔞 + 𝔑 = 𝒪_F`. -/
 def IsHeckeIdealEigenform : Prop :=
   ψ.toFun ≠ 0 ∧ ∀ 𝔭 : (Ideal (𝓞 F))⁰, (𝔭 : Ideal (𝓞 F)) ⊔ 𝔑 = ⊤ →
     ∃ a : ℂ, ψ.HasHeckeIdealEigenvalue 𝔭 a
@@ -576,9 +576,9 @@ lemma hasHeckeIdealEigenvalue_heckeIdealEigenvalue (hψ : ψ.IsHeckeIdealEigenfo
     (h𝔞 : (𝔞 : Ideal (𝓞 F)) ⊔ 𝔑 = ⊤) : ψ.HasHeckeIdealEigenvalue 𝔞 (heckeIdealEigenvalue 𝔞 hψ h𝔞) :=
   (hψ.2 𝔞 h𝔞).choose_spec
 
-/-- The **Hecke orbit** (LMFDB `mf.hilbert.hecke_orbit`) of a Hilbert modular form `ψ`: the
-subspace of the space of Hilbert modular forms of weight `k` and level `𝔑` spanned by the images of
-`ψ` under the finite products of the Hecke operators `T_𝔞`, `𝔞` coprime to the level. -/
+/-- The **Hecke orbit** (LMFDB `mf.hilbert.hecke_orbit`) of a Hilbert modular form `ψ`: the subspace
+of the space of Hilbert modular forms of weight `k` and level `𝔑` spanned by the images of `ψ` under
+the finite products of the Hecke operators `T_𝔞`, `𝔞` coprime to the level. -/
 noncomputable def heckeIdealOrbit : Submodule ℂ (space k 𝔑 𝔟) :=
   Submodule.span ℂ <| Set.range fun l : List {𝔭 : (Ideal (𝓞 F))⁰ // (𝔭 : Ideal (𝓞 F)) ⊔ 𝔑 = ⊤} ↦
     (l.map fun 𝔭 ↦ heckeIdealSpace 𝔭.1).prod ⟨ψ.toFun, ψ.toFun_mem_space⟩

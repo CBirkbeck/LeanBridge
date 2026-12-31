@@ -15,9 +15,9 @@ As `|ℤ[i]/(ϖ)| = N(ϖ) = |ϖ|²` and the character `β ↦ e^{2πi Re(nβ/ϖ)
 exactly when `ϖ ∣ n`, a function with the Fourier expansion
 `∑_{n ≠ 0} a(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` of LMFDB `mf.maass.picard.fourierexpansion` is
 mapped by `T_ϖ` to the function with the coefficients `a(ϖm) + a(m/ϖ)`, the second term only for
-`ϖ ∣ m`. The coefficients of an expansion are the Fourier coefficients of the function on
-`ℂ / ℤ[i]` divided by the Bessel factor, so they are unique, and a function with an expansion has
-vanishing constant term. Hence the knowl's "the expansion coefficients `a(n)` are related to Hecke
+`ϖ ∣ m`. The coefficients of an expansion are the Fourier coefficients of the function on `ℂ / ℤ[i]`
+divided by the Bessel factor, so they are unique, and a function with an expansion has vanishing
+constant term. Hence the knowl's "the expansion coefficients `a(n)` are related to Hecke
 eigenvalues": for a Maass cusp form which is an eigenfunction of `T_ϖ` with eigenvalue `λ_ϖ`, the
 coefficients of its expansion satisfy `a(ϖ) = λ_ϖ a(1)` for every Gaussian prime `ϖ`, that is
 `a(ϖ) = λ_ϖ` for a form normalised by `a(1) = 1`.
@@ -43,8 +43,7 @@ coefficients of its expansion satisfy `a(ϖ) = λ_ϖ a(1)` for every Gaussian pr
   has vanishing constant term.
 * `HyperbolicThreeSpace.isPicardHeckeEigenform_one`: the constant `1` is a Hecke eigenform.
 * `HyperbolicThreeSpace.IsPicardHeckeEigenform.picardMaassCoeff_eq` (LMFDB
-  `mf.maass.picard.fourierexpansion`): `a(ϖ) = λ_ϖ a(1)` for a cusp form which is a Hecke
-  eigenform.
+  `mf.maass.picard.fourierexpansion`): `a(ϖ) = λ_ϖ a(1)` for a cusp form which is a Hecke eigenform.
 -/
 
 open Complex Function MeasureTheory Module Real Set
@@ -76,8 +75,8 @@ private lemma gaussianIntEquiv_symm_apply (v : Fin 2 → ℤ) : gaussianIntEquiv
 
 variable (ϖ) in
 /-- **The number of residue classes modulo a Gaussian integer** `ϖ` is its norm:
-`|ℤ[i]/(ϖ)| = N(ϖ)`, the absolute value of the determinant `N(ϖ)` of multiplication by `ϖ` in
-the basis `(1, i)`. -/
+`|ℤ[i]/(ϖ)| = N(ϖ)`, the absolute value of the determinant `N(ϖ)` of multiplication by `ϖ` in the
+basis `(1, i)`. -/
 lemma natCard_quotient_span_singleton :
     Nat.card (GaussianInt ⧸ Ideal.span {ϖ}) = ϖ.norm.natAbs := by
   have : Module.Free ℤ GaussianInt := .of_basis (Basis.ofEquivFun gaussianIntEquiv)
@@ -175,10 +174,10 @@ variable (ϖ f) in
 /-- The **Hecke operator** `T_ϖ` (LMFDB `mf.maass.picard.fourierexpansion`) on functions on `ℋ₃`,
 given on `ℂ × ℝ`, for a Gaussian integer `ϖ ≠ 0` (a Gaussian prime):
 `(T_ϖ f)(x, y) = |ϖ|⁻¹ (f(ϖx, |ϖ|y) + ∑_{β ∈ ℤ[i]/(ϖ)} f((x + β)/ϖ, y/|ϖ|))`, the sum of `f`
-composed with the matrices `(ϖ, 0; 0, 1)` and `(1, β; 0, ϖ)` acting on `ℋ₃`, scaled by `|ϖ|⁻¹`,
-the normalisation in which the coefficient `a(ϖ)` of an eigenform with `a(1) = 1` is its
-eigenvalue (`IsPicardHeckeEigenform.picardMaassCoeff_eq`). Each residue class `β` is taken through
-a chosen representative, on which the terms do not depend for `f` invariant under `x ↦ x + 1` and
+composed with the matrices `(ϖ, 0; 0, 1)` and `(1, β; 0, ϖ)` acting on `ℋ₃`, scaled by `|ϖ|⁻¹`, the
+normalisation in which the coefficient `a(ϖ)` of an eigenform with `a(1) = 1` is its eigenvalue
+(`IsPicardHeckeEigenform.picardMaassCoeff_eq`). Each residue class `β` is taken through a chosen
+representative, on which the terms do not depend for `f` invariant under `x ↦ x + 1` and
 `x ↦ x + i`. -/
 noncomputable def picardHeckeOperator (p : ℂ × ℝ) : ℂ :=
   ‖(ϖ : ℂ)‖⁻¹ * (f (ϖ * p.1, ‖(ϖ : ℂ)‖ * p.2) + ∑ᶠ q : GaussianInt ⧸ Ideal.span {ϖ},
@@ -318,8 +317,8 @@ variable (m) in
 /-- **The coefficients of a Fourier expansion are Fourier coefficients**: if `g` has the Fourier
 expansion `∑_{n ≠ 0} c(n) y K_{ir}(2π|n|y) e^{2πi Re(nx)}` (`HasPicardFourierExpansion`), then its
 `m`-th Fourier coefficient on `ℂ / ℤ[i]` (`picardFourierCoeff`) at height `y > 0` is
-`c(m) y K_{ir}(2π|m|y)` for `m ≠ 0`, and `0` for `m = 0`: the series converges absolutely, so it
-can be integrated term by term against `e^{-2πi Re(mx)}`. -/
+`c(m) y K_{ir}(2π|m|y)` for `m ≠ 0`, and `0` for `m = 0`: the series converges absolutely, so it can
+be integrated term by term against `e^{-2πi Re(mx)}`. -/
 lemma HasPicardFourierExpansion.picardFourierCoeff_eq (h : HasPicardFourierExpansion g r c)
     (hy : 0 < y) : picardFourierCoeff g m y =
       if m = 0 then 0 else c m * y * besselK (I * r) (2 * π * ‖(m : ℂ)‖ * y) := by

@@ -869,8 +869,8 @@ lemma eq_dropTrailingZeros_of_getLastD_ne_zero (l : List R) (h : l.getLastD 0 �
     simp only [List.getLastD_cons, ne_eq] at h
     exact h
 
-/-- Given a list of length `n`, this is the function `Fin n → R`
-  that sends `i` to the `i`-th entry of the list. -/
+/-- Given a list of length `n`, this is the function `Fin n → R` that sends `i` to the `i`-th entry
+  of the list. -/
 def FnOfList {α : Type*} (n : ℕ) (l : List α) (hl : l.length = n) : Fin n → α :=
   fun (i : Fin n) => (l.get (Fin.cast hl.symm i))
 
@@ -930,8 +930,8 @@ lemma List.expand_char {R : Type u} [CommSemiring R] [DecidableEq R] (p : ℕ) [
       rw [toList_comp_ofList, toList_comp_ofList] at this
       exact this
 
-/-- Given `l`, computes the list corresponding to the derivative of the polynomial defined by
-  `l`. -/
+/-- Given `l`, computes the list corresponding to the derivative of the polynomial defined by `l`.
+  -/
 def List.derivative : List R → List R
   | [] => []
   | (_ :: as) => as + (0 :: derivative as)
@@ -962,8 +962,8 @@ lemma eval_of_list_eq_eval (x : R) (l : List R) : eval x (ofList l) = List.eval 
 section ComputablePolynomialsSemiring
 
 variable (R) in
-/-- A computable polynomial is a list without no trailing zeros
-  (i.e. equal to itself after removing trailing zeros). -/
+/-- A computable polynomial is a list without no trailing zeros (i.e. equal to itself after removing
+  trailing zeros). -/
 @[reducible]
 def ComputablePolynomial :=
   {p : List R // p = p.dropTrailingZeros }

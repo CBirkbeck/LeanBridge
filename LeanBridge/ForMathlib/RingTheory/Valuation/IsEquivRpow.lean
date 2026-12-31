@@ -9,8 +9,8 @@ Let `v₁` and `v₂` be additive valuations of a ring `R` with values in `ℝ �
 `v_i(x) = ∞`. The two notions of equivalence of LMFDB `nf.valuation_equivalence` agree: there is a
 real `c > 0` with `|x|_1 = |x|_2 ^ c` for all `x` exactly when `v₁` and `v₂` induce the same
 preorder on `R`, which is Mathlib's `AddValuation.IsEquiv` (by definition `Valuation.IsEquiv`).
-Mathlib proves the analogue `AbsoluteValue.isEquiv_iff_exists_rpow_eq` for real absolute values of
-a field; here `R` is any ring, and the supports of the valuations may be nonzero.
+Mathlib proves the analogue `AbsoluteValue.isEquiv_iff_exists_rpow_eq` for real absolute values of a
+field; here `R` is any ring, and the supports of the valuations may be nonzero.
 
 The proof compares `v(r ^ m a ^ k)` with `v(r ^ m' a ^ k')` for natural numbers `m, k, m', k'`:
 equivalent valuations give the same answers, which forces `v₁(r) / v₁(a) = v₂(r) / v₂(a)`, since
@@ -28,9 +28,8 @@ otherwise a rational number lies strictly between the two ratios.
   `v₁(r) ≤ v₁(s) ↔ v₂(r) ≤ v₂(s)`.
 * `AddValuation.isEquiv_iff_exists_eq_mul` (LMFDB `nf.valuation_equivalence`): `v₁` and `v₂` are
   equivalent exactly when `v₁ = c v₂` for a real `c > 0`.
-* `AddValuation.exists_rpowAbs_eq_rpow_iff_isEquiv` (LMFDB `nf.valuation_equivalence`): for
-  `p > 1`, `|x|_1 = |x|_2 ^ c` for a real `c > 0` and all `x` exactly when `v₁` and `v₂` are
-  equivalent.
+* `AddValuation.exists_rpowAbs_eq_rpow_iff_isEquiv` (LMFDB `nf.valuation_equivalence`): for `p > 1`,
+  `|x|_1 = |x|_2 ^ c` for a real `c > 0` and all `x` exactly when `v₁` and `v₂` are equivalent.
 -/
 
 namespace AddValuation

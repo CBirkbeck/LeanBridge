@@ -13,8 +13,8 @@ import Mathlib.RingTheory.Ideal.Operations
 This files includes some results on semilinear maps and bases mapped through them.
 
 ## Main results:
-- `LinearIndependent.mapₛₗ` : linearly independent vectors mapped through a semilinear map
-  remain linearly independent if they are disjoint with the kernel of such map.
+- `LinearIndependent.mapₛₗ` : linearly independent vectors mapped through a semilinear map remain
+  linearly independent if they are disjoint with the kernel of such map.
 - `Basis.comp_semilinear` : the reduction of a bases is a bases for the quotient.
 - `basisSubmoduleModOfBasisMod` : For `pO ≤ I ≤ O`, A basis for `I/pI` constructed from `I/pO`.  -/
 
@@ -101,9 +101,9 @@ theorem Submodule.finsupp_mem_smul_top (x : ι →₀ R) (I : Ideal R)
         zero_add] at h
 
 include hg
-/-- If `v` is a linearly independent family of vectors that can be extended to a basis,
-and `f` is a surjective `g`-semilinear map with kernel contained in `ker g • ⊤`,
-then `f ∘ v` is linearly independent· -/
+/-- If `v` is a linearly independent family of vectors that can be extended to a basis, and `f` is a
+surjective `g`-semilinear map with kernel contained in `ker g • ⊤`, then `f ∘ v` is linearly
+independent· -/
 theorem LinearIndependent.mapₛₗ' {τ : Type* } {v : ι → M} (b : Basis τ R M) (φ : ι → τ)
      (phi_inj : φ.Injective) (hext : v = b ∘ φ ) {f : M →ₛₗ[g] N}
      (hf_inj : LinearMap.ker f ≤ RingHom.ker g • ⊤) :
@@ -138,9 +138,8 @@ theorem LinearIndependent.mapₛₗ' {τ : Type* } {v : ι → M} (b : Basis τ 
   · intros h _
     rw [zero_smul]
 
-  /-- If we have a basis on an `R`-module `M`,
-and we take the quotient of `R` and `M` by "the same thing" `p`,
-then we get an `R/p`-basis of `M/p`· -/
+  /-- If we have a basis on an `R`-module `M`, and we take the quotient of `R` and `M` by "the same
+thing" `p`, then we get an `R/p`-basis of `M/p`· -/
 noncomputable def Basis.comp_semilinear {ι R S M N : Type*} [CommRing R] [CommRing S]
     [AddCommGroup M] [AddCommGroup N] [Module R M] [Module S N]
     (g : R →+* S) (g' : ZeroHom S R) (hg : Function.RightInverse g' g)
@@ -190,9 +189,8 @@ lemma Basis.comp_semilinear_repr
     simp only [Finsupp.mem_support_iff, ne_eq, not_not] at hin
     simp only [hin, map_zero, Finsupp.single_zero, FunLike.coe_zero, Pi.zero_apply]
 
-/-- Let `S = R/pR`· Given an `S`-basis for `W = I/pO`,
-which extends to an `S`-basis for `N = O/pO`, this constructs a basis for
-`J = I/pI` using lifts of the other two bases· -/
+/-- Let `S = R/pR`· Given an `S`-basis for `W = I/pO`, which extends to an `S`-basis for `N = O/pO`,
+this constructs a basis for `J = I/pI` using lifts of the other two bases· -/
 noncomputable def basisSubmoduleModOfBasisMod { R S M N J: Type _} {n m : ℕ} {p : R} [CommRing R]
     [IsCancelMulZero R] [Field S] [AddCommGroup M] [AddCommGroup N] [AddCommGroup J]
     [Nonempty (Fin m ⊕ Fin n)] [Module R M] [Module S N] [hN : IsTorsionFree R M] {g : R →+* S}

@@ -7,17 +7,17 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.QuaternionOrder
 
 Let `(O, μ)` be a polarized order in an indefinite division quaternion algebra `B` over `ℚ` of
 discriminant `D`, and let `H` be an open compact subgroup of level `N` of the enhanced group
-`Aut_{±μ}(O) ⋉ Ô^×`. The LMFDB labels the Shimura curve `X_H` by `D.d.δ.N.i.g.c.n`, where `d` is
-the reduced discriminant of `O`, omitted when `O` is maximal, `δ` is the polarization degree of
-`μ`, `i` is the index of `H` in the enhanced group and `g` is the genus of `X_H`.
+`Aut_{±μ}(O) ⋉ Ô^×`. The LMFDB labels the Shimura curve `X_H` by `D.d.δ.N.i.g.c.n`, where `d` is the
+reduced discriminant of `O`, omitted when `O` is maximal, `δ` is the polarization degree of `μ`, `i`
+is the index of `H` in the enhanced group and `g` is the genus of `X_H`.
 
-The base-`26` ordinal `c` of the Gassmann class of `H` among the groups of the same level, index
-and genus, and the integer `n` distinguishing nonconjugate groups, follow LMFDB orderings that the
-knowl does not specify: they are database numberings rather than mathematical functions of `H`, and
-there is nothing to formalise in them (what they number, the Gassmann class and the conjugacy class
-of `H`, is mathematical, but not their numbering). The genus `g`, the genus of a geometric component
-of `X_H`, is mathematically defined, but it needs the Shimura curve `X_H` as an algebraic curve,
-which is not available, so it is not formalised. The other entries `D`, `d`, `δ`, `N` and `i` are
+The base-`26` ordinal `c` of the Gassmann class of `H` among the groups of the same level, index and
+genus, and the integer `n` distinguishing nonconjugate groups, follow LMFDB orderings that the knowl
+does not specify: they are database numberings rather than mathematical functions of `H`, and there
+is nothing to formalise in them (what they number, the Gassmann class and the conjugacy class of
+`H`, is mathematical, but not their numbering). The genus `g`, the genus of a geometric component of
+`X_H`, is mathematically defined, but it needs the Shimura curve `X_H` as an algebraic curve, which
+is not available, so it is not formalised. The other entries `D`, `d`, `δ`, `N` and `i` are
 formalised, from `QuaternionAlgebra.discriminant`, `Subalgebra.quaternionDiscrd`,
 `PolarizedQuaternionOrder.polarizationDegree`, `Subalgebra.enhancedGroupLevel` and `Subgroup.index`.
 As there, `B` is any `ℚ`-algebra and the enhanced group is Mathlib's semidirect product
@@ -32,8 +32,8 @@ pointwise action `g • H` of `g ∈ ConjAct (Aut_{±μ}(O) ⋉ Ô^×)`.
 ## Main definitions
 
 * `Subalgebra.enhancedGroupReduction`: reduction modulo `N` on the enhanced group.
-* `PolarizedQuaternionOrder.ShimuraCurveLabel` (LMFDB `shimcurve.label`): the formalised part of
-  the label of a Shimura curve.
+* `PolarizedQuaternionOrder.ShimuraCurveLabel` (LMFDB `shimcurve.label`): the formalised part of the
+  label of a Shimura curve.
 * `PolarizedQuaternionOrder.shimuraCurveLabel` (LMFDB `shimcurve.label`): that of `X_H`.
 
 ## Main results
@@ -77,8 +77,8 @@ lemma enhancedGroupKernel_le_conj_iff :
   conv_lhs => rw [← (O.normal_enhancedGroupKernel μ N).conjAct g]
   exact Subgroup.pointwise_smul_le_pointwise_smul_iff
 
-/-- **Conjugate subgroups of the enhanced group have the same level**: they contain the same
-kernels of reduction, which are normal. -/
+/-- **Conjugate subgroups of the enhanced group have the same level**: they contain the same kernels
+of reduction, which are normal. -/
 lemma enhancedGroupLevel_conj : O.enhancedGroupLevel μ (g • H) = O.enhancedGroupLevel μ H := by
   simp only [enhancedGroupLevel, enhancedGroupKernel_le_conj_iff]
 

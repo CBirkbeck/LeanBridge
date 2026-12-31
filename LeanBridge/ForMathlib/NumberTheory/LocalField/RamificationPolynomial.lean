@@ -5,25 +5,24 @@ import LeanBridge.ForMathlib.NumberTheory.LocalField.RamificationPolygonHull
 /-!
 # The ramification polynomial and the ramification polygon
 
-Let `L` be a nonarchimedean local field, `φ` a monic polynomial of degree `n` over a subfield `F`
-of `L`, and `α ≠ 0` an element of `L`. The ramification polynomial of `φ` at `α` (LMFDB
-`lf.ramification_polygon`) is `ρ(x) = α ^ (-n) φ(α x + α) = x ^ n + ∑_{i < n} ρ_i x ^ i ∈ L[x]`,
-and the ramification polygon is the lower convex hull of the points `(-i, v_L(ρ_i))` with
-`ρ_i ≠ 0`, the point `(-n, 0)` of the leading coefficient included: the reflection through the
-vertical axis of the Newton polygon of `ρ`, the lower convex hull of the points `(i, v_L(ρ_i))`
-(LMFDB `lf.newton_polygon`). For a finite extension `L / K` of `p`-adic fields, `F` is the maximal
+Let `L` be a nonarchimedean local field, `φ` a monic polynomial of degree `n` over a subfield `F` of
+`L`, and `α ≠ 0` an element of `L`. The ramification polynomial of `φ` at `α` (LMFDB
+`lf.ramification_polygon`) is `ρ(x) = α ^ (-n) φ(α x + α) = x ^ n + ∑_{i < n} ρ_i x ^ i ∈ L[x]`, and
+the ramification polygon is the lower convex hull of the points `(-i, v_L(ρ_i))` with `ρ_i ≠ 0`, the
+point `(-n, 0)` of the leading coefficient included: the reflection through the vertical axis of the
+Newton polygon of `ρ`, the lower convex hull of the points `(i, v_L(ρ_i))` (LMFDB
+`lf.newton_polygon`). For a finite extension `L / K` of `p`-adic fields, `F` is the maximal
 unramified subextension, `α` a uniformiser of `L` and `φ` its minimal polynomial over `F`.
 
-This file defines the ramification polynomial and the ramification polygon as a subset of the
-plane, through Mathlib's convex hull (`lowerConvexHull`), and the ramification polygon of a Herbrand
+This file defines the ramification polynomial and the ramification polygon as a subset of the plane,
+through Mathlib's convex hull (`lowerConvexHull`), and the ramification polygon of a Herbrand
 invariant `I = (r_1, …, r_w)_ε^f` as the LMFDB draws it: the polygonal line through `(-e, 0)`,
 `(-p ^ w, 0)` and the points `(-p ^ (w - k), e m_k)`, the reflection of
 `IsNonarchimedeanLocalField.HerbrandInvariant.ramificationPolygon`. The slopes of its segments are
 `r_1, …, r_w` and, when `ε > 1`, the slope `0` of the segment from `(-e, 0)` to `(-p ^ w, 0)`. When
 the ramification polygon of a monic polynomial `g` over `𝒪[F]` at a uniformiser `π` of `L` is the
-polygon of `I` in the sense of
-`IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon` (Monge's Proposition 1 and
-Lemma 1), the ramification polygon of `g` at `π` is that polygonal line.
+polygon of `I` in the sense of `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon`
+(Monge's Proposition 1 and Lemma 1), the ramification polygon of `g` at `π` is that polygonal line.
 
 ## Main definitions
 
@@ -33,9 +32,8 @@ Lemma 1), the ramification polygon of `g` at `π` is that polygonal line.
   polynomial over `L`.
 * `IsNonarchimedeanLocalField.ramificationPolygonOf` (LMFDB `lf.ramification_polygon`): the
   ramification polygon, the lower convex hull of the points `(-i, v_L(ρ_i))`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.reflectedPolygon` (LMFDB
-  `lf.ramification_polygon`): the ramification polygon of a Herbrand invariant, as a subset of the
-  plane.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.reflectedPolygon` (LMFDB `lf.ramification_polygon`):
+  the ramification polygon of a Herbrand invariant, as a subset of the plane.
 
 ## Main results
 
@@ -43,8 +41,8 @@ Lemma 1), the ramification polygon of `g` at `π` is that polygonal line.
   `IsNonarchimedeanLocalField.ramificationPolynomial_eq_X_pow_add_sum` (LMFDB
   `lf.ramification_polygon`): `ρ(x) = x ^ n + ∑_{i < n} ρ_i x ^ i`.
 * `IsNonarchimedeanLocalField.coeff_zero_ramificationPolynomial`: `ρ_0 = 0` when `φ(α) = 0`.
-* `IsNonarchimedeanLocalField.mem_image_reflectVertical_heightPoints_coeffHeight`: the points of
-  the ramification polygon are the `(-i, v_L(ρ_i))` with `ρ_i ≠ 0`.
+* `IsNonarchimedeanLocalField.mem_image_reflectVertical_heightPoints_coeffHeight`: the points of the
+  ramification polygon are the `(-i, v_L(ρ_i))` with `ρ_i ≠ 0`.
 * `IsNonarchimedeanLocalField.ramificationPolygonOf_eq_image_reflectVertical` (LMFDB
   `lf.ramification_polygon`): the ramification polygon is the reflection of the Newton polygon of
   `ρ` through the vertical axis.
@@ -56,10 +54,9 @@ Lemma 1), the ramification polygon of `g` at `π` is that polygonal line.
   (LMFDB `lf.ramification_polygon`): the nonzero slopes of the segments of the ramification polygon
   of `I` are its rams.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.mk_neg_pow_mem_reflectedPolygon` and
-  `IsNonarchimedeanLocalField.HerbrandInvariant.mk_neg_ramificationIndex_mem_reflectedPolygon`:
-  the points `(-p ^ (w - k), e m_k)` and `(-e, 0)` of the ramification polygon of `I`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon.ramificationPolygonOf_eq`
-  and
+  `IsNonarchimedeanLocalField.HerbrandInvariant.mk_neg_ramificationIndex_mem_reflectedPolygon`: the
+  points `(-p ^ (w - k), e m_k)` and `(-e, 0)` of the ramification polygon of `I`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon.ramificationPolygonOf_eq` and
   `IsNonarchimedeanLocalField.HerbrandInvariant.IsRamificationPolygon.ramificationPolygonOf_minpoly`
   (LMFDB `lf.ramification_polygon`): the ramification polygon of a polynomial with the polygon of
   `I`, and of the minimal polynomial of a uniformiser over the field `F`, is the ramification
@@ -100,8 +97,8 @@ lemma monic_ramificationPolynomial (hφ : φ.Monic) (hα : α ≠ 0) :
     (hφ.map _).leadingCoeff, natDegree_map, one_mul, inv_pow,
     inv_mul_cancel₀ (pow_ne_zero _ hα)]
 
-/-- **The shape of the ramification polynomial** (LMFDB `lf.ramification_polygon`): for `φ` monic
-of degree `n` and `α ≠ 0`, `ρ(x) = x ^ n + ∑_{i < n} ρ_i x ^ i`. -/
+/-- **The shape of the ramification polynomial** (LMFDB `lf.ramification_polygon`): for `φ` monic of
+degree `n` and `α ≠ 0`, `ρ(x) = x ^ n + ∑_{i < n} ρ_i x ^ i`. -/
 lemma ramificationPolynomial_eq_X_pow_add_sum (hφ : φ.Monic) (hα : α ≠ 0) :
     ramificationPolynomial φ α = X ^ φ.natDegree +
       ∑ i ∈ Finset.range φ.natDegree, C ((ramificationPolynomial φ α).coeff i) * X ^ i := by
@@ -166,8 +163,8 @@ lemma mem_image_reflectVertical_heightPoints_coeffHeight :
 
 variable (φ α) in
 /-- The **ramification polygon** (LMFDB `lf.ramification_polygon`) of a polynomial `φ` over a
-subfield `F` of a nonarchimedean local field `L` at an element `α` of `L`, as a subset of the
-plane: the lower convex hull of the points `(-i, v_L(ρ_i))`, for the coefficients `ρ_i ≠ 0` of the
+subfield `F` of a nonarchimedean local field `L` at an element `α` of `L`, as a subset of the plane:
+the lower convex hull of the points `(-i, v_L(ρ_i))`, for the coefficients `ρ_i ≠ 0` of the
 ramification polynomial `ρ(x) = α ^ (-n) φ(α x + α)`, the leading coefficient `ρ_n = 1` included.
 The ramification polygon of a finite extension `L / K` of `p`-adic fields is that of the minimal
 polynomial over the maximal unramified subextension of a uniformiser `α` of `L`. -/
@@ -187,9 +184,8 @@ variable [ValuativeRel F] [ValuativeExtension F L] {g : 𝒪[F][X]} {π : 𝒪[L
 
 /-- **The heights of the ramification polygon are the valuations of the coefficients of the
 ramification polynomial**: for a monic polynomial `g` over `𝒪[F]` and a uniformiser `π` of `L`,
-`IsNonarchimedeanLocalField.HerbrandInvariant.ramificationHeight g π n` is the valuation
-`v_L(ρ_n)` of the `n`-th coefficient of the ramification polynomial `ρ` of `g` at `π`, and `⊤` if
-`ρ_n = 0`. -/
+`IsNonarchimedeanLocalField.HerbrandInvariant.ramificationHeight g π n` is the valuation `v_L(ρ_n)`
+of the `n`-th coefficient of the ramification polynomial `ρ` of `g` at `π`, and `⊤` if `ρ_n = 0`. -/
 lemma coeffHeight_ramificationPolynomial (hg : g.Monic) (hπ : Irreducible π) :
     coeffHeight (ramificationPolynomial (g.map (algebraMap 𝒪[F] F)) (π : L)) =
       HerbrandInvariant.ramificationHeight g π := by
@@ -236,10 +232,9 @@ lemma mk_neg_natCast_mem_reflectedPolygon :
   rw [reflectedPolygon, mem_image_reflectVertical, reflectVertical_apply, neg_neg,
     natCast_mem_polygonGraph]
 
-/-- **The slopes of the segments of the ramification polygon of a Herbrand invariant**: they are
-the negatives of the unit slopes of
-`IsNonarchimedeanLocalField.HerbrandInvariant.ramificationPolygon` on its edges from `n` to `n + 1`
-for `1 ≤ n < e`. -/
+/-- **The slopes of the segments of the ramification polygon of a Herbrand invariant**: they are the
+negatives of the unit slopes of `IsNonarchimedeanLocalField.HerbrandInvariant.ramificationPolygon`
+on its edges from `n` to `n + 1` for `1 ≤ n < e`. -/
 lemma segmentSlopes_reflectedPolygon : segmentSlopes I.reflectedPolygon =
     {s | ∃ n ∈ Set.Ico 1 I.ramificationIndex, -unitSlope I.ramificationPolygon n = s} := by
   rw [reflectedPolygon, segmentSlopes_image_reflectVertical,
@@ -254,17 +249,17 @@ lemma mk_neg_pow_mem_reflectedPolygon (hk : k ≤ I.w) :
     (-((p ^ (I.w - k) : ℕ) : ℝ), ((I.ramificationIndex * I.mean k : ℚ) : ℝ)) ∈ I.reflectedPolygon :=
   I.mk_neg_natCast_mem_reflectedPolygon.mpr <| I.ramificationPolygon_pow hk
 
-/-- **The left end of the ramification polygon of a Herbrand invariant** is the point `(-e, 0)`
-of the leading coefficient of the ramification polynomial. -/
+/-- **The left end of the ramification polygon of a Herbrand invariant** is the point `(-e, 0)` of
+the leading coefficient of the ramification polynomial. -/
 lemma mk_neg_ramificationIndex_mem_reflectedPolygon :
     (-(I.ramificationIndex : ℝ), 0) ∈ I.reflectedPolygon :=
   I.mk_neg_natCast_mem_reflectedPolygon.mpr <|
     I.ramificationPolygon_of_pow_le (Nat.le_mul_of_pos_left _ I.ε_pos) le_rfl
 
-/-- **The nonzero slopes of the segments of the ramification polygon of a Herbrand invariant are
-its rams** (LMFDB `lf.ramification_polygon`, with "nonzero slopes" for "slopes"): the nonzero
-slopes of the segments of the ramification polygon of `I = (r_1, …, r_w)_ε^f` are `r_1, …, r_w`.
-The slope `0`, which occurs when `ε > 1`, is not a ram. -/
+/-- **The nonzero slopes of the segments of the ramification polygon of a Herbrand invariant are its
+rams** (LMFDB `lf.ramification_polygon`, with "nonzero slopes" for "slopes"): the nonzero slopes of
+the segments of the ramification polygon of `I = (r_1, …, r_w)_ε^f` are `r_1, …, r_w`. The slope
+`0`, which occurs when `ε > 1`, is not a ram. -/
 lemma setOfPred_mem_segmentSlopes_reflectedPolygon_ne_zero :
     {s | s ≠ 0 ∧ s ∈ segmentSlopes I.reflectedPolygon} =
       {s | ∃ j < I.w, (I.ram (j + 1) : ℝ) = s} := by
@@ -274,11 +269,11 @@ lemma setOfPred_mem_segmentSlopes_reflectedPolygon_ne_zero :
 variable {I}
 
 /-- **The ramification polygon of a polynomial with the polygon of a Herbrand invariant** (LMFDB
-`lf.ramification_polygon`): let `g` be a monic polynomial over `𝒪[F]` with a root `π`, a
-uniformiser of `L`, whose ramification polygon is the polygon of the Herbrand invariant `I` in the
-sense of `IsRamificationPolygon` (Monge's Proposition 1 and Lemma 1). Then the ramification polygon
-of `g` at `π`, the lower convex hull of the points `(-i, v_L(ρ_i))` of its ramification polynomial
-`ρ`, is the ramification polygon of `I`. -/
+`lf.ramification_polygon`): let `g` be a monic polynomial over `𝒪[F]` with a root `π`, a uniformiser
+of `L`, whose ramification polygon is the polygon of the Herbrand invariant `I` in the sense of
+`IsRamificationPolygon` (Monge's Proposition 1 and Lemma 1). Then the ramification polygon of `g` at
+`π`, the lower convex hull of the points `(-i, v_L(ρ_i))` of its ramification polynomial `ρ`, is the
+ramification polygon of `I`. -/
 lemma IsRamificationPolygon.ramificationPolygonOf_eq (hP : I.IsRamificationPolygon g π)
     (hπ : Irreducible π) (hg : g.Monic) (hroot : aeval π g = 0) :
     ramificationPolygonOf (g.map (algebraMap 𝒪[F] F)) (π : L) = I.reflectedPolygon := by
@@ -292,11 +287,11 @@ lemma IsRamificationPolygon.ramificationPolygonOf_eq (hP : I.IsRamificationPolyg
 variable [TopologicalSpace F] [IsNonarchimedeanLocalField F] in
 /-- **The ramification polygon of a uniformiser with the polygon of a Herbrand invariant** (LMFDB
 `lf.ramification_polygon`): for a finite extension `L / F` of nonarchimedean local fields and a
-uniformiser `π` of `L`, if the ramification polygon of the minimal polynomial of `π` over `𝒪[F]`
-is the polygon of the Herbrand invariant `I` in the sense of `IsRamificationPolygon`, then the
-ramification polygon of the minimal polynomial `φ` of `π` over the field `F`, the lower convex
-hull of the points `(-i, v_L(ρ_i))` of `ρ(x) = π ^ (-n) φ(π x + π)`, is the ramification polygon of
-`I`. -/
+uniformiser `π` of `L`, if the ramification polygon of the minimal polynomial of `π` over `𝒪[F]` is
+the polygon of the Herbrand invariant `I` in the sense of `IsRamificationPolygon`, then the
+ramification polygon of the minimal polynomial `φ` of `π` over the field `F`, the lower convex hull
+of the points `(-i, v_L(ρ_i))` of `ρ(x) = π ^ (-n) φ(π x + π)`, is the ramification polygon of `I`.
+-/
 lemma IsRamificationPolygon.ramificationPolygonOf_minpoly
     (hP : I.IsRamificationPolygon (minpoly 𝒪[F] π) π) (hπ : Irreducible π) :
     ramificationPolygonOf (minpoly F (π : L)) (π : L) = I.reflectedPolygon := by

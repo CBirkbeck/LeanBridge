@@ -11,10 +11,10 @@ Gaussian elimination without row or column exchanges writes a square matrix with
 `L * diagonal d * U`, with `L` lower unitriangular, `d` nowhere zero and `U` upper unitriangular:
 the products of the lower unitriangular, invertible diagonal and upper unitriangular matrices form
 the big cell `B⁻ B` of `GL n`. Over a nontrivially normed field the pivots are continuous near the
-identity, so every matrix close enough to `1` lies in the big cell. A neighbourhood of `1`
-contains a box with infinite sides, and a polynomial vanishing on such a box is zero, so the big
-cell is Zariski dense: a polynomial in the matrix entries vanishing on it is zero. This is the
-density statement that the theorem of the highest weight for `GL n` rests on.
+identity, so every matrix close enough to `1` lies in the big cell. A neighbourhood of `1` contains
+a box with infinite sides, and a polynomial vanishing on such a box is zero, so the big cell is
+Zariski dense: a polynomial in the matrix entries vanishing on it is zero. This is the density
+statement that the theorem of the highest weight for `GL n` rests on.
 
 ## Main results
 
@@ -31,8 +31,8 @@ namespace Matrix
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ}
 
 /-- The Schur complement of the upper-left entry of a square matrix of size `n + 1`: the lower-right
-block minus the product of the first column, the inverse of the upper-left entry and the first
-row. It is the matrix that the first step of Gaussian elimination leaves to be factorized. -/
+block minus the product of the first column, the inverse of the upper-left entry and the first row.
+It is the matrix that the first step of Gaussian elimination leaves to be factorized. -/
 private def schurSucc (M : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜) : Matrix (Fin n) (Fin n) 𝕜 :=
   of fun i j ↦ M i.succ j.succ - M i.succ 0 * M 0 j.succ / M 0 0
 

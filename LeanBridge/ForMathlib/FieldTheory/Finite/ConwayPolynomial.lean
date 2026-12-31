@@ -24,17 +24,17 @@ The Conway polynomials `f_{p,n} ∈ 𝔽_p[x]` are standard defining polynomials
    the `(p^n-1)/(p^m-1)`-th power of a root of `f_{p,n}` is a root of `f_{p,m}`.
 
 The definition is by strong recursion on `n`. That a polynomial with these properties exists for
-every `n ≥ 1` is a theorem: given compatible roots `ηₘ` of the `f_{p,m}` for the proper divisors
-`m` of `n`, a primitive element of `𝔽_{p^n}` whose norms to the subfields `𝔽_{p^m}` are the `ηₘ`
-exists by the Chinese remainder theorem for non-coprime moduli (as `gcd(p^a - 1, p^b - 1)` is
+every `n ≥ 1` is a theorem: given compatible roots `ηₘ` of the `f_{p,m}` for the proper divisors `m`
+of `n`, a primitive element of `𝔽_{p^n}` whose norms to the subfields `𝔽_{p^m}` are the `ηₘ` exists
+by the Chinese remainder theorem for non-coprime moduli (as `gcd(p^a - 1, p^b - 1)` is
 `p^gcd(a, b) - 1`), and its minimal polynomial has the required properties; a root of `f_{p,n}`
 compatible with the `ηₘ` is then found among its Frobenius conjugates, again by the Chinese
 remainder theorem.
 
 ## Main definitions
 
-* `FiniteField.conwayKey` (LMFDB `field.finite.conway_polynomial`): the key of a polynomial for
-  the order on polynomials of degree `n` of the definition.
+* `FiniteField.conwayKey` (LMFDB `field.finite.conway_polynomial`): the key of a polynomial for the
+  order on polynomials of degree `n` of the definition.
 * `FiniteField.IsConwayCompatible` (LMFDB `field.finite.conway_polynomial`): the conditions on the
   Conway polynomial of degree `n`, given those of the proper divisors of `n`.
 * `FiniteField.conwayPolynomial` (LMFDB `field.finite.conway_polynomial`): the Conway polynomial
@@ -43,14 +43,13 @@ remainder theorem.
 
 ## Main results
 
-* `Nat.exists_modEq_of_pairwise`: the Chinese remainder theorem for pairwise compatible
-  congruences.
+* `Nat.exists_modEq_of_pairwise`: the Chinese remainder theorem for pairwise compatible congruences.
 * `FiniteField.conwayKey_lt_conwayKey_iff`: comparing keys is the order of the definition.
 * `FiniteField.conwayKey_injOn`: the key is injective on polynomials of degree at most `n`.
 * `FiniteField.exists_isConwayRootFamily`: the Conway polynomials of degree at most `n` exist and
   have compatible roots.
-* `FiniteField.isConwayCompatible_conwayPolynomial`: **Conway polynomials exist**: `f_{p,n}` has
-  the defining properties for every `n ≥ 1`.
+* `FiniteField.isConwayCompatible_conwayPolynomial`: **Conway polynomials exist**: `f_{p,n}` has the
+  defining properties for every `n ≥ 1`.
 * `FiniteField.minimalFor_conwayPolynomial`, `FiniteField.eq_conwayPolynomial_of_minimalFor`:
   `f_{p,n}` is the first polynomial with these properties, and the only one.
 * `FiniteField.monic_conwayPolynomial`, `FiniteField.irreducible_conwayPolynomial`,
@@ -153,9 +152,9 @@ def conwayKey : Lex (Fin (n + 1) → ℕ) :=
 
 /-- The conditions on the Conway polynomial of degree `n` (LMFDB `field.finite.conway_polynomial`),
 given the Conway polynomials `c m` of degree `m` for the proper divisors `m` of `n`: `f` has degree
-`n`, a root of `f` has order `p ^ n - 1` in `𝔽̄_p`, and `f` divides `(c m)(x^((p^n-1)/(p^m-1)))`
-for every proper divisor `m` of `n`. The LMFDB knowl asks the last condition for every positive
-divisor `m` of `n`; for `m = n`, where `f_{p,n}` is the polynomial `f` being tested, it reads
+`n`, a root of `f` has order `p ^ n - 1` in `𝔽̄_p`, and `f` divides `(c m)(x^((p^n-1)/(p^m-1)))` for
+every proper divisor `m` of `n`. The LMFDB knowl asks the last condition for every positive divisor
+`m` of `n`; for `m = n`, where `f_{p,n}` is the polynomial `f` being tested, it reads
 `f(x) ≡ 0 (mod f)` and holds for every `f`. -/
 structure IsConwayCompatible : Prop where
   /-- The polynomial has degree `n`. -/
@@ -429,8 +428,8 @@ structure IsConwayRootFamily : Prop where
 variable (p n) in
 /-- **The Conway polynomials of degree at most `n` exist and have compatible roots**, by induction
 on `n`: a primitive element of `𝔽_{p^n}` with prescribed norms to the proper subfields exists by the
-Chinese remainder theorem, and its minimal polynomial has the defining properties of `f_{p,n}`;
-a root of `f_{p,n}` compatible with the given roots is one of its Frobenius conjugates. -/
+Chinese remainder theorem, and its minimal polynomial has the defining properties of `f_{p,n}`; a
+root of `f_{p,n}` compatible with the given roots is one of its Frobenius conjugates. -/
 lemma exists_isConwayRootFamily : ∃ η : ℕ → K, IsConwayRootFamily p n η := by
   induction n with
   | zero => exact ⟨fun _ ↦ 0, ⟨by simp, by simp, by simp, by simp⟩⟩

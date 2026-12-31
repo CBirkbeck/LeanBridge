@@ -8,12 +8,12 @@ import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
 Hermite's inequality `3 ^ (n choose 2) (min L)ⁿ ≤ 4 ^ (n choose 2) det L`, for a positive definite
 lattice `L` of rank `n` (Tau Ceti's
 `TauCeti.IntegralLattice.IsPosDef.three_pow_mul_minimum_pow_le`), bounds the density
-`Δ = V_n ρⁿ / √(det L)` of `L`, where `ρ = √(min L) / 2` and `V_n` is the volume of the unit ball
-of `ℝⁿ`. Indeed `Δ² = (V_n / 2ⁿ)² (min L)ⁿ / det L`, so a lattice of rank `n` is at most as dense
-as any lattice of rank `n` for which Hermite's inequality is an equality, and such a lattice solves
-the lattice packing problem in dimension `n`. The root lattices `A₁`, of minimum and determinant
-`2`, and `A₂`, of minimum `2` and determinant `3`, are such lattices: they are the densest lattices
-in dimensions `1` and `2`, and the lattice packing densities in these dimensions are their densities
+`Δ = V_n ρⁿ / √(det L)` of `L`, where `ρ = √(min L) / 2` and `V_n` is the volume of the unit ball of
+`ℝⁿ`. Indeed `Δ² = (V_n / 2ⁿ)² (min L)ⁿ / det L`, so a lattice of rank `n` is at most as dense as
+any lattice of rank `n` for which Hermite's inequality is an equality, and such a lattice solves the
+lattice packing problem in dimension `n`. The root lattices `A₁`, of minimum and determinant `2`,
+and `A₂`, of minimum `2` and determinant `3`, are such lattices: they are the densest lattices in
+dimensions `1` and `2`, and the lattice packing densities in these dimensions are their densities
 `1` and `π / (2√3)`. No lattice of rank at least `3` attains Hermite's inequality, so this settles
 dimensions `1` and `2` only. Here, as in the LMFDB, lattices are integral.
 
@@ -101,8 +101,8 @@ lemma isDensestLattice_of_three_pow_mul_minimum_pow_eq (hL : L.IsPosDef)
   ⟨hL, iSup₂_le fun M hM ↦ ENNReal.ofReal_le_ofReal <| density_le_of_three_pow_mul_minimum_pow_eq
     hL h hM <| M.finrank_carrier.trans <| finrank_fin_fun ℚ⟩
 
-/-- **The density of a lattice solving the lattice packing problem is the lattice packing
-density.** -/
+/-- **The density of a lattice solving the lattice packing problem is the lattice packing density.**
+-/
 lemma latticePackingDensity_eq_of_isDensestLattice (hL : L.IsDensestLattice) :
     latticePackingDensity (finrank ℤ L) = ENNReal.ofReal L.density :=
   hL.2.antisymm (density_le_latticePackingDensity hL.1)

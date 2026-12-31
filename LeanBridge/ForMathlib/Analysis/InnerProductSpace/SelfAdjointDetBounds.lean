@@ -4,9 +4,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # The determinant of `1 + T` for a self-adjoint map `T`
 
-Let `T` be a self-adjoint continuous linear map of a finite-dimensional real inner product space
-`E` of dimension `n`. In an orthonormal basis of eigenvectors of `T` the map `1 + T` is diagonal,
-so `det (1 + T) = ∏ᵢ (1 + λᵢ)` for the eigenvalues `λᵢ` of `T`, which satisfy `|λᵢ| ≤ ‖T‖`, while
+Let `T` be a self-adjoint continuous linear map of a finite-dimensional real inner product space `E`
+of dimension `n`. In an orthonormal basis of eigenvectors of `T` the map `1 + T` is diagonal, so
+`det (1 + T) = ∏ᵢ (1 + λᵢ)` for the eigenvalues `λᵢ` of `T`, which satisfy `|λᵢ| ≤ ‖T‖`, while
 `exp (tr T) = ∏ᵢ exp λᵢ`. Comparing the factors gives two estimates of `det (1 + T)` near the
 identity:
 
@@ -22,8 +22,8 @@ The other facts that characterisation uses concern a finite family of vectors `x
 `⟪v, w⟫ = ∑ₓ c x ⟪v, x⟫ ⟪w, x⟫`, and so `tr T = ∑ₓ c x ⟪T x, x⟫` for every self-adjoint `T`. If
 moreover the weights are positive and the only self-adjoint `T` with `⟪T x, x⟫ = 0` for all `x ∈ s`
 is `0`, the compactness of the unit sphere gives `κ > 0` with `κ ‖T‖ ≤ ∑ₓ c x ⟪T x, x⟫` for every
-self-adjoint `T` with `⟪T x, x⟫ ≥ 0` for all `x ∈ s`. An injective linear map carrying such a
-family to one satisfying the same identity, and multiplying the norms of its vectors by `k`, is a
+self-adjoint `T` with `⟪T x, x⟫ ≥ 0` for all `x ∈ s`. An injective linear map carrying such a family
+to one satisfying the same identity, and multiplying the norms of its vectors by `k`, is a
 similitude of ratio `k`: in an orthonormal basis of eigenvectors of `gᵀ g` the two identities force
 every eigenvalue to be `k²`.
 

@@ -15,8 +15,8 @@ has order `2`), but it holds up to conjugacy: a subgroup `H` of `B ⊆ GL₂(�
 order `p` if and only if it lies in no conjugate of the diagonal subgroup. Indeed the diagonal
 subgroup has exponent dividing `p - 1`; conversely, if `H` has no element of order `p` it meets the
 unipotent radical trivially, so it is abelian, and either all its elements have equal diagonal
-entries, and then they are scalar, or one of them has distinct eigenvalues, and the unipotent
-matrix diagonalising it diagonalises all of `H`.
+entries, and then they are scalar, or one of them has distinct eigenvalues, and the unipotent matrix
+diagonalising it diagonalises all of `H`.
 
 ## Main results
 
@@ -38,8 +38,8 @@ section Maximal
 variable {F : Type*} [Field F]
 
 /-- **The upper triangular subgroup of `GL₂(F)` is a maximal subgroup** (LMFDB `gl2.borel`): a
-subgroup strictly containing it meets the big Bruhat cell, so it contains the Weyl element, and
-the two generate `GL₂(F)`. -/
+subgroup strictly containing it meets the big Bruhat cell, so it contains the Weyl element, and the
+two generate `GL₂(F)`. -/
 lemma isCoatom_gl2Borel : IsCoatom (GL2Borel F) := by
   refine ⟨GL2Borel.ne_top F, fun H hBH ↦ ?_⟩
   rcases exists_mem_notMem_of_lt hBH with ⟨g, hgH, hgB⟩
@@ -117,8 +117,8 @@ lemma commute_scalar (a : (ZMod p)ˣ) (g : GL (Fin 2) (ZMod p)) : Commute (scala
     simp [Matrix.diagonal_mul, Matrix.mul_diagonal, mul_comm]
 
 /-- **A subgroup of the Borel subgroup of `GL₂(𝔽_p)` has an element of order `p` if and only if it
-lies in no conjugate of the diagonal subgroup** (LMFDB `gl2.borel`, corrected: the knowl says
-'not contained in the subgroup of diagonal matrices', which is false for `p = 3`). -/
+lies in no conjugate of the diagonal subgroup** (LMFDB `gl2.borel`, corrected: the knowl says 'not
+contained in the subgroup of diagonal matrices', which is false for `p = 3`). -/
 lemma exists_orderOf_eq_iff_forall_not_le_map_diagonalTorus (hH : H ≤ GL2Borel (ZMod p)) :
     (∃ h ∈ H, orderOf h = p) ↔
       ∀ g : GL (Fin 2) (ZMod p), ¬H ≤ (diagonalTorus _ 2).map (MulAut.conj g).toMonoidHom := by

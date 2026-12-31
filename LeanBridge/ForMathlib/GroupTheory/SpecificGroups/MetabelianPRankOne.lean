@@ -71,8 +71,8 @@ variable (p G) in
 `p`-subgroup of order `p ^ n`, that is, an abelian subgroup of order `p ^ n` all of whose elements
 `h` satisfy `h ^ p = 1`. This is the rank that the LMFDB knowl `group.metabelian` means by "groups
 of `p`-rank one"; it is not the minimal number of generators of LMFDB `group.rank`, for which the
-`p`-groups of rank one are the cyclic ones. When the orders of the elementary abelian
-`p`-subgroups of `G` are unbounded, it takes the junk value `0`. -/
+`p`-groups of rank one are the cyclic ones. When the orders of the elementary abelian `p`-subgroups
+of `G` are unbounded, it takes the junk value `0`. -/
 noncomputable def Group.pRank : ℕ :=
   sSup {n | ∃ H : Subgroup G, IsMulCommutative H ∧ (∀ h ∈ H, h ^ p = 1) ∧ Nat.card H = p ^ n}
 
@@ -195,10 +195,10 @@ namespace QuaternionGroup
 
 variable (n : ℕ) [NeZero n]
 
-/-- **The dicyclic groups have `2`-rank one** (LMFDB `group.metabelian`): the only element of
-order `2` of `QuaternionGroup n` is `a n`, the `n`-th power of `a 1`. Among them, the generalised
-quaternion groups `QuaternionGroup (2 ^ k)` are `2`-groups (`QuaternionGroup.isPGroup_two_pow`),
-to which `IsPGroup.isMetabelian_of_pRank_le_one` applies. -/
+/-- **The dicyclic groups have `2`-rank one** (LMFDB `group.metabelian`): the only element of order
+`2` of `QuaternionGroup n` is `a n`, the `n`-th power of `a 1`. Among them, the generalised
+quaternion groups `QuaternionGroup (2 ^ k)` are `2`-groups (`QuaternionGroup.isPGroup_two_pow`), to
+which `IsPGroup.isMetabelian_of_pRank_le_one` applies. -/
 lemma pRank_two : Group.pRank 2 (QuaternionGroup n) = 1 := by
   refine (Group.pRank_le fun H _ hH ↦ ?_).antisymm <| Group.one_le_pRank <| by
     rw [Nat.card_eq_fintype_card, card]

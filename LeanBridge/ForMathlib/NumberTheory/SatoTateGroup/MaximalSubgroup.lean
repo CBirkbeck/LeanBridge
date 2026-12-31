@@ -4,14 +4,13 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.SupergroupIdentityCompon
 /-!
 # The maximal subgroups of a Sato–Tate group
 
-The maximal subgroups (LMFDB `st_group.subgroups`) of a Sato–Tate group `G` are its proper
-subgroups of finite index that are contained in no other proper subgroup of `G`. As in the knowl,
-they are subgroups of the abstract group `G`, not assumed closed. Every subgroup `H` of finite
-index of `G` contains the identity component `G⁰`
-(`SatoTateGroup.connectedComponentOfOne_le_of_finiteIndex`, through the exponential map of the
-compact Lie group `G`), so it has the same identity component `H⁰ = G⁰` (LMFDB
-`st_group.identity_component`, `SatoTateGroup.identityComponent`); in particular so do the maximal
-subgroups of `G`.
+The maximal subgroups (LMFDB `st_group.subgroups`) of a Sato–Tate group `G` are its proper subgroups
+of finite index that are contained in no other proper subgroup of `G`. As in the knowl, they are
+subgroups of the abstract group `G`, not assumed closed. Every subgroup `H` of finite index of `G`
+contains the identity component `G⁰` (`SatoTateGroup.connectedComponentOfOne_le_of_finiteIndex`,
+through the exponential map of the compact Lie group `G`), so it has the same identity component
+`H⁰ = G⁰` (LMFDB `st_group.identity_component`, `SatoTateGroup.identityComponent`); in particular so
+do the maximal subgroups of `G`.
 
 ## Main definitions
 
@@ -20,10 +19,10 @@ subgroups of `G`.
 
 ## Main results
 
-* `SatoTateGroup.map_connectedComponentOfOne_eq_of_relIndex_ne_zero`: a subgroup of finite index
-  of a Sato–Tate group `G` has the identity component `G⁰`.
-* `SatoTateGroup.IsMaximalSubgroup.map_connectedComponentOfOne_eq` (LMFDB `st_group.subgroups`):
-  the maximal subgroups of a Sato–Tate group `G` have the identity component `G⁰`.
+* `SatoTateGroup.map_connectedComponentOfOne_eq_of_relIndex_ne_zero`: a subgroup of finite index of
+  a Sato–Tate group `G` has the identity component `G⁰`.
+* `SatoTateGroup.IsMaximalSubgroup.map_connectedComponentOfOne_eq` (LMFDB `st_group.subgroups`): the
+  maximal subgroups of a Sato–Tate group `G` have the identity component `G⁰`.
 -/
 
 open Matrix
@@ -51,8 +50,8 @@ lemma map_connectedComponentOfOne_eq_of_relIndex_ne_zero (hHG : H ≤ G.toSubgro
   (Subgroup.map_connectedComponentOfOne_eq_of_le_subgroupOf hHG
     (G.connectedComponentOfOne_le_of_finiteIndex _)).symm
 
-/-- **A maximal subgroup `H` of a Sato–Tate group `G` has the identity component `H⁰ = G⁰`**
-(LMFDB `st_group.subgroups`). -/
+/-- **A maximal subgroup `H` of a Sato–Tate group `G` has the identity component `H⁰ = G⁰`** (LMFDB
+`st_group.subgroups`). -/
 lemma IsMaximalSubgroup.map_connectedComponentOfOne_eq (hH : G.IsMaximalSubgroup H) :
     (connectedComponentOfOne H).map H.subtype = G.identityComponent.toSubgroup :=
   map_connectedComponentOfOne_eq_of_relIndex_ne_zero hH.1.le hH.2.1

@@ -17,12 +17,11 @@ geometric endomorphism ring, with `[ι ∘ σ⁻¹ ∘ φ_N]_H = [ι]_H`.
 
 The invariants of a rational level structure are field degrees over `F`: the least degree of an
 extension `L ⊆ F^s` over which `E` has a rational cyclic `N`-isogeny (equivalently, its kernel, a
-cyclic subgroup of order `N` of `E[N]` stable under `Gal(F^s/L)`), or a rational point of order
-`N`, or all of `E[N]`. For a curve whose mod-`N` image is `H_N`, they are the indices in `H_N` of
-the largest subgroup stabilising a cyclic subgroup of order `N` of `(ℤ/Nℤ)²`, of the largest
-subgroup fixing a point of order `N`, and the order of `H_N`; these group-theoretic invariants are
-defined too. The LMFDB states all of this over number fields; the definitions make sense over any
-field.
+cyclic subgroup of order `N` of `E[N]` stable under `Gal(F^s/L)`), or a rational point of order `N`,
+or all of `E[N]`. For a curve whose mod-`N` image is `H_N`, they are the indices in `H_N` of the
+largest subgroup stabilising a cyclic subgroup of order `N` of `(ℤ/Nℤ)²`, of the largest subgroup
+fixing a point of order `N`, and the order of `H_N`; these group-theoretic invariants are defined
+too. The LMFDB states all of this over number fields; the definitions make sense over any field.
 
 ## Main definitions
 
@@ -31,8 +30,7 @@ field.
   `W` over `F^s`, the units of the geometric endomorphism ring.
 * `WeierstrassCurve.IsRationalLevelStructure` (LMFDB `modcurve.level_structure`).
 * `WeierstrassCurve.cyclicIsogenyFieldDegree`, `WeierstrassCurve.cyclicTorsionFieldDegree`,
-  `WeierstrassCurve.torsionFieldDegree` (LMFDB `modcurve.level_structure`): the three field
-  degrees.
+  `WeierstrassCurve.torsionFieldDegree` (LMFDB `modcurve.level_structure`): the three field degrees.
 * `Matrix.GeneralLinearGroup.cyclicIsogenyDegree`, `Matrix.GeneralLinearGroup.cyclicTorsionDegree`
   (LMFDB `modcurve.level_structure`): the corresponding invariants of `H_N`, the third being its
   order.
@@ -83,9 +81,8 @@ noncomputable def cyclicIsogenyDegree : ℕ :=
     (addSubgroupStabilizer C).relIndex H = d}
 
 /-- The **cyclic `N`-torsion degree** of a subgroup `H` of `GL₂(ℤ/Nℤ)` (LMFDB
-`modcurve.level_structure`): the least index in `H` of the stabilizer in `H` of a point of order
-`N` of `(ℤ/Nℤ)²`. For a curve whose mod-`N` image is `H` it is the cyclic `N`-torsion field
-degree. -/
+`modcurve.level_structure`): the least index in `H` of the stabilizer in `H` of a point of order `N`
+of `(ℤ/Nℤ)²`. For a curve whose mod-`N` image is `H` it is the cyclic `N`-torsion field degree. -/
 noncomputable def cyclicTorsionDegree : ℕ :=
   sInf {d | ∃ v : Fin 2 → ZMod N, addOrderOf v = N ∧ (vecStabilizer v).relIndex H = d}
 

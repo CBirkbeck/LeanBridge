@@ -9,9 +9,9 @@ The (modified) Szpiro ratio of LMFDB `ec.q.szpiro_ratio` is
 
 where `c₄` and `c₆` are the invariants of a minimal equation of `E` and `N` is the conductor. Tau
 Ceti's `WeierstrassCurve.algorithmicSzpiroRatio` is the other ratio of the knowl,
-`log |Δ_min| / log N`, which the LMFDB does not record; this file adds the modified one, against
-the same conductor: Tau Ceti's algorithmic conductor `WeierstrassCurve.algorithmicConductor`,
-whose exponents are read off Tate's algorithm and which is the conductor by Ogg's formula, an
+`log |Δ_min| / log N`, which the LMFDB does not record; this file adds the modified one, against the
+same conductor: Tau Ceti's algorithmic conductor `WeierstrassCurve.algorithmicConductor`, whose
+exponents are read off Tate's algorithm and which is the conductor by Ogg's formula, an
 identification not formalised there. The invariants are those of Tau Ceti's reduced minimal model
 `WeierstrassCurve.reducedMinimalModel`, the minimal model the LMFDB records; every globally minimal
 equation has the same `|c₄|` and `|c₆|`. Since `1728 Δ = c₄³ - c₆²`, the modified ratio is at least
@@ -20,8 +20,8 @@ the ratio `log |Δ_min| / log N`, which is why the modified Szpiro conjecture
 
 ## Main definitions
 
-* `WeierstrassCurve.algorithmicModifiedSzpiroRatio`: the modified Szpiro ratio
-  (LMFDB `ec.q.szpiro_ratio`).
+* `WeierstrassCurve.algorithmicModifiedSzpiroRatio`: the modified Szpiro ratio (LMFDB
+  `ec.q.szpiro_ratio`).
 
 ## Main results
 
@@ -38,10 +38,10 @@ variable (E : WeierstrassCurve ℚ) [E.IsElliptic]
 
 /-- The (modified) **Szpiro ratio** `σₘ(E) = log max (|c₄|³, c₆²) / log N` (LMFDB
 `ec.q.szpiro_ratio`) of an elliptic curve over `ℚ`, where `c₄` and `c₆` are the invariants of the
-reduced minimal model and `N` is the norm of the algorithmic conductor. The conductor of an
-elliptic curve over `ℚ` exceeds `1`, as there is no elliptic curve over `ℚ` with good reduction
-everywhere (`WeierstrassCurve.one_lt_absNorm_algorithmicConductor`); for `N = 1` the quotient
-would be `0` by division by zero. -/
+reduced minimal model and `N` is the norm of the algorithmic conductor. The conductor of an elliptic
+curve over `ℚ` exceeds `1`, as there is no elliptic curve over `ℚ` with good reduction everywhere
+(`WeierstrassCurve.one_lt_absNorm_algorithmicConductor`); for `N = 1` the quotient would be `0` by
+division by zero. -/
 noncomputable def algorithmicModifiedSzpiroRatio : ℝ :=
   Real.log (max (|((reducedMinimalModel E).c₄ : ℝ)| ^ 3) (((reducedMinimalModel E).c₆ : ℝ) ^ 2)) /
     Real.log (Ideal.absNorm (algorithmicConductor ℤ E))
@@ -70,8 +70,8 @@ lemma rpow_algorithmicModifiedSzpiroRatio (h : 1 < Ideal.absNorm (algorithmicCon
   rw [algorithmicModifiedSzpiroRatio, Real.rpow_def_of_pos (by linarith),
     mul_div_cancel₀ _ (Real.log_pos hN).ne', Real.exp_log E.max_c₄_c₆_pos]
 
-/-- **The modified Szpiro ratio is invariant under a change of variables**, so it is an invariant
-of the curve and not of the equation presenting it. -/
+/-- **The modified Szpiro ratio is invariant under a change of variables**, so it is an invariant of
+the curve and not of the equation presenting it. -/
 @[simp]
 lemma algorithmicModifiedSzpiroRatio_smul (C : VariableChange ℚ) :
     (C • E).algorithmicModifiedSzpiroRatio = E.algorithmicModifiedSzpiroRatio := by

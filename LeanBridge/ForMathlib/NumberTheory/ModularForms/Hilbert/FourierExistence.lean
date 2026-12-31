@@ -16,9 +16,9 @@ form an `ℝ`-basis of `ℝⁿ` (`NumberField.mixedEmbedding.fractionalIdealLatt
 `x ↦ (∑_j x_j w(e_j))_w` maps `ℂⁿ` onto `ℂⁿ`, the tube over the open convex cone
 `{y : ∑_j y_j w(e_j) > 0 for all w}` onto `ℍⁿ`, and `ℤⁿ` onto the translations by `𝔟⁻¹`. The
 function `x ↦ φ(∑_j x_j e_j)` is holomorphic on that tube and `ℤⁿ`-periodic, so it is the sum of its
-Fourier series `∑_k c(k) e^{2πi k·x}` (`hasSum_tubeFourierCoeff_mul_cexp`). Every frequency
-`k ∈ ℤⁿ` is `(Tr(ν e_j))_j` for exactly one `ν ∈ (𝔟⁻¹)^∨`, namely `ν = ∑_j k_j e_j^∨` for the dual
-basis `(e_j^∨)` of `(e_j)` under the trace form, and then `k·x = Tr(νz)`.
+Fourier series `∑_k c(k) e^{2πi k·x}` (`hasSum_tubeFourierCoeff_mul_cexp`). Every frequency `k ∈ ℤⁿ`
+is `(Tr(ν e_j))_j` for exactly one `ν ∈ (𝔟⁻¹)^∨`, namely `ν = ∑_j k_j e_j^∨` for the dual basis
+`(e_j^∨)` of `(e_j)` under the trace form, and then `k·x = Tr(νz)`.
 
 ## Main definitions
 
@@ -230,9 +230,9 @@ private lemma exists_hasHilbertFourierExpansion (hφ : IsHolomorphic φ)
   rw [Function.comp_apply, fourierExp, sum_dualEquiv_mul, latticePoint_latticeCoord]
 
 /-- **Holomorphic functions on `ℍⁿ` invariant under the translations by `𝔟⁻¹` are the sums of their
-Fourier series** (LMFDB `mf.hilbert.q_expansion`): for `F` totally real and `φ : ℍⁿ → ℂ`
-holomorphic with `φ(z + b) = φ(z)` for `b ∈ 𝔟⁻¹`,
-`φ(z) = ∑_{ν ∈ (𝔟⁻¹)^∨} a(ν) e^{2πi Tr(νz)}` with `a = fourierCoeff 𝔟 φ`. -/
+Fourier series** (LMFDB `mf.hilbert.q_expansion`): for `F` totally real and `φ : ℍⁿ → ℂ` holomorphic
+with `φ(z + b) = φ(z)` for `b ∈ 𝔟⁻¹`, `φ(z) = ∑_{ν ∈ (𝔟⁻¹)^∨} a(ν) e^{2πi Tr(νz)}` with
+`a = fourierCoeff 𝔟 φ`. -/
 lemma hasHilbertFourierExpansion_fourierCoeff (hφ : IsHolomorphic φ)
     (hp : IsTranslationInvariant 𝔟 φ) : HasHilbertFourierExpansion 𝔟 φ (fourierCoeff 𝔟 φ) := by
   rcases exists_hasHilbertFourierExpansion 𝔟 hφ hp with ⟨a, ha⟩

@@ -284,8 +284,8 @@ private lemma hasSum_doubleCoeff (hG : IsSmoothBiperiodic G) : HasSum (fun q : �
   rw [h₄.unique h₅]
   exact hf.hasSum
 
-/-- **Fourier inversion on the two-dimensional torus `ℝ² / ℤ²`**: a smooth function
-`G : ℝ × ℝ → ℂ` of period `1` in each variable is the sum of its Fourier series,
+/-- **Fourier inversion on the two-dimensional torus `ℝ² / ℤ²`**: a smooth function `G : ℝ × ℝ → ℂ`
+of period `1` in each variable is the sum of its Fourier series,
 `G(x, y) = ∑_{(m, n) ∈ ℤ²} c_{m,n} e^{2πi(mx + ny)}` with
 `c_{m,n} = ∫_0^1 ∫_0^1 e^{-2πi(ms + nt)} G(s, t) dt ds`, the series converging absolutely. -/
 lemma hasSum_fourierSeries_prod_of_contDiff (hG : ContDiff ℝ ∞ G) (h₁ : ∀ p, G (p + (1, 0)) = G p)
@@ -311,8 +311,8 @@ lemma integral_Ico_eq_intervalIntegral {a b : ℝ} (hab : a ≤ b) :
 
 /-- **The integral over the fundamental parallelogram**: for an `ℝ`-basis `(b₀, b₁)` of `ℂ` and a
 continuous `k : ℂ → ℂ`, the integral of `k` over the fundamental parallelogram `P` of the lattice
-`ℤ b₀ + ℤ b₁`, divided by `vol(P)`, is `∫_0^1 ∫_0^1 k(s b₀ + t b₁) dt ds` (change of variables
-along the linear map `s + ti ↦ s b₀ + t b₁`). -/
+`ℤ b₀ + ℤ b₁`, divided by `vol(P)`, is `∫_0^1 ∫_0^1 k(s b₀ + t b₁) dt ds` (change of variables along
+the linear map `s + ti ↦ s b₀ + t b₁`). -/
 lemma inv_mul_setIntegral_fundamentalDomain {k : ℂ → ℂ} (hk : Continuous k) :
     (volume.real (ZSpan.fundamentalDomain B) : ℂ)⁻¹ * ∫ x in ZSpan.fundamentalDomain B, k x =
       ∫ s in (0 : ℝ)..1, ∫ t in (0 : ℝ)..1, k (s • B 0 + t • B 1) := by

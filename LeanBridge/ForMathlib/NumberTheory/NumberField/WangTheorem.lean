@@ -20,9 +20,9 @@ The `2`-adic form of the theorem is
 `IsDedekindDomain.HeightOneSpectrum.natCard_residueField_adicCompletion_eq_pow_inertiaDeg`), so
 `L_P` contains a primitive `255`-th root of unity `ζ` (Tau Ceti's Teichmüller lifts,
 `TauCeti.exists_isPrimitiveRoot_natCard_residueField_sub_one`). Embed `L_P` in `ℚ̄₂` over the
-completion of `ℚ` at `2`, identified with `ℚ₂` by Mathlib's `Padic.adicCompletionEquiv`, and let
-`E` be the image of `L`. Every element of `L_P` is a sum of products `a x` with `a` in the
-completion of `ℚ` and `x ∈ L` (Tau Ceti's
+completion of `ℚ` at `2`, identified with `ℚ₂` by Mathlib's `Padic.adicCompletionEquiv`, and let `E`
+be the image of `L`. Every element of `L_P` is a sum of products `a x` with `a` in the completion of
+`ℚ` and `x ∈ L` (Tau Ceti's
 `IsDedekindDomain.HeightOneSpectrum.adicCompletionSemilocalHom_surjective`), so the image of `ζ`
 lies in `ℚ₂ E`, and `K₈ = ℚ₂(ζ) ⊆ ℚ₂ E`, against the `2`-adic form.
 
@@ -43,9 +43,9 @@ open scoped AdicCompletionExtension ValuativeRel
 
 local notation "Ω" => AlgebraicClosure ℚ_[2]
 
-/-- **Wang's theorem**: `2` is not inert in a Galois extension `L` of `ℚ` of degree `8`, that is,
-no prime of `𝓞 L` above `2` has residue degree `8 = [L : ℚ]`. Otherwise the completion of `L` at
-that prime would contain a primitive `255`-th root of unity, and the image of `L` in `ℚ̄₂` would
+/-- **Wang's theorem**: `2` is not inert in a Galois extension `L` of `ℚ` of degree `8`, that is, no
+prime of `𝓞 L` above `2` has residue degree `8 = [L : ℚ]`. Otherwise the completion of `L` at that
+prime would contain a primitive `255`-th root of unity, and the image of `L` in `ℚ̄₂` would
 contradict `IntermediateField.not_unramifiedExtension_le_adjoin_of_finrank_eq`. -/
 lemma NumberField.inertiaDeg_ne_eight_of_finrank_eq_eight {L : Type*} [Field L] [NumberField L]
     [IsGalois ℚ L] (hL : Module.finrank ℚ L = 8) (P : Ideal (𝓞 L)) [P.IsPrime]

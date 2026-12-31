@@ -10,11 +10,11 @@ Let `I = (r_1, …, r_w)_ε^f` be a Herbrand invariant at a prime `p`, with `e =
 `IsNonarchimedeanLocalField.HerbrandInvariant.reflectedPolygon`) is the polygonal line through the
 points `(-e, 0)`, `(-p ^ w, 0)` and `(-p ^ (w - k), e m_k)`. This file lists its segments, the
 maximal straight pieces `polygonEdges`: for `ε > 1` the horizontal segment from `(-e, 0)` to
-`(-p ^ w, 0)`, and for each distinct ram `b`, of multiplicity `d` and with `c` rams smaller than
-it, the segment of slope `b` from `(-p ^ (w - c), e m_c)` to `(-p ^ (w - c - d), e m_{c + d})`. So
-the segments correspond to their slopes, which are `0`, when `ε > 1`, and the distinct rams, and
-the segment of slope `u` ends at the point `(-p ^ (w - k), e m_k)` for the number `k` of rams at
-most `u`.
+`(-p ^ w, 0)`, and for each distinct ram `b`, of multiplicity `d` and with `c` rams smaller than it,
+the segment of slope `b` from `(-p ^ (w - c), e m_c)` to `(-p ^ (w - c - d), e m_{c + d})`. So the
+segments correspond to their slopes, which are `0`, when `ε > 1`, and the distinct rams, and the
+segment of slope `u` ends at the point `(-p ^ (w - k), e m_k)` for the number `k` of rams at most
+`u`.
 
 ## Main definitions
 
@@ -31,15 +31,15 @@ most `u`.
   slopes of the polygon are `0`, for `ε > 1`, and the negatives of the rams.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.mem_segmentSlopes_reflectedPolygon_iff` and
   `IsNonarchimedeanLocalField.HerbrandInvariant.ratCast_mem_segmentSlopes_reflectedPolygon_iff`
-  (LMFDB `lf.ramification_polygon`): the slopes of the segments of the ramification polygon are
-  `0`, for `ε > 1`, and the rams.
+  (LMFDB `lf.ramification_polygon`): the slopes of the segments of the ramification polygon are `0`,
+  for `ε > 1`, and the rams.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.mem_polygonEdges_reflectedPolygon_iff` (LMFDB
   `lf.ramification_polygon`): the segments of the ramification polygon.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.mem_polygonEdges_reflectedPolygon_iff_exists`: the
   segments of the ramification polygon are the segments from `edgeStart u` to `edgeEnd u`, for its
   slopes `u`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.edgeEnd_snd_sub_div`: the segment from
-  `edgeStart u` to `edgeEnd u` has the slope `u`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.edgeEnd_snd_sub_div`: the segment from `edgeStart u`
+  to `edgeEnd u` has the slope `u`.
 -/
 
 open LeanBridge TauCeti
@@ -49,9 +49,9 @@ namespace IsNonarchimedeanLocalField.HerbrandInvariant
 variable {p : ℕ} (I : HerbrandInvariant p) {b u : ℚ} {s : ℝ} {σ : Set (ℝ × ℝ)}
 
 variable (u) in
-/-- The **left end of the segment of slope `u`** of the ramification polygon of a Herbrand
-invariant `I = (r_1, …, r_w)_ε^f` (LMFDB `lf.ramification_polygon`): the point `(-e, 0)` for
-`u = 0`, and otherwise `(-p ^ (w - c), e m_c)` for the number `c` of rams smaller than `u`. -/
+/-- The **left end of the segment of slope `u`** of the ramification polygon of a Herbrand invariant
+`I = (r_1, …, r_w)_ε^f` (LMFDB `lf.ramification_polygon`): the point `(-e, 0)` for `u = 0`, and
+otherwise `(-p ^ (w - c), e m_c)` for the number `c` of rams smaller than `u`. -/
 noncomputable def edgeStart : ℝ × ℝ :=
   (-((if u = 0 then I.ramificationIndex else p ^ (I.w - I.ramCountLT u) : ℕ) : ℝ),
     ((I.ramificationIndex * I.mean (I.ramCountLT u) : ℚ) : ℝ))
@@ -176,8 +176,8 @@ lemma edgeOfSlope_ramificationPolygon_zero (hε : 1 < I.ε) : edgeOfSlope I.rami
     I.ramificationPolygon_of_pow_le le_rfl hlt.le, mul_zero, add_zero]
   rfl
 
-/-- **The slopes of the ramification polygon of a Herbrand invariant**: the slopes of its unit
-edges are `0`, when `ε > 1`, and the negatives of the rams. -/
+/-- **The slopes of the ramification polygon of a Herbrand invariant**: the slopes of its unit edges
+are `0`, when `ε > 1`, and the negatives of the rams. -/
 lemma mem_image_unitSlope_ramificationPolygon_iff : s ∈ unitSlope I.ramificationPolygon ''
     finiteEdges I.ramificationPolygon ↔
       s = 0 ∧ 1 < I.ε ∨ ∃ b ∈ (Finset.Icc 1 I.w).image I.ram, s = -(b : ℝ) := by
@@ -313,8 +313,8 @@ lemma edgeStart_fst_lt_edgeEnd_fst (hu : (u : ℝ) ∈ segmentSlopes I.reflected
     exact neg_lt_neg <| Nat.cast_lt.mpr <| Nat.pow_lt_pow_right hp.one_lt (by omega)
 
 /-- **The slope of the segment of slope `u`**: for a slope `u` of a segment of the ramification
-polygon of `I`, the segment from `edgeStart u` to `edgeEnd u` has the slope `u`: the ram, or `0`
-for the horizontal segment. -/
+polygon of `I`, the segment from `edgeStart u` to `edgeEnd u` has the slope `u`: the ram, or `0` for
+the horizontal segment. -/
 lemma edgeEnd_snd_sub_div (hu : (u : ℝ) ∈ segmentSlopes I.reflectedPolygon) :
     ((I.edgeEnd u).2 - (I.edgeStart u).2) / ((I.edgeEnd u).1 - (I.edgeStart u).1) = u := by
   have hlt : (I.edgeStart u).1 < (I.edgeEnd u).1 := I.edgeStart_fst_lt_edgeEnd_fst hu

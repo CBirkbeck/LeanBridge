@@ -26,8 +26,8 @@ finite place `v`, the embedding `GL₂(F_v) → GL₂(𝔸_F^f)` with the identi
 
 * `AdelicGL2.isOpen_levelOne`, `AdelicGL2.isOpen_levelZero`: for `𝔑 ≠ 0` these subgroups are open.
 * `AdelicGL2.localGL_mem_levelOne`: `GL₂(𝒪_v) ⊆ K₁(𝔑)` for `v ∤ 𝔑`.
-* `AdelicGL2.isUniformizer_uniformizer`, `AdelicGL2.isResidueSystem_residueRep`: the choices are
-  a uniformizer and a system of representatives.
+* `AdelicGL2.isUniformizer_uniformizer`, `AdelicGL2.isResidueSystem_residueRep`: the choices are a
+  uniformizer and a system of representatives.
 -/
 
 open IsDedekindDomain HeightOneSpectrum Matrix NumberField WithZero
@@ -44,8 +44,8 @@ namespace AdelicGL2
 variable {F : Type*} [Field F] [NumberField F]
 
 /-- The subgroup **`𝔑Ô`** of the finite adeles, for an ideal `𝔑` of `𝒪_F`: the finite adeles `x`
-with `x_v ∈ 𝔑 𝒪_v` at every finite place `v`, that is `v(x_v) ≤ exp(-n)` whenever `v ^ n ∣ 𝔑`.
-For `𝔑 = 0` it is `0`. -/
+with `x_v ∈ 𝔑 𝒪_v` at every finite place `v`, that is `v(x_v) ≤ exp(-n)` whenever `v ^ n ∣ 𝔑`. For
+`𝔑 = 0` it is `0`. -/
 def adelicIdeal (𝔑 : Ideal (𝓞 F)) : AddSubgroup 𝔸ᶠ[F] where
   carrier := {x | ∀ (v : HeightOneSpectrum (𝓞 F)) (n : ℕ), v.asIdeal ^ n ∣ 𝔑 →
     Valued.v (x v) ≤ exp (-(n : ℤ))}

@@ -10,23 +10,20 @@ import LeanBridge.IdealArithmetic.DedekindProject.TimesTable.Defs
 /-!
 # Subalgebra Builder for Adjoin Root
 
-Here we introduce a structure called `SubalgebraBuilder`.
-Let `R` be a ring and `Q` its field of fractions· Let `K` be a `Q`-algebra constructed by
-adjoining a root of a polynomial· Given a basis for an `R`-subalgebra of `K` in
-upper triangular form, together with the certifying data of its multiplication table,
-with the structure `SubalgebraBuilder` we construct the corresponding subalgebra of `K`.
-We also give an expression for the discriminant of this subalgebra.
+Here we introduce a structure called `SubalgebraBuilder`. Let `R` be a ring and `Q` its field of
+fractions· Let `K` be a `Q`-algebra constructed by adjoining a root of a polynomial· Given a basis
+for an `R`-subalgebra of `K` in upper triangular form, together with the certifying data of its
+multiplication table, with the structure `SubalgebraBuilder` we construct the corresponding
+subalgebra of `K`. We also give an expression for the discriminant of this subalgebra.
 
 ## Main definitions:
 - `SubalgebraBuilder` : builds a subalgebra from an `R`-basis
-- `SubalgebraBuilderLists` : a version of `SubalgebraBuilder` using
-  lists for polynomial arithmetic.
+- `SubalgebraBuilderLists` : a version of `SubalgebraBuilder` using lists for polynomial arithmetic.
 -
 
 ## Main results:
-- `OfBuilderList_discr_eq_prod_discr'` : an expression for the discriminant of the
-  subalgebra constructed with `SubalgebraBuilderLists` in terms of the discriminant
-  of a power basis·     -/
+- `OfBuilderList_discr_eq_prod_discr'` : an expression for the discriminant of the subalgebra
+  constructed with `SubalgebraBuilderLists` in terms of the discriminant of a power basis· -/
 
 open BigOperators Pointwise Polynomial Module
 
@@ -347,9 +344,9 @@ lemma hc_aux {d : R}
 
 end LinInd
 
-/-- The subalgebra builder for `K = Q[θ]`, with `θ` a root of a polynomial  `T` of degree `n`.
-  The basis for the subalgebra is given as `wⱼ = (1/d) Bⱼ(θ) `
-  with `Bⱼ(X) = ∑ Cᵢⱼ X ^ i` polynomials in `R[X]` :
+/-- The subalgebra builder for `K = Q[θ]`, with `θ` a root of a polynomial `T` of degree `n`. The
+  basis for the subalgebra is given as `wⱼ = (1/d) Bⱼ(θ) ` with `Bⱼ(X) = ∑ Cᵢⱼ X ^ i` polynomials in
+  `R[X]` :
 
 - `d` : the common denominator for the `R`-basis
 - `B` : the list of polynomials defining the basis
@@ -376,9 +373,9 @@ structure SubalgebraBuilder
   (hsymma : ∀ i j , a i j = a j i)
   (hc_le : ∀ i j, i ≤ j → (B i) * (B j) =  ∑ k, (C (d * (a i j k))) * (B k) - T * (s i j) )
 
-/-- The version of `SubalgebraBuilder` using lists for polynomial arithmetic.
-Let `K = Q[θ]`, with `θ` a root of a polynomial  `T` of degree `n`.
-The basis for the subalgebra is given as `wⱼ = (1/d) Bⱼ(θ) ` with `Bⱼ(X)` polynomials in `R[X]` :
+/-- The version of `SubalgebraBuilder` using lists for polynomial arithmetic. Let `K = Q[θ]`, with
+`θ` a root of a polynomial `T` of degree `n`. The basis for the subalgebra is given as
+`wⱼ = (1/d) Bⱼ(θ) ` with `Bⱼ(X)` polynomials in `R[X]` :
 
 - `d` : the common denominator for the `R`-basis
 - `B` : the matrix with coefficients of the polynomials `Bⱼ`as rows.
@@ -667,8 +664,8 @@ lemma OfBuilderList_discr_eq_prod_discr' :
     erw [IsAdjoinRootMonic.basis_apply]
     rfl
 
-/-- An expression for the discriminant over `R` of a basis for
-  the subalgebra `subalgebraOfBuilderLists` -/
+/-- An expression for the discriminant over `R` of a basis for the subalgebra
+  `subalgebraOfBuilderLists` -/
 lemma OfBuilderList_discr_eq_prod_discr (f : IsAdjoinRootMonic O T) :
   algebraMap R Q ((Algebra.discr R (basisOfBuilderLists T l A) )) =
     ((algebraMap R Q (A.d ^ n))⁻¹ * (algebraMap R Q (∏ i, (A.B i i)))) ^ 2 *
@@ -676,8 +673,8 @@ lemma OfBuilderList_discr_eq_prod_discr (f : IsAdjoinRootMonic O T) :
   rw [discr_eq_discr_fraction_field_powerBasis O T (SubalgebraBuilderOfList _ _ A).hdeg f (isAMK A)]
   exact OfBuilderList_discr_eq_prod_discr' _
 
-/-- An expression for the discriminant over `ℤ` of a basis for
-  the subalgebra `subalgebraOfBuilderLists` -/
+/-- An expression for the discriminant over `ℤ` of a basis for the subalgebra
+  `subalgebraOfBuilderLists` -/
 lemma OfBuilderList_discr_eq_prod_discr_int {K : Type*} [CommRing K] [Algebra ℚ K]
     [IsScalarTower ℤ ℚ K] (T : ℤ[X]) (l : List ℤ) (A : SubalgebraBuilderLists n ℤ ℚ K T l)
     (f : IsAdjoinRootMonic O T) : Algebra.discr ℤ (basisOfBuilderLists T l A) =

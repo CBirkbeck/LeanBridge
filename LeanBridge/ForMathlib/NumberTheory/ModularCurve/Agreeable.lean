@@ -32,8 +32,8 @@ namespace Matrix.GeneralLinearGroup
 
 variable (H : Subgroup (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]))
 
-/-- The subgroup of **scalar matrices** of `GL₂(ℤ̂) = ∏_ℓ GL₂(ℤ_ℓ)`, the image of
-`ℤ̂ˣ = ∏_ℓ ℤ_ℓˣ`. -/
+/-- The subgroup of **scalar matrices** of `GL₂(ℤ̂) = ∏_ℓ GL₂(ℤ_ℓ)`, the image of `ℤ̂ˣ = ∏_ℓ ℤ_ℓˣ`.
+-/
 noncomputable def adelicScalars : Subgroup (∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]) :=
   MonoidHom.range <| MonoidHom.pi fun ℓ ↦
     (scalar (Fin 2)).comp (Pi.evalMonoidHom (fun ℓ : Nat.Primes ↦ ℤ_[ℓ]ˣ) ℓ)

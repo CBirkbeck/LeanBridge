@@ -26,8 +26,8 @@ trace sequence as the default.
 * `HeckeRing.GL2.AllNewformOrbits.sortKey` (LMFDB `cmf.sort_order`): the default sort key.
 * `HeckeRing.GL2.AllNewformOrbits.sortOrder` (LMFDB `cmf.sort_order`): the default sort order, a
   linear order.
-* `HeckeRing.GL2.AllNewformOrbits.sortOrderBy` (LMFDB `cmf.sort_order`): the sort order with
-  another key first.
+* `HeckeRing.GL2.AllNewformOrbits.sortOrderBy` (LMFDB `cmf.sort_order`): the sort order with another
+  key first.
 
 ## Main results
 
@@ -52,21 +52,21 @@ noncomputable def NewformOrbit.characterOrbitIndex {N : ℕ} [NeZero N] {k : ℤ
       (DirichletCharacter.orbitIndex_eq_of_mem_galoisOrbit hσ.dirichletLift_mem_galoisOrbit).symm) O
 
 /-- The **newform orbits of all levels and weights** (LMFDB `cmf.sort_order`: "the set of all
-newforms"): the triples of a level `N ≥ 1`, a weight `k` and a newform orbit of level `N` and
-weight `k`, the newforms of the LMFDB. -/
+newforms"): the triples of a level `N ≥ 1`, a weight `k` and a newform orbit of level `N` and weight
+`k`, the newforms of the LMFDB. -/
 abbrev AllNewformOrbits : Type :=
   Σ N : ℕ+, Σ k : ℤ, NewformOrbit N k
 
 namespace AllNewformOrbits
 
-/-- The **default sort key** of a newform orbit (LMFDB `cmf.sort_order`): its level, its weight,
-the index of the Galois orbit of its character (`NewformOrbit.characterOrbitIndex`) and its trace
+/-- The **default sort key** of a newform orbit (LMFDB `cmf.sort_order`): its level, its weight, the
+index of the Galois orbit of its character (`NewformOrbit.characterOrbitIndex`) and its trace
 sequence (`NewformOrbit.traceSeq`), in the lexicographic order. -/
 noncomputable def sortKey (O : AllNewformOrbits) : ℕ ×ₗ ℤ ×ₗ ℕ ×ₗ Lex (ℕ → ℚ) :=
   toLex ((O.1 : ℕ), toLex (O.2.1, toLex (O.2.2.characterOrbitIndex, O.2.2.traceSeq)))
 
-/-- **The default sort key determines the newform orbit** (LMFDB `cmf.sort_order`: "sorted by
-level, weight, character, and trace sequence, which defines a complete ordering on the set of all
+/-- **The default sort key determines the newform orbit** (LMFDB `cmf.sort_order`: "sorted by level,
+weight, character, and trace sequence, which defines a complete ordering on the set of all
 newforms"): two newform orbits with the same level, weight, character and trace sequence are equal,
 as the trace sequence determines the newform orbit among those of a given level and weight. -/
 lemma sortKey_injective : Injective sortKey := by

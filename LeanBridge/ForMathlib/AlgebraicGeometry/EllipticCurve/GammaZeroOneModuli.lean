@@ -12,9 +12,9 @@ with an `X₀(N)`-level structure `C`, a Galois-stable cyclic subgroup of `E[N]`
 `X₁(N)`-level structure `P`, a rational point of exact order `N`, or an `X_{±1}(N)`-level structure
 `±P`, a point of exact order `N` with `{P, -P}` Galois-stable, as in
 `LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.GammaZeroOneStructure`. An isomorphism
-`(E, C) ≅ (E', C')` over `K` is an isomorphism `E_K ≅ E'_K`, a change of variables `C` over `K`
-with `C • E_K = E'_K` (Tau Ceti's `TauCeti.Isogeny.variableChangeIsogeny`; every isomorphism of
-elliptic curves is one), mapping `C` onto `C'`, `P` to `P'`, or `P` to `±P'`.
+`(E, C) ≅ (E', C')` over `K` is an isomorphism `E_K ≅ E'_K`, a change of variables `C` over `K` with
+`C • E_K = E'_K` (Tau Ceti's `TauCeti.Isogeny.variableChangeIsogeny`; every isomorphism of elliptic
+curves is one), mapping `C` onto `C'`, `P` to `P'`, or `P` to `±P'`.
 
 The group `(ℤ/Nℤ)ˣ` acts on the classes of pairs `(E, P)` by `(E, P) ↦ (E, dP)` (LMFDB
 `ag.modcurve.x1`). The subgroup `{±1}` acts trivially, as `(E, -P)` is isomorphic to `(E, P)`
@@ -34,8 +34,8 @@ points and these classes, are not formalised.
   `ag.modcurve.x0`): the pairs `(E, C)` and their isomorphism classes over `K`.
 * `WeierstrassCurve.GammaOnePair` and `WeierstrassCurve.GammaOneModuli` (LMFDB `modcurve.x1`,
   `ag.modcurve.x1`): the pairs `(E, P)` and their isomorphism classes over `K`.
-* `WeierstrassCurve.GammaPMOnePair` and `WeierstrassCurve.GammaPMOneModuli` (LMFDB
-  `modcurve.xpm1`): the pairs `(E, ±P)` and their isomorphism classes over `K`.
+* `WeierstrassCurve.GammaPMOnePair` and `WeierstrassCurve.GammaPMOneModuli` (LMFDB `modcurve.xpm1`):
+  the pairs `(E, ±P)` and their isomorphism classes over `K`.
 * `WeierstrassCurve.GammaOneModuli.toGammaZeroModuli`,
   `WeierstrassCurve.GammaOneModuli.toGammaPMOneModuli` and
   `WeierstrassCurve.GammaPMOneModuli.toGammaZeroModuli`: the maps `(E, P) ↦ (E, ⟨P⟩)`,
@@ -117,9 +117,8 @@ lemma variableChangeTorsionMap_negVariableChange_apply
 end VariableChange
 
 variable (F K) in
-/-- A **pair `(E, C)`** (LMFDB `modcurve.x0`, `ag.modcurve.x0`): an elliptic curve `E` over `F`
-with an `X₀(N)`-level structure `C` over `K`, a Galois-stable cyclic subgroup of `E[N]` of order
-`N`. -/
+/-- A **pair `(E, C)`** (LMFDB `modcurve.x0`, `ag.modcurve.x0`): an elliptic curve `E` over `F` with
+an `X₀(N)`-level structure `C` over `K`, a Galois-stable cyclic subgroup of `E[N]` of order `N`. -/
 structure GammaZeroPair where
   /-- The elliptic curve `E` over `F`. -/
   curve : WeierstrassCurve F
@@ -305,15 +304,15 @@ end GammaOnePair
 
 variable (F K) in
 /-- The **isomorphism classes over `K` of pairs `(E, C)`** (LMFDB `modcurve.x0`, `ag.modcurve.x0`):
-for `K` a separable closure of `F`, the set parametrized by the non-cuspidal `F`-points of
-`X₀(N)`. -/
+for `K` a separable closure of `F`, the set parametrized by the non-cuspidal `F`-points of `X₀(N)`.
+-/
 abbrev GammaZeroModuli : Type _ :=
   Quotient (GammaZeroPair.setoid F K N)
 
 variable (F K) in
 /-- The **isomorphism classes over `K` of pairs `(E, P)`** (LMFDB `modcurve.x1`, `ag.modcurve.x1`):
-for `K` a separable closure of `F`, the set parametrized by the non-cuspidal `F`-points of
-`X₁(N)`. -/
+for `K` a separable closure of `F`, the set parametrized by the non-cuspidal `F`-points of `X₁(N)`.
+-/
 abbrev GammaOneModuli : Type _ :=
   Quotient (GammaOnePair.setoid F K N)
 
@@ -325,8 +324,8 @@ abbrev GammaPMOneModuli : Type _ :=
 
 variable {N}
 
-/-- The map `(E, ±P) ↦ (E, ⟨P⟩)` from the classes of pairs `(E, ±P)` to those of pairs `(E, C)`,
-the moduli description of the covering `X_{±1}(N) → X₀(N)`. -/
+/-- The map `(E, ±P) ↦ (E, ⟨P⟩)` from the classes of pairs `(E, ±P)` to those of pairs `(E, C)`, the
+moduli description of the covering `X_{±1}(N) → X₀(N)`. -/
 def GammaPMOneModuli.toGammaZeroModuli : GammaPMOneModuli F K N → GammaZeroModuli F K N :=
   Quotient.map GammaPMOnePair.toGammaZeroPair fun _ _ h ↦ h.toGammaZeroPair
 
@@ -363,9 +362,9 @@ lemma toGammaZeroModuli_surjective :
     rw [(AlgEquiv.ext fun x ↦ σ.commutes x : σ = 1), map_one]
     rfl
 
-/-- **The map `(E, P) ↦ (E, ±P)` is injective on isomorphism classes**: if `(E, ±P)` and
-`(E', ±P')` are isomorphic, so are `(E, P)` and `(E', P')`, composing with `[-1]` on `E'` if the
-isomorphism maps `P` to `-P'`. -/
+/-- **The map `(E, P) ↦ (E, ±P)` is injective on isomorphism classes**: if `(E, ±P)` and `(E', ±P')`
+are isomorphic, so are `(E, P)` and `(E', P')`, composing with `[-1]` on `E'` if the isomorphism
+maps `P` to `-P'`. -/
 lemma toGammaPMOneModuli_injective :
     (toGammaPMOneModuli : GammaOneModuli F K N → GammaPMOneModuli F K N).Injective := by
   intro x y h
@@ -405,10 +404,10 @@ lemma neg_one_smul (x : GammaOneModuli F K N) : (-1 : (ZMod N)ˣ) • x = x := b
 
 variable [NeZero N]
 
-/-- **The fibres of `(E, P) ↦ (E, ⟨P⟩)` are the orbits of `(ℤ/Nℤ)ˣ`**: two classes of pairs
-`(E, P)` have the same image in the classes of pairs `(E, C)` if and only if they differ by a unit
-of `ℤ/Nℤ`. With `neg_one_smul`, the classes of pairs `(E, C)` arising from pairs `(E, P)` are the
-quotient by `(ℤ/Nℤ)ˣ / {±1}`. -/
+/-- **The fibres of `(E, P) ↦ (E, ⟨P⟩)` are the orbits of `(ℤ/Nℤ)ˣ`**: two classes of pairs `(E, P)`
+have the same image in the classes of pairs `(E, C)` if and only if they differ by a unit of `ℤ/Nℤ`.
+With `neg_one_smul`, the classes of pairs `(E, C)` arising from pairs `(E, P)` are the quotient by
+`(ℤ/Nℤ)ˣ / {±1}`. -/
 lemma toGammaZeroModuli_eq_iff (x y : GammaOneModuli F K N) :
     x.toGammaZeroModuli = y.toGammaZeroModuli ↔ ∃ d : (ZMod N)ˣ, x = d • y := by
   induction x, y using Quotient.inductionOn₂ with

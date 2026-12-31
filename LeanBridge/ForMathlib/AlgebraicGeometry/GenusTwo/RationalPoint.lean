@@ -15,8 +15,8 @@ many rational points when `g ≥ 2` and `F` is a number field is not proved here
 
 * `HyperellipticEquation.weightedScale`: the scaling `(x, y, z) ↦ (λx, λ^(g+1) y, λz)`.
 * `HyperellipticEquation.IsWeightedSolution`: nonzero solutions of the weighted equation.
-* `HyperellipticEquation.RationalPoint` (LMFDB `g2c.all_rational_points`): the `F`-rational
-  points, the solutions modulo scaling.
+* `HyperellipticEquation.RationalPoint` (LMFDB `g2c.all_rational_points`): the `F`-rational points,
+  the solutions modulo scaling.
 
 ## Main results
 

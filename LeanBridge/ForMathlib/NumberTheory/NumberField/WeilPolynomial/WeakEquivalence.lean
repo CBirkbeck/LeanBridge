@@ -81,8 +81,8 @@ lemma weaklyEquivalent_of_linearEquiv (e : (I : Submodule R K) ≃ₗ[R] J) : I.
 
 variable (S K)
 
-/-- **Weak equivalence** of fractional ideals (`FractionalIdeal.WeaklyEquivalent`) as an
-equivalence relation. -/
+/-- **Weak equivalence** of fractional ideals (`FractionalIdeal.WeaklyEquivalent`) as an equivalence
+relation. -/
 def weakEquivalenceSetoid : Setoid (FractionalIdeal S K) where
   r := WeaklyEquivalent
   iseqv := ⟨fun _ ↦ .refl, .symm, .trans⟩

@@ -71,8 +71,8 @@ variable {Δ : Subgroup SL(2, ℤ)} {Γ : Subgroup (GL (Fin 2) ℝ)} {D : Set �
 
 /-- **The images of a subgroup of `SL(2, ℤ)` in `PGL(2, ℝ)` and in `PSL(2, ℤ)` have the same
 fundamental domains** in `ℍ`, for the invariant measure: the map `PSL(2, ℤ) → PGL(2, ℝ)` is
-injective and compatible with the actions on `ℍ`. For `Γ₀(N)` this is
-`isFundamentalDomain_pgl_iff`. -/
+injective and compatible with the actions on `ℍ`. For `Γ₀(N)` this is `isFundamentalDomain_pgl_iff`.
+-/
 lemma isFundamentalDomain_map_mk_iff :
     IsFundamentalDomain ((Δ.map (mapGL ℝ)).map ProjGenLinGroup.mk) D ↔
       IsFundamentalDomain (Δ.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) D := by

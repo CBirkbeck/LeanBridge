@@ -16,8 +16,8 @@ ordinary, and it is the number of roots of the Weil polynomial of `A` that are `
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.AbelianVariety.GeometricPoint`: the group `A(K̄)` of points of `A`
-  over the algebraic closure `K̄` of `K`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.GeometricPoint`: the group `A(K̄)` of points of `A` over
+  the algebraic closure `K̄` of `K`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.pRank` (LMFDB `av.fq.p_rank`).
 * `TauCeti.AlgebraicGeometry.AbelianVariety.pCorank` (LMFDB `av.fq.p_rank`).
 
@@ -45,9 +45,9 @@ abbrev GeometricPoint : Type u :=
 /-- The **`p`-rank** (LMFDB `av.fq.p_rank`) of an abelian variety `A` over a field `K` of
 characteristic `p > 0`: the dimension over `𝔽_p` of the `p`-torsion `A(K̄)[p]` of its geometric
 points. The LMFDB considers finite fields `K = 𝔽_q`, `q = p ^ r`, and writes `A(𝔽̄_p)[p]`; here `p`
-is the characteristic `ringChar K` of `K`, and the definition is meaningless in characteristic
-`0`. The group `A(K̄)[p]` is finite, of order at most `p ^ g` (not formalised here), so
-`Module.finrank` is its dimension. -/
+is the characteristic `ringChar K` of `K`, and the definition is meaningless in characteristic `0`.
+The group `A(K̄)[p]` is finite, of order at most `p ^ g` (not formalised here), so `Module.finrank`
+is its dimension. -/
 noncomputable def pRank : ℕ :=
   letI : Module (ZMod (ringChar K)) (torsionBy (Additive A.GeometricPoint) (ringChar K)) :=
     torsionBy.zmodModule

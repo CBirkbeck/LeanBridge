@@ -16,13 +16,13 @@ scales (zero constituents, of type `II`, included), one at least has type `I`. T
 to a canonical form by *oddity fusion*, which keeps only the total oddity of each compartment, and
 *sign walking*, which walks the signs to the first constituent of their train, each step between
 consecutive scales changing the oddity of a compartment by `4`. The canonical symbol records the
-oddity of every compartment and the sign of every train; these are what the label of a genus
-(LMFDB `lattice.genus_label`) encodes.
+oddity of every compartment and the sign of every train; these are what the label of a genus (LMFDB
+`lattice.genus_label`) encodes.
 
-This file defines the compartments and trains of a list of constituents, the sign of a train and
-the oddity of a compartment in the canonical symbol, in closed form: the sign of a train is the
-product of its signs, and the oddity of a compartment is its total oddity plus `4` for every sign
-walk that touches it. This is the reduction of Conway and Sloane as implemented in Sage's
+This file defines the compartments and trains of a list of constituents, the sign of a train and the
+oddity of a compartment in the canonical symbol, in closed form: the sign of a train is the product
+of its signs, and the oddity of a compartment is its total oddity plus `4` for every sign walk that
+touches it. This is the reduction of Conway and Sloane as implemented in Sage's
 `canonical_2_adic_reduction`, which the LMFDB uses; a walk between constituents of scales `v` and
 `v + 2` passes the zero constituent in between and touches two compartments. For a lattice these
 data are computed from the dyadic Jordan splitting chosen by Tau Ceti. The numbers of compartments
@@ -51,9 +51,9 @@ determines the dyadic localization is not proved.
   signs and oddities of the constituents of the chosen dyadic Jordan splitting of a lattice.
 * `TauCeti.IntegralLattice.dyadicConstituents` (LMFDB `lattice.conway_genus_symbol`): the `2`-adic
   symbol of a lattice read off the chosen splitting.
-* `TauCeti.IntegralLattice.compartmentOddities` and `TauCeti.IntegralLattice.trainSigns`
-  (LMFDB `lattice.conway_genus_symbol`): the oddities of the compartments and the signs of the
-  trains of the canonical `2`-adic symbol of a lattice.
+* `TauCeti.IntegralLattice.compartmentOddities` and `TauCeti.IntegralLattice.trainSigns` (LMFDB
+  `lattice.conway_genus_symbol`): the oddities of the compartments and the signs of the trains of
+  the canonical `2`-adic symbol of a lattice.
 
 ## Main results
 
@@ -82,10 +82,10 @@ open LinearMap (BilinForm)
 namespace TauCeti.IntegralLattice
 
 /-- A **constituent of a `2`-adic symbol** (LMFDB `lattice.conway_genus_symbol`; Conway and Sloane,
-*Sphere Packings, Lattices and Groups*, Chapter 15, §7.3): a form `q f_q`, `q = 2 ^ k`, recorded
-by its scale exponent `k`, the rank `n_q` and the type `I` or `II` of the unimodular form `f_q`,
-its sign `ε_q = ±1` and its oddity `t_q ∈ ℤ/8`. In the `2`-adic symbol it is written
-`q^{ε_q n_q}_{t_q}` when `f_q` has type `I` and `q^{ε_q n_q}` when it has type `II`. -/
+*Sphere Packings, Lattices and Groups*, Chapter 15, §7.3): a form `q f_q`, `q = 2 ^ k`, recorded by
+its scale exponent `k`, the rank `n_q` and the type `I` or `II` of the unimodular form `f_q`, its
+sign `ε_q = ±1` and its oddity `t_q ∈ ℤ/8`. In the `2`-adic symbol it is written `q^{ε_q n_q}_{t_q}`
+when `f_q` has type `I` and `q^{ε_q n_q}` when it has type `II`. -/
 @[ext]
 structure DyadicBlock where
   /-- The scale exponent `k` of the scale `q = 2 ^ k`. -/
@@ -115,8 +115,8 @@ def sameTrain : Bool :=
     c.scale == b.scale + 2 && b.type == .I && c.type == .I
 
 /-- Two consecutive nonzero constituents `b` and `c` of a `2`-adic symbol lie in the same
-**compartment** (Conway and Sloane, LMFDB `lattice.conway_genus_symbol`) when both have type `I`
-and their scales are consecutive. -/
+**compartment** (Conway and Sloane, LMFDB `lattice.conway_genus_symbol`) when both have type `I` and
+their scales are consecutive. -/
 def sameCompartment : Bool :=
   c.scale == b.scale + 1 && b.type == .I && c.type == .I
 
@@ -139,16 +139,16 @@ def trainSign : ℤ :=
 
 /-- The **sign walks** of a train `T = [b₀, …, bₘ]` in the reduction of a `2`-adic symbol to its
 canonical form (Conway and Sloane, §7.5–7.6): walking the signs to the start of `T`, from its end,
-moves a sign `-1` from `bₗ` to `bₗ₋₁` exactly when the product of the signs of `bₗ, …, bₘ` is
-`-1`. These are the pairs `(bₗ₋₁, bₗ)` returned. -/
+moves a sign `-1` from `bₗ` to `bₗ₋₁` exactly when the product of the signs of `bₗ, …, bₘ` is `-1`.
+These are the pairs `(bₗ₋₁, bₗ)` returned. -/
 def signWalks : List (DyadicBlock × DyadicBlock) :=
   ((T.zip T.tail).zip T.tail.tails).filterMap fun p ↦ if trainSign p.2 = -1 then some p.1 else none
 
-/-- The **oddity of a compartment** `C` in the canonical `2`-adic symbol of Conway and Sloane
-(LMFDB `lattice.conway_genus_symbol`), whose nonzero constituents form the list `l`: the total
-oddity of the constituents of `C` (oddity fusion), plus `4` for every sign walk between two
-constituents one of which lies in `C` (sign walking: each step between consecutive scales changes
-the oddity of a compartment by `4`, and a walk between scales `v` and `v + 2` is two steps). -/
+/-- The **oddity of a compartment** `C` in the canonical `2`-adic symbol of Conway and Sloane (LMFDB
+`lattice.conway_genus_symbol`), whose nonzero constituents form the list `l`: the total oddity of
+the constituents of `C` (oddity fusion), plus `4` for every sign walk between two constituents one
+of which lies in `C` (sign walking: each step between consecutive scales changes the oddity of a
+compartment by `4`, and a walk between scales `v` and `v + 2` is two steps). -/
 def canonicalOddity : ZMod 8 :=
   (C.map oddity).sum + 4 * ((trains l).flatMap signWalks |>.countP fun p ↦ p.1 ∈ C ∨ p.2 ∈ C)
 
@@ -307,9 +307,9 @@ lemma IsJordanSplitting.dyadicSign_eq_of_unitForm_equivalent
     h'.dyadicSign_eq ((finBasis ℤ_[2] (N j)).map E.toLinearEquiv), E.toMatrix₂_basis_map]
 
 /-- **The product of the dyadic signs is `χ₈` of the unit part of the determinant.** If `N` is a
-Jordan splitting of a bilinear form `B` over `ℤ_2`, with constituents `N j` of ranks `n_j`
-vanishing from the index `J` on, and the determinant of `B` in some basis is `2 ^ ∑_j j n_j * m`,
-then the product of the signs `ε_q = χ₈(det f_q)` of the constituents is `χ₈(m)`. -/
+Jordan splitting of a bilinear form `B` over `ℤ_2`, with constituents `N j` of ranks `n_j` vanishing
+from the index `J` on, and the determinant of `B` in some basis is `2 ^ ∑_j j n_j * m`, then the
+product of the signs `ε_q = χ₈(det f_q)` of the constituents is `χ₈(m)`. -/
 lemma IsJordanSplitting.prod_dyadicSign_eq_χ₈ (hJ : ∀ j, J ≤ j → N j = ⊥) (c : Basis ι ℤ_[2] M)
     {m : ℤ_[2]} (hm : (toMatrix₂ c c B).det =
       ((2 : ℕ) : ℤ_[2]) ^ (∑ j : Fin J, (j : ℕ) * finrank ℤ_[2] (N j)) * m) :
@@ -329,10 +329,10 @@ lemma IsJordanSplitting.prod_dyadicSign_eq_χ₈ (hJ : ∀ j, J ≤ j → N j = 
     PadicInt.χ₈_toZModPow_mul_mul
       (Matrix.isUnit_det_of_right_inverse (Basis.toMatrix_mul_toMatrix_flip _ _))]
 
-/-- **The product of the dyadic signs of the Jordan constituents is an isometry invariant.** If
-two bilinear forms over `ℤ_2` are isometric, then Jordan splittings of them, with constituents
-vanishing from the index `J` on, have the same product of the signs `ε_q = χ₈(det f_q)` of their
-constituents. -/
+/-- **The product of the dyadic signs of the Jordan constituents is an isometry invariant.** If two
+bilinear forms over `ℤ_2` are isometric, then Jordan splittings of them, with constituents vanishing
+from the index `J` on, have the same product of the signs `ε_q = χ₈(det f_q)` of their constituents.
+-/
 lemma IsJordanSplitting.prod_dyadicSign_eq (hJ : ∀ j, J ≤ j → N j = ⊥) (hJ' : ∀ j, J ≤ j → N' j = ⊥)
     (hBB' : B.Equivalent B') : ∏ j : Fin J, h.dyadicSign j = ∏ j : Fin J, h'.dyadicSign j := by
   classical
@@ -353,11 +353,10 @@ variable {V W : Type*} [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module 
   {L : IntegralLattice V} {M : IntegralLattice W} [L.IsNondegenerate] [M.IsNondegenerate] (k : ℕ)
 
 variable (L) in
-/-- The **dyadic sign** `ε_q = χ₈(det f_q)` (LMFDB `lattice.conway_genus_symbol`) of the
-constituent `q f_q`, `q = 2 ^ k`, of the dyadic Jordan splitting of a nondegenerate integral
-lattice `L` chosen by Tau Ceti: `+1` when `det f_q ≡ ±1 mod 8` and `-1` when `det f_q ≡ ±3 mod 8`,
-`1` for a zero constituent. Unlike the rank and the type, it depends on the splitting (sign
-walking). -/
+/-- The **dyadic sign** `ε_q = χ₈(det f_q)` (LMFDB `lattice.conway_genus_symbol`) of the constituent
+`q f_q`, `q = 2 ^ k`, of the dyadic Jordan splitting of a nondegenerate integral lattice `L` chosen
+by Tau Ceti: `+1` when `det f_q ≡ ±1 mod 8` and `-1` when `det f_q ≡ ±3 mod 8`, `1` for a zero
+constituent. Unlike the rank and the type, it depends on the splitting (sign walking). -/
 noncomputable def dyadicJordanSign : ℤ :=
   (L.exists_isJordanSplitting_localIntegralForm 2 L.form_nondegenerate).choose_spec.dyadicSign k
 
@@ -393,8 +392,8 @@ noncomputable def compartmentOddities : List (ZMod 8) :=
 variable (L) in
 /-- The **signs of the trains** of the canonical `2`-adic symbol (LMFDB
 `lattice.conway_genus_symbol`) of a nondegenerate integral lattice `L`, in increasing order of
-scale: the product of the signs of the constituents of each train, which sign walking carries to
-its first constituent. -/
+scale: the product of the signs of the constituents of each train, which sign walking carries to its
+first constituent. -/
 noncomputable def trainSigns : List ℤ :=
   (DyadicBlock.trains L.dyadicConstituents).map DyadicBlock.trainSign
 
@@ -425,8 +424,8 @@ lemma dyadicJordanSplitting_eq_bot {j : ℕ} (hj : L.determinant.natAbs.factoriz
     (L.exists_isJordanSplitting_localIntegralForm 2 L.form_nondegenerate).choose j = ⊥ :=
   Submodule.finrank_eq_zero.mp (L.jordanRank_eq_zero_of_lt 2 hj)
 
-/-- **The product of the signs of the trains is the Jacobi symbol `(2 | m)` of the odd part `m`
-of the determinant**: `χ₈(m)`, `+1` when `m ≡ ±1 mod 8` and `-1` when `m ≡ ±3 mod 8`, where
+/-- **The product of the signs of the trains is the Jacobi symbol `(2 | m)` of the odd part `m` of
+the determinant**: `χ₈(m)`, `+1` when `m ≡ ±1 mod 8` and `-1` when `m ≡ ±3 mod 8`, where
 `det L = 2 ^ v * m` with `m` odd. -/
 lemma prod_trainSigns_eq_χ₈ :
     L.trainSigns.prod = ZMod.χ₈ (L.determinant / 2 ^ L.determinant.natAbs.factorization 2 : ℤ) := by
@@ -459,8 +458,8 @@ lemma prod_trainSigns_eq_χ₈ :
   rw [hdet, hv, Nat.cast_ofNat]
   exact_mod_cast (Int.mul_ediv_cancel' h2).symm
 
-/-- **The product of the signs of the trains is a genus invariant**: it is the product of the
-dyadic signs of all the Jordan constituents, an isometry invariant of the dyadic localization. -/
+/-- **The product of the signs of the trains is a genus invariant**: it is the product of the dyadic
+signs of all the Jordan constituents, an isometry invariant of the dyadic localization. -/
 lemma SameGenus.prod_trainSigns_eq (h : L.SameGenus M) : L.trainSigns.prod = M.trainSigns.prod := by
   rw [prod_trainSigns, prod_trainSigns, ← h.natAbs_determinant_eq]
   exact (L.exists_isJordanSplitting_localIntegralForm 2
@@ -514,10 +513,10 @@ lemma dyadicJordanSplitting_eq_top (hk : ∀ j, j ≠ k → L.jordanRank 2 j = 0
   · rw [Submodule.finrank_eq_zero.mp (hk j hjk)]
     exact bot_le
 
-/-- **The `2`-adic symbol of a lattice with a modular dyadic localization is a genus invariant.**
-If the dyadic Jordan decompositions of a nondegenerate lattice `L` have a single nonzero
-constituent, of scale `2 ^ k` (for instance when the determinant of `L` is odd, `k = 0`), then
-lattices in the genus of `L` have the same constituents, with the same signs and oddities. -/
+/-- **The `2`-adic symbol of a lattice with a modular dyadic localization is a genus invariant.** If
+the dyadic Jordan decompositions of a nondegenerate lattice `L` have a single nonzero constituent,
+of scale `2 ^ k` (for instance when the determinant of `L` is odd, `k = 0`), then lattices in the
+genus of `L` have the same constituents, with the same signs and oddities. -/
 lemma SameGenus.dyadicConstituents_eq_of_jordanRank_eq_zero (h : L.SameGenus M)
     (hk : ∀ j, j ≠ k → L.jordanRank 2 j = 0) : L.dyadicConstituents = M.dyadicConstituents := by
   have hk' (j : ℕ) (hj : j ≠ k) : M.jordanRank 2 j = 0 :=

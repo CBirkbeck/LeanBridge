@@ -38,8 +38,8 @@ private lemma binaryIgusaNum_two_map (p : R[X]) (φ : R →+* S) :
     (p.map φ).binaryIgusaNum 2 = φ (p.binaryIgusaNum 2) := by
   simp [binaryIgusaNum, map_ofNat]
 
-/-- The certificate: over a ring of characteristic `2¹⁰`, the numerator `P₆` of `4f + h²`
-vanishes. -/
+/-- The certificate: over a ring of characteristic `2¹⁰`, the numerator `P₆` of `4f + h²` vanishes.
+-/
 private lemma binaryIgusaNum_two_eq_zero [CharP S 1024] (E : HyperellipticEquation 2 S) :
     E.simplifiedPolynomial.binaryIgusaNum 2 = 0 := by
   have h (j : ℕ) (hj : 4 ≤ j) : E.h.coeff j = 0 :=
@@ -75,8 +75,8 @@ private lemma simplifiedPolynomial_universal_map (E : HyperellipticEquation 2 R)
   rw [← eq_sum E.natDegree_f_le, ← eq_sum E.natDegree_h_le]
 
 /-- **The numerator of `J₆` is `2¹⁰` times a polynomial in the coefficients**: for a genus two
-Weierstrass equation `y² + h(x)y = f(x)` over any commutative ring, the numerator `P₆` of the
-sextic `4f + h²` (`Polynomial.binaryIgusaNum`) is divisible by `2¹⁰`. -/
+Weierstrass equation `y² + h(x)y = f(x)` over any commutative ring, the numerator `P₆` of the sextic
+`4f + h²` (`Polynomial.binaryIgusaNum`) is divisible by `2¹⁰`. -/
 lemma exists_binaryIgusaNum_two_eq_two_pow_ten_mul (E : HyperellipticEquation 2 R) :
     ∃ q, E.simplifiedPolynomial.binaryIgusaNum 2 = 2 ^ 10 * q := by
   have hu : MvPolynomial.C (1024 : ℤ) ∣ universal.simplifiedPolynomial.binaryIgusaNum 2 := by

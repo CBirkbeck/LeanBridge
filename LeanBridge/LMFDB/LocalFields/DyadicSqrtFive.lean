@@ -4,14 +4,14 @@ import TauCeti.NumberTheory.LocalField.WorkedExamples.DyadicSqrt.Five.Basic
 /-!
 # The unramified quadratic extension `ℚ₂(√5)`
 
-This file certifies the unramified test case of LeanBridge issue #63, on the ramification index
-`e`, the residue degree `f` and the discriminant exponent `d` of a finite extension of `p`-adic
-fields: an unramified extension of `ℚ_p` of degree `n` has `e = 1`, `f = n` and `d = 0`. The
-extension is Tau Ceti's `TauCeti.DyadicSqrtFive`, the field `ℚ₂(√5)`, which is unramified over
-`ℚ₂` (the instance `IsUnramified ℚ_[2] DyadicSqrtFive`) of degree `n = 2`
-(`TauCeti.DyadicSqrtFive.finrank_eq_two`), and the invariants are Tau Ceti's
-`TauCeti.ramificationIndex`, `TauCeti.inertiaDegree` and `TauCeti.discriminantExponent`. The
-residue degree is `f = 2` (`TauCeti.DyadicSqrtFive.inertiaDegree_eq_two`).
+This file certifies the unramified test case of LeanBridge issue #63, on the ramification index `e`,
+the residue degree `f` and the discriminant exponent `d` of a finite extension of `p`-adic fields:
+an unramified extension of `ℚ_p` of degree `n` has `e = 1`, `f = n` and `d = 0`. The extension is
+Tau Ceti's `TauCeti.DyadicSqrtFive`, the field `ℚ₂(√5)`, which is unramified over `ℚ₂` (the instance
+`IsUnramified ℚ_[2] DyadicSqrtFive`) of degree `n = 2` (`TauCeti.DyadicSqrtFive.finrank_eq_two`),
+and the invariants are Tau Ceti's `TauCeti.ramificationIndex`, `TauCeti.inertiaDegree` and
+`TauCeti.discriminantExponent`. The residue degree is `f = 2`
+(`TauCeti.DyadicSqrtFive.inertiaDegree_eq_two`).
 
 ## Main results
 

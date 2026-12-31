@@ -47,22 +47,21 @@ noncomputable def realOrder : Subalgebra ℤ (h.realSubalgebra q) :=
 /-- The **real index** (LMFDB `av.fq.zfv_real_index`) of a polynomial `h ∈ ℤ[x]`: the index
 `[𝒪_{K⁺} : ℤ[F + V]]` of the additive group of the real order `ℤ[F + V]` in that of the maximal
 order `𝒪_{K⁺}` of `K⁺ = ℚ[F + V]`, the integral closure of `ℤ` in `K⁺`. The LMFDB's `h` is the Weil
-polynomial of an isogeny class of abelian varieties over `𝔽_q`; here `h` is any polynomial, and
-when it is a Weil `q`-polynomial the real order lies in `𝒪_{K⁺}`
+polynomial of an isogeny class of abelian varieties over `𝔽_q`; here `h` is any polynomial, and when
+it is a Weil `q`-polynomial the real order lies in `𝒪_{K⁺}`
 (`Polynomial.IsWeilPolynomial.realOrder_le_integralClosure`). That the index is then finite is not
 formalised here; it is `0` when infinite. -/
 noncomputable def realIndex : ℕ :=
   (h.realOrder q).toSubmodule.toAddSubgroup.relIndex
     (integralClosure ℤ (h.realSubalgebra q)).toSubmodule.toAddSubgroup
 
-/-- The **relative discriminant norm** (LMFDB `av.fq.zfv_rel_disc_norm`) of a polynomial
-`h ∈ ℤ[x]`: the norm `N_{K/ℚ}(F - V)` from its étale algebra `K = ℚ[F]`, for the Frobenius `F` and
-the Verschiebung `V = q / F`; the LMFDB's `h` is the Weil polynomial of an isogeny class of abelian
-varieties over `𝔽_q`. The LMFDB states `|N_{K/ℚ}(F - V)| = |Δ_R| / Δ_{R⁺}²` for the discriminants
-of the Frobenius order `R = ℤ[F, V]` (which the LMFDB's text misprints as `ℚ[F, V]`) and of the
-real order `R⁺ = ℤ[F + V]`. This holds when `h` has no real roots, and fails otherwise: a real root
-makes `F - V` vanish in a factor of `K`, so that `N_{K/ℚ}(F - V) = 0`. It is not formalised
-here. -/
+/-- The **relative discriminant norm** (LMFDB `av.fq.zfv_rel_disc_norm`) of a polynomial `h ∈ ℤ[x]`:
+the norm `N_{K/ℚ}(F - V)` from its étale algebra `K = ℚ[F]`, for the Frobenius `F` and the
+Verschiebung `V = q / F`; the LMFDB's `h` is the Weil polynomial of an isogeny class of abelian
+varieties over `𝔽_q`. The LMFDB states `|N_{K/ℚ}(F - V)| = |Δ_R| / Δ_{R⁺}²` for the discriminants of
+the Frobenius order `R = ℤ[F, V]` (which the LMFDB's text misprints as `ℚ[F, V]`) and of the real
+order `R⁺ = ℤ[F + V]`. This holds when `h` has no real roots, and fails otherwise: a real root makes
+`F - V` vanish in a factor of `K`, so that `N_{K/ℚ}(F - V) = 0`. It is not formalised here. -/
 noncomputable def relativeDiscriminantNorm : ℚ :=
   Algebra.norm ℚ (frobenius h - verschiebung q h)
 

@@ -133,9 +133,9 @@ def heightPoints : Set (ℝ × ℝ) :=
 
 variable (h) in
 /-- The **polygon of a height sequence** `h`, as a subset of the plane: the graph of the
-piecewise-affine interpolation of the heights over the real domain of `h`, that is the union of
-the segments joining `(n, h_n)` to `(n + 1, h_{n + 1})`, together with the isolated points
-`(n, h_n)`, for the finite heights. -/
+piecewise-affine interpolation of the heights over the real domain of `h`, that is the union of the
+segments joining `(n, h_n)` to `(n + 1, h_{n + 1})`, together with the isolated points `(n, h_n)`,
+for the finite heights. -/
 def polygonGraph : Set (ℝ × ℝ) :=
   {q | q.1 ∈ interpolationDomain h ∧ q.2 = linearInterpolate (fun n ↦ (h n).untop₀) q.1}
 
@@ -202,9 +202,9 @@ lemma add_mul_le_of_mem_convexHull_heightPoints (hcm : ∀ n : ℕ, ((c + m * n 
   rwa [mem_ofPred_eq, hn]
 
 /-- **The convex hull of the points lies above the polygon of the lower convex envelope**: a point
-`(x, y)` of the convex hull of the points of an admissible height sequence `a`, with `x` in the
-real domain of the lower convex envelope of `a`, lies on or above the piecewise-affine
-interpolation of the envelope. -/
+`(x, y)` of the convex hull of the points of an admissible height sequence `a`, with `x` in the real
+domain of the lower convex envelope of `a`, lies on or above the piecewise-affine interpolation of
+the envelope. -/
 lemma linearInterpolate_le_of_mem_convexHull_heightPoints (ha : IsAdmissible a)
     (hq : q ∈ convexHull ℝ (heightPoints a))
     (hx : q.1 ∈ interpolationDomain (lowerConvexEnvelope a)) :
@@ -309,9 +309,9 @@ lemma mk_linearInterpolate_mem_convexHull_heightPoints (ha : {n | a n ≠ ⊤}.F
 
 /-- **The lower convex hull of the points of a height sequence is the polygon of its lower convex
 envelope**: for a height sequence `a` with finitely many finite heights, the lower boundary of the
-convex hull of the points `(n, a_n)` is the graph of the piecewise-affine interpolation of the
-lower convex envelope of `a`. So Tau Ceti's `TauCeti.lowerConvexEnvelope` is the lower convex hull
-of a finite set of points with natural abscissas, read at the integers. -/
+convex hull of the points `(n, a_n)` is the graph of the piecewise-affine interpolation of the lower
+convex envelope of `a`. So Tau Ceti's `TauCeti.lowerConvexEnvelope` is the lower convex hull of a
+finite set of points with natural abscissas, read at the integers. -/
 lemma lowerConvexHull_heightPoints (ha : {n | a n ≠ ⊤}.Finite) :
     lowerConvexHull (heightPoints a) = polygonGraph (lowerConvexEnvelope a) := by
   have hadm : IsAdmissible a := isAdmissible_of_finite ha
@@ -333,8 +333,8 @@ lemma lowerConvexHull_heightPoints (ha : {n | a n ≠ ⊤}.Finite) :
 
 variable (h) in
 /-- **The slopes of the segments of the polygon of a height sequence are its unit slopes**: the
-slopes of the segments contained in the polygon of `h` are the increments `h_{n + 1} - h_n`
-between consecutive finite heights. -/
+slopes of the segments contained in the polygon of `h` are the increments `h_{n + 1} - h_n` between
+consecutive finite heights. -/
 lemma segmentSlopes_polygonGraph :
     segmentSlopes (polygonGraph h) = unitSlope h '' finiteEdges h := by
   refine Subset.antisymm ?_ ?_

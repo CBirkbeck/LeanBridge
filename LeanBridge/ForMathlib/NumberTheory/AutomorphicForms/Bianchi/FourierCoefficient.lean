@@ -7,8 +7,8 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 
 Let `F : ℋ₃ → ℂ^{k+1}` be invariant under the translations `x ↦ x + λ` by an additive subgroup `Λ`
 of `ℂ` (for a Bianchi modular form of level `Γ`, any subgroup of the translations fixing the cusp
-`∞`, `IsBianchiSlashInvariant.extend_add_eq`), `P` a bounded fundamental domain of `Λ` and `μ ∈ ℂ`
-a frequency of the dual lattice, `ψ(μλ) = 1` on `Λ`, where `ψ(z) = e^{2πi(z + z̄)}`. The Fourier
+`∞`, `IsBianchiSlashInvariant.extend_add_eq`), `P` a bounded fundamental domain of `Λ` and `μ ∈ ℂ` a
+frequency of the dual lattice, `ψ(μλ) = 1` on `Λ`, where `ψ(z) = e^{2πi(z + z̄)}`. The Fourier
 coefficient `φ_μ(y) = vol(P)⁻¹ ∫_P ψ(-μx) F(x, y) dx` (`bianchiFourierCoeff`) gives the Fourier mode
 `ψ(μx) φ_μ(y)` (`bianchiFourierMode`), which is the translation average
 `∫_P vol(P)⁻¹ ψ(-μt) F(x + t, y) dt` of `F` (`translationAverage`,
@@ -34,22 +34,22 @@ whose Fourier series over the frequencies `μ = σ(α) / δ`, `0 ≠ α ∈ 𝒪
 Fourier–Bessel expansion of weight `k` (`HasBianchiWhittakerExpansion`) with
 `c(α) = φ_μ(1)₀ / W_k(u, 4π|μ|)₀` (`IsBianchiModularForm.hasBianchiWhittakerExpansion`).
 
-For a lattice spanned by an `ℝ`-basis of `ℂ`, the fundamental parallelogram is a bounded
-fundamental domain (`IsBianchiModularForm.hasBianchiWhittakerExpansion_of_basis`). For a quadratic
-field `K` with `σ(K) ⊄ ℝ`, the images of an integral basis form such a basis
-(`integralLatticeBasis`), spanning `σ(𝒪_K)`. For `δ² = Δ` the frequencies `σ(α) / δ`, `α ∈ 𝒪_K`,
-are dual to `σ(𝒪_K)` (`exists_intCast_eq_of_sq_eq_discr`: `𝒪_K / √Δ` lies in the inverse different;
-with an integral basis `(e₀, e₁)`, `Δ = D²` for `D = σ(e₀) conj(σ(e₁)) - σ(e₁) conj(σ(e₀))`, as the
-trace is `σ + conj ∘ σ`). So the expansion holds over `σ(𝒪_K)`, with `δ = √Δ`, for every level
-containing the unipotent matrices of `𝒪_K`, such as `Γ₀(𝔑)`, as soon as the Fourier series
-converges (`IsBianchiModularForm.hasBianchiWhittakerExpansion_of_finrank_eq_two`).
+For a lattice spanned by an `ℝ`-basis of `ℂ`, the fundamental parallelogram is a bounded fundamental
+domain (`IsBianchiModularForm.hasBianchiWhittakerExpansion_of_basis`). For a quadratic field `K`
+with `σ(K) ⊄ ℝ`, the images of an integral basis form such a basis (`integralLatticeBasis`),
+spanning `σ(𝒪_K)`. For `δ² = Δ` the frequencies `σ(α) / δ`, `α ∈ 𝒪_K`, are dual to `σ(𝒪_K)`
+(`exists_intCast_eq_of_sq_eq_discr`: `𝒪_K / √Δ` lies in the inverse different; with an integral
+basis `(e₀, e₁)`, `Δ = D²` for `D = σ(e₀) conj(σ(e₁)) - σ(e₁) conj(σ(e₀))`, as the trace is
+`σ + conj ∘ σ`). So the expansion holds over `σ(𝒪_K)`, with `δ = √Δ`, for every level containing the
+unipotent matrices of `𝒪_K`, such as `Γ₀(𝔑)`, as soon as the Fourier series converges
+(`IsBianchiModularForm.hasBianchiWhittakerExpansion_of_finrank_eq_two`).
 
 Conversely every frequency dual to `σ(𝒪_K)` is `σ(α) / δ` for some `α ∈ 𝒪_K`
 (`exists_div_eq_of_dual`: the trace pairing matrix of an integral basis has determinant `-1`), so
 the frequencies `σ(α) / δ`, `α ≠ 0`, are exactly the nonzero points of the dual lattice.
 
-For a cusp form the constant term vanishes, the translations of the level fixing `∞` being
-exactly `σ(𝒪_K)`, so it suffices that the full Fourier series over the dual lattice converges
+For a cusp form the constant term vanishes, the translations of the level fixing `∞` being exactly
+`σ(𝒪_K)`, so it suffices that the full Fourier series over the dual lattice converges
 (`IsBianchiModularForm.hasBianchiWhittakerExpansion_of_isBianchiCuspidal`).
 
 The remaining hypothesis of these theorems, that the Fourier series of the smooth periodic function
@@ -92,8 +92,8 @@ The remaining hypothesis of these theorems, that the Fourier series of the smoot
 * `HyperbolicThreeSpace.exists_div_eq_of_dual`: every frequency dual to `σ(𝒪_K)` is of this form.
 * `HyperbolicThreeSpace.IsBianchiModularForm.hasBianchiWhittakerExpansion_of_finrank_eq_two`: the
   same over `σ(𝒪_K)`, for a quadratic field `K` and `δ = √Δ`.
-* `HyperbolicThreeSpace.IsBianchiModularForm.hasBianchiWhittakerExpansion_of_isBianchiCuspidal`:
-  the expansion of a cusp form whose full Fourier series converges.
+* `HyperbolicThreeSpace.IsBianchiModularForm.hasBianchiWhittakerExpansion_of_isBianchiCuspidal`: the
+  expansion of a cusp form whose full Fourier series converges.
 -/
 
 open Bornology Complex Function Matrix MeasureTheory Metric Module NumberField Set
@@ -125,8 +125,8 @@ private def IsUnipotentC1 : Prop :=
 
 variable (Φ) in
 /-- `Φ : SL(2, ℂ) → V` is `C²` along the left unipotent translations and two one-parameter
-subgroups: `(t, s, r) ↦ Φ(n(t) g e^{sw₁X_{b₁}} e^{rw₂X_{b₂}})` is `C²` for all `g`, `bᵢ` and
-`wᵢ`. -/
+subgroups: `(t, s, r) ↦ Φ(n(t) g e^{sw₁X_{b₁}} e^{rw₂X_{b₂}})` is `C²` for all `g`, `bᵢ` and `wᵢ`.
+-/
 private def IsUnipotentC2 : Prop :=
   ∀ (g : SL(2, ℂ)) (b₁ : Fin 3) (w₁ : ℂ) (b₂ : Fin 3) (w₂ : ℂ), ContDiff ℝ 2 fun p : ℂ × ℝ × ℝ ↦
     Φ (sl2Exp 1 p.1 * g * sl2Exp b₁ (p.2.1 * w₁) * sl2Exp b₂ (p.2.2 * w₂))
@@ -358,8 +358,8 @@ private lemma moebius_sl2Exp_one_mul :
   rw [moebius_mul _ g (p := (0, 1)) one_pos, moebius_sl2Exp_one]
 
 variable (P ω F) in
-/-- The **translation average** `G(x, y) = ∫_{t ∈ P} ω(t) F(x + t, y) dt` of
-`F : ℋ₃ → ℂ^{k+1}` over `P ⊆ ℂ` with the weight `ω`. -/
+/-- The **translation average** `G(x, y) = ∫_{t ∈ P} ω(t) F(x + t, y) dt` of `F : ℋ₃ → ℂ^{k+1}` over
+`P ⊆ ℂ` with the weight `ω`. -/
 noncomputable def translationAverage : HyperbolicThreeSpace → Fin (k + 1) → ℂ :=
   fun z ↦ ∫ t in P, ω t • extend F (z.coords.1 + t, z.coords.2)
 
@@ -416,8 +416,8 @@ variable (P μ F y) in
 /-- The **Fourier coefficient** `φ_μ(y) = vol(P)⁻¹ ∫_{x ∈ P} ψ(-μx) F(x, y) dx` (LMFDB
 `mf.bianchi.spaces`) of `F : ℋ₃ → ℂ^{k+1}` at the frequency `μ ∈ ℂ`, over `P ⊆ ℂ`, where
 `ψ(z) = e^{2πi(z + z̄)}`: for `F` invariant under the translations by a lattice `Λ` of `ℂ`, `P` a
-fundamental domain of `Λ` and `μ` in the dual lattice (`ψ(μλ) = 1` on `Λ`), it is the coefficient
-of `ψ(μx)` in the Fourier series of `x ↦ F(x, y)`. -/
+fundamental domain of `Λ` and `μ` in the dual lattice (`ψ(μλ) = 1` on `Λ`), it is the coefficient of
+`ψ(μx)` in the Fourier series of `x ↦ F(x, y)`. -/
 noncomputable def bianchiFourierCoeff : Fin (k + 1) → ℂ :=
   (volume.real P : ℂ)⁻¹ • ∫ x in P, cexp (-(2 * π * I * (μ * x + conj (μ * x)))) • extend F (x, y)
 
@@ -795,10 +795,10 @@ lemma norm_eq_sqrt_of_sq_eq_discr (hδ : δ ^ 2 = discr K) : ‖δ‖ = √|(dis
   rw [← Real.sqrt_sq (norm_nonneg δ), ← norm_pow, hδ, norm_intCast]
 
 /-- **The frequencies `σ(z) / √Δ`, `z ∈ 𝒪_K`, are dual to `σ(𝒪_K)`**: for a quadratic field `K`
-embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ` and `δ² = Δ`, `σ(z) / δ + conj(σ(z) / δ)` is an integer
-for every `z ∈ 𝒪_K`, that is, `𝒪_K / √Δ` lies in the inverse different of `K`. With an integral
-basis `(e₀, e₁)`, `Δ = D²` for `D = σ(e₀) conj(σ(e₁)) - σ(e₁) conj(σ(e₀))`, and writing
-`1 = c e₀ + d e₁`, `z = m e₀ + n e₁`, one has `σ(z) - conj(σ(z)) = (md - nc) D`. -/
+embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ` and `δ² = Δ`, `σ(z) / δ + conj(σ(z) / δ)` is an integer for
+every `z ∈ 𝒪_K`, that is, `𝒪_K / √Δ` lies in the inverse different of `K`. With an integral basis
+`(e₀, e₁)`, `Δ = D²` for `D = σ(e₀) conj(σ(e₁)) - σ(e₁) conj(σ(e₀))`, and writing `1 = c e₀ + d e₁`,
+`z = m e₀ + n e₁`, one has `σ(z) - conj(σ(z)) = (md - nc) D`. -/
 lemma exists_intCast_eq_of_sq_eq_discr (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0)
     (hδ : δ ^ 2 = discr K) (z : 𝓞 K) : ∃ n : ℤ, σ z / δ + conj (σ z / δ) = n := by
   let B : Basis (Fin 2) ℤ (𝓞 K) := finTwoBasis K hK
@@ -843,11 +843,10 @@ private lemma eq_zero_of_add_conj_eq_zero {u v z : ℂ} (hD : u * conj v - v * c
     linear_combination conj v * hu - conj u * hv
   exact (mul_eq_zero.mp h).resolve_right hD
 
-/-- **The dual lattice of `σ(𝒪_K)` is `σ(𝒪_K) / √Δ`**: for a quadratic field `K` embedded in `ℂ`
-by `σ` with `σ(K) ⊄ ℝ` and `δ² = Δ`, every `ν ∈ ℂ` with `ν σ(z) + conj(ν σ(z)) ∈ ℤ` for all
-`z ∈ 𝒪_K` is `σ(α) / δ` for some `α ∈ 𝒪_K`: the matrix of the pairing `(σ(e_i e_j) - conj(σ(e_i
-e_j))) / δ` on an integral basis has integer entries (`exists_intCast_eq_of_sq_eq_discr`) and
-determinant `-1`. -/
+/-- **The dual lattice of `σ(𝒪_K)` is `σ(𝒪_K) / √Δ`**: for a quadratic field `K` embedded in `ℂ` by
+`σ` with `σ(K) ⊄ ℝ` and `δ² = Δ`, every `ν ∈ ℂ` with `ν σ(z) + conj(ν σ(z)) ∈ ℤ` for all `z ∈ 𝒪_K`
+is `σ(α) / δ` for some `α ∈ 𝒪_K`: the matrix of the pairing `(σ(e_i e_j) - conj(σ(e_i e_j))) / δ` on
+an integral basis has integer entries (`exists_intCast_eq_of_sq_eq_discr`) and determinant `-1`. -/
 lemma exists_div_eq_of_dual (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0) (hδ : δ ^ 2 = discr K)
     {ν : ℂ} (hν : ∀ z : 𝓞 K, ∃ n : ℤ, ν * σ z + conj (ν * σ z) = n) : ∃ α : 𝓞 K, σ α / δ = ν := by
   let B : Basis (Fin 2) ℤ (𝓞 K) := finTwoBasis K hK
@@ -901,8 +900,8 @@ lemma exists_div_eq_of_dual (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0) (hδ
       δ * hq - δ * q * hdetC
 
 /-- The **basis `(σ(e_i))_i` of `ℂ` over `ℝ`** given by an integral basis `(e_i)_i` of a quadratic
-field `K` embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ`, such as an imaginary quadratic field: it spans
-the lattice `σ(𝒪_K)` over `ℤ`. -/
+field `K` embedded in `ℂ` by `σ` with `σ(K) ⊄ ℝ`, such as an imaginary quadratic field: it spans the
+lattice `σ(𝒪_K)` over `ℤ`. -/
 noncomputable def integralLatticeBasis (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0) :
     Basis (Free.ChooseBasisIndex ℤ (𝓞 K)) ℝ ℂ :=
   .mk (linearIndependent_integralBasis σ hK hx) (top_le_span_integralBasis σ hx)
@@ -970,8 +969,8 @@ lemma map_mem_span_integralLatticeBasis (hK : finrank ℚ K = 2) (hx : (σ x).im
   exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _
     (Submodule.subset_span ⟨i, integralLatticeBasis_apply hK hx i⟩)
 
-/-- The bijection `α ↦ σ(α) / δ` from the nonzero integers of a quadratic field `K` onto the
-nonzero frequencies dual to `σ(𝒪_K)`, for `δ² = Δ`. -/
+/-- The bijection `α ↦ σ(α) / δ` from the nonzero integers of a quadratic field `K` onto the nonzero
+frequencies dual to `σ(𝒪_K)`, for `δ² = Δ`. -/
 private noncomputable def dualEquiv (hK : finrank ℚ K = 2) (hx : (σ x).im ≠ 0)
     (hδ : δ ^ 2 = discr K) : {α : 𝓞 K // α ≠ 0} ≃ {ν : ℂ // ν ≠ 0 ∧
       ∀ l ∈ Submodule.span ℤ (range (integralLatticeBasis σ hK hx)),
@@ -1043,8 +1042,8 @@ lemma hasSum_subtype_ne_zero {M : Type*} [AddCommMonoid M] [TopologicalSpace M] 
 /-- **The Fourier–Bessel expansion of a Bianchi cusp form over a quadratic field** (LMFDB
 `mf.bianchi.spaces`, `mf.bianchi.newform`): under the hypotheses of
 `IsBianchiModularForm.hasBianchiWhittakerExpansion_of_finrank_eq_two`, for a cusp form `F` it
-suffices that the full Fourier series `∑_ν ψ(νx) φ_ν(y)` of `F` over the dual lattice of
-`σ(𝒪_K)` converges to `F` (Fourier inversion on `ℂ / σ(𝒪_K)`,
+suffices that the full Fourier series `∑_ν ψ(νx) φ_ν(y)` of `F` over the dual lattice of `σ(𝒪_K)`
+converges to `F` (Fourier inversion on `ℂ / σ(𝒪_K)`,
 `IsBianchiModularForm.hasSum_bianchiFourierMode`, which discharges this hypothesis in
 `IsBianchiCuspidal.hasBianchiWhittakerExpansion`): its constant term vanishes
 (`IsBianchiCuspidal.bianchiFourierCoeff_zero`), the translations of `Γ` fixing `∞` being exactly

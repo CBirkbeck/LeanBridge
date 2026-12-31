@@ -8,23 +8,23 @@ import TauCeti.LinearAlgebra.SymplecticGroup
 
 The LMFDB (`group.symplectic`) defines the symplectic group `Sp(2n, q)` as the group of invertible
 matrices `M` over `𝔽_q` with `Mᵀ Ω M = Ω`, for `Ω` any fixed invertible alternating matrix, for
-example `Ω = [[0, I], [-I, 0]]`. Over a commutative ring, the isometry group of a square matrix
-`Ω` is the subgroup of `GL` of these matrices. Conjugation by an invertible matrix `P` carries the
+example `Ω = [[0, I], [-I, 0]]`. Over a commutative ring, the isometry group of a square matrix `Ω`
+is the subgroup of `GL` of these matrices. Conjugation by an invertible matrix `P` carries the
 isometry group of `Ω` onto that of `Pᵀ Ω P`. Over a field, any two invertible alternating matrices
 of the same size are congruent, `Pᵀ Ω P = Ω'`, by Tau Ceti's symplectic basis theorem
-`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`: both bilinear forms have the matrix `J`
-in suitable bases. So up to conjugation in `GL` the group does not depend on the choice of `Ω`.
+`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`: both bilinear forms have the matrix `J` in
+suitable bases. So up to conjugation in `GL` the group does not depend on the choice of `Ω`.
 
 Mathlib's standard matrix `J = [[0, -I], [I, 0]]` is invertible (Tau Ceti's `Matrix.isUnit_J`) and
 alternating (Tau Ceti's `Matrix.isAlt_toBilin'_J`), and its isometry group is Tau Ceti's
 `TauCeti.GLSymplectic`, the subgroup of `GL` of the matrices in Mathlib's `Matrix.symplecticGroup`
-(whose condition `M J Mᵀ = J` is equivalent to `Mᵀ J M = J`). The LMFDB's example is `-J`, which
-has the same isometry group. Hence, after reindexing along an equivalence `ι ≃ l ⊕ l`, the isometry
+(whose condition `M J Mᵀ = J` is equivalent to `Mᵀ J M = J`). The LMFDB's example is `-J`, which has
+the same isometry group. Hence, after reindexing along an equivalence `ι ≃ l ⊕ l`, the isometry
 group of any invertible alternating matrix is conjugate to `TauCeti.GLSymplectic l F`, and it is
 isomorphic to Mathlib's `Matrix.symplecticGroup l F`.
 
-The LMFDB's "skew-symmetric" must read "alternating": in characteristic `2` the identity matrix
-is invertible and skew-symmetric, and its isometry group is an orthogonal group.
+The LMFDB's "skew-symmetric" must read "alternating": in characteristic `2` the identity matrix is
+invertible and skew-symmetric, and its isometry group is an orthogonal group.
 
 ## Main definitions
 
@@ -36,8 +36,8 @@ is invertible and skew-symmetric, and its isometry group is an orthogonal group.
   reindexed matrix.
 * `Matrix.isometryGroupEquivOfIsAlt` (LMFDB `group.symplectic`): an isomorphism, by conjugation,
   between the isometry groups of two invertible alternating matrices of the same size.
-* `Matrix.isometryGroupEquivSymplecticGroup` (LMFDB `group.symplectic`): an isomorphism between
-  the isometry group of an invertible alternating matrix and Mathlib's `Matrix.symplecticGroup`.
+* `Matrix.isometryGroupEquivSymplecticGroup` (LMFDB `group.symplectic`): an isomorphism between the
+  isometry group of an invertible alternating matrix and Mathlib's `Matrix.symplecticGroup`.
 
 ## Main results
 
@@ -69,10 +69,9 @@ section CommRing
 variable {R : Type*} [CommRing R] (Ω : Matrix ι ι R) (P : GL ι R) (e : ι ≃ κ) {M : GL ι R}
 
 /-- The **isometry group** of a square matrix `Ω`: the invertible matrices `M` with
-`Mᵀ * Ω * M = Ω`, which preserve the bilinear form `(x, y) ↦ xᵀ Ω y`. For an invertible
-alternating `Ω` over a field it is the **symplectic group** `Sp(Ω)` (LMFDB `group.symplectic`),
-which up to conjugation in `GL` does not depend on `Ω`
-(`Matrix.exists_map_conj_isometryGroup_eq_of_isAlt`). -/
+`Mᵀ * Ω * M = Ω`, which preserve the bilinear form `(x, y) ↦ xᵀ Ω y`. For an invertible alternating
+`Ω` over a field it is the **symplectic group** `Sp(Ω)` (LMFDB `group.symplectic`), which up to
+conjugation in `GL` does not depend on `Ω` (`Matrix.exists_map_conj_isometryGroup_eq_of_isAlt`). -/
 def isometryGroup : Subgroup (GL ι R) where
   carrier := {M | (M : Matrix ι ι R)ᵀ * Ω * M = Ω}
   mul_mem' {M N} hM hN := by
@@ -110,8 +109,8 @@ lemma map_conj_isometryGroup : Ω.isometryGroup.map (MulAut.conj P⁻¹ : GL ι 
   rw [← MulEquiv.toMonoidHom_eq_coe, Subgroup.mem_map_equiv, MulAut.conj_symm_apply, inv_inv,
     conj_mem_isometryGroup_iff]
 
-/-- Conjugation `M ↦ P⁻¹ * M * P` by an invertible matrix `P`, as an isomorphism from the
-isometry group of `Ω` onto that of `Pᵀ * Ω * P`. -/
+/-- Conjugation `M ↦ P⁻¹ * M * P` by an invertible matrix `P`, as an isomorphism from the isometry
+group of `Ω` onto that of `Pᵀ * Ω * P`. -/
 def isometryGroupConj : Ω.isometryGroup ≃* ((P : Matrix ι ι R)ᵀ * Ω * P).isometryGroup :=
   ((MulAut.conj P⁻¹).subgroupMap Ω.isometryGroup).trans <|
     .subgroupCongr <| map_conj_isometryGroup Ω P
@@ -170,10 +169,10 @@ section Field
 
 variable {F : Type*} [Field F] {Ω Ω' : Matrix ι ι F} (e : ι ≃ l ⊕ l)
 
-/-- **Two invertible alternating matrices of the same size over a field are congruent**: there is
-an invertible `P` with `Pᵀ * Ω * P = Ω'`. By Tau Ceti's symplectic basis theorem, both bilinear
-forms have the matrix `J` in some bases, and `P` is the matrix of the automorphism carrying one
-basis to the other. -/
+/-- **Two invertible alternating matrices of the same size over a field are congruent**: there is an
+invertible `P` with `Pᵀ * Ω * P = Ω'`. By Tau Ceti's symplectic basis theorem, both bilinear forms
+have the matrix `J` in some bases, and `P` is the matrix of the automorphism carrying one basis to
+the other. -/
 lemma exists_transpose_mul_mul_eq_of_isAlt (hΩ : Ω.toBilin'.IsAlt) (hΩu : IsUnit Ω)
     (hΩ' : Ω'.toBilin'.IsAlt) (hΩ'u : IsUnit Ω') :
     ∃ P : GL ι F, (P : Matrix ι ι F)ᵀ * Ω * P = Ω' := by

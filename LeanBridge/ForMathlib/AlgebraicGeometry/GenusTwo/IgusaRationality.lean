@@ -318,8 +318,8 @@ lemma igusa_mem_range_algebraMap (hE : E.discriminant ≠ 0) (k : Fin 5) :
     .of_separable_splitting_field <| separable_simplifiedPolynomial hE
   Polynomial.igusa_mem_range_algebraMap E.natDegree_simplifiedPolynomial_le k
 
-/-- **The G2-invariants of a genus two equation lie in its base field** (LMFDB
-`g2c.g2_invariants`). -/
+/-- **The G2-invariants of a genus two equation lie in its base field** (LMFDB `g2c.g2_invariants`).
+-/
 lemma g2Invariants_mem_range_algebraMap (hE : E.discriminant ≠ 0) (k : Fin 3) :
     E.g2Invariants k ∈ Set.range (algebraMap K E.simplifiedPolynomial.SplittingField) :=
   have : IsGalois K E.simplifiedPolynomial.SplittingField :=

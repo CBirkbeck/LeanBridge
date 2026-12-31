@@ -10,8 +10,8 @@ The segments of a polygonal line `P` of the plane are its maximal straight piece
 `l` of the unit edges of slope `s` to the last one plus one, `u` (`LeanBridge.edgeOfSlope`), and
 these are all the segments. So the segments of the polygon correspond to its distinct slopes, and
 the number of its segments with slope in a set `T` is the number of slopes of its unit edges in `T`.
-The reflection of the plane through the vertical axis maps the segments of a set to the segments
-of its reflection, and negates their slopes.
+The reflection of the plane through the vertical axis maps the segments of a set to the segments of
+its reflection, and negates their slopes.
 
 ## Main definitions
 
@@ -35,8 +35,8 @@ of its reflection, and negates their slopes.
 open Set TauCeti
 
 /-- The **segments** of a subset `P` of the plane, its maximal straight pieces: the segments
-`[q, q']` with `q.1 < q'.1` that are contained in `P` and in no other such segment contained in
-`P`. For a polygonal line, the graph of a piecewise affine function, these are its segments. -/
+`[q, q']` with `q.1 < q'.1` that are contained in `P` and in no other such segment contained in `P`.
+For a polygonal line, the graph of a piecewise affine function, these are its segments. -/
 def polygonEdges (P : Set (ℝ × ℝ)) : Set (Set (ℝ × ℝ)) :=
   {σ | (∃ q q' : ℝ × ℝ, q.1 < q'.1 ∧ segment ℝ q q' = σ) ∧ σ ⊆ P ∧
     ∀ q q' : ℝ × ℝ, q.1 < q'.1 → segment ℝ q q' ⊆ P → σ ⊆ segment ℝ q q' → segment ℝ q q' = σ}
@@ -124,9 +124,9 @@ lemma image_reflectVertical_mem_polygonEdgesWithSlope
   ring1
 
 variable (P T) in
-/-- **The reflection through the vertical axis negates the slopes of the segments**: the
-segments of slope in `T` of the reflection of `P` are the reflections of the segments of `P` of
-slope in `-T`. -/
+/-- **The reflection through the vertical axis negates the slopes of the segments**: the segments of
+slope in `T` of the reflection of `P` are the reflections of the segments of `P` of slope in `-T`.
+-/
 lemma polygonEdgesWithSlope_image_reflectVertical : polygonEdgesWithSlope (reflectVertical '' P) T =
     image reflectVertical '' polygonEdgesWithSlope P (Neg.neg '' T) := by
   ext σ

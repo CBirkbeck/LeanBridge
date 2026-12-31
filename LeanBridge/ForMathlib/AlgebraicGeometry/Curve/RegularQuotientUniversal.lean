@@ -8,9 +8,9 @@ Let `X` be a regular proper curve over a field `k`, such as a smooth projective 
 finite group of automorphisms of `X`, with quotient curve `π : X ⟶ X / H` (LMFDB
 `ag.quotient_curve`), the regular proper curve whose function field is `k(X)^H`
 (`TauCeti.AlgebraicGeometry.RegularProperCurveCat.quotient`). This file shows that `π` is a
-categorical quotient in the category of all schemes: every morphism of schemes `f : X ⟶ Z`
-invariant under `H`, to an arbitrary scheme `Z`, factors uniquely through `π`, and the
-factorization is a morphism over `k` when `f` is. This is the universal property by which
+categorical quotient in the category of all schemes: every morphism of schemes `f : X ⟶ Z` invariant
+under `H`, to an arbitrary scheme `Z`, factors uniquely through `π`, and the factorization is a
+morphism over `k` when `f` is. This is the universal property by which
 `AlgebraicGeometry.Scheme.IsQuotientCurve` characterizes the quotient curve (D. Mumford, *Abelian
 Varieties*, §7, Theorem 1, for quotients by finite groups).
 
@@ -31,13 +31,13 @@ base change along `Spec L ⟶ Spec k`, the base change of `π` is scheme-theoret
 `π` is dominant and quasi-compact with a reduced target and `Spec L ⟶ Spec k` is flat, so the base
 change of `X / H` is reduced because that of `X` is. With the geometric irreducibility of the
 quotient of a geometrically irreducible curve
-(`TauCeti.AlgebraicGeometry.RegularProperCurveCat.geometricallyIrreducible_quotient`), the
-quotient of a geometrically integral curve is geometrically integral.
+(`TauCeti.AlgebraicGeometry.RegularProperCurveCat.geometricallyIrreducible_quotient`), the quotient
+of a geometrically integral curve is geometrically integral.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.descBase`: the continuous map `X / H → Z`
-  induced by a morphism `f : X ⟶ Z` invariant under `H`.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.descBase`: the continuous map `X / H → Z` induced
+  by a morphism `f : X ⟶ Z` invariant under `H`.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.descApp`: its maps on sections.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.descC`: its morphism of structure presheaves.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.desc` (LMFDB `ag.quotient_curve`): the morphism
@@ -47,13 +47,13 @@ quotient of a geometrically integral curve is geometrically integral.
 
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.isQuotientMap_toQuotient`: the projection
   `X ⟶ X / H` is a topological quotient map.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.toQuotient_comp_desc`: a morphism invariant
-  under `H` factors through the projection.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.toQuotient_comp_desc`: a morphism invariant under
+  `H` factors through the projection.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.eq_desc_iff`: the factorization is unique.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.desc_comp_over`: the factorization of a
-  morphism over `k` is a morphism over `k`.
-* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.geometricallyReduced_quotient`: the quotient of
-  a geometrically reduced curve is geometrically reduced.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.desc_comp_over`: the factorization of a morphism
+  over `k` is a morphism over `k`.
+* `TauCeti.AlgebraicGeometry.RegularProperCurveCat.geometricallyReduced_quotient`: the quotient of a
+  geometrically reduced curve is geometrically reduced.
 * `TauCeti.AlgebraicGeometry.RegularProperCurveCat.geometricallyIntegral_quotient`: the quotient of
   a geometrically integral curve is geometrically integral.
 -/
@@ -170,8 +170,8 @@ lemma geometricallyIntegral_quotient [GeometricallyIntegral (X.toScheme ↘ Spec
 variable (hf : ∀ σ ∈ H, σ.asIso.hom.hom ≫ f = f)
 
 /-- The **continuous map `X / H → Z` induced by a morphism `f : X ⟶ Z` invariant under `H`**, along
-the topological quotient map `X → X / H`: the map on points of the factorization of `f` through
-the quotient curve (LMFDB `ag.quotient_curve`). -/
+the topological quotient map `X → X / H`: the map on points of the factorization of `f` through the
+quotient curve (LMFDB `ag.quotient_curve`). -/
 noncomputable def descBase : (quotient H).toScheme.carrier ⟶ Z.carrier :=
   TopCat.ofHom <| (isQuotientMap_toQuotient H).lift f.base.hom fun _ _ ↦
     apply_eq_of_toQuotient_apply_eq hf
@@ -183,11 +183,10 @@ lemma descBase_apply (x : X.toScheme) : descBase hf ((toQuotient H).hom x) = f x
 lemma preimage_descBase : (toQuotient H).hom ⁻¹ᵁ (Opens.map (descBase hf)).obj O = f ⁻¹ᵁ O :=
   Opens.ext <| Set.ext fun x ↦ iff_of_eq <| congrArg (· ∈ O) (descBase_apply hf x)
 
-/-- The **map on sections `Γ(Z, O) → Γ(X / H, g⁻¹ O)`** of the morphism `g : X / H ⟶ Z` induced by
-a morphism `f : X ⟶ Z` invariant under `H`, for the quotient curve (LMFDB `ag.quotient_curve`):
-the pullback `f^* s` of a section over `O` is a section over `π⁻¹ g⁻¹ O = f⁻¹ O` invariant under
-`H`, so it is the pullback along the projection `π : X ⟶ X / H` of a unique section over
-`g⁻¹ O`. -/
+/-- The **map on sections `Γ(Z, O) → Γ(X / H, g⁻¹ O)`** of the morphism `g : X / H ⟶ Z` induced by a
+morphism `f : X ⟶ Z` invariant under `H`, for the quotient curve (LMFDB `ag.quotient_curve`): the
+pullback `f^* s` of a section over `O` is a section over `π⁻¹ g⁻¹ O = f⁻¹ O` invariant under `H`, so
+it is the pullback along the projection `π : X ⟶ X / H` of a unique section over `g⁻¹ O`. -/
 noncomputable def descApp : Γ(Z, O) ⟶ Γ((quotient H).toScheme, (Opens.map (descBase hf)).obj O) :=
   CommRingCat.ofHom <| (RingEquiv.ofLeftInverse (Function.leftInverse_invFun
     (injective_app_toQuotient H _))).symm.toRingHom.comp <|
@@ -216,8 +215,8 @@ lemma descC_app : (descC hf).app (op O) = descApp O hf :=
   rfl
 
 /-- The **morphism out of the quotient curve** `g : X / H ⟶ Z` (LMFDB `ag.quotient_curve`) through
-which a morphism of schemes `f : X ⟶ Z` invariant under `H` factors, to an arbitrary scheme `Z`:
-the morphism of locally ringed spaces with underlying continuous map `descBase` and morphism of
+which a morphism of schemes `f : X ⟶ Z` invariant under `H` factors, to an arbitrary scheme `Z`: the
+morphism of locally ringed spaces with underlying continuous map `descBase` and morphism of
 structure presheaves `descC`. Its stalk maps are local because those of `f` are. -/
 noncomputable def desc : (quotient H).toScheme ⟶ Z where
   base := descBase hf
@@ -250,8 +249,8 @@ lemma toQuotient_comp_desc_app_apply : ((toQuotient H).hom ≫ desc hf).app O s 
   app_descApp O s hf
 
 /-- **A morphism invariant under `H` factors through the quotient curve**: if `f : X ⟶ Z` is a
-morphism of schemes with `σ ≫ f = f` for every `σ ∈ H`, then `π ≫ desc hf = f` for the
-projection `π : X ⟶ X / H`. -/
+morphism of schemes with `σ ≫ f = f` for every `σ ∈ H`, then `π ≫ desc hf = f` for the projection
+`π : X ⟶ X / H`. -/
 lemma toQuotient_comp_desc : (toQuotient H).hom ≫ desc hf = f := by
   have hbase : ((toQuotient H).hom ≫ desc hf).base = f.base := TopCat.ext (descBase_apply hf)
   refine ((toQuotient H).hom ≫ desc hf).ext hbase fun W ↦ ?_
@@ -267,8 +266,8 @@ lemma eq_desc_iff {g : (quotient H).toScheme ⟶ Z} : g = desc hf ↔ (toQuotien
 
 variable [Z.Over (Spec (.of k))] [f.IsOver (Spec (.of k))]
 
-/-- **The factorization of a morphism over `k` through the quotient curve is a morphism over
-`k`.** -/
+/-- **The factorization of a morphism over `k` through the quotient curve is a morphism over `k`.**
+-/
 lemma desc_comp_over : desc hf ≫ Z ↘ Spec (.of k) = (quotient H).toScheme ↘ Spec (.of k) :=
   (epi_toQuotient H).left_cancellation _ _ <| by
     rw [← Category.assoc, toQuotient_comp_desc, comp_over, comp_over]

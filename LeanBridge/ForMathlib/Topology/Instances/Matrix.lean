@@ -9,8 +9,8 @@ many rows and columns over a second-countable space are second countable, by an 
 Ceti, and so is the unitary group `Matrix.unitaryGroup n α`, a subspace.
 
 Mathlib's instance for subspaces is stated for the subtypes of sets, which instance search does not
-match against the subtypes of subgroups or submonoids, such as the unitary group and its
-subgroups: these take the instance by hand.
+match against the subtypes of subgroups or submonoids, such as the unitary group and its subgroups:
+these take the instance by hand.
 -/
 
 open TopologicalSpace

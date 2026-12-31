@@ -6,9 +6,9 @@ import Mathlib.RingTheory.FractionalIdeal.Basic
 # Fractional ideals that are locally principal at a prime
 
 Let `R` be an order in an étale algebra `K` and `I` a fractional `R`-ideal. For every prime `𝔓` of
-`R`, the quotient `I / 𝔓I` is a vector space over the residue field `R / 𝔓`; its dimension is `1`
-if and only if the localisation `I_𝔓` is a principal `R_𝔓`-ideal, and `I` is invertible if and only
-if it is locally principal at every prime.
+`R`, the quotient `I / 𝔓I` is a vector space over the residue field `R / 𝔓`; its dimension is `1` if
+and only if the localisation `I_𝔓` is a principal `R_𝔓`-ideal, and `I` is invertible if and only if
+it is locally principal at every prime.
 
 ## Main definitions
 
@@ -40,10 +40,10 @@ def IsLocallyPrincipalAt : Prop :=
   ∃ x ∈ I, ∀ y ∈ I, ∃ s ∉ 𝔓, s • y ∈ R ∙ x
 
 /-- The **dimension** of `I / 𝔓I` over `R / 𝔓` for an `R`-submodule `I` of an `R`-algebra `K`, such
-as a fractional `R`-ideal, and an ideal `𝔓` of `R`. The LMFDB records it for the singular primes
-`𝔓` of an order `R` (LMFDB `av.fq.singular_dimensions`); it is `1` if and only if `I` is locally
-principal at `𝔓` (`Submodule.IsLocallyPrincipalAt`), for `𝔓` maximal and `I` finitely generated
-and containing a unit of `K` (`Submodule.residueFinrank_eq_one_iff`). -/
+as a fractional `R`-ideal, and an ideal `𝔓` of `R`. The LMFDB records it for the singular primes `𝔓`
+of an order `R` (LMFDB `av.fq.singular_dimensions`); it is `1` if and only if `I` is locally
+principal at `𝔓` (`Submodule.IsLocallyPrincipalAt`), for `𝔓` maximal and `I` finitely generated and
+containing a unit of `K` (`Submodule.residueFinrank_eq_one_iff`). -/
 noncomputable def residueFinrank : ℕ :=
   Module.finrank (R ⧸ 𝔓) (I ⧸ 𝔓 • (⊤ : Submodule R I))
 

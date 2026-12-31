@@ -44,8 +44,7 @@ has the equality `TauCeti.IntermediateField.adjoin_simple_eq_of_isSquare_mul`).
   distinct square classes.
 * `IntermediateField.adjoin_simple_eq_unramifiedExtension`: a quadratic `F(x)` with `x` in the
   maximal unramified extension is the unramified quadratic extension.
-* `Padic.exists_isSquare_mul_of_ne_two`: representatives of the square classes of `ℚ_p` for odd
-  `p`.
+* `Padic.exists_isSquare_mul_of_ne_two`: representatives of the square classes of `ℚ_p` for odd `p`.
 * `Padic.setOfPred_finrank_eq_two_eq_range_of_ne_two`,
   `Padic.injective_adjoin_of_not_isSquare_toZMod`, `Padic.ncard_setOfPred_finrank_eq_two_of_ne_two`,
   `Padic.adjoin_eq_unramifiedExtension_of_ne_two` (LMFDB `lf.discriminant_root_field`): the

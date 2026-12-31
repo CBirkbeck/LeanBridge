@@ -8,8 +8,8 @@ Let `K / F` be a finite extension of number fields and `L / F` a finite Galois e
 `K` embeds. The Galois group `Gal(L/F)` permutes the `F`-embeddings `K → L` by postcomposition,
 which embeds it into the symmetric group on `[K : F]` letters. If `p` is a prime of `F` unramified
 in `L`, the Frobenius elements at the primes of `L` above `p` are conjugate, so their images have
-one cycle type: the Frobenius cycle type of `p` in `K`. It is the multiset of residue degrees of
-the primes of `K` above `p`, which is how we define it, so that it involves no choices; Tau Ceti's
+one cycle type: the Frobenius cycle type of `p` in `K`. It is the multiset of residue degrees of the
+primes of `K` above `p`, which is how we define it, so that it involves no choices; Tau Ceti's
 `Ideal.fullCycleType_toPerm_quotient_eq_map_inertiaDeg`, the decomposition-orbit form of the
 splitting law, identifies it with the cycle type of a Frobenius element. The LMFDB takes `F = ℚ`.
 
@@ -21,11 +21,10 @@ splitting law, identifies it with the cycle type of a Frobenius element. The LMF
 
 ## Main results
 
-* `NumberField.fullCycleType_toPerm_eq_frobeniusCycleType`: the cycle type of a Frobenius element
-  at an unramified prime of `L` above `p`, acting on the embeddings `K → L`, is the Frobenius cycle
+* `NumberField.fullCycleType_toPerm_eq_frobeniusCycleType`: the cycle type of a Frobenius element at
+  an unramified prime of `L` above `p`, acting on the embeddings `K → L`, is the Frobenius cycle
   type of `p` in `K`.
-* `NumberField.frobeniusCycleType_congr`: isomorphic extensions have the same Frobenius cycle
-  types.
+* `NumberField.frobeniusCycleType_congr`: isomorphic extensions have the same Frobenius cycle types.
 * `NumberField.sum_frobeniusCycleType`: at a prime unramified in `K`, the parts of the Frobenius
   cycle type, which are always positive, sum to `[K : F]`.
 -/
@@ -46,9 +45,9 @@ The LMFDB defines it for the primes `p` unramified in `K`. When `p` is unramifie
 extension `L / F` containing a copy of `K`, this is the cycle type, fixed points included, of the
 permutation of the embeddings `K → L` induced by a Frobenius element at any prime of `L` above `p`
 (`fullCycleType_toPerm_eq_frobeniusCycleType`), which is the LMFDB's definition. That theorem shows
-in particular that the LMFDB's definition does not depend on the choices of `L`, of the prime of
-`L` and of the Frobenius element. For a ramified `p` the multiset of residue degrees, which no
-longer sums to `[K : F]`, is a value outside the LMFDB's definition. -/
+in particular that the LMFDB's definition does not depend on the choices of `L`, of the prime of `L`
+and of the Frobenius element. For a ramified `p` the multiset of residue degrees, which no longer
+sums to `[K : F]`, is a value outside the LMFDB's definition. -/
 noncomputable def frobeniusCycleType : Multiset ℕ :=
   (Finset.univ : Finset (p.primesOver (𝓞 K))).val.map fun P ↦ P.1.inertiaDeg (𝓞 F)
 
@@ -125,9 +124,9 @@ lemma sum_frobeniusCycleType (hp : Algebra.IsUnramifiedIn (𝓞 K) p) :
   exact Finset.sum_congr rfl fun P _ ↦ by rw [hp.ramificationIdx_eq_one P.2.2, one_mul]
 
 variable [NumberField K] in
-/-- The **Frobenius cycle type** (LMFDB `nf.frobenius_cycle_types`) of a prime `p` of `F`
-unramified in `K`, as a partition of `[K : F]`: its parts are the residue degrees of the primes of
-`K` above `p`, which are positive and sum to `[K : F]` (`sum_frobeniusCycleType`). -/
+/-- The **Frobenius cycle type** (LMFDB `nf.frobenius_cycle_types`) of a prime `p` of `F` unramified
+in `K`, as a partition of `[K : F]`: its parts are the residue degrees of the primes of `K` above
+`p`, which are positive and sum to `[K : F]` (`sum_frobeniusCycleType`). -/
 noncomputable def frobeniusPartition (hp : Algebra.IsUnramifiedIn (𝓞 K) p) :
     (Module.finrank F K).Partition where
   parts := frobeniusCycleType K p

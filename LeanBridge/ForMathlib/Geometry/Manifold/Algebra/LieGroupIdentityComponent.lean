@@ -17,10 +17,10 @@ So the identity component of a compact real Lie group is a normal subgroup of fi
 
 ## Main results
 
-* `Subgroup.isOpen_connectedComponentOfOne`: the identity component of a topological group that is
-  a manifold over a real model with corners is open.
-* `LieGroup.finiteIndex_connectedComponentOfOne` (LMFDB `st_group.index`): the identity component
-  of a compact real Lie group has finite index.
+* `Subgroup.isOpen_connectedComponentOfOne`: the identity component of a topological group that is a
+  manifold over a real model with corners is open.
+* `LieGroup.finiteIndex_connectedComponentOfOne` (LMFDB `st_group.index`): the identity component of
+  a compact real Lie group has finite index.
 -/
 
 open scoped ContDiff

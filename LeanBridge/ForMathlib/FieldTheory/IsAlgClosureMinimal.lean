@@ -11,23 +11,23 @@ algebraically closed field extension of `K`, and Mathlib's `IsAlgClosure K L` as
 closed extension `L` of `K` that is algebraic over `K` (Stacks 09GS). This file proves that the two
 agree: an algebraically closed extension `L` of `K` is algebraic over `K` exactly when no
 intermediate field `K ⊆ E ⊊ L` is algebraically closed. An algebraic closure is unique up to
-isomorphism (`IsAlgClosure.equiv`), but not up to a unique one: when `K` is not separably closed,
-as a number field is not, an algebraic closure has nontrivial automorphisms over `K`. The algebraic
+isomorphism (`IsAlgClosure.equiv`), but not up to a unique one: when `K` is not separably closed, as
+a number field is not, an algebraic closure has nontrivial automorphisms over `K`. The algebraic
 closure of a number field is isomorphic to the field `algebraicClosure ℚ ℂ` of algebraic numbers in
 `ℂ`.
 
 ## Main definitions
 
-* `NumberField.ringEquivAlgebraicClosure` (LMFDB `nf.algebraic_closure`): an isomorphism between
-  an algebraic closure of a number field and the field of algebraic numbers in `ℂ`.
+* `NumberField.ringEquivAlgebraicClosure` (LMFDB `nf.algebraic_closure`): an isomorphism between an
+  algebraic closure of a number field and the field of algebraic numbers in `ℂ`.
 
 ## Main results
 
 * `isAlgClosure_iff_forall_isAlgClosed_eq_top` (LMFDB `nf.algebraic_closure`): an algebraically
   closed extension `L` of `K` is an algebraic closure of `K` exactly when it is minimal, that is
   when the only algebraically closed intermediate field of `L / K` is `L`.
-* `nontrivial_algEquiv_of_not_isSepClosed` (LMFDB `nf.algebraic_closure`): an algebraic closure of
-  a field that is not separably closed has a nontrivial automorphism, so the isomorphism between two
+* `nontrivial_algEquiv_of_not_isSepClosed` (LMFDB `nf.algebraic_closure`): an algebraic closure of a
+  field that is not separably closed has a nontrivial automorphism, so the isomorphism between two
   algebraic closures is not unique.
 * `NumberField.not_isSepClosed`: a number field is not separably closed.
 -/
@@ -36,9 +36,9 @@ open Polynomial
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- **Algebraic closures are the minimal algebraically closed extensions**
-(LMFDB `nf.algebraic_closure`): an algebraically closed extension `L` of `K` is algebraic over `K`
-exactly when no intermediate field of `L / K` other than `L` is algebraically closed. -/
+/-- **Algebraic closures are the minimal algebraically closed extensions** (LMFDB
+`nf.algebraic_closure`): an algebraically closed extension `L` of `K` is algebraic over `K` exactly
+when no intermediate field of `L / K` other than `L` is algebraically closed. -/
 lemma isAlgClosure_iff_forall_isAlgClosed_eq_top [IsAlgClosed L] :
     IsAlgClosure K L ↔ ∀ E : IntermediateField K L, IsAlgClosed E → E = ⊤ := by
   refine ⟨fun h E hE ↦ ?_, fun h ↦ ⟨‹_›, (algebraicClosure.eq_top_iff K L).mp (h _ ?_)⟩⟩
@@ -48,10 +48,10 @@ lemma isAlgClosure_iff_forall_isAlgClosed_eq_top [IsAlgClosed L] :
     exact y.2
   · exact IsAlgClosure.isAlgClosed K
 
-/-- **Algebraic closures are unique only up to non-unique isomorphism**
-(LMFDB `nf.algebraic_closure`): an algebraic closure `L` of a field `K` that is not separably closed
-has an automorphism over `K` other than the identity, which sends a separable element of `L` outside
-`K` to another root of its minimal polynomial. -/
+/-- **Algebraic closures are unique only up to non-unique isomorphism** (LMFDB
+`nf.algebraic_closure`): an algebraic closure `L` of a field `K` that is not separably closed has an
+automorphism over `K` other than the identity, which sends a separable element of `L` outside `K` to
+another root of its minimal polynomial. -/
 lemma nontrivial_algEquiv_of_not_isSepClosed [IsAlgClosure K L] (hK : ¬IsSepClosed K) :
     Nontrivial (L ≃ₐ[K] L) := by
   have : IsAlgClosed L := IsAlgClosure.isAlgClosed K
@@ -80,8 +80,8 @@ lemma nontrivial_algEquiv_of_not_isSepClosed [IsAlgClosure K L] (hK : ¬IsSepClo
   subst h
   simpa using hσ
 
-/-- **A number field is not separably closed**: it would contain a root of the cyclotomic
-polynomial `Φ_p`, separable of degree `p - 1` over `ℚ`, for every prime `p`. -/
+/-- **A number field is not separably closed**: it would contain a root of the cyclotomic polynomial
+`Φ_p`, separable of degree `p - 1` over `ℚ`, for every prime `p`. -/
 lemma NumberField.not_isSepClosed [NumberField K] : ¬IsSepClosed K := by
   intro hK
   rcases Nat.exists_infinite_primes (Module.finrank ℚ K + 2) with ⟨p, hp, hpp⟩

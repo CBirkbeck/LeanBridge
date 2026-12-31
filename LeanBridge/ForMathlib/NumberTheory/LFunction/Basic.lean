@@ -11,8 +11,8 @@ import TauCeti.NumberTheory.LSeries.Twist
 /-!
 # Analytic L-functions
 
-An analytic L-function in the sense of the LMFDB is a Dirichlet series `L(s) = ∑ aₙ n ^ (-s)`
-with an Euler product and a functional equation of the form
+An analytic L-function in the sense of the LMFDB is a Dirichlet series `L(s) = ∑ aₙ n ^ (-s)` with
+an Euler product and a functional equation of the form
 
 `Λ(s) = N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ) L(s) = ε conj (Λ (1 - conj s))`.
 
@@ -25,9 +25,9 @@ Selberg data of the L-function.
 * `AnalyticLFunction.SelbergData` (LMFDB `lfunction.selbergdata`): the data of a functional
   equation, with its degree `AnalyticLFunction.SelbergData.degree` (LMFDB `lfunction.degree`) and
   its gamma factor `AnalyticLFunction.SelbergData.gammaFactor` (LMFDB `lfunction.infinity_factor`).
-* `AnalyticLFunction` (LMFDB `lfunction`, `lfunction.functional_equation`): an analytic
-  L-function, with its Dirichlet coefficients, its continuation, its completion
-  `AnalyticLFunction.completed` (LMFDB `lfunction.completed`) and its Selberg data.
+* `AnalyticLFunction` (LMFDB `lfunction`, `lfunction.functional_equation`): an analytic L-function,
+  with its Dirichlet coefficients, its continuation, its completion `AnalyticLFunction.completed`
+  (LMFDB `lfunction.completed`) and its Selberg data.
 * `AnalyticLFunction.degree`, `AnalyticLFunction.conductor` and `AnalyticLFunction.sign` (LMFDB
   `lfunction.degree`, `lfunction.conductor`, `lfunction.sign`): the degree, the conductor and the
   sign `ε` of an analytic L-function.
@@ -41,8 +41,8 @@ Selberg data of the L-function.
 * `AnalyticLFunction.norm_sign`: the sign has absolute value `1`.
 * `AnalyticLFunction.eqOn_toFun_of_coeff_eq`: the continuation is determined by the Dirichlet
   coefficients.
-* `AnalyticLFunction.arithmeticNormalization_eq_LSeries`: the arithmetic normalisation of weight
-  `w` is the Dirichlet series with the coefficients `aₙ n ^ (w / 2)`.
+* `AnalyticLFunction.arithmeticNormalization_eq_LSeries`: the arithmetic normalisation of weight `w`
+  is the Dirichlet series with the coefficients `aₙ n ^ (w / 2)`.
 * `AnalyticLFunction.completed_sub_eq_sign_mul_conj`: the functional equation in the arithmetic
   normalisation of weight `w`, which relates `s` and `1 + w - s`.
 -/
@@ -52,14 +52,14 @@ open Complex Filter Set TauCeti LSeries
 open scoped ComplexConjugate Polynomial Topology
 
 /-- The **Selberg data** (LMFDB `lfunction.selbergdata`) of a functional equation
-`Λ(s) = N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ) L(s) = ε conj (Λ (1 - conj s))`: the
-**conductor** `N` (LMFDB `lfunction.conductor`), the **spectral parameters** `μⱼ` of the factors
-`Γ_ℝ` and `νₖ` of the factors `Γ_ℂ` (LMFDB `lfunction.spectral_parameters`), and the **sign** `ε`
-(LMFDB `lfunction.sign`). The degree, the first entry of the LMFDB's quadruple, is
-`AnalyticLFunction.SelbergData.degree`. As in the LMFDB, the spectral parameters are normalised
-so that each `re μⱼ` is `0` or `1` (assuming Selberg's eigenvalue conjecture), each `re νₖ` is a
-positive integer or half-integer, and `∑ μⱼ + 2 ∑ νₖ` is real; the LMFDB states that this makes
-the data of a functional equation unique, which is not proved here. -/
+`Λ(s) = N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ) L(s) = ε conj (Λ (1 - conj s))`: the **conductor**
+`N` (LMFDB `lfunction.conductor`), the **spectral parameters** `μⱼ` of the factors `Γ_ℝ` and `νₖ` of
+the factors `Γ_ℂ` (LMFDB `lfunction.spectral_parameters`), and the **sign** `ε` (LMFDB
+`lfunction.sign`). The degree, the first entry of the LMFDB's quadruple, is
+`AnalyticLFunction.SelbergData.degree`. As in the LMFDB, the spectral parameters are normalised so
+that each `re μⱼ` is `0` or `1` (assuming Selberg's eigenvalue conjecture), each `re νₖ` is a
+positive integer or half-integer, and `∑ μⱼ + 2 ∑ νₖ` is real; the LMFDB states that this makes the
+data of a functional equation unique, which is not proved here. -/
 structure AnalyticLFunction.SelbergData where
   /-- The conductor `N`. -/
   conductor : ℕ
@@ -126,11 +126,11 @@ satisfies a **functional equation** (LMFDB `lfunction.functional_equation`) of t
 
 with Selberg data `(N, μ, ν, ε)` and degree `d = J + 2 K`. The structure records the coefficients
 `aₙ`, the continuation `L(s)` of the series, which is holomorphic on `ℂ` except for at most a pole
-at `s = 1`, and the completed L-function `Λ(s)`, which is holomorphic except at `s = 0` and
-`s = 1`, the only possible poles of a completed L-function (they come from factors `ζ(s)`). The
-completion equals `N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ) L(s)` for `re s > 1`, hence as a
-meromorphic function by analytic continuation, and the functional equation is stated pointwise
-for `s ≠ 0, 1`, where no junk values intervene.
+at `s = 1`, and the completed L-function `Λ(s)`, which is holomorphic except at `s = 0` and `s = 1`,
+the only possible poles of a completed L-function (they come from factors `ζ(s)`). The completion
+equals `N ^ (s / 2) ∏ⱼ Γ_ℝ(s + μⱼ) ∏ₖ Γ_ℂ(s + νₖ) L(s)` for `re s > 1`, hence as a meromorphic
+function by analytic continuation, and the functional equation is stated pointwise for `s ≠ 0, 1`,
+where no junk values intervene.
 
 The Euler product is encoded by the multiplicativity of the coefficients, with `a₁ = 1`, and by
 local factors `∑ₖ a_{pᵏ} Tᵏ = 1 / Fₚ(T)` for polynomials `Fₚ` of degree at most `d`, with equality
@@ -281,9 +281,9 @@ lemma completed_sub_eq_sign_mul_conj (hs₀ : s ≠ w / 2) (hs₁ : s ≠ 1 + w 
   simp only [map_sub, map_div₀, map_natCast, map_ofNat]
   ring1
 
-/-- The **motivic weight** (LMFDB `lfunction.motivic_weight`) of an arithmetic L-function: the
-least `w` such that every coefficient `aₙ n ^ (w / 2)` with `n ≥ 1` is an algebraic integer. When
-there is no such `w` it takes the junk value `0`. -/
+/-- The **motivic weight** (LMFDB `lfunction.motivic_weight`) of an arithmetic L-function: the least
+`w` such that every coefficient `aₙ n ^ (w / 2)` with `n ≥ 1` is an algebraic integer. When there is
+no such `w` it takes the junk value `0`. -/
 noncomputable def motivicWeight : ℕ :=
   sInf {w | ∀ n ≠ 0, IsIntegral ℤ (L.arithmeticCoeff w n)}
 

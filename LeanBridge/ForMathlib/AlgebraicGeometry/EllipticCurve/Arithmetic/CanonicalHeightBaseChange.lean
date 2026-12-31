@@ -7,8 +7,8 @@ import TauCeti.NumberTheory.Height.NumberField
 
 Let `L / K` be an extension of number fields and `W` an elliptic curve over `K`. Tau Ceti's
 canonical height `ĥ = lim h(n P) / n²` is built from Mathlib's logarithmic height
-`logHeight₁ x = ∑ᵥ [K_v : ℚ_v] log⁺ |x|_v`, which is relative to the base field, and
-`logHeight₁` over `L` of an element of `K` is `[L : K]` times its height over `K` (Tau Ceti's
+`logHeight₁ x = ∑ᵥ [K_v : ℚ_v] log⁺ |x|_v`, which is relative to the base field, and `logHeight₁`
+over `L` of an element of `K` is `[L : K]` times its height over `K` (Tau Ceti's
 `NumberField.logHeight₁_algebraMap`). Hence the canonical height over `L` of a point of `W(K)` is
 `[L : K]` times its canonical height over `K`
 (`WeierstrassCurve.Affine.Point.canonicalHeight_mapAlong`), and the normalised canonical height

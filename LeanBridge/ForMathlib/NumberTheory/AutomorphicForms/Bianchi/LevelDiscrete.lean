@@ -6,17 +6,17 @@ import TauCeti.Topology.Algebra.Group.Subgroup
 /-!
 # The levels of Bianchi modular forms
 
-Let `K` be an imaginary quadratic field, embedded in `ℂ` by `σ`. The level of a Bianchi modular
-form is a subgroup of the Bianchi group `GL₂(𝒪_K)`, such as `Γ₀(𝔑)`, acting on `ℋ₃` through its
-image in `PSL(2, ℂ)`, and that image is discrete. Indeed a matrix of `SL(2, ℂ)` representing a
-matrix of `GL₂(𝒪_K)` has entries of the same absolute values, since the units of `𝒪_K` have
-absolute value `1`, and there are finitely many integers of `K` of bounded absolute value. So only
-finitely many elements of the image in `PSL(2, ℂ)` of a subgroup of `GL₂(𝒪_K)` have a representative
-with entries of absolute value at most `C`, for every `C`, and such a subgroup `Γ` of `PSL(2, ℂ)` is
-discrete (`discreteTopology_of_finite`): finitely many elements of `Γ` lie in the open neighbourhood
-of `1` given by the matrices with entries of absolute value less than `2`; as `PSL(2, ℂ)` is a `T1`
-space (the centre of `SL(2, ℂ)` is closed: Tau Ceti's instance `Subgroup.isClosed_center`), removing
-them leaves an open neighbourhood of `1` meeting `Γ` only in `1`.
+Let `K` be an imaginary quadratic field, embedded in `ℂ` by `σ`. The level of a Bianchi modular form
+is a subgroup of the Bianchi group `GL₂(𝒪_K)`, such as `Γ₀(𝔑)`, acting on `ℋ₃` through its image in
+`PSL(2, ℂ)`, and that image is discrete. Indeed a matrix of `SL(2, ℂ)` representing a matrix of
+`GL₂(𝒪_K)` has entries of the same absolute values, since the units of `𝒪_K` have absolute value
+`1`, and there are finitely many integers of `K` of bounded absolute value. So only finitely many
+elements of the image in `PSL(2, ℂ)` of a subgroup of `GL₂(𝒪_K)` have a representative with entries
+of absolute value at most `C`, for every `C`, and such a subgroup `Γ` of `PSL(2, ℂ)` is discrete
+(`discreteTopology_of_finite`): finitely many elements of `Γ` lie in the open neighbourhood of `1`
+given by the matrices with entries of absolute value less than `2`; as `PSL(2, ℂ)` is a `T1` space
+(the centre of `SL(2, ℂ)` is closed: Tau Ceti's instance `Subgroup.isClosed_center`), removing them
+leaves an open neighbourhood of `1` meeting `Γ` only in `1`.
 
 A smaller level has a larger space of Bianchi modular forms. In particular the space of the
 `SL₂`-level `Γ₀(𝔑) ∩ SL₂(𝒪_K)` contains the space of the level `Γ₀(𝔑)`.
@@ -56,9 +56,9 @@ lemma bianchiModularForms_gamma0GL_le (𝔑 : Ideal (𝓞 K)) : bianchiModularFo
   bianchiModularForms_le_of_le σ k <| Subgroup.map_comap_le _ _
 
 variable {Γ : Subgroup PSL(2, ℂ)} in
-/-- **A subgroup of `PSL(2, ℂ)` with finitely many elements of bounded entries is discrete**: if
-for every `C` only finitely many elements of `Γ` have a representative in `SL(2, ℂ)` with entries
-of absolute value at most `C`, then `Γ` is a discrete subgroup of `PSL(2, ℂ)`. -/
+/-- **A subgroup of `PSL(2, ℂ)` with finitely many elements of bounded entries is discrete**: if for
+every `C` only finitely many elements of `Γ` have a representative in `SL(2, ℂ)` with entries of
+absolute value at most `C`, then `Γ` is a discrete subgroup of `PSL(2, ℂ)`. -/
 lemma discreteTopology_of_finite (hΓ : ∀ C : ℝ, {γ : PSL(2, ℂ) | γ ∈ Γ ∧ ∃ g : SL(2, ℂ),
     (QuotientGroup.mk g : PSL(2, ℂ)) = γ ∧ ∀ i j, ‖g i j‖ ≤ C}.Finite) : DiscreteTopology Γ := by
   let A : Set SL(2, ℂ) := ⋂ i, ⋂ j, {g | ‖g i j‖ < 2}

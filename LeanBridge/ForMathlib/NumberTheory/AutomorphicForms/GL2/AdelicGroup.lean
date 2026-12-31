@@ -14,8 +14,8 @@ the group `GL₂(𝔸_F)` on which the automorphic forms of `GL(2)` over `F` liv
 The archimedean factor is taken over the mixed space `E = ℝ^{r₁} × ℂ^{r₂}` of `F`, which Mathlib
 identifies with `F_∞` (`InfiniteAdeleRing.ringEquiv_mixedSpace`) and which, unlike `F_∞`, is a
 normed real algebra with a star operation. So
-`GL₂(F_∞) = GL₂(E) = ∏_{v real} GL₂(ℝ) × ∏_{v complex} GL₂(ℂ)`, on which differential calculus
-makes sense.
+`GL₂(F_∞) = GL₂(E) = ∏_{v real} GL₂(ℝ) × ∏_{v complex} GL₂(ℂ)`, on which differential calculus makes
+sense.
 
 ## Main definitions
 

@@ -6,17 +6,17 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 # The decaying solution of the modified Bessel equation
 
 For real `ν`, the modified Bessel equation `x² u'' + x u' - (x² + ν²) u = 0` on `(0, ∞)` has a
-two-dimensional space of solutions, in which the `K`-Bessel function `K_ν` (`Complex.besselK`,
-LMFDB `specialfunction.k_bessel`) is, up to a scalar, the only solution of at most polynomial growth
-at `∞`: the other solutions grow exponentially, like the `I`-Bessel function. This is the scalar
-part of the uniqueness of the Fourier–Bessel (Whittaker) functions of Bianchi modular forms. The
-proof uses the Wronskian `x (u K_ν' - u' K_ν)`, which is constant along the solutions (Abel), and
-the exponential decay of `K_ν` and `K_ν'`.
+two-dimensional space of solutions, in which the `K`-Bessel function `K_ν` (`Complex.besselK`, LMFDB
+`specialfunction.k_bessel`) is, up to a scalar, the only solution of at most polynomial growth at
+`∞`: the other solutions grow exponentially, like the `I`-Bessel function. This is the scalar part
+of the uniqueness of the Fourier–Bessel (Whittaker) functions of Bianchi modular forms. The proof
+uses the Wronskian `x (u K_ν' - u' K_ν)`, which is constant along the solutions (Abel), and the
+exponential decay of `K_ν` and `K_ν'`.
 
 ## Main results
 
-* `Complex.norm_besselK_le`: `|K_ν(x)| ≤ e^{-(x-1)} · ½ ∫₀^∞ |t^(ν - 1) e^(-(t + 1/t)/2)| dt`
-  (that is `e^{-(x-1)} K_{Re ν}(1)`) for `x ≥ 1`.
+* `Complex.norm_besselK_le`: `|K_ν(x)| ≤ e^{-(x-1)} · ½ ∫₀^∞ |t^(ν - 1) e^(-(t + 1/t)/2)| dt` (that
+  is `e^{-(x-1)} K_{Re ν}(1)`) for `x ≥ 1`.
 * `Complex.besselK_ofReal_ne_zero`: `K_ν(x) ≠ 0` for real `ν` and `x > 0`.
 * `Complex.eq_div_mul_besselK_of_ode`: a solution of polynomial growth is `u(1) / K_ν(1) · K_ν`.
 -/
@@ -51,8 +51,8 @@ lemma norm_besselK_le (hx : 1 ≤ x) :
   simp only [norm_inv, RCLike.norm_ofNat] at *
   nlinarith [norm_nonneg (∫ t in Ioi 0, besselKIntegrand ν x t), exp_pos (-(x - 1))]
 
-/-- **The `K`-Bessel function of real order has no zero**: `K_r(x) ≠ 0` for real `r` and `x > 0`,
-as the integrand of `K_r(x)` is positive. -/
+/-- **The `K`-Bessel function of real order has no zero**: `K_r(x) ≠ 0` for real `r` and `x > 0`, as
+the integrand of `K_r(x)` is positive. -/
 lemma besselK_ofReal_ne_zero (r : ℝ) (hx : 0 < x) : besselK (r : ℂ) x ≠ 0 := by
   have h : ∀ t ∈ Ioi (0 : ℝ), besselKIntegrand (r : ℂ) x t =
       ((t ^ (r - 1) * rexp (-(x / 2) * (t + t⁻¹)) : ℝ) : ℂ) := by
@@ -89,10 +89,10 @@ lemma hasDerivAt_neg_besselK_add (hx : 0 < x) :
 
 variable {u u' u'' : ℝ → ℂ}
 
-/-- **The decaying solution of the modified Bessel equation is `K_ν`**: for real `ν`, a solution
-`u` of `x² u'' + x u' - (x² + ν²) u = 0` on `(0, ∞)` which grows at most polynomially at `∞`,
-with its derivative, is the multiple `u(1) / K_ν(1) · K_ν` of the `K`-Bessel function. The
-Wronskian `x (u K_ν' - u' K_ν)` is constant (Abel) and tends to `0` at `∞` (`K_ν` and `K_ν'` decay
+/-- **The decaying solution of the modified Bessel equation is `K_ν`**: for real `ν`, a solution `u`
+of `x² u'' + x u' - (x² + ν²) u = 0` on `(0, ∞)` which grows at most polynomially at `∞`, with its
+derivative, is the multiple `u(1) / K_ν(1) · K_ν` of the `K`-Bessel function. The Wronskian
+`x (u K_ν' - u' K_ν)` is constant (Abel) and tends to `0` at `∞` (`K_ν` and `K_ν'` decay
 exponentially, `norm_besselK_le`), so it vanishes and `u / K_ν` is constant (`K_ν` has no zero,
 `besselK_ofReal_ne_zero`). -/
 lemma eq_div_mul_besselK_of_ode (r : ℝ) (hu : ∀ x, 0 < x → HasDerivAt u (u' x) x)

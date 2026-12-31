@@ -4,13 +4,12 @@ import LeanBridge.ForMathlib.FieldTheory.GenericPolynomial
 # Generic polynomials with coefficients in a rational function field
 
 A generic polynomial for a finite group `G` over a field `K` (LMFDB `gg.generic_polynomial`) is a
-polynomial `f(t₁, …, tₙ, x)` with coefficients in the rational function field
-`K(t) = K(t₁, …, tₙ)`. Its specialisation `f(a₁, …, aₙ, x)` at a point `a ∈ Mⁿ` of a field
-`M ⊇ K` is only defined when the denominators of the coefficients of `f` do not vanish at `a`: it
-is then `F(a, x) / q(a)` for any denominator `q ∈ K[t]` of `f` with `q(a) ≠ 0`, `F = q f ∈ K[t][x]`,
-and this does not depend on `q`. The earlier `Polynomial.IsGenericPolynomial` treats monic
-polynomials with coefficients in `K[t]`, whose specialisations are always defined; it is the case
-of a monic polynomial of `IsGeneric`.
+polynomial `f(t₁, …, tₙ, x)` with coefficients in the rational function field `K(t) = K(t₁, …, tₙ)`.
+Its specialisation `f(a₁, …, aₙ, x)` at a point `a ∈ Mⁿ` of a field `M ⊇ K` is only defined when the
+denominators of the coefficients of `f` do not vanish at `a`: it is then `F(a, x) / q(a)` for any
+denominator `q ∈ K[t]` of `f` with `q(a) ≠ 0`, `F = q f ∈ K[t][x]`, and this does not depend on `q`.
+The earlier `Polynomial.IsGenericPolynomial` treats monic polynomials with coefficients in `K[t]`,
+whose specialisations are always defined; it is the case of a monic polynomial of `IsGeneric`.
 
 ## Main definitions
 
@@ -20,8 +19,8 @@ of a monic polynomial of `IsGeneric`.
 
 ## Main results
 
-* `Polynomial.IsSpecialisationAt.eq`: the specialisation of `f` at `a`, when it is defined, does
-  not depend on the choice of the denominator.
+* `Polynomial.IsSpecialisationAt.eq`: the specialisation of `f` at `a`, when it is defined, does not
+  depend on the choice of the denominator.
 * `Polynomial.isGenericPolynomial_iff`: a polynomial `f ∈ K[t][x]` is generic in the sense of
   `Polynomial.IsGenericPolynomial` exactly when it is monic and its image in `K(t)[x]` is generic.
 -/
@@ -48,8 +47,8 @@ def IsSpecialisationAt : Prop :=
     F.map (algebraMap _ _) = C (algebraMap _ _ q) * f ∧
     C (MvPolynomial.aeval a q) * g = F.map (MvPolynomial.aeval a).toRingHom
 
-/-- **The specialisation of a polynomial over `K(t)` is well defined**: two specialisations of
-`f` at the same point, computed with two denominators of `f` that do not vanish there, agree. -/
+/-- **The specialisation of a polynomial over `K(t)` is well defined**: two specialisations of `f`
+at the same point, computed with two denominators of `f` that do not vanish there, agree. -/
 lemma IsSpecialisationAt.eq (h : f.IsSpecialisationAt a g) (h' : f.IsSpecialisationAt a g') :
     g = g' := by
   rcases h with ⟨F, q, hq, hF, hg⟩
@@ -77,8 +76,8 @@ lemma isSpecialisationAt_map_iff :
   ⟨fun h ↦ h.eq <| isSpecialisationAt_map F, fun h ↦ h ▸ isSpecialisationAt_map F⟩
 
 variable (K f) in
-/-- A polynomial `f ∈ K(t₁, …, tₙ)[x]` is **generic** (LMFDB `gg.generic_polynomial`) for the
-group `G` over `K` if, with `L` the splitting field of `f` over `K(t)`, the field of fractions of
+/-- A polynomial `f ∈ K(t₁, …, tₙ)[x]` is **generic** (LMFDB `gg.generic_polynomial`) for the group
+`G` over `K` if, with `L` the splitting field of `f` over `K(t)`, the field of fractions of
 `K[t₁, …, tₙ]`:
 
 1. `L` is Galois over `K(t)` and regular over `K(t)` (LMFDB `gg.regular_extension`): every element
@@ -86,8 +85,8 @@ group `G` over `K` if, with `L` the splitting field of `f` over `K(t)`, the fiel
 2. `Gal(L/K(t)) ≅ G`;
 3. and 4. for every field `M ⊇ K` (of the universe of `K`) and every Galois extension `E/M` with
    `Gal(E/M) ≅ G`, there is a point `a ∈ Mⁿ` at which the specialisation `f(a, x)` is defined
-   (`Polynomial.IsSpecialisationAt`: no denominator of the coefficients of `f` vanishes at `a`)
-   and `E` is the splitting field of `f(a, x)` over `M`. -/
+   (`Polynomial.IsSpecialisationAt`: no denominator of the coefficients of `f` vanishes at `a`) and
+   `E` is the splitting field of `f(a, x)` over `M`. -/
 def IsGeneric : Prop :=
   IsGalois (FractionRing (MvPolynomial (Fin n) K)) f.SplittingField ∧
     algebraicClosure K f.SplittingField = ⊥ ∧ Nonempty (f.Gal ≃* G) ∧

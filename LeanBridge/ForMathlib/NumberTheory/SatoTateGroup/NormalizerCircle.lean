@@ -20,8 +20,8 @@ LMFDB lists it.
 
 * `WeierstrassCurve.not_connectedSpace_satoTateNU1` (LMFDB `st_group.components`): the Sato–Tate
   group `N(U(1))` is not connected.
-* `WeierstrassCurve.isMaximalSubgroup_satoTateTorus` (LMFDB `st_group.subgroups`): the circle
-  `U(1)` is a maximal subgroup of `N(U(1))`.
+* `WeierstrassCurve.isMaximalSubgroup_satoTateTorus` (LMFDB `st_group.subgroups`): the circle `U(1)`
+  is a maximal subgroup of `N(U(1))`.
 -/
 
 open Matrix

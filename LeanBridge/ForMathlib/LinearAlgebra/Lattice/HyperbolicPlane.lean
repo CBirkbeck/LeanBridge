@@ -13,22 +13,21 @@ coordinate power `hyperbolicPlane.coordinatePower (Fin r)`, `E₈^s` is Tau Ceti
 and `E₈(-1)^s` is its negative `-e8PowLattice s`.
 
 Over a field `K` of characteristic not `2` the hyperbolic plane is the quadratic space
-`QuadraticForm.gramHyperbolicPlane K` of the same Gram matrix, and Witt's decomposition writes
-every nondegenerate quadratic space as an anisotropic space plus copies of it.
+`QuadraticForm.gramHyperbolicPlane K` of the same Gram matrix, and Witt's decomposition writes every
+nondegenerate quadratic space as an anisotropic space plus copies of it.
 
 A hyperbolic pair `x, y` (`x · x = y · y = 0`, `x · y = 1`) of a lattice spans a copy of `U` that
 splits off orthogonally. Every indefinite even unimodular lattice has one, so it is `U ⊕ L₁` with
-`L₁` even unimodular. Two indefinite even unimodular lattices `L = U ⊕ L₁` and `T = U ⊕ T₁` of
-the same signature are isometric: `L₁ ⊕ I_{1,1}` and `T₁ ⊕ I_{1,1}` are odd, indefinite and
-unimodular with the same signature, hence isometric to the same `I_{p,q}`, and Milnor's
-cancellation step turns `L₁ ⊕ I_{1,1} ≅ T₁ ⊕ I_{1,1}` into `L₁ ⊕ U ≅ T₁ ⊕ U`. Hence an indefinite
-even unimodular lattice is `U^r ⊕ E₈^s` or `U^r ⊕ E₈(-1)^s`. For lattices in general the
-decomposition into an anisotropic lattice and copies of `U` fails: `I_{1,1} = ⟨1⟩ ⊕ ⟨-1⟩` is
-isotropic and odd.
+`L₁` even unimodular. Two indefinite even unimodular lattices `L = U ⊕ L₁` and `T = U ⊕ T₁` of the
+same signature are isometric: `L₁ ⊕ I_{1,1}` and `T₁ ⊕ I_{1,1}` are odd, indefinite and unimodular
+with the same signature, hence isometric to the same `I_{p,q}`, and Milnor's cancellation step turns
+`L₁ ⊕ I_{1,1} ≅ T₁ ⊕ I_{1,1}` into `L₁ ⊕ U ≅ T₁ ⊕ U`. Hence an indefinite even unimodular lattice is
+`U^r ⊕ E₈^s` or `U^r ⊕ E₈(-1)^s`. For lattices in general the decomposition into an anisotropic
+lattice and copies of `U` fails: `I_{1,1} = ⟨1⟩ ⊕ ⟨-1⟩` is isotropic and odd.
 
 Milnor's step: the even vectors of `E ⊕ I_{1,1}`, for `E` even unimodular, form a sublattice with
-exactly two even unimodular overlattices, both isometric to `E ⊕ U`; in the coordinates `(s, t)`
-of `I_{1,1}` they are given by `s - t ∈ 2ℤ` and by `s + t ∈ 2ℤ`. An isometry
+exactly two even unimodular overlattices, both isometric to `E ⊕ U`; in the coordinates `(s, t)` of
+`I_{1,1}` they are given by `s - t ∈ 2ℤ` and by `s + t ∈ 2ℤ`. An isometry
 `E ⊕ I_{1,1} ≅ E' ⊕ I_{1,1}` preserves the even vectors, so it carries the first overlattice of
 `E ⊕ I_{1,1}` onto one of the two of `E' ⊕ I_{1,1}`.
 
@@ -41,8 +40,8 @@ of `I_{1,1}` they are given by `s - t ∈ 2ℤ` and by `s + t ∈ 2ℤ`. An isom
 * `LeanBridge.nonempty_isometry_orthogonalSum_hyperbolicPlane`: Milnor's cancellation step.
 * `LeanBridge.nonempty_isometry_of_isEven_of_isUnimodular_of_isIndefinite`: indefinite even
   unimodular lattices of the same signature are isometric.
-* `LeanBridge.isEmpty_isometry_signedUnitLattice_orthogonalSum_coordinatePower`: `I_{1,1}` is not
-  an anisotropic lattice plus copies of `U`.
+* `LeanBridge.isEmpty_isometry_signedUnitLattice_orthogonalSum_coordinatePower`: `I_{1,1}` is not an
+  anisotropic lattice plus copies of `U`.
 * `TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_e8PowLattice` and
   `TauCeti.IntegralLattice.IsUnimodular.nonempty_isometry_orthogonalSum_neg_e8PowLattice`: an
   indefinite even unimodular lattice is `U^r ⊕ E₈^s` or `U^r ⊕ E₈(-1)^s`.
@@ -484,10 +483,10 @@ private lemma isUnimodular_hyperbolicPower (r : ℕ) :
       discriminant_orthogonalSum, hyperbolicPlane_discriminant,
       (isUnimodular_iff_discriminant_eq_one _).mp ih]
 
-/-- **The decomposition does not hold for lattices in general** (LMFDB
-`lattice.hyperbolic_plane`). The nondegenerate indefinite lattice `I_{1,1} = ⟨1⟩ ⊕ ⟨-1⟩` is not
-the orthogonal sum of an anisotropic lattice, for instance a definite one, and copies of the
-hyperbolic plane: it is isotropic and odd, while `U` is even. -/
+/-- **The decomposition does not hold for lattices in general** (LMFDB `lattice.hyperbolic_plane`).
+The nondegenerate indefinite lattice `I_{1,1} = ⟨1⟩ ⊕ ⟨-1⟩` is not the orthogonal sum of an
+anisotropic lattice, for instance a definite one, and copies of the hyperbolic plane: it is
+isotropic and odd, while `U` is even. -/
 lemma isEmpty_isometry_signedUnitLattice_orthogonalSum_coordinatePower (hM : M.norm.Anisotropic)
     (k : ℕ) : IsEmpty (Isometry (signedUnitLattice 1 1)
       (M.orthogonalSum (hyperbolicPlane.coordinatePower (Fin k)))) := by
@@ -586,8 +585,8 @@ variable {K X : Type*} [Field K] [AddCommGroup X] [Module K X]
 
 variable (K) in
 /-- The hyperbolic plane over a field `K`: the quadratic space of the Gram matrix `!![0, 1; 1, 0]`
-of the hyperbolic plane `U` (LMFDB `lattice.hyperbolic_plane`), with quadratic form
-`x ↦ 2 x₀ x₁`. -/
+of the hyperbolic plane `U` (LMFDB `lattice.hyperbolic_plane`), with quadratic form `x ↦ 2 x₀ x₁`.
+-/
 noncomputable def gramHyperbolicPlane : QuadraticForm K (Fin 2 → K) :=
   (Matrix.toBilin' !![(0 : K), 1; 1, 0]).toQuadraticMap
 
@@ -644,9 +643,8 @@ private lemma equivalent_presentedForm_hyperbolicPresentation (r : ℕ) :
     exact equivalent_gramHyperbolicPlane.symm
 
 /-- **Witt decomposition with the hyperbolic plane** (LMFDB `lattice.hyperbolic_plane`). Over a
-field of characteristic not `2`, a nondegenerate quadratic space is isometric to the orthogonal
-sum of an anisotropic quadratic space and some number of copies of the hyperbolic plane
-`U ⊗ K`. -/
+field of characteristic not `2`, a nondegenerate quadratic space is isometric to the orthogonal sum
+of an anisotropic quadratic space and some number of copies of the hyperbolic plane `U ⊗ K`. -/
 lemma exists_equivalent_prod_pi_gramHyperbolicPlane [Invertible (2 : K)] [FiniteDimensional K X]
     (Q : QuadraticForm K X) (hQ : Q.Nondegenerate) : ∃ (n m : ℕ) (A : QuadraticForm K (Fin n → K)),
       A.Anisotropic ∧ Q.Equivalent (A.prod (.pi fun _ : Fin m ↦ gramHyperbolicPlane K)) := by

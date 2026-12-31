@@ -36,17 +36,17 @@ which exists for every finite group.
 
 * `IsSimpleGroup.nonempty_mulEquiv_of_surjective_pi`: a simple quotient of a power of a simple group
   `S` is isomorphic to `S`.
-* `Subgroup.NormalSeries.IsChief.compositionFactorMultiplicity_eq` (LMFDB `group.chief_series`):
-  the composition factors do not depend on the chief series.
-* `Subgroup.NormalSeries.IsChief.compositionFactorMultiplicity_eq_sum` (LMFDB
-  `group.chief_series`): the composition factors are the simple groups `Sᵢ` of the chief factors
-  `Sᵢ ^ kᵢ`, with multiplicities `kᵢ`.
+* `Subgroup.NormalSeries.IsChief.compositionFactorMultiplicity_eq` (LMFDB `group.chief_series`): the
+  composition factors do not depend on the chief series.
+* `Subgroup.NormalSeries.IsChief.compositionFactorMultiplicity_eq_sum` (LMFDB `group.chief_series`):
+  the composition factors are the simple groups `Sᵢ` of the chief factors `Sᵢ ^ kᵢ`, with
+  multiplicities `kᵢ`.
 * `Subgroup.NormalSeries.exists_isChief` (LMFDB `group.chief_series`): a finite group has a chief
   series.
-* `Subgroup.IsMinimalNormal.exists_isSimpleGroup_mulEquiv_pi`: a minimal normal subgroup of a
-  finite group is isomorphic to `S ^ k` for a simple group `S`.
-* `Subgroup.NormalSeries.IsChief.exists_isSimpleGroup_mulEquiv_pi` (LMFDB `group.chief_series`):
-  the chief factors of a finite group are powers of simple groups.
+* `Subgroup.IsMinimalNormal.exists_isSimpleGroup_mulEquiv_pi`: a minimal normal subgroup of a finite
+  group is isomorphic to `S ^ k` for a simple group `S`.
+* `Subgroup.NormalSeries.IsChief.exists_isSimpleGroup_mulEquiv_pi` (LMFDB `group.chief_series`): the
+  chief factors of a finite group are powers of simple groups.
 -/
 
 namespace IsSimpleGroup
@@ -64,8 +64,8 @@ lemma mul_mulSingle_mul_inv (f : Fin k → S) (i : Fin k) (s : S) :
 variable [IsSimpleGroup S] [IsSimpleGroup T]
 
 /-- **A simple quotient of a power of a simple group `S` is isomorphic to `S`**: some coordinate
-copy of `S` is not killed by the quotient map, so it maps injectively, and onto a nontrivial
-normal subgroup of the simple quotient. -/
+copy of `S` is not killed by the quotient map, so it maps injectively, and onto a nontrivial normal
+subgroup of the simple quotient. -/
 lemma nonempty_mulEquiv_of_surjective_pi (φ : (Fin k → S) →* T) (hφ : Function.Surjective φ) :
     Nonempty (S ≃* T) := by
   classical
@@ -173,8 +173,8 @@ noncomputable def compositionFactorMultiplicity : ℕ :=
     ∑ i, if h : ∃ k, Nonempty (s.factor i ≃* (Fin k → T)) then Nat.find h else 0
   else 0
 
-/-- **The composition factors do not depend on the chief series** (LMFDB `group.chief_series`):
-two chief series give every group the same multiplicity, their factors being isomorphic up to a
+/-- **The composition factors do not depend on the chief series** (LMFDB `group.chief_series`): two
+chief series give every group the same multiplicity, their factors being isomorphic up to a
 permutation by the Jordan–Hölder theorem. -/
 lemma IsChief.compositionFactorMultiplicity_eq (h₁ : s₁.IsChief) (h₂ : s₂.IsChief) :
     s₁.compositionFactorMultiplicity T = s₂.compositionFactorMultiplicity T := by
@@ -276,8 +276,8 @@ lemma NormalSeries.exists_isChief [Finite G] : ∃ s : NormalSeries G, s.IsChief
 
 variable [Finite G]
 
-/-- **A minimal normal subgroup of a finite group is a power of a simple group**: it is the
-internal direct product of conjugates of a minimal normal subgroup `S` of `N`, which is simple. -/
+/-- **A minimal normal subgroup of a finite group is a power of a simple group**: it is the internal
+direct product of conjugates of a minimal normal subgroup `S` of `N`, which is simple. -/
 lemma IsMinimalNormal.exists_isSimpleGroup_mulEquiv_pi (hN : N.IsMinimalNormal) :
     ∃ (S : Subgroup N) (k : ℕ), IsSimpleGroup S ∧ Nonempty (N ≃* (Fin k → S)) := by
   classical

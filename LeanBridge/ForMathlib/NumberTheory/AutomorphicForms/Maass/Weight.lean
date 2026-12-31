@@ -6,9 +6,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 /-!
 # Maass forms of real weight with a multiplier system
 
-A Maass form of weight `k ∈ ℝ` and multiplier system `v` on a subgroup `Γ` of `GL(2, ℝ)` is a
-smooth function `f` on `ℍ` with `exp(-ik Arg(cz + d)) f(γz) = v(γ) f(z)` for every `γ ∈ Γ`, which
-is square-integrable on `Γ \ ℍ` and an eigenfunction of the weight `k` Laplacian
+A Maass form of weight `k ∈ ℝ` and multiplier system `v` on a subgroup `Γ` of `GL(2, ℝ)` is a smooth
+function `f` on `ℍ` with `exp(-ik Arg(cz + d)) f(γz) = v(γ) f(z)` for every `γ ∈ Γ`, which is
+square-integrable on `Γ \ ℍ` and an eigenfunction of the weight `k` Laplacian
 `Δ_k = y² (∂²/∂x² + ∂²/∂y²) - iky ∂/∂x`.
 
 For a holomorphic function `F` on `ℍ`, the function `f(z) = y^(k/2) F(z)`, `y = Im z`, is an
@@ -20,15 +20,15 @@ Maass form negates its weight and inverts its multiplier.
 
 * `UpperHalfPlane.maassLaplacian` (LMFDB `mf.maass.mwf.weight`): the weight `k` Laplacian.
 * `UpperHalfPlane.maassSlash` (LMFDB `mf.maass.mwf`): the unitary weight `k` slash action.
-* `UpperHalfPlane.IsMaassFormOfWeight` (LMFDB `mf.maass.mwf`, `mf.maass.mwf.weight`): Maass forms
-  of weight `k` and multiplier system `v`.
+* `UpperHalfPlane.IsMaassFormOfWeight` (LMFDB `mf.maass.mwf`, `mf.maass.mwf.weight`): Maass forms of
+  weight `k` and multiplier system `v`.
 
 ## Main results
 
 * `UpperHalfPlane.isMaassFormOfWeight_zero_iff`: the Maass forms of weight `0` with trivial
   multiplier are the Maass forms of weight `0` of `UpperHalfPlane.IsMaassForm`.
-* `UpperHalfPlane.IsMaassFormOfWeight.conj`: the complex conjugate of a Maass form of weight `k`
-  and multiplier `v` is a Maass form of weight `-k` and multiplier `v⁻¹`.
+* `UpperHalfPlane.IsMaassFormOfWeight.conj`: the complex conjugate of a Maass form of weight `k` and
+  multiplier `v` is a Maass form of weight `-k` and multiplier `v⁻¹`.
 * `UpperHalfPlane.maassLaplacian_im_rpow_mul`: `Δ_k (y^(k/2) F) = (k/2)(k/2 - 1) y^(k/2) F` for
   holomorphic `F`.
 -/
@@ -51,9 +51,9 @@ variable {Γ : Subgroup (GL (Fin 2) ℝ)} (k : ℝ) (f : ℂ → ℂ) {eigenvalu
 
 variable (z : ℂ) in
 /-- The **weight `k` Laplacian** (LMFDB `mf.maass.mwf.weight`)
-`Δ_k = y² (∂²/∂x² + ∂²/∂y²) - iky ∂/∂x` at `z = x + iy`, for the unitary slash action
-`maassSlash`. Its first part is `hyperbolicLaplacian`, with the sign convention of
-`mf.maass.mwf.laplacian` explained there. -/
+`Δ_k = y² (∂²/∂x² + ∂²/∂y²) - iky ∂/∂x` at `z = x + iy`, for the unitary slash action `maassSlash`.
+Its first part is `hyperbolicLaplacian`, with the sign convention of `mf.maass.mwf.laplacian`
+explained there. -/
 noncomputable def maassLaplacian : ℂ :=
   hyperbolicLaplacian f z - Complex.I * k * z.im * fderiv ℝ f z 1
 

@@ -46,11 +46,11 @@ namespace AlgebraicGeometry.Scheme
 
 variable (k : Type) [Field k] [Algebra k ℂ] (X : Scheme.{0}) [X.Over (Spec (.of k))]
 
-/-- The **complex points** `X(ℂ)` of a scheme `X` over a field `k`, for the embedding `k → ℂ`
-given by the algebra structure: the morphisms `Spec ℂ ⟶ X` over `Spec k`. They carry the analytic
-topology, the coarsest topology making the complex points of every open subscheme `U` an open set
-on which the regular functions on `U` are continuous
-(`ComplexPoint.isOpen_setOfPred_le_preimage`, `ComplexPoint.continuous_eval`). -/
+/-- The **complex points** `X(ℂ)` of a scheme `X` over a field `k`, for the embedding `k → ℂ` given
+by the algebra structure: the morphisms `Spec ℂ ⟶ X` over `Spec k`. They carry the analytic
+topology, the coarsest topology making the complex points of every open subscheme `U` an open set on
+which the regular functions on `U` are continuous (`ComplexPoint.isOpen_setOfPred_le_preimage`,
+`ComplexPoint.continuous_eval`). -/
 def ComplexPoint : Type :=
   {x : Spec (.of ℂ) ⟶ X // x.IsOver (Spec (.of k))}
 

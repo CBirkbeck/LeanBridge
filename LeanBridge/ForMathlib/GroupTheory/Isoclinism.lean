@@ -5,15 +5,14 @@ import Mathlib.Tactic.Group
 /-!
 # Isoclinism
 
-For a group `G` with centre `Z(G)` and commutator subgroup `G'`, the map
-`ω_G(x, y) = x⁻¹ y⁻¹ x y` from `G × G` to `G'` descends to `G / Z(G) × G / Z(G)`. An isoclinism
-between `G₁` and `G₂` is a pair of isomorphisms `φ : G₁ / Z(G₁) ≃* G₂ / Z(G₂)` and
-`σ : G₁' ≃* G₂'` with `σ ∘ ω_{G₁} = ω_{G₂} ∘ (φ × φ)`. Being isoclinic is an equivalence
-relation.
+For a group `G` with centre `Z(G)` and commutator subgroup `G'`, the map `ω_G(x, y) = x⁻¹ y⁻¹ x y`
+from `G × G` to `G'` descends to `G / Z(G) × G / Z(G)`. An isoclinism between `G₁` and `G₂` is a
+pair of isomorphisms `φ : G₁ / Z(G₁) ≃* G₂ / Z(G₂)` and `σ : G₁' ≃* G₂'` with
+`σ ∘ ω_{G₁} = ω_{G₂} ∘ (φ × φ)`. Being isoclinic is an equivalence relation.
 
 The LMFDB's convention `x⁻¹ y⁻¹ x y` for the commutator differs from Mathlib's
-`⁅x, y⁆ = x y x⁻¹ y⁻¹`; we follow the LMFDB (`Group.commutatorPairing x y = ⁅x⁻¹, y⁻¹⁆`). Since
-`φ` is a homomorphism the two conventions give the same isoclinisms.
+`⁅x, y⁆ = x y x⁻¹ y⁻¹`; we follow the LMFDB (`Group.commutatorPairing x y = ⁅x⁻¹, y⁻¹⁆`). Since `φ`
+is a homomorphism the two conventions give the same isoclinisms.
 
 ## Main definitions
 
@@ -25,8 +24,8 @@ The LMFDB's convention `x⁻¹ y⁻¹ x y` for the commutator differs from Mathl
 
 ## Main results
 
-* `Group.IsIsoclinic.refl`, `Group.IsIsoclinic.symm`, `Group.IsIsoclinic.trans`: being isoclinic
-  is an equivalence relation.
+* `Group.IsIsoclinic.refl`, `Group.IsIsoclinic.symm`, `Group.IsIsoclinic.trans`: being isoclinic is
+  an equivalence relation.
 -/
 
 open Subgroup
@@ -62,8 +61,8 @@ lemma commutatorPairing_mul_mul (a c : G) {z w : G} (hz : z ∈ center G) (hw : 
     mem_center_iff.mp hw c, h₂, inv_mul_mul_eq_of_mem_center hw]
 
 variable (G) in
-/-- The commutator map `ω_G : G / Z(G) × G / Z(G) → G'`, `(x, y) ↦ x⁻¹ y⁻¹ x y`, well defined
-since the commutator only depends on its arguments modulo the centre (LMFDB `group.isoclinism`). -/
+/-- The commutator map `ω_G : G / Z(G) × G / Z(G) → G'`, `(x, y) ↦ x⁻¹ y⁻¹ x y`, well defined since
+the commutator only depends on its arguments modulo the centre (LMFDB `group.isoclinism`). -/
 def centralCommutatorMap : G ⧸ center G → G ⧸ center G → commutator G :=
   Quotient.lift₂ commutatorPairing fun a₁ a₂ b₁ b₂ h₁ h₂ =>
     (commutatorPairing_mul_mul a₁ a₂ (QuotientGroup.leftRel_apply.mp h₁)
@@ -105,8 +104,8 @@ structure Isoclinism where
     centralCommutatorMap H (centralQuotientEquiv x) (centralQuotientEquiv y)
 
 variable (G H) in
-/-- Two groups are **isoclinic** if there is an isoclinism between them (LMFDB
-`group.isoclinism`). -/
+/-- Two groups are **isoclinic** if there is an isoclinism between them (LMFDB `group.isoclinism`).
+-/
 def IsIsoclinic : Prop :=
   Nonempty (Isoclinism G H)
 

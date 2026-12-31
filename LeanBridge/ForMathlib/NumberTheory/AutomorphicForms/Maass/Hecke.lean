@@ -4,10 +4,10 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.UpperHalfPlane
 # Hecke operators on Maass forms of weight zero
 
 For a prime `p ∤ N`, the Hecke operator on functions on the upper half-plane is
-`(T_p f)(z) = p^{-1/2} (f(pz) + ∑_{j < p} f((z + j)/p))`, normalised so that the Fourier
-coefficient `a(p)` of a Hecke eigenform with `a(1) = 1` is its eigenvalue, as in the LMFDB knowls
-`mf.maass.mwf.fourierexpansion` and `mf.maass.mwf.coefficients`. Each term is the composition of
-`f` with a real affine map `z ↦ cz + b`, `c > 0`, an isometry of `ℍ`, so `T_p` commutes with the
+`(T_p f)(z) = p^{-1/2} (f(pz) + ∑_{j < p} f((z + j)/p))`, normalised so that the Fourier coefficient
+`a(p)` of a Hecke eigenform with `a(1) = 1` is its eigenvalue, as in the LMFDB knowls
+`mf.maass.mwf.fourierexpansion` and `mf.maass.mwf.coefficients`. Each term is the composition of `f`
+with a real affine map `z ↦ cz + b`, `c > 0`, an isometry of `ℍ`, so `T_p` commutes with the
 hyperbolic Laplacian.
 
 ## Main definitions
@@ -52,8 +52,8 @@ lemma fderiv_ofReal_mul (c : ℝ) (w : ℂ) :
     rw [h]
     exact fderiv_const_smul_of_invertible c
 
-/-- **The hyperbolic Laplacian commutes with real affine maps** `z ↦ cz + b`, which for `c > 0`
-are isometries of `ℍ`. -/
+/-- **The hyperbolic Laplacian commutes with real affine maps** `z ↦ cz + b`, which for `c > 0` are
+isometries of `ℍ`. -/
 lemma hyperbolicLaplacian_comp_affine (c b : ℝ) :
     hyperbolicLaplacian (fun u ↦ f (c * u + b)) z = hyperbolicLaplacian f (c * z + b) := by
   simp only [hyperbolicLaplacian, fderiv_comp_affine_apply]
@@ -153,8 +153,8 @@ lemma hyperbolicLaplacian_maassHeckeOperator (hp : p ≠ 0) (hf : ContDiffOn ℝ
   · exact (contDiffAt_comp_affine hf hp' 0 hz).add <|
       ContDiffAt.sum fun j _ ↦ contDiffAt_comp_affine hf (inv_pos.mpr hp') _ hz
 
-/-- **`T_p` preserves the eigenspaces of the hyperbolic Laplacian**: if `(Δ + λ) f = 0` on `ℍ`,
-then `(Δ + λ) T_p f = 0` on `ℍ`. -/
+/-- **`T_p` preserves the eigenspaces of the hyperbolic Laplacian**: if `(Δ + λ) f = 0` on `ℍ`, then
+`(Δ + λ) T_p f = 0` on `ℍ`. -/
 lemma hyperbolicLaplacian_maassHeckeOperator_add_mul_eq_zero (hp : p ≠ 0)
     (hf : ContDiffOn ℝ 2 f {w | 0 < w.im})
     (h : ∀ w : ℂ, 0 < w.im → hyperbolicLaplacian f w + eigenvalue * f w = 0) (hz : 0 < z.im) :
@@ -170,10 +170,10 @@ lemma hyperbolicLaplacian_maassHeckeOperator_add_mul_eq_zero (hp : p ≠ 0)
 
 variable (f N eigenvalue heckeEigenvalue) in
 /-- A **Maass Hecke eigenform** of weight `0` on `Γ₀(N)`, with Laplace eigenvalue `λ` and Hecke
-eigenvalues `λ_p` (LMFDB `mf.maass.mwf.fourierexpansion`, `mf.maass.mwf.coefficients`): a Maass
-form of weight `0` on `Γ₀(N)` with eigenvalue `λ` (`IsMaassForm`) that does not vanish identically
-on `ℍ` and satisfies `T_p f = λ_p f` on `ℍ` for every prime `p ∤ N`, with `T_p` the
-`maassHeckeOperator`. Only the values `λ_p` at primes `p ∤ N` matter, and they are unique
+eigenvalues `λ_p` (LMFDB `mf.maass.mwf.fourierexpansion`, `mf.maass.mwf.coefficients`): a Maass form
+of weight `0` on `Γ₀(N)` with eigenvalue `λ` (`IsMaassForm`) that does not vanish identically on `ℍ`
+and satisfies `T_p f = λ_p f` on `ℍ` for every prime `p ∤ N`, with `T_p` the `maassHeckeOperator`.
+Only the values `λ_p` at primes `p ∤ N` matter, and they are unique
 (`IsMaassHeckeEigenform.heckeEigenvalue_eq`). -/
 def IsMaassHeckeEigenform : Prop :=
   IsMaassForm ((Gamma0 N).map (SpecialLinearGroup.mapGL ℝ)) f eigenvalue ∧

@@ -22,11 +22,10 @@ concatenation of three components.
    (`WeierstrassCurve.reducedMinimalModel`), and the isomorphism class index of `E` is its position
    in that order, counted from `1`.
 
-The two indices are defined here as the numbers of isogeny classes, and of isomorphism classes,
-that come before `E`. That they are finite and give the LMFDB ordering rests on theorems not proved
-here: the isogeny classes of a given conductor are finite in number (Shafarevich), isogenous
-curves have the same conductor and `L`-series, and non-isogenous curves different `L`-series
-(Faltings).
+The two indices are defined here as the numbers of isogeny classes, and of isomorphism classes, that
+come before `E`. That they are finite and give the LMFDB ordering rests on theorems not proved here:
+the isogeny classes of a given conductor are finite in number (Shafarevich), isogenous curves have
+the same conductor and `L`-series, and non-isogenous curves different `L`-series (Faltings).
 
 ## Main definitions
 
@@ -68,8 +67,8 @@ def isogenyClassLetters (n : ℕ) : String :=
 
 /-- The **isomorphism class index** (LMFDB `ec.q.lmfdb_label`) of an elliptic curve `E` over `ℚ`:
 the position, counted from `1`, of `E` in its isogeny class when the curves of the class are sorted
-lexicographically by the coefficient vectors `[a₁, a₂, a₃, a₄, a₆]` (`coeffVector`) of their
-reduced minimal equations (`WeierstrassCurve.reducedMinimalModel`). -/
+lexicographically by the coefficient vectors `[a₁, a₂, a₃, a₄, a₆]` (`coeffVector`) of their reduced
+minimal equations (`WeierstrassCurve.reducedMinimalModel`). -/
 noncomputable def lmfdbIsomorphismClassIndex : ℕ :=
   1 + Set.ncard {c ∈ E.isogenyClass | ∃ (E' : WeierstrassCurve ℚ) (_ : E'.IsElliptic), ⟦E'⟧ = c ∧
     toLex E'.reducedMinimalModel.coeffVector < toLex E.reducedMinimalModel.coeffVector}

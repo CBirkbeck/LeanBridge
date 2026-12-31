@@ -10,9 +10,9 @@ The Faltings height of an elliptic curve `E` over `ℚ` (LMFDB `ec.q.faltings_he
 `h(E) = -(1/2) log A`,
 
 where `A` is the covolume of the Néron lattice of `E`, the period lattice of the invariant
-differential of a global minimal model (LMFDB `ec.q.period_lattice`). Here the global minimal
-model is Tau Ceti's reduced minimal model `WeierstrassCurve.reducedMinimalModel`, and the covolume
-is `WeierstrassCurve.periodCovolume`, the area of `E(ℂ)` for the form `(i/2) ω ∧ ω̄`. The stable
+differential of a global minimal model (LMFDB `ec.q.period_lattice`). Here the global minimal model
+is Tau Ceti's reduced minimal model `WeierstrassCurve.reducedMinimalModel`, and the covolume is
+`WeierstrassCurve.periodCovolume`, the area of `E(ℂ)` for the form `(i/2) ω ∧ ω̄`. The stable
 Faltings height is
 
 `h_stable(E) = (1/12) (log denom(j) - log |Δ|) - (1/2) log A`,
@@ -31,15 +31,14 @@ to be the covolume `ZLattice.covolume` of the period lattices themselves;
 ## Main definitions
 
 * `WeierstrassCurve.faltingsHeight`: the Faltings height (LMFDB `ec.q.faltings_height`).
-* `WeierstrassCurve.stableFaltingsHeight`: the stable Faltings height
-  (LMFDB `ec.q.faltings_height`).
+* `WeierstrassCurve.stableFaltingsHeight`: the stable Faltings height (LMFDB
+  `ec.q.faltings_height`).
 
 ## Main results
 
-* `WeierstrassCurve.faltingsHeight_variableChange`: the Faltings height is an isomorphism
-  invariant.
-* `WeierstrassCurve.stableFaltingsHeight_variableChange`: the stable Faltings height does not
-  depend on the model.
+* `WeierstrassCurve.faltingsHeight_variableChange`: the Faltings height is an isomorphism invariant.
+* `WeierstrassCurve.stableFaltingsHeight_variableChange`: the stable Faltings height does not depend
+  on the model.
 * `WeierstrassCurve.stableFaltingsHeight_eq_faltingsHeight_add`: the stable height is the Faltings
   height plus `(1/12) (log denom(j) - log |Δ_min|)`.
 * `WeierstrassCurve.IsSemistable.stableFaltingsHeight_eq`: the two heights agree on a semistable

@@ -4,9 +4,9 @@ import ProofWidgets.Component.HtmlDisplay
 /-! # The `lookup` tactic
 
 `lookup` reads the local hypotheses and the goal, translates them into a SQL query against LMFDB
-that searches for a *counterexample* (a database object that satisfies every hypothesis but
-violates the goal), and reports it if one is found. It never closes the goal: a hit shows the
-statement is false, and a miss is only evidence, since the database is not exhaustive.
+that searches for a *counterexample* (a database object that satisfies every hypothesis but violates
+the goal), and reports it if one is found. It never closes the goal: a hit shows the statement is
+false, and a miss is only evidence, since the database is not exhaustive.
 
 The vocabulary lives in `LeanBridge.Lookup.Basic` and the table registry in
 `LeanBridge.Lookup.Tables`; this file wires them into the query, the report, and the tactic. -/
@@ -41,14 +41,13 @@ def runSql (sql : String) : MetaM Json := do
 
 /-! ## Dispatch: translating a `Prop` to a SQL condition -/
 
-/-- Find the scalar column an expression denotes, and its table, across every table's
-recognisers. -/
+/-- Find the scalar column an expression denotes, and its table, across every table's recognisers.
+-/
 def findScalar (e : Expr) : Option (Column × String) :=
   tables.findSome? fun t => (t.scalars.findSome? (· e)).map (·, t.table)
 
-/-- A column compared against an integer literal. For a signed column (`sign * |·|`), the
-comparison case-splits on the sign to hit the indexed `abs` column instead of the non-indexable
-product. -/
+/-- A column compared against an integer literal. For a signed column (`sign * |·|`), the comparison
+case-splits on the sign to hit the indexed `abs` column instead of the non-indexable product. -/
 def colVsLit (c : Column) (table : String) (cmp : Cmp) (k : Int) : Cond :=
   let core := match c.signed? with
     | some (signCol, absCol) =>
@@ -71,10 +70,10 @@ def toSqlCondCmp (cmp : Cmp) (a b : Expr) : Option Cond :=
 def combineCond (op : String) (a b : Cond) : Cond :=
   { sql := s!"(({a.sql}) {op} ({b.sql}))", refs := a.refs ++ b.refs, table := a.table <|> b.table }
 
-/-- Translate a `Prop` into a SQL condition; `pos := false` translates its negation. The negation
-is pushed onto the operator, boolean value, or connective instead of an SQL `NOT (...)`, to keep
-the query index-friendly. `Not` flips polarity, `Nonempty` is transparent, `∧`/`∨` go through by
-De Morgan. -/
+/-- Translate a `Prop` into a SQL condition; `pos := false` translates its negation. The negation is
+pushed onto the operator, boolean value, or connective instead of an SQL `NOT (...)`, to keep the
+query index-friendly. `Not` flips polarity, `Nonempty` is transparent, `∧`/`∨` go through by De
+Morgan. -/
 partial def toCond (pos : Bool) (e : Expr) : Option Cond :=
   match_expr e with
   | False => some { sql := if pos then "FALSE" else "TRUE" }
@@ -107,9 +106,8 @@ def dedupRefs (refs : Array (String × String)) : Array (String × String) := Id
       out := out.push (name, expr)
   return out
 
-/-- Build the counterexample query: the label, the descriptive data, and the actual values of
-every referenced quantity (cast to text, since the endpoint cannot serialise bignum columns
-directly). -/
+/-- Build the counterexample query: the label, the descriptive data, and the actual values of every
+referenced quantity (cast to text, since the endpoint cannot serialise bignum columns directly). -/
 def buildQuery (info : TableInfo) (conds : Array String) (items : Array (String × String)) :
     String := Id.run do
   let mut selects : Array String := #[s!"{info.labelCol} AS label"] ++ info.descSelects
@@ -151,9 +149,9 @@ def reportAlt (info : TableInfo) (row : Json) (items : Array (String × String))
 
 /-! ## The tactic -/
 
-/-- Translate the context hypotheses into SQL conditions. If a hypothesis is a comparison we
-can't translate, warn and drop it: ignoring it silently would weaken any "no counterexample"
-conclusion. -/
+/-- Translate the context hypotheses into SQL conditions. If a hypothesis is a comparison we can't
+translate, warn and drop it: ignoring it silently would weaken any "no counterexample" conclusion.
+-/
 def collectHypotheses : TacticM (Array Cond) := do
   let mut out : Array Cond := #[]
   for ldecl in ← getLCtx do
@@ -167,8 +165,8 @@ def collectHypotheses : TacticM (Array Cond) := do
           (couldn't translate it to a SQL condition, so the search ignores this constraint)."
   return out
 
-/-- Peel leading non-dependent implications `a₁ → ⋯ → b` into the antecedents `#[a₁, …]`
-(treated as extra hypotheses) and the final consequent `b`. -/
+/-- Peel leading non-dependent implications `a₁ → ⋯ → b` into the antecedents `#[a₁, …]` (treated as
+extra hypotheses) and the final consequent `b`. -/
 partial def peelImplications : Expr → Array Expr × Expr
   | e@(.forallE _ a b _) =>
       if b.hasLooseBVars then (#[], e)

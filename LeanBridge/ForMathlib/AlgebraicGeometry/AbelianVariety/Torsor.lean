@@ -9,18 +9,18 @@ A principal homogeneous space, or torsor, of an abelian variety `A` over a field
 `X` over `k` with an action of `A` such that `X_{k̄}`, with the induced action of `A_{k̄}`, is
 isomorphic to `A_{k̄}` acting on itself by translation, where `k̄` is a separable closure of `k`.
 
-An action of `A` on `X` is Mathlib's `ModObj A X` in the cartesian monoidal category of schemes
-over `Spec k`. An `A_{k̄}`-equivariant isomorphism `A_{k̄} → X_{k̄}` is the orbit map `a ↦ a • x`
-of the image `x ∈ X(k̄)` of the identity, and conversely; so the condition says that for some
-point `x : Spec k̄ → X` over `k`, the morphism `A ×_k Spec k̄ → X ×_k Spec k̄`,
-`(a, t) ↦ (a • x(t), t)`, is an isomorphism. This is how we state it, without base-changing the
-action. The bijection with `H¹(k, A)` and the equivalent triviality conditions are not formalised.
+An action of `A` on `X` is Mathlib's `ModObj A X` in the cartesian monoidal category of schemes over
+`Spec k`. An `A_{k̄}`-equivariant isomorphism `A_{k̄} → X_{k̄}` is the orbit map `a ↦ a • x` of the
+image `x ∈ X(k̄)` of the identity, and conversely; so the condition says that for some point
+`x : Spec k̄ → X` over `k`, the morphism `A ×_k Spec k̄ → X ×_k Spec k̄`, `(a, t) ↦ (a • x(t), t)`,
+is an isomorphism. This is how we state it, without base-changing the action. The bijection with
+`H¹(k, A)` and the equivalent triviality conditions are not formalised.
 
 ## Main definitions
 
 * `TauCeti.AlgebraicGeometry.AbelianVariety.sepClosureOver`: `Spec k̄` as a scheme over `k`.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.orbitMap`: the morphism
-  `A ×_k Spec k̄ → X ×_k Spec k̄`, `(a, t) ↦ (a • x(t), t)`, of a point `x ∈ X(k̄)`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.orbitMap`: the morphism `A ×_k Spec k̄ → X ×_k Spec k̄`,
+  `(a, t) ↦ (a • x(t), t)`, of a point `x ∈ X(k̄)`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.IsPrincipalHomogeneousSpace` (LMFDB `ag.torsor`):
   principal homogeneous spaces of `A`.
 -/

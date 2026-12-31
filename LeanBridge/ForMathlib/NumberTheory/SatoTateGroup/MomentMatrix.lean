@@ -4,18 +4,18 @@ import LeanBridge.ForMathlib.NumberTheory.SatoTateGroup.Basic
 # Moment matrices of Sato–Tate groups
 
 The moment matrix of a Sato–Tate group `G` (LMFDB `st_group.moment_matrix`) is the matrix of the
-moments `E[χᵢ χⱼ]` over `G`, for its Haar probability measure, of the irreducible characters `χᵢ`
-of its ambient group, and its diagonal is the vector of the `E[χᵢ²]`.
+moments `E[χᵢ χⱼ]` over `G`, for its Haar probability measure, of the irreducible characters `χᵢ` of
+its ambient group, and its diagonal is the vector of the `E[χᵢ²]`.
 
-In odd weight the ambient group is `USp(2g)`. Its irreducible characters are indexed by the
-dominant weights `λ = c₁ ω₁ + ⋯ + c_g ω_g`, `ω_k` the `k`-th fundamental weight, which the LMFDB
-writes as the monomials `e₁^{c₁} ⋯ e_g^{c_g}` in the elementary symmetric functions; as a partition
-`λᵢ = cᵢ + ⋯ + c_g`, and its conjugate partition `λ'` has the part `k` with multiplicity `c_k`.
-The character of highest weight `λ` at a matrix with eigenvalues `x₁^{±1}, …, x_g^{±1}` is the
-symplectic Schur function `sp_λ = det(e_{λ'ᵢ - i + j} - e_{λ'ᵢ - i - j})_{1 ≤ i, j ≤ λ₁}` of
-Koike and Terada, `e_k` the elementary symmetric functions of the eigenvalues, which agrees with
-Weyl's character formula (`SatoTateGroup.symplecticSchur_mul_det`), and these functions are exactly
-the irreducible characters of `USp(2g)` (`SatoTateGroup.HasSymplecticMonomial.ambientCharacter_eq`,
+In odd weight the ambient group is `USp(2g)`. Its irreducible characters are indexed by the dominant
+weights `λ = c₁ ω₁ + ⋯ + c_g ω_g`, `ω_k` the `k`-th fundamental weight, which the LMFDB writes as
+the monomials `e₁^{c₁} ⋯ e_g^{c_g}` in the elementary symmetric functions; as a partition
+`λᵢ = cᵢ + ⋯ + c_g`, and its conjugate partition `λ'` has the part `k` with multiplicity `c_k`. The
+character of highest weight `λ` at a matrix with eigenvalues `x₁^{±1}, …, x_g^{±1}` is the
+symplectic Schur function `sp_λ = det(e_{λ'ᵢ - i + j} - e_{λ'ᵢ - i - j})_{1 ≤ i, j ≤ λ₁}` of Koike
+and Terada, `e_k` the elementary symmetric functions of the eigenvalues, which agrees with Weyl's
+character formula (`SatoTateGroup.symplecticSchur_mul_det`), and these functions are exactly the
+irreducible characters of `USp(2g)` (`SatoTateGroup.HasSymplecticMonomial.ambientCharacter_eq`,
 `SatoTateGroup.exists_ambientCharacter_eq_symplecticSchur`,
 `SatoTateGroup.exists_symplecticSchur_eq_ambientCharacter`). Each is an integer polynomial in the
 coefficients `aᵢ = (-1)ⁱ eᵢ` of the characteristic polynomial, as the knowl says. The LMFDB orders
@@ -38,12 +38,12 @@ irreducible characters of `O(d)` (`SatoTateGroup.isLinearOrder_isBeforeInMomentM
 
 ## Main definitions
 
-* `SatoTateGroup.highestWeight` and `SatoTateGroup.conjugateHighestWeight`: the partition `λ` of
-  the dominant weight with exponent vector `c`, and its conjugate `λ'`.
+* `SatoTateGroup.highestWeight` and `SatoTateGroup.conjugateHighestWeight`: the partition `λ` of the
+  dominant weight with exponent vector `c`, and its conjugate `λ'`.
 * `SatoTateGroup.symplecticSchur`: the symplectic Schur function `sp_λ` of a multiset of
   eigenvalues.
-* `SatoTateGroup.symplecticCharacter` (LMFDB `st_group.moment_matrix`): the irreducible character
-  of `USp(2g)` of highest weight `λ`, as a random variable on a Sato–Tate group.
+* `SatoTateGroup.symplecticCharacter` (LMFDB `st_group.moment_matrix`): the irreducible character of
+  `USp(2g)` of highest weight `λ`, as a random variable on a Sato–Tate group.
 * `SatoTateGroup.symplecticMomentMatrix` (LMFDB `st_group.moment_matrix`): the moment matrix in odd
   weight, indexed by the exponent vectors, whose diagonal (`Matrix.diag`) is the vector of the
   `E[χ²]`.

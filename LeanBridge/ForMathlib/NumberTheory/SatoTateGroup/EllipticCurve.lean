@@ -12,15 +12,15 @@ the group explicitly, and this is what is formalised here: the Sato–Tate group
 
 * `SU(2)` if `E` has no complex multiplication, even over an algebraic closure of `K`;
 * `U(1)`, the knowl's `SO(2)`, if `E` has complex multiplication defined over `K`;
-* the normaliser `N(U(1))` of `U(1)` in `SU(2)` if `E` has potential complex multiplication that
-  is not defined over `K`.
+* the normaliser `N(U(1))` of `U(1)` in `SU(2)` if `E` has potential complex multiplication that is
+  not defined over `K`.
 
 The groups are Sato–Tate groups of weight `1` and degree `2` in the sense of LeanBridge's
 `SatoTateGroup`, closed subgroups of the unitary group `U(2)` inside the ambient group
 `USp(2) = SU(2)`, with the embeddings of the LMFDB: `U(1)` is the circle of diagonal matrices
-`diag(u, ū)`, conjugate in `SU(2)` to the rotation group `SO(2)`, and `N(U(1))` is
-`U(1) ∪ J U(1)`, the circle and the antidiagonal matrices `(0, u; -ū, 0)`, where
-`J = (0, 1; -1, 0)`, which is the normaliser of `U(1)` in `SU(2)`.
+`diag(u, ū)`, conjugate in `SU(2)` to the rotation group `SO(2)`, and `N(U(1))` is `U(1) ∪ J U(1)`,
+the circle and the antidiagonal matrices `(0, u; -ū, 0)`, where `J = (0, 1; -1, 0)`, which is the
+normaliser of `U(1)` in `SU(2)`.
 
 ## Main definitions
 
@@ -34,10 +34,9 @@ The groups are Sato–Tate groups of weight `1` and degree `2` in the sense of L
 * `WeierstrassCurve.mem_satoTateSU2_iff`: the ambient group `USp(2)` is `SU(2)`.
 * `WeierstrassCurve.satoTateTorusNormalizer_eq_normalizer_inf_ambientGroup`: `U(1) ∪ J U(1)` is the
   normaliser of `U(1)` in `SU(2)`.
-* `WeierstrassCurve.satoTateGroup_of_not_hasGeometricCM`,
-  `WeierstrassCurve.satoTateGroup_of_hasCM` and
-  `WeierstrassCurve.satoTateGroup_of_not_hasCM_of_hasGeometricCM`: the Sato–Tate group is `SU(2)`
-  without potential complex multiplication, `U(1)` with complex multiplication over `K`, and
+* `WeierstrassCurve.satoTateGroup_of_not_hasGeometricCM`, `WeierstrassCurve.satoTateGroup_of_hasCM`
+  and `WeierstrassCurve.satoTateGroup_of_not_hasCM_of_hasGeometricCM`: the Sato–Tate group is
+  `SU(2)` without potential complex multiplication, `U(1)` with complex multiplication over `K`, and
   `N(U(1))` with potential complex multiplication not defined over `K`.
 -/
 
@@ -182,9 +181,9 @@ def satoTateU1 : SatoTateGroup where
   le_ambientGroup U hU :=
     (mem_ambientGroup_one_two_iff U).mpr (det_eq_one_of_isSatoTateTorusMatrix hU)
 
-/-- The Sato–Tate group **`N(U(1))`** (LMFDB `ag.sato_tate_group`) of weight `1` and degree `2`:
-the normaliser `U(1) ∪ J U(1)` of the circle `U(1)` in `SU(2)`, the Sato–Tate group of an elliptic
-curve with potential complex multiplication not defined over its field of definition. -/
+/-- The Sato–Tate group **`N(U(1))`** (LMFDB `ag.sato_tate_group`) of weight `1` and degree `2`: the
+normaliser `U(1) ∪ J U(1)` of the circle `U(1)` in `SU(2)`, the Sato–Tate group of an elliptic curve
+with potential complex multiplication not defined over its field of definition. -/
 def satoTateNU1 : SatoTateGroup where
   weight := 1
   degree := 2
@@ -226,9 +225,9 @@ lemma mem_normalizer_of_isSatoTateAntidiagonalMatrix (hU : IsSatoTateAntidiagona
   rw [show V = U⁻¹ * (U * V * U⁻¹) * U by group]
   exact (hU.star.mul_torus hV).mul hU
 
-/-- **`N(U(1)) = U(1) ∪ J U(1)` is the normaliser of `U(1)` in `SU(2)`**, the ambient group
-`USp(2)` (`mem_satoTateSU2_iff`): an element of `SU(2)` that normalises the circle conjugates
-`diag(i, -i)` to a diagonal matrix, so it is diagonal or antidiagonal. -/
+/-- **`N(U(1)) = U(1) ∪ J U(1)` is the normaliser of `U(1)` in `SU(2)`**, the ambient group `USp(2)`
+(`mem_satoTateSU2_iff`): an element of `SU(2)` that normalises the circle conjugates `diag(i, -i)`
+to a diagonal matrix, so it is diagonal or antidiagonal. -/
 lemma satoTateTorusNormalizer_eq_normalizer_inf_ambientGroup :
     satoTateTorusNormalizer = Subgroup.normalizer satoTateTorus ⊓ ambientGroup 1 2 := by
   ext U

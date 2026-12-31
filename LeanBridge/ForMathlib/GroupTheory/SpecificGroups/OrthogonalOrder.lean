@@ -39,9 +39,8 @@ as this polynomial has no root. As `SO(Q)` has index `2` in `O(Q)`, the groups `
   the orders of `O(2m + 1, q)`, `O⁺(2m + 2, q)` and `O⁻(2m + 2, q)`. For every `q`, the orders of
   `O⁺(2m + 2, q)` and `O⁻(2m + 2, q)` are in `OrthogonalOrderTwo.lean`.
 * `QuadraticForm.isEmpty_orthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm_of_invertible_two`,
-  `isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm_of_invertible_two`
-  (LMFDB `group.lie_type`): `O⁺(n, q) ≇ O⁻(n, q)` and `SO⁺(n, q) ≇ SO⁻(n, q)` for every even
-  `n ≥ 2`.
+  `isEmpty_specialOrthogonalGroup_hyperbolicForm_mulEquiv_ellipticForm_of_invertible_two` (LMFDB
+  `group.lie_type`): `O⁺(n, q) ≇ O⁻(n, q)` and `SO⁺(n, q) ≇ SO⁻(n, q)` for every even `n ≥ 2`.
 
 ## References
 

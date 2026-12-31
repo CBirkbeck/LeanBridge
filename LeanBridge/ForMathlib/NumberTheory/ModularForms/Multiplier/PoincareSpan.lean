@@ -3,19 +3,18 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Multiplier.PoincareUnfold
 /-!
 # Poincaré series span the cusp forms
 
-The `m`-th Poincaré series `P_m` (`m ≥ 1`) of weight `k` and multiplier `v` on `G ≤ SL(2, ℤ)` at
-the cusp `s = γ_s ∞` of width `w` (LMFDB `specialfunction.poincare`) span every
-finite-dimensional space `V` of forms containing them on which the unfolding applies: if `V`
-were larger than their span `W`, the linear map `f ↦ (∫_D conj(b_i) f y^k dμ)_i` on `V`, for a
-basis `(b_i)` of `W`, would have a nonzero kernel, whose elements are orthogonal to `W`, hence to
-every `P_m`, hence zero, by the unfolding: the Petersson product of `f` with `P_m` is a nonzero
-multiple of the `m`-th Fourier coefficient of `f`. No definiteness of the Petersson product is
-needed. For `V` the cusp forms of weight `k ≥ 3` and multiplier `v`, this is the LMFDB's statement
-that the Poincaré series generate the cusp forms, under the hypotheses that the space is
-finite-dimensional and that its elements have Fourier expansions without constant term at `s` and
-integrable Petersson integrands, standard facts about cusp forms, proved for every multiplier on a
-subgroup of finite index in `PoincareSpanMultiplier.lean`. A fundamental domain `D` exists for
-every `G` (Tau Ceti's
+The `m`-th Poincaré series `P_m` (`m ≥ 1`) of weight `k` and multiplier `v` on `G ≤ SL(2, ℤ)` at the
+cusp `s = γ_s ∞` of width `w` (LMFDB `specialfunction.poincare`) span every finite-dimensional space
+`V` of forms containing them on which the unfolding applies: if `V` were larger than their span `W`,
+the linear map `f ↦ (∫_D conj(b_i) f y^k dμ)_i` on `V`, for a basis `(b_i)` of `W`, would have a
+nonzero kernel, whose elements are orthogonal to `W`, hence to every `P_m`, hence zero, by the
+unfolding: the Petersson product of `f` with `P_m` is a nonzero multiple of the `m`-th Fourier
+coefficient of `f`. No definiteness of the Petersson product is needed. For `V` the cusp forms of
+weight `k ≥ 3` and multiplier `v`, this is the LMFDB's statement that the Poincaré series generate
+the cusp forms, under the hypotheses that the space is finite-dimensional and that its elements have
+Fourier expansions without constant term at `s` and integrable Petersson integrands, standard facts
+about cusp forms, proved for every multiplier on a subgroup of finite index in
+`PoincareSpanMultiplier.lean`. A fundamental domain `D` exists for every `G` (Tau Ceti's
 `ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo_withCenter`). For the trivial multiplier
 and `G` of finite index, the finite dimension is Tau Ceti's
 `TauCeti.finiteDimensional_cuspForm_finiteIndex` (through
@@ -39,13 +38,13 @@ namespace ModularForm
 variable {G : Subgroup SL(2, ℤ)} (γ : SL(2, ℤ)) (v : G →* Circle) (k : ℤ) (w : ℕ) {D : Set ℍ}
     {t : G}
 
-/-- **Poincaré series span every space of forms they lie in** (LMFDB
-`specialfunction.poincare`): let `D` be a fundamental domain for the image of `G` in
-`PSL(2, ℤ)`, `w` the width of the cusp, the terms of the Poincaré series constant on the cosets
-`G_s g`, and `V` a finite-dimensional space of functions containing the `P_m`, `m ≥ 1`, whose
-elements satisfy `f ∣[k] g = v(g) f` for `g ∈ G`, have Fourier expansions
-`(f ∣[k] γ_s)(z) = Σ_{j ≥ 1} a_j e^{2πi j z / w}` on `ℍ`, and whose Petersson integrands are
-integrable (on `D`, and against `e^{2πi m z / w}` on the strip). Then the `P_m` span `V`. -/
+/-- **Poincaré series span every space of forms they lie in** (LMFDB `specialfunction.poincare`):
+let `D` be a fundamental domain for the image of `G` in `PSL(2, ℤ)`, `w` the width of the cusp, the
+terms of the Poincaré series constant on the cosets `G_s g`, and `V` a finite-dimensional space of
+functions containing the `P_m`, `m ≥ 1`, whose elements satisfy `f ∣[k] g = v(g) f` for `g ∈ G`,
+have Fourier expansions `(f ∣[k] γ_s)(z) = Σ_{j ≥ 1} a_j e^{2πi j z / w}` on `ℍ`, and whose
+Petersson integrands are integrable (on `D`, and against `e^{2πi m z / w}` on the strip). Then the
+`P_m` span `V`. -/
 lemma span_poincareSeries_eq (hw₀ : 0 < w) (hk : 2 ≤ k)
     (hD : IsFundamentalDomain (G.map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) D volume)
     (ht : γ⁻¹ * (t : SL(2, ℤ)) * γ = T ^ (w : ℤ) ∨ γ⁻¹ * (t : SL(2, ℤ)) * γ = -T ^ (w : ℤ))
@@ -113,8 +112,8 @@ lemma span_poincareSeries_eq (hw₀ : 0 < w) (hk : 2 ≤ k)
     v k w hw₀ hk hD ht hw hv (hf g g.2) ha ha₀ (hint g g.2) fun m hm ↦
       horth _ (Submodule.subset_span ⟨m, hm, rfl⟩)
 
-/-- **Poincaré series generate the cusp forms** (LMFDB `specialfunction.poincare`): for `k ≥ 3`,
-`w` the width of the cusp `s = γ_s ∞` and the terms of the Poincaré series constant on the cosets
+/-- **Poincaré series generate the cusp forms** (LMFDB `specialfunction.poincare`): for `k ≥ 3`, `w`
+the width of the cusp `s = γ_s ∞` and the terms of the Poincaré series constant on the cosets
 `G_s g`, if the space `S_k(G, v)` of cusp forms of weight `k` and multiplier `v`
 (`ModularForm.multiplierCuspSpace`) is finite-dimensional and its elements have Fourier expansions
 without constant term at `s` and integrable Petersson integrands, then the Poincaré series `P_m`,

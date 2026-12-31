@@ -7,13 +7,13 @@ import TauCeti.Algebra.Group.Subgroup.Conjugates
 
 The LMFDB draws the subgroup diagram of a finite group `G` on the conjugacy classes of subgroups,
 not on the subgroups themselves (LMFDB `group.subgroup.diagram.lmfdb`): it is the Hasse diagram of
-the conjugacy classes of subgroups ordered by inclusion, `[H] ≤ [K]` when a conjugate of `H` lies
-in `K`. To label subgroups it uses the same order, and the analogous order on the subgroups up to
+the conjugacy classes of subgroups ordered by inclusion, `[H] ≤ [K]` when a conjugate of `H` lies in
+`K`. To label subgroups it uses the same order, and the analogous order on the subgroups up to
 automorphism (LMFDB `group.computing_subgroup_labels`). We treat both at once. For a group `A`
-acting on `G` by automorphisms, the orbits of `A` on the subgroups of `G` carry the order induced
-by inclusion: Mathlib's preorder on a quotient (`Mathlib.Order.Quotient`), the transitive closure
-of inclusion and of the orbit relation. In it `[H] ≤ [K]` if and only if `a • H ≤ K` for some
-`a : A`, and it is a partial order when `G` is finite, since then `a • H ≤ K` and `b • K ≤ H` force
+acting on `G` by automorphisms, the orbits of `A` on the subgroups of `G` carry the order induced by
+inclusion: Mathlib's preorder on a quotient (`Mathlib.Order.Quotient`), the transitive closure of
+inclusion and of the orbit relation. In it `[H] ≤ [K]` if and only if `a • H ≤ K` for some `a : A`,
+and it is a partial order when `G` is finite, since then `a • H ≤ K` and `b • K ≤ H` force
 `a • H = K` by counting. Conjugation is the case `A = ConjAct G`, and automorphisms the case
 `A = MulAut G`.
 

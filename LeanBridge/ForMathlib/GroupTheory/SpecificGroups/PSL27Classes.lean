@@ -6,16 +6,16 @@ import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.FinTwo
 
 The group `PSL(2, 7)`, of order `168 = 2³ · 3 · 7`, has one conjugacy class of elements of order
 `2`, one of elements of order `3`, and two of elements of order `7`, exchanged by inversion and by
-the outer automorphism given by conjugation by `diag(-1, 1)`, whose determinant `-1` is not a
-square modulo `7`.
+the outer automorphism given by conjugation by `diag(-1, 1)`, whose determinant `-1` is not a square
+modulo `7`.
 
 An element of order `2` is the class of a matrix `A` of `SL(2, 7)` with `A² = ±1`, hence of trace
 `0`, and an explicit matrix of `SL(2, 7)` conjugates `!![0, -1; 1, 0]` to `A`, as every element of
 `ZMod 7` is a sum of two squares. Since `3` and `7` divide `168` exactly once, an element of order
-`3` or `7` generates a Sylow subgroup, so it is conjugate to a power of `!![0, -1; 1, -1]`, of
-order `3`, or of the translation `!![1, 1; 0, 1]`, of order `7`. Conjugation by diagonal matrices
-multiplies translations by squares, so every element of order `7` is conjugate to the translation
-by `1` or by `-1`, and these two are not conjugate, since `-1` is not a square modulo `7`.
+`3` or `7` generates a Sylow subgroup, so it is conjugate to a power of `!![0, -1; 1, -1]`, of order
+`3`, or of the translation `!![1, 1; 0, 1]`, of order `7`. Conjugation by diagonal matrices
+multiplies translations by squares, so every element of order `7` is conjugate to the translation by
+`1` or by `-1`, and these two are not conjugate, since `-1` is not a square modulo `7`.
 
 ## Main definitions
 
@@ -41,8 +41,8 @@ by `1` or by `-1`, and these two are not conjugate, since `-1` is not a square m
 
 ## References
 
-* J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, *Atlas of Finite
-  Groups*, Clarendon Press, Oxford, 1985, `L₂(7)`.
+* J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A. Wilson, *Atlas of Finite Groups*,
+  Clarendon Press, Oxford, 1985, `L₂(7)`.
 -/
 
 open Subgroup

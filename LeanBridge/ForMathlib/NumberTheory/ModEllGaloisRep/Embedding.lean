@@ -11,8 +11,8 @@ character, the surjectivity of the determinant, the determinant index, the Frobe
 determinant and characteristic polynomial, and the projective representation of the LMFDB use the
 determinant, trace, characteristic polynomial and scalars of `G(𝔽_ℓ)`, which exist through an
 embedding `ι : G ⟶ GL_n` over `𝔽_ℓ`, a morphism of group schemes that is a closed immersion: the
-knowls presuppose that `G` comes with such an embedding, through which these notions are defined.
-On `𝔽_ℓ`-points, `ι` induces a homomorphism `G(𝔽_ℓ) → GL_n(𝔽_ℓ)`
+knowls presuppose that `G` comes with such an embedding, through which these notions are defined. On
+`𝔽_ℓ`-points, `ι` induces a homomorphism `G(𝔽_ℓ) → GL_n(𝔽_ℓ)`
 (`AlgebraicGeometry.rationalPointsToGL`), injective for an embedding, and `ρ` gives the
 representation `ι ∘ ρ : Gal(K̄/K) → GL_n(𝔽_ℓ)` (`MonoidHom.mapGL`), a mod-`ℓ` Galois representation
 into `GL_n(𝔽_ℓ)`. Each notion is defined for every morphism `ι`, and the statements of the knowls
@@ -30,18 +30,18 @@ hold for every `G` with an embedding:
   splitting field, `ι` carries the Frobenius class of `ρ` onto the class of the Frobenius matrices
   of `ι ∘ ρ`, and these invariants are those of the Frobenius matrices; the Frobenius determinant is
   the value of the determinant character at a Frobenius element;
-* the projective representation takes values in the quotient of `G(𝔽_ℓ)` by its scalars, the
-  points that `ι` maps to scalar matrices (`AlgebraicGeometry.scalarPoints`). They form the group
-  `𝔽_ℓˣ` when `ι` is an embedding and `G` contains the scalars of `GL_n`: this hypothesis gives the
+* the projective representation takes values in the quotient of `G(𝔽_ℓ)` by its scalars, the points
+  that `ι` maps to scalar matrices (`AlgebraicGeometry.scalarPoints`). They form the group `𝔽_ℓˣ`
+  when `ι` is an embedding and `G` contains the scalars of `GL_n`: this hypothesis gives the
   quotient `G(𝔽_ℓ)/𝔽_ℓ^*` of the LMFDB, which the definition extends to every `G`. The quotient
   embeds into `PGL_n(𝔽_ℓ)`, carrying the projective representation of `ρ` to that of `ι ∘ ρ`, and
   for `ℓ = 2` it is `G(𝔽₂)`, carrying the projective representation of `ρ` to `ρ`.
 
-The examples are `GL_n` itself, with the identity, for which these are the notions of
-`GL_n(𝔽_ℓ)`; Tau Ceti's special linear group scheme `SL_n`, a proper closed subgroup whose
-determinant characters are trivial, so that its determinant index is `ℓ - 1`; and Tau Ceti's
-diagonal split torus of `GL_n`, a proper closed subgroup that contains the scalars. The trivial
-representation into the `𝔽_ℓ`-points of any algebraic group is a mod-`ℓ` Galois representation
+The examples are `GL_n` itself, with the identity, for which these are the notions of `GL_n(𝔽_ℓ)`;
+Tau Ceti's special linear group scheme `SL_n`, a proper closed subgroup whose determinant characters
+are trivial, so that its determinant index is `ℓ - 1`; and Tau Ceti's diagonal split torus of
+`GL_n`, a proper closed subgroup that contains the scalars. The trivial representation into the
+`𝔽_ℓ`-points of any algebraic group is a mod-`ℓ` Galois representation
 (`MonoidHom.isModEllGaloisRepIn_one`).
 
 ## Main definitions
@@ -60,8 +60,8 @@ representation into the `𝔽_ℓ`-points of any algebraic group is a mod-`ℓ` 
   polynomial of Frobenius.
 * `MonoidHom.frobeniusTraceIn` (LMFDB `modlgal.frobenius_trace`): the Frobenius trace.
 * `MonoidHom.frobeniusDetIn` (LMFDB `modlgal.frobenius_determinant`): the Frobenius determinant.
-* `MonoidHom.projectiveRepresentationIn` (LMFDB `modlgal.projective_representation`): the
-  projective representation.
+* `MonoidHom.projectiveRepresentationIn` (LMFDB `modlgal.projective_representation`): the projective
+  representation.
 
 ## Main results
 
@@ -92,12 +92,12 @@ representation into the `𝔽_ℓ`-points of any algebraic group is a mod-`ℓ` 
 * `MonoidHom.frobeniusClass_mapGL`: for an embedding, `ι` carries the Frobenius class of `ρ` onto
   the class of the Frobenius matrices of `ι ∘ ρ`.
 * `MonoidHom.frobeniusCharpolyIn_eq_frobeniusCharpoly`,
-  `MonoidHom.frobeniusTraceIn_eq_frobeniusTrace` and `MonoidHom.frobeniusDetIn_eq_frobeniusDet`:
-  for an embedding, the Frobenius invariants of `ρ` are those of `ι ∘ ρ`.
+  `MonoidHom.frobeniusTraceIn_eq_frobeniusTrace` and `MonoidHom.frobeniusDetIn_eq_frobeniusDet`: for
+  an embedding, the Frobenius invariants of `ρ` are those of `ι ∘ ρ`.
 * `MonoidHom.projectivePointsToPGL_comp_projectiveRepresentationIn`: the projective representation
   of `ρ` is carried to that of `ι ∘ ρ`.
-* `MonoidHom.quotientScalarPointsMulEquiv_comp_projectiveRepresentationIn_two`
-  (LMFDB `modlgal.projective_representation`): for `ℓ = 2` the projective representation is the
+* `MonoidHom.quotientScalarPointsMulEquiv_comp_projectiveRepresentationIn_two` (LMFDB
+  `modlgal.projective_representation`): for `ℓ = 2` the projective representation is the
   representation itself.
 * `MonoidHom.detCharacter_mapGL_specialLinear` and `MonoidHom.detIndex_mapGL_specialLinear`: the
   determinant character of a representation into `SL_n(𝔽_ℓ)` is trivial, and its determinant index
@@ -114,9 +114,9 @@ variable {R : Type u} [CommRing R] {n : ℕ} {G : Grp (Over (Spec (.of R)))}
   (ι : G ⟶ GeneralLinear.groupScheme R n)
 
 /-- The subgroup of **scalars** of the group `G(R)` of `R`-points of a group scheme `G` over `R`,
-for a morphism `ι : G ⟶ GL_n`: the points that `ι` maps to scalar matrices, the centre of
-`GL_n(R)` (Mathlib's `Matrix.GeneralLinearGroup.center_eq_range_scalar`). It is a normal subgroup,
-the group `Rˣ` when `ι` is an embedding and `G` contains the scalars
+for a morphism `ι : G ⟶ GL_n`: the points that `ι` maps to scalar matrices, the centre of `GL_n(R)`
+(Mathlib's `Matrix.GeneralLinearGroup.center_eq_range_scalar`). It is a normal subgroup, the group
+`Rˣ` when `ι` is an embedding and `G` contains the scalars
 (`AlgebraicGeometry.scalarPointsMulEquivUnits`). -/
 noncomputable def scalarPoints : Subgroup (rationalPoints G) :=
   (Subgroup.center (GL (Fin n) R)).comap (rationalPointsToGL ι)
@@ -159,8 +159,8 @@ lemma scalarPoints_eq_bot [Subsingleton Rˣ] (hι : Function.Injective (rational
     MonoidHom.comap_bot, MonoidHom.ker_eq_bot_iff]
   exact hι
 
-/-- Over a ring `R` with only one unit, such as `𝔽₂`, an embedding `ι : G ⟶ GL_n` has no
-non-trivial scalars, and `G(R)` modulo its scalars is `G(R)`. -/
+/-- Over a ring `R` with only one unit, such as `𝔽₂`, an embedding `ι : G ⟶ GL_n` has no non-trivial
+scalars, and `G(R)` modulo its scalars is `G(R)`. -/
 noncomputable def quotientScalarPointsMulEquiv [Subsingleton Rˣ]
     (hι : Function.Injective (rationalPointsToGL ι)) :
     rationalPoints G ⧸ scalarPoints ι ≃* rationalPoints G :=
@@ -185,9 +185,9 @@ noncomputable def mapGL : Gal(AlgebraicClosure K/K) →* GL (Fin n) (ZMod ℓ) :
 /-- The **projective representation** (LMFDB `modlgal.projective_representation`)
 `ℙρ : Gal(K̄/K) → G(𝔽_ℓ)/𝔽_ℓ^*` of a mod-`ℓ` Galois representation `ρ : Gal(K̄/K) → G(𝔽_ℓ)`, for an
 algebraic group `G` with an embedding `ι : G ⟶ GL_n` over `𝔽_ℓ`: the composite of `ρ` with the
-projection of `G(𝔽_ℓ)` onto its quotient by its scalars, the points that `ι` maps to scalar
-matrices (`AlgebraicGeometry.scalarPoints`). The scalars of `G(𝔽_ℓ)` are `𝔽_ℓ^*` when `G` contains
-the scalars of `GL_n` (`AlgebraicGeometry.scalarPointsMulEquivUnits`), which the LMFDB's quotient
+projection of `G(𝔽_ℓ)` onto its quotient by its scalars, the points that `ι` maps to scalar matrices
+(`AlgebraicGeometry.scalarPoints`). The scalars of `G(𝔽_ℓ)` are `𝔽_ℓ^*` when `G` contains the
+scalars of `GL_n` (`AlgebraicGeometry.scalarPointsMulEquivUnits`), which the LMFDB's quotient
 `G(𝔽_ℓ)/𝔽_ℓ^*` presupposes; for every `G` the quotient is the image of `G(𝔽_ℓ)` in `PGL_n(𝔽_ℓ)`
 (`AlgebraicGeometry.projectivePointsToPGL_injective`). -/
 noncomputable def projectiveRepresentationIn :
@@ -200,10 +200,10 @@ lemma projectivePointsToPGL_comp_projectiveRepresentationIn : (projectivePointsT
     (ρ.projectiveRepresentationIn ι) = (ρ.mapGL ι).projectiveRepresentation :=
   ext fun _ ↦ rfl
 
-/-- **For `ℓ = 2` the projective representation is the representation itself**
-(LMFDB `modlgal.projective_representation`): for an algebraic group `G₂` over `𝔽₂` with an
-embedding `ι₂ : G₂ ⟶ GL_n`, injective on `𝔽₂`-points, the scalars of `G₂(𝔽₂)` are trivial, and the
-projective representation transported back along the isomorphism `G₂(𝔽₂)/𝔽₂^* ≃* G₂(𝔽₂)` is `ρ₂`. -/
+/-- **For `ℓ = 2` the projective representation is the representation itself** (LMFDB
+`modlgal.projective_representation`): for an algebraic group `G₂` over `𝔽₂` with an embedding
+`ι₂ : G₂ ⟶ GL_n`, injective on `𝔽₂`-points, the scalars of `G₂(𝔽₂)` are trivial, and the projective
+representation transported back along the isomorphism `G₂(𝔽₂)/𝔽₂^* ≃* G₂(𝔽₂)` is `ρ₂`. -/
 lemma quotientScalarPointsMulEquiv_comp_projectiveRepresentationIn_two
     {G₂ : Grp (Over (Spec (.of (ZMod 2))))} {ι₂ : G₂ ⟶ GeneralLinear.groupScheme (ZMod 2) n}
     (hι₂ : Function.Injective (rationalPointsToGL ι₂))
@@ -232,8 +232,8 @@ lemma IsModEllGaloisRepIn.isModEllGaloisRep_mapGL (hρ : ρ.IsModEllGaloisRepIn)
     rw [mem_ker, mapGL, comp_apply, mem_ker.mp hσ, map_one]) hρ.isOpen_ker
 
 variable {ρ'} in
-/-- **A mod-`ℓ` Galois representation into `GL_n(𝔽_ℓ)` is one into the `𝔽_ℓ`-points of the
-algebraic group `GL_n`**, through the identification of these points with `GL_n(𝔽_ℓ)`. -/
+/-- **A mod-`ℓ` Galois representation into `GL_n(𝔽_ℓ)` is one into the `𝔽_ℓ`-points of the algebraic
+group `GL_n`**, through the identification of these points with `GL_n(𝔽_ℓ)`. -/
 lemma IsModEllGaloisRep.isModEllGaloisRepIn (hρ' : ρ'.IsModEllGaloisRep) :
     ((rationalPointsGLMulEquiv (ZMod ℓ) n).symm.toMonoidHom.comp ρ').IsModEllGaloisRepIn where
   prime := hρ'.prime
@@ -254,8 +254,8 @@ lemma mapGL_id :
 /-- **The determinant character of a mod-`ℓ` Galois representation `ρ : Gal(K̄/K) → G(𝔽_ℓ)` is a
 `1`-dimensional mod-`ℓ` Galois representation** (LMFDB `modlgal.determinant`): the determinant
 character `det ρ : Gal(K̄/K) → 𝔽_ℓˣ` is that of `ι ∘ ρ`, the composite of `ρ` with the determinant
-`G(𝔽_ℓ) → 𝔽_ℓˣ` of `ι`, and as a representation into `GL_1(𝔽_ℓ)` it takes values in the
-`𝔽_ℓ`-points of the algebraic group `GL_1`, continuously. -/
+`G(𝔽_ℓ) → 𝔽_ℓˣ` of `ι`, and as a representation into `GL_1(𝔽_ℓ)` it takes values in the `𝔽_ℓ`-points
+of the algebraic group `GL_1`, continuously. -/
 lemma IsModEllGaloisRepIn.isModEllGaloisRepIn_detCharacterGL (hρ : ρ.IsModEllGaloisRepIn) :
     ((rationalPointsGLMulEquiv (ZMod ℓ) 1).symm.toMonoidHom.comp
       (ρ.mapGL ι).detCharacterGL).IsModEllGaloisRepIn :=
@@ -263,16 +263,16 @@ lemma IsModEllGaloisRepIn.isModEllGaloisRepIn_detCharacterGL (hρ : ρ.IsModEllG
 
 /-- The **determinant** of a mod-`ℓ` Galois representation `ρ' : Gal(K̄/K) → GL_n(𝔽_ℓ)` **is
 surjective** (LMFDB `modlgal.det_surjective`) if the image of its determinant map, the determinant
-character as a `1`-dimensional representation `Gal(K̄/K) → GL_1(𝔽_ℓ)`, is all of `GL_1(𝔽_ℓ)`. For
-a representation `ρ : Gal(K̄/K) → G(𝔽_ℓ)` and an embedding `ι : G ⟶ GL_n`, it is that of `ι ∘ ρ`. -/
+character as a `1`-dimensional representation `Gal(K̄/K) → GL_1(𝔽_ℓ)`, is all of `GL_1(𝔽_ℓ)`. For a
+representation `ρ : Gal(K̄/K) → G(𝔽_ℓ)` and an embedding `ι : G ⟶ GL_n`, it is that of `ι ∘ ρ`. -/
 def IsDetSurjective : Prop :=
   ρ'.detCharacterGL.range = ⊤
 
-/-- The **determinant index** (LMFDB `modlgal.determinant_index`) of a mod-`ℓ` Galois
-representation `ρ' : Gal(K̄/K) → GL_n(𝔽_ℓ)`: the index of `det(ρ'(Gal(K̄/K)))`, the image of the
-determinant character, in `𝔽_ℓˣ`. For a representation `ρ : Gal(K̄/K) → G(𝔽_ℓ)` and an embedding
-`ι : G ⟶ GL_n`, it is that of `ι ∘ ρ`, the index of `det(ρ(Gal(K̄/K)))` for the determinant
-`G(𝔽_ℓ) → 𝔽_ℓˣ` of `ι` (`MonoidHom.detIndex_mapGL`). -/
+/-- The **determinant index** (LMFDB `modlgal.determinant_index`) of a mod-`ℓ` Galois representation
+`ρ' : Gal(K̄/K) → GL_n(𝔽_ℓ)`: the index of `det(ρ'(Gal(K̄/K)))`, the image of the determinant
+character, in `𝔽_ℓˣ`. For a representation `ρ : Gal(K̄/K) → G(𝔽_ℓ)` and an embedding `ι : G ⟶ GL_n`,
+it is that of `ι ∘ ρ`, the index of `det(ρ(Gal(K̄/K)))` for the determinant `G(𝔽_ℓ) → 𝔽_ℓˣ` of `ι`
+(`MonoidHom.detIndex_mapGL`). -/
 noncomputable def detIndex : ℕ :=
   ρ'.detCharacter.range.index
 
@@ -312,13 +312,13 @@ variable [NumberField K] (hρ : IsOpen (ρ.ker : Set Gal(AlgebraicClosure K/K)))
     Algebra.IsUnramifiedAt (𝓞 K) Q)
 
 variable (ι) in
-/-- The **characteristic polynomial of Frobenius** (LMFDB `modlgal.frobenius_charpoly`) of a
-mod-`ℓ` Galois representation `ρ : Gal(K̄/K) → G(𝔽_ℓ)`, for an algebraic group `G` with an embedding
+/-- The **characteristic polynomial of Frobenius** (LMFDB `modlgal.frobenius_charpoly`) of a mod-`ℓ`
+Galois representation `ρ : Gal(K̄/K) → G(𝔽_ℓ)`, for an algebraic group `G` with an embedding
 `ι : G ⟶ GL_n`, at a prime `𝔭` at which `ρ` is unramified, that is, which is unramified in the
 splitting field `L` of `ρ`: the characteristic polynomial of `ρ(Frob_𝔭)` through `ι`, for
-`ρ(Frob_𝔭)` in the image under `ρ` of the conjugacy class of the Frobenius elements of `Gal(L/K)`
-at the primes above `𝔭` (`MonoidHom.frobeniusConjClass`), which does not depend on the element of
-that class (`MonoidHom.frobeniusCharpolyIn_eq`). -/
+`ρ(Frob_𝔭)` in the image under `ρ` of the conjugacy class of the Frobenius elements of `Gal(L/K)` at
+the primes above `𝔭` (`MonoidHom.frobeniusConjClass`), which does not depend on the element of that
+class (`MonoidHom.frobeniusCharpolyIn_eq`). -/
 noncomputable def frobeniusCharpolyIn : Polynomial (ZMod ℓ) :=
   Quotient.lift (s := IsConj.setoid _)
     (fun A : rationalPoints G ↦ (rationalPointsToGL ι A).val.charpoly)

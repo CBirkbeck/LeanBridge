@@ -19,40 +19,39 @@ The knowl states that potential good reduction is equivalent to the integrality 
 `j`-invariant, that is, `j ∈ 𝓞 K`
 (`WeierstrassCurve.hasPotentialEverywhereGoodReduction_iff_isInteger_j`). The necessary direction
 reads off `j = c₄³ / Δ` at every prime of `L`, where a minimal equation has unit discriminant, so
-`j ∈ 𝓞 L`, and then `j ∈ 𝓞 K`. For the sufficient direction one extension is built for all
-primes at once, gluing the two local constructions of Tau Ceti over a tower: over a finite
-extension `L₁ / K` the curve takes the Legendre form `y² = x (x - 1) (x + B)`
+`j ∈ 𝓞 L`, and then `j ∈ 𝓞 K`. For the sufficient direction one extension is built for all primes at
+once, gluing the two local constructions of Tau Ceti over a tower: over a finite extension `L₁ / K`
+the curve takes the Legendre form `y² = x (x - 1) (x + B)`
 (`WeierstrassCurve.exists_variableChange_smul_baseChange_eq_freyCurve_one`), and over a finite
 extension `L / L₁` it also takes the Deuring normal form `y² + a x y + y = x³`
-(`WeierstrassCurve.exists_variableChange_smul_baseChange_eq_deuringNormalForm`). With integral
-`j`, the Legendre form has good reduction at every prime of `L` not above `2`
+(`WeierstrassCurve.exists_variableChange_smul_baseChange_eq_deuringNormalForm`). With integral `j`,
+the Legendre form has good reduction at every prime of `L` not above `2`
 (`WeierstrassCurve.hasGoodReduction_freyCurve_one`) and the Deuring form at every prime not above
 `3` (`WeierstrassCurve.hasGoodReduction_deuringNormalForm`), and no prime lies above both.
 
-The knowl `ec.reduction` adds that a curve with potential good reduction cannot be semistable
-unless it has everywhere good reduction
-(`WeierstrassCurve.IsSemistable.hasEverywhereGoodReduction`), because at a prime of
-multiplicative reduction the `j`-invariant has a pole.
+The knowl `ec.reduction` adds that a curve with potential good reduction cannot be semistable unless
+it has everywhere good reduction (`WeierstrassCurve.IsSemistable.hasEverywhereGoodReduction`),
+because at a prime of multiplicative reduction the `j`-invariant has a pole.
 
 ## Main definitions
 
-* `WeierstrassCurve.HasEverywhereGoodReduction` (LMFDB `ec.good_reduction`): good reduction at
-  every height-one prime of a Dedekind domain.
+* `WeierstrassCurve.HasEverywhereGoodReduction` (LMFDB `ec.good_reduction`): good reduction at every
+  height-one prime of a Dedekind domain.
 * `WeierstrassCurve.HasPotentialEverywhereGoodReduction` (LMFDB `ec.potential_good_reduction`,
   `ec.reduction`): everywhere good reduction over a finite extension.
 
 ## Main results
 
-* `WeierstrassCurve.HasPotentialEverywhereGoodReduction.isInteger_j`: potential good reduction
-  makes the `j`-invariant integral.
-* `WeierstrassCurve.hasPotentialEverywhereGoodReduction_of_isInteger_j`: an integral
-  `j`-invariant gives potential good reduction.
+* `WeierstrassCurve.HasPotentialEverywhereGoodReduction.isInteger_j`: potential good reduction makes
+  the `j`-invariant integral.
+* `WeierstrassCurve.hasPotentialEverywhereGoodReduction_of_isInteger_j`: an integral `j`-invariant
+  gives potential good reduction.
 * `WeierstrassCurve.hasPotentialEverywhereGoodReduction_iff_isInteger_j` (LMFDB
   `ec.potential_good_reduction`, `ec.reduction`): the two are equivalent.
 * `WeierstrassCurve.IsSemistable.hasEverywhereGoodReduction` (LMFDB `ec.reduction`): a semistable
   curve with potential good reduction has everywhere good reduction.
-* `WeierstrassCurve.hasPotentialEverywhereGoodReduction_x_cube_sub_x`: `y² = x³ - x` over `ℚ`,
-  with `j = 1728`, has potential good reduction.
+* `WeierstrassCurve.hasPotentialEverywhereGoodReduction_x_cube_sub_x`: `y² = x³ - x` over `ℚ`, with
+  `j = 1728`, has potential good reduction.
 
 ## References
 
@@ -66,9 +65,9 @@ namespace WeierstrassCurve
 universe u
 
 /-- A Weierstrass curve `W` over the fraction field `F` of a Dedekind domain `O` has **everywhere
-good reduction** (LMFDB `ec.good_reduction`) if it has good reduction at every height-one prime
-`v` of `O`: a minimal equation of `W` over the localisation `Oᵥ` has good reduction. For a number
-field `F` and `O = 𝓞 F` these are the primes of `F`. -/
+good reduction** (LMFDB `ec.good_reduction`) if it has good reduction at every height-one prime `v`
+of `O`: a minimal equation of `W` over the localisation `Oᵥ` has good reduction. For a number field
+`F` and `O = 𝓞 F` these are the primes of `F`. -/
 def HasEverywhereGoodReduction (O : Type*) [CommRing O] [IsDedekindDomain O] {F : Type*} [Field F]
     [Algebra O F] [IsFractionRing O F] (W : WeierstrassCurve F) : Prop :=
   ∀ v : HeightOneSpectrum O, (W.minimal (Localization.AtPrime v.asIdeal)).HasGoodReduction
@@ -88,9 +87,9 @@ variable [NumberField K]
 
 /-- An elliptic curve `W` over a number field `K` has **potential good reduction** (LMFDB
 `ec.potential_good_reduction`, `ec.reduction`) if it has everywhere good reduction over a finite
-extension `L` of `K`, which is then a number field: at every prime of `L` a minimal equation of
-`W` over the local ring has good reduction. One extension serves every prime of `L`, unlike Tau
-Ceti's local `WeierstrassCurve.HasPotentialGoodReduction`. -/
+extension `L` of `K`, which is then a number field: at every prime of `L` a minimal equation of `W`
+over the local ring has good reduction. One extension serves every prime of `L`, unlike Tau Ceti's
+local `WeierstrassCurve.HasPotentialGoodReduction`. -/
 def HasPotentialEverywhereGoodReduction : Prop :=
   ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L),
     haveI : NumberField L := .of_module_finite K L

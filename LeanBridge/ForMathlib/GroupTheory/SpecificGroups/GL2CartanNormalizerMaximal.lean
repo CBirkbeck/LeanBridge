@@ -31,8 +31,8 @@ for `Ns` at `p = 3` and `p = 5`, where the image of `Ns` in `PGL₂(𝔽_p)`, a 
 
 * `Matrix.GeneralLinearGroup.isCoatom_labelNs` (LMFDB `gl2.normalizer_split_cartan`): `Ns` is a
   maximal subgroup of `GL₂(𝔽_p)` unless `p = 3` or `p = 5`.
-* `Matrix.GeneralLinearGroup.isCoatom_labelNn` (LMFDB `gl2.normalizer_cartan`): for odd `p`, `Nn`
-  is a maximal subgroup of `GL₂(𝔽_p)`.
+* `Matrix.GeneralLinearGroup.isCoatom_labelNn` (LMFDB `gl2.normalizer_cartan`): for odd `p`, `Nn` is
+  a maximal subgroup of `GL₂(𝔽_p)`.
 * `Matrix.GeneralLinearGroup.IsCartanSubgroup.normal_of_eq_two` (LMFDB `gl2.normalizer_cartan`,
   `gl2.normalizer_split_cartan`): the Cartan subgroups of `GL₂(𝔽₂)` are normal.
 * `Matrix.GeneralLinearGroup.IsCartanSubgroup.exists_map_conj_le_diagonalTorus_or_eq_labelCn`: for
@@ -40,11 +40,11 @@ for `Ns` at `p = 3` and `p = 5`, where the image of `Ns` in `PGL₂(𝔽_p)`, a 
 * `Matrix.GeneralLinearGroup.IsNonsplitCartanSubgroup.exists_map_conj_eq_labelCn` (LMFDB
   `gl2.nonsplit_cartan`): every non-split Cartan subgroup is conjugate to `Cn`, for every prime `p`.
 * `Matrix.GeneralLinearGroup.IsNonsplitCartanSubgroup.nonempty_mulEquiv_units_galoisField` and
-  `Matrix.GeneralLinearGroup.IsNonsplitCartanSubgroup.isCyclic` (LMFDB `gl2.nonsplit_cartan`):
-  every non-split Cartan subgroup is a cyclic group isomorphic to `𝔽_{p²}ˣ`.
+  `Matrix.GeneralLinearGroup.IsNonsplitCartanSubgroup.isCyclic` (LMFDB `gl2.nonsplit_cartan`): every
+  non-split Cartan subgroup is a cyclic group isomorphic to `𝔽_{p²}ˣ`.
 * `Matrix.GeneralLinearGroup.IsNonsplitCartanNormalizer.exists_map_conj_eq` (LMFDB
-  `gl2.normalizer_nonsplit_cartan`): every normalizer of a non-split Cartan subgroup is conjugate
-  to `Nn`.
+  `gl2.normalizer_nonsplit_cartan`): every normalizer of a non-split Cartan subgroup is conjugate to
+  `Nn`.
 * `Matrix.GeneralLinearGroup.IsSplitCartanNormalizer.isCoatom` (LMFDB
   `gl2.normalizer_split_cartan`): the normalizer of a split Cartan subgroup is a maximal subgroup
   unless `p = 3` or `p = 5`.
@@ -165,10 +165,10 @@ lemma IsCartanSubgroup.normal_of_eq_two (hC : IsCartanSubgroup C) (hp : p = 2) :
     infer_instance
   · exact Subgroup.normal_of_index_eq_two (index_eq_two_of_natCard_eq_three h₃)
 
-/-- **For odd `p`, a Cartan subgroup of `GL₂(𝔽_p)` has a conjugate inside `Cs` or equal to
-`Cn`**: a unit `u` of its algebra outside `𝔽_p` has order prime to `p`, so the matrix of `u` is
-conjugate into `Cs` or `Cn` (`exists_conj_mem_cartan`), and the Cartan subgroup is the centralizer
-of that matrix. -/
+/-- **For odd `p`, a Cartan subgroup of `GL₂(𝔽_p)` has a conjugate inside `Cs` or equal to `Cn`**: a
+unit `u` of its algebra outside `𝔽_p` has order prime to `p`, so the matrix of `u` is conjugate into
+`Cs` or `Cn` (`exists_conj_mem_cartan`), and the Cartan subgroup is the centralizer of that matrix.
+-/
 lemma IsCartanSubgroup.exists_map_conj_le_diagonalTorus_or_eq_labelCn (hC : IsCartanSubgroup C)
     (hp : p ≠ 2) : (∃ g, C.map (MulAut.conj g).toMonoidHom ≤ diagonalTorus (ZMod p) 2) ∨
       ∃ g, C.map (MulAut.conj g).toMonoidHom = labelCn p := by
@@ -513,8 +513,8 @@ lemma IsNonsplitCartanNormalizer.isCoatom (hH : IsNonsplitCartanNormalizer H) (h
   have h : IsCoatom (H.map (MulAut.conj g).toMonoidHom) := hg ▸ isCoatom_labelNn p hp
   exact ((MulAut.conj g).mapSubgroup.isCoatom_iff H).mp h
 
-/-- **For `p = 2`, the normalizer of a non-split Cartan subgroup is not a maximal subgroup**
-(LMFDB `gl2.normalizer_cartan`): it is all of `GL₂(𝔽₂)`. -/
+/-- **For `p = 2`, the normalizer of a non-split Cartan subgroup is not a maximal subgroup** (LMFDB
+`gl2.normalizer_cartan`): it is all of `GL₂(𝔽₂)`. -/
 lemma IsNonsplitCartanNormalizer.not_isCoatom (hH : IsNonsplitCartanNormalizer H) (hp : p = 2) :
     ¬IsCoatom H :=
   fun h ↦ h.1 (hH.eq_top hp)

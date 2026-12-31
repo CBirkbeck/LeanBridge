@@ -131,8 +131,8 @@ lemma hasSum_fourierCoeffOn_of_summable (hg : Continuous g) (hp : Periodic g T)
       sub_zero]
   rw [← hcoe, AddCircle.liftIco_coe_apply (toIcoMod_mem_Ico hT.out 0 x), hy, hp.sub_zsmul_eq]
 
-/-- **The Fourier series of a periodic `C²` function converges to it**: for `g` twice
-differentiable on `ℝ` with a continuous second derivative and of period `T > 0`,
+/-- **The Fourier series of a periodic `C²` function converges to it**: for `g` twice differentiable
+on `ℝ` with a continuous second derivative and of period `T > 0`,
 `g(x) = ∑_{n ∈ ℤ} c_n(g) e^{2πinx/T}` with `c_n(g) = (1/T) ∫_0^T g(t) e^{-2πint/T} dt`, the series
 converging absolutely (`summable_fourierCoeffOn_of_periodic`). -/
 lemma hasSum_fourierCoeffOn_of_periodic (hg : ∀ x, HasDerivAt g (g' x) x)

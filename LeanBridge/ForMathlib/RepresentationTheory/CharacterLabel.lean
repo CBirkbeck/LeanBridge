@@ -29,9 +29,9 @@ constituents (the column `cdim` of the table `gps_qchar`), not `ψ(1)` (the colu
 rational characters of `C₃` are `3.1.1a` and `3.1.1b`, of degrees `ψ(1) = 1` and `2`, those of `C₄`
 are `4.1.1a`, `4.1.1b` and `4.1.1c`, of degrees `1`, `1` and `2`, and that of `D₄` of degree `2` is
 `8.3.2a`, whose class is a single character. So the label of `ψ` is the part `N.i.dc` shared by the
-labels of the characters of its rational class. The degree `ψ(1)` is the size of the class times
-`o` (`FDRep.rationalCharacter_apply_one`), and `o` is well defined: simple representations with the
-same rational character have the same dimension (`FDRep.finrank_eq_of_rationalCharacter_eq`).
+labels of the characters of its rational class. The degree `ψ(1)` is the size of the class times `o`
+(`FDRep.rationalCharacter_apply_one`), and `o` is well defined: simple representations with the same
+rational character have the same dimension (`FDRep.finrank_eq_of_rationalCharacter_eq`).
 
 The letter codes `c` and `j` and the numbers `j` come from the LMFDB's orderings of the rational
 classes and of the characters within them, database numberings which are not formalised: we record
@@ -54,14 +54,14 @@ exactly the rational classes, and distinct characters have distinct labels.
 * `FDRep.rationalClass_eq_of_mem`: Galois conjugacy is an equivalence relation, whose classes are
   the rational classes.
 * `FDRep.apply_one_eq_of_mem_rationalClass`: Galois conjugate characters have the same degree.
-* `FDRep.algEquiv_comp_mem_irreducibleCharacters`: the Galois conjugates of an irreducible
-  character are irreducible characters.
-* `FDRep.rationalClass_eq_singleton`: the rational class of a rational valued function is the
-  single function.
+* `FDRep.algEquiv_comp_mem_irreducibleCharacters`: the Galois conjugates of an irreducible character
+  are irreducible characters.
+* `FDRep.rationalClass_eq_singleton`: the rational class of a rational valued function is the single
+  function.
 * `FDRep.rationalClass_subsingleton_iff`: the rational class of a character of a finite group is a
   single character exactly when the character is rational valued, so that its label has no `j`.
-* `FDRep.rationalCharacter_apply_one`: the degree of the irreducible rational character attached
-  to an irreducible representation is the size of the rational class times the dimension.
+* `FDRep.rationalCharacter_apply_one`: the degree of the irreducible rational character attached to
+  an irreducible representation is the size of the rational class times the dimension.
 * `FDRep.finrank_eq_of_rationalCharacter_eq`: simple representations with the same irreducible
   rational character have the same dimension.
 * `FDRep.exists_isComplexCharacterLabelling` and `FDRep.exists_isRationalCharacterLabelling`: the
@@ -98,8 +98,8 @@ lemma mem_rationalClass_comm : ψ ∈ rationalClass χ ↔ χ ∈ rationalClass 
   ⟨fun h ↦ rationalClass_eq_of_mem h ▸ mem_rationalClass_self χ,
     fun h ↦ rationalClass_eq_of_mem h ▸ mem_rationalClass_self ψ⟩
 
-/-- **The rational class of a rational valued function is the single function**, so that the
-LMFDB label of a rational valued character has no part `j`. -/
+/-- **The rational class of a rational valued function is the single function**, so that the LMFDB
+label of a rational valued character has no part `j`. -/
 lemma rationalClass_eq_singleton (hχ : ∀ g, ∃ q : ℚ, χ g = q) : rationalClass χ = {χ} := by
   refine Set.eq_singleton_iff_unique_mem.mpr ⟨mem_rationalClass_self χ, fun f ⟨σ, hσ⟩ ↦ ?_⟩
   rw [← hσ]
@@ -149,8 +149,8 @@ def toString : String :=
 
 variable (χ) in
 /-- A label `N.i.dcj` is **consistent** with a character `χ` of `G` (LMFDB
-`group.label_complex_group_char`) if `N.i` is consistent with `G`, `d = χ(1)`, `c` is a letter
-code, and `j` is omitted exactly when the rational class of `χ` is the single character `χ`. -/
+`group.label_complex_group_char`) if `N.i` is consistent with `G`, `d = χ(1)`, `c` is a letter code,
+and `j` is omitted exactly when the rational class of `χ` is the single character `χ`. -/
 def IsConsistent : Prop :=
   ℓ.group.IsConsistent G ∧ (ℓ.degree : ℂ) = χ 1 ∧ Group.IsLetterCode ℓ.classCode ∧
     (ℓ.index = none ↔ (rationalClass χ).Subsingleton)
@@ -214,9 +214,9 @@ end RationalCharacterLabel
 variable (ℓG) in
 /-- An assignment `ℓ` of labels `N.i.oj` to the irreducible rational characters of `G` is a
 **labelling** (LMFDB `group.label_rational_group_char`), with group label `ℓG`, if every label
-starts with `ℓG` and is consistent with its character, and distinct characters have distinct
-labels, so that `j` distinguishes the irreducible rational characters whose constituents have the
-same degree. -/
+starts with `ℓG` and is consistent with its character, and distinct characters have distinct labels,
+so that `j` distinguishes the irreducible rational characters whose constituents have the same
+degree. -/
 structure IsRationalCharacterLabelling
     (ℓ : irreducibleRationalCharacters G → RationalCharacterLabel) : Prop where
   /-- Every label starts with the label of the group. -/
@@ -253,11 +253,11 @@ instance : Countable (X.characterField ℚ) := by
   exact (IntermediateField.cardinalMk_adjoin_le ℚ _).trans <|
     sup_le (sup_le Cardinal.mk_le_aleph0 (Set.countable_range _).le_aleph0) le_rfl
 
-/-- **The rational class of a character of a finite group is the single character exactly when
-the character is rational valued**, so that the LMFDB label of an irreducible character has no
-part `j` exactly when the character is rational valued. If the class is a single character, every
-automorphism of `ℂ` fixes the field of values `ℚ(χ)`, so `ℚ(χ)` has a single embedding into `ℂ`,
-the embeddings of the countable field `ℚ(χ)` extending to automorphisms of `ℂ`, and `ℚ(χ) = ℚ`. -/
+/-- **The rational class of a character of a finite group is the single character exactly when the
+character is rational valued**, so that the LMFDB label of an irreducible character has no part `j`
+exactly when the character is rational valued. If the class is a single character, every
+automorphism of `ℂ` fixes the field of values `ℚ(χ)`, so `ℚ(χ)` has a single embedding into `ℂ`, the
+embeddings of the countable field `ℚ(χ)` extending to automorphisms of `ℂ`, and `ℚ(χ) = ℚ`. -/
 lemma rationalClass_subsingleton_iff :
     (rationalClass X.character).Subsingleton ↔ X.IsRationalCharacter := by
   refine ⟨fun h ↦ ?_, fun h ↦ rationalClass_eq_singleton h ▸ Set.subsingleton_singleton⟩
@@ -298,10 +298,10 @@ private lemma rationalCharacter_eq_sum : X.rationalCharacter = ∑ i,
     finsum_eq_sum_of_fintype, Set.preimage_image_eq _ (irreducibleCharacter_injective ℂ)]
   simp only [← Set.indicator_smul_apply_left, Pi.one_apply, one_smul]
 
-/-- **Simple representations with the same irreducible rational character have the same
-dimension**, the common degree of the irreducible complex constituents of the rational character:
-the rational character is the sum of a rational class of irreducible characters, which it
-determines since the irreducible characters are linearly independent. -/
+/-- **Simple representations with the same irreducible rational character have the same dimension**,
+the common degree of the irreducible complex constituents of the rational character: the rational
+character is the sum of a rational class of irreducible characters, which it determines since the
+irreducible characters are linearly independent. -/
 lemma finrank_eq_of_rationalCharacter_eq {Y : FDRep ℂ G} [Simple Y]
     (h : X.rationalCharacter = Y.rationalCharacter) : finrank ℂ X = finrank ℂ Y := by
   rcases exists_irreducibleCharacter_eq ℂ X.character_mem_irreducibleCharacters with ⟨i, hi⟩
@@ -372,8 +372,8 @@ lemma exists_isComplexCharacterLabelling (hG : ℓG.IsConsistent G) :
   · exact he' <| Option.some_injective _ hj
 
 /-- **The irreducible rational characters of a finite group have a labelling** (LMFDB
-`group.label_rational_group_char`), for any group label consistent with the group: for instance
-with distinct letter codes `j`. -/
+`group.label_rational_group_char`), for any group label consistent with the group: for instance with
+distinct letter codes `j`. -/
 lemma exists_isRationalCharacterLabelling (hG : ℓG.IsConsistent G) :
     ∃ ℓ : irreducibleRationalCharacters G → _, IsRationalCharacterLabelling ℓG ℓ := by
   have : Countable (irreducibleRationalCharacters G) :=

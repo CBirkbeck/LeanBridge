@@ -13,8 +13,8 @@ body `{(c, d) ∈ ℂ² : |c| y ≤ ρ, |cx + d| ≤ ρ}`, of volume `π² ρ⁴
 coprime, as `𝒪_K` is a principal ideal domain.
 
 The level `Γ₀(𝔑)` has finitely many right cosets in `GL₂(𝒪_K)`, a right coset being determined by
-the second row of a matrix modulo `𝔑` (`HyperbolicThreeSpace.exists_finite_gamma0GL_cosets`). So
-the invariant function `y^k ⟨F, F⟩_k` of `F` invariant under `Γ₀(𝔑)` is determined by the functions
+the second row of a matrix modulo `𝔑` (`HyperbolicThreeSpace.exists_finite_gamma0GL_cosets`). So the
+invariant function `y^k ⟨F, F⟩_k` of `F` invariant under `Γ₀(𝔑)` is determined by the functions
 `y^k ⟨F ∣ r, F ∣ r⟩_k` on the set of the points of height at least `y₀`, for `r` in a finite set
 depending only on `𝔑` (`HyperbolicThreeSpace.exists_finite_bianchiNormSq_eq`).
 
@@ -240,8 +240,8 @@ lemma exists_finite_gamma0GL_cosets {𝔑 : Ideal (𝓞 K)} (h𝔑 : 𝔑 ≠ �
 variable [IsTotallyComplex K]
 
 /-- **Reduction theory for `SL₂(𝒪_K)`**: for `K` imaginary quadratic of class number `1`, there is
-`y₀ > 0` such that every point of `ℋ₃` can be moved by `SL₂(𝒪_K)` to a point of height at
-least `y₀`. -/
+`y₀ > 0` such that every point of `ℋ₃` can be moved by `SL₂(𝒪_K)` to a point of height at least
+`y₀`. -/
 lemma exists_le_height_smul [IsPrincipalIdealRing (𝓞 K)] (hK : finrank ℚ K = 2) : ∃ y₀ : ℝ, 0 < y₀ ∧
     ∀ z : HyperbolicThreeSpace, ∃ γ : SL(2, 𝓞 K), y₀ ≤
     (SpecialLinearGroup.map (σ.comp (algebraMap (𝓞 K) K)) γ • z).height := by
@@ -288,8 +288,8 @@ variable (σ) in
 /-- **The invariant norm of a form of level `Γ₀(𝔑)` is seen by finitely many translates above a
 fixed height**: for `K` imaginary quadratic of class number `1` and `𝔑 ≠ 0`, there are `y₀ > 0` and
 a finite set `R ⊆ GL₂(𝒪_K)` such that for `F` invariant under `Γ₀(𝔑)`, in even weight, every value
-`y^k ⟨F, F⟩_k(z)` is a value `y^k ⟨F ∣ r, F ∣ r⟩_k(w)`, with `r ∈ R` and `w` of height at
-least `y₀`. -/
+`y^k ⟨F, F⟩_k(z)` is a value `y^k ⟨F ∣ r, F ∣ r⟩_k(w)`, with `r ∈ R` and `w` of height at least
+`y₀`. -/
 lemma exists_finite_bianchiNormSq_eq [IsPrincipalIdealRing (𝓞 K)] (hK : finrank ℚ K = 2)
     {𝔑 : Ideal (𝓞 K)} (h𝔑 : 𝔑 ≠ ⊥) : ∃ (y₀ : ℝ) (R : Set (GL (Fin 2) (𝓞 K))), 0 < y₀ ∧ R.Finite ∧
       ∀ (k : ℕ) (F : HyperbolicThreeSpace → Fin (k + 1) → ℂ), Even k →

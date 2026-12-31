@@ -15,8 +15,7 @@ the small indices are omitted because `B₁ = A₁`, `C₂ = B₂` and `D₃ = A
 The classification is Tau Ceti's Cartan-Killing classification of irreducible reduced
 crystallographic finite root pairings (`TauCeti.classifiedDynkinType`, the type of a base, and
 `RootPairing.Base.nonempty_equiv_iff_classifiedDynkinType_eq`), carried to the knowl's root systems
-through `IsEuclideanRootSystem.toRootPairing` and
-`IsEuclideanRootSystem.isProdIrreducible_iff`:
+through `IsEuclideanRootSystem.toRootPairing` and `IsEuclideanRootSystem.isProdIrreducible_iff`:
 
 * every irreducible root system has a valid Dynkin type, the Cartan type of each of its bases and
   the only valid one;
@@ -52,8 +51,8 @@ isomorphic (`TauCeti.nonempty_equiv_of_hasCartanType`).
   Dynkin type is the type of an irreducible root system in `ℝⁿ`, `n` its rank.
 * `IsEuclideanRootSystem.rank_dynkinType` (LMFDB `lattice.root_lattice`): the subscript of the type
   is the dimension of the root lattice.
-* `RootPairing.Base.hasCartanType_B_one_iff` and `RootPairing.Base.hasCartanType_D_three_iff`
-  (LMFDB `lattice.root_lattice`): `B₁ = A₁` and `D₃ = A₃`; `C₂ = B₂` is Tau Ceti's
+* `RootPairing.Base.hasCartanType_B_one_iff` and `RootPairing.Base.hasCartanType_D_three_iff` (LMFDB
+  `lattice.root_lattice`): `B₁ = A₁` and `D₃ = A₃`; `C₂ = B₂` is Tau Ceti's
   `TauCeti.hasCartanType_C_two_iff_B_two`.
 * `IsEuclideanRootSystem.isomorphic_of_hasCartanType`: root systems with bases of the same Cartan
   type are isomorphic.
@@ -184,8 +183,8 @@ lemma dynkinType_eq_of_hasCartanType (b : h.toRootPairing.Base) {t : DynkinType}
   (hb.of_base (RootPairing.nonempty_base h.toRootPairing).some).classifiedDynkinType_eq ht
 
 /-- **Irreducible root systems are classified by their Dynkin types** (LMFDB
-`lattice.root_lattice`): two irreducible root systems are isomorphic exactly when their Dynkin
-types agree. -/
+`lattice.root_lattice`): two irreducible root systems are isomorphic exactly when their Dynkin types
+agree. -/
 lemma isomorphic_iff_dynkinType_eq (h' : IsEuclideanRootSystem Φ') (hΦ' : IsProdIrreducible Φ') :
     Isomorphic Φ Φ' ↔ h.dynkinType hΦ = h'.dynkinType hΦ' :=
   have : Finite Φ := h.finite.to_subtype
@@ -196,8 +195,8 @@ lemma isomorphic_iff_dynkinType_eq (h' : IsEuclideanRootSystem Φ') (hΦ' : IsPr
     (RootPairing.nonempty_base h.toRootPairing).some.nonempty_equiv_iff_classifiedDynkinType_eq _
 
 /-- **The subscript of the Dynkin type is the dimension of the lattice** (LMFDB
-`lattice.root_lattice`): the rank of the Dynkin type of an irreducible root system, the subscript
-of `Aₙ`, `Bₙ`, `Cₙ`, `Dₙ`, `E₆`, `E₇`, `E₈`, `F₄`, `G₂`, is the rank of its root lattice. -/
+`lattice.root_lattice`): the rank of the Dynkin type of an irreducible root system, the subscript of
+`Aₙ`, `Bₙ`, `Cₙ`, `Dₙ`, `E₆`, `E₇`, `E₈`, `F₄`, `G₂`, is the rank of its root lattice. -/
 lemma rank_dynkinType : (h.dynkinType hΦ).rank = finrank ℤ (rootLattice Φ) := by
   have : Finite Φ := h.finite.to_subtype
   have : h.toRootPairing.IsIrreducible := h.isProdIrreducible_iff.mp hΦ

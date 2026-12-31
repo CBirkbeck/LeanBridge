@@ -64,8 +64,8 @@ lemma meromorphicOrderAt_inv_gammaFactor_ne_top :
     ⟨n, hn⟩
   simp [D.analyticAt_inv_gammaFactor.meromorphicOrderAt_eq, ← hn]
 
-/-- **The poles of the gamma factor are the points of `gammaPoles`**: `L_∞(s)` has a pole exactly
-at the points `-μⱼ - 2n` and `-νₖ - n`, `n ∈ ℕ`. -/
+/-- **The poles of the gamma factor are the points of `gammaPoles`**: `L_∞(s)` has a pole exactly at
+the points `-μⱼ - 2n` and `-νₖ - n`, `n ∈ ℕ`. -/
 lemma meromorphicOrderAt_gammaFactor_neg_iff :
     meromorphicOrderAt D.gammaFactor s < 0 ↔ s ∈ D.gammaPoles := by
   have h : D.gammaFactor = (fun z ↦ (D.gammaFactor z)⁻¹)⁻¹ :=

@@ -24,13 +24,12 @@ The proof follows Maass. For `v > 0` the theta series
 `Θ(v, z) = ∑_{(m, n) ∈ ℤ²} χ⁻¹(n) exp(-π |mNz + n|² / (N² v y))` satisfies `Θ(v, γz) = χ(d) Θ(v, z)`
 for `γ = [a, b; c, d]` in `Γ₀(N)`, as `γ` permutes the pairs `(m, n)`. Poisson summation in `n`,
 class by class modulo `N`, and the Gauss sum `τ` of `χ⁻¹` give `Θ(v, z) = 2τ √(vy) S(v, z)`, where
-`S(v, z) = ∑_{k ≥ 1} χ(k) e^{-πyk²v} + 2 ∑_{m, k ≥ 1} χ(k) cos(2πkmx) e^{-πy(k²v + m²/v)}`.
-The Mellin transform at `0` of `S(·, z)` is `4 E_χ(z) / √y`: the first sum gives `Λ(0, χ)` and
-each term of the second `2 K₀(2πkmy)`. So `E_χ` inherits the transformation law of `Θ`, and its
-Fourier expansion gives the rest (`UpperHalfPlane.HasMaassCosineExpansion.isMaassWaveFunction`).
-Under the Fricke involution, Poisson summation in `m` gives
-`Θ(v, -1/(Nz)) = 2 √(Nvy) S'(1/(Nv), z)`, where `S'` is `S` for `χ⁻¹`, so that
-`E_χ(-1/(Nz)) = (√N / τ) E_{χ⁻¹}(z)`.
+`S(v, z) = ∑_{k ≥ 1} χ(k) e^{-πyk²v} + 2 ∑_{m, k ≥ 1} χ(k) cos(2πkmx) e^{-πy(k²v + m²/v)}`. The
+Mellin transform at `0` of `S(·, z)` is `4 E_χ(z) / √y`: the first sum gives `Λ(0, χ)` and each term
+of the second `2 K₀(2πkmy)`. So `E_χ` inherits the transformation law of `Θ`, and its Fourier
+expansion gives the rest (`UpperHalfPlane.HasMaassCosineExpansion.isMaassWaveFunction`). Under the
+Fricke involution, Poisson summation in `m` gives `Θ(v, -1/(Nz)) = 2 √(Nvy) S'(1/(Nv), z)`, where
+`S'` is `S` for `χ⁻¹`, so that `E_χ(-1/(Nz)) = (√N / τ) E_{χ⁻¹}(z)`.
 
 ## Main definitions
 
@@ -238,9 +237,8 @@ private lemma norm_sum_divisors_le (n : ℕ+) : ‖∑ d ∈ (n : ℕ).divisors,
   exact_mod_cast Nat.card_divisors_le_self n
 
 variable (χ) in
-/-- The function
-`∑_{k ≥ 1} χ(k) e^{-πyk²v} + 2 ∑_{m, k ≥ 1} χ(k) cos(2πkmx) e^{-πy(k²v + m²/v)}` of `v > 0`, at
-`z = x + iy`. -/
+/-- The function `∑_{k ≥ 1} χ(k) e^{-πyk²v} + 2 ∑_{m, k ≥ 1} χ(k) cos(2πkmx) e^{-πy(k²v + m²/v)}` of
+`v > 0`, at `z = x + iy`. -/
 private noncomputable def thetaSum (z : ℍ) (v : ℝ) : ℂ :=
   ∑' k : ℕ+, χ k * rexp (-π * z.im * (k ^ 2 * v)) + 2 * ∑' p : ℕ+ × ℕ+,
     χ p.2 * Real.cos (2 * π * p.2 * p.1 * z.re) * rexp (-π * z.im * (p.2 ^ 2 * v + p.1 ^ 2 / v))
@@ -259,9 +257,9 @@ variable [NeZero N]
 variable (χ) in
 /-- **Maass's wave function of a Dirichlet character** `χ` modulo `N`:
 `E_χ(x + iy) = (Λ(0, χ) / 4) √y + ∑_{n ≥ 1} (∑_{d ∣ n} χ(d)) √y K₀(2πny) cos(2πnx)`, with `Λ(s, χ)`
-the completed `L`-function of `χ` and `K₀` the `K`-Bessel function of order `0`. For `χ`
-primitive, even and nontrivial it is a Maass wave function on `Γ₀(N)` with character `χ` and
-eigenvalue `1/4` (`isMaassWaveFunction_eisensteinHalf`), but not a Maass form, as its constant term
+the completed `L`-function of `χ` and `K₀` the `K`-Bessel function of order `0`. For `χ` primitive,
+even and nontrivial it is a Maass wave function on `Γ₀(N)` with character `χ` and eigenvalue `1/4`
+(`isMaassWaveFunction_eisensteinHalf`), but not a Maass form, as its constant term
 `(Λ(0, χ) / 4) √y` is not square-integrable. For the quadratic character of a real quadratic field
 `K`, the coefficients `∑_{d ∣ n} χ(d)` are those of the Dedekind zeta function of `K` (LMFDB
 `lfunction.history.maass`). -/

@@ -26,8 +26,8 @@ as many minimal vectors.
 
 ## References
 
-* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes
-  quadratiques. Premier mémoire*, J. reine angew. Math. 133 (1908).
+* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes quadratiques.
+  Premier mémoire*, J. reine angew. Math. 133 (1908).
 * J. Martinet, *Perfect lattices in Euclidean spaces*, Springer (2003), §3.4.
 -/
 
@@ -81,11 +81,11 @@ lemma finrank_span_vecMulVec_lt (g : EuclideanSpace ℝ ι ≃ₗ[ℝ] Euclidean
   rw [(equivMapOfInjective T hTinj _).finrank_eq]
   exact finrank_lt_finrank_of_lt hlt
 
-/-- **Voronoi's deformation of a lattice which is not perfect** (LMFDB `lattice.perfect`): if `L`
-is not perfect, some linear automorphism `g` with `|det g| ≤ 1` keeps the minimum, sends the
-minimal vectors of `L` to minimal vectors of `g L`, and enlarges the span of the matrices `x xᵀ` of
-the minimal vectors. A linear form vanishing at the `x xᵀ` but not on all symmetric matrices, of
-sign making its value at `1` nonpositive, is `A ↦ tr (H A)` for a self-adjoint `H ≠ 0` with
+/-- **Voronoi's deformation of a lattice which is not perfect** (LMFDB `lattice.perfect`): if `L` is
+not perfect, some linear automorphism `g` with `|det g| ≤ 1` keeps the minimum, sends the minimal
+vectors of `L` to minimal vectors of `g L`, and enlarges the span of the matrices `x xᵀ` of the
+minimal vectors. A linear form vanishing at the `x xᵀ` but not on all symmetric matrices, of sign
+making its value at `1` nonpositive, is `A ↦ tr (H A)` for a self-adjoint `H ≠ 0` with
 `⟪H x, x⟫ = 0` at the minimal vectors and `tr H ≤ 0`, so `ZLattice.exists_deformation` applies, and
 the new minimal vector `g y` has `⟪H y, y⟫ < 0`. -/
 lemma exists_finrank_span_lt (h : ¬IsPerfect L) : ∃ g : EuclideanSpace ℝ ι ≃L[ℝ] EuclideanSpace ℝ ι,

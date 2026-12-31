@@ -8,12 +8,12 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.Label
 Let `(O, μ)` be a polarized order in a quaternion algebra `B` over `ℚ`. The enhanced group
 `Aut_{±μ}(O) ⋉ Ô^×` (LMFDB `shimcurve.enhanced_group`, `Subalgebra.EnhancedGroup`) is a semidirect
 product of the profinite group `Ô^× = lim_N (O/NO)^×` (`Subalgebra.completedUnitsTopology`) by the
-group `Aut_{±μ}(O)`, which is finite for a polarized order. Its topology is the product topology
-of the profinite topology on `Ô^×` and the discrete topology on `Aut_{±μ}(O)`
+group `Aut_{±μ}(O)`, which is finite for a polarized order. Its topology is the product topology of
+the profinite topology on `Ô^×` and the discrete topology on `Aut_{±μ}(O)`
 (`Subalgebra.enhancedGroupTopology`): the one for which `Ô^×` is an open subgroup with its profinite
-topology. With it the enhanced group is a topological group, the kernels `Γ(Ô, N)` of the
-reductions `Ô^× → (O/NO)^×` are open subgroups, compact when `O` is a finitely generated
-`ℤ`-module, and every open subgroup `H` contains one of them.
+topology. With it the enhanced group is a topological group, the kernels `Γ(Ô, N)` of the reductions
+`Ô^× → (O/NO)^×` are open subgroups, compact when `O` is a finitely generated `ℤ`-module, and every
+open subgroup `H` contains one of them.
 
 So the level of an open subgroup `H` (LMFDB `shimcurve.level`, `Subalgebra.enhancedGroupLevel`), the
 least positive integer `N` such that `H` contains `Γ(Ô, N) = ker(Ô^× → (O/NO)^×)`, exists: it is
@@ -85,8 +85,8 @@ lemma mem_enhancedGroupKernel_iff {g : O.EnhancedGroup μ} :
   rw [← ker_enhancedGroupReduction, MonoidHom.mem_ker]
   exact ⟨fun h ↦ ⟨congrArg left h, congrArg right h⟩, fun h ↦ SemidirectProduct.ext h.1 h.2⟩
 
-/-- **The enhanced group is a topological group** for the product of the profinite topology of
-`Ô^×` and the discrete topology of `Aut_{±μ}(O)`, which acts on `Ô^×` by homeomorphisms. -/
+/-- **The enhanced group is a topological group** for the product of the profinite topology of `Ô^×`
+and the discrete topology of `Aut_{±μ}(O)`, which acts on `Ô^×` by homeomorphisms. -/
 lemma isTopologicalGroup_enhancedGroup :
     letI _ : TopologicalSpace (O.EnhancedGroup μ) := O.enhancedGroupTopology μ
     IsTopologicalGroup (O.EnhancedGroup μ) := by
@@ -164,8 +164,8 @@ lemma exists_enhancedGroupKernel_le_of_isOpen
   have hgv : g.right ∈ v := hgr ▸ h1v
   exact (Set.ext_iff.mp htH g).mp (huv ⟨hgu, hgv⟩)
 
-/-- **The level of an open subgroup `H` of the enhanced group is the least positive integer `N`
-such that `H` contains the kernel of `Ô^× → (O/NO)^×`** (LMFDB `shimcurve.level`). -/
+/-- **The level of an open subgroup `H` of the enhanced group is the least positive integer `N` such
+that `H` contains the kernel of `Ô^× → (O/NO)^×`** (LMFDB `shimcurve.level`). -/
 lemma isLeast_enhancedGroupLevel
     (hH : IsOpen[O.enhancedGroupTopology μ] (H : Set (O.EnhancedGroup μ))) :
     IsLeast {n | ∃ N : ℕ+, (N : ℕ) = n ∧ O.enhancedGroupKernel μ N ≤ H}
@@ -173,9 +173,8 @@ lemma isLeast_enhancedGroupLevel
   rcases O.exists_enhancedGroupKernel_le_of_isOpen μ hH with ⟨N, hN⟩
   exact ⟨Nat.sInf_mem ⟨N, N, rfl, hN⟩, fun _ hn ↦ Nat.sInf_le hn⟩
 
-/-- **The level of an open subgroup of the enhanced group is positive** (LMFDB
-`shimcurve.level`): there is a positive integer `N` such that the subgroup contains the kernel of
-`Ô^× → (O/NO)^×`. -/
+/-- **The level of an open subgroup of the enhanced group is positive** (LMFDB `shimcurve.level`):
+there is a positive integer `N` such that the subgroup contains the kernel of `Ô^× → (O/NO)^×`. -/
 lemma enhancedGroupLevel_pos_of_isOpen
     (hH : IsOpen[O.enhancedGroupTopology μ] (H : Set (O.EnhancedGroup μ))) :
     0 < O.enhancedGroupLevel μ H := by
@@ -196,8 +195,8 @@ lemma compactSpace_enhancedGroup [Module.Finite ℤ O] [Finite (O.autPmMu μ)] :
   exact (equivProd.toHomeomorphOfIsInducing hind).symm.compactSpace
 
 /-- **Every open subgroup of the enhanced group is compact** (LMFDB `shimcurve.level`,
-`shimcurve.index`) when `O` is a finitely generated `ℤ`-module and `Aut_{±μ}(O)` is finite: the
-open subgroups are then the open compact subgroups. -/
+`shimcurve.index`) when `O` is a finitely generated `ℤ`-module and `Aut_{±μ}(O)` is finite: the open
+subgroups are then the open compact subgroups. -/
 lemma isCompact_of_isOpen_enhancedGroup [Module.Finite ℤ O] [Finite (O.autPmMu μ)]
     (hH : IsOpen[O.enhancedGroupTopology μ] (H : Set (O.EnhancedGroup μ))) :
     letI _ : TopologicalSpace (O.EnhancedGroup μ) := O.enhancedGroupTopology μ

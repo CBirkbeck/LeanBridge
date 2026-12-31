@@ -7,11 +7,11 @@ import TauCeti.NumberTheory.NumberField.Global.RayClass.Character.Basic
 A Bianchi newform `F` of level `𝔑` over an imaginary quadratic field `K` has **complex
 multiplication** (LMFDB `mf.bianchi.cm`) if it is equal to its own twist by a nontrivial Hecke
 character `χ` of `K`, which is then of finite order, indeed quadratic. As the knowl says, this is
-characterised by the Hecke eigenvalues: `a_𝔭 = χ(𝔭) a_𝔭` for the primes `𝔭 ∤ 𝔑`, so that
-`a_𝔭 = 0` whenever `χ(𝔭) = -1`. The Hecke characters of finite order are the ray class characters
-(Tau Ceti's `RayClassCharacter`), which are only defined at the ideals prime to their modulus; the
-condition is imposed at the primes `𝔭 ∤ 𝔑` prime to the modulus, that is at all but finitely many
-primes, which is what equality with the twist means by strong multiplicity one.
+characterised by the Hecke eigenvalues: `a_𝔭 = χ(𝔭) a_𝔭` for the primes `𝔭 ∤ 𝔑`, so that `a_𝔭 = 0`
+whenever `χ(𝔭) = -1`. The Hecke characters of finite order are the ray class characters (Tau Ceti's
+`RayClassCharacter`), which are only defined at the ideals prime to their modulus; the condition is
+imposed at the primes `𝔭 ∤ 𝔑` prime to the modulus, that is at all but finitely many primes, which
+is what equality with the twist means by strong multiplicity one.
 
 ## Main definitions
 

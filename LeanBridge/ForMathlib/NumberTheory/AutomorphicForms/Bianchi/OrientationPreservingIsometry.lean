@@ -34,8 +34,8 @@ the action of an upper triangular matrix, and the inversion in the sphere of rad
 
 * `HyperbolicThreeSpace.not_isOrientationPreserving_negConjIsom`: `(x, y) ↦ (-x̄, y)` does not
   preserve orientation.
-* `HyperbolicThreeSpace.inversion_eq_pslToIsom_mul_negConjIsom`: an inversion in a sphere centred
-  on the boundary is an element of `PSL(2, ℂ)` after `(x, y) ↦ (-x̄, y)`.
+* `HyperbolicThreeSpace.inversion_eq_pslToIsom_mul_negConjIsom`: an inversion in a sphere centred on
+  the boundary is an element of `PSL(2, ℂ)` after `(x, y) ↦ (-x̄, y)`.
 * `HyperbolicThreeSpace.isOrientationPreserving_pslToIsom`: `PSL(2, ℂ)` acts by
   orientation-preserving isometries.
 * `HyperbolicThreeSpace.isOrientationPreserving_iff_mem_range`: the orientation-preserving

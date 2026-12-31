@@ -5,9 +5,9 @@ import Mathlib.Order.JordanHolder
 /-!
 # The Jordan–Hölder theorems for chief series and composition series
 
-The chief factors and the composition factors of a group (LMFDB `group.chief_series`) do not
-depend on the chosen series: two chief series of a group, and two composition series, have the same
-length and the same factors up to isomorphism and permutation. Both are instances of Mathlib's
+The chief factors and the composition factors of a group (LMFDB `group.chief_series`) do not depend
+on the chosen series: two chief series of a group, and two composition series, have the same length
+and the same factors up to isomorphism and permutation. Both are instances of Mathlib's
 Jordan–Hölder theorem `CompositionSeries.jordan_holder` for a `JordanHolderLattice`:
 
 * the normal subgroups of `G` form a modular lattice (`Subgroup.NormalLattice`, the Dedekind law

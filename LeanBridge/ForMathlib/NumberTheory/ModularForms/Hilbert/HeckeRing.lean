@@ -5,19 +5,19 @@ import TauCeti.NumberTheory.HeckeRing.Associativity
 /-!
 # The Hecke ring of `Γ₀(𝔑)_𝔟`
 
-Let `F` be a number field with ring of integers `𝒪_F`, let `𝔟` be a nonzero fractional ideal and
-`𝔑` a nonzero ideal of `𝒪_F`. The group `Γ₀(𝔑)_𝔟 = HilbertModularGroup.gammaZero 𝔟 (glPlus 𝔟) 𝔑`
-of the Hilbert modular forms of level `𝔑` is the group of matrices of `GL₂(F)` with totally positive
+Let `F` be a number field with ring of integers `𝒪_F`, let `𝔟` be a nonzero fractional ideal and `𝔑`
+a nonzero ideal of `𝒪_F`. The group `Γ₀(𝔑)_𝔟 = HilbertModularGroup.gammaZero 𝔟 (glPlus 𝔟) 𝔑` of the
+Hilbert modular forms of level `𝔑` is the group of matrices of `GL₂(F)` with totally positive
 determinant stabilising the lattices `𝒪_F ⊕ 𝔟` and `𝒪_F ⊕ 𝔑𝔟` of `F²`. Every `g ∈ GL₂(F)`
 commensurates it: the lattices `L` and `gL'` (`L, L'` among these two) are commensurable, so the
-orbit of `gL'` under `Γ₀(𝔑)_𝔟` lies in the finite set of lattices `N` with `c L ⊆ N` and
-`c N ⊆ L` for a fixed nonzero `c ∈ 𝒪_F` (finite since `𝒪_F / c𝒪_F` is), and the stabiliser of
-`gL'` has finite index; the intersection of these stabilisers lies in `gΓ₀(𝔑)_𝔟g⁻¹`. Hence
-`(Γ₀(𝔑)_𝔟, GL₂⁺(F))` is a Hecke pair, `GL₂⁺(F)` being the matrices with totally positive
-determinant, and it has a Hecke ring. For a totally positive `π ∈ Fˣ`, the double coset
-`Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟` is the Hecke operator `T_𝔭` of the prime `𝔭 = (π)` when `π` is
-integral, `𝔭` is prime and `𝔭 ∤ 𝔑`: these are the primes trivial in the narrow class group, for
-which `T_𝔭` maps each component of a Hilbert modular form to itself.
+orbit of `gL'` under `Γ₀(𝔑)_𝔟` lies in the finite set of lattices `N` with `c L ⊆ N` and `c N ⊆ L`
+for a fixed nonzero `c ∈ 𝒪_F` (finite since `𝒪_F / c𝒪_F` is), and the stabiliser of `gL'` has finite
+index; the intersection of these stabilisers lies in `gΓ₀(𝔑)_𝔟g⁻¹`. Hence `(Γ₀(𝔑)_𝔟, GL₂⁺(F))` is a
+Hecke pair, `GL₂⁺(F)` being the matrices with totally positive determinant, and it has a Hecke ring.
+For a totally positive `π ∈ Fˣ`, the double coset `Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟` is the Hecke operator
+`T_𝔭` of the prime `𝔭 = (π)` when `π` is integral, `𝔭` is prime and `𝔭 ∤ 𝔑`: these are the primes
+trivial in the narrow class group, for which `T_𝔭` maps each component of a Hilbert modular form to
+itself.
 
 ## Main definitions
 
@@ -369,8 +369,8 @@ lemma isFiniteRelIndex_conj_smul_gammaZero (h𝔟 : 𝔟 ≠ 0) (h𝔑 : 𝔑 �
   exact hx₃.1.2
 
 /-- **Every element of `GL₂(F)` commensurates `Γ₀(𝔑)_𝔟`**: for `g ∈ GL₂(F)`, the subgroup of
-`Γ₀(𝔑)_𝔟` stabilising the lattices `g(𝒪_F ⊕ 𝔟)` and `g(𝒪_F ⊕ 𝔑𝔟)` lies in `gΓ₀(𝔑)_𝔟g⁻¹`, and
-has finite index in `Γ₀(𝔑)_𝔟`: its orbits on lattices lie in the finite set of lattices `N` with
+`Γ₀(𝔑)_𝔟` stabilising the lattices `g(𝒪_F ⊕ 𝔟)` and `g(𝒪_F ⊕ 𝔑𝔟)` lies in `gΓ₀(𝔑)_𝔟g⁻¹`, and has
+finite index in `Γ₀(𝔑)_𝔟`: its orbits on lattices lie in the finite set of lattices `N` with
 `c L ⊆ N` and `c N ⊆ L` for a fixed `c ≠ 0`. -/
 lemma mem_commensurator_gammaZero (h𝔟 : 𝔟 ≠ 0) (h𝔑 : 𝔑 ≠ ⊥) (g : GL (Fin 2) F) :
     g ∈ commensurator (gammaZero 𝔟 (glPlus 𝔟) 𝔑) := by
@@ -386,18 +386,18 @@ instance [NeZero 𝔟] [NeZero 𝔑] :
     mem_commensurator_gammaZero (NeZero.ne 𝔟) (NeZero.ne 𝔑) g
 
 variable (𝔟 𝔑) in
-/-- The **Hecke ring** of `Γ₀(𝔑)_𝔟`: the complex Hecke ring of the Hecke pair
-`(Γ₀(𝔑)_𝔟, GL₂⁺(F))`, with basis the double cosets `Γ₀(𝔑)_𝔟 α Γ₀(𝔑)_𝔟`, `α ∈ GL₂⁺(F)`, each a
-finite union of right cosets since `α` commensurates `Γ₀(𝔑)_𝔟`. It is a ring when `𝔟 ≠ 0` and
-`𝔑 ≠ 0` (instances `NeZero 𝔟` and `NeZero 𝔑`). -/
+/-- The **Hecke ring** of `Γ₀(𝔑)_𝔟`: the complex Hecke ring of the Hecke pair `(Γ₀(𝔑)_𝔟, GL₂⁺(F))`,
+with basis the double cosets `Γ₀(𝔑)_𝔟 α Γ₀(𝔑)_𝔟`, `α ∈ GL₂⁺(F)`, each a finite union of right cosets
+since `α` commensurates `Γ₀(𝔑)_𝔟`. It is a ring when `𝔟 ≠ 0` and `𝔑 ≠ 0` (instances `NeZero 𝔟` and
+`NeZero 𝔑`). -/
 abbrev hilbertHeckeRing : Type _ :=
   HeckeRing (glTotallyPositive F) (gammaZero 𝔟 (glPlus 𝔟) 𝔑) ℂ
 
 variable (𝔟 𝔑) in
-/-- The **Hecke operator `T_𝔭`** of `Γ₀(𝔑)_𝔟` for a prime `𝔭 = (π)` with `π` totally positive,
-that is, `𝔭` trivial in the narrow class group: the double coset `Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟`. It
-is defined for every totally positive `π ∈ Fˣ`; it is the Hecke operator `T_𝔭` of the LMFDB when `π`
-is integral and generates a prime ideal `𝔭 ∤ 𝔑`. -/
+/-- The **Hecke operator `T_𝔭`** of `Γ₀(𝔑)_𝔟` for a prime `𝔭 = (π)` with `π` totally positive, that
+is, `𝔭` trivial in the narrow class group: the double coset `Γ₀(𝔑)_𝔟 diag(1, π) Γ₀(𝔑)_𝔟`. It is
+defined for every totally positive `π ∈ Fˣ`; it is the Hecke operator `T_𝔭` of the LMFDB when `π` is
+integral and generates a prime ideal `𝔭 ∤ 𝔑`. -/
 noncomputable def heckeT (π : Fˣ) (hπ : IsTotallyPositive (π : F)) :
     HeckeCoset (glTotallyPositive F) (gammaZero 𝔟 (glPlus 𝔟) 𝔑) (gammaZero 𝔟 (glPlus 𝔟) 𝔑) :=
   HeckeCoset.mk _ _ (heckeDiagonal π hπ)

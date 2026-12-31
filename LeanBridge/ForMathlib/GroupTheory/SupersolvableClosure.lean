@@ -7,9 +7,9 @@ import Mathlib.Data.Nat.Squarefree
 # Supersolvable groups: chains, closure properties and the first classes of examples
 
 A group `G` is supersolvable (LMFDB `group.supersolvable`) if it has a normal series with cyclic
-factors. LeanBridge's `Group.IsSupersolvable` allows repeated terms; this file shows that the
-series can be taken strictly increasing, as the LMFDB asks, and proves the properties of
-supersolvable groups that the knowl states and that do not need representation theory.
+factors. LeanBridge's `Group.IsSupersolvable` allows repeated terms; this file shows that the series
+can be taken strictly increasing, as the LMFDB asks, and proves the properties of supersolvable
+groups that the knowl states and that do not need representation theory.
 
 The working form of the definition is a chain `⊥ = N 0 ≤ N 1 ≤ ⋯ ≤ N n = ⊤` of normal subgroups of
 `G` with `N (i + 1) = ⟨x⟩ N i` for some `x`: a normal subgroup `A ≤ B` has cyclic quotient `B / A`
@@ -20,24 +20,24 @@ chains of the same kind, which gives the closure properties.
 
 * `Group.isSupersolvable_iff_exists_strictMono` (LMFDB `group.supersolvable`): a group is
   supersolvable if and only if it has a strictly increasing normal series with cyclic factors.
-* `Group.IsSupersolvable.subgroup`, `Group.IsSupersolvable.quotient` (LMFDB
-  `group.supersolvable`): subgroups and quotients of supersolvable groups are supersolvable.
+* `Group.IsSupersolvable.subgroup`, `Group.IsSupersolvable.quotient` (LMFDB `group.supersolvable`):
+  subgroups and quotients of supersolvable groups are supersolvable.
 * `Group.IsSupersolvable.of_ker_eq_zpowers`: a group with a homomorphism to a supersolvable group
-  whose kernel is cyclic is supersolvable. In particular an extension of a supersolvable group by
-  a cyclic normal subgroup, such as one of prime order, is supersolvable,
+  whose kernel is cyclic is supersolvable. In particular an extension of a supersolvable group by a
+  cyclic normal subgroup, such as one of prime order, is supersolvable,
   `Group.IsSupersolvable.of_quotient_zpowers`.
 * `Group.IsSupersolvable.isSolvable` (LMFDB `group.supersolvable`): supersolvable groups are
   solvable.
 * `Group.IsSupersolvable.exists_ne_one_normal_zpowers`: a nontrivial supersolvable group has a
   nontrivial cyclic normal subgroup.
-* `Group.IsSupersolvable.exists_notMem_normal_zpowers_sup`: above a proper normal subgroup `Z`
-  with supersolvable quotient lies a normal subgroup `⟨x⟩ Z` with `x ∉ Z`.
+* `Group.IsSupersolvable.exists_notMem_normal_zpowers_sup`: above a proper normal subgroup `Z` with
+  supersolvable quotient lies a normal subgroup `⟨x⟩ Z` with `x ∉ Z`.
 * `Group.IsSupersolvable.index_prime_of_isCoatom` (LMFDB `group.supersolvable`): every maximal
   subgroup of a finite supersolvable group has prime index, one direction of Huppert's criterion.
 * `Group.isSupersolvable_of_isMulCommutative`, `IsZGroup.isSupersolvable`,
   `Group.isSupersolvable_of_squarefree_card` (LMFDB `group.supersolvable`): finite abelian groups,
-  finite Z-groups and groups of squarefree order are supersolvable. So are the groups of prime
-  power order, which are nilpotent.
+  finite Z-groups and groups of squarefree order are supersolvable. So are the groups of prime power
+  order, which are nilpotent.
 -/
 
 open Function Group Subgroup
@@ -117,8 +117,8 @@ lemma isSupersolvable_iff_exists_chain : IsSupersolvable G ↔ ∃ (n : ℕ) (N 
     have : (N i).Normal := hN i
     exact (isCyclic_quotient_subgroupOf_iff <| hle i).mpr <| h i i.2
 
-/-- **A group is supersolvable if and only if it has a strictly increasing normal series with
-cyclic factors** (LMFDB `group.supersolvable`): the LMFDB's definition, with strict inclusions
+/-- **A group is supersolvable if and only if it has a strictly increasing normal series with cyclic
+factors** (LMFDB `group.supersolvable`): the LMFDB's definition, with strict inclusions
 `{1} = N₀ < N₁ < ⋯ < Nₖ = G`, agrees with `Group.IsSupersolvable`, which allows repeated terms. A
 series of least length has no repeated term, since a repeated term can be left out. -/
 lemma isSupersolvable_iff_exists_strictMono :
@@ -162,8 +162,8 @@ lemma of_surjective (hG : IsSupersolvable G) {f : G →* H} (hf : Surjective f) 
   exact ⟨f x, by simp only [hx, Subgroup.map_sup, f.map_zpowers]⟩
 
 /-- **A group with a homomorphism to a supersolvable group whose kernel is cyclic is
-supersolvable**: the preimages of a normal series with cyclic factors, with the trivial subgroup
-put in front, form such a series. -/
+supersolvable**: the preimages of a normal series with cyclic factors, with the trivial subgroup put
+in front, form such a series. -/
 lemma of_ker_eq_zpowers (hG : IsSupersolvable G) {f : H →* G} {c : H} (hc : f.ker = zpowers c) :
     IsSupersolvable H := by
   rcases isSupersolvable_iff_exists_chain.mp hG with ⟨n, N, h0, hn, hN, h⟩
@@ -189,8 +189,8 @@ lemma subgroup (hG : IsSupersolvable G) (K : Subgroup G) : IsSupersolvable K :=
 lemma quotient (hG : IsSupersolvable G) (K : Subgroup G) [K.Normal] : IsSupersolvable (G ⧸ K) :=
   hG.of_surjective <| QuotientGroup.mk'_surjective K
 
-/-- **An extension of a supersolvable group by a cyclic normal subgroup is supersolvable**: if
-`⟨c⟩` is normal in `G` and `G ⧸ ⟨c⟩` is supersolvable, then so is `G`. -/
+/-- **An extension of a supersolvable group by a cyclic normal subgroup is supersolvable**: if `⟨c⟩`
+is normal in `G` and `G ⧸ ⟨c⟩` is supersolvable, then so is `G`. -/
 lemma of_quotient_zpowers {c : G} [(zpowers c).Normal] (hG : IsSupersolvable (G ⧸ zpowers c)) :
     IsSupersolvable G :=
   hG.of_ker_eq_zpowers <| QuotientGroup.ker_mk' _
@@ -205,8 +205,8 @@ lemma of_quotient_of_card_prime {N : Subgroup G} [N.Normal] (hN : (Nat.card N).P
     exact mem_zpowers_iff.mpr ⟨k, by simpa using congrArg Subtype.val hk⟩
   exact h.of_ker_eq_zpowers ((QuotientGroup.ker_mk' N).trans hgN.symm)
 
-/-- **Supersolvable groups are solvable** (LMFDB `group.supersolvable`): a normal series with
-cyclic factors is a subnormal series with abelian factors, which makes a group solvable by
+/-- **Supersolvable groups are solvable** (LMFDB `group.supersolvable`): a normal series with cyclic
+factors is a subnormal series with abelian factors, which makes a group solvable by
 `Group.isSolvable_iff_exists_subnormalSeries` (LMFDB `group.solvable`). -/
 lemma isSolvable (hG : IsSupersolvable G) : IsSolvable G := by
   rcases hG with ⟨s, hs⟩
@@ -234,9 +234,9 @@ lemma exists_ne_one_normal_zpowers [Nontrivial G] (hG : IsSupersolvable G) :
   exact (key n le_rfl).resolve_left <| hn ▸ top_ne_bot
 
 /-- **Above a proper normal subgroup `Z` with supersolvable quotient lies a normal subgroup `⟨x⟩ Z`
-with `x ∉ Z`**, the preimage of a nontrivial cyclic normal subgroup of `G ⧸ Z`. For a
-supersolvable group `G` this holds for every proper normal subgroup `Z`, which is the criterion
-used to show that a given group is not supersolvable. -/
+with `x ∉ Z`**, the preimage of a nontrivial cyclic normal subgroup of `G ⧸ Z`. For a supersolvable
+group `G` this holds for every proper normal subgroup `Z`, which is the criterion used to show that
+a given group is not supersolvable. -/
 lemma exists_notMem_normal_zpowers_sup {Z : Subgroup G} [Z.Normal] (hG : IsSupersolvable (G ⧸ Z))
     (hZ : Z ≠ ⊤) : ∃ x ∉ Z, (zpowers x ⊔ Z).Normal := by
   have : Nontrivial (G ⧸ Z) := QuotientGroup.nontrivial_iff.mpr hZ
@@ -309,8 +309,8 @@ lemma IsZGroup.isSupersolvable [Finite G] [IsZGroup G] : IsSupersolvable G :=
   have : IsMetacyclic G := IsZGroup.isMetacyclic
   IsMetacyclic.isSupersolvable
 
-/-- **Groups of squarefree order are supersolvable** (LMFDB `group.supersolvable`), being
-Z-groups. -/
+/-- **Groups of squarefree order are supersolvable** (LMFDB `group.supersolvable`), being Z-groups.
+-/
 lemma Group.isSupersolvable_of_squarefree_card (h : Squarefree (Nat.card G)) : IsSupersolvable G :=
   have : Finite G := Nat.finite_of_card_ne_zero h.ne_zero
   have : IsZGroup G := IsZGroup.of_squarefree h

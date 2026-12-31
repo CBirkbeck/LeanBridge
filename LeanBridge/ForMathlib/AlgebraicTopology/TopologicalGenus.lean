@@ -9,10 +9,10 @@ half its first Betti number: `H¹(X, ℤ) ≅ ℤ^{2g}`. We define the topologic
 space as half the rank of its first singular cohomology group with integral coefficients (Tau Ceti's
 `TopCat.singularCohomology`), the rank being `0` if it is infinite, as for the Betti numbers of
 `LeanBridge.ForMathlib.AlgebraicGeometry.HilbertModularSurface.EulerNumber`. For a space other than
-a compact orientable surface it is just half the first Betti number. The classification of
-surfaces, which makes `H¹(X, ℤ)` free of even rank `2g` for a compact connected orientable surface
-of genus `g`, is not formalised. `TopCat.topologicalGenus` is deprecated, as it is unused: for the
-genus of the compact Riemann surface of a finite-index subgroup of the modular group, see
+a compact orientable surface it is just half the first Betti number. The classification of surfaces,
+which makes `H¹(X, ℤ)` free of even rank `2g` for a compact connected orientable surface of genus
+`g`, is not formalised. `TopCat.topologicalGenus` is deprecated, as it is unused: for the genus of
+the compact Riemann surface of a finite-index subgroup of the modular group, see
 `ModularGroup.riemannSurfaceGenus`.
 -/
 

@@ -317,8 +317,7 @@ lemma exists_isCanonicalSutherlandLabel :
   · exact hne (exists_isSutherlandLabel_of_cls_A5 hS) nofun nofun nofun
 
 variable (H) in
-/-- **Every subgroup of `GL₂(𝔽_p)` has exactly one Sutherland label** (arXiv:1504.07618v7,
-§6.4). -/
+/-- **Every subgroup of `GL₂(𝔽_p)` has exactly one Sutherland label** (arXiv:1504.07618v7, §6.4). -/
 lemma existsUnique_isCanonicalSutherlandLabel :
     ∃! L : SutherlandGroupLabel, IsCanonicalSutherlandLabel p H L := by
   rcases exists_isCanonicalSutherlandLabel H with ⟨L, hL⟩

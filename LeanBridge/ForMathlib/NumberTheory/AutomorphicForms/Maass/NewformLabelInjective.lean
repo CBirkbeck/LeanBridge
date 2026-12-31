@@ -148,8 +148,8 @@ lemma IsMaassCuspNewform.maassNewformLabel_eq_iff (hF : IsMaassCuspNewform N R F
 /-- **The simplicity of the new spectrum of squarefree level** (LMFDB `mf.maass.label`: "For
 squarefree level, it is conjectured that there is only one Maass form per eigenvalue `λ`"), as a
 statement: for squarefree `N`, two cusp newforms of weight `0` on `Γ₀(N)` with trivial character and
-the same spectral parameter have the same normalised newform `F / a(1)`
-(`maassNormalisedNewform`). -/
+the same spectral parameter have the same normalised newform `F / a(1)` (`maassNormalisedNewform`).
+-/
 def MaassSimpleSpectrumConjecture : Prop :=
   ∀ (N : ℕ) (R : ℂ) (F G : ℍ → ℂ), Squarefree N → IsMaassCuspNewform N R F →
     IsMaassCuspNewform N R G → maassNormalisedNewform R F = maassNormalisedNewform R G

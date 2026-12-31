@@ -3,11 +3,11 @@ import LeanBridge.ForMathlib.Algebra.Module.ZLattice.Perfect
 /-!
 # The hexagonal lattice is perfect and strongly eutactic
 
-The hexagonal lattice of `ℝ²`, spanned by `(1, 0)` and `(1 / 2, √3 / 2)`, has minimal norm `1`,
-and its six minimal vectors `±(1, 0)`, `±(1 / 2, √3 / 2)` and `±(-1 / 2, √3 / 2)` give three
-matrices `x xᵀ` that span the three-dimensional space of symmetric `2 × 2` real matrices. So it is
-a perfect lattice (LMFDB `lattice.perfect`) of dimension `2`: the results about perfect lattices
-are not vacuous.
+The hexagonal lattice of `ℝ²`, spanned by `(1, 0)` and `(1 / 2, √3 / 2)`, has minimal norm `1`, and
+its six minimal vectors `±(1, 0)`, `±(1 / 2, √3 / 2)` and `±(-1 / 2, √3 / 2)` give three matrices
+`x xᵀ` that span the three-dimensional space of symmetric `2 × 2` real matrices. So it is a perfect
+lattice (LMFDB `lattice.perfect`) of dimension `2`: the results about perfect lattices are not
+vacuous.
 
 The vector `a (1, 0) + b (1 / 2, √3 / 2)` has squared length `a² + a b + b²`, which equals `1` for
 exactly six pairs of integers `(a, b)`, so these six are all the minimal vectors. Writing
@@ -23,8 +23,7 @@ exactly six pairs of integers `(a, b)`, so these six are all the minimal vectors
 
 * `ZLattice.minimum_hexagonalLattice`: the shortest nonzero vectors of the hexagonal lattice have
   length `1`.
-* `ZLattice.isPerfect_hexagonalLattice` (LMFDB `lattice.perfect`): the hexagonal lattice is
-  perfect.
+* `ZLattice.isPerfect_hexagonalLattice` (LMFDB `lattice.perfect`): the hexagonal lattice is perfect.
 * `ZLattice.isStronglyEutactic_hexagonalLattice` (LMFDB `lattice.eutactic`): the hexagonal lattice
   is strongly eutactic.
 -/

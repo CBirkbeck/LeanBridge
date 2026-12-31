@@ -20,10 +20,8 @@ and `ι = Fin n`, these are the LMFDB's `AΓL(n, q)` and `AΣL(n, q)`: every fie
 ## Main definitions
 
 * `AffineEquiv.conjAlgEquiv`, `AffineEquiv.conjAlgEquivHom`: the action of `Aut(F/K)` on `AGL(F^ι)`.
-* `AffineEquiv.AffineGeneralSemilinearGroup` (LMFDB `group.affine_linear_automorphism`):
-  `AΓL(F^ι)`.
-* `AffineEquiv.AffineSpecialSemilinearGroup` (LMFDB `group.affine_linear_automorphism`):
-  `AΣL(F^ι)`.
+* `AffineEquiv.AffineGeneralSemilinearGroup` (LMFDB `group.affine_linear_automorphism`): `AΓL(F^ι)`.
+* `AffineEquiv.AffineSpecialSemilinearGroup` (LMFDB `group.affine_linear_automorphism`): `AΣL(F^ι)`.
 
 ## Main results
 
@@ -39,8 +37,8 @@ namespace AffineEquiv
 variable {ι K F : Type*} [CommSemiring K] [CommRing F] [Algebra K F] (σ : F ≃ₐ[K] F)
     (f : (ι → F) ≃ᵃ[F] (ι → F)) (x : ι → F) (i : ι)
 
-/-- The conjugate `x ↦ σ (f (σ⁻¹ x))` of an affine automorphism `f` of `ι → F` by the
-coordinatewise action of an automorphism `σ` of `F` over `K`. -/
+/-- The conjugate `x ↦ σ (f (σ⁻¹ x))` of an affine automorphism `f` of `ι → F` by the coordinatewise
+action of an automorphism `σ` of `F` over `K`. -/
 def conjAlgEquiv : (ι → F) ≃ᵃ[F] (ι → F) :=
   letI e : (ι → F) ≃ₐ[K] (ι → F) := AlgEquiv.piCongrRight fun _ ↦ σ
   { toFun x := e (f (e.symm x))
@@ -133,16 +131,16 @@ variable (ι K F)
 `group.affine_linear_automorphism`): the semidirect product of the affine general linear group of
 affine automorphisms of `ι → F` with the automorphisms of `F` over `K`, acting by conjugation with
 their coordinatewise action. The knowl leaves the action implicit; this is the standard one, for
-which `(f, σ)` stands for the affine semilinear map `x ↦ f (σ x)`. For `ι = Fin n`, `K = ZMod p`
-and `F = GaloisField p r` with `r ≠ 0`, it is `AΓL(n, q)` with `q = p ^ r`. -/
+which `(f, σ)` stands for the affine semilinear map `x ↦ f (σ x)`. For `ι = Fin n`, `K = ZMod p` and
+`F = GaloisField p r` with `r ≠ 0`, it is `AΓL(n, q)` with `q = p ^ r`. -/
 abbrev AffineGeneralSemilinearGroup : Type _ :=
   ((ι → F) ≃ᵃ[F] (ι → F)) ⋊[conjAlgEquivHom ι K F] (F ≃ₐ[K] F)
 
 /-- The **affine special semilinear group** `AΣL(F^ι) = ASL(F^ι) ⋊ Aut(F/K)` (LMFDB
 `group.affine_linear_automorphism`): the semidirect product of the affine special linear group of
 `ι → F` with the automorphisms of `F` over `K`, acting by conjugation with their coordinatewise
-action, which preserves it. For `ι = Fin n`, `K = ZMod p` and `F = GaloisField p r` with `r ≠ 0`,
-it is `AΣL(n, q)` with `q = p ^ r`. -/
+action, which preserves it. For `ι = Fin n`, `K = ZMod p` and `F = GaloisField p r` with `r ≠ 0`, it
+is `AΣL(n, q)` with `q = p ^ r`. -/
 abbrev AffineSpecialSemilinearGroup : Type _ :=
   affineSpecialLinearGroup F (ι → F) ⋊[(conjAlgEquivHom ι K F).restrictMulAut _
     fun σ ↦ conjAlgEquiv_mem_affineSpecialLinearGroup σ] (F ≃ₐ[K] F)

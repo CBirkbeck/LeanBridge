@@ -6,25 +6,25 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.FourierExpansio
 /-!
 # The expansions of Maass cusp newforms
 
-Every Maass cusp newform `F` of weight `0` on `Γ₀(N)` with trivial character and spectral
-parameter `R` (`UpperHalfPlane.IsMaassCuspNewform`) has, if it is even, the cosine expansion
+Every Maass cusp newform `F` of weight `0` on `Γ₀(N)` with trivial character and spectral parameter
+`R` (`UpperHalfPlane.IsMaassCuspNewform`) has, if it is even, the cosine expansion
 `F(x + iy) = ∑_{n ≥ 1} a(n) √y K_{iR}(2πny) cos(2πnx)` and, if it is odd, the sine expansion, with
-the coefficients `a = maassCoefficients R F` (LMFDB `mf.maass.mwf.coefficients`), with no
-hypothesis on the growth of `F`: square-integrability replaces the polynomial bounds on `F` and
-`∂F/∂y` of `UpperHalfPlane.hasMaassCosineExpansion_maassCoefficients`.
+the coefficients `a = maassCoefficients R F` (LMFDB `mf.maass.mwf.coefficients`), with no hypothesis
+on the growth of `F`: square-integrability replaces the polynomial bounds on `F` and `∂F/∂y` of
+`UpperHalfPlane.hasMaassCosineExpansion_maassCoefficients`.
 
 The `n`-th Fourier coefficient `a_n(y) = ∫_0^1 F(t + iy) e^{-2πint} dt` satisfies
 `|a_n(y)|² ≤ ∫_{-1/2}^{1/2} |F(t + iy)|² dt` (Cauchy–Schwarz and periodicity), and the rectangle
 `(-1/2, 1/2) × (1, ∞)` lies in the standard fundamental domain `𝒟ᵒ`, on which `|F|²` is integrable
 for the invariant measure `dx dy / y²`; by Fubini, `|a_n(y)|² / y²` is integrable on `(1, ∞)`, and
-so is `|a_n(y)| / y²`. By the differential equation of `a_n` and the uniqueness of the solutions
-of the modified Bessel equation that are integrable against a power
+so is `|a_n(y)| / y²`. By the differential equation of `a_n` and the uniqueness of the solutions of
+the modified Bessel equation that are integrable against a power
 (`Complex.eq_div_mul_sqrt_mul_besselK_of_ode_of_integrableOn`), `a_n(y)` is a multiple of
 `√y K_{iR}(2π|n|y)` for `n ≠ 0`. With the vanishing constant term at `∞` this gives the Fourier
 expansion of every element of `M(N, χ, λ)` whose constant term at `∞` vanishes, and so the
-expansions of the cusp newforms. At every level `N ≠ 0`, for an even or odd cusp newform,
-`a(1) ≠ 0` and the coefficient `a(n) / a(1)` of the cusp newform normalised by `a(1) = 1` is real
-for every `n`, `gcd(n, N) > 1` included
+expansions of the cusp newforms. At every level `N ≠ 0`, for an even or odd cusp newform, `a(1) ≠ 0`
+and the coefficient `a(n) / a(1)` of the cusp newform normalised by `a(1) = 1` is real for every
+`n`, `gcd(n, N) > 1` included
 (`UpperHalfPlane.IsMaassCuspNewform.maassCoefficients_one_ne_zero_of_even`,
 `UpperHalfPlane.IsMaassCuspNewform.conj_maassCoefficients_div_of_even` and the odd versions, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAtkinLehner`), by the Main Lemma
@@ -33,22 +33,22 @@ of Atkin and Lehner for Maass forms.
 ## Main results
 
 * `UpperHalfPlane.integrableOn_sq_norm_fourierCoeff_div_sq`,
-  `UpperHalfPlane.integrableOn_norm_fourierCoeff_div_sq`: the Fourier coefficients of an element
-  of `M(N, χ, λ)` satisfy `∫_1^∞ |a_n(y)|² dy / y² < ∞` and `∫_1^∞ |a_n(y)| dy / y² < ∞`.
+  `UpperHalfPlane.integrableOn_norm_fourierCoeff_div_sq`: the Fourier coefficients of an element of
+  `M(N, χ, λ)` satisfy `∫_1^∞ |a_n(y)|² dy / y² < ∞` and `∫_1^∞ |a_n(y)| dy / y² < ∞`.
 * `UpperHalfPlane.fourierCoeff_eq_div_mul_sqrt_mul_besselK_of_integrableOn`: a Fourier coefficient
   `a_n` with `|a_n(y)| / y^k` integrable at `∞` is a multiple of `√y K_{iR}(2π|n|y)`.
 * `UpperHalfPlane.exists_hasMaassFourierExpansion_of_integrableOn`,
   `UpperHalfPlane.exists_hasMaassFourierExpansion_of_mem_maassSpace`: the Fourier expansion of a
-  Maass form with vanishing constant term at `∞` whose coefficients are integrable against a
-  power, for instance of any element of `M(N, χ, λ)` with vanishing constant term at `∞`.
+  Maass form with vanishing constant term at `∞` whose coefficients are integrable against a power,
+  for instance of any element of `M(N, χ, λ)` with vanishing constant term at `∞`.
 * `UpperHalfPlane.IsMaassNewform.hasMaassCosineExpansion_of_integral_eq_zero`,
   `UpperHalfPlane.IsMaassNewform.hasMaassSineExpansion_of_integral_eq_zero`: the cosine (sine)
   expansion of an even (odd) Maass newform with vanishing constant term at `∞`.
 * `UpperHalfPlane.IsMaassCuspNewform.exists_hasMaassFourierExpansion` (LMFDB
   `mf.maass.mwf.fourierexpansion`): the Fourier expansion of a Maass cusp newform.
 * `UpperHalfPlane.IsMaassCuspNewform.hasMaassCosineExpansion`,
-  `UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion`: the cosine (sine) expansion of an
-  even (odd) Maass cusp newform, with the coefficients `maassCoefficients R F`.
+  `UpperHalfPlane.IsMaassCuspNewform.hasMaassSineExpansion`: the cosine (sine) expansion of an even
+  (odd) Maass cusp newform, with the coefficients `maassCoefficients R F`.
 -/
 
 open Function MeasureTheory Real Set
@@ -141,8 +141,8 @@ lemma integrableOn_sq_norm_fourierCoeff_div_sq (hF : F ∈ maassSpace N χ eigen
     rw [h3, Real.norm_of_nonneg (div_nonneg (sq_nonneg _) (sq_nonneg _)), div_eq_inv_mul]
     exact mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr (sq_nonneg _))
 
-/-- **The Fourier coefficients of a square-integrable Maass form are integrable against `y⁻²`**:
-for `F` in `M(N, χ, λ)` (`maassSpace`), the `n`-th Fourier coefficient
+/-- **The Fourier coefficients of a square-integrable Maass form are integrable against `y⁻²`**: for
+`F` in `M(N, χ, λ)` (`maassSpace`), the `n`-th Fourier coefficient
 `a_n(y) = ∫_0^1 F(t + iy) e^{-2πint} dt` satisfies `∫_1^∞ |a_n(y)| dy / y² < ∞`, as
 `|a_n(y)| ≤ |a_n(y)|² + 1` (`integrableOn_sq_norm_fourierCoeff_div_sq`). -/
 lemma integrableOn_norm_fourierCoeff_div_sq (hF : F ∈ maassSpace N χ eigenvalue) :
@@ -238,8 +238,8 @@ lemma exists_hasMaassFourierExpansion_of_integrableOn (hf : ContDiffOn ℝ ∞ f
 /-- **The Fourier expansion of a square-integrable Maass form with vanishing constant term**: an
 element `F` of `M(N, χ, 1/4 + R²)` (`maassSpace`, square-integrable on `Γ₀(N) \ ℍ`) with
 `∫_0^1 F(t + iy) dt = 0` for every `y > 0` has the Fourier expansion
-`F(x + iy) = ∑_{n ∈ ℤ} c(n) √y K_{iR}(2π|n|y) e^{2πinx}` with `c(0) = 0`, with no growth
-hypothesis (`integrableOn_norm_fourierCoeff_div_sq`). -/
+`F(x + iy) = ∑_{n ∈ ℤ} c(n) √y K_{iR}(2π|n|y) e^{2πinx}` with `c(0) = 0`, with no growth hypothesis
+(`integrableOn_norm_fourierCoeff_div_sq`). -/
 lemma exists_hasMaassFourierExpansion_of_mem_maassSpace
     (hF : F ∈ maassSpace N χ (maassEigenvalue R))
     (h0 : ∀ y : ℝ, 0 < y → ∫ t in (0 : ℝ)..1, (F ∘ ofComplex) (t + y * Complex.I) = 0) :

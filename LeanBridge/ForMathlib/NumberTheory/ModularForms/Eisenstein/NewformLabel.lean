@@ -104,8 +104,8 @@ letter `E` by `ModularForm.eisensteinLabelString` and `ModularForm.eisensteinEmb
 
 ## References
 
-* A. J. Best, J. Bober, A. R. Booker, E. Costa, J. E. Cremona, M. Derickx, M. Lee, D. Lowry-Duda,
-  D. Roe, A. V. Sutherland, J. Voight, *Computing classical modular forms*, §9.
+* A. J. Best, J. Bober, A. R. Booker, E. Costa, J. E. Cremona, M. Derickx, M. Lee, D. Lowry-Duda, D.
+  Roe, A. V. Sutherland, J. Voight, *Computing classical modular forms*, §9.
 -/
 
 open Matrix SpecialLinearGroup UpperHalfPlane CongruenceSubgroup TauCeti EisensteinSeries HeckeRing
@@ -273,9 +273,9 @@ namespace EisensteinNewform
 variable {σ} {f g e : EisensteinNewform N k} {τ : Gal(ℂ/ℚ)} (u : (ZMod N)ˣ)
 
 variable (σ f g) in
-/-- For an automorphism `σ` of `ℂ`, the Eisenstein newform `g = ∑ bₙ qⁿ` is the **Galois
-conjugate** `σ(f)` of the Eisenstein newform `f = ∑ aₙ qⁿ` (LMFDB `cmf.galois_conjugate`) if
-`bₙ = σ(aₙ)` for all `n`, the constant term included. -/
+/-- For an automorphism `σ` of `ℂ`, the Eisenstein newform `g = ∑ bₙ qⁿ` is the **Galois conjugate**
+`σ(f)` of the Eisenstein newform `f = ∑ aₙ qⁿ` (LMFDB `cmf.galois_conjugate`) if `bₙ = σ(aₙ)` for
+all `n`, the constant term included. -/
 def IsGaloisConjugateBy : Prop :=
   qExpansion 1 g.toModularForm = PowerSeries.map σ (qExpansion 1 f.toModularForm)
 
@@ -324,8 +324,8 @@ lemma χ_mul_pow_eq {p : ℕ} (hp : p.Prime) (hpN : p.Coprime N) :
     f.mem_modFormCharSpace _).mp (f.heckeTNat_eq_coeff_smul hp) p, ite_eq_left (dvd_refl p),
     Nat.div_self hp.pos, f.coeff_one, mul_one, sub_sub_cancel]
 
-/-- **The character of `σ(f)` is `σ ∘ χ`**: at a prime `p ∤ N`,
-`χ(p) p^{k - 1} = a_p² - a_{p²}`, and every unit modulo `N` is the class of such a prime. -/
+/-- **The character of `σ(f)` is `σ ∘ χ`**: at a prime `p ∤ N`, `χ(p) p^{k - 1} = a_p² - a_{p²}`,
+and every unit modulo `N` is the class of such a prime. -/
 lemma IsGaloisConjugateBy.χ_apply (h : f.IsGaloisConjugateBy σ g) : (g.χ u : ℂ) = σ (f.χ u) := by
   rcases exists_prime_unitOfCoprime_eq u with ⟨p, hp, hpN, rfl⟩
   refine mul_right_cancel₀ (zpow_ne_zero ((k : ℤ) - 1) (Nat.cast_ne_zero.mpr hp.ne_zero)) ?_
@@ -632,8 +632,8 @@ noncomputable def traceSeq : Lex (ℕ → ℚ) :=
       congrArg toLex (funext fun n ↦ IsGaloisConjugate.coeffTrace_eq h (n + 1))) O
 
 /-- The **position** of a Galois orbit of Eisenstein newforms in its space `E_k^new(N, [χ])` (LMFDB
-`cmf.hecke_galois_orbit`), counted from `0`: the number of orbits of the space with a smaller
-trace sequence. -/
+`cmf.hecke_galois_orbit`), counted from `0`: the number of orbits of the space with a smaller trace
+sequence. -/
 noncomputable def labelIndex : ℕ :=
   {O' : EisensteinNewformOrbit N k |
     O'.characterOrbit = O.characterOrbit ∧ O'.traceSeq < O.traceSeq}.ncard
@@ -696,8 +696,8 @@ lemma labelIndex_eq_iff (h : O'.characterOrbit = O.characterOrbit) :
   · exact traceSeq_injective heq
   · exact absurd hO (labelIndex_lt_labelIndex O' h.symm hgt).ne'
 
-/-- **Distinct Galois orbits of Eisenstein newforms of a space have distinct letter labels**
-(LMFDB `cmf.hecke_galois_orbit`, `cmf.eisenstein_label`). -/
+/-- **Distinct Galois orbits of Eisenstein newforms of a space have distinct letter labels** (LMFDB
+`cmf.hecke_galois_orbit`, `cmf.eisenstein_label`). -/
 lemma letterLabel_eq_iff (h : O'.characterOrbit = O.characterOrbit) :
     O'.letterLabel = O.letterLabel ↔ O' = O :=
   DirichletCharacter.letterCode_injective.eq_iff.trans <| labelIndex_eq_iff O h
@@ -729,10 +729,10 @@ noncomputable def charOrbitIndex : ℕ :=
         IsGaloisConjugate.galoisOrbit_dirichletLift_eq h).symm) O
 
 /-- The **label** `N.k.E.a.x` of a Galois orbit of Eisenstein newforms (LMFDB
-`cmf.eisenstein_label`), recorded as LeanBridge's `HeckeRing.GL2.NewformOrbit.Label`: the level
-`N`, the weight `k`, the index `a` of the Galois orbit of the character and the position `x` of the
-orbit in its space `E_k^new(N, [χ])`, both counted from `0`; the letter `E` marks the Eisenstein
-type (`eisensteinLabelString`). -/
+`cmf.eisenstein_label`), recorded as LeanBridge's `HeckeRing.GL2.NewformOrbit.Label`: the level `N`,
+the weight `k`, the index `a` of the Galois orbit of the character and the position `x` of the orbit
+in its space `E_k^new(N, [χ])`, both counted from `0`; the letter `E` marks the Eisenstein type
+(`eisensteinLabelString`). -/
 noncomputable def lmfdbLabel : NewformOrbit.Label where
   level := N
   weight := k
@@ -805,8 +805,8 @@ variable {f g g' : EisensteinNewform N k} {ι : coefficientField f →ₐ[ℚ] �
 variable (g) in
 /-- **The letter `a` of the label is that of the Galois orbit of the character** (LMFDB
 `cmf.eisenstein_label`, `character.dirichlet.galois_orbit_label`): the label `N.a` of the Galois
-orbit of the character of `g` is written with the letter code of the character index of the label
-of the orbit of `g`. -/
+orbit of the character of `g` is written with the letter code of the character index of the label of
+the orbit of `g`. -/
 lemma galoisOrbitLabel_dirichletLift : g.dirichletLift.galoisOrbitLabel = toString N ++ "." ++
     DirichletCharacter.letterCode g.newformOrbit.lmfdbLabel.charOrbit :=
   rfl
@@ -887,10 +887,10 @@ lemma image_lmfdbEmbeddingIndex :
 variable (g) in
 /-- The **label** `N.k.E.a.x.n.i` of an Eisenstein newform `g` (LMFDB `cmf.eisenstein_label`),
 recorded as LeanBridge's `HeckeRing.GL2.NewformOrbit.EmbeddedLabel`: the label `N.k.E.a.x` of its
-Galois orbit, the Conrey index `n` of its character (`DirichletCharacter.lmfdbConreyIndex`), and
-its index `i` among the Eisenstein newforms of its orbit with its character. For an embedding `ι`
-of the coefficient field of an Eisenstein newform `f`, the newform `ι(f)` has the character
-`ι ∘ χ` (`ModularForm.EisensteinNewform.IsEmbedding.χ_apply`). -/
+Galois orbit, the Conrey index `n` of its character (`DirichletCharacter.lmfdbConreyIndex`), and its
+index `i` among the Eisenstein newforms of its orbit with its character. For an embedding `ι` of the
+coefficient field of an Eisenstein newform `f`, the newform `ι(f)` has the character `ι ∘ χ`
+(`ModularForm.EisensteinNewform.IsEmbedding.χ_apply`). -/
 noncomputable def lmfdbLabel : NewformOrbit.EmbeddedLabel where
   toLabel := g.newformOrbit.lmfdbLabel
   conreyIndex := g.dirichletLift.lmfdbConreyIndex

@@ -54,9 +54,9 @@ lemma norm_algEquiv_character_le (g : G) : ‖σ (X.character g)‖ ≤ Module.f
     Representation.norm_char_le_finrank ρ (orderOf_pos g).ne' (pow_orderOf_eq_one g)
   rwa [hρ, Module.finrank_fin_fun, hn] at h
 
-/-- **The sum of Galois conjugates of an irreducible complex character is faithful exactly when
-the character is**, for any set `s` of conjugates `σ ∘ χ` containing `χ`: if
-`∑ σχ(g) = ∑ σχ(1)`, the bounds `Re σχ(g) ≤ |σχ(g)| ≤ χ(1)` are equalities, so `χ(g) = χ(1)`. -/
+/-- **The sum of Galois conjugates of an irreducible complex character is faithful exactly when the
+character is**, for any set `s` of conjugates `σ ∘ χ` containing `χ`: if `∑ σχ(g) = ∑ σχ(1)`, the
+bounds `Re σχ(g) ≤ |σχ(g)| ≤ χ(1)` are equalities, so `χ(g) = χ(1)`. -/
 lemma sum_faithful_iff {s : Set (G → ℂ)} (hs : s ⊆ X.galoisConjugates) (hχ : X.character ∈ s) :
     (∀ g, (∑ᶠ ψ ∈ s, ψ) g = (∑ᶠ ψ ∈ s, ψ) 1 → g = 1) ↔
       ∀ g, X.character g = X.character 1 → g = 1 := by

@@ -29,10 +29,10 @@ orders `j`, so they are linearly independent, and `dim M_k(5, χ') ≥ ⌊k / 2�
 `dim S_k(5, χ) + dim S_k(5, χ⁻¹) ≥ k - 3`, which exceeds the number `⌊k / 2⌋` of coefficients
 `a_1, …, a_B` when `k ≥ 7`, and the constant coefficient of a cusp form vanishes.
 
-The same count gives two distinct newforms of level `5` with the same character in every odd
-weight `k ≥ 7`. In weight `9` the Sturm bound is `4`, which is not a prime, so newforms of level
-`5`, weight `9` and the same character that agree up to the index `3` are equal: one of the better
-bounds for newforms that the knowl mentions.
+The same count gives two distinct newforms of level `5` with the same character in every odd weight
+`k ≥ 7`. In weight `9` the Sturm bound is `4`, which is not a prime, so newforms of level `5`,
+weight `9` and the same character that agree up to the index `3` are equal: one of the better bounds
+for newforms that the knowl mentions.
 
 ## Main definitions
 
@@ -42,13 +42,13 @@ bounds for newforms that the knowl mentions.
 ## Main results
 
 * `DirichletCharacter.exists_odd_five`: there is an odd Dirichlet character modulo `5`.
-* `HeckeRing.GL2.exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five` (LMFDB `cmf.sturm_bound`): for
-  an odd character `χ` modulo `5` and an odd weight `k ≥ 7`, the newspace `S_k^{new}(5, [χ])`
-  contains a nonzero form whose `q`-expansion vanishes up to the Sturm bound.
+* `HeckeRing.GL2.exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five` (LMFDB `cmf.sturm_bound`): for an
+  odd character `χ` modulo `5` and an odd weight `k ≥ 7`, the newspace `S_k^{new}(5, [χ])` contains
+  a nonzero form whose `q`-expansion vanishes up to the Sturm bound.
 * `HeckeRing.GL2.not_forall_eq_of_sturmBoundGamma0_cuspFormsNewGaloisOrbit_five` (LMFDB
   `cmf.sturm_bound`): so the Sturm bound does not apply to `S_k^{new}(5, [χ])`.
-* `HeckeRing.GL2.Newform.exists_ne_χ_eq_five`: there are two distinct newforms of level `5` with
-  the same character in every odd weight `k ≥ 7`.
+* `HeckeRing.GL2.Newform.exists_ne_χ_eq_five`: there are two distinct newforms of level `5` with the
+  same character in every odd weight `k ≥ 7`.
 * `HeckeRing.GL2.Newform.eq_of_coeff_eq_of_le_three` (LMFDB `cmf.sturm_bound`): two newforms of
   level `5`, weight `9` and the same character whose `q`-expansions agree up to the index `3` are
   equal, below the Sturm bound `4`.
@@ -117,8 +117,8 @@ variable {φ : DirichletCharacter ℂ 5} {k : ℕ} (j : Fin (k / 2 + 1))
 variable (φ k) in
 /-- The product `E₂^{φ², 1} ^ j E₁^{1, φ} ^ (k - 2j)`, for `2j ≤ k`, of Tau Ceti's normalized
 weight-two and weight-one Eisenstein series of level `5` with characters: a modular form of level
-`Γ₁(5)` and weight `k`, of nebentypus `φ^k`, which vanishes at `∞` to the order `j` when `φ` is
-odd. -/
+`Γ₁(5)` and weight `k`, of nebentypus `φ^k`, which vanishes at `∞` to the order `j` when `φ` is odd.
+-/
 noncomputable def levelFiveEisensteinMonomial : ModularForm ((Gamma1 5).map (mapGL ℝ)) k :=
   mcast (by omega)
     (((normalizedCharG2MF (N := 5) (φ ^ 2) (1 : DirichletCharacter ℂ 1) (by norm_num)).pow j).mul
@@ -277,10 +277,9 @@ lemma exists_ne_zero_mem_cuspFormsNewGaloisOrbit_five (hχ : χ.Odd) (hk : Odd k
       have h : T w ⟨n, by omega⟩ = 0 := congrFun (LinearMap.mem_ker.mp hw) ⟨n, by omega⟩
       simpa [T] using h
 
-/-- **The Sturm bound does not apply to the newspace of a Galois orbit** (LMFDB
-`cmf.sturm_bound`): for an odd character `χ` modulo `5` and an odd weight `k ≥ 7`, two forms of
-`S_k^{new}(5, [χ])` whose `q`-expansions agree up to the Sturm bound of `M_k(5, χ)` need not be
-equal. -/
+/-- **The Sturm bound does not apply to the newspace of a Galois orbit** (LMFDB `cmf.sturm_bound`):
+for an odd character `χ` modulo `5` and an odd weight `k ≥ 7`, two forms of `S_k^{new}(5, [χ])`
+whose `q`-expansions agree up to the Sturm bound of `M_k(5, χ)` need not be equal. -/
 lemma not_forall_eq_of_sturmBoundGamma0_cuspFormsNewGaloisOrbit_five (hχ : χ.Odd) (hk : Odd k)
     (hk₇ : 7 ≤ k) : ¬∀ f ∈ cuspFormsNewGaloisOrbit k χ, ∀ g ∈ cuspFormsNewGaloisOrbit k χ,
       (∀ n ≤ sturmBoundGamma0 5 k, (qExpansion 1 f).coeff n = (qExpansion 1 g).coeff n) →
@@ -315,8 +314,8 @@ lemma exists_ne_χ_eq_five (hk : Odd k) (hk₇ : 7 ≤ k) : ∃ f g : Newform 5 
 
 /-- **At level `5` and weight `9` the Sturm bound of newforms can be lowered from `4` to `3`**
 (LMFDB `cmf.sturm_bound`): the Sturm bound of `M_9(5, χ)` is `4`, but two newforms of level `5`,
-weight `9` and the same character whose `q`-expansions agree up to the index `3` are equal.
-Distinct such newforms exist (`HeckeRing.GL2.Newform.exists_ne_χ_eq_five`). -/
+weight `9` and the same character whose `q`-expansions agree up to the index `3` are equal. Distinct
+such newforms exist (`HeckeRing.GL2.Newform.exists_ne_χ_eq_five`). -/
 lemma eq_of_coeff_eq_of_le_three {f g : Newform 5 9} (hχ : f.χ = g.χ) (h : ∀ n ≤ 3,
     (qExpansion 1 f.toCuspForm).coeff n = (qExpansion 1 g.toCuspForm).coeff n) : f = g := by
   refine eq_of_coeff_eq_of_forall_prime_le hχ (fun p hp hpp ↦ ?_) h

@@ -19,8 +19,8 @@ L-function** is `Λ(s) = N^{s/2} Γ_ℝ(s + δ + iR) Γ_ℝ(s + δ - iR) L(s)` t
 is `4 ∫_0^∞ θ(x) x^{s+δ} dx/x` for the theta series `θ` of `c` (`UpperHalfPlane.maassTheta`),
 because the Mellin transform of `K_{iR}` is a product of two Gamma factors. As `θ` decays faster
 than any power at `∞`, and by its transformation law also at `0`, this integral is an entire
-function, and the law turns into the functional equation `Λ(1 - s) = (-1)^δ w Λ(s)`. Since
-`1 / Γ_ℝ` is entire, `L(s)` has an entire continuation.
+function, and the law turns into the functional equation `Λ(1 - s) = (-1)^δ w Λ(s)`. Since `1 / Γ_ℝ`
+is entire, `L(s)` has an entire continuation.
 
 ## Main definitions
 
@@ -261,9 +261,9 @@ lemma differentiable_entireMaassLFunction (h : IsMaassFrickeCoefficients N R δ 
     (differentiable_id.neg.div_const 2).const_cpow (.inl (Nat.cast_ne_zero.mpr (NeZero.ne N)))
   exact (hN.mul ((hΓ _).mul (hΓ _))).mul h.differentiable_completedMaassLFunction
 
-/-- **The entire continuation extends the Dirichlet series**: `L(s) = ∑ c(n) n^{-s}` for
-`Re s > 1`, for the coefficients of an even or odd Maass cusp form that is an eigenfunction of the
-Fricke involution. -/
+/-- **The entire continuation extends the Dirichlet series**: `L(s) = ∑ c(n) n^{-s}` for `Re s > 1`,
+for the coefficients of an even or odd Maass cusp form that is an eigenfunction of the Fricke
+involution. -/
 lemma entireMaassLFunction_eq_LSeries (h : IsMaassFrickeCoefficients N R δ w c) (hs : 1 < s.re) :
     entireMaassLFunction N R δ c s = LSeries (fun n ↦ c n.toPNat') s := by
   have hΓ : Gammaℝ (s + (δ + I * R)) * Gammaℝ (s + (δ - I * R)) ≠ 0 :=

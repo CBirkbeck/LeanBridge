@@ -13,17 +13,17 @@ it is prime to `p` and `b_i < p ^ (d_1 + ⋯ + d_{i - 1} + 1) ε e_K / (p - 1)`,
 of `K` inside `K̄` with Herbrand invariant `I` in the sense of
 `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf`, that is the extensions in the family
 `I / K`: the invariant is admissible for the valuation of `p` in the unramified extension `K_f` of
-`K` of degree `f` (Monge's conditions at the vertices of the ramification polygon), which is
-`e_K`, and an admissible invariant is compatible
-(`IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible.isCompatible`). Every finite
-extension of `K` inside `K̄` has a Herbrand invariant
-(`IsNonarchimedeanLocalField.isInvariantOf_visibleHerbrandInvariant`), so the theorems apply to
-all of them.
+`K` of degree `f` (Monge's conditions at the vertices of the ramification polygon), which is `e_K`,
+and an admissible invariant is compatible
+(`IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible.isCompatible`). Every finite extension
+of `K` inside `K̄` has a Herbrand invariant
+(`IsNonarchimedeanLocalField.isInvariantOf_visibleHerbrandInvariant`), so the theorems apply to all
+of them.
 
 ## Main results
 
-* `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.isAdmissible`: the Herbrand
-  invariant of an extension of `K` is admissible for `v_K(p)`.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.isAdmissible`: the Herbrand invariant
+  of an extension of `K` is admissible for `v_K(p)`.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.den_pow_ramMultiplicity_sub_one_mul`
   (LMFDB `lf.herbrand_invariant`): `(p ^ d_i - 1) b_i` is an integer.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsInvariantOf.isCompatible` (LMFDB
@@ -50,8 +50,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchi
 
 variable (K p) in
 /-- **The valuation of `p` is the absolute ramification index**: for a finite extension `K` of
-`ℚ_p`, the normalised valuation of `p` in `𝒪[K]` is the absolute ramification index `e_K` of
-`K`. -/
+`ℚ_p`, the normalised valuation of `p` in `𝒪[K]` is the absolute ramification index `e_K` of `K`. -/
 lemma addVal_natCast_eq_absoluteRamificationIndex [Fact p.Prime] [FinitePadicExtension K p] :
     addVal 𝒪[K] (p : 𝒪[K]) = absoluteRamificationIndex K p := by
   rw [IsDiscreteValuationRing.addVal_natCast K p (NeZero.ne _),
@@ -97,9 +96,9 @@ lemma IsInvariantOf.isAdmissible (hp : ringChar 𝓀[K] = p) (hE : I.IsInvariant
   exact isAdmissible_of_isInvariantOf _ E hp (unramifiedExtension_le_of_isInvariantOf hE)
     (finrank_unramifiedExtension hf₀) hur hE he
 
-/-- **`(p ^ d - 1) b` is an integer** (LMFDB `lf.herbrand_invariant`): if `E` is an extension
-inside `K̄` with Herbrand invariant `I`, at the residue characteristic `p` of `K`, and `b` is a ram
-of `I` of multiplicity `d`, then `(p ^ d - 1) b` is an integer. -/
+/-- **`(p ^ d - 1) b` is an integer** (LMFDB `lf.herbrand_invariant`): if `E` is an extension inside
+`K̄` with Herbrand invariant `I`, at the residue characteristic `p` of `K`, and `b` is a ram of `I`
+of multiplicity `d`, then `(p ^ d - 1) b` is an integer. -/
 lemma IsInvariantOf.den_pow_ramMultiplicity_sub_one_mul (hp : ringChar 𝓀[K] = p)
     (hE : I.IsInvariantOf K E) (hb : b ∈ (Finset.Icc 1 I.w).image I.ram) :
     (((p : ℚ) ^ I.ramMultiplicity b - 1) * b).den = 1 := by
@@ -122,8 +121,8 @@ lemma IsInvariantOf.isCompatible (hp : ringChar 𝓀[K] = p) (hE : I.IsInvariant
 variable [Fact p.Prime] [FinitePadicExtension K p] in
 /-- **A `p`-adic field is compatible with the Herbrand invariants of its extensions** (LMFDB
 `lf.herbrand_invariant`): if a finite extension `K` of `ℚ_p` has an extension `E` inside `K̄` with
-Herbrand invariant `I`, then `K` is compatible with `I`, that is `I` is compatible with the
-absolute ramification index `e_K` of `K`. -/
+Herbrand invariant `I`, then `K` is compatible with `I`, that is `I` is compatible with the absolute
+ramification index `e_K` of `K`. -/
 lemma IsInvariantOf.isCompatibleWith (hE : I.IsInvariantOf K E) : I.IsCompatibleWith K :=
   hE.isCompatible (ringChar_residueField_eq K p) (addVal_natCast_eq_absoluteRamificationIndex K p)
 

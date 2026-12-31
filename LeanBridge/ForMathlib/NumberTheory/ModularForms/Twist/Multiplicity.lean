@@ -5,15 +5,15 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Twist.InnerTwist
 
 The newform orbit `[g]` is a *twist* of the newform orbit `[f]` by the Galois orbit `[ψ]` of a
 primitive Dirichlet character `ψ` (LMFDB `cmf.twist`) if some `g' ∈ [g]` is the twist `f ⊗ ψ'` of
-`f` by some `ψ' ∈ [ψ]`. The *multiplicity* of `[g]` as a twist of `[f]` by `[ψ]`
-(LMFDB `cmf.twist_multiplicity`) is the number of characters `ψ' ∈ [ψ]` with `f ⊗ ψ' ∈ [g]`. The
-*twist class* of a newform orbit (LMFDB `cmf.twist`) is its class under twist equivalence.
+`f` by some `ψ' ∈ [ψ]`. The *multiplicity* of `[g]` as a twist of `[f]` by `[ψ]` (LMFDB
+`cmf.twist_multiplicity`) is the number of characters `ψ' ∈ [ψ]` with `f ⊗ ψ' ∈ [g]`. The *twist
+class* of a newform orbit (LMFDB `cmf.twist`) is its class under twist equivalence.
 
 Newform orbits are the Galois orbits `HeckeRing.GL2.Newform.galoisOrbit`, and Galois orbits of
-Dirichlet characters are Tau Ceti's `MulChar.galoisOrbit`, the characters generating the same
-cyclic group as `ψ`. These are the conjugates `σ ∘ ψ` under the embeddings `σ` of the field of
-values of `ψ` (`MulChar.mem_galoisOrbit_iff_exists_algHom`), i.e. the LMFDB orbits
-(LMFDB `character.dirichlet.galois_orbit`).
+Dirichlet characters are Tau Ceti's `MulChar.galoisOrbit`, the characters generating the same cyclic
+group as `ψ`. These are the conjugates `σ ∘ ψ` under the embeddings `σ` of the field of values of
+`ψ` (`MulChar.mem_galoisOrbit_iff_exists_algHom`), i.e. the LMFDB orbits (LMFDB
+`character.dirichlet.galois_orbit`).
 
 Twists of newform orbits and their multiplicity are defined through representatives `f`, `ψ` and `g`
 of the orbits, and only depend on the Galois orbits of `ψ` and of `g`. The LMFDB states that the
@@ -39,8 +39,8 @@ multiplicity one across levels.
 
 * `HeckeRing.GL2.Newform.IsOrbitTwistBy`: the newform orbit `[g]` is a twist of `[f]` by `[ψ]`
   (LMFDB `cmf.twist`).
-* `HeckeRing.GL2.Newform.twistMultiplicity`: the multiplicity of `[g]` as a twist of `[f]` by
-  `[ψ]` (LMFDB `cmf.twist_multiplicity`).
+* `HeckeRing.GL2.Newform.twistMultiplicity`: the multiplicity of `[g]` as a twist of `[f]` by `[ψ]`
+  (LMFDB `cmf.twist_multiplicity`).
 * `HeckeRing.GL2.NewformOrbit.twistClass`: the twist class of a newform orbit (LMFDB `cmf.twist`).
 
 ## Main results
@@ -67,10 +67,10 @@ variable {f f₁ : Newform N k} {ψ ψ₁ : DirichletCharacter ℂ M} {g g₁ : 
 
 variable (f ψ g) in
 /-- The newform orbit `[g]` is a **twist** of the newform orbit `[f]` by the Galois orbit `[ψ]` of
-the primitive Dirichlet character `ψ` (LMFDB `cmf.twist`) if some newform in the Galois orbit of
-`g` is the twist `f ⊗ ψ'` of `f` by a character `ψ'` in the Galois orbit of `ψ`. This is stated for
-the representative `f` of `[f]`; it does not depend on it, by
-`isOrbitTwistBy_iff_twistMultiplicity_pos` and `IsGaloisConjugateBy.twistMultiplicity_eq`. -/
+the primitive Dirichlet character `ψ` (LMFDB `cmf.twist`) if some newform in the Galois orbit of `g`
+is the twist `f ⊗ ψ'` of `f` by a character `ψ'` in the Galois orbit of `ψ`. This is stated for the
+representative `f` of `[f]`; it does not depend on it, by `isOrbitTwistBy_iff_twistMultiplicity_pos`
+and `IsGaloisConjugateBy.twistMultiplicity_eq`. -/
 def IsOrbitTwistBy : Prop :=
   ∃ ψ' ∈ ψ.galoisOrbit, ∃ h ∈ g.galoisOrbit, f.IsTwistBy ψ' h
 
@@ -124,8 +124,8 @@ lemma IsGaloisConjugateBy.twistMultiplicity_eq (hσ : f.IsGaloisConjugateBy σ f
     exists_isTwistBy_ringHomComp hσ.symm
 
 /-- **The multiplicity of `[f]` as a twist of itself is at most the inner twist multiplicity** of
-`f` for `[ψ]`: the characters `ψ' ∈ [ψ]` with `f ⊗ ψ' ∈ [f]` are among those by which `f` admits
-an inner twist. The LMFDB states that the multiplicity of an inner twist is the inner twist count,
+`f` for `[ψ]`: the characters `ψ' ∈ [ψ]` with `f ⊗ ψ' ∈ [f]` are among those by which `f` admits an
+inner twist. The LMFDB states that the multiplicity of an inner twist is the inner twist count,
 which is not right: it is the inner twist multiplicity, the converse inequality being
 `twistMultiplicity_self_eq_innerTwistMultiplicity`, in `Twist/AlmostAllPrimes.lean`. -/
 lemma twistMultiplicity_self_le_innerTwistMultiplicity :
@@ -139,12 +139,12 @@ namespace NewformOrbit
 
 variable (x : NewformOrbit N k)
 
-/-- The **twist class** of a newform orbit `x` of weight `k` (LMFDB `cmf.twist`): the newform
-orbits of weight `k`, of all levels, containing a newform that is twist equivalent to a newform of
-`x`, i.e. the class of `x` under twist equivalence. As the Galois conjugates of newforms are
-newforms (`Newform.exists_isGaloisConjugateBy`, in `Newform/GaloisConjugateExists.lean`), twist
-equivalence is compatible with Galois conjugacy, and this is the set of the newform orbits of the
-newforms in the twist class of any newform of `x`, an equality that is not stated here. -/
+/-- The **twist class** of a newform orbit `x` of weight `k` (LMFDB `cmf.twist`): the newform orbits
+of weight `k`, of all levels, containing a newform that is twist equivalent to a newform of `x`,
+i.e. the class of `x` under twist equivalence. As the Galois conjugates of newforms are newforms
+(`Newform.exists_isGaloisConjugateBy`, in `Newform/GaloisConjugateExists.lean`), twist equivalence
+is compatible with Galois conjugacy, and this is the set of the newform orbits of the newforms in
+the twist class of any newform of `x`, an equality that is not stated here. -/
 def twistClass : Set (Σ L : ℕ+, NewformOrbit L k) :=
   {y | ∃ (f : Newform N k) (g : Newform y.1 k), f.newformOrbit = x ∧ g.newformOrbit = y.2 ∧
     f.IsTwistEquivalent g}

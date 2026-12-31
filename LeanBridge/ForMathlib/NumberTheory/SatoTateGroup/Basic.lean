@@ -12,23 +12,21 @@ import TauCeti.Topology.Algebra.UnitaryGroup
 An LMFDB Sato–Tate group (LMFDB `st_group.definition`) of weight `w` and degree `d` is a compact
 subgroup of `USp(d)` (odd `w`) or `O(d)` (even `w`), both viewed inside the unitary group
 `U(d) ⊆ GL_d(ℂ)`. We bundle such a group as a closed subgroup of `Matrix.unitaryGroup (Fin d) ℂ`
-contained in the ambient group, and define the statistics the LMFDB attaches to it, all with
-respect to the Haar probability measure `TauCeti.haarProb`.
+contained in the ambient group, and define the statistics the LMFDB attaches to it, all with respect
+to the Haar probability measure `TauCeti.haarProb`.
 
 ## Main definitions
 
 * `Matrix.satoTateForm`: the standard alternating form on `ℂ^d` defining `USp(d)`.
 * `SatoTateGroup.ambientGroup`, `SatoTateGroup.ambient` (LMFDB `st_group.ambient`).
-* `SatoTateGroup`: a closed subgroup of `U(d)` inside its ambient group; its field `degree`
-  is the degree (LMFDB `st_group.degree`).
+* `SatoTateGroup`: a closed subgroup of `U(d)` inside its ambient group; its field `degree` is the
+  degree (LMFDB `st_group.degree`).
 * `SatoTateGroup.charpolyCoeff`, `SatoTateGroup.esymmEigen`, `SatoTateGroup.powerSum`: the random
   variables `aᵢ`, `eᵢ`, `sᵢ`; `SatoTateGroup.moment` the moment sequence (LMFDB `st_group.moments`).
 * `SatoTateGroup.traceMoment` (LMFDB `st_group.trace_moments`), `SatoTateGroup.secondTraceMoment`
-  (LMFDB `st_group.second_trace_moment`), `SatoTateGroup.fourthTraceMoment`
-  (LMFDB `st_group.fourth_trace_moment`), `SatoTateGroup.firstA2Moment`
-  (LMFDB `st_group.first_a2_moment`).
-* `SatoTateGroup.mixedMoment`, `SatoTateGroup.momentSimplexRow`
-  (LMFDB `st_group.moment_simplex`).
+  (LMFDB `st_group.second_trace_moment`), `SatoTateGroup.fourthTraceMoment` (LMFDB
+  `st_group.fourth_trace_moment`), `SatoTateGroup.firstA2Moment` (LMFDB `st_group.first_a2_moment`).
+* `SatoTateGroup.mixedMoment`, `SatoTateGroup.momentSimplexRow` (LMFDB `st_group.moment_simplex`).
 * `SatoTateGroup.probability` (LMFDB `st_group.probabilities`).
 * `SatoTateGroup.traceZeroDensity` (LMFDB `st_group.trace_zero_density`).
 * `SatoTateGroup.realDimension` (LMFDB `st_group.real_dimension`).
@@ -80,9 +78,9 @@ def ambientForm (w d : ℕ) : Matrix (Fin d) (Fin d) ℂ :=
   if Odd w then satoTateForm d else 1
 
 /-- The **ambient group** (LMFDB `st_group.ambient`) of weight `w` and degree `d`, as a subgroup of
-the unitary group `U(d)`: the unitary matrices `A` with `Aᵀ Ω A = Ω`, for `Ω = ambientForm w d`.
-For odd `w` this is `USp(d)`. For even `w` it is the unitary matrices with `Aᵀ A = 1`, which are
-exactly the real orthogonal matrices `O(d)`, the compact form the LMFDB means. -/
+the unitary group `U(d)`: the unitary matrices `A` with `Aᵀ Ω A = Ω`, for `Ω = ambientForm w d`. For
+odd `w` this is `USp(d)`. For even `w` it is the unitary matrices with `Aᵀ A = 1`, which are exactly
+the real orthogonal matrices `O(d)`, the compact form the LMFDB means. -/
 def ambientGroup (w d : ℕ) : Subgroup (unitaryGroup (Fin d) ℂ) where
   carrier := {A | (A : Matrix (Fin d) (Fin d) ℂ)ᵀ * ambientForm w d * A = ambientForm w d}
   one_mem' := by
@@ -139,9 +137,9 @@ end SatoTateGroup
 
 /-- A **Sato–Tate group** (LMFDB `st_group.definition`) of weight `w` and degree `d`, as the LMFDB
 stores it: a compact subgroup of `USp(d)` (odd `w`, even `d`) or of `O(d)` (even `w`), given as a
-closed subgroup of the unitary group `U(d) ⊆ GL_d(ℂ)` contained in the ambient group. The
-**degree** (LMFDB `st_group.degree`) is the matrix size `d`. This records the group with its
-embedding; that it is the Sato–Tate group of a given motive is not part of the data. -/
+closed subgroup of the unitary group `U(d) ⊆ GL_d(ℂ)` contained in the ambient group. The **degree**
+(LMFDB `st_group.degree`) is the matrix size `d`. This records the group with its embedding; that it
+is the Sato–Tate group of a given motive is not part of the data. -/
 structure SatoTateGroup where
   /-- The motivic weight `w`. -/
   weight : ℕ
@@ -176,15 +174,14 @@ def matrix (g : G.toSubgroup) : Matrix (Fin G.degree) (Fin G.degree) ℂ :=
   ((g : unitaryGroup (Fin G.degree) ℂ) : Matrix (Fin G.degree) (Fin G.degree) ℂ)
 
 /-- The random variable `aᵢ` (LMFDB `st_group.moments`) on a Sato–Tate group of degree `d`: the
-coefficient of `x ^ (d - i)` in the characteristic polynomial
-`x ^ d + a₁ x ^ (d - 1) + ⋯ + a_d`, so the `i`th coefficient of its reverse, and `0` for `i > d`.
-This is the LMFDB's indexing, with `a₁ = -t` for the trace `t` (`charpolyCoeff_one`); the knowl's
-`∑ aᵢ xⁱ` indexes the other way. -/
+coefficient of `x ^ (d - i)` in the characteristic polynomial `x ^ d + a₁ x ^ (d - 1) + ⋯ + a_d`, so
+the `i`th coefficient of its reverse, and `0` for `i > d`. This is the LMFDB's indexing, with
+`a₁ = -t` for the trace `t` (`charpolyCoeff_one`); the knowl's `∑ aᵢ xⁱ` indexes the other way. -/
 noncomputable def charpolyCoeff (i : ℕ) (g : G.toSubgroup) : ℂ :=
   (G.matrix g).charpoly.reverse.coeff i
 
-/-- The random variable `eᵢ` (LMFDB `st_group.moments`): the `i`th elementary symmetric function
-of the eigenvalues. -/
+/-- The random variable `eᵢ` (LMFDB `st_group.moments`): the `i`th elementary symmetric function of
+the eigenvalues. -/
 noncomputable def esymmEigen (i : ℕ) (g : G.toSubgroup) : ℂ :=
   (G.matrix g).charpoly.roots.esymm i
 
@@ -202,8 +199,8 @@ noncomputable def expectation (X : G.toSubgroup → ℂ) : ℂ :=
   ∫ g, X g ∂haarProb G.toSubgroup
 
 /-- The **moment sequence** (LMFDB `st_group.moments`) `n ↦ E[Xⁿ]` of a random variable `X` on a
-Sato–Tate group, under the pushforward of the Haar probability measure: its **moment
-statistics**. It starts with `E[X⁰] = 1` (`moment_zero`). -/
+Sato–Tate group, under the pushforward of the Haar probability measure: its **moment statistics**.
+It starts with `E[X⁰] = 1` (`moment_zero`). -/
 noncomputable def moment (X : G.toSubgroup → ℂ) (n : ℕ) : ℂ :=
   G.expectation (X ^ n)
 
@@ -236,13 +233,13 @@ def weightedDegree (e : ℕ →₀ ℕ) : ℕ :=
 
 /-- The row of weighted degree `2 k` of the **moment simplex** (LMFDB `st_group.moment_simplex`) of
 a Sato–Tate group of degree `2 g`: the exponent vectors `(e₁, …, e_g)` of weighted degree `2 k`
-whose mixed moment is nonzero; the entries are their mixed moments. The LMFDB's ordering of a row
-is a display convention and is not recorded. -/
+whose mixed moment is nonzero; the entries are their mixed moments. The LMFDB's ordering of a row is
+a display convention and is not recorded. -/
 def momentSimplexRow (k : ℕ) : Set (ℕ →₀ ℕ) :=
   {e | ↑e.support ⊆ Set.Icc 1 (G.degree / 2) ∧ weightedDegree e = 2 * k ∧ G.mixedMoment e ≠ 0}
 
-/-- The **probability** (LMFDB `st_group.probabilities`) `Pr[aᵢ = n]` that a Haar-random element
-of a Sato–Tate group has `aᵢ = n`. -/
+/-- The **probability** (LMFDB `st_group.probabilities`) `Pr[aᵢ = n]` that a Haar-random element of
+a Sato–Tate group has `aᵢ = n`. -/
 noncomputable def probability (i : ℕ) (n : ℤ) : ℝ :=
   (haarProb G.toSubgroup).real {g | G.charpolyCoeff i g = n}
 
@@ -253,8 +250,8 @@ noncomputable def traceZeroDensity : ℝ :=
 
 open scoped Manifold Matrix.Norms.Operator in
 attribute [local instance] Matrix.linftyOpTopologicalSpace in
-/-- The **real dimension** (LMFDB `st_group.real_dimension`) of a Sato–Tate group: its dimension
-as a real Lie group, the real dimension of its Lie algebra, Tau Ceti's
+/-- The **real dimension** (LMFDB `st_group.real_dimension`) of a Sato–Tate group: its dimension as
+a real Lie group, the real dimension of its Lie algebra, Tau Ceti's
 `TauCeti.Lie.lieSubalgebraOfSubgroup` of its image in the Lie group `GL_d(ℂ)`. For a closed
 subgroup, as here, this is the dimension of the Lie group by the closed-subgroup theorem. -/
 noncomputable def realDimension : ℕ :=

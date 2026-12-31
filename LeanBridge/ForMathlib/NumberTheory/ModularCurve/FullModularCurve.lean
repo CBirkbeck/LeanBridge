@@ -33,9 +33,9 @@ variable {N : ℕ} [NeZero N]
 variable (N) in
 /-- The **full modular curve of level `N`** (LMFDB `modcurve.xn`, first variant), as the data of a
 representing object of Tau Ceti's moduli problem `[Γ(N)]` over `Ell/ℤ[1/N]`: an elliptic curve `E`
-over a `ℤ[1/N]`-scheme `Y_full(N)` (`FullModularCurve.scheme`) with a full level `N` structure,
-from which every elliptic curve with a full level `N` structure over a `ℤ[1/N]`-scheme is pulled
-back along a unique arrow of `Ell/ℤ[1/N]`. -/
+over a `ℤ[1/N]`-scheme `Y_full(N)` (`FullModularCurve.scheme`) with a full level `N` structure, from
+which every elliptic curve with a full level `N` structure over a `ℤ[1/N]`-scheme is pulled back
+along a unique arrow of `Ell/ℤ[1/N]`. -/
 structure FullModularCurve where
   /-- The universal elliptic curve over `Y_full(N)`, as an object of `Ell/ℤ[1/N]`. -/
   obj : EllObj (Spec (.of (Localization.Away (N : ℤ))))
@@ -45,16 +45,16 @@ structure FullModularCurve where
 
 namespace FullModularCurve
 
-/-- **A moduli problem `[Γ(N)]` with a full modular curve is rigid**: no automorphism of an
-elliptic curve other than the identity fixes a full level `N` structure. -/
+/-- **A moduli problem `[Γ(N)]` with a full modular curve is rigid**: no automorphism of an elliptic
+curve other than the identity fixes a full level `N` structure. -/
 lemma isRigid (Y : FullModularCurve N) :
     (ModuliProblem.gamma (Spec (.of (Localization.Away (N : ℤ)))) N).IsRigid :=
   ModuliProblem.isRigid_of_representableBy Y.representableBy
 
 variable (Y Y' : FullModularCurve N)
 
-/-- The **full modular curve** `Y_full(N)` (LMFDB `modcurve.xn`), the base of the universal
-elliptic curve. -/
+/-- The **full modular curve** `Y_full(N)` (LMFDB `modcurve.xn`), the base of the universal elliptic
+curve. -/
 noncomputable def scheme : Scheme :=
   Y.obj.base
 

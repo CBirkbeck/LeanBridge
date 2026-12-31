@@ -8,15 +8,14 @@ import TauCeti.NumberTheory.ModularForms.Newforms.SelfDual
 The dual of a cusp form `f = ∑ aₙ qⁿ` of level `Γ₁(N)` is the form `f̄ = ∑ conj(aₙ) qⁿ`, Tau Ceti's
 `CuspForm.conj` (LMFDB `cmf.dualform`), and `f` is self dual if its coefficients are real (LMFDB
 `cmf.selfdual`), that is, if `f̄ = f`, or again if the Dirichlet coefficients `aₙ / n^((k-1)/2)` of
-its L-function are real, that is, if its L-function is self dual (LMFDB `lfunction.self-dual`).
-For a newform, the Dirichlet coefficients of the L-function of `f̄` are the conjugates of those of
-`f`, so the L-function of the dual form is the dual of the L-function (LMFDB `lfunction.dual`).
+its L-function are real, that is, if its L-function is self dual (LMFDB `lfunction.self-dual`). For
+a newform, the Dirichlet coefficients of the L-function of `f̄` are the conjugates of those of `f`,
+so the L-function of the dual form is the dual of the L-function (LMFDB `lfunction.dual`).
 
 The coefficient field `K = ℚ(f)` of a newform `f` of nebentypus `χ` is totally real if `f` is self
 dual, and a CM field otherwise (Ribet, *Galois representations attached to eigenforms with
-Nebentypus*, Proposition 3.2): Tau Ceti's
-`HeckeRing.GL2.Newform.isTotallyReal_coefficientField_iff` and
-`HeckeRing.GL2.Newform.isCMField_coefficientField_iff`.
+Nebentypus*, Proposition 3.2): Tau Ceti's `HeckeRing.GL2.Newform.isTotallyReal_coefficientField_iff`
+and `HeckeRing.GL2.Newform.isCMField_coefficientField_iff`.
 
 ## Main definitions
 
@@ -24,8 +23,8 @@ Nebentypus*, Proposition 3.2): Tau Ceti's
 
 ## Main results
 
-* `CuspForm.isSelfDual_iff_conj_eq` (LMFDB `cmf.selfdual`, `cmf.dualform`): a cusp form is self
-  dual exactly when it equals its dual.
+* `CuspForm.isSelfDual_iff_conj_eq` (LMFDB `cmf.selfdual`, `cmf.dualform`): a cusp form is self dual
+  exactly when it equals its dual.
 * `CuspForm.coeff_conj_div_cpow` (LMFDB `cmf.dualform`): the L-function of the dual of a cusp form
   is the dual of its L-function.
 * `CuspForm.isSelfDual_iff_forall_conj_div_cpow` (LMFDB `cmf.selfdual`): a cusp form is self dual
@@ -66,8 +65,8 @@ lemma isSelfDual_iff_conj_eq : f.IsSelfDual ↔ f.conj (Gamma1_map_le_conjAct_in
   simp [IsSelfDual]
 
 /-- **The L-function of the dual form is the dual of the L-function** (LMFDB `cmf.dualform`,
-`lfunction.dual`): the Dirichlet coefficients `aₙ / n^((k-1)/2)` of the L-function of the dual
-`f̄` of a cusp form `f` are the complex conjugates of those of `f`. -/
+`lfunction.dual`): the Dirichlet coefficients `aₙ / n^((k-1)/2)` of the L-function of the dual `f̄`
+of a cusp form `f` are the complex conjugates of those of `f`. -/
 lemma coeff_conj_div_cpow (n : ℕ) :
     letI s : ℂ := ((k : ℂ) - 1) / 2
     (qExpansion 1 (f.conj (Gamma1_map_le_conjAct_inv_J N))).coeff n / (n : ℂ) ^ s =
@@ -100,9 +99,9 @@ variable {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k)
 lemma isSelfDual_iff_isSelfDual_toCuspForm : f.IsSelfDual ↔ f.toCuspForm.IsSelfDual :=
   f.isSelfDual_iff_forall_conj_coeff_eq
 
-/-- **The L-function of the dual of a newform is the dual of its L-function** (LMFDB
-`cmf.dualform`, `lfunction.dual`): the Dirichlet coefficients of `L(f̄, s)` are the complex
-conjugates of those of `L(f, s)`. -/
+/-- **The L-function of the dual of a newform is the dual of its L-function** (LMFDB `cmf.dualform`,
+`lfunction.dual`): the Dirichlet coefficients of `L(f̄, s)` are the complex conjugates of those of
+`L(f, s)`. -/
 lemma analyticCoeff_conj (n : ℕ) : f.conj.analyticCoeff n = conj (f.analyticCoeff n) :=
   f.toCuspForm.coeff_conj_div_cpow n
 

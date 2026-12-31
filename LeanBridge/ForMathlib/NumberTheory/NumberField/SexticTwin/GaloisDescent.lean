@@ -10,10 +10,9 @@ import LeanBridge.ForMathlib.NumberTheory.NumberField.SexticTwin.Basic
 
 Let `Ω / F` be a Galois extension and `X` a finite set on which `Gal(Ω/F)` acts continuously, that
 is with an open kernel. The `F`-algebra of `X`, the algebra of maps `f : X → Ω` with
-`f (σ • x) = σ (f x)`, is the product over the orbits of `X` of the fixed fields of the
-stabilizers of points of the orbits. It is a finite separable `F`-algebra of degree the size of
-`X`, and its `F`-algebra maps to `Ω` are the evaluations at the points of `X`, so that its Galois
-set is `X`.
+`f (σ • x) = σ (f x)`, is the product over the orbits of `X` of the fixed fields of the stabilizers
+of points of the orbits. It is a finite separable `F`-algebra of degree the size of `X`, and its
+`F`-algebra maps to `Ω` are the evaluations at the points of `X`, so that its Galois set is `X`.
 
 Applied to the Galois set of a sextic algebra `A` twisted by the outer automorphism of `S₆`, with
 `Ω` the separable closure of `F`, this shows that the twin of `A` is a finite separable algebra of
@@ -70,9 +69,9 @@ private lemma apply_eq_apply_of_smul_eq {r : X} {σ τ : Gal(Ω/F)} (h : σ • 
   simpa using congrArg τ ((mem_fixedField_iff _ v).mp hv _ hσ)
 
 variable (X x) in
-/-- The value at a point `x` of a Galois set `X` of the element of its `F`-algebra with given
-values `a ω` at the representatives `ω.out` of the orbits `ω`: `σ (a ω)` for `σ` sending the
-representative of the orbit of `x` to `x`. -/
+/-- The value at a point `x` of a Galois set `X` of the element of its `F`-algebra with given values
+`a ω` at the representatives `ω.out` of the orbits `ω`: `σ (a ω)` for `σ` sending the representative
+of the orbit of `x` to `x`. -/
 noncomputable def galoisSetAlgebraOfPiFun : Ω :=
   (exists_smul_out_mk_eq F Ω x).choose (a (Quotient.mk'' x))
 
@@ -254,8 +253,8 @@ variable (F) (A : Type*) [CommRing A] [Algebra F A]
 
 variable [Algebra.Etale F A] in
 /-- **A finite separable `F`-algebra `A` has `[A : F]` algebra maps to the separable closure of
-`F`**: `A` is a product of finite separable extensions `Kᵢ` of `F`, each with `[Kᵢ : F]`
-embeddings, and the algebra maps from `A` are those of the factors. -/
+`F`**: `A` is a product of finite separable extensions `Kᵢ` of `F`, each with `[Kᵢ : F]` embeddings,
+and the algebra maps from `A` are those of the factors. -/
 lemma Etale.natCard_algHom_separableClosure :
     Nat.card (A →ₐ[F] SeparableClosure F) = finrank F A := by
   classical
@@ -307,14 +306,14 @@ lemma isOpen_ker_sexticTwinPerm : IsOpen ((sexticTwinPerm e).ker : Set Gal(Separ
 lemma finrank_sexticTwin : finrank F (sexticTwin e) = 6 :=
   (finrank_galoisSetAlgebra (isOpen_ker_sexticTwinPerm e)).trans (Nat.card_fin 6)
 
-/-- **The twin of a sextic algebra is a finite separable (étale) algebra** (LMFDB
-`nf.sextic_twin`). -/
+/-- **The twin of a sextic algebra is a finite separable (étale) algebra** (LMFDB `nf.sextic_twin`).
+-/
 lemma etale_sexticTwin : Algebra.Etale F (sexticTwin e) :=
   etale_galoisSetAlgebra (isOpen_ker_sexticTwinPerm e)
 
-/-- **The twin of a sextic algebra `A` is a twin of `A`** (LMFDB `nf.sextic_twin`): its Galois
-set, labelled by the evaluations, carries the Galois action of `A` twisted by the outer
-automorphism of `S₆`. -/
+/-- **The twin of a sextic algebra `A` is a twin of `A`** (LMFDB `nf.sextic_twin`): its Galois set,
+labelled by the evaluations, carries the Galois action of `A` twisted by the outer automorphism of
+`S₆`. -/
 lemma isSexticTwin_sexticTwin : IsSexticTwin F A (sexticTwin e) := by
   have hρ : Function.Bijective (evalGaloisSetAlgebra (sexticTwinPerm e)) :=
     bijective_evalGaloisSetAlgebra (isOpen_ker_sexticTwinPerm e)
@@ -326,8 +325,8 @@ end Finite
 
 variable {F A} [Algebra.Etale F A] in
 /-- **Every finite separable algebra `A` of degree `6` has a twin** (LMFDB `nf.sextic_twin`), a
-finite separable algebra of degree `6`: the twin `sexticTwin e` of `A` for any labelling `e` of
-the six `F`-algebra maps `A → F^sep`. -/
+finite separable algebra of degree `6`: the twin `sexticTwin e` of `A` for any labelling `e` of the
+six `F`-algebra maps `A → F^sep`. -/
 lemma exists_isSexticTwin (h : finrank F A = 6) : ∃ B : Subalgebra F (Fin 6 → SeparableClosure F),
     Algebra.Etale F B ∧ finrank F B = 6 ∧ IsSexticTwin F A B := by
   have : Module.Finite F A := Module.finite_of_finrank_pos (by rw [h]; norm_num)

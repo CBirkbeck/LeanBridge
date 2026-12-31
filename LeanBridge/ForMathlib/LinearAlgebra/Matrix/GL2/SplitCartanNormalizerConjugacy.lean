@@ -15,14 +15,14 @@ exactly the conjugates of `Ns`, for every prime `p`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.IsSplitCartanSubgroup.map_conj`: a conjugate of a split Cartan
-  subgroup is a split Cartan subgroup.
+* `Matrix.GeneralLinearGroup.IsSplitCartanSubgroup.map_conj`: a conjugate of a split Cartan subgroup
+  is a split Cartan subgroup.
 * `Matrix.GeneralLinearGroup.IsSplitCartanNormalizer.map_conj`: a conjugate of the normalizer of a
   split Cartan subgroup is the normalizer of a split Cartan subgroup.
 * `Matrix.GeneralLinearGroup.IsSplitCartanNormalizer.exists_map_conj_eq` (LMFDB
   `gl2.normalizer_split_cartan`): every normalizer of a split Cartan subgroup is conjugate to `Ns`.
-* `Matrix.GeneralLinearGroup.isSplitCartanNormalizer_iff` (LMFDB `gl2.normalizer_split_cartan`):
-  the normalizers of split Cartan subgroups of `GL₂(𝔽_p)` are exactly the conjugates of `Ns`.
+* `Matrix.GeneralLinearGroup.isSplitCartanNormalizer_iff` (LMFDB `gl2.normalizer_split_cartan`): the
+  normalizers of split Cartan subgroups of `GL₂(𝔽_p)` are exactly the conjugates of `Ns`.
 -/
 
 open TauCeti
@@ -46,8 +46,8 @@ lemma natCard_labelNs_two : Nat.card (labelNs 2) = 2 := by
   have h : (diagonalTorus (ZMod 2) 2).relIndex (labelNs 2) = 2 := relIndex_diagonalTorus_labelNs 2
   rwa [diagonalTorus_eq_bot, Subgroup.relIndex_bot_left] at h
 
-/-- **A conjugate of the normalizer of a split Cartan subgroup of `GL₂(𝔽_p)` is the normalizer of
-a split Cartan subgroup**, in the LMFDB's convention: the normalizer of the conjugate split Cartan
+/-- **A conjugate of the normalizer of a split Cartan subgroup of `GL₂(𝔽_p)` is the normalizer of a
+split Cartan subgroup**, in the LMFDB's convention: the normalizer of the conjugate split Cartan
 subgroup for `p > 2`, and a subgroup containing it with index `2` for `p = 2`. -/
 lemma IsSplitCartanNormalizer.map_conj (hH : IsSplitCartanNormalizer H) (g : GL (Fin 2) (ZMod p)) :
     IsSplitCartanNormalizer (H.map (MulAut.conj g).toMonoidHom) := by

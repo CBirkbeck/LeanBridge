@@ -18,8 +18,8 @@ the extensions of a `p`-adic field are admissible for `e₀`
 (`IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible`, Monge's conditions at the vertices of
 the ramification polygon), and we derive compatibility from admissibility.
 
-Write `c = d_1 + ⋯ + d_{i - 1}` and `d = d_i`, so that `r_{c + 1} = ⋯ = r_{c + d} = b_i`, and
-`c` and `c + d` are vertices. With `e = ε p ^ w`, the means satisfy
+Write `c = d_1 + ⋯ + d_{i - 1}` and `d = d_i`, so that `r_{c + 1} = ⋯ = r_{c + d} = b_i`, and `c`
+and `c + d` are vertices. With `e = ε p ^ w`, the means satisfy
 `e m_{c + d} - e m_c = p ^ (w - c - d) (p ^ d - 1) b_i`. At a vertex `k`, admissibility makes
 `e m_k` an integer divisible by `p ^ (w - k)`, and exactly divisible by it unless the small ram
 `r_k^*` is `e₀`. So `(p ^ d - 1) b_i` is an integer, prime to `p` unless `r_{c + d}^* = e₀`; and
@@ -32,11 +32,11 @@ Write `c = d_1 + ⋯ + d_{i - 1}` and `d = d_i`, so that `r_{c + 1} = ⋯ = r_{c
   `IsNonarchimedeanLocalField.HerbrandInvariant.swanSlope_succ_eq` and
   `IsNonarchimedeanLocalField.HerbrandInvariant.mean_eq_sum_swanSlope` (LMFDB
   `lf.herbrand_invariant`): the relations between the rams, the means and the Swan slopes.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.mul_mean_add_sub_mul_mean`: the means across a
-  block of equal rams.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.mul_mean_add_sub_mul_mean`: the means across a block
+  of equal rams.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible.exists_mul_mean_eq` and
-  `IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible.exists_mul_mean_eq_of_smallRam_ne`:
-  the divisibility of `e m_k` at the vertices.
+  `IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible.exists_mul_mean_eq_of_smallRam_ne`: the
+  divisibility of `e m_k` at the vertices.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible.den_pow_ramMultiplicity_sub_one_mul`
   (LMFDB `lf.herbrand_invariant`): `(p ^ d_i - 1) b_i` is an integer.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.IsAdmissible.isCompatible` (LMFDB
@@ -133,8 +133,8 @@ lemma smallRam_add_one_eq (hd : 0 < d) (hram : ∀ i, c < i → i ≤ c + d → 
 
 variable {I}
 
-/-- **The means at the vertices are multiples of powers of `p`**: if `I` is admissible and `k` is
-a vertex, then `e m_k` is a natural number divisible by `p ^ (w - k)`. -/
+/-- **The means at the vertices are multiples of powers of `p`**: if `I` is admissible and `k` is a
+vertex, then `e m_k` is a natural number divisible by `p ^ (w - k)`. -/
 lemma IsAdmissible.exists_mul_mean_eq (hadm : I.IsAdmissible e₀) (hk : k ≤ I.w)
     (hv : I.IsVertex k) : ∃ B : ℕ, (I.ramificationIndex : ℚ) * I.mean k = p ^ (I.w - k) * B := by
   induction k with
@@ -158,9 +158,9 @@ lemma IsAdmissible.exists_mul_mean_eq (hadm : I.IsAdmissible e₀) (hk : k ≤ I
       rcases hdvd with ⟨B, rfl⟩
       exact ⟨B, by rw [← hσ, Nat.cast_mul, Nat.cast_pow]⟩
 
-/-- **The means at the vertices with a small ram other than `e₀`**: if `I` is admissible for
-`e₀`, and `k ≥ 1` is a vertex with `r_k^* ≠ e₀`, then `e m_k` is a natural number exactly divisible
-by `p ^ (w - k)`. -/
+/-- **The means at the vertices with a small ram other than `e₀`**: if `I` is admissible for `e₀`,
+and `k ≥ 1` is a vertex with `r_k^* ≠ e₀`, then `e m_k` is a natural number exactly divisible by
+`p ^ (w - k)`. -/
 lemma IsAdmissible.exists_mul_mean_eq_of_smallRam_ne (hadm : I.IsAdmissible e₀) (hk₀ : k ≠ 0)
     (hk : k ≤ I.w) (hv : I.IsVertex k) (hs : I.smallRam k ≠ e₀) :
     ∃ A : ℕ, (I.ramificationIndex : ℚ) * I.mean k = p ^ (I.w - k) * A ∧ ¬p ∣ A := by
@@ -248,8 +248,8 @@ lemma IsAdmissible.eq_one_of_smallRam_eq (hadm : I.IsAdmissible e₀) (hd : 0 < 
   exact hpA <| hA' ▸ dvd_add ((dvd_pow_self p hd.ne').mul_right B)
     (((dvd_pow_self p c.succ_ne_zero).mul_left _).mul_left _)
 
-/-- **`(p ^ d - 1) b` is an integer** (LMFDB `lf.herbrand_invariant`): if `I` is admissible and
-`b` is a ram of `I` of multiplicity `d`, then `(p ^ d - 1) b` is an integer. -/
+/-- **`(p ^ d - 1) b` is an integer** (LMFDB `lf.herbrand_invariant`): if `I` is admissible and `b`
+is a ram of `I` of multiplicity `d`, then `(p ^ d - 1) b` is an integer. -/
 lemma IsAdmissible.den_pow_ramMultiplicity_sub_one_mul (hadm : I.IsAdmissible e₀)
     (hb : b ∈ (Icc 1 I.w).image I.ram) : (((p : ℚ) ^ I.ramMultiplicity b - 1) * b).den = 1 :=
   hadm.den_pow_sub_one_mul (I.ramCountLT_add_ramMultiplicity_le b)

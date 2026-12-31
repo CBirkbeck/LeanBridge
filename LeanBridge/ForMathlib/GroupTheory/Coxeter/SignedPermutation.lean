@@ -13,16 +13,15 @@ and the last one to the sign change of the last coordinate.
 These elements act on `ℝⁿ` as the reflections in the vectors `eₖ - eₖ₊₁` and `√2 eₙ₋₁`, whose Gram
 matrix is `-2 cos (π / mᵢⱼ)`. So they act as the simple reflections of the geometric representation
 of the Coxeter group, transported along the basis of these vectors. As the geometric representation
-is faithful (Tits' theorem, in Tau Ceti), and the action of signed permutations on `ℝⁿ` is
-faithful, the elements satisfy the Coxeter relations, and the homomorphism they define from the
-Coxeter group is injective. It is surjective since the transpositions of adjacent coordinates and
-one sign change generate the signed permutations.
+is faithful (Tits' theorem, in Tau Ceti), and the action of signed permutations on `ℝⁿ` is faithful,
+the elements satisfy the Coxeter relations, and the homomorphism they define from the Coxeter group
+is injective. It is surjective since the transpositions of adjacent coordinates and one sign change
+generate the signed permutations.
 
 ## Main definitions
 
 * `LeanBridge.WreathProduct.toModuleEnd`: the linear action of signed permutations on `ι → R`.
-* `CoxeterSystem.mulEquivWreathProduct` (LMFDB `group.coxeter`): `W(Bₙ)` is isomorphic to
-  `C₂ ≀ Sₙ`.
+* `CoxeterSystem.mulEquivWreathProduct` (LMFDB `group.coxeter`): `W(Bₙ)` is isomorphic to `C₂ ≀ Sₙ`.
 
 ## Main results
 
@@ -53,8 +52,8 @@ lemma map_eq_conjRingEquiv_geometricReflection (hb : ∀ i j, b (v i) (v j) = -2
     L (g i) = v.repr.symm.conjRingEquiv (M.geometricReflection i) :=
   v.ext fun j ↦ by simp [hg, hb, M.symmetric j i]
 
-/-- Elements of a group acting faithfully on a real vector space as the reflections in a basis
-with Gram matrix `-2 cos (π / M i j)` satisfy the Coxeter relations of `M`. -/
+/-- Elements of a group acting faithfully on a real vector space as the reflections in a basis with
+Gram matrix `-2 cos (π / M i j)` satisfy the Coxeter relations of `M`. -/
 lemma isLiftable_of_basis (hL : Function.Injective L)
     (hb : ∀ i j, b (v i) (v j) = -2 * cos (π / M i j))
     (hg : ∀ i x, L (g i) x = x - b x (v i) • v i) : M.IsLiftable g :=
@@ -67,9 +66,9 @@ end CoxeterMatrix
 
 namespace CoxeterSystem
 
-/-- **A realization of the geometric representation is faithful.** Elements of a group acting as
-the reflections in a basis with Gram matrix `-2 cos (π / M i j)` define an injective homomorphism
-from the Coxeter group, by Tits' theorem that the geometric representation is faithful. -/
+/-- **A realization of the geometric representation is faithful.** Elements of a group acting as the
+reflections in a basis with Gram matrix `-2 cos (π / M i j)` define an injective homomorphism from
+the Coxeter group, by Tits' theorem that the geometric representation is faithful. -/
 lemma lift_injective_of_basis (cs : CoxeterSystem M W)
     (hb : ∀ i j, b (v i) (v j) = -2 * cos (π / M i j)) (hg : ∀ i x, L (g i) x = x - b x (v i) • v i)
     (hlift : M.IsLiftable g) : Function.Injective (cs.lift ⟨g, hlift⟩) := by
@@ -216,8 +215,8 @@ lemma basisB_apply (i : Fin n) : basisB n i = rootB n i :=
   Basis.mk_apply ..
 
 variable (n) in
-/-- The signed permutations `CoxeterMatrix.signedPermB n i` satisfy the Coxeter relations of
-`Bₙ`. -/
+/-- The signed permutations `CoxeterMatrix.signedPermB n i` satisfy the Coxeter relations of `Bₙ`.
+-/
 lemma isLiftable_signedPermB : (CoxeterMatrix.B n).IsLiftable (signedPermB n) :=
   isLiftable_of_basis (b := dotProductBilin ℝ ℝ) (v := basisB n) WreathProduct.toModuleEnd_injective
     (fun i j ↦ by simpa using rootB_dotProduct_rootB i j)
@@ -235,8 +234,8 @@ lemma lift_signedPermB_injective (cs : CoxeterSystem (CoxeterMatrix.B n) W) :
     (fun i j ↦ by simpa using CoxeterMatrix.rootB_dotProduct_rootB i j)
     (fun i x ↦ by simpa using CoxeterMatrix.toModuleEnd_signedPermB i x) _
 
-/-- The homomorphism from a Coxeter group of type `Bₙ` to the signed permutations is surjective:
-the transpositions of adjacent coordinates and the sign change of the last coordinate generate the
+/-- The homomorphism from a Coxeter group of type `Bₙ` to the signed permutations is surjective: the
+transpositions of adjacent coordinates and the sign change of the last coordinate generate the
 signed permutations. -/
 lemma lift_signedPermB_surjective (cs : CoxeterSystem (CoxeterMatrix.B n) W) :
     Function.Surjective (cs.lift ⟨_, CoxeterMatrix.isLiftable_signedPermB n⟩) := by

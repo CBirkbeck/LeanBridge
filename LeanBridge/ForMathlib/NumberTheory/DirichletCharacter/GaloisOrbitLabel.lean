@@ -55,9 +55,9 @@ integer. -/
 noncomputable def valueTrace : ℚ :=
   Algebra.trace ℚ (adjoin ℚ (Set.range χ)) (χ.toFieldOfValues x)
 
-/-- The **trace vector** `t([χ]) = (n, t₁, …, t_{q-1})` of a Dirichlet character `χ` of modulus
-`q`: its order `n` followed by the traces `tᵢ = tr_{ℚ(χ)/ℚ}(χ i)` for `i = 1, …, q - 1`. The `tᵢ`
-are rational integers; we keep them in `ℚ`, whose order agrees with that of `ℤ`. -/
+/-- The **trace vector** `t([χ]) = (n, t₁, …, t_{q-1})` of a Dirichlet character `χ` of modulus `q`:
+its order `n` followed by the traces `tᵢ = tr_{ℚ(χ)/ℚ}(χ i)` for `i = 1, …, q - 1`. The `tᵢ` are
+rational integers; we keep them in `ℚ`, whose order agrees with that of `ℤ`. -/
 noncomputable def galoisOrbitTraceVector : List ℚ :=
   (orderOf χ : ℚ) :: (List.range (q - 1)).map fun i ↦ χ.valueTrace ((i + 1 : ℕ) : ZMod q)
 
@@ -83,8 +83,8 @@ lemma letterCode_twentySix : letterCode 26 = "ba" := by
   decide
 
 /-- The **label** of the Galois orbit of a Dirichlet character `χ` of modulus `q` (LMFDB
-`character.dirichlet.galois_orbit_label`): `q.a`, where `a` is the letter code of the orbit index
-of `χ` minus one, so that the orbit indices `1, 2, 27` are written `a, b, ba`. -/
+`character.dirichlet.galois_orbit_label`): `q.a`, where `a` is the letter code of the orbit index of
+`χ` minus one, so that the orbit indices `1, 2, 27` are written `a, b, ba`. -/
 noncomputable def galoisOrbitLabel : String :=
   toString q ++ "." ++ letterCode (χ.orbitIndex - 1)
 
@@ -124,8 +124,8 @@ lemma galoisOrbitTraceVector_eq_of_mem_galoisOrbit (h : ψ ∈ χ.galoisOrbit) :
 lemma orbitIndex_eq_of_mem_galoisOrbit (h : ψ ∈ χ.galoisOrbit) : ψ.orbitIndex = χ.orbitIndex := by
   rw [orbitIndex, orbitIndex, galoisOrbitTraceVector_eq_of_mem_galoisOrbit h]
 
-/-- The Galois orbit of the principal character has orbit index `1`, since every other character
-has a larger order. -/
+/-- The Galois orbit of the principal character has orbit index `1`, since every other character has
+a larger order. -/
 lemma orbitIndex_one : orbitIndex (1 : DirichletCharacter ℂ q) = 1 := by
   have h : {t | t ∈ Set.range (galoisOrbitTraceVector (q := q)) ∧
       t < galoisOrbitTraceVector (1 : DirichletCharacter ℂ q)} = ∅ := by
@@ -222,8 +222,8 @@ private lemma orbitIndex_lt_of_lt (h : ψ.galoisOrbitTraceVector < χ.galoisOrbi
 
 variable [NeZero q]
 
-/-- Two Dirichlet characters of nonzero modulus have the same trace vector exactly when they lie
-in one Galois orbit. -/
+/-- Two Dirichlet characters of nonzero modulus have the same trace vector exactly when they lie in
+one Galois orbit. -/
 lemma galoisOrbitTraceVector_eq_iff :
     ψ.galoisOrbitTraceVector = χ.galoisOrbitTraceVector ↔ ψ ∈ χ.galoisOrbit := by
   refine ⟨fun h ↦ ?_, galoisOrbitTraceVector_eq_of_mem_galoisOrbit⟩

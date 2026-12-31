@@ -51,8 +51,8 @@ field `k̄` (`TauCeti.Place.IsWeierstrassCoordinates.isElliptic`), hence over `k
 
 * J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009,
   Proposition III.3.1.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Section 6.1.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Section
+  6.1.
 -/
 
 open CategoryTheory Limits TauCeti AlgebraicGeometry Scheme

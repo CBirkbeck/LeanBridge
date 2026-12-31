@@ -17,8 +17,8 @@ orbits, and a connected surface minus finitely many points is connected (Tau Cet
 a locally path-connected space. So `X - φ⁻¹(B)` is path-connected, and so is its image `Y - B`.
 Transitivity follows by `MulAction.isPretransitive_monodromyGroup`. For two base points `y₀` and
 `y₁` of `Y - B` and a path `δ` from `y₀` to `y₁` in `Y - B`, the monodromy along `δ` is a bijection
-`φ⁻¹(y₀) ≃ φ⁻¹(y₁)`, and it conjugates the monodromy group at `y₀` to the one at `y₁`: the
-monodromy of a loop `γ` at `y₀` corresponds to that of the loop `δ⁻¹ γ δ` at `y₁` (Mathlib's
+`φ⁻¹(y₀) ≃ φ⁻¹(y₁)`, and it conjugates the monodromy group at `y₀` to the one at `y₁`: the monodromy
+of a loop `γ` at `y₀` corresponds to that of the loop `δ⁻¹ γ δ` at `y₁` (Mathlib's
 `FundamentalGroup.fundamentalGroupMulEquivOfPath`). Since `Y - B` is path-connected, the monodromy
 groups at any two base points are conjugate.
 

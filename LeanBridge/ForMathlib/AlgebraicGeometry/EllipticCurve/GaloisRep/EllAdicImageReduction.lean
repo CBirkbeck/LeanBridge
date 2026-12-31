@@ -15,9 +15,9 @@ projection depends only on the curve. The mathematically defined part of the lab
 `Matrix.GeneralLinearGroup.rszbLabelOfZMod`; its last component, a numbering of the subgroups of
 `GL₂(ℤ/ℓⁿℤ)` of given level, index and genus, is not formalised. The level and the index of the
 image are `WeierstrassCurve.tateModuleGaloisImageLevel` and
-`WeierstrassCurve.tateModuleGaloisImageIndex`.
-That the image is open when the curve has no complex multiplication (Serre's open image theorem),
-and the description of the image for curves with complex multiplication, are not proved.
+`WeierstrassCurve.tateModuleGaloisImageIndex`. That the image is open when the curve has no complex
+multiplication (Serre's open image theorem), and the description of the image for curves with
+complex multiplication, are not proved.
 
 ## Main definitions
 

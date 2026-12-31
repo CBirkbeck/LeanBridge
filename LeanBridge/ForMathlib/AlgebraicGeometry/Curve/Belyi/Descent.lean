@@ -85,8 +85,8 @@ variable (d) [IsAlgClosed k] in
 /-- **The automorphisms that fix a class are those over its field of moduli**, for a class over an
 algebraically closed field `k`: by Köck's theorem the class is defined over a finite extension of
 its field of moduli, the fixed field of its stabilizer in `Aut(k)`, and a group of automorphisms
-that contains those over a finite extension of its fixed field contains those over the fixed
-field. -/
+that contains those over a finite extension of its fixed field contains those over the fixed field.
+-/
 lemma fixingSubgroup_fieldOfModuli_of_isAlgClosed :
     d.fieldOfModuli.fixingSubgroup = stabilizer (k ≃ₐ[ℚ] k) d := by
   rcases d.fieldOfModuli_def ▸ d.exists_finrank_le_degree_and_isDefinedOver with ⟨K, _, -, hK⟩

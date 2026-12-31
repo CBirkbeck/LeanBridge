@@ -5,15 +5,14 @@ import Mathlib.Data.List.Indexes
 /-!
 # The Hodge vector and the degree of a hypergeometric motive
 
-The hypergeometric motives `H(A, B, t)` of a family `H(A, B)` of degree `d` (LMFDB `hgm.motive`)
-are indexed by the rational numbers `t ∉ {0, 1}`, the case `t = 1` being allowed with special
-attention. For `t ≠ 0, 1` the motive `H(A, B, t)` has the Hodge vector of the family, and the
-special motive `H(A, B, 1)` has the Hodge vector `Hypergeometric.Parameters.hodgeVectorAtOne`, in
-which the middle Hodge number drops by `1` if the weight `w` is even and the two middle ones drop
-by `1` if `w` is odd (LMFDB `hgm.hodge_vector`). Its degree, the sum of its Hodge numbers, is
-therefore `1` or `2` less than the degree `d` of the other motives `H(A, B, t)`, as the knowls
-state: the middle Hodge numbers are positive, as all the entries of the Hodge vector of the family
-are.
+The hypergeometric motives `H(A, B, t)` of a family `H(A, B)` of degree `d` (LMFDB `hgm.motive`) are
+indexed by the rational numbers `t ∉ {0, 1}`, the case `t = 1` being allowed with special attention.
+For `t ≠ 0, 1` the motive `H(A, B, t)` has the Hodge vector of the family, and the special motive
+`H(A, B, 1)` has the Hodge vector `Hypergeometric.Parameters.hodgeVectorAtOne`, in which the middle
+Hodge number drops by `1` if the weight `w` is even and the two middle ones drop by `1` if `w` is
+odd (LMFDB `hgm.hodge_vector`). Its degree, the sum of its Hodge numbers, is therefore `1` or `2`
+less than the degree `d` of the other motives `H(A, B, t)`, as the knowls state: the middle Hodge
+numbers are positive, as all the entries of the Hodge vector of the family are.
 
 As in `Hypergeometric.Weight`, these are the LMFDB's combinatorial recipes from the defining
 parameters `(A, B)` and `t`. The motives `H(A, B, t)` themselves, through Katz's hypergeometric
@@ -26,8 +25,8 @@ elliptic curves a rational function of degree `4` in `t`, while `E_{1728t}` has 
 
 ## Main definitions
 
-* `Hypergeometric.Parameters.motiveHodgeVector` (LMFDB `hgm.motive`, `hgm.hodge_vector`): the
-  Hodge vector of `H(A, B, t)`.
+* `Hypergeometric.Parameters.motiveHodgeVector` (LMFDB `hgm.motive`, `hgm.hodge_vector`): the Hodge
+  vector of `H(A, B, t)`.
 * `Hypergeometric.Parameters.motiveDegree` (LMFDB `hgm.motive`, `hgm.degree`): the degree of
   `H(A, B, t)`.
 
@@ -71,15 +70,15 @@ namespace Parameters
 variable {d : ℕ} (P : Parameters d) (t : ℚ)
 
 /-- The **Hodge vector** `(h^{0,w}, …, h^{w,0})` (LMFDB `hgm.motive`, `hgm.hodge_vector`) of the
-hypergeometric motive `H(A, B, t)`: that of the family, `Hypergeometric.Parameters.hodgeVector`,
-for `t ≠ 1`, and `Hypergeometric.Parameters.hodgeVectorAtOne`, with smaller middle Hodge numbers,
-for the special motive `H(A, B, 1)`. The knowl's motives have `t ≠ 0`; `t = 0` is a junk value. -/
+hypergeometric motive `H(A, B, t)`: that of the family, `Hypergeometric.Parameters.hodgeVector`, for
+`t ≠ 1`, and `Hypergeometric.Parameters.hodgeVectorAtOne`, with smaller middle Hodge numbers, for
+the special motive `H(A, B, 1)`. The knowl's motives have `t ≠ 0`; `t = 0` is a junk value. -/
 def motiveHodgeVector : List ℕ :=
   if t = 1 then P.hodgeVectorAtOne else P.hodgeVector
 
-/-- The **degree** (LMFDB `hgm.motive`, `hgm.degree`) of the hypergeometric motive `H(A, B, t)`:
-the dimension of its realisations, the sum of its Hodge numbers. It is the degree `d` of the family
-for `t ≠ 1` (`motiveDegree_of_ne_one`), and `d - 1` or `d - 2` for the special motive `H(A, B, 1)`,
+/-- The **degree** (LMFDB `hgm.motive`, `hgm.degree`) of the hypergeometric motive `H(A, B, t)`: the
+dimension of its realisations, the sum of its Hodge numbers. It is the degree `d` of the family for
+`t ≠ 1` (`motiveDegree_of_ne_one`), and `d - 1` or `d - 2` for the special motive `H(A, B, 1)`,
 according as the weight is even or odd (`motiveDegree_one_add_one`, `motiveDegree_one_add_two`). -/
 def motiveDegree : ℕ :=
   (P.motiveHodgeVector t).sum

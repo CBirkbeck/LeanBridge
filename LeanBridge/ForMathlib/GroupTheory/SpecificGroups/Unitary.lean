@@ -70,19 +70,19 @@ conjugate of an entry `x` being `x ^ q`. -/
 noncomputable abbrev generalUnitaryGroup : Subgroup (GL (Fin n) (GaloisField p (2 * r))) :=
   sesquiUnitaryGroup (iterateFrobenius (GaloisField p (2 * r)) p r) (Fin n)
 
-/-- The **special unitary group** `SU(n, q)` (LMFDB `group.unitary`): the matrices of
-determinant `1` in `GU(n, q)`. -/
+/-- The **special unitary group** `SU(n, q)` (LMFDB `group.unitary`): the matrices of determinant
+`1` in `GU(n, q)`. -/
 noncomputable abbrev specialUnitaryGroupFq : Subgroup (GL (Fin n) (GaloisField p (2 * r))) :=
   generalUnitaryGroup n p r ⊓ GeneralLinearGroup.det.ker
 
-/-- The **projective (general) unitary group** `PGU(n, q)` (LMFDB `group.unitary`): the
-quotient of `GU(n, q)` by its scalar matrices, the elements of the centre of `GL_n`. -/
+/-- The **projective (general) unitary group** `PGU(n, q)` (LMFDB `group.unitary`): the quotient of
+`GU(n, q)` by its scalar matrices, the elements of the centre of `GL_n`. -/
 noncomputable abbrev projectiveGeneralUnitaryGroup : Type :=
   generalUnitaryGroup n p r ⧸
     (Subgroup.center (GL (Fin n) (GaloisField p (2 * r)))).subgroupOf (generalUnitaryGroup n p r)
 
-/-- The **projective special unitary group** `PSU(n, q)` (LMFDB `group.unitary`): the quotient
-of `SU(n, q)` by its scalar matrices. -/
+/-- The **projective special unitary group** `PSU(n, q)` (LMFDB `group.unitary`): the quotient of
+`SU(n, q)` by its scalar matrices. -/
 noncomputable abbrev projectiveSpecialUnitaryGroup : Type :=
   specialUnitaryGroupFq n p r ⧸
     (Subgroup.center (GL (Fin n) (GaloisField p (2 * r)))).subgroupOf (specialUnitaryGroupFq n p r)

@@ -71,8 +71,8 @@ lemma riemannZetaCriticalLineZeroCount_eq (hRH : RiemannHypothesis) (T : ℝ) :
   exact hs.2 ⟨hRH.re_eq_one_half_of_riemannXi_eq_zero <|
     riemannXi_eq_zero_iff_zetaZeroMult_ne_zero.mpr h, hs.1.2⟩
 
-/-- **The first `10 ^ 13` zeros of `ζ` lie on the critical line** (LMFDB `lfunction.riemann`),
-under the Riemann hypothesis: if `N(T) ≤ 10 ^ 13`, then every zero of `ξ` with `0 < Im s ≤ T` has
+/-- **The first `10 ^ 13` zeros of `ζ` lie on the critical line** (LMFDB `lfunction.riemann`), under
+the Riemann hypothesis: if `N(T) ≤ 10 ^ 13`, then every zero of `ξ` with `0 < Im s ≤ T` has
 `Re s = 1 / 2`. -/
 lemma re_eq_one_half_of_zeroCountingFunction_le (hRH : RiemannHypothesis)
     (_ : riemannZetaData.zeroCountingFunction T ≤ 10 ^ 13) (hs : riemannXi s = 0)

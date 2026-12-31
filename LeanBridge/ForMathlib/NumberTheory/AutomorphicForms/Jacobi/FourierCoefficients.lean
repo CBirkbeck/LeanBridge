@@ -4,8 +4,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.FourierUniquen
 /-!
 # Fourier coefficients of Jacobi forms
 
-The Fourier expansion `f(τ, z) = ∑ c(n, r) e^{2πi(nτ + rz)}` of a function on `ℍ × ℂ` is unique:
-on `τ = t + i`, `z = u` with `t, u` real it is an absolutely convergent Fourier series on the torus
+The Fourier expansion `f(τ, z) = ∑ c(n, r) e^{2πi(nτ + rz)}` of a function on `ℍ × ℂ` is unique: on
+`τ = t + i`, `z = u` with `t, u` real it is an absolutely convergent Fourier series on the torus
 `(ℝ / ℤ)²` with coefficients `c(n, r) e^{-2πn}`. So the Fourier coefficients `c(n, r)` of a Jacobi
 form are well defined, and the elliptic transformation law translates into
 `c(n + λr + Nλ², r + 2Nλ) = c(n, r)` for a form of index `N`. In index `1` this says that `c(n, r)`
@@ -149,8 +149,8 @@ lemma jacobiCoeff_add_of_mem_jacobiFormSpace (hf : f ∈ jacobiFormSpace k N) :
 
 variable {n r} in
 /-- **In index `1` the Fourier coefficients only depend on the discriminant**: for a Jacobi form of
-index `1`, `c(n, r) = c(n', r')` whenever `4n - r² = 4n' - r'²` (Eichler and Zagier, Theorem
-2.2). -/
+index `1`, `c(n, r) = c(n', r')` whenever `4n - r² = 4n' - r'²` (Eichler and Zagier, Theorem 2.2).
+-/
 lemma jacobiCoeff_eq_of_mem_jacobiFormSpace_one (hf : f ∈ jacobiFormSpace k 1) {n' r' : ℤ}
     (h : 4 * n - r ^ 2 = 4 * n' - r' ^ 2) : jacobiCoeff f (n, r) = jacobiCoeff f (n', r') := by
   have h2 : r' ^ 2 = r ^ 2 + 2 * (2 * (n' - n)) := by

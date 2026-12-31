@@ -12,13 +12,13 @@ import TauCeti.Analysis.Complex.Fuchsian.Cusp.Finite
 # The compact Riemann surface `X(Γ)` of a finite-index subgroup of the modular group
 
 Let `Γ` be a subgroup of finite index of `SL(2, ℤ)`, and `Γ̄` its image in `PSL(2, ℝ)`, a cofinite
-Fuchsian group (Tau Ceti's `Subgroup.isCofinite_map_sl2zToPSL2R`). Adjoining to `Γ \ ℍ` the
-finitely many cusp orbits of `Γ̄` gives Tau Ceti's compactified quotient
-`Subgroup.CompactifiedQuotient`, with its topology defined by horodiscs at the cusps; Tau Ceti makes
-it a connected Hausdorff complex manifold of dimension `1`. We prove that it is compact, so that it
-is the compact Riemann surface `X(Γ)` whose genus is the genus of `Γ` (LMFDB
-`group.sl2z.genus_subgroup`), and the complex points of the modular curves `X₀(N)` and `X₁(N)` for
-`Γ = Γ₀(N)` and `Γ₁(N)` (LMFDB `ag.modcurve.x0`, `ag.modcurve.x1`).
+Fuchsian group (Tau Ceti's `Subgroup.isCofinite_map_sl2zToPSL2R`). Adjoining to `Γ \ ℍ` the finitely
+many cusp orbits of `Γ̄` gives Tau Ceti's compactified quotient `Subgroup.CompactifiedQuotient`,
+with its topology defined by horodiscs at the cusps; Tau Ceti makes it a connected Hausdorff complex
+manifold of dimension `1`. We prove that it is compact, so that it is the compact Riemann surface
+`X(Γ)` whose genus is the genus of `Γ` (LMFDB `group.sl2z.genus_subgroup`), and the complex points
+of the modular curves `X₀(N)` and `X₁(N)` for `Γ = Γ₀(N)` and `Γ₁(N)` (LMFDB `ag.modcurve.x0`,
+`ag.modcurve.x1`).
 
 The proof covers `Γ \ ℍ` by the translates `r 𝒟` of the fundamental domain `𝒟` of `SL(2, ℤ)` by
 representatives `r` of the cosets of `Γ`: every orbit of `Γ` meets some `r 𝒟`. The part of `r 𝒟`
@@ -81,8 +81,8 @@ lemma exists_quotientMk_smul_mem_image_horodisc (A : (H.map sl2zToPSL2R).CuspOrb
 
 /-- **The compactified quotient `X(Γ) = Γ \ ℍ*` of a finite-index subgroup `Γ` of `SL(2, ℤ)` is
 compact**: every orbit of `Γ` meets a translate `r 𝒟` of the fundamental domain of `SL(2, ℤ)` by a
-coset representative `r`, whose part below a given height is compact and whose part above it lies
-in a horodisc at the cusp `r ∞`. -/
+coset representative `r`, whose part below a given height is compact and whose part above it lies in
+a horodisc at the cusp `r ∞`. -/
 lemma compactSpace_compactifiedQuotient_map_sl2zToPSL2R :
     CompactSpace (H.map sl2zToPSL2R).CompactifiedQuotient := by
   have : Finite (H.map sl2zToPSL2R).CuspOrbit := (isCofinite_map_sl2zToPSL2R H).finite_cuspOrbit
@@ -112,10 +112,10 @@ namespace ModularGroup
 
 variable (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
 
-/-- **The number `μ` of cosets of `±Γ` in `SL(2, ℤ)` is the degree of the covering
-`X(Γ) → X(1)`** of compact Riemann surfaces, the term `μ` of the Riemann–Hurwitz count
-`ModularGroup.genus`: by Tau Ceti's `Subgroup.degree_compactifiedQuotientMap`, the degree is the
-index of the image of `Γ` in that of `SL(2, ℤ)` in `PSL(2, ℝ)`, whose kernel is `{±1}`. -/
+/-- **The number `μ` of cosets of `±Γ` in `SL(2, ℤ)` is the degree of the covering `X(Γ) → X(1)`**
+of compact Riemann surfaces, the term `μ` of the Riemann–Hurwitz count `ModularGroup.genus`: by Tau
+Ceti's `Subgroup.degree_compactifiedQuotientMap`, the degree is the index of the image of `Γ` in
+that of `SL(2, ℤ)` in `PSL(2, ℝ)`, whose kernel is `{±1}`. -/
 lemma degree_compactifiedQuotientMap_eq_natCard_cosets :
     degree (compactifiedQuotientMap Γ.map_sl2zToPSL2R_le_range_psl2zToPSL2R) =
       Nat.card (Cosets Γ) := by

@@ -19,8 +19,8 @@ number `|ℤ / (𝔪 ∩ ℤ)|`, and the localisation `R_𝔪` has dimension one
 
 ## Main results
 
-* `Subalgebra.ringKrullDim_localization_eq_one`: the localisations of an order at its maximal
-  ideals have dimension one.
+* `Subalgebra.ringKrullDim_localization_eq_one`: the localisations of an order at its maximal ideals
+  have dimension one.
 -/
 
 open IsLocalRing IsLocalization Module Submodule
@@ -86,9 +86,9 @@ lemma absNorm_under_ne_zero : Ideal.absNorm (𝔪.under ℤ) ≠ 0 :=
 
 variable [(toSubmodule R).IsFullLattice ℚ] in
 /-- **The localisations of an order at its maximal ideals have dimension one**: for an order `R` in
-a commutative `ℚ`-algebra and a maximal ideal `𝔪`, the dimension of `R_𝔪` is at most that of `ℤ`,
-as `R` is finite over `ℤ`, and at least one, as `𝔪` contains a nonzero natural number, which is not
-a zero divisor. -/
+a commutative `ℚ`-algebra and a maximal ideal `𝔪`, the dimension of `R_𝔪` is at most that of `ℤ`, as
+`R` is finite over `ℤ`, and at least one, as `𝔪` contains a nonzero natural number, which is not a
+zero divisor. -/
 lemma ringKrullDim_localization_eq_one : ringKrullDim (Localization.AtPrime 𝔪) = 1 := by
   refine le_antisymm ?_ ?_
   · rw [AtPrime.ringKrullDim_eq_height 𝔪, ← IsPrincipalIdealRing.ringKrullDim_eq_one ℤ

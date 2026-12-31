@@ -3,8 +3,8 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Bianchi.NewformOfWeig
 /-!
 # The Fricke involution and the sign of Bianchi newforms
 
-Let `K` be an imaginary quadratic field, embedded in `ℂ` by `σ`, and `(n)` a nonzero principal
-ideal of `𝒪_K`. The **Fricke involution** `W_n` is the matrix `(0, -1; n, 0)` of `GL₂(K)` (LMFDB
+Let `K` be an imaginary quadratic field, embedded in `ℂ` by `σ`, and `(n)` a nonzero principal ideal
+of `𝒪_K`. The **Fricke involution** `W_n` is the matrix `(0, -1; n, 0)` of `GL₂(K)` (LMFDB
 `mf.bianchi.sign`). It normalises the level `Γ₀(n)`: `W_n (a, b; c, d) W_n⁻¹ = (d, -c/n; -nb, a)`.
 So the slash operator of `W_n` maps Bianchi modular forms of weight `k` and level `Γ₀(n)` to Bianchi
 modular forms of the same weight and level, and since `W_n² = -n` acts trivially on `ℋ₃`, it is an
@@ -197,8 +197,8 @@ variable {F}
 lemma toBianchiModularForm_ne_zero (hF : F.toFun ≠ 0) : F.toBianchiModularForm ≠ 0 :=
   fun h ↦ hF <| congrArg Subtype.val h
 
-/-- **The sign of a Bianchi newform is `±1`**, as the eigenvalues of the Fricke involution are
-`±1`. -/
+/-- **The sign of a Bianchi newform is `±1`**, as the eigenvalues of the Fricke involution are `±1`.
+-/
 lemma HasSign.eq_one_or_eq_neg_one (hF : F.toFun ≠ 0) (h : F.HasSign ε) : ε = 1 ∨ ε = -1 := by
   rcases eq_one_or_eq_neg_one_of_bianchiFricke_eq_smul σ k n (toBianchiModularForm_ne_zero hF) h
     with h₁ | h₁

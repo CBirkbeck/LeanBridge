@@ -18,9 +18,9 @@ labels is a labelling, that is, labels all classes consistently and injectively.
 
 The conjugacy classes of a group of automorphisms of a curve are identified in the LMFDB by their
 index in the list of conjugacy classes that Magma returns (LMFDB
-`curve.highergenus.aut.conjugacyclasses`); that list is also a database ordering, not formalised,
-of the conjugacy classes `ConjClasses G` of Mathlib, which are described by the order of their
-elements (`ConjClasses.elementOrder`) and their division (`ConjClasses.toRatConjClasses`).
+`curve.highergenus.aut.conjugacyclasses`); that list is also a database ordering, not formalised, of
+the conjugacy classes `ConjClasses G` of Mathlib, which are described by the order of their elements
+(`ConjClasses.elementOrder`) and their division (`ConjClasses.toRatConjClasses`).
 
 ## Main definitions
 
@@ -211,14 +211,14 @@ namespace Label
 
 variable (ℓ : Label)
 
-/-- The string `NAj` of the label of a conjugacy class: the label of its division followed by `j`
-in decimal, if present, as in `3A` or `3A1`. -/
+/-- The string `NAj` of the label of a conjugacy class: the label of its division followed by `j` in
+decimal, if present, as in `3A` or `3A1`. -/
 def toString : String :=
   ℓ.division.toString ++ (ℓ.index.map Nat.repr).getD ""
 
-/-- A label `NAj` is **consistent** with a conjugacy class `c` (LMFDB
-`group.label_conjugacy_class`) if `NA` is consistent with the division of `c`, and `j` is omitted
-exactly when that division is the single conjugacy class `c`. -/
+/-- A label `NAj` is **consistent** with a conjugacy class `c` (LMFDB `group.label_conjugacy_class`)
+if `NA` is consistent with the division of `c`, and `j` is omitted exactly when that division is the
+single conjugacy class `c`. -/
 def IsConsistent : Prop :=
   ℓ.division.IsConsistent c.toRatConjClasses ∧
     (ℓ.index = none ↔ c.toRatConjClasses.conjClasses.Subsingleton)

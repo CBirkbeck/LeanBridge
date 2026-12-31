@@ -17,8 +17,8 @@ Modulo a prime power `p ^ e` the Conrey character `χ_{p ^ e}(m, ·)` is the pai
 for odd `p`, and `e((1 - ε_a)(1 - ε_b) / 8 + a b / 2 ^ (e - 2))` at `ε_a 5 ^ a` and `ε_b 5 ^ b`,
 `ε_a, ε_b = ±1`, for `p = 2` and `e ≥ 2`. The pairing is multiplicative in the modulus,
 `χ_{q₁ q₂}(m, n) = χ_{q₁}(m, n) χ_{q₂}(m, n)` for coprime `q₁` and `q₂`, which is how the knowl
-defines it for a general modulus. Consequently `χ_N(m, ·)` is the product over the primes `p ∣ N`
-of the lifts of the Conrey characters `χ_{p ^ v}(m, ·)`, and these are its local factors
+defines it for a general modulus. Consequently `χ_N(m, ·)` is the product over the primes `p ∣ N` of
+the lifts of the Conrey characters `χ_{p ^ v}(m, ·)`, and these are its local factors
 `DirichletCharacter.localFactor p`: this is the unique factorisation of `χ_N(m, ·)` into characters
 of prime-power modulus (`DirichletCharacter.localFactor_prod_changeLevel`), on which the LMFDB
 knowls `character.dirichlet.conrey.parity` and `character.dirichlet.conrey.conductor` are built.
@@ -26,8 +26,8 @@ knowls `character.dirichlet.conrey.parity` and `character.dirichlet.conrey.condu
 ## Main results
 
 * `DirichletCharacter.conreyCharacter_mul_apply`: multiplicativity in the modulus.
-* `DirichletCharacter.prod_changeLevel_conreyCharacter`: `χ_N(m, ·)` is the product of the lifts
-  of the `χ_{p ^ v}(m, ·)`.
+* `DirichletCharacter.prod_changeLevel_conreyCharacter`: `χ_N(m, ·)` is the product of the lifts of
+  the `χ_{p ^ v}(m, ·)`.
 * `DirichletCharacter.localFactor_conreyCharacter`: the local factor of `χ_N(m, ·)` at `p` is
   `χ_{p ^ v}(m, ·)`.
 * `DirichletCharacter.conreyCharacter_prime_pow_apply`: `χ_{p ^ e}(m, n)` is the value of
@@ -142,8 +142,8 @@ lemma prod_changeLevel_conreyCharacter (m : (ZMod N)ˣ) : ∏ p ∈ N.primeFacto
 
 variable (p) [NeZero N] in
 /-- **The local factors of a Conrey character are Conrey characters**: the local factor at `p` of
-`χ_N(m, ·)` is the Conrey character `χ_{p ^ v}(m, ·)` modulo the exact power `p ^ v` of `p`
-dividing `N`. With `DirichletCharacter.prod_changeLevel_conreyCharacter` and
+`χ_N(m, ·)` is the Conrey character `χ_{p ^ v}(m, ·)` modulo the exact power `p ^ v` of `p` dividing
+`N`. With `DirichletCharacter.prod_changeLevel_conreyCharacter` and
 `DirichletCharacter.localFactor_prod_changeLevel`, the characters `χ_{p ^ v}(m, ·)` are the unique
 factorisation of `χ_N(m, ·)` into characters of prime-power modulus. -/
 lemma localFactor_conreyCharacter (m : (ZMod N)ˣ) : localFactor p (conreyCharacter N m) =

@@ -26,8 +26,8 @@ geometric Frobenius `F_q`, the inverse of `x ↦ x ^ q`, acting on
 transpose of `F`; étale cohomology is not available.
 
 That `T_ℓ A` is free of rank `2g` over `ℤ_ℓ`, and Weil's theorems, are not formalised. So the Weil
-polynomial is formalised as a property of a polynomial `h ∈ ℤ[x]`: for every prime `ℓ` invertible
-in `K`, `T_ℓ A` has a finite basis over `ℤ_ℓ` in which `F` has characteristic polynomial `h`. An
+polynomial is formalised as a property of a polynomial `h ∈ ℤ[x]`: for every prime `ℓ` invertible in
+`K`, `T_ℓ A` has a finite basis over `ℤ_ℓ` in which `F` has characteristic polynomial `h`. An
 abelian variety has at most one Weil polynomial, and by these theorems it has exactly one; the
 trivial abelian variety has the Weil polynomial `1`. The same goes for the L-polynomial, and the two
 are each other's reverse.
@@ -72,8 +72,8 @@ variable {K : Type u} [Field K] [Fintype K] (A : AbelianVariety K) (ℓ : ℕ) [
 /-- The **`q`-power Frobenius** (LMFDB `av.fq.weil_polynomial`) of an abelian variety `A` over a
 finite field `K = 𝔽_q`, acting on the `ℓ`-adic Tate module `T_ℓ A`: the image of the arithmetic
 Frobenius `x ↦ x ^ q` of `Gal(Kˢ / K)` under the `ℓ`-adic Galois representation of `A`. The
-Frobenius endomorphism of `A` acts in this way on the points `A(Kˢ)`, as it raises their
-coordinates to the `q`-th power. -/
+Frobenius endomorphism of `A` acts in this way on the points `A(Kˢ)`, as it raises their coordinates
+to the `q`-th power. -/
 noncomputable def frobeniusTate : Module.End ℤ_[ℓ] (TateModule ℓ (A.PointCoeff K)) :=
   A.tateModuleRep ℓ (FiniteField.frobeniusAlgEquivOfAlgebraic K (SeparableClosure K))
 

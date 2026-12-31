@@ -8,10 +8,10 @@ import TauCeti.Geometry.Manifold.Complex.Chart
 A finite group `G` of automorphisms of a compact Riemann surface `X` has a quotient `X/G`, the
 compact Riemann surface whose points are the `G`-orbits of `X`, and the fibre of the natural
 projection `φ : X → X/G` over an orbit is the orbit itself. By the orbit–stabiliser theorem it has
-`|G|` points unless the points of the orbit have a nontrivial stabiliser. A holomorphic
-automorphism other than the identity of a compact connected Riemann surface has finitely many fixed
-points, by the identity theorem in a chart at an accumulation point of its fixed points, so all
-but finitely many fibres of `φ` have `|G|` points. The others lie over the branch points.
+`|G|` points unless the points of the orbit have a nontrivial stabiliser. A holomorphic automorphism
+other than the identity of a compact connected Riemann surface has finitely many fixed points, by
+the identity theorem in a chart at an accumulation point of its fixed points, so all but finitely
+many fibres of `φ` have `|G|` points. The others lie over the branch points.
 
 The complex structure of `X/G` is not needed to define the branch points. It is constructed in
 `LeanBridge.ForMathlib.Analysis.Complex.RiemannSurface.FiniteGroupQuotient`
@@ -29,8 +29,8 @@ The complex structure of `X/G` is not needed to define the branch points. It is 
   surface other than the identity has finitely many fixed points.
 * `MulAction.mk_mem_branchPoints_iff`: the orbit of a point is a branch point if and only if the
   point has a nontrivial stabiliser.
-* `MulAction.finite_branchPoints`: a finite group acting faithfully by holomorphic maps on a
-  compact connected Riemann surface has finitely many branch points.
+* `MulAction.finite_branchPoints`: a finite group acting faithfully by holomorphic maps on a compact
+  connected Riemann surface has finitely many branch points.
 * `MulAction.finite_branchPoints_of_subgroup`: so does a finite group of automorphisms of a compact
   connected Riemann surface, a finite subgroup of its group `TauCeti.Diff` of biholomorphisms.
 -/
@@ -115,8 +115,8 @@ def branchPoints : Set (orbitRel.Quotient G X) :=
 
 variable {G X} [Finite G]
 
-/-- **The orbit of a point is a branch point if and only if the point has a nontrivial
-stabiliser**, by the orbit–stabiliser theorem. -/
+/-- **The orbit of a point is a branch point if and only if the point has a nontrivial stabiliser**,
+by the orbit–stabiliser theorem. -/
 lemma mk_mem_branchPoints_iff (x : X) :
     (Quotient.mk'' x : orbitRel.Quotient G X) ∈ branchPoints G X ↔ stabilizer G x ≠ ⊥ := by
   have hfib :

@@ -4,14 +4,14 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.Newform.HeckeCharpoly
 # The distinguishing primes of a space of newforms
 
 A set of Hecke operators `T_p` distinguishes the newforms of `S_k^{new}(N, χ)` (LMFDB
-`cmf.distinguishing_primes`) if the characteristic polynomials of the `T_p` on the newform
-subspaces `V_f` separate the Galois orbits of newforms
-(`HeckeRing.GL2.Newform.DistinguishesNewforms`). The LMFDB lists a canonical sequence `p₁ < ⋯ < pₙ`
-of primes not dividing `N`. Write `c(S)` for the number of distinct families
-`X_f(S) = (charpoly of T_p on V_f)_{p ∈ S}` as `f` ranges over the newforms of the space; then each
-`pₘ` is the least prime `p ∤ N` with `c({p₁, …, pₘ₋₁, p}) > c({p₁, …, pₘ₋₁})`, and the sequence
-stops when no prime `p ∤ N` increases the count. This greedy rule is formalised here: the sequence
-exists and is unique, so it is a function of the space, and it has the properties the LMFDB states.
+`cmf.distinguishing_primes`) if the characteristic polynomials of the `T_p` on the newform subspaces
+`V_f` separate the Galois orbits of newforms (`HeckeRing.GL2.Newform.DistinguishesNewforms`). The
+LMFDB lists a canonical sequence `p₁ < ⋯ < pₙ` of primes not dividing `N`. Write `c(S)` for the
+number of distinct families `X_f(S) = (charpoly of T_p on V_f)_{p ∈ S}` as `f` ranges over the
+newforms of the space; then each `pₘ` is the least prime `p ∤ N` with
+`c({p₁, …, pₘ₋₁, p}) > c({p₁, …, pₘ₋₁})`, and the sequence stops when no prime `p ∤ N` increases the
+count. This greedy rule is formalised here: the sequence exists and is unique, so it is a function
+of the space, and it has the properties the LMFDB states.
 
 The knowl states the rule as the strict increase of the counts `c₁, …, cₙ` with
 `c_m = c({p_i : i < m})`. Read literally, this does not determine the sequence: `cₙ` does not
@@ -43,14 +43,14 @@ distinguishing primes, do distinguish the newforms is not proved here.
   and is unique.
 * `HeckeRing.GL2.Newform.heckeCharpolyClassCount_take_lt`: the counts increase strictly along it.
 * `HeckeRing.GL2.Newform.pairwise_lt_distinguishingPrimes`: it is strictly increasing.
-* `HeckeRing.GL2.Newform.mem_distinguishingPrimes_iff`: its primes are the primes `p ∤ N` at
-  which the count along all the primes not dividing `N` increases.
+* `HeckeRing.GL2.Newform.mem_distinguishingPrimes_iff`: its primes are the primes `p ∤ N` at which
+  the count along all the primes not dividing `N` increases.
 * `HeckeRing.GL2.Newform.length_distinguishingPrimes_lt`: its length is less than the number of
   Galois orbits of newforms in the space.
 * `HeckeRing.GL2.Newform.distinguishingPrimes_eq_nil`: it is empty when the space has a single
   Galois orbit of newforms.
-* `HeckeRing.GL2.Newform.distinguishesNewforms_distinguishingPrimes_iff`: its primes distinguish
-  the newforms exactly when all the primes not dividing `N` do.
+* `HeckeRing.GL2.Newform.distinguishesNewforms_distinguishingPrimes_iff`: its primes distinguish the
+  newforms exactly when all the primes not dividing `N` do.
 -/
 
 open Polynomial
@@ -135,12 +135,12 @@ variable (N k χ l) in
 /-- The list `l = [p₁, …, pₙ]` of natural numbers is **the sequence of distinguishing primes** of
 `S_k^{new}(N, χ)` (LMFDB `cmf.distinguishing_primes`): each `pₘ` is the least prime `p ∤ N` whose
 Hecke operator increases the number `c` of distinct families of Hecke characteristic polynomials,
-`c({p₁, …, pₘ₋₁, p}) > c({p₁, …, pₘ₋₁})`, and no prime `p ∤ N` increases `c({p₁, …, pₙ})`. This
-is the greedy rule of the LMFDB; the knowl's own wording, that the counts increase strictly along
-the sequence, does not single it out. -/
+`c({p₁, …, pₘ₋₁, p}) > c({p₁, …, pₘ₋₁})`, and no prime `p ∤ N` increases `c({p₁, …, pₙ})`. This is
+the greedy rule of the LMFDB; the knowl's own wording, that the counts increase strictly along the
+sequence, does not single it out. -/
 structure IsDistinguishingPrimeSeq : Prop where
-  /-- Each prime of the sequence is the least prime not dividing `N` that increases the count of
-  the primes before it. -/
+  /-- Each prime of the sequence is the least prime not dividing `N` that increases the count of the
+  primes before it. -/
   isLeast : ∀ (m : ℕ) (hm : m < l.length), IsLeast {n : ℕ | ∃ hn : n.Prime, ¬n ∣ N ∧
     heckeCharpolyClassCount N k χ {q | (q : ℕ) ∈ l.take m} <
       heckeCharpolyClassCount N k χ (insert ⟨n, hn⟩ {q | (q : ℕ) ∈ l.take m})} l[m]
@@ -181,8 +181,8 @@ private lemma exists_isDistinguishingPrimeSeq_aux (j : ℕ)
       omega
 
 variable (N k χ) in
-/-- **The sequence of distinguishing primes exists**: the greedy rule stops, as the count is
-bounded by the number of newforms of the space. -/
+/-- **The sequence of distinguishing primes exists**: the greedy rule stops, as the count is bounded
+by the number of newforms of the space. -/
 lemma exists_isDistinguishingPrimeSeq : ∃ l : List ℕ, IsDistinguishingPrimeSeq N k χ l :=
   exists_isDistinguishingPrimeSeq_aux [] _ (fun m hm ↦ absurd hm m.not_lt_zero)
     (Nat.le_add_left _ _)
@@ -213,10 +213,10 @@ lemma IsDistinguishingPrimeSeq.eq (hl : IsDistinguishingPrimeSeq N k χ l)
 variable (N k χ) in
 /-- The **distinguishing primes** of the space `S_k^{new}(N, χ)` (LMFDB
 `cmf.distinguishing_primes`): the sequence `p₁ < ⋯ < pₙ` of primes not dividing `N` in which each
-`pₘ` is the least prime `p ∤ N` with `c({p₁, …, pₘ₋₁, p}) > c({p₁, …, pₘ₋₁})`, for the number `c`
-of distinct families of Hecke characteristic polynomials, and after which no prime `p ∤ N`
-increases the count. It is the unique list with these properties (`IsDistinguishingPrimeSeq.eq`),
-and it is strictly increasing (`pairwise_lt_distinguishingPrimes`). -/
+`pₘ` is the least prime `p ∤ N` with `c({p₁, …, pₘ₋₁, p}) > c({p₁, …, pₘ₋₁})`, for the number `c` of
+distinct families of Hecke characteristic polynomials, and after which no prime `p ∤ N` increases
+the count. It is the unique list with these properties (`IsDistinguishingPrimeSeq.eq`), and it is
+strictly increasing (`pairwise_lt_distinguishingPrimes`). -/
 noncomputable def distinguishingPrimes : List ℕ :=
   (exists_isDistinguishingPrimeSeq N k χ).choose
 
@@ -264,8 +264,8 @@ lemma pairwise_lt_distinguishingPrimes : (distinguishingPrimes N k χ).Pairwise 
       ⟨i, lt_min hij hi, hji.symm⟩))).symm
 
 /-- **There are fewer distinguishing primes than newforms**: the length of the sequence of
-distinguishing primes of a nonzero space `S_k^{new}(N, χ)` is less than the number of Galois
-orbits of newforms in it, which the LMFDB calls its newforms. -/
+distinguishing primes of a nonzero space `S_k^{new}(N, χ)` is less than the number of Galois orbits
+of newforms in it, which the LMFDB calls its newforms. -/
 lemma length_distinguishingPrimes_lt (hχ : ∃ f : Newform N k, f.χ = χ) :
     (distinguishingPrimes N k χ).length < (newformOrbit '' {f : Newform N k | f.χ = χ}).ncard := by
   have h : ∀ m ≤ (distinguishingPrimes N k χ).length,

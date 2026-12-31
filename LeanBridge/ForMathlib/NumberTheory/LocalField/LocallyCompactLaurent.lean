@@ -143,8 +143,8 @@ lemma uniformContinuous_ratFuncHom : UniformContinuous (ratFuncHom hna ht0 ht1) 
     exact (norm_ratFuncHom_le_pow hna ht0 ht1
       ((Valuation.restrict_lt_iff _).1 (by simpa using hg)).le).trans_lt hn
 
-/-- The continuous ring homomorphism `𝔽_p((X)) → K`, `X ↦ t`, of a nonarchimedean local field `K`
-of characteristic `p`, for `t ≠ 0` with `v t < 1`: the continuous extension of `𝔽_p(X) → K`. -/
+/-- The continuous ring homomorphism `𝔽_p((X)) → K`, `X ↦ t`, of a nonarchimedean local field `K` of
+characteristic `p`, for `t ≠ 0` with `v t < 1`: the continuous extension of `𝔽_p(X) → K`. -/
 noncomputable def IsLocalField.laurentSeriesHom : (ZMod p)⸨X⸩ →+* WithAbs v :=
   haveI : CompleteSpace (WithAbs v) := hv.completeSpace
   IsDenseInducing.extendRingHom LaurentSeries.inducing_coe LaurentSeries.coe_range_dense
@@ -173,8 +173,8 @@ lemma IsLocalField.finiteDimensional_laurentSeriesHom :
   have : LocallyCompactSpace (WithAbs v) := hv.locallyCompactSpace
   exact IsNonarchimedeanLocalField.finiteDimensional_of_locallyCompactSpace _ _
 
-/-- **The topology of a nonarchimedean local field of characteristic `p` is the topology of a
-finite extension of `𝔽_p((t))`**: the module topology. -/
+/-- **The topology of a nonarchimedean local field of characteristic `p` is the topology of a finite
+extension of `𝔽_p((t))`**: the module topology. -/
 lemma IsLocalField.isModuleTopology_laurentSeriesHom :
     letI : Algebra (ZMod p)⸨X⸩ (WithAbs v) := (hv.laurentSeriesHom hna ht0 ht1).toAlgebra
     IsModuleTopology (ZMod p)⸨X⸩ (WithAbs v) := by

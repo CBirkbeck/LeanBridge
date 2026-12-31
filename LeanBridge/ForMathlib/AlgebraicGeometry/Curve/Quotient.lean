@@ -26,8 +26,8 @@ the quotient curve is also constructed through its function field:
 ## Main definitions
 
 * `AlgebraicGeometry.Scheme.IsQuotientCurve` (LMFDB `ag.quotient_curve`).
-* `AlgebraicGeometry.Scheme.IsQuotientCurve.desc`: the factorisation through the quotient curve of
-  a morphism invariant under `H`.
+* `AlgebraicGeometry.Scheme.IsQuotientCurve.desc`: the factorisation through the quotient curve of a
+  morphism invariant under `H`.
 * `AlgebraicGeometry.Scheme.IsQuotientCurve.uniqueUpToIso`: the isomorphism between two quotient
   curves of `X` by `H`.
 
@@ -47,10 +47,10 @@ variable {K : Type u} [Field K] {X Y Y' : Over (Spec (.of K))} {H : Subgroup (Au
   {π' : X ⟶ Y'}
 
 variable (H π) in
-/-- A morphism `π : X ⟶ Y` of schemes over `K` exhibits `Y` as the **quotient curve** `X / H`
-(LMFDB `ag.quotient_curve`) of an algebraic curve `X` over `K` by a finite subgroup `H` of its
-automorphism group if `Y` is an algebraic curve over `K`, `π` is invariant under `H`, and every
-morphism over `K` from `X` that is invariant under `H` factors uniquely through `π`. -/
+/-- A morphism `π : X ⟶ Y` of schemes over `K` exhibits `Y` as the **quotient curve** `X / H` (LMFDB
+`ag.quotient_curve`) of an algebraic curve `X` over `K` by a finite subgroup `H` of its automorphism
+group if `Y` is an algebraic curve over `K`, `π` is invariant under `H`, and every morphism over `K`
+from `X` that is invariant under `H` factors uniquely through `π`. -/
 structure IsQuotientCurve : Prop where
   /-- The source `X` is an algebraic curve. -/
   isAlgebraicCurveOver_left : X.left.IsAlgebraicCurveOver K

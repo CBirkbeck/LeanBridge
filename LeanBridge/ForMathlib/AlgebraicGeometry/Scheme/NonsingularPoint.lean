@@ -19,9 +19,9 @@ is of finite presentation, so a free stalk at `x` makes it free on a neighbourho
 
 The knowl's Jacobian criterion: if `V` is defined on an affine neighbourhood `U` of `P` by
 polynomials `f₁, …, f_r` in `n` variables, that is, `Γ(V, U)` is presented by a surjection
-`π : F[X₁, …, Xₙ] → Γ(V, U)` of `F`-algebras whose kernel contains the `fᵢ`, and the Jacobian
-matrix `(∂fᵢ/∂Xⱼ)(P)` has rank the codimension `n - dim V` of `V` in `𝔸ⁿ`, then `V` is non-singular
-at `P`. When the `fᵢ` generate the kernel of `π`, the converse holds too. The algebra is in
+`π : F[X₁, …, Xₙ] → Γ(V, U)` of `F`-algebras whose kernel contains the `fᵢ`, and the Jacobian matrix
+`(∂fᵢ/∂Xⱼ)(P)` has rank the codimension `n - dim V` of `V` in `𝔸ⁿ`, then `V` is non-singular at `P`.
+When the `fᵢ` generate the kernel of `π`, the converse holds too. The algebra is in
 `LeanBridge.ForMathlib.RingTheory.Kaehler.JacobianCriterion`; the affine open `U` has the dimension
 of the variety `V` (Tau Ceti's
 `TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpenEmbedding_of_locallyOfFiniteType`). The
@@ -42,14 +42,14 @@ structure morphism (`LeanBridge.ForMathlib.AlgebraicGeometry.Scheme.NonsingularS
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.isNonsingularAt_iff_free_stalk`: `X` is non-singular at `x` exactly
-  when the stalk at `x` of Tau Ceti's sheaf of differentials `Ω_{X/F}` is free.
+* `AlgebraicGeometry.Scheme.isNonsingularAt_iff_free_stalk`: `X` is non-singular at `x` exactly when
+  the stalk at `x` of Tau Ceti's sheaf of differentials `Ω_{X/F}` is free.
 * `AlgebraicGeometry.Scheme.isNonsingularAt_iff_mem_freeLocus`: on an affine open `U`, `X` is
   non-singular at `x` exactly when the prime of `x` lies in the free locus of `Ω[Γ(X, U)⁄F]`.
-* `AlgebraicGeometry.Scheme.isNonsingularAt_of_rank_jacobianAt_eq` (LMFDB `ag.singular_point`):
-  the Jacobian criterion.
-* `AlgebraicGeometry.Scheme.isNonsingularAt_iff_rank_jacobianAt_eq` (LMFDB `ag.singular_point`):
-  the Jacobian criterion and its converse, for equations generating the ideal of `U`.
+* `AlgebraicGeometry.Scheme.isNonsingularAt_of_rank_jacobianAt_eq` (LMFDB `ag.singular_point`): the
+  Jacobian criterion.
+* `AlgebraicGeometry.Scheme.isNonsingularAt_iff_rank_jacobianAt_eq` (LMFDB `ag.singular_point`): the
+  Jacobian criterion and its converse, for equations generating the ideal of `U`.
 
 ## References
 
@@ -74,8 +74,8 @@ def IsNonsingularAt (x : X) : Prop :=
   Module.Free (X.presheaf.stalk x) Ω[X.presheaf.stalk x⁄F]
 
 /-- **A point is non-singular exactly when the stalk of the sheaf of differentials there is free**:
-the stalk at `x` of Tau Ceti's sheaf of relative differentials `Ω_{X/F}` is a free
-`𝒪_{X,x}`-module. -/
+the stalk at `x` of Tau Ceti's sheaf of relative differentials `Ω_{X/F}` is a free `𝒪_{X,x}`-module.
+-/
 lemma isNonsingularAt_iff_free_stalk (x : X) : X.IsNonsingularAt F x ↔
     Module.Free (X.presheaf.stalk x) ((X.relativeDifferentials F).presheaf.stalk x) :=
   (Free.iff_of_equiv (X.relativeDifferentialsStalkEquiv F x)).symm
@@ -124,11 +124,11 @@ variable [X.IsVarietyOver F] [PerfectField F] {ι σ : Type*} [Fintype ι] [Fint
   {π : MvPolynomial ι F →ₐ[F] Γ(X, U)} (f : σ → MvPolynomial ι F) {d : ℕ}
 
 /-- **The Jacobian criterion** (LMFDB `ag.singular_point`). Let `X` be a variety of dimension `d`
-over a perfect field `F`, and `x` a point of an affine open `U` of `X` defined in `𝔸ⁿ` by the
-kernel of a surjection `π : F[X₁, …, Xₙ] → Γ(X, U)` of `F`-algebras. If polynomials `fᵢ` vanishing
-on `U` (`π fᵢ = 0`) have a Jacobian matrix `(∂fᵢ/∂Xⱼ)(x)` of rank the codimension `n - d` of `X`
-in `𝔸ⁿ`, then `X` is non-singular at `x`. The `fᵢ` need not generate the kernel of `π`: they may
-cut `U` out only set-theoretically. -/
+over a perfect field `F`, and `x` a point of an affine open `U` of `X` defined in `𝔸ⁿ` by the kernel
+of a surjection `π : F[X₁, …, Xₙ] → Γ(X, U)` of `F`-algebras. If polynomials `fᵢ` vanishing on `U`
+(`π fᵢ = 0`) have a Jacobian matrix `(∂fᵢ/∂Xⱼ)(x)` of rank the codimension `n - d` of `X` in `𝔸ⁿ`,
+then `X` is non-singular at `x`. The `fᵢ` need not generate the kernel of `π`: they may cut `U` out
+only set-theoretically. -/
 lemma isNonsingularAt_of_rank_jacobianAt_eq
     (hF : algebraMap F Γ(X, U) = ((X.baseRingToStructurePresheaf F).app (op U)).hom)
     (hπ : Function.Surjective π) (hf : ∀ i, π (f i) = 0) (hd : topologicalKrullDim X = d)

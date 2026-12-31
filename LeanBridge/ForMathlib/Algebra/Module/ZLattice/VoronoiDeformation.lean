@@ -4,16 +4,16 @@ import Mathlib.MeasureTheory.Group.GeometryOfNumbers
 /-!
 # Voronoi's deformation of a lattice
 
-Let `L` be a lattice of full rank in a finite-dimensional real inner product space `E`, with
-minimal vectors `S` (`ZLattice.minimalVectors`), and `H ≠ 0` a self-adjoint map with `⟪H x, x⟫ = 0`
-for `x ∈ S` and `tr H ≤ 0`. Voronoi deforms `L` along `H`: the lattices `g_t L`, with `g_t` the
-square root `√(1 + t H)` of `1 + t H` (`ZLattice.deformation`), have
-`‖g_t y‖² = ‖y‖² + t ⟪H y, y⟫`, so the vectors of `S` keep their length. As `t` grows, `1 + t H`
-degenerates, since `H` has a negative eigenvalue, and Minkowski's convex body theorem then forces
-vectors of `L` below the minimum. At the first `t` where a vector `y ∉ S` reaches the minimum,
-`g_t L` has the same minimum as `L`, the minimal vectors `g_t S` and the new minimal vector `g_t y`,
-with `⟪H y, y⟫ < 0`, and `det (1 + t H) ≤ exp (t tr H) ≤ 1`. This is the step of Voronoi's
-deformation of a lattice into a perfect one (`ZLattice.exists_isPerfect_map`).
+Let `L` be a lattice of full rank in a finite-dimensional real inner product space `E`, with minimal
+vectors `S` (`ZLattice.minimalVectors`), and `H ≠ 0` a self-adjoint map with `⟪H x, x⟫ = 0` for
+`x ∈ S` and `tr H ≤ 0`. Voronoi deforms `L` along `H`: the lattices `g_t L`, with `g_t` the square
+root `√(1 + t H)` of `1 + t H` (`ZLattice.deformation`), have `‖g_t y‖² = ‖y‖² + t ⟪H y, y⟫`, so the
+vectors of `S` keep their length. As `t` grows, `1 + t H` degenerates, since `H` has a negative
+eigenvalue, and Minkowski's convex body theorem then forces vectors of `L` below the minimum. At the
+first `t` where a vector `y ∉ S` reaches the minimum, `g_t L` has the same minimum as `L`, the
+minimal vectors `g_t S` and the new minimal vector `g_t y`, with `⟪H y, y⟫ < 0`, and
+`det (1 + t H) ≤ exp (t tr H) ≤ 1`. This is the step of Voronoi's deformation of a lattice into a
+perfect one (`ZLattice.exists_isPerfect_map`).
 
 ## Main definitions
 
@@ -23,20 +23,20 @@ deformation of a lattice into a perfect one (`ZLattice.exists_isPerfect_map`).
 
 * `ZLattice.repr_deformation`, `ZLattice.det_deformation`: the coordinates and the determinant of
   `ZLattice.deformation`.
-* `ZLattice.inner_apply_self_eq_sum`, `ZLattice.mul_norm_sq_le_inner_apply_self`: the quadratic
-  form `⟪H y, y⟫` in the eigenbasis of `H`, and its lower bound by the least eigenvalue.
+* `ZLattice.inner_apply_self_eq_sum`, `ZLattice.mul_norm_sq_le_inner_apply_self`: the quadratic form
+  `⟪H y, y⟫` in the eigenbasis of `H`, and its lower bound by the least eigenvalue.
 * `ZLattice.norm_deformation_sq`: `‖g_t y‖² = ‖y‖² + t ⟪H y, y⟫` while `1 + t H` is positive
   semidefinite.
 * `ZLattice.exists_ne_zero_norm_lt_of_abs_det_lt`: Minkowski's convex body theorem for linear maps
   of small determinant.
 * `ZLattice.exists_deformation`: Voronoi's deformation step.
-* `ZLattice.ncard_minimalVectors_le_ncard_map`: a linear automorphism sending the minimal vectors
-  of `L` to minimal vectors of its image does not lower their number.
+* `ZLattice.ncard_minimalVectors_le_ncard_map`: a linear automorphism sending the minimal vectors of
+  `L` to minimal vectors of its image does not lower their number.
 
 ## References
 
-* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes
-  quadratiques. Premier mémoire*, J. reine angew. Math. 133 (1908).
+* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes quadratiques.
+  Premier mémoire*, J. reine angew. Math. 133 (1908).
 * J. Martinet, *Perfect lattices in Euclidean spaces*, Springer (2003), §3.4.
 -/
 
@@ -58,8 +58,8 @@ lemma ncard_minimalVectors_le_ncard_map {g : E ≃L[ℝ] E}
 
 variable (t) in
 /-- The **Voronoi deformation** along a self-adjoint map `H` (LMFDB `lattice.perfect`): the map
-whose matrix, in an orthonormal basis of eigenvectors of `H` with eigenvalues `μᵢ`, is diagonal
-with entries `√(1 + t μᵢ)`. When `1 + t H` is positive, it is a square root of `1 + t H`:
+whose matrix, in an orthonormal basis of eigenvectors of `H` with eigenvalues `μᵢ`, is diagonal with
+entries `√(1 + t μᵢ)`. When `1 + t H` is positive, it is a square root of `1 + t H`:
 `‖g y‖² = ‖y‖² + t ⟪H y, y⟫` (`ZLattice.norm_deformation_sq`). -/
 noncomputable def deformation : E →ₗ[ℝ] E :=
   toLin (hH.isSymmetric.eigenvectorBasis rfl).toBasis (hH.isSymmetric.eigenvectorBasis rfl).toBasis
@@ -107,8 +107,8 @@ lemma mul_norm_sq_le_inner_apply_self {j : Fin (finrank ℝ E)}
 
 variable [DiscreteTopology L] [IsZLattice ℝ L] in
 /-- **Minkowski's convex body theorem for small determinants**: for every `r > 0` there is `ε > 0`
-such that every linear map `f` with `0 < |det f| < ε` shrinks some nonzero vector of `L` below
-`r`, as the ellipsoid `f⁻¹(B(0, r))`, of volume `vol B(0, r) / |det f|`, is large. -/
+such that every linear map `f` with `0 < |det f| < ε` shrinks some nonzero vector of `L` below `r`,
+as the ellipsoid `f⁻¹(B(0, r))`, of volume `vol B(0, r) / |det f|`, is large. -/
 lemma exists_ne_zero_norm_lt_of_abs_det_lt {r : ℝ} (hr : 0 < r) : ∃ ε > 0, ∀ f : E →ₗ[ℝ] E,
     LinearMap.det f ≠ 0 → |LinearMap.det f| < ε → ∃ y ∈ L, y ≠ 0 ∧ ‖f y‖ < r := by
   borelize E

@@ -58,8 +58,8 @@ model, over every field, is `AlgebraicGeometry.Scheme.IsEllipticCurve.isWeierstr
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009,
-  Sections III.1 and III.3.
+* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009, Sections
+  III.1 and III.3.
 -/
 
 open CategoryTheory Limits TauCeti AlgebraicGeometry Scheme

@@ -7,17 +7,17 @@ import Mathlib.Order.Interval.Set.ProjIcc
 
 Let `P` be a root pairing over `ℚ`, with weight space `M` and coweight space `N`: for the root
 system of a semisimple Lie algebra `𝔤`, `M` is the rational span `P ⊗ ℚ` of the weight lattice in
-the dual of a Cartan subalgebra, and the weight lattice is the set of integral weights, the
-elements of `M` whose pairing with every coroot is an integer. A Littelmann path is a
-piecewise-linear map `π : [0, 1] ∩ ℚ → M` with `π(0) = 0` and `π(1)` an integral weight.
+the dual of a Cartan subalgebra, and the weight lattice is the set of integral weights, the elements
+of `M` whose pairing with every coroot is an integer. A Littelmann path is a piecewise-linear map
+`π : [0, 1] ∩ ℚ → M` with `π(0) = 0` and `π(1)` an integral weight.
 
 For a root `αᵢ`, the function `Hᵢ(t) = ⟨π(t), αᵢ^∨⟩` is piecewise linear, so it attains a minimum
 `mᵢ` on `[0, 1] ∩ ℚ`, at a breakpoint. Littelmann's path crystal has weight `wt(π) = π(1)` and
 `εᵢ(π) = -mᵢ`, `φᵢ(π) = Hᵢ(1) - mᵢ`, so that `φᵢ(π) - εᵢ(π) = ⟨wt(π), αᵢ^∨⟩`.
 
-Littelmann's root operators reflect parts of the path by `sᵢ`. In closed form, the lowering
-operator is `fᵢ π(t) = π(t) - min(1, max(0, min_{s ≥ t} Hᵢ(s) - mᵢ)) αᵢ` when `φᵢ(π) ≥ 1` (and
-`fᵢ π = 0` otherwise), and the raising operator is
+Littelmann's root operators reflect parts of the path by `sᵢ`. In closed form, the lowering operator
+is `fᵢ π(t) = π(t) - min(1, max(0, min_{s ≥ t} Hᵢ(s) - mᵢ)) αᵢ` when `φᵢ(π) ≥ 1` (and `fᵢ π = 0`
+otherwise), and the raising operator is
 `eᵢ π(t) = π(t) + min(1, max(0, mᵢ + 1 - min_{s ≤ t} Hᵢ(s))) αᵢ` when `εᵢ(π) ≥ 1`. The future and
 past minima of `Hᵢ` are piecewise linear, so `fᵢ π` and `eᵢ π` are again Littelmann paths, of
 weights `wt(π) - αᵢ` and `wt(π) + αᵢ`, with `εᵢ(fᵢ π) = εᵢ(π) + 1`, `φᵢ(fᵢ π) = φᵢ(π) - 1`,
@@ -38,8 +38,8 @@ crystal `B(λ)` is not formalised.
 * `RootPairing.LittelmannPath` (LMFDB `crystals.littelmann_path`): Littelmann paths.
 * `RootPairing.LittelmannPath.height`: the function `Hᵢ(t) = ⟨π(t), αᵢ^∨⟩`.
 * `RootPairing.LittelmannPath.minHeight`: its minimum `mᵢ`.
-* `RootPairing.LittelmannPath.wt`, `RootPairing.LittelmannPath.ε` and
-  `RootPairing.LittelmannPath.φ` (LMFDB `crystals.littelmann_path`): the crystal data of a path.
+* `RootPairing.LittelmannPath.wt`, `RootPairing.LittelmannPath.ε` and `RootPairing.LittelmannPath.φ`
+  (LMFDB `crystals.littelmann_path`): the crystal data of a path.
 * `RootPairing.LittelmannPath.reflectFun` and `RootPairing.LittelmannPath.reflect`: the reflection
   of a part of a path.
 * `RootPairing.LittelmannPath.futureMinHeight` and `RootPairing.LittelmannPath.pastMinHeight`: the
@@ -74,15 +74,15 @@ def IsIntegralWeight (x : M) : Prop :=
   ∀ i, ∃ n : ℤ, P.toLinearMap x (P.coroot i) = n
 
 /-- A finite set `S` of points of `[0, 1] ∩ ℚ` is a **set of breakpoints** of a map
-`f : [0, 1] ∩ ℚ → M` if it contains `0` and `1` and `f` is affine between any two consecutive
-points of `S`. -/
+`f : [0, 1] ∩ ℚ → M` if it contains `0` and `1` and `f` is affine between any two consecutive points
+of `S`. -/
 def IsBreakpointSet (f : Icc (0 : ℚ) 1 → M) (S : Finset (Icc (0 : ℚ) 1)) : Prop :=
   ⊥ ∈ S ∧ ⊤ ∈ S ∧ ∀ a ∈ S, ∀ b ∈ S, a < b → (∀ s ∈ S, s ≤ a ∨ b ≤ s) → ∀ t, a ≤ t → t ≤ b →
     f t = f a + (((t : ℚ) - a) / ((b : ℚ) - a)) • (f b - f a)
 
-/-- A map `f : [0, 1] ∩ ℚ → M` is **piecewise linear** if it has a finite set of breakpoints:
-there is a finite set `S` containing `0` and `1` such that `f` is affine between any two
-consecutive points of `S`. -/
+/-- A map `f : [0, 1] ∩ ℚ → M` is **piecewise linear** if it has a finite set of breakpoints: there
+is a finite set `S` containing `0` and `1` such that `f` is affine between any two consecutive
+points of `S`. -/
 def IsPiecewiseLinearPath (f : Icc (0 : ℚ) 1 → M) : Prop :=
   ∃ S, IsBreakpointSet f S
 
@@ -369,8 +369,8 @@ namespace LittelmannPath
 
 variable {P} (π : P.LittelmannPath) (i : ι)
 
-/-- The **height function** `Hᵢ(t) = ⟨π(t), αᵢ^∨⟩` of a Littelmann path `π` along the coroot
-`αᵢ^∨`. -/
+/-- The **height function** `Hᵢ(t) = ⟨π(t), αᵢ^∨⟩` of a Littelmann path `π` along the coroot `αᵢ^∨`.
+-/
 def height (t : Icc (0 : ℚ) 1) : ℚ :=
   P.toLinearMap (π.toFun t) (P.coroot i)
 
@@ -405,9 +405,9 @@ def wt : M :=
   π.toFun ⊤
 
 /-- The **crystal datum** `εᵢ(π) = -mᵢ` of a Littelmann path (LMFDB `crystals.littelmann_path`),
-minus the minimum of the height function `Hᵢ`: the number of times the raising operator `eᵢ` can
-be applied to `π`. It is an integer for Littelmann's integral paths, and a rational number in
-general. -/
+minus the minimum of the height function `Hᵢ`: the number of times the raising operator `eᵢ` can be
+applied to `π`. It is an integer for Littelmann's integral paths, and a rational number in general.
+-/
 noncomputable def ε : ℚ :=
   -π.minHeight i
 
@@ -673,9 +673,9 @@ noncomputable def lowerPath : P.LittelmannPath where
 /-- Littelmann's **raising operator** `eᵢ` (LMFDB `crystals.littelmann_path`) on a Littelmann path
 `π` with `εᵢ(π) ≥ 1`: `eᵢ π(t) = π(t) + min(1, max(0, mᵢ + 1 - min_{s ≤ t} Hᵢ(s))) αᵢ`, the mirror
 image of the lowering operator. The path is unchanged as long as `Hᵢ ≥ mᵢ + 1` on `[0, t]`; from
-then until the first time `q` at which `Hᵢ` attains its minimum `mᵢ`, the parts along which the
-past minimum of `Hᵢ` decreases are reflected by `sᵢ` and the others translated; the rest is
-translated by `αᵢ`. -/
+then until the first time `q` at which `Hᵢ` attains its minimum `mᵢ`, the parts along which the past
+minimum of `Hᵢ` decreases are reflected by `sᵢ` and the others translated; the rest is translated by
+`αᵢ`. -/
 noncomputable def raisePath : P.LittelmannPath where
   toFun t := π.toFun t + π.raiseCoeff i t • P.root i
   isPiecewiseLinearPath := π.isPiecewiseLinearPath_raiseFun i

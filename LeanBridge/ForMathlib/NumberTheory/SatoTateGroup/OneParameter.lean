@@ -13,12 +13,12 @@ Tau Ceti). So the one-parameter subgroups `t ↦ exp (t • X)` of `G`
 (`SatoTateGroup.matrixLieAlgebra`), generate an open subgroup of `G`, which contains the identity
 component `G⁰` (`SatoTateGroup.connectedComponentOfOne_le_closure_iUnion_range_expOneParameter`).
 
-Along such a one-parameter subgroup, every polynomial function of the entries is real-analytic,
-the matrix exponential being analytic (`Matrix.analyticAt_eval_mul_exp_smul_mul`). This is what
-Serre's argument for the probabilities of a Sato–Tate group needs (LMFDB `st_group.probabilities`).
+Along such a one-parameter subgroup, every polynomial function of the entries is real-analytic, the
+matrix exponential being analytic (`Matrix.analyticAt_eval_mul_exp_smul_mul`). This is what Serre's
+argument for the probabilities of a Sato–Tate group needs (LMFDB `st_group.probabilities`).
 
-The matrix exponential is `NormedSpace.exp`, which depends only on the topology of the matrices;
-the operator norm, whose topology is the entrywise topology of the matrices though not the same
+The matrix exponential is `NormedSpace.exp`, which depends only on the topology of the matrices; the
+operator norm, whose topology is the entrywise topology of the matrices though not the same
 instance, is selected only inside proofs, as in `SatoTateGroup.isEmbeddedLieSubgroup`.
 
 ## Main definitions
@@ -29,11 +29,11 @@ instance, is selected only inside proofs, as in `SatoTateGroup.isEmbeddedLieSubg
 
 ## Main results
 
-* `Matrix.analyticAt_eval_mul_exp_smul_mul`: a polynomial in the entries of `A * exp (t • X) * B`
-  is real-analytic in `t`.
-* `SatoTateGroup.connectedComponentOfOne_le_closure_iUnion_range_expOneParameter`: the
-  one-parameter subgroups `t ↦ exp (t • X)` of a Sato–Tate group generate a subgroup containing
-  its identity component.
+* `Matrix.analyticAt_eval_mul_exp_smul_mul`: a polynomial in the entries of `A * exp (t • X) * B` is
+  real-analytic in `t`.
+* `SatoTateGroup.connectedComponentOfOne_le_closure_iUnion_range_expOneParameter`: the one-parameter
+  subgroups `t ↦ exp (t • X)` of a Sato–Tate group generate a subgroup containing its identity
+  component.
 -/
 
 open NormedSpace TauCeti

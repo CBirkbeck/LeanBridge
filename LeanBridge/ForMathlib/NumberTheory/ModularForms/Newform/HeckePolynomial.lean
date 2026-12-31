@@ -30,8 +30,8 @@ the Satake parameters are the reciprocal roots of `det(1 - p^{-(k-1)/2} t T_p)`.
 ## Main results
 
 * `HeckeRing.GL2.Newform.finrank_pOldSpace`: the space of `p`-oldforms of `f` has dimension `2`.
-* `HeckeRing.GL2.Newform.trace_pOldSpaceHeckeT` (LMFDB `cmf.satake_parameters`): `a_p` is the
-  trace of `T_p` on it.
+* `HeckeRing.GL2.Newform.trace_pOldSpaceHeckeT` (LMFDB `cmf.satake_parameters`): `a_p` is the trace
+  of `T_p` on it.
 * `HeckeRing.GL2.Newform.det_one_sub_smul_pOldSpaceHeckeT` (LMFDB `cmf.satake_parameters`):
   `det(1 - t T_p) = 1 - a_p t + χ(p) p^{k-1} t²` on it.
 * `HeckeRing.GL2.Newform.prod_map_one_sub_mul_normalizedSatakeParameters_eq_det` (LMFDB

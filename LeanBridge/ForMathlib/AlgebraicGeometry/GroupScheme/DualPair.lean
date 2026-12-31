@@ -55,8 +55,8 @@ Ceti's Cartier duality.
 
 ## References
 
-* P. Bruin, *Dual pairs of algebras and finite commutative group schemes*, arXiv:1709.09847,
-  Section 3.3.
+* P. Bruin, *Dual pairs of algebras and finite commutative group schemes*, arXiv:1709.09847, Section
+  3.3.
 -/
 
 open CategoryTheory Opposite TauCeti AlgebraicGeometry FiniteFlatCommGroupScheme

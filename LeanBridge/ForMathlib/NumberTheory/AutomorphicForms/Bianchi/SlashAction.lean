@@ -6,12 +6,12 @@ import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 # The weight `k` slash operator is a right action of `SL(2, ℂ)`
 
 The weight `k` slash operator `(F ∣_k γ)(z) = Sym^k(J(γ, z)⁻¹) F(γ z)` of LMFDB `mf.bianchi` is a
-right action of `SL(2, ℂ)` on functions `F : ℋ₃ → ℂ^{k+1}`: `F ∣_k gh = (F ∣_k g) ∣_k h`. This
-rests on three facts, proved here.
+right action of `SL(2, ℂ)` on functions `F : ℋ₃ → ℂ^{k+1}`: `F ∣_k gh = (F ∣_k g) ∣_k h`. This rests
+on three facts, proved here.
 
-* `Sym^k` is multiplicative: `Sym^k(A)` is the matrix of the substitution
-  `X ↦ aX + bY`, `Y ↦ cX + dY` on the homogeneous polynomials of degree `k`, which is read off its
-  action on the vectors `(x^{k-j} y^j)_j` of values of the monomials.
+* `Sym^k` is multiplicative: `Sym^k(A)` is the matrix of the substitution `X ↦ aX + bY`,
+  `Y ↦ cX + dY` on the homogeneous polynomials of degree `k`, which is read off its action on the
+  vectors `(x^{k-j} y^j)_j` of values of the monomials.
 * The action `γ z = (az + b)(cz + d)⁻¹` of `SL(2, ℂ)` on `ℋ₃`, `z = x + yj` a quaternion, is an
   action: in terms of the matrices `Q(u, v; z)` of the quaternions `uz + v`, of which `J(γ, z)` is
   `Q(c, d; z)`, it is characterised by `Q(1, 0; γ z) J(γ, z) = Q(a, b; z)`.
@@ -45,8 +45,8 @@ namespace HyperbolicThreeSpace
 variable (k : ℕ) (A B : Matrix (Fin 2) (Fin 2) ℂ) (x y u v : ℂ) (g h : SL(2, ℂ)) {p : ℂ × ℝ}
   (F : HyperbolicThreeSpace → Fin (k + 1) → ℂ)
 
-/-- The vector `(x^{k-j} y^j)_{0 ≤ j ≤ k}` of values at `(x, y)` of the monomials `X^{k-j} Y^j`,
-the basis of the homogeneous polynomials of degree `k` in which `Sym^k` is written. -/
+/-- The vector `(x^{k-j} y^j)_{0 ≤ j ≤ k}` of values at `(x, y)` of the monomials `X^{k-j} Y^j`, the
+basis of the homogeneous polynomials of degree `k` in which `Sym^k` is written. -/
 def monomialVector : Fin (k + 1) → ℂ :=
   fun j ↦ x ^ (k - j : ℕ) * y ^ (j : ℕ)
 
@@ -183,8 +183,8 @@ lemma quatMatrix_moebius_mul (hp : 0 < p.2) : quatMatrix u v (moebius h p) * aut
 lemma moebius_snd_pos (hp : 0 < p.2) : 0 < (moebius h p).2 :=
   div_pos hp (moebiusDenom_pos h hp)
 
-/-- **The automorphy factor is a cocycle**: `J(gh, z) = J(g, hz) J(h, z)` for `g, h ∈ SL(2, ℂ)`
-and `z = (x, y)` with `y > 0`. -/
+/-- **The automorphy factor is a cocycle**: `J(gh, z) = J(g, hz) J(h, z)` for `g, h ∈ SL(2, ℂ)` and
+`z = (x, y)` with `y > 0`. -/
 lemma automorphyFactor_mul (hp : 0 < p.2) :
     automorphyFactor (g * h) p = automorphyFactor g (moebius h p) * automorphyFactor h p := by
   rw [automorphyFactor_eq_quatMatrix g, quatMatrix_moebius_mul _ _ h hp]
@@ -227,8 +227,8 @@ noncomputable instance : MulAction SL(2, ℂ) HyperbolicThreeSpace where
   mul_smul g h z := coords_injective <| by
     rw [coords_smul, coords_smul, coords_smul, moebius_mul g h (coords_snd_pos z)]
 
-/-- **The slash operator is a right action**: `F ∣_k gh = (F ∣_k g) ∣_k h` for `g, h ∈ SL(2, ℂ)`,
-by the cocycle relation and the multiplicativity of `Sym^k`. -/
+/-- **The slash operator is a right action**: `F ∣_k gh = (F ∣_k g) ∣_k h` for `g, h ∈ SL(2, ℂ)`, by
+the cocycle relation and the multiplicativity of `Sym^k`. -/
 lemma bianchiSlash_mul : bianchiSlash k (g * h) F = bianchiSlash k h (bianchiSlash k g F) := by
   ext z : 1
   rw [bianchiSlash, bianchiSlash, bianchiSlash, mul_smul, coords_smul,

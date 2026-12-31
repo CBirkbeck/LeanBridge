@@ -5,10 +5,10 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 /-!
 # Truncated representation of complex power series by rational lists
 
-We define `approxTo N l f`, meaning the complex power series `f` agrees with the rational
-list `l` (cast to `ℂ`) on the first `N` coefficients. We then prove that this relation is
-preserved by addition, subtraction, scalar multiplication, multiplication, and powers, with
-the operations on the list side defined by truncating ring operations.
+We define `approxTo N l f`, meaning the complex power series `f` agrees with the rational list `l`
+(cast to `ℂ`) on the first `N` coefficients. We then prove that this relation is preserved by
+addition, subtraction, scalar multiplication, multiplication, and powers, with the operations on the
+list side defined by truncating ring operations.
 -/
 
 namespace LeanBridge.QExpansion
@@ -17,8 +17,8 @@ open List PowerSeries
 
 /-! ## Definition -/
 
-/-- `approxTo N l f` says the complex power series `f` agrees with the rational coefficient
-list `l` on the first `N` coefficients. -/
+/-- `approxTo N l f` says the complex power series `f` agrees with the rational coefficient list `l`
+on the first `N` coefficients. -/
 def approxTo (N : ℕ) (l : List ℚ) (f : PowerSeries ℂ) : Prop :=
   ∀ i, i < N → (PowerSeries.coeff (R := ℂ) i) f = ((l.getD i 0 : ℚ) : ℂ)
 
@@ -95,8 +95,8 @@ lemma approxTo_smul_C {N : ℕ} {l : List ℚ} {f : PowerSeries ℂ} (c : ℚ) (
   push_cast
   ring1
 
-/-- The convolution of two lists, viewed coefficient-wise via `getD`, equals the antidiagonal
-sum (in any commutative semiring with decidable equality). -/
+/-- The convolution of two lists, viewed coefficient-wise via `getD`, equals the antidiagonal sum
+(in any commutative semiring with decidable equality). -/
 lemma getD_convolve (l₁ l₂ : List ℚ) (n : ℕ) :
     (l₁.convolve l₂).getD n 0
       = ∑ p ∈ Finset.antidiagonal n, l₁.getD p.1 0 * l₂.getD p.2 0 := by

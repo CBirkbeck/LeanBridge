@@ -18,8 +18,8 @@ rectangle about `p` travelled counterclockwise, and the loop they make has degre
   of the arguments of the opposites of its endpoints.
 * `LeanBridge.angleChange_add_add_add_eq_two_pi`: four paths in the circle through the open lower,
   right, upper and left half-planes in turn sweep `2π` together.
-* `LeanBridge.angleChange_map_add_add_add_eq_two_pi`: the same for the directions, seen from a
-  point `p`, of four paths below, to the right of, above and to the left of `p`.
+* `LeanBridge.angleChange_map_add_add_add_eq_two_pi`: the same for the directions, seen from a point
+  `p`, of four paths below, to the right of, above and to the left of `p`.
 * `LeanBridge.degree_eq_one_of_angleChange_eq`: a loop in the circle that sweeps `2π` has degree
   `1`.
 -/

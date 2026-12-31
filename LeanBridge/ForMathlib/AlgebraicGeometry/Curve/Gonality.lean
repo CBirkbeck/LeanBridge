@@ -22,8 +22,8 @@ and the existence of the minimal degree for every curve, normal or not, in `Gona
 
 * `LeanBridge.gonality` (LMFDB `ag.gonality`): the gonality of a field extension `F / k`.
 * `AlgebraicGeometry.Scheme.gonality` (LMFDB `ag.gonality`): the `k`-gonality of a curve.
-* `AlgebraicGeometry.Scheme.geometricGonality` (LMFDB `ag.gonality_geom`): the geometric gonality
-  of a curve.
+* `AlgebraicGeometry.Scheme.geometricGonality` (LMFDB `ag.gonality_geom`): the geometric gonality of
+  a curve.
 
 ## Main results
 

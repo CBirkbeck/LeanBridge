@@ -36,8 +36,8 @@ endomorphisms of `A_k̄` defined over `F` is isomorphic to `End(A_F)`.
   `av.fq.group_structure`): the inclusion of abelian groups `A(k) ⊆ A_K(K)`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.Hom.baseChange_injective`: base change from `k` to `K`
   is injective on homomorphisms of abelian varieties.
-* `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange_injective` (LMFDB
-  `g2c.jac_end_lattice`): the natural inclusion `End(A) ⊆ End(A_K)`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChange_injective` (LMFDB `g2c.jac_end_lattice`):
+  the natural inclusion `End(A) ⊆ End(A_K)`.
 * `TauCeti.AlgebraicGeometry.AbelianVariety.End.baseChangeTower_injective` (LMFDB
   `g2c.jac_end_lattice`): the natural inclusion `End(A_K) ⊆ End(A_M)`.
 

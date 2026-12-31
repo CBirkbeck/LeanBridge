@@ -22,9 +22,8 @@ diagram on `K`, and its count of the specialisations of the generic polynomial.
   `D`-point is critical and `d_0 = 1` otherwise, `a_σ ∈ ℛ ∖ {0}` at the `A`-points, and `b_σ ∈ ℛ`,
   `c_σ ∈ ℛ` at the `B`-points and the critical `C`-points. Distinct choices give distinct
   polynomials, since `π`-adic digits in `ℛ` are unique, so there are
-  `(q ^ f - 1) ^ (δ + α) q ^ (f β + f γ)` specialisations, `δ ∈ {0, 1}` being the number of
-  critical `D`-points and `α`, `β`, `γ` the numbers of `A`-points, `B`-points and critical
-  `C`-points.
+  `(q ^ f - 1) ^ (δ + α) q ^ (f β + f γ)` specialisations, `δ ∈ {0, 1}` being the number of critical
+  `D`-points and `α`, `β`, `γ` the numbers of `A`-points, `B`-points and critical `C`-points.
 
 The knowl's other claims are not proved here: that each extension `L` in `I / K` is represented by
 `(q ^ f - 1) ^ δ q ^ (f γ) / |Aut(L / K)|` specialisations, which the knowl derives from Monge's
@@ -75,9 +74,9 @@ lemma strictMonoOn_mean (hp : 1 < p) : StrictMonoOn I.mean (Set.Iic I.w) :=
   strictMonoOn_Iic_of_lt_succ fun _ hk ↦ I.mean_lt_mean_add_one hp hk
 
 /-- **In a segment, the widths of the bands decrease by the factor `p`** (LMFDB
-`lf.eisenstein_diagram`): if `s_{k + 1} = s_k`, the band `B_{k + 1}` has the same top edge as
-`B_k` and the width `r_{k + 1}' = r_k' / p`, the width `s_k - m_k` of `B_k` being the tiny ram
-`r_k'` (`IsNonarchimedeanLocalField.HerbrandInvariant.tinyRam_eq_swanSlope_sub_mean`). -/
+`lf.eisenstein_diagram`): if `s_{k + 1} = s_k`, the band `B_{k + 1}` has the same top edge as `B_k`
+and the width `r_{k + 1}' = r_k' / p`, the width `s_k - m_k` of `B_k` being the tiny ram `r_k'`
+(`IsNonarchimedeanLocalField.HerbrandInvariant.tinyRam_eq_swanSlope_sub_mean`). -/
 lemma tinyRam_add_one_of_swanSlope_eq (hp : p ≠ 0) {k : ℕ}
     (h : I.swanSlope (k + 1) = I.swanSlope k) : I.tinyRam (k + 1) = I.tinyRam k / p := by
   have hε : (I.ε : ℚ) ≠ 0 :=
@@ -102,8 +101,8 @@ lemma eisensteinDiagram_eq_of_iff {q q' : ℕ}
   funext σ
   rw [eisensteinDiagram, eisensteinDiagram, hc]
 
-/-- **For `ε = 1` the Eisenstein diagram does not depend on `K`** (LMFDB
-`lf.eisenstein_diagram`). -/
+/-- **For `ε = 1` the Eisenstein diagram does not depend on `K`** (LMFDB `lf.eisenstein_diagram`).
+-/
 lemma eisensteinDiagram_eq_of_ε_eq_one (h : I.ε = 1) (q q' : ℕ) :
     I.eisensteinDiagram q = I.eisensteinDiagram q' :=
   I.eisensteinDiagram_eq_of_iff <| by simp [h]
@@ -230,10 +229,10 @@ open Classical in
 /-- **The number of specialisations of the generic polynomial** (LMFDB `lf.eisenstein_diagram`): for
 a nonarchimedean local field `K` whose residue field has `q` elements, the unramified extension
 `K_f` of `K` of degree `f` inside `K̄`, a uniformiser `ϖ` of `K_f` and Monge's representatives `ℛ`
-of the residue field of `K_f`, there are `(q ^ f - 1) ^ (δ + α) q ^ (f β + f γ)` specialisations
-of the generic polynomial `x ^ e + ϖ ∑_σ f_σ ϖ ^ j x ^ i` when the additional constraints on `c_σ`
-and `d_0` are ignored (`freeCoeffSet`), `δ ∈ {0, 1}` being the number of critical `D`-points and
-`α`, `β`, `γ` the numbers of `A`-points, `B`-points and critical `C`-points. Distinct choices of the
+of the residue field of `K_f`, there are `(q ^ f - 1) ^ (δ + α) q ^ (f β + f γ)` specialisations of
+the generic polynomial `x ^ e + ϖ ∑_σ f_σ ϖ ^ j x ^ i` when the additional constraints on `c_σ` and
+`d_0` are ignored (`freeCoeffSet`), `δ ∈ {0, 1}` being the number of critical `D`-points and `α`,
+`β`, `γ` the numbers of `A`-points, `B`-points and critical `C`-points. Distinct choices of the
 coefficients give distinct polynomials, `ϖ`-adic digits in `ℛ` being unique. -/
 lemma ncard_specialisations_unramifiedExtension :
     letI : ValuativeRel (unramifiedExtension K (AlgebraicClosure K) I.f) :=

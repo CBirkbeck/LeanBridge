@@ -9,15 +9,15 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InvariantDifferential
 # The constant by which a morphism of elliptic curves scales the invariant differential
 
 Let `W₁` and `W₂` be elliptic curves over a field `F`, with invariant differentials `ω₁` and `ω₂`.
-Every morphism `f : W₁ → W₂` pulls `ω₂` back to a constant multiple `f^*ω₂ = c(f) ω₁` of `ω₁`, for
-a unique `c(f) ∈ F` (Tau Ceti's
+Every morphism `f : W₁ → W₂` pulls `ω₂` back to a constant multiple `f^*ω₂ = c(f) ω₁` of `ω₁`, for a
+unique `c(f) ∈ F` (Tau Ceti's
 `TauCeti.Isogeny.Hom.existsUnique_pullbackDifferential_invariantDifferential_eq_smul`, Silverman
 III.5). On the endomorphisms of an elliptic curve `W` the map `f ↦ c(f)` is a ring homomorphism
 `End(W) → F`: it is additive because the pullback of `ω` is (Silverman III.5.2), and multiplicative
 because pulling back is functorial. In characteristic zero it is injective, since every isogeny is
-then separable and pulls `ω` back to a nonzero differential. Every ring homomorphism out of
-`End(W)` sends `f` to a root of the characteristic polynomial `X² - t X + deg f` of `f`, so `c(f)`
-is integral over `ℤ`, and two ring homomorphisms out of `End(W)` agree at `f` up to `x ↦ t - x`.
+then separable and pulls `ω` back to a nonzero differential. Every ring homomorphism out of `End(W)`
+sends `f` to a root of the characteristic polynomial `X² - t X + deg f` of `f`, so `c(f)` is
+integral over `ℤ`, and two ring homomorphisms out of `End(W)` agree at `f` up to `x ↦ t - x`.
 Finally `c` commutes with base change: the base change of `f` along `σ : F →+* K` scales the
 invariant differential by `σ(c(f))`. The constant `c(f)` is also the linear coefficient
 `PowerSeries.coeff 1 f.formalSeries` of the formal series of `f` at the origin (Tau Ceti's
@@ -32,14 +32,14 @@ this file records but does not otherwise use.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.invariantDifferentialScalar_map`: base change along `σ` turns `c(f)`
-  into `σ(c(f))`.
+* `WeierstrassCurve.Affine.invariantDifferentialScalar_map`: base change along `σ` turns `c(f)` into
+  `σ(c(f))`.
 * `WeierstrassCurve.Affine.invariantDifferentialScalarHom_injective`: in characteristic zero
   `f ↦ c(f)` is injective.
 * `WeierstrassCurve.Affine.eq_or_eq_polar_sub_of_ringHom`: two ring homomorphisms out of `End(W)`
   into a domain send `f` to the same root of `X² - t X + deg f` or to the two roots.
-* `WeierstrassCurve.Affine.invariantDifferentialScalar_mem_integralClosure`: `c(f)` is integral
-  over `ℤ`.
+* `WeierstrassCurve.Affine.invariantDifferentialScalar_mem_integralClosure`: `c(f)` is integral over
+  `ℤ`.
 
 ## References
 
@@ -169,8 +169,8 @@ lemma eq_or_eq_polar_sub_of_ringHom (ψ : Hom W W →+* R) :
 
 /-- **The constant of an endomorphism is an algebraic integer**: it is a root of the characteristic
 polynomial `X² - t X + deg f` of the endomorphism `f`, where `t` is its trace (Tau Ceti's
-`TauCeti.Isogeny.Hom.mul_self_eq_polar_smul_sub_degree`), so it lies in the integral closure of
-`ℤ` in `F`. -/
+`TauCeti.Isogeny.Hom.mul_self_eq_polar_smul_sub_degree`), so it lies in the integral closure of `ℤ`
+in `F`. -/
 lemma invariantDifferentialScalar_mem_integralClosure :
     invariantDifferentialScalar f ∈ integralClosure ℤ F := by
   refine (mem_integralClosure_iff ℤ F).mpr ⟨X ^ 2 -

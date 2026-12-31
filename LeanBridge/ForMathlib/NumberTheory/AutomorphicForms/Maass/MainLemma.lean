@@ -5,11 +5,11 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.LevelOperators
 # The Main Lemma of Atkin and Lehner for Maass forms
 
 The Main Lemma of Atkin and Lehner (*Hecke operators on `Γ₀(m)`*, Math. Ann. 185 (1970), Theorem 1;
-Miyake, *Modular forms*, 4.6.8; Diamond–Shurman, *A first course in modular forms*,
-Theorem 5.7.1) says that a cusp form on `Γ₀(N)` whose Fourier coefficients vanish at every index
-prime to `N` is old. This file proves the analogue for square-integrable Maass forms of weight `0`
-on `Γ₀(N)` with trivial character (`UpperHalfPlane.maassSpace`), by the induction on the primes of
-Atkin and Lehner, which involves no holomorphy.
+Miyake, *Modular forms*, 4.6.8; Diamond–Shurman, *A first course in modular forms*, Theorem 5.7.1)
+says that a cusp form on `Γ₀(N)` whose Fourier coefficients vanish at every index prime to `N` is
+old. This file proves the analogue for square-integrable Maass forms of weight `0` on `Γ₀(N)` with
+trivial character (`UpperHalfPlane.maassSpace`), by the induction on the primes of Atkin and Lehner,
+which involves no holomorphy.
 
 The vanishing of the coefficients is written without coefficients: for primes `q_1, …, q_r`, the
 function `(1 - E_{q_r}) ⋯ (1 - E_{q_1}) F` (`UpperHalfPlane.maassCoprimeFilter`), with
@@ -53,8 +53,8 @@ noncomputable def maassPrimeFilter : ℍ → ℂ :=
   fun z ↦ F z - maassPeriodAverage q F z
 
 /-- The function `(1 - E_{q_r}) ⋯ (1 - E_{q_1}) F` on `ℍ` for a list `q_1, …, q_r` of primes: for
-`F` with a Fourier expansion in `x`, it keeps exactly the terms whose index is prime to every
-`q_i`. -/
+`F` with a Fourier expansion in `x`, it keeps exactly the terms whose index is prime to every `q_i`.
+-/
 noncomputable def maassCoprimeFilter : List ℕ → (ℍ → ℂ) → ℍ → ℂ
   | [], F => F
   | q :: S, F => maassCoprimeFilter S (maassPrimeFilter q F)
@@ -113,9 +113,9 @@ lemma maassLevelTrace_mem_maassOldPart [hq : Fact q.Prime] [NeZero N] (hqS : q �
 dividing `N ≠ 0` and `F` in `M(N, 1, λ)`, if `(1 - E_{q_r}) ⋯ (1 - E_{q_1}) F = 0`, then `F` lies in
 the span of the functions `G(pz)` with `p` in `S` and `G` in `M(N / p, 1, λ)`. The induction on `S`
 goes through the level `Nq`: `H = F - E_q F` lies in `M(Nq, 1, λ)`, so `H` is a sum of `G_p(pz)`
-with `G_p` of level `Nq / p`, and the trace from `Γ₀(Nq)` to `Γ₀(N)` gives
-`Tr H = c (F - Z(qz))` (`sub_maassLevelTrace_maassPeriodAverage`) on one side and a sum of
-`(Tr G_p)(pz)` on the other, with `Tr G_p` of level `N / p`. -/
+with `G_p` of level `Nq / p`, and the trace from `Γ₀(Nq)` to `Γ₀(N)` gives `Tr H = c (F - Z(qz))`
+(`sub_maassLevelTrace_maassPeriodAverage`) on one side and a sum of `(Tr G_p)(pz)` on the other,
+with `Tr G_p` of level `N / p`. -/
 lemma mem_maassOldPart_of_maassCoprimeFilter_eq_zero [NeZero N] (hS0 : S.Nodup)
     (hS : ∀ p ∈ S, p.Prime ∧ p ∣ N) (hF : F ∈ maassSpace N 1 eigenvalue)
     (h : maassCoprimeFilter S F = 0) : F ∈ maassOldPart N eigenvalue S := by
@@ -171,9 +171,9 @@ lemma maassOldPart_le_maassOldSpace [NeZero N] (hS : ∀ p ∈ S, p.Prime ∧ p 
   simpa using maassLevelRaise_mem_maassOldSpace hG hdvd hne
 
 /-- **The Main Lemma of Atkin and Lehner for Maass forms** (the analogue of Atkin and Lehner, *Hecke
-operators on `Γ₀(m)`*, Theorem 1; Miyake, *Modular forms*, 4.6.8): for `F` in `M(N, 1, λ)`,
-`N ≠ 0`, if `(∏_{p ∣ N} (1 - E_p)) F = 0`, that is, if the Fourier coefficients of `F` vanish at
-every index prime to `N`, then `F` lies in the old space of `M(N, 1, λ)`. -/
+operators on `Γ₀(m)`*, Theorem 1; Miyake, *Modular forms*, 4.6.8): for `F` in `M(N, 1, λ)`, `N ≠ 0`,
+if `(∏_{p ∣ N} (1 - E_p)) F = 0`, that is, if the Fourier coefficients of `F` vanish at every index
+prime to `N`, then `F` lies in the old space of `M(N, 1, λ)`. -/
 lemma mem_maassOldSpace_of_maassCoprimeFilter_eq_zero [NeZero N]
     (hF : F ∈ maassSpace N 1 eigenvalue) (h : maassCoprimeFilter N.primeFactors.toList F = 0) :
     F ∈ maassOldSpace N 1 eigenvalue := by
@@ -256,8 +256,8 @@ lemma hasSum_maassPrimeFilter {e : ℝ → ℝ} (hq : q ≠ 0)
   · ring1
 
 /-- **The filter on cosine expansions**: if `F` has the cosine expansion with coefficients `c(n)`,
-then `F - E_q F` has the cosine expansion with coefficients `c(n)` for `q ∤ n` and `0` for
-`q ∣ n`. -/
+then `F - E_q F` has the cosine expansion with coefficients `c(n)` for `q ∤ n` and `0` for `q ∣ n`.
+-/
 lemma HasMaassCosineExpansion.primeFilter (hq : q ≠ 0)
     (h : HasMaassCosineExpansion (F ∘ ofComplex) r c) :
     HasMaassCosineExpansion (maassPrimeFilter q F ∘ ofComplex) r
@@ -318,9 +318,9 @@ lemma ite_exists_prime_dvd_eq_zero (hc : ∀ n : ℕ+, (n : ℕ).Coprime N → c
     exact h ⟨p, Finset.mem_toList.mpr <| Nat.mem_primeFactors.mpr
       ⟨hp, hpg.trans (Nat.gcd_dvd_right _ _), NeZero.ne N⟩, hpg.trans (Nat.gcd_dvd_left _ _)⟩
 
-/-- **A form with vanishing cosine coefficients prime to the level is old**: if `F` in
-`M(N, 1, λ)`, `N ≠ 0`, has a cosine expansion whose coefficients vanish at every index prime to `N`,
-then `F` lies in the old space (LMFDB `mf.maass.mwf.coefficients`). -/
+/-- **A form with vanishing cosine coefficients prime to the level is old**: if `F` in `M(N, 1, λ)`,
+`N ≠ 0`, has a cosine expansion whose coefficients vanish at every index prime to `N`, then `F` lies
+in the old space (LMFDB `mf.maass.mwf.coefficients`). -/
 lemma mem_maassOldSpace_of_hasMaassCosineExpansion (hF : F ∈ maassSpace N 1 eigenvalue)
     (h : HasMaassCosineExpansion (F ∘ ofComplex) r c) (hc : ∀ n : ℕ+, (n : ℕ).Coprime N → c n = 0) :
     F ∈ maassOldSpace N 1 eigenvalue := by
@@ -333,9 +333,9 @@ lemma mem_maassOldSpace_of_hasMaassCosineExpansion (hF : F ∈ maassSpace N 1 ei
     (h1 z).unique (by simp)
   simpa using h2
 
-/-- **A form with vanishing sine coefficients prime to the level is old**: if `F` in
-`M(N, 1, λ)`, `N ≠ 0`, has a sine expansion whose coefficients vanish at every index prime to `N`,
-then `F` lies in the old space (LMFDB `mf.maass.mwf.coefficients`). -/
+/-- **A form with vanishing sine coefficients prime to the level is old**: if `F` in `M(N, 1, λ)`,
+`N ≠ 0`, has a sine expansion whose coefficients vanish at every index prime to `N`, then `F` lies
+in the old space (LMFDB `mf.maass.mwf.coefficients`). -/
 lemma mem_maassOldSpace_of_hasMaassSineExpansion (hF : F ∈ maassSpace N 1 eigenvalue)
     (h : HasMaassSineExpansion (F ∘ ofComplex) r c) (hc : ∀ n : ℕ+, (n : ℕ).Coprime N → c n = 0) :
     F ∈ maassOldSpace N 1 eigenvalue := by

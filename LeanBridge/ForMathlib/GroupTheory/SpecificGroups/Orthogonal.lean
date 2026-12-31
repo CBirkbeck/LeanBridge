@@ -10,8 +10,8 @@ group of linear automorphisms of `V` preserving `Q`, and its special orthogonal 
 subgroup of automorphisms of determinant `1`; they are Tau Ceti's
 `TauCeti.QuadraticMap.orthogonalGroup` and `TauCeti.QuadraticMap.specialOrthogonalGroup`, which a
 basis of `V` turns into subgroups of `GL_n(F)` (`TauCeti.QuadraticMap.orthogonalToGeneralLinear`).
-This file adds the projective versions, the quotients by the scalar automorphisms. A scalar `a`
-lies in `O(Q)` exactly when `a² = 1`, if `Q ≠ 0`, and in `SO(Q)` when moreover `aⁿ = 1`, `n` the
+This file adds the projective versions, the quotients by the scalar automorphisms. A scalar `a` lies
+in `O(Q)` exactly when `a² = 1`, if `Q ≠ 0`, and in `SO(Q)` when moreover `aⁿ = 1`, `n` the
 dimension: so `PGO(Q) = O(Q) / {±1}`, while `PSO(Q) = SO(Q) / {±1}` in even dimension and
 `PSO(Q) = SO(Q)` in odd dimension; in characteristic `2`, where `-1 = 1`, `PGO(Q) = O(Q)` and
 `PSO(Q) = SO(Q)`. This is the table of the LMFDB knowl.
@@ -44,8 +44,8 @@ similarity, which is what makes `GO(n, q)` unique.
   given by conjugation induces an isomorphism of their quotients by the scalars.
 * `QuadraticForm.projectiveOrthogonalGroup` (LMFDB `group.orthogonal`): `PGO(Q)`.
 * `QuadraticForm.projectiveSpecialOrthogonalGroup` (LMFDB `group.orthogonal`): `PSO(Q)`.
-* `QuadraticForm.hyperbolicForm`, `QuadraticForm.ellipticForm`, `QuadraticForm.parabolicForm`
-  (LMFDB `group.orthogonal`): the `+`, `-` and odd-dimensional forms over a finite field.
+* `QuadraticForm.hyperbolicForm`, `QuadraticForm.ellipticForm`, `QuadraticForm.parabolicForm` (LMFDB
+  `group.orthogonal`): the `+`, `-` and odd-dimensional forms over a finite field.
 * `QuadraticForm.anisotropicCoeff`, `QuadraticForm.anisotropicPlane`: the anisotropic plane
   `x² + x y + ζ y²` completing the elliptic form.
 
@@ -121,9 +121,9 @@ scalar automorphisms, which is `{±1}` when `Q ≠ 0`
 abbrev projectiveOrthogonalGroup : Type _ :=
   orthogonalGroup Q ⧸ (LinearEquiv.scalarSubgroup F V).subgroupOf (orthogonalGroup Q)
 
-/-- The **projective special orthogonal group** `PSO(Q)` (LMFDB `group.orthogonal`): the quotient
-of the special orthogonal group `SO(Q)` (Tau Ceti's `TauCeti.QuadraticMap.specialOrthogonalGroup`)
-by its subgroup of scalar automorphisms. -/
+/-- The **projective special orthogonal group** `PSO(Q)` (LMFDB `group.orthogonal`): the quotient of
+the special orthogonal group `SO(Q)` (Tau Ceti's `TauCeti.QuadraticMap.specialOrthogonalGroup`) by
+its subgroup of scalar automorphisms. -/
 abbrev projectiveSpecialOrthogonalGroup : Type _ :=
   specialOrthogonalGroup Q ⧸ (LinearEquiv.scalarSubgroup F V).subgroupOf (specialOrthogonalGroup Q)
 
@@ -158,8 +158,8 @@ index `m`: the quadratic form of `+` type. -/
 def hyperbolicForm : QuadraticForm F (Fin m → F × F) :=
   QuadraticMap.pi fun _ ↦ QuadraticMap.linMulLin (LinearMap.fst F F F) (LinearMap.snd F F F)
 
-/-- The **parabolic form** `z² + x₁ y₁ + ⋯ + x_m y_m` on `F × (F × F) ^ m`, of dimension
-`2 m + 1`. -/
+/-- The **parabolic form** `z² + x₁ y₁ + ⋯ + x_m y_m` on `F × (F × F) ^ m`, of dimension `2 m + 1`.
+-/
 def parabolicForm : QuadraticForm F (F × (Fin m → F × F)) :=
   QuadraticMap.sq.prod (hyperbolicForm F m)
 

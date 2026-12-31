@@ -16,17 +16,17 @@ the choice. Its value is the parity of the representation.
 
 ## Main definitions
 
-* `Field.absoluteGaloisGroup.equivAlgebraicClosure`: an embedding `ℚ̄ → ℂ`, as an isomorphism
-  onto the field of algebraic numbers.
-* `Field.absoluteGaloisGroup.complexConjugation`: the complex conjugation of `Gal(ℚ̄/ℚ)` attached
-  to an embedding `ℚ̄ → ℂ`.
+* `Field.absoluteGaloisGroup.equivAlgebraicClosure`: an embedding `ℚ̄ → ℂ`, as an isomorphism onto
+  the field of algebraic numbers.
+* `Field.absoluteGaloisGroup.complexConjugation`: the complex conjugation of `Gal(ℚ̄/ℚ)` attached to
+  an embedding `ℚ̄ → ℂ`.
 * `Representation.IsEven` and `Representation.IsOdd` (LMFDB `artin.parity`): even and odd Artin
   representations.
 
 ## Main results
 
-* `Field.absoluteGaloisGroup.apply_complexConjugation`: the complex conjugation attached to `ι`
-  is the automorphism `c` with `ι ∘ c = conj ∘ ι`.
+* `Field.absoluteGaloisGroup.apply_complexConjugation`: the complex conjugation attached to `ι` is
+  the automorphism `c` with `ι ∘ c = conj ∘ ι`.
 * `Field.absoluteGaloisGroup.complexConjugation_mul_self`: complex conjugations are involutions.
 * `Field.absoluteGaloisGroup.exists_complexConjugation_eq_conj`: any two complex conjugations are
   conjugate in `Gal(ℚ̄/ℚ)`.
@@ -35,8 +35,8 @@ the choice. Its value is the parity of the representation.
 * `Representation.det_complexConjugation_eq_one_or_eq_neg_one`: this determinant is `±1`.
 * `Representation.isEven_iff` and `Representation.isOdd_iff`: parity can be read off a single
   complex conjugation.
-* `Representation.isEven_or_isOdd` and `Representation.not_isEven_and_isOdd`: every
-  representation is either even or odd, and not both.
+* `Representation.isEven_or_isOdd` and `Representation.not_isEven_and_isOdd`: every representation
+  is either even or odd, and not both.
 -/
 
 open Algebra Field absoluteGaloisGroup
@@ -109,16 +109,16 @@ namespace Representation
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
   (ρ : Representation ℂ Gal(AlgebraicClosure ℚ/ℚ) V) (ι ι' : AlgebraicClosure ℚ →+* ℂ)
 
-/-- An Artin representation `ρ` of `Gal(ℚ̄/ℚ)` is **even** (LMFDB `artin.parity`) if
-`det ρ(c) = 1` for the complex conjugations `c`. This holds for one complex conjugation exactly
-when it holds for all of them (`Representation.isEven_iff`). The definition applies to every
-representation; on an infinite-dimensional space, `LinearMap.det` is `1` by convention. -/
+/-- An Artin representation `ρ` of `Gal(ℚ̄/ℚ)` is **even** (LMFDB `artin.parity`) if `det ρ(c) = 1`
+for the complex conjugations `c`. This holds for one complex conjugation exactly when it holds for
+all of them (`Representation.isEven_iff`). The definition applies to every representation; on an
+infinite-dimensional space, `LinearMap.det` is `1` by convention. -/
 def IsEven : Prop :=
   ∀ ι : AlgebraicClosure ℚ →+* ℂ, LinearMap.det (ρ (complexConjugation ι)) = 1
 
-/-- An Artin representation `ρ` of `Gal(ℚ̄/ℚ)` is **odd** (LMFDB `artin.parity`) if
-`det ρ(c) = -1` for the complex conjugations `c`. This holds for one complex conjugation exactly
-when it holds for all of them (`Representation.isOdd_iff`). -/
+/-- An Artin representation `ρ` of `Gal(ℚ̄/ℚ)` is **odd** (LMFDB `artin.parity`) if `det ρ(c) = -1`
+for the complex conjugations `c`. This holds for one complex conjugation exactly when it holds for
+all of them (`Representation.isOdd_iff`). -/
 def IsOdd : Prop :=
   ∀ ι : AlgebraicClosure ℚ →+* ℂ, LinearMap.det (ρ (complexConjugation ι)) = -1
 

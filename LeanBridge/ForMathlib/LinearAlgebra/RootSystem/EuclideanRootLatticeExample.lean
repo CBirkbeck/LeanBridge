@@ -8,8 +8,8 @@ LMFDB `lattice.root_lattice` says that in some cases several root systems genera
 In the plane, the root systems `A₁ × A₁ = {±e₁, ±e₂}` and `B₂ = {±e₁, ±e₂, ±e₁ ± e₂}` are not
 isomorphic, having `4` and `8` roots, but both generate the lattice `ℤ²`. Irreducible root systems
 do it too: in space, `D₃ = {±eᵢ ± eⱼ}` and `C₃ = {±2eᵢ, ±eᵢ ± eⱼ}` are irreducible and not
-isomorphic, having `12` and `18` roots, but both generate the same lattice, since each `±2eᵢ` is
-the sum of two roots of `D₃`.
+isomorphic, having `12` and `18` roots, but both generate the same lattice, since each `±2eᵢ` is the
+sum of two roots of `D₃`.
 
 Integral root systems are checked by computation: a finite set `S` of integral vectors in `ℤⁿ` gives
 a root system in `ℝⁿ` as soon as it has, for each `i`, two vectors adding up to `2eᵢ`, its vectors
@@ -21,10 +21,10 @@ All these conditions are decidable.
 ## Main definitions
 
 * `EuclideanRootSystem.intCastLp`: the embedding of `ℤⁿ` in `ℝⁿ`.
-* `EuclideanRootSystem.rootsA₁A₁` and `EuclideanRootSystem.rootsB₂`: the root systems `A₁ × A₁`
-  and `B₂` in `ℤ²`.
-* `EuclideanRootSystem.rootsD₃` and `EuclideanRootSystem.rootsC₃`: the root systems `D₃` and `C₃`
-  in `ℤ³`.
+* `EuclideanRootSystem.rootsA₁A₁` and `EuclideanRootSystem.rootsB₂`: the root systems `A₁ × A₁` and
+  `B₂` in `ℤ²`.
+* `EuclideanRootSystem.rootsD₃` and `EuclideanRootSystem.rootsC₃`: the root systems `D₃` and `C₃` in
+  `ℤ³`.
 
 ## Main results
 
@@ -194,8 +194,8 @@ lemma rootLattice_rootsA₁A₁_eq_rootLattice_rootsB₂ :
     rootLattice (intCastLp 2 '' rootsA₁A₁) = rootLattice (intCastLp 2 '' rootsB₂) := by
   rw [rootLattice_image_intCastLp _ (by decide), rootLattice_image_intCastLp _ (by decide)]
 
-/-- **`A₁ × A₁` and `B₂` are not isomorphic** (LMFDB `lattice.root_lattice`): they have `4` and
-`8` roots. -/
+/-- **`A₁ × A₁` and `B₂` are not isomorphic** (LMFDB `lattice.root_lattice`): they have `4` and `8`
+roots. -/
 lemma not_isomorphic_rootsA₁A₁_rootsB₂ :
     ¬Isomorphic (intCastLp 2 '' rootsA₁A₁) (intCastLp 2 '' rootsB₂) :=
   not_isomorphic_image_intCastLp (by decide)
@@ -227,8 +227,8 @@ lemma isProdIrreducible_rootsD₃ : IsProdIrreducible (intCastLp 3 '' rootsD₃)
 lemma isProdIrreducible_rootsC₃ : IsProdIrreducible (intCastLp 3 '' rootsC₃) :=
   isProdIrreducible_image_intCastLp isEuclideanRootSystem_rootsC₃ (by decide)
 
-/-- **`D₃` and `C₃` generate the same lattice** (LMFDB `lattice.root_lattice`): each `±2eᵢ` is a
-sum of two roots of `D₃`. -/
+/-- **`D₃` and `C₃` generate the same lattice** (LMFDB `lattice.root_lattice`): each `±2eᵢ` is a sum
+of two roots of `D₃`. -/
 lemma rootLattice_rootsD₃_eq_rootLattice_rootsC₃ :
     rootLattice (intCastLp 3 '' rootsD₃) = rootLattice (intCastLp 3 '' rootsC₃) :=
   le_antisymm (rootLattice_image_intCastLp_le (by decide))

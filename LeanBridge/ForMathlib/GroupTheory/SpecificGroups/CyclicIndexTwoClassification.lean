@@ -11,15 +11,15 @@ group `D_{2^{k-1}}` of order `2 ^ k`, the generalised quaternion group `Q_{2^k}`
 `QuaternionGroup (2 ^ (k - 2))`, the semi-dihedral group `SD_{2^k}` and the other-dihedral group
 `OD_{2^k}`.
 
-Let `⟨a⟩` be a cyclic subgroup of order `n = 2 ^ (k - 1)` and index `2` of `G`, and `b ∉ ⟨a⟩`.
-Then `b a b⁻¹ = a ^ e` with `e² ≡ 1` modulo `n`, since `b²` lies in `⟨a⟩` and commutes with `a`;
-so `e ≡ ±1` modulo `n / 2`, and `e` is `-1`, `n / 2 - 1` or `n / 2 + 1` modulo `n`, the value `1`
-being excluded as `G` is not abelian. Write `b² = a ^ s`: then `(e - 1) s ≡ 0` and
-`(b aⁱ)² = a ^ ((e + 1) i + s)`. For `e = n / 2 ± 1` this vanishes for a suitable `i`, so `G` has
-an involution `c ∉ ⟨a⟩`, and the presentation `⟨r, s | rⁿ = s² = 1, s r s = r ^ e⟩` identifies
-`G` with `C_n ⋊ C_2`, that is with `OD_{2^k}` or `SD_{2^k}`. For `e = -1` the same holds when some
-element outside `⟨a⟩` is an involution, giving `D_{2^{k-1}}`; otherwise `⟨a⟩` has no complement,
-and `G` is the dicyclic group `Q_{2^k}`.
+Let `⟨a⟩` be a cyclic subgroup of order `n = 2 ^ (k - 1)` and index `2` of `G`, and `b ∉ ⟨a⟩`. Then
+`b a b⁻¹ = a ^ e` with `e² ≡ 1` modulo `n`, since `b²` lies in `⟨a⟩` and commutes with `a`; so
+`e ≡ ±1` modulo `n / 2`, and `e` is `-1`, `n / 2 - 1` or `n / 2 + 1` modulo `n`, the value `1` being
+excluded as `G` is not abelian. Write `b² = a ^ s`: then `(e - 1) s ≡ 0` and
+`(b aⁱ)² = a ^ ((e + 1) i + s)`. For `e = n / 2 ± 1` this vanishes for a suitable `i`, so `G` has an
+involution `c ∉ ⟨a⟩`, and the presentation `⟨r, s | rⁿ = s² = 1, s r s = r ^ e⟩` identifies `G` with
+`C_n ⋊ C_2`, that is with `OD_{2^k}` or `SD_{2^k}`. For `e = -1` the same holds when some element
+outside `⟨a⟩` is an involution, giving `D_{2^{k-1}}`; otherwise `⟨a⟩` has no complement, and `G` is
+the dicyclic group `Q_{2^k}`.
 
 The four groups are pairwise non-isomorphic, since they have `2 ^ (k - 1) + 2`, `2`,
 `2 ^ (k - 2) + 2` and `4` solutions of `g² = 1` respectively. In `C_n ⋊ C_2` with `C_2` acting by
@@ -27,9 +27,9 @@ The four groups are pairwise non-isomorphic, since they have `2 ^ (k - 1) + 2`, 
 
 ## Main results
 
-* `nonempty_mulEquiv_semidirectProduct_of_sq_eq_one`: a group with a cyclic subgroup `⟨a⟩ ≅ C_n`
-  of index `2` and an involution `c ∉ ⟨a⟩` with `c a c⁻¹ = a ^ e` is `C_n ⋊ C_2`, with `C_2` acting
-  by `x ↦ x ^ e`.
+* `nonempty_mulEquiv_semidirectProduct_of_sq_eq_one`: a group with a cyclic subgroup `⟨a⟩ ≅ C_n` of
+  index `2` and an involution `c ∉ ⟨a⟩` with `c a c⁻¹ = a ^ e` is `C_n ⋊ C_2`, with `C_2` acting by
+  `x ↦ x ^ e`.
 * `nonempty_mulEquiv_of_isCyclic_of_index_eq_two` (LMFDB `group.semi_dihedral`,
   `group.other_dihedral`): a non-abelian group of order `2 ^ k`, `k ≥ 4`, with a cyclic subgroup of
   index `2` is isomorphic to `D_{2^{k-1}}`, `Q_{2^k}`, `SD_{2^k}` or `OD_{2^k}`.
@@ -72,10 +72,9 @@ lemma Int.two_pow_dvd_sub_one_or_two_pow_dvd_add_one {m : ℕ} {e : ℤ} (h : 2 
 
 variable {G : Type*} [Group G] {N : Subgroup G} {a b c : G} {k m n : ℕ} [Fact (3 ≤ k)]
 
-/-- **A group with a cyclic subgroup `⟨a⟩ ≅ C_n` of index `2` and an involution `c ∉ ⟨a⟩` acting
-by `a ↦ a ^ E` is the semidirect product `C_n ⋊ C_2`** in which `C_2` acts by `x ↦ x ^ E`: the
-presented group `⟨r, s | rⁿ = s² = 1, s r s = r ^ E⟩` maps onto it and has at most `2n`
-elements. -/
+/-- **A group with a cyclic subgroup `⟨a⟩ ≅ C_n` of index `2` and an involution `c ∉ ⟨a⟩` acting by
+`a ↦ a ^ E` is the semidirect product `C_n ⋊ C_2`** in which `C_2` acts by `x ↦ x ^ E`: the
+presented group `⟨r, s | rⁿ = s² = 1, s r s = r ^ E⟩` maps onto it and has at most `2n` elements. -/
 lemma nonempty_mulEquiv_semidirectProduct_of_sq_eq_one (hN : (zpowers a).index = 2) [NeZero n]
     (ha : orderOf a = n) (hc : c ∉ zpowers a) (hc2 : c ^ 2 = 1) {E : ℕ} {u : (ZMod n)ˣ}
     (hu : u ^ 2 = 1) (hE : (E : ZMod n) = u) (hca : c * a * c⁻¹ = a ^ E) :
@@ -124,13 +123,13 @@ private lemma exists_notMem_sq_eq_one_of_isComplement' [Finite G] (hN : N.index 
   refine ⟨c, fun h ↦ hc (Subtype.ext (disjoint_def.mp hK.disjoint h c.2)), ?_⟩
   rw [← hKcard, ← SubgroupClass.coe_pow, pow_card_eq_one', OneMemClass.coe_one]
 
-/-- **The non-abelian groups of order `2 ^ k`, `k ≥ 4`, with a cyclic subgroup of index `2`**
-(LMFDB `group.semi_dihedral`, `group.other_dihedral`): such a group is isomorphic to the dihedral
-group `D_{2^{k-1}}` of order `2 ^ k`, the generalised quaternion group `Q_{2^k}`, the semi-dihedral
-group `SD_{2^k}` or the other-dihedral group `OD_{2^k}`. For a generator `a` of the cyclic
-subgroup and `b` outside it, `b a b⁻¹ = a ^ e` with `e ≡ -1` or `2 ^ (k - 2) ± 1` modulo
-`2 ^ (k - 1)`; for `e = 2 ^ (k - 2) ± 1` the coset of `b` contains an involution, and for `e = -1`
-the group is dihedral or dicyclic according as it contains one. -/
+/-- **The non-abelian groups of order `2 ^ k`, `k ≥ 4`, with a cyclic subgroup of index `2`** (LMFDB
+`group.semi_dihedral`, `group.other_dihedral`): such a group is isomorphic to the dihedral group
+`D_{2^{k-1}}` of order `2 ^ k`, the generalised quaternion group `Q_{2^k}`, the semi-dihedral group
+`SD_{2^k}` or the other-dihedral group `OD_{2^k}`. For a generator `a` of the cyclic subgroup and
+`b` outside it, `b a b⁻¹ = a ^ e` with `e ≡ -1` or `2 ^ (k - 2) ± 1` modulo `2 ^ (k - 1)`; for
+`e = 2 ^ (k - 2) ± 1` the coset of `b` contains an involution, and for `e = -1` the group is
+dihedral or dicyclic according as it contains one. -/
 lemma nonempty_mulEquiv_of_isCyclic_of_index_eq_two (hk : 4 ≤ k) (hG : Nat.card G = 2 ^ k)
     [IsCyclic N] (hN : N.index = 2) (hnc : ¬IsMulCommutative G) :
     Nonempty (G ≃* DihedralGroup (2 ^ (k - 1))) ∨ Nonempty (G ≃* QuaternionGroup (2 ^ (k - 2))) ∨
@@ -294,8 +293,8 @@ lemma QuaternionGroup.not_isMulCommutative (hm : 2 ≤ m) : ¬IsMulCommutative (
     have h2m : 2 * m ≤ 2 := Nat.le_of_dvd two_pos ((natCast_eq_zero_iff _ _).mp h2)
     omega
 
-/-- **The semi-dihedral group `SD_{2^k}` is non-abelian for `k ≥ 4`** (LMFDB
-`group.semi_dihedral`). -/
+/-- **The semi-dihedral group `SD_{2^k}` is non-abelian for `k ≥ 4`** (LMFDB `group.semi_dihedral`).
+-/
 lemma SemiDihedralGroup.not_isMulCommutative (hk : 4 ≤ k) :
     ¬IsMulCommutative (SemiDihedralGroup k) :=
   not_isMulCommutative_of_ne_one <| unitPowMulAut_ne_one _ _ (val_semiDihedralUnit_ne_one k hk)
@@ -462,8 +461,7 @@ lemma DihedralGroup.isEmpty_mulEquiv_quaternionGroup :
   omega
 
 /-- **`D_{2^{k-1}}` and `SD_{2^k}` are not isomorphic** (LMFDB `group.semi_dihedral`,
-`group.other_dihedral`): they have `2 ^ (k - 1) + 2` and `2 ^ (k - 2) + 2` solutions of
-`g² = 1`. -/
+`group.other_dihedral`): they have `2 ^ (k - 1) + 2` and `2 ^ (k - 2) + 2` solutions of `g² = 1`. -/
 lemma DihedralGroup.isEmpty_mulEquiv_semiDihedralGroup :
     IsEmpty (DihedralGroup (2 ^ (k - 1)) ≃* SemiDihedralGroup k) := by
   have hk : 3 ≤ k := Fact.out

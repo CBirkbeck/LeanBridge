@@ -7,26 +7,25 @@ import TauCeti.NumberTheory.NumberField.QuadraticAlgebra
 # Base-change curves
 
 Let `L` be a field extension of a field `K`. The base change `E⁄L` of a Weierstrass curve `E` over
-`K` is Mathlib's `WeierstrassCurve.baseChange`, the same equation read over `L`. A Weierstrass
-curve over `L` is a **base-change curve from `K`** (`WeierstrassCurve.IsBaseChangeCurve`) if it is
+`K` is Mathlib's `WeierstrassCurve.baseChange`, the same equation read over `L`. A Weierstrass curve
+over `L` is a **base-change curve from `K`** (`WeierstrassCurve.IsBaseChangeCurve`) if it is
 isomorphic over `L`, that is, related by a change of variables over `L`, to the base change of an
 elliptic curve over `K`.
 
 A curve whose coefficients lie in `K` is a base-change curve
-(`WeierstrassCurve.isBaseChangeCurve_baseChange`), but not conversely: over `ℚ(√2)`, the
-translation `x ↦ x + √2` takes `y² = x³ + 1` to a base-change curve with `a₂ = 3 √2`
+(`WeierstrassCurve.isBaseChangeCurve_baseChange`), but not conversely: over `ℚ(√2)`, the translation
+`x ↦ x + √2` takes `y² = x³ + 1` to a base-change curve with `a₂ = 3 √2`
 (`WeierstrassCurve.isBaseChangeCurve_translate_x_cube_add_one` and
 `WeierstrassCurve.not_exists_baseChange_eq_translate_x_cube_add_one`). The `j`-invariant of a
 base-change curve lies in `K` (`WeierstrassCurve.IsBaseChangeCurve.j_mem_range`), but not
 conversely: over `ℚ(√2)`, `y² = x³ + 1 + √2` has `j = 0` and is not a base-change curve from `ℚ`
 (`WeierstrassCurve.j_x_cube_add_one_add_sqrt_two` and
 `WeierstrassCurve.not_isBaseChangeCurve_x_cube_add_one_add_sqrt_two`). Indeed a change of variables
-multiplies `c₆` by a sixth power, so `c₆` of a base-change curve is an element of `K` times a
-square of `L` (`WeierstrassCurve.not_isBaseChangeCurve_of_c₆`), while `-864 (1 + √2)` is not:
-`1 + √2` has norm `-1`, which is not a square in `ℚ`. Here `ℚ(√2)` is Mathlib's
-`QuadraticAlgebra ℚ 2 0`, whose elements are `a + b √2` with `a, b ∈ ℚ`. It is a field, by a local
-instance recording that `2` is not a square in `ℚ`, and a number field, by Tau Ceti's instance
-`QuadraticAlgebra.instNumberField`.
+multiplies `c₆` by a sixth power, so `c₆` of a base-change curve is an element of `K` times a square
+of `L` (`WeierstrassCurve.not_isBaseChangeCurve_of_c₆`), while `-864 (1 + √2)` is not: `1 + √2` has
+norm `-1`, which is not a square in `ℚ`. Here `ℚ(√2)` is Mathlib's `QuadraticAlgebra ℚ 2 0`, whose
+elements are `a + b √2` with `a, b ∈ ℚ`. It is a field, by a local instance recording that `2` is
+not a square in `ℚ`, and a number field, by Tau Ceti's instance `QuadraticAlgebra.instNumberField`.
 
 ## Main definitions
 
@@ -34,18 +33,18 @@ instance recording that `2` is not a square in `ℚ`, and a number field, by Tau
 
 ## Main results
 
-* `WeierstrassCurve.isBaseChangeCurve_baseChange`: a curve with coefficients in `K` is a
-  base-change curve.
+* `WeierstrassCurve.isBaseChangeCurve_baseChange`: a curve with coefficients in `K` is a base-change
+  curve.
 * `WeierstrassCurve.isBaseChangeCurve_translate_x_cube_add_one` and
   `WeierstrassCurve.not_exists_baseChange_eq_translate_x_cube_add_one`: a base-change curve whose
   coefficients do not lie in `ℚ`.
-* `WeierstrassCurve.IsBaseChangeCurve.j_mem_range`: the `j`-invariant of a base-change curve lies
-  in `K`.
+* `WeierstrassCurve.IsBaseChangeCurve.j_mem_range`: the `j`-invariant of a base-change curve lies in
+  `K`.
 * `WeierstrassCurve.not_isBaseChangeCurve_of_c₆`: a curve whose `c₆` is not an element of `K` times
   a square is not a base-change curve.
 * `WeierstrassCurve.j_x_cube_add_one_add_sqrt_two` and
-  `WeierstrassCurve.not_isBaseChangeCurve_x_cube_add_one_add_sqrt_two`: a curve with `j ∈ ℚ` that
-  is not a base-change curve from `ℚ`.
+  `WeierstrassCurve.not_isBaseChangeCurve_x_cube_add_one_add_sqrt_two`: a curve with `j ∈ ℚ` that is
+  not a base-change curve from `ℚ`.
 -/
 
 open QuadraticAlgebra
@@ -94,8 +93,8 @@ lemma isBaseChangeCurve_translate_x_cube_add_one : IsBaseChangeCurve ℚ
       (⟨0, 0, 0, 0, 1⟩ : WeierstrassCurve ℚ)⁄(QuadraticAlgebra ℚ 2 0)) :=
   ⟨_, inferInstance, _, rfl⟩
 
-/-- **The translate by `√2` of `y² = x³ + 1` does not have its coefficients in `ℚ`**: its `a₂`
-is `3 √2`. -/
+/-- **The translate by `√2` of `y² = x³ + 1` does not have its coefficients in `ℚ`**: its `a₂` is
+`3 √2`. -/
 lemma not_exists_baseChange_eq_translate_x_cube_add_one :
     ¬∃ E : WeierstrassCurve ℚ, E⁄(QuadraticAlgebra ℚ 2 0) =
       (⟨1, ω, 0, 0⟩ : VariableChange (QuadraticAlgebra ℚ 2 0)) •
@@ -112,8 +111,8 @@ lemma j_x_cube_add_one_add_sqrt_two :
     (⟨0, 0, 0, 0, 1 + ω⟩ : WeierstrassCurve (QuadraticAlgebra ℚ 2 0)).j = 0 :=
   j_eq_zero _ <| by simp [c₄, b₂, b₄]
 
-/-- **The curve `y² = x³ + 1 + √2` over `ℚ(√2)` is not a base-change curve from `ℚ`**: its `c₆`
-is `-864 (1 + √2)`, which is not a rational number times a square. -/
+/-- **The curve `y² = x³ + 1 + √2` over `ℚ(√2)` is not a base-change curve from `ℚ`**: its `c₆` is
+`-864 (1 + √2)`, which is not a rational number times a square. -/
 lemma not_isBaseChangeCurve_x_cube_add_one_add_sqrt_two :
     ¬IsBaseChangeCurve ℚ (⟨0, 0, 0, 0, 1 + ω⟩ : WeierstrassCurve (QuadraticAlgebra ℚ 2 0)) := by
   refine not_isBaseChangeCurve_of_c₆ fun q ⟨a, b⟩ h ↦ ?_

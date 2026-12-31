@@ -11,15 +11,15 @@ import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Recurrence
 An **Eisenstein newform** of level `N`, weight `k ≥ 1` and character `χ` (LMFDB
 `cmf.eisenstein_newform`) is a form of the new Eisenstein subspace `E_k^new(N, χ)` (LMFDB
 `cmf.eisenstein_newspace`, `ModularForm.eisensteinSpanNew`, the span of the new Eisenstein series)
-that is an eigenform of all the Hecke operators `T_n`, `n ≥ 1`, normalised so that its first
-Fourier coefficient is `a₁ = 1`. The Hecke operators are those of LMFDB `cmf.hecke_operator`, acting
-on `M_k(N, χ)` by `a_m(T_n f) = ∑_{d ∣ (m, n)} χ(d) d^{k - 1} a_{mn/d²}(f)`: the action of the
-element `HeckeRing.GL2.heckeTCompositeGamma0 N n` of the Hecke ring of `Γ₀(N)` on `M_k(N, χ)`
+that is an eigenform of all the Hecke operators `T_n`, `n ≥ 1`, normalised so that its first Fourier
+coefficient is `a₁ = 1`. The Hecke operators are those of LMFDB `cmf.hecke_operator`, acting on
+`M_k(N, χ)` by `a_m(T_n f) = ∑_{d ∣ (m, n)} χ(d) d^{k - 1} a_{mn/d²}(f)`: the action of the element
+`HeckeRing.GL2.heckeTCompositeGamma0 N n` of the Hecke ring of `Γ₀(N)` on `M_k(N, χ)`
 (`HeckeRing.GL2.heckeRingHomCharSpace`), whose coefficients `a_m`, `m ≥ 1`, are given by that
 formula at the pin
-(`HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTCompositeGamma0_of_ne_zero`), and
-these determine a form of nonzero weight. It is `U_n` when the primes dividing `n` divide `N`, and
-at a prime `p` it is the operator `HeckeRing.GL2.heckeTNat k p` of `M_k(Γ₁(N))`.
+(`HeckeRing.GL2.qExpansion_coeff_heckeRingHomCharSpace_heckeTCompositeGamma0_of_ne_zero`), and these
+determine a form of nonzero weight. It is `U_n` when the primes dividing `n` divide `N`, and at a
+prime `p` it is the operator `HeckeRing.GL2.heckeTNat k p` of `M_k(Γ₁(N))`.
 
 The new series `E_k^{χ₁, χ₂}` of primitive characters `χ₁` modulo `N₁` and `χ₂` modulo `N₂` with
 `N₁ N₂ = N` are Hecke eigenforms, `T_p E_k^{χ₁, χ₂} = (χ₁(p) + χ₂(p) p^{k - 1}) E_k^{χ₁, χ₂}` at
@@ -35,8 +35,8 @@ twisted divisor sums of the trivial characters modulo `1` and `p`
 eigenform of the `T_p` at the primes is an eigenform of all the `T_n`, the Hecke ring acting through
 a ring homomorphism (`ModularForm.exists_heckeRingHomCharSpace_eq_smul`), and the eigenvalue of
 `T_n` on an Eisenstein newform is its coefficient `aₙ`
-(`ModularForm.EisensteinNewform.heckeRingHomCharSpace_eq_coeff_smul`). Each new series is
-therefore, divided by its first coefficient, an Eisenstein newform
+(`ModularForm.EisensteinNewform.heckeRingHomCharSpace_eq_coeff_smul`). Each new series is therefore,
+divided by its first coefficient, an Eisenstein newform
 (`ModularForm.EisensteinNewform.ofCharIndex`); for `t = 1` it is the series itself
 (`ModularForm.EisensteinNewform.toModularForm_ofCharIndex_of_t_eq_one`).
 
@@ -47,15 +47,15 @@ primes are then its own; two forms of `M_k(N, χ)` with the same eigenvalues and
 the same coefficients `aₙ`, `n ≥ 1`, and a modular form of nonzero weight whose positive
 coefficients vanish is zero (Tau Ceti's
 `TauCeti.ModularForm.eq_zero_of_forall_pos_qExpansion_coeff_eq_zero`). So the Eisenstein newforms
-are linearly independent (`ModularForm.EisensteinNewform.linearIndependent_toModularForm`), those
-of character `χ` span `E_k^new(N, χ)` (`ModularForm.EisensteinNewform.span_toModularForm`), and
-they are a basis of it (`ModularForm.EisensteinNewform.basis`,
+are linearly independent (`ModularForm.EisensteinNewform.linearIndependent_toModularForm`), those of
+character `χ` span `E_k^new(N, χ)` (`ModularForm.EisensteinNewform.span_toModularForm`), and they
+are a basis of it (`ModularForm.EisensteinNewform.basis`,
 `ModularForm.EisensteinNewform.coe_basis_apply`), as LMFDB `cmf.eisenstein_newform` states.
 
 In weight `2` and trivial character, the new pairs `(χ₁, χ₂) ≠ (1, 1)` are the `(ψ, ψ⁻¹)` with
 `cond(ψ)² = N` (`ModularForm.charIndex_two_one_iff`, `ModularForm.charIndexInv`), so that
-`E_2^new(N, 1)` is spanned by the `E_2^{ψ, ψ⁻¹}` and, at a prime level `p`, by
-`E₂(z) - p E₂(p z)` (`ModularForm.eisensteinSpanNew_two_one_eq_sup`), the corrected text of LMFDB
+`E_2^new(N, 1)` is spanned by the `E_2^{ψ, ψ⁻¹}` and, at a prime level `p`, by `E₂(z) - p E₂(p z)`
+(`ModularForm.eisensteinSpanNew_two_one_eq_sup`), the corrected text of LMFDB
 `cmf.eisenstein_newspace`.
 
 In weight `k ≥ 3` LeanBridge also has the deprecated `ModularForm.IsEisensteinNewform`, which asks
@@ -67,8 +67,8 @@ the converse would need the operators `T(1, n)` at those `n`, which are not comp
 
 ## Main definitions
 
-* `ModularForm.EisensteinNewform` (LMFDB `cmf.eisenstein_newform`): the Eisenstein newforms of
-  level `N` and weight `k`, of every character.
+* `ModularForm.EisensteinNewform` (LMFDB `cmf.eisenstein_newform`): the Eisenstein newforms of level
+  `N` and weight `k`, of every character.
 * `ModularForm.normalizedCharIndexSeries`: the Eisenstein series of an index, divided by its first
   Fourier coefficient.
 * `ModularForm.EisensteinNewform.ofCharIndex`: the Eisenstein newform of a new index.
@@ -102,8 +102,8 @@ the converse would need the operators `T(1, n)` at those `n`, which are not comp
 
 ## References
 
-* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005],
-  Sections 4.5–4.8 and 5.2–5.3.
+* [F. Diamond and J. Shurman, *A first course in modular forms*][diamondshurman2005], Sections
+  4.5–4.8 and 5.2–5.3.
 -/
 
 open Matrix SpecialLinearGroup UpperHalfPlane CongruenceSubgroup TauCeti EisensteinSeries HeckeRing
@@ -139,8 +139,8 @@ lemma twistedDivisorSum_prime_pow_add_two (hp : p.Prime) (r : ℕ) :
   linear_combination h₂ - φ p * p ^ e * twistedDivisorSum_prime_pow_succ e ψ φ hp r
 
 /-- **The Hecke recurrence of twisted divisor sums**: for a prime `p` and `m ≥ 1`,
-`σ(p m) = (ψ(p) + φ(p) p^e) σ(m) - ψ(p) φ(p) p^e σ(m / p)`, the last term present only when
-`p ∣ m`, for the twisted divisor sum `σ = σ_e^{ψ, φ}`. -/
+`σ(p m) = (ψ(p) + φ(p) p^e) σ(m) - ψ(p) φ(p) p^e σ(m / p)`, the last term present only when `p ∣ m`,
+for the twisted divisor sum `σ = σ_e^{ψ, φ}`. -/
 lemma twistedDivisorSum_prime_mul (hp : p.Prime) {m : ℕ} (hm : m ≠ 0) :
     twistedDivisorSum e ψ φ (p * m) = (ψ p + φ p * p ^ e) * twistedDivisorSum e ψ φ m -
       if p ∣ m then ψ p * φ p * p ^ e * twistedDivisorSum e ψ φ (m / p) else 0 := by
@@ -237,8 +237,8 @@ section
 
 variable {m : ℕ} (ψ : DirichletCharacter ℂ m) (hψ : ψ.IsPrimitive) (hm : m * m = N)
 
-/-- The index `(ψ, ψ⁻¹, 1)` of weight `2` and level `N = m²`, for a primitive character `ψ`
-modulo `m`. -/
+/-- The index `(ψ, ψ⁻¹, 1)` of weight `2` and level `N = m²`, for a primitive character `ψ` modulo
+`m`. -/
 noncomputable def charIndexInv : CharIndex N 2 where
   u := m
   v := m
@@ -298,10 +298,10 @@ lemma heckeRingHomCharSpace_heckeTGeneratorGamma0_eq_smul_iff (hp : p.Prime) (c 
   rw [Subtype.ext_iff, coe_heckeRingHomCharSpace_heckeTGeneratorGamma0 k χ hp, Submodule.coe_smul]
 
 /-- **An eigenform of the Hecke operators at the primes is an eigenform of all the Hecke
-operators**: if the generator `T_p` of the Hecke ring of `Γ₀(N)` acts on `x ∈ M_k(N, χ)` by a
-scalar at every prime `p`, then so does the operator `T_n` at every `n`, the Hecke ring acting
-through a ring homomorphism, its elements `T_n` being products of the `T_{p^r}`, and these
-polynomials in `T_p` and the scalar `p S_p`. -/
+operators**: if the generator `T_p` of the Hecke ring of `Γ₀(N)` acts on `x ∈ M_k(N, χ)` by a scalar
+at every prime `p`, then so does the operator `T_n` at every `n`, the Hecke ring acting through a
+ring homomorphism, its elements `T_n` being products of the `T_{p^r}`, and these polynomials in
+`T_p` and the scalar `p S_p`. -/
 lemma exists_heckeRingHomCharSpace_eq_smul (h : ∀ p : ℕ, p.Prime →
     ∃ c : ℂ, heckeRingHomCharSpace k χ (heckeTGeneratorGamma0 N p) x = c • x) (n : ℕ) :
     ∃ c : ℂ, heckeRingHomCharSpace k χ (heckeTCompositeGamma0 N n) x = c • x := by
@@ -585,8 +585,8 @@ lemma normalizedCharIndexSeries_of_t_eq_one (ht : a.t = 1) (h0 : charIndexSeries
 /-- **The normalised series `E₂(z) - p E₂(p z)` is `E_2^{1, 1}(z) - p E_2^{1, 1}(p z)`** (LMFDB
 `cmf.eisenstein_newspace`): at a prime level `p`, the series of the trivial pair `(1, 1, p)` in
 weight `2`, divided by its first coefficient `-24`, is `E_2^{1, 1}(z) - p E_2^{1, 1}(p z)` for the
-LMFDB's series `E_2^{1, 1}` (`EisensteinSeries.charEisensteinSeries`) of the characters modulo
-`1`. -/
+LMFDB's series `E_2^{1, 1}` (`EisensteinSeries.charEisensteinSeries`) of the characters modulo `1`.
+-/
 lemma normalizedCharIndexSeries_apply_of_eq_one (hc : c.psi = 1 ∧ c.phi = 1) (ht : c.t = N)
     (hN : N.Prime) (ψ φ : DirichletCharacter ℂ 1) (z : ℍ) :
     haveI : NeZero c.t := NeZero.of_dvd c.t_dvd
@@ -600,11 +600,11 @@ lemma normalizedCharIndexSeries_apply_of_eq_one (hc : c.psi = 1 ∧ c.phi = 1) (
     charIndexSeries_apply_eq_charEisensteinSeries_one c z hc ψ φ, smul_eq_mul,
     inv_mul_cancel_left₀ (by norm_num)]
 
-/-- **The pairs of weight `2` and trivial character in `E_2^new(N, 1)` are the `(ψ, ψ⁻¹)`**
-(LMFDB `cmf.eisenstein_newspace`, corrected text): an index `(χ₁, χ₂, 1)` of trivial nebentypus
-with `N₁ N₂ = N` and `(χ₁, χ₂) ≠ (1, 1)` is one with `N₁ = N₂ = m`, `m² = N`, `χ₁ ≠ 1` and
-`χ₂ = χ₁⁻¹` (compared at the level `N`), and conversely. Every primitive `ψ ≠ 1` of modulus `m`
-with `m² = N` occurs, as `charIndexInv ψ`. -/
+/-- **The pairs of weight `2` and trivial character in `E_2^new(N, 1)` are the `(ψ, ψ⁻¹)`** (LMFDB
+`cmf.eisenstein_newspace`, corrected text): an index `(χ₁, χ₂, 1)` of trivial nebentypus with
+`N₁ N₂ = N` and `(χ₁, χ₂) ≠ (1, 1)` is one with `N₁ = N₂ = m`, `m² = N`, `χ₁ ≠ 1` and `χ₂ = χ₁⁻¹`
+(compared at the level `N`), and conversely. Every primitive `ψ ≠ 1` of modulus `m` with `m² = N`
+occurs, as `charIndexInv ψ`. -/
 lemma charIndex_two_one_iff : c.nebentypus = 1 ∧ c.t = 1 ∧ c.u * c.v = N ∧ (c.psi ≠ 1 ∨ c.phi ≠ 1) ↔
     c.t = 1 ∧ c.u * c.u = N ∧ c.psi ≠ 1 ∧ c.phi.changeLevel c.v_dvd =
       (c.psi.changeLevel c.u_dvd)⁻¹ := by
@@ -633,8 +633,8 @@ lemma charIndex_two_one_iff : c.nebentypus = 1 ∧ c.t = 1 ∧ c.u * c.v = N ∧
 /-- **The new Eisenstein subspace of weight `2` and trivial character** (LMFDB
 `cmf.eisenstein_newspace`, the corrected exception): `E_2^new(N, 1)` is spanned by the series
 `E_2^{ψ, ψ⁻¹}` of the primitive characters `ψ ≠ 1` of modulus `m` with `m² = N`, together with
-`E₂(z) - p E₂(p z)` when `N = p` is prime (LeanBridge's
-`ModularForm.eisensteinFormsNewWeightTwo`). -/
+`E₂(z) - p E₂(p z)` when `N = p` is prime (LeanBridge's `ModularForm.eisensteinFormsNewWeightTwo`).
+-/
 lemma eisensteinSpanNew_two_one_eq_sup : eisensteinSpanNew 2 (1 : (ZMod N)ˣ →* ℂˣ) =
     Submodule.span ℂ (charIndexSeries '' {c : CharIndex N 2 | c.t = 1 ∧ c.u * c.u = N ∧ c.psi ≠ 1 ∧
       c.phi.changeLevel c.v_dvd = (c.psi.changeLevel c.u_dvd)⁻¹}) ⊔
@@ -675,20 +675,19 @@ lemma χ_ofCharIndex : (ofCharIndex a ha h0).χ = a.nebentypus :=
   rfl
 
 /-- **The new Eisenstein series `E_k^{χ₁, χ₂}` are Eisenstein newforms** (LMFDB
-`cmf.eisenstein_newspace`, `cmf.eisenstein_newform`): for a new index `(χ₁, χ₂, 1)` with
-`N₁ N₂ = N` whose series is not zero, the Eisenstein newform `ofCharIndex` is the series itself. -/
+`cmf.eisenstein_newspace`, `cmf.eisenstein_newform`): for a new index `(χ₁, χ₂, 1)` with `N₁ N₂ = N`
+whose series is not zero, the Eisenstein newform `ofCharIndex` is the series itself. -/
 lemma toModularForm_ofCharIndex_of_t_eq_one (ht : a.t = 1) :
     (ofCharIndex a ha h0).toModularForm = charIndexSeries a :=
   normalizedCharIndexSeries_of_t_eq_one a ht h0
 
 variable (f : EisensteinNewform N k)
 
-/-- **Every Eisenstein newform is a normalised new Eisenstein series**: it is the Eisenstein
-newform `ofCharIndex b` of a new index `b`. Written in the linearly independent new series of its
-character, it has a nonzero coefficient on one of them, whose Hecke eigenvalues at the primes are
-then its own; the two forms have the same first coefficient `1`, hence the same coefficients `aₙ`,
-`n ≥ 1`, and they are equal, a modular form of nonzero weight with vanishing positive coefficients
-being zero. -/
+/-- **Every Eisenstein newform is a normalised new Eisenstein series**: it is the Eisenstein newform
+`ofCharIndex b` of a new index `b`. Written in the linearly independent new series of its character,
+it has a nonzero coefficient on one of them, whose Hecke eigenvalues at the primes are then its own;
+the two forms have the same first coefficient `1`, hence the same coefficients `aₙ`, `n ≥ 1`, and
+they are equal, a modular form of nonzero weight with vanishing positive coefficients being zero. -/
 lemma exists_eq_ofCharIndex : ∃ (b : CharIndex N k) (hb : IsNewCharIndex b)
     (h0 : charIndexSeries b ≠ 0), f = ofCharIndex b hb h0 := by
   classical

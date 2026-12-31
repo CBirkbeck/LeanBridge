@@ -16,11 +16,11 @@ This is the reflective certificate layer over Core Theorem 1 (`Dedekind.lean`). 
 `exists_partition_eq_of_certificate` produces an arithmetic Frobenius `σ` whose cycle-type partition
 on the roots of `f` is exactly the multiset of degrees of the given factors.
 
-Everything structural is derived from `p ∤ disc f` via `separable_map_of_discr_ne_zero`
-(both `f mod p` and `f/ℚ` separable), `IsGalois.of_separable_splitting_field`, and the
-`IsGaloisGroup` chain for `Algebra.IsInvariant` of the ring of integers. The only instance the
-caller must supply is the splitting `Fact` (`factSplitsSplittingField _`), which is already needed
-to state `galActionHom`.
+Everything structural is derived from `p ∤ disc f` via `separable_map_of_discr_ne_zero` (both
+`f mod p` and `f/ℚ` separable), `IsGalois.of_separable_splitting_field`, and the `IsGaloisGroup`
+chain for `Algebra.IsInvariant` of the ring of integers. The only instance the caller must supply is
+the splitting `Fact` (`factSplitsSplittingField _`), which is already needed to state
+`galActionHom`.
 
 See `.mathlib-quality/tickets.md`, T013.
 -/
@@ -30,8 +30,8 @@ open Polynomial NumberField UniqueFactorizationMonoid
 
 namespace IdealArithmetic.Galois
 
-/-- **R3 certificate (user-facing).** For a monic `f ∈ ℤ[X]` of positive degree, a certificate
-that the Frobenius cycle type at `p` is the given factor-degree list: a prime `p ∤ disc f`, plus a
+/-- **R3 certificate (user-facing).** For a monic `f ∈ ℤ[X]` of positive degree, a certificate that
+the Frobenius cycle type at `p` is the given factor-degree list: a prime `p ∤ disc f`, plus a
 multiset of irreducible factors of `f mod p` whose product is `f mod p`. -/
 structure FrobeniusCycleTypeCertificate (f : ℤ[X]) where
   /-- The rational prime at which `f` is reduced. -/
@@ -48,8 +48,8 @@ structure FrobeniusCycleTypeCertificate (f : ℤ[X]) where
   hprod : factors.prod = f.map (Int.castRingHom (ZMod p))
 
 /-- **T013.** A `FrobeniusCycleTypeCertificate` for a monic `f` of positive degree yields an
-arithmetic Frobenius `σ` whose cycle-type partition on the roots of `f` is exactly the multiset
-of degrees of the certificate's factors. -/
+arithmetic Frobenius `σ` whose cycle-type partition on the roots of `f` is exactly the multiset of
+degrees of the certificate's factors. -/
 theorem exists_partition_eq_of_certificate (f : ℤ[X]) (hf : f.Monic) (hdeg : f.natDegree ≠ 0)
     [Fact (((f.map (Int.castRingHom ℚ)).map
       (algebraMap ℚ (f.map (Int.castRingHom ℚ)).SplittingField)).Splits)]

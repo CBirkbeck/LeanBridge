@@ -9,13 +9,12 @@ Let `O` be an order in a quaternion algebra `B` over `ℚ` (indefinite and divis
 that is, a subring of `B` which is a `ℤ`-lattice, and let `μ ∈ B^×` be a polarization of `O`. The
 normalizer `N_{B^×}(O) = {γ ∈ B^× : γ⁻¹ O γ = O}` contains the central subgroup `ℚ^×`, and
 `Aut_{±μ}(O) = {γ ∈ N_{B^×}(O)/ℚ^× : γ⁻¹ μ γ = ±μ}`. It acts on `O` by conjugation, hence on `O^×`
-and on `(O/NO)^×` for every positive integer `N`. The map
-`f : Aut_{±μ}(O) ⋉ O^× → N_{B^×}(O)/ℚ^×`, `(w, x) ↦ w x` is a homomorphism, and a subgroup `H` of
-`Aut_{±μ}(O) ⋉ (O/NO)^×` is **coarse** if it contains the image of the kernel of `f` under
-reduction modulo `N`. The kernel of `f` consists of the pairs `(x⁻¹, x)` for the units `x` of `O`
-whose class lies in `Aut_{±μ}(O)` (`Subalgebra.isCoarseSubgroup_iff`); among them is `(1, -1)`, so a
-coarse subgroup contains `-1` (`Subalgebra.IsCoarseSubgroup.inl_neg_one_mem`), as for modular
-curves.
+and on `(O/NO)^×` for every positive integer `N`. The map `f : Aut_{±μ}(O) ⋉ O^× → N_{B^×}(O)/ℚ^×`,
+`(w, x) ↦ w x` is a homomorphism, and a subgroup `H` of `Aut_{±μ}(O) ⋉ (O/NO)^×` is **coarse** if it
+contains the image of the kernel of `f` under reduction modulo `N`. The kernel of `f` consists of
+the pairs `(x⁻¹, x)` for the units `x` of `O` whose class lies in `Aut_{±μ}(O)`
+(`Subalgebra.isCoarseSubgroup_iff`); among them is `(1, -1)`, so a coarse subgroup contains `-1`
+(`Subalgebra.IsCoarseSubgroup.inl_neg_one_mem`), as for modular curves.
 
 The definitions need neither that `B` is a quaternion algebra nor that `O` is an order nor that `μ`
 is a polarization: `B` is any `ℚ`-algebra, `O` any subring of `B` and `μ` any element of `B`. The
@@ -192,9 +191,9 @@ def normalizerPmMu : Subgroup O.unitsNormalizer where
     · rw [mul_neg, neg_mul] at h
       exact Or.inr (neg_eq_iff_eq_neg.mp h)
 
-/-- The group `Aut_{±μ}(O) = {γ ∈ N_{B^×}(O)/ℚ^× : γ⁻¹ μ γ = ±μ}` (LMFDB `shimcurve.aut_pm_mu_o`)
-of the automorphisms of `O`, up to the scalars, preserving `μ` up to sign. The LMFDB takes `O` an
-order in an indefinite division quaternion algebra `B` over `ℚ` and `μ` a polarization of `O`. -/
+/-- The group `Aut_{±μ}(O) = {γ ∈ N_{B^×}(O)/ℚ^× : γ⁻¹ μ γ = ±μ}` (LMFDB `shimcurve.aut_pm_mu_o`) of
+the automorphisms of `O`, up to the scalars, preserving `μ` up to sign. The LMFDB takes `O` an order
+in an indefinite division quaternion algebra `B` over `ℚ` and `μ` a polarization of `O`. -/
 def autPmMu : Subgroup O.NormalizerModScalars :=
   (O.normalizerPmMu μ).map (QuotientGroup.mk' _)
 

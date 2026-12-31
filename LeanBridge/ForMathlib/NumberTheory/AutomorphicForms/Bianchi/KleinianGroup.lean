@@ -24,8 +24,8 @@ groups (`mf.bianchi.bianchigroup`), to be cofinite and not cocompact.
   `gΓ ↦ Γ g⁻¹ j`, as `PSL(2, ℂ)` acts transitively on `ℋ₃`.
 
 The homomorphism `PSL(2, R) → PSL(2, S)` induced by an injective ring homomorphism `R → S`, Tau
-Ceti's `TauCeti.SpecialLinear.projectiveMap`, is injective, so that `PSL(2, ℤ[i])` and
-`PSL(2, 𝒪_K)` are subgroups of `PSL(2, ℂ)`.
+Ceti's `TauCeti.SpecialLinear.projectiveMap`, is injective, so that `PSL(2, ℤ[i])` and `PSL(2, 𝒪_K)`
+are subgroups of `PSL(2, ℂ)`.
 
 ## Main results
 
@@ -46,8 +46,8 @@ namespace HyperbolicThreeSpace
 
 variable {Γ : Subgroup PSL(2, ℂ)} (z : HyperbolicThreeSpace)
 
-/-- **`PSL(2, R)` is a subgroup of `PSL(2, S)`** for an injective ring homomorphism `f : R → S`:
-the homomorphism `PSL(2, R) → PSL(2, S)` induced by `f` (Tau Ceti's
+/-- **`PSL(2, R)` is a subgroup of `PSL(2, S)`** for an injective ring homomorphism `f : R → S`: the
+homomorphism `PSL(2, R) → PSL(2, S)` induced by `f` (Tau Ceti's
 `TauCeti.SpecialLinear.projectiveMap`) is injective, as a matrix of `SL(2, R)` whose image is a
 scalar matrix is a scalar matrix. -/
 lemma projectiveMap_injective {R S : Type*} [CommRing R] [CommRing S] {f : R →+* S}

@@ -14,10 +14,10 @@ discriminant is `6` (a fact neither proved nor used here), through a norm-Euclid
 An order `O` is norm-Euclidean (`Subalgebra.IsNormEuclidean`) if every `x ∈ B` has
 `|nrd(x - q)| < 1` for some `q ∈ O`. In a division algebra every maximal order `O'` is then
 conjugate to `O`. On the lattice `O' O`, which contains `O`, the reduced norm takes values in
-`N⁻² ℤ` for an integer `N ≠ 0`, so some nonzero `β ∈ O' O` has the least `|nrd(β)|`. For
-`y ∈ O' O`, some `q ∈ O` has `|nrd(β⁻¹ y - q)| < 1`, and `y - β q ∈ O' O` has a smaller `|nrd|`
-than `β`, so `y = β q`: `O' O = β O`. Then `O' β ⊆ O' O' O = β O`, so `O' ⊆ β O β⁻¹`, with equality
-as `O'` is maximal.
+`N⁻² ℤ` for an integer `N ≠ 0`, so some nonzero `β ∈ O' O` has the least `|nrd(β)|`. For `y ∈ O' O`,
+some `q ∈ O` has `|nrd(β⁻¹ y - q)| < 1`, and `y - β q ∈ O' O` has a smaller `|nrd|` than `β`, so
+`y = β q`: `O' O = β O`. Then `O' β ⊆ O' O' O = β O`, so `O' ⊆ β O β⁻¹`, with equality as `O'` is
+maximal.
 
 In `B` the elements `ρ = (1 + 3i + j + k) / 2` and `j' = i + j` satisfy `ρ² = ρ - 1`, `j'² = 2` and
 `j' ρ = j' - ρ j'`: they form a quaternion basis of `B` over `ℤ`, with parameters `(-1, 1, 2)`. The
@@ -26,13 +26,13 @@ coordinates are all integers or all halves of odd integers.
 
 * `O` is maximal. Let `x` lie in an order containing `O`. The reduced norms of `x` and of `x + 1`,
   `x + i`, `x + j`, `x + k` are integers, where `nrd(x) = x₀² + x₁² - 3 x₂² - 3 x₃²`, so `2 x₀`,
-  `2 x₁`, `6 x₂` and `6 x₃` are integers. Then `nrd(x) ∈ ℤ` modulo `3` shows that `2 x₂` and
-  `2 x₃` are integers, and modulo `4` that `2 x₀`, `2 x₁`, `2 x₂` and `2 x₃` have the same parity,
-  so that `x ∈ O`.
+  `2 x₁`, `6 x₂` and `6 x₃` are integers. Then `nrd(x) ∈ ℤ` modulo `3` shows that `2 x₂` and `2 x₃`
+  are integers, and modulo `4` that `2 x₀`, `2 x₁`, `2 x₂` and `2 x₃` have the same parity, so that
+  `x ∈ O`.
 * `O` is norm-Euclidean. Rounding each coordinate of `x ∈ B` to an integer gives `y = x - q`, and
   rounding it to a half of an odd integer gives `z = x - q'`, with `q, q' ∈ O` and
-  `yₗ² + zₗ² ≤ 1 / 4` for each coordinate. So `y₂² + y₃² ≤ 1 / 4` or `z₂² + z₃² ≤ 1 / 4`, and
-  then `nrd(y)`, respectively `nrd(z)`, lies in `[-3 / 4, 1 / 2]`.
+  `yₗ² + zₗ² ≤ 1 / 4` for each coordinate. So `y₂² + y₃² ≤ 1 / 4` or `z₂² + z₃² ≤ 1 / 4`, and then
+  `nrd(y)`, respectively `nrd(z)`, lies in `[-3 / 4, 1 / 2]`.
 
 ## Main definitions
 
@@ -67,17 +67,17 @@ variable {B : Type*} [Ring B] [Algebra ℚ B] {O O' : Subalgebra ℤ B}
 namespace Subalgebra
 
 variable (O) in
-/-- An order `O` of a quaternion algebra `B` over `ℚ` is **norm-Euclidean** if every `x ∈ B` lies
-at reduced-norm distance less than `1` from `O`: `|nrd(x - q)| < 1` for some `q ∈ O`. In a
-division algebra it gives division with remainder in `O`: for `a, b ∈ O` with `b ≠ 0`, the `q`
-of `x = b⁻¹ a` gives `r = a - b q ∈ O` with `|nrd(r)| < |nrd(b)|`. -/
+/-- An order `O` of a quaternion algebra `B` over `ℚ` is **norm-Euclidean** if every `x ∈ B` lies at
+reduced-norm distance less than `1` from `O`: `|nrd(x - q)| < 1` for some `q ∈ O`. In a division
+algebra it gives division with remainder in `O`: for `a, b ∈ O` with `b ≠ 0`, the `q` of `x = b⁻¹ a`
+gives `r = a - b q ∈ O` with `|nrd(r)| < |nrd(b)|`. -/
 def IsNormEuclidean : Prop :=
   ∀ x : B, ∃ q ∈ O, |reducedNorm B (x - q)| < 1
 
 variable [Algebra.IsCentral ℚ B] [IsSimpleRing B] in
 /-- **In a division quaternion algebra over `ℚ`, every maximal order is conjugate to a
-norm-Euclidean order `O`**: for a maximal order `O'`, the lattice `O' O` is `β O` for an element
-`β` of it of least `|nrd|`, and `O' = β O β⁻¹`. -/
+norm-Euclidean order `O`**: for a maximal order `O'`, the lattice `O' O` is `β O` for an element `β`
+of it of least `|nrd|`, and `O' = β O β⁻¹`. -/
 lemma IsNormEuclidean.exists_eq_map_conj (h4 : finrank ℚ B = 4) (hB : IsDivision B)
     (hO : O.IsQuaternionOrder) (hE : O.IsNormEuclidean) (hO' : O'.IsMaximalQuaternionOrder) :
     ∃ γ : Bˣ, O' = O.map (MulSemiringAction.toAlgHom ℤ B (ConjAct.toConjAct γ)) := by
@@ -242,8 +242,8 @@ lemma isMaximalQuaternionOrder_negOneThreeMaximal :
   rw [hx']
   exact mem_range_liftHom_negOneThreeMaximal 0 t₁ t₂ t₃ A₀
 
-/-- **The maximal order `ℤ + ℤ ρ + ℤ j' + ℤ ρ j'` of `(-1, 3 / ℚ)` is norm-Euclidean**: rounding
-the coordinates of `x` either to integers or to halves of odd integers gives `q` in the order with
+/-- **The maximal order `ℤ + ℤ ρ + ℤ j' + ℤ ρ j'` of `(-1, 3 / ℚ)` is norm-Euclidean**: rounding the
+coordinates of `x` either to integers or to halves of odd integers gives `q` in the order with
 `|nrd(x - q)| ≤ 3 / 4`. -/
 lemma isNormEuclidean_negOneThreeMaximal : negOneThreeMaximal.liftHom.range.IsNormEuclidean := by
   have h (t : ℚ) : ∃ n m : ℤ, (t - n) ^ 2 + (t - m - 1 / 2) ^ 2 ≤ 1 / 4 := by
@@ -274,8 +274,8 @@ lemma isNormEuclidean_negOneThreeMaximal : negOneThreeMaximal.liftHom.range.IsNo
 end Basis
 
 /-- **The indefinite division algebra `(-1, 3 / ℚ)` has exactly one conjugacy class of maximal
-orders** (LMFDB `shimcurve.order`): its maximal order `ℤ + ℤ ρ + ℤ j' + ℤ ρ j'` is
-norm-Euclidean. -/
+orders** (LMFDB `shimcurve.order`): its maximal order `ℤ + ℤ ρ + ℤ j' + ℤ ρ j'` is norm-Euclidean.
+-/
 lemma typeNumber_negOne_three : typeNumber ℍ[ℚ,-1,3] = 1 :=
   typeNumber_eq_one_of_isNormEuclidean (finrank_eq_four _ _ _) isDivision_negOne_three
     Basis.isMaximalQuaternionOrder_negOneThreeMaximal Basis.isNormEuclidean_negOneThreeMaximal

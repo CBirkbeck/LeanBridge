@@ -19,12 +19,12 @@ presented scheme over the discrete valuation ring `O_v = Localization.AtPrime v`
 identification of its generic fibre with `X`. Good reduction asks for such a model that is proper
 and smooth. The LMFDB's case is `O = 𝒪_K` for a number field `K`.
 
-For an abelian variety `A` of dimension `g` (Tau Ceti's
-`TauCeti.AlgebraicGeometry.AbelianVariety`), the LMFDB's primes of bad reduction are those at
-which the reduction of `A` is not an abelian variety of dimension `g`; by the theory of Néron
-models this is the failure of good reduction in the above sense, which is the definition used
-here. The finiteness of the set of primes of bad reduction, its description through the conductor,
-and the comparison between a curve and its Jacobian are not formalised.
+For an abelian variety `A` of dimension `g` (Tau Ceti's `TauCeti.AlgebraicGeometry.AbelianVariety`),
+the LMFDB's primes of bad reduction are those at which the reduction of `A` is not an abelian
+variety of dimension `g`; by the theory of Néron models this is the failure of good reduction in the
+above sense, which is the definition used here. The finiteness of the set of primes of bad
+reduction, its description through the conductor, and the comparison between a curve and its
+Jacobian are not formalised.
 
 ## Main definitions
 
@@ -91,8 +91,8 @@ def HasGoodReductionAt (v : HeightOneSpectrum O) : Prop :=
   Scheme.HasGoodReductionAt A.toOver.hom v
 
 /-- The **primes of bad reduction** (LMFDB `ag.bad_prime`) of an abelian variety `A` over the
-fraction field `K` of a Dedekind domain `O`, such as a number field: the height-one primes of `O`
-at which `A` does not have good reduction. -/
+fraction field `K` of a Dedekind domain `O`, such as a number field: the height-one primes of `O` at
+which `A` does not have good reduction. -/
 def badPrimes : Set (HeightOneSpectrum O) :=
   {v | ¬A.HasGoodReductionAt v}
 

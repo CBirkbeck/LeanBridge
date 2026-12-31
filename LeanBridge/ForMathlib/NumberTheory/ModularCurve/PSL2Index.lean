@@ -178,15 +178,15 @@ lemma neg_one_mem_modularGamma_iff :
     -1 ∈ modularGamma H ↔ (-1 : ∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]) ∈ H := by
   rw [modularGamma, Subgroup.mem_comap, sl2zToAdelic_neg, map_one]
 
-/-- **The `PSL₂`-index of `H` is its index when `-1 ∈ H`** (LMFDB `modcurve.psl2index`), for an
-open subgroup `H` of `GL₂(ℤ̂)` with surjective determinant. -/
+/-- **The `PSL₂`-index of `H` is its index when `-1 ∈ H`** (LMFDB `modcurve.psl2index`), for an open
+subgroup `H` of `GL₂(ℤ̂)` with surjective determinant. -/
 lemma psl2Index_eq_index (hH : IsOpen (SetLike.coe H)) (hdet : H.map adelicDet = ⊤)
     (h : (-1 : ∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]) ∈ H) : psl2Index H = H.index := by
   rw [psl2Index, Subgroup.adjoinNegOne_eq_self_iff.mpr (neg_one_mem_modularGamma_iff.mpr h),
     index_modularGamma hH hdet]
 
-/-- **The `PSL₂`-index of `H` is half its index when `-1 ∉ H`** (LMFDB `modcurve.psl2index`), for
-an open subgroup `H` of `GL₂(ℤ̂)` with surjective determinant. -/
+/-- **The `PSL₂`-index of `H` is half its index when `-1 ∉ H`** (LMFDB `modcurve.psl2index`), for an
+open subgroup `H` of `GL₂(ℤ̂)` with surjective determinant. -/
 lemma two_mul_psl2Index_eq_index (hH : IsOpen (SetLike.coe H)) (hdet : H.map adelicDet = ⊤)
     (h : (-1 : ∀ ℓ : Nat.Primes, GL (Fin 2) ℤ_[ℓ]) ∉ H) : 2 * psl2Index H = H.index := by
   rw [← index_modularGamma hH hdet, psl2Index,

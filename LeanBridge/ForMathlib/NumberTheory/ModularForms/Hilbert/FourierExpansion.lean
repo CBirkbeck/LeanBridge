@@ -11,13 +11,12 @@ import Mathlib.RingTheory.DedekindDomain.Different
 Let `F` be a number field and `𝔟` an invertible fractional ideal. The translations
 `z ↦ z + b = (1, b; 0, 1) z` in `Γ₀(𝔑)_𝔟` are those with `b ∈ 𝔟⁻¹`, so a component `f_c` of a
 Hilbert modular form (LMFDB `mf.hilbert`) is invariant under `z ↦ z + b`, `b ∈ 𝔟⁻¹`, and has a
-Fourier expansion `f_c(z) = ∑_ν a(ν) e^{2πi Tr(νz)}` over the trace dual
-`(𝔟⁻¹)^∨ = 𝔟𝔡⁻¹` of `𝔟⁻¹`, with `Tr(νz) = ∑_w w(ν) z_w`, the sum over the real places `w`.
+Fourier expansion `f_c(z) = ∑_ν a(ν) e^{2πi Tr(νz)}` over the trace dual `(𝔟⁻¹)^∨ = 𝔟𝔡⁻¹` of `𝔟⁻¹`,
+with `Tr(νz) = ∑_w w(ν) z_w`, the sum over the real places `w`.
 
-When `F` is totally real, the expansion is unique: on the points
-`z = ∑_j x_j e_j + i` for a `ℤ`-basis `(e_j)` of `𝔟⁻¹`, it is an absolutely convergent Fourier
-series in `x ∈ (ℝ / ℤ)ⁿ`, with coefficients `a(ν) e^{-2π Tr ν}`, and the torus argument of
-`Siegel/FourierUniqueness.lean` applies.
+When `F` is totally real, the expansion is unique: on the points `z = ∑_j x_j e_j + i` for a
+`ℤ`-basis `(e_j)` of `𝔟⁻¹`, it is an absolutely convergent Fourier series in `x ∈ (ℝ / ℤ)ⁿ`, with
+coefficients `a(ν) e^{-2π Tr ν}`, and the torus argument of `Siegel/FourierUniqueness.lean` applies.
 
 A Fourier series supported on `0` and the totally positive `ν` is bounded when all the imaginary
 parts are at least `1`, since `|e^{2πi Tr(νz)}| = e^{-2π ∑_w w(ν) Im z_w}` decreases in each
@@ -29,8 +28,8 @@ parts are at least `1`, since `|e^{2πi Tr(νz)}| = e^{-2π ∑_w w(ν) Im z_w}`
 * `HilbertModularForm.fourierExp`: the exponential `e^{2πi Tr(νz)}`.
 * `HilbertModularForm.HasHilbertFourierExpansion` (LMFDB `mf.hilbert.q_expansion`): `a` is the
   family of Fourier coefficients of a function on `ℍⁿ`.
-* `HilbertModularForm.fourierCoeff` (LMFDB `mf.hilbert.q_expansion`): the Fourier coefficients of
-  a function on `ℍⁿ`.
+* `HilbertModularForm.fourierCoeff` (LMFDB `mf.hilbert.q_expansion`): the Fourier coefficients of a
+  function on `ℍⁿ`.
 * `HilbertModularForm.KoecherPrinciple`: the statement that the expansions of Hilbert modular forms
   are supported on `0` and the totally positive `ν`, in degree `> 1`.
 
@@ -57,8 +56,8 @@ namespace HilbertModularForm
 variable {F : Type*} [Field F] [NumberField F] (𝔟 : (FractionalIdeal (𝓞 F)⁰ F)ˣ)
 
 /-- The **trace dual** `(𝔟⁻¹)^∨ = {ν ∈ F : Tr(ν 𝔟⁻¹) ⊆ ℤ}` of the lattice `𝔟⁻¹` of the translations
-of `Γ₀(𝔑)_𝔟`: the index set of the Fourier expansion of the component of `𝔟`. It is `𝔟𝔡⁻¹`, `𝔡`
-the different (`HilbertModularForm.fourierDual_eq`). -/
+of `Γ₀(𝔑)_𝔟`: the index set of the Fourier expansion of the component of `𝔟`. It is `𝔟𝔡⁻¹`, `𝔡` the
+different (`HilbertModularForm.fourierDual_eq`). -/
 noncomputable def fourierDual : FractionalIdeal (𝓞 F)⁰ F :=
   FractionalIdeal.dual ℤ ℚ (↑𝔟⁻¹ : FractionalIdeal (𝓞 F)⁰ F)
 
@@ -87,13 +86,13 @@ lemma norm_fourierExp (z : {w : InfinitePlace F // w.IsReal} → ℍ) (x : F) :
 variable {φ ψ : ({w : InfinitePlace F // w.IsReal} → ℍ) → ℂ} {a b : fourierDual 𝔟 → ℂ}
 
 variable (φ a) in
-/-- The family `a : (𝔟⁻¹)^∨ → ℂ` is **the family of Fourier coefficients** of `φ : ℍⁿ → ℂ`
-(LMFDB `mf.hilbert.q_expansion`): `φ(z) = ∑_{ν ∈ (𝔟⁻¹)^∨} a(ν) e^{2πi Tr(νz)}` for every `z ∈ ℍⁿ`,
-the sum converging unconditionally. For the component `f_c` of a Hilbert modular form, `𝔟 = 𝔟_c`:
-the translations of `Γ₀(𝔑)_𝔟` are by `𝔟⁻¹`, and `(𝔟⁻¹)^∨ = 𝔟𝔡⁻¹`. The knowl writes the cusp as
-`𝔞 = 𝔟⁻¹` and the index as `u ∈ (𝔞𝔡)⁻¹`; it also sums over the totally positive `u` only, which
-for a Hilbert modular form in degree `> 1` is a theorem (`HilbertModularForm.koecherPrinciple`), not
-part of the definition. The coefficients are unique when `F` is totally real
+/-- The family `a : (𝔟⁻¹)^∨ → ℂ` is **the family of Fourier coefficients** of `φ : ℍⁿ → ℂ` (LMFDB
+`mf.hilbert.q_expansion`): `φ(z) = ∑_{ν ∈ (𝔟⁻¹)^∨} a(ν) e^{2πi Tr(νz)}` for every `z ∈ ℍⁿ`, the sum
+converging unconditionally. For the component `f_c` of a Hilbert modular form, `𝔟 = 𝔟_c`: the
+translations of `Γ₀(𝔑)_𝔟` are by `𝔟⁻¹`, and `(𝔟⁻¹)^∨ = 𝔟𝔡⁻¹`. The knowl writes the cusp as `𝔞 = 𝔟⁻¹`
+and the index as `u ∈ (𝔞𝔡)⁻¹`; it also sums over the totally positive `u` only, which for a Hilbert
+modular form in degree `> 1` is a theorem (`HilbertModularForm.koecherPrinciple`), not part of the
+definition. The coefficients are unique when `F` is totally real
 (`HilbertModularForm.HasHilbertFourierExpansion.unique`), and every component of a Hilbert modular
 form over a totally real field has an expansion
 (`HilbertModularForm.hasHilbertFourierExpansion_toFun`, in `Hilbert/KoecherPrinciple.lean`). -/
@@ -197,8 +196,8 @@ lemma eq_zero_of_hasSum_fourierExp [IsTotallyReal F] {c : fourierDual 𝔟 → �
   funext ν
   simpa [d, hinj.extend_apply] using congrFun hd0 (k ν)
 
-/-- **Fourier expansions are unique**: for `F` totally real, two families of Fourier coefficients
-of the same `φ : ℍⁿ → ℂ` are equal. -/
+/-- **Fourier expansions are unique**: for `F` totally real, two families of Fourier coefficients of
+the same `φ : ℍⁿ → ℂ` are equal. -/
 lemma HasHilbertFourierExpansion.unique [IsTotallyReal F] (ha : HasHilbertFourierExpansion 𝔟 φ a)
     (hb : HasHilbertFourierExpansion 𝔟 φ b) : a = b :=
   sub_eq_zero.mp <| eq_zero_of_hasSum_fourierExp 𝔟 fun z ↦ by
@@ -213,8 +212,8 @@ value `0` if `φ` has no Fourier expansion. -/
 noncomputable def fourierCoeff : fourierDual 𝔟 → ℂ :=
   if h : ∃ a, HasHilbertFourierExpansion 𝔟 φ a then h.choose else 0
 
-/-- **The Fourier coefficients of a function with a Fourier expansion `a` are `a`**, for `F`
-totally real. -/
+/-- **The Fourier coefficients of a function with a Fourier expansion `a` are `a`**, for `F` totally
+real. -/
 lemma HasHilbertFourierExpansion.fourierCoeff_eq [IsTotallyReal F]
     (ha : HasHilbertFourierExpansion 𝔟 φ a) : fourierCoeff 𝔟 φ = a := by
   rw [fourierCoeff, dite_eq_left_of_eq_true (eq_true ⟨a, ha⟩)]
@@ -292,8 +291,8 @@ variable [IsTotallyReal F] in
 open scoped Classical in
 /-- **The limit at infinity of a Fourier series supported on `0` and the totally positive `ν` is its
 constant term**: if `φ(z) = ∑_ν a(ν) e^{2πi Tr(νz)}` with `a(ν) ≠ 0` only for `ν = 0` and `ν`
-totally positive, then `φ(z) → a(0)` as all the imaginary parts tend to infinity (Tannery's
-theorem, the terms being dominated by the `|a(ν)| e^{-2π Tr ν}`). -/
+totally positive, then `φ(z) → a(0)` as all the imaginary parts tend to infinity (Tannery's theorem,
+the terms being dominated by the `|a(ν)| e^{-2π Tr ν}`). -/
 lemma HasHilbertFourierExpansion.tendsto_atImInfty (ha : HasHilbertFourierExpansion 𝔟 φ a)
     (hsupp : ∀ ν, a ν ≠ 0 → (ν : F) = 0 ∨ IsTotallyPositive (ν : F)) :
     Tendsto φ atImInfty (𝓝 (a ⟨0, (fourierDual 𝔟).zero_mem⟩)) := by

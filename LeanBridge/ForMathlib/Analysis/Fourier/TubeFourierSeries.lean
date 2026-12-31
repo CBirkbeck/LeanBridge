@@ -454,9 +454,9 @@ private lemma summable_rexp_neg_mul_sum_abs {a : ℝ} (ha : 0 < a) :
   exact (Fintype.equivFin d).symm.sum_comp fun i ↦ |(k i : ℝ)|
 
 /-- **The Fourier series of a periodic holomorphic function on a tube**: if `g` is holomorphic on
-the tube `T = {z : Im z ∈ Ω}` over an open convex set `Ω ⊆ ℝ^d` and `g(z + m) = g(z)` for
-`m ∈ ℤ^d`, then, for `y₀ ∈ Ω` and every `z ∈ T`, `g(z) = ∑_{k ∈ ℤ^d} c(k) e^{2πi k·z}`, the sum
-converging absolutely, with `c(k) = ∫ g(x + iy₀) e^{-2πi k·(x + iy₀)} dx`. -/
+the tube `T = {z : Im z ∈ Ω}` over an open convex set `Ω ⊆ ℝ^d` and `g(z + m) = g(z)` for `m ∈ ℤ^d`,
+then, for `y₀ ∈ Ω` and every `z ∈ T`, `g(z) = ∑_{k ∈ ℤ^d} c(k) e^{2πi k·z}`, the sum converging
+absolutely, with `c(k) = ∫ g(x + iy₀) e^{-2πi k·(x + iy₀)} dx`. -/
 lemma hasSum_tubeFourierCoeff_mul_cexp (hΩo : IsOpen Ω) (hΩc : Convex ℝ Ω)
     (hg : DifferentiableOn ℂ g (tubeOver Ω)) (hper : ∀ (m : d → ℤ) z, g (fun i ↦ z i + m i) = g z)
     (hy : y ∈ Ω) {z : d → ℂ} (hz : z ∈ tubeOver Ω) :

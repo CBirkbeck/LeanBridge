@@ -11,19 +11,19 @@ import TauCeti.LinearAlgebra.FreeModule.PID
 A stem group (LMFDB `group.stem_group`) is a group `S` whose centre lies in its commutator subgroup.
 An isoclinism `(φ, σ)` between groups `G` and `H` (LMFDB `group.isoclinism`) maps `Z(G) ∩ G'` onto
 `Z(H) ∩ H'`, since `φ (g Z(G)) = σ g Z(H)` for `g ∈ G'`. As `|G| = |G / Z(G)| |Z(G)|` and
-`Z(S) = Z(S) ∩ S'`, the order of a stem group divides the order of every group isoclinic to it; so
-a stem group isoclinic to a finite group is finite, and in a finite isoclinism class the stem
-groups are exactly the groups of least order. The same divisibility holds for cardinalities, for
-groups of every cardinality.
+`Z(S) = Z(S) ∩ S'`, the order of a stem group divides the order of every group isoclinic to it; so a
+stem group isoclinic to a finite group is finite, and in a finite isoclinism class the stem groups
+are exactly the groups of least order. The same divisibility holds for cardinalities, for groups of
+every cardinality.
 
-P. Hall's theorem says that every group is isoclinic to a stem group. Let `ε : ℤ[G] → G^ab` map
-each basis element `[g]` of the free abelian group on `G` to `g G'`, and let `P ≤ G × ℤ[G]` be the
-fibre product of `ε` and of the abelianization `G → G^ab`. The projection `P → G` is surjective and
-its kernel meets `P'` trivially, so `P` is isoclinic to `G`. The second projection embeds
+P. Hall's theorem says that every group is isoclinic to a stem group. Let `ε : ℤ[G] → G^ab` map each
+basis element `[g]` of the free abelian group on `G` to `g G'`, and let `P ≤ G × ℤ[G]` be the fibre
+product of `ε` and of the abelianization `G → G^ab`. The projection `P → G` is surjective and its
+kernel meets `P'` trivially, so `P` is isoclinic to `G`. The second projection embeds
 `Z(P) / (Z(P) ∩ P')` in `ℤ[G]`, so this quotient is a free abelian group (Tau Ceti's
-`Module.Free.of_injective_of_projective_of_isPrincipalIdealRing`, in every rank) and `Z(P) ∩ P'`
-has a complement `T` in `Z(P)`. Then `P / T` is a stem group isoclinic to `P`. The construction
-works for groups of every cardinality; for a finite group `G` the stem group is finite, by the
+`Module.Free.of_injective_of_projective_of_isPrincipalIdealRing`, in every rank) and `Z(P) ∩ P'` has
+a complement `T` in `Z(P)`. Then `P / T` is a stem group isoclinic to `P`. The construction works
+for groups of every cardinality; for a finite group `G` the stem group is finite, by the
 divisibility above.
 
 ## Main definitions
@@ -34,8 +34,8 @@ divisibility above.
 
 ## Main results
 
-* `Group.IsStemGroup.nat_card_dvd` (LMFDB `group.stem_group`): the order of a stem group divides
-  the order of every group isoclinic to it.
+* `Group.IsStemGroup.nat_card_dvd` (LMFDB `group.stem_group`): the order of a stem group divides the
+  order of every group isoclinic to it.
 * `Group.IsStemGroup.lift_mk_dvd` (LMFDB `group.stem_group`): the same for cardinalities.
 * `Group.IsStemGroup.finite_of_isIsoclinic` (LMFDB `group.stem_group`): a stem group isoclinic to a
   finite group is finite.
@@ -43,8 +43,8 @@ divisibility above.
   isoclinic to a stem group `S` is a stem group if and only if it has the order of `S`.
 * `Group.isStemGroup_quotient`: the quotient by a complement of `Z(H) ∩ H'` in `Z(H)` is a stem
   group.
-* `Group.exists_isStemGroup_isIsoclinic` (LMFDB `group.stem_group`, `group.isoclinism`): every
-  group is isoclinic to a stem group (P. Hall).
+* `Group.exists_isStemGroup_isIsoclinic` (LMFDB `group.stem_group`, `group.isoclinism`): every group
+  is isoclinic to a stem group (P. Hall).
 * `Group.exists_finite_isStemGroup_isIsoclinic` (LMFDB `group.stem_group`, `group.isoclinism`):
   every finite group is isoclinic to a finite stem group.
 
@@ -172,8 +172,8 @@ lemma nat_card_eq (hG : IsStemGroup G) (hH : IsStemGroup H) (h : IsIsoclinic G H
   Nat.dvd_antisymm (hG.nat_card_dvd h) (hH.nat_card_dvd h.symm)
 
 /-- **The stem groups of a finite isoclinism class are its groups of least order** (LMFDB
-`group.stem_group`): a finite group isoclinic to a stem group `S` is a stem group if and only if
-its order is that of `S`. -/
+`group.stem_group`): a finite group isoclinic to a stem group `S` is a stem group if and only if its
+order is that of `S`. -/
 lemma isStemGroup_iff_nat_card_eq [Finite H] (hG : IsStemGroup G) (h : IsIsoclinic G H) :
     IsStemGroup H ↔ Nat.card H = Nat.card G := by
   refine ⟨fun hH ↦ hH.nat_card_eq hG h.symm, fun hcard ↦ ?_⟩

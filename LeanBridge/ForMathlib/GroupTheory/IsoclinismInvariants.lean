@@ -9,17 +9,16 @@ Isoclinic groups `G` and `H` (LMFDB `group.isoclinism`) have isomorphic central 
 `G / Z(G) ≅ H / Z(H)` and isomorphic commutator subgroups `G' ≅ H'`. Since `G` is nilpotent exactly
 when `G / Z(G)` is, and then its class is one more than that of `G / Z(G)` when `G` is nontrivial,
 nilpotency and the nilpotency class of nontrivial groups are isoclinism invariants. Since the
-derived series of `G` from `G'` on is the derived series of `G'`, solvability and the derived
-length of nontrivial solvable groups are isoclinism invariants too; the derived length is treated
-in `LeanBridge.ForMathlib.GroupTheory.Isoclinism.DerivedLength`. Order is not: all abelian groups
-are isoclinic, `C₁` and `C₂` for instance, whose central quotients and commutator subgroups are
-trivial. The trivial group is the exception the LMFDB makes: it is isoclinic to `C₂`, of
-nilpotency class and derived length `1`, while its own are `0`.
+derived series of `G` from `G'` on is the derived series of `G'`, solvability and the derived length
+of nontrivial solvable groups are isoclinism invariants too; the derived length is treated in
+`LeanBridge.ForMathlib.GroupTheory.Isoclinism.DerivedLength`. Order is not: all abelian groups are
+isoclinic, `C₁` and `C₂` for instance, whose central quotients and commutator subgroups are trivial.
+The trivial group is the exception the LMFDB makes: it is isoclinic to `C₂`, of nilpotency class and
+derived length `1`, while its own are `0`.
 
 ## Main results
 
-* `Group.isIsoclinic_of_isMulCommutative` (LMFDB `group.isoclinism`): abelian groups are
-  isoclinic.
+* `Group.isIsoclinic_of_isMulCommutative` (LMFDB `group.isoclinism`): abelian groups are isoclinic.
 * `Group.not_forall_nat_card_eq_of_isIsoclinic` (LMFDB `group.isoclinism`): order is not an
   isoclinism invariant.
 * `Group.IsIsoclinic.isNilpotent_iff`, `Group.IsIsoclinic.nilpotencyClass_eq` (LMFDB

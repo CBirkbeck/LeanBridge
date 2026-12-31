@@ -18,9 +18,8 @@ Let `α ∈ SL₂(F)` and `Γ = Γ₀(𝔑)_𝔟`. Every element of `GL₂(F)` c
 under `α⁻¹Γα`: under the translations by `M𝔟⁻¹`, the inverse of `𝔞 = 𝔟M⁻¹`, and under the matrices
 `diag(1, ε^M)`, `ε` a totally positive unit. It is therefore the sum of a Fourier series over
 `(𝔞⁻¹)^∨` (`HilbertModularForm.hasHilbertFourierExpansion_fourierCoeff`), supported on `0` and the
-totally positive `ν`
-(`HilbertModularForm.HasHilbertFourierExpansion.eq_zero_or_isTotallyPositive`), and it is bounded
-when all the imaginary parts tend to infinity
+totally positive `ν` (`HilbertModularForm.HasHilbertFourierExpansion.eq_zero_or_isTotallyPositive`),
+and it is bounded when all the imaginary parts tend to infinity
 (`HilbertModularForm.HasHilbertFourierExpansion.boundedAtFilter`).
 
 ## Main definitions
@@ -132,8 +131,8 @@ variable [IsTotallyReal F]
 
 /-- **Fourier expansions at every cusp** (LMFDB `mf.hilbert.q_expansion`): for `F` totally real,
 `𝔑 ≠ 0` and `f` holomorphic on `ℍⁿ` with the transformation law for `Γ₀(𝔑)_𝔟`, such as a component
-of a Hilbert modular form, the slash `f ∣ₖ α` by every `α ∈ SL₂(F)` is the sum of its Fourier
-series over the trace dual of `M𝔟⁻¹`, `M` the exponent of the cusp `α ∞`. -/
+of a Hilbert modular form, the slash `f ∣ₖ α` by every `α ∈ SL₂(F)` is the sum of its Fourier series
+over the trace dual of `M𝔟⁻¹`, `M` the exponent of the cusp `α ∞`. -/
 lemma hasHilbertFourierExpansion_slash (h𝔑 : 𝔑 ≠ ⊥) (hf : IsHolomorphic f)
     (hΓ : f ∈ slashInvariants k (gammaZero (𝔟 : FractionalIdeal (𝓞 F)⁰ F) (glPlus (𝔟 : _)) 𝔑))
     (hα : α.det = 1) : HasHilbertFourierExpansion (cuspIdeal 𝔟 𝔑 α) (slash k α f)
@@ -143,9 +142,8 @@ lemma hasHilbertFourierExpansion_slash (h𝔑 : 𝔑 ≠ ⊥) (hf : IsHolomorphi
     (isTranslationInvariant_slash h𝔑 hα hΓ)
 
 /-- **Koecher's principle at every cusp** (LMFDB `mf.hilbert.q_expansion`): for `F` totally real of
-degree `> 1`, `𝔑 ≠ 0`, `f` with the transformation law for `Γ₀(𝔑)_𝔟` and `α ∈ SL₂(F)`, every
-Fourier coefficient `a(ν) ≠ 0` of `f ∣ₖ α`, over any lattice, has `ν = 0` or `ν` totally
-positive. -/
+degree `> 1`, `𝔑 ≠ 0`, `f` with the transformation law for `Γ₀(𝔑)_𝔟` and `α ∈ SL₂(F)`, every Fourier
+coefficient `a(ν) ≠ 0` of `f ∣ₖ α`, over any lattice, has `ν = 0` or `ν` totally positive. -/
 lemma HasHilbertFourierExpansion.eq_zero_or_isTotallyPositive_slash (hF : 1 < finrank ℚ F)
     (h𝔑 : 𝔑 ≠ ⊥)
     (hΓ : f ∈ slashInvariants k (gammaZero (𝔟 : FractionalIdeal (𝓞 F)⁰ F) (glPlus (𝔟 : _)) 𝔑))
@@ -173,9 +171,9 @@ lemma tendsto_slash_atImInfty (hF : 1 < finrank ℚ F) (h𝔑 : 𝔑 ≠ ⊥) (h
     (hasHilbertFourierExpansion_slash h𝔑 hf hΓ hα).eq_zero_or_isTotallyPositive_slash hF h𝔑 hΓ hα hν
 
 /-- **Vanishing at the cusps is the vanishing of the constant terms**: for `F` totally real of
-degree `> 1`, `𝔑 ≠ 0` and `f` holomorphic with the transformation law for `Γ₀(𝔑)_𝔟`, `f ∣ₖ α`
-tends to the constant term of its Fourier expansion at the cusp `α ∞`, so `f` vanishes at the
-cusps exactly when all these constant terms vanish. -/
+degree `> 1`, `𝔑 ≠ 0` and `f` holomorphic with the transformation law for `Γ₀(𝔑)_𝔟`, `f ∣ₖ α` tends
+to the constant term of its Fourier expansion at the cusp `α ∞`, so `f` vanishes at the cusps
+exactly when all these constant terms vanish. -/
 lemma vanishesAtCusps_iff (hF : 1 < finrank ℚ F) (h𝔑 : 𝔑 ≠ ⊥) (hf : IsHolomorphic f)
     (hΓ : f ∈ slashInvariants k (gammaZero (𝔟 : FractionalIdeal (𝓞 F)⁰ F) (glPlus (𝔟 : _)) 𝔑)) :
     VanishesAtCusps k f ↔ ∀ α : GL (Fin 2) F, α.det = 1 →

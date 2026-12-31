@@ -3,9 +3,9 @@ import LeanBridge.ForMathlib.NumberTheory.LFunction.CentralPoint
 /-!
 # The lowest zero of an analytic L-function
 
-The lowest zero of an analytic L-function is the least `γ > 0` such that `L(1 / 2 + i γ) = 0`.
-The continuation of an analytic L-function is holomorphic on the connected set `ℂ \ {1}` and does
-not vanish identically, so its zeros are isolated there; hence the infimum of these `γ` is attained
+The lowest zero of an analytic L-function is the least `γ > 0` such that `L(1 / 2 + i γ) = 0`. The
+continuation of an analytic L-function is holomorphic on the connected set `ℂ \ {1}` and does not
+vanish identically, so its zeros are isolated there; hence the infimum of these `γ` is attained
 whenever there is one, even when `L(1 / 2) = 0`.
 
 ## Main definitions

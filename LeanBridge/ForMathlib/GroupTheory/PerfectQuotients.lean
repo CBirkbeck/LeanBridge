@@ -17,11 +17,11 @@ The finiteness hypothesis cannot be dropped, as the knowl's text does: `(ℚ, +)
 it has no nontrivial cyclic quotient, as it is divisible.
 
 The knowl's example `SL(2, 5)` is perfect (Mathlib's `SL2.commutator_eq_top`) and has a cyclic
-composition factor of order `2`, the centre `{±1}`; by the Jordan–Hölder theorem every
-composition series of `SL(2, 5)` has a factor of order `2`.
+composition factor of order `2`, the centre `{±1}`; by the Jordan–Hölder theorem every composition
+series of `SL(2, 5)` has a factor of order `2`.
 
-Quotients are stated through surjective homomorphisms `G →* H`, to avoid choosing a normal
-subgroup and an isomorphism.
+Quotients are stated through surjective homomorphisms `G →* H`, to avoid choosing a normal subgroup
+and an isomorphism.
 
 ## Main results
 
@@ -209,8 +209,8 @@ lemma exists_isComposition_card_factor_eq_two_SL_two_five :
     fun i ↦ (t.step i).2.snd, ⟨⟨0, h₀⟩, key _ _ (s.head_cons ⊥ hm) ?_⟩⟩
   exact (s.cons_cast_succ ⊥ hm 0).trans hs₀
 
-/-- **Every composition series of `SL(2, 5)` has a factor of order `2`** (LMFDB `group.perfect`),
-by the Jordan–Hölder theorem: a perfect group may have cyclic composition factors. -/
+/-- **Every composition series of `SL(2, 5)` has a factor of order `2`** (LMFDB `group.perfect`), by
+the Jordan–Hölder theorem: a perfect group may have cyclic composition factors. -/
 lemma exists_card_factor_eq_two_SL_two_five {s : SubnormalSeries SL(2, ZMod 5)}
     (hs : s.IsComposition) : ∃ i, Nat.card (s.factor i) = 2 := by
   rcases exists_isComposition_card_factor_eq_two_SL_two_five with ⟨t, ht, i, hi⟩

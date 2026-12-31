@@ -15,10 +15,10 @@ fundamental discriminant `D` with `|D| = M`, i.e. the Kronecker character of the
 `DirichletCharacter.IsPrimitive.exists_isFundamentalDiscr_apply_eq`, stated here as an equality of
 characters with Tau Ceti's `TauCeti.Multiquadratic.fundamentalDiscriminantChar`, for integer and
 complex values. At an odd prime `p ∤ M`, the Gauss sum `τ` of `χ`, computed in a field of
-characteristic `p` containing the `M`-th roots of unity, satisfies `τ² = χ(-1) M` and
-`τᵖ = χ(p) τ`, so `χ(p) = (χ(-1) M)^((p - 1)/2) = (χ(-1) M / p)` by Euler's criterion. Primitive
-Dirichlet characters that agree at almost all primes are equal, by Dirichlet's theorem on primes in
-arithmetic progressions.
+characteristic `p` containing the `M`-th roots of unity, satisfies `τ² = χ(-1) M` and `τᵖ = χ(p) τ`,
+so `χ(p) = (χ(-1) M)^((p - 1)/2) = (χ(-1) M / p)` by Euler's criterion. Primitive Dirichlet
+characters that agree at almost all primes are equal, by Dirichlet's theorem on primes in arithmetic
+progressions.
 
 ## Main definitions
 
@@ -27,8 +27,8 @@ arithmetic progressions.
 
 ## Main results
 
-* `DirichletCharacter.eq_of_isPrimitive_of_eventually_eq`: primitive Dirichlet characters that
-  agree at almost all primes are equal.
+* `DirichletCharacter.eq_of_isPrimitive_of_eventually_eq`: primitive Dirichlet characters that agree
+  at almost all primes are equal.
 * `DirichletCharacter.IsPrimitive.apply_eq_legendreSym`: a primitive quadratic character `χ` of
   modulus `M` takes the value `(χ(-1) M / p)` at an odd prime `p ∤ M`.
 * `DirichletCharacter.IsPrimitive.exists_eq_fundamentalDiscriminantChar`,
@@ -134,10 +134,10 @@ lemma IsPrimitive.apply_eq_legendreSym (hχ : χ.IsPrimitive) (hq : χ.IsQuadrat
 
 variable [NeZero M] in
 /-- **A primitive quadratic Dirichlet character is the character of a fundamental discriminant**:
-for a primitive quadratic `χ` of modulus `M`, there is a fundamental discriminant `D` with
-`|D| = M` and `χ = (D/·)`, Tau Ceti's `fundamentalDiscriminantChar`. This is Tau Ceti's
-`DirichletCharacter.IsPrimitive.exists_isFundamentalDiscr_apply_eq`, as an equality of
-characters. -/
+for a primitive quadratic `χ` of modulus `M`, there is a fundamental discriminant `D` with `|D| = M`
+and `χ = (D/·)`, Tau Ceti's `fundamentalDiscriminantChar`. This is Tau Ceti's
+`DirichletCharacter.IsPrimitive.exists_isFundamentalDiscr_apply_eq`, as an equality of characters.
+-/
 lemma IsPrimitive.exists_eq_fundamentalDiscriminantChar (hχ : χ.IsPrimitive) (hq : χ.IsQuadratic) :
     ∃ (D : ℤ) (hD : D.IsFundamentalDiscr),
       (⟨⟨M, NeZero.pos M⟩, χ⟩ : Σ M : ℕ+, DirichletCharacter ℤ M) =

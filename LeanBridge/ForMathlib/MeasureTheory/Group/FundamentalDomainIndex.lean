@@ -4,11 +4,11 @@ import TauCeti.MeasureTheory.Group.FundamentalDomain
 /-!
 # Integrals over fundamental domains of a subgroup
 
-Let a countable group `G` act measurably on `X`, preserving a measure `μ`, let `Γ' ≤ Γ` be
-subgroups of `G`, and let `D` and `D'` be fundamental domains for `Γ` and `Γ'`. For a
-`Γ`-invariant function `φ` integrable on `D'`, `∫_{D'} φ dμ = [Γ : Γ'] ∫_D φ dμ`, with Mathlib's
-relative index `Subgroup.relIndex` (`0` when the index is infinite): the translates of `D` by a
-right transversal of `Γ'` in `Γ` tile a fundamental domain for `Γ'` (Tau Ceti's
+Let a countable group `G` act measurably on `X`, preserving a measure `μ`, let `Γ' ≤ Γ` be subgroups
+of `G`, and let `D` and `D'` be fundamental domains for `Γ` and `Γ'`. For a `Γ`-invariant function
+`φ` integrable on `D'`, `∫_{D'} φ dμ = [Γ : Γ'] ∫_D φ dμ`, with Mathlib's relative index
+`Subgroup.relIndex` (`0` when the index is infinite): the translates of `D` by a right transversal
+of `Γ'` in `Γ` tile a fundamental domain for `Γ'` (Tau Ceti's
 `MeasureTheory.IsFundamentalDomain.subgroup_iUnion_out_inv_smul`), on which `φ` takes the same
 values as on `D`, and two fundamental domains for `Γ'` give the same integral of `φ`.
 

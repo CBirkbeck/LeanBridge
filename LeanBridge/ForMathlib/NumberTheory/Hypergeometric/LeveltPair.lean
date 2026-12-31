@@ -16,12 +16,11 @@ Levelt's theorem describes the monodromy of the hypergeometric differential equa
 `g` be coprime monic polynomials of degree `n` over a field `K`. A Levelt pair is a pair `(A, B)` of
 `n × n` matrices with characteristic polynomials `f` and `g` such that `A - B` has rank at most one.
 The companion matrices of `f` and `g` form a Levelt pair, as they differ only in their last columns,
-and every Levelt pair is simultaneously conjugate to it: there is a vector `v` with
-`A^j v = B^j v` for `j < n`, and in the basis `v, A v, …, A^{n-1} v` the matrices `A` and `B` are
-the companion matrices of `f` and `g`. In the notation of Beukers and Heckman, `A = h_∞` and
-`B = h_0⁻¹`, where `h_∞` and `h_0` are the local monodromies at `∞` and `0` of a hypergeometric
-group, and the rank condition says that the local monodromy `h_1 = A⁻¹ B` at `1` is a
-pseudo-reflection.
+and every Levelt pair is simultaneously conjugate to it: there is a vector `v` with `A^j v = B^j v`
+for `j < n`, and in the basis `v, A v, …, A^{n-1} v` the matrices `A` and `B` are the companion
+matrices of `f` and `g`. In the notation of Beukers and Heckman, `A = h_∞` and `B = h_0⁻¹`, where
+`h_∞` and `h_0` are the local monodromies at `∞` and `0` of a hypergeometric group, and the rank
+condition says that the local monodromy `h_1 = A⁻¹ B` at `1` is a pseudo-reflection.
 
 ## Main definitions
 
@@ -136,14 +135,13 @@ variable {K : Type*} [Field K] {n : ℕ} {f g : K[X]} {A B M N : Matrix (Fin n) 
   (v : Fin n → K) {P Q : GL (Fin n) K}
 
 variable (f g A B) in
-/-- A **Levelt pair** (used for LMFDB `hgm.levelt_matrices`) with characteristic polynomials `f`
-and `g`: two `n × n` matrices `A` and `B` over a field with characteristic polynomials `f` and `g`
-such that `A - B` has rank at most one. For coprime `f` and `g` such a pair exists and is unique up
-to simultaneous conjugation (`Matrix.isLeveltPair_companionMatrix`,
-`Matrix.IsLeveltPair.exists_conj`); for `n ≥ 1` the rank of `A - B` is then one. In the notation of
-Beukers and Heckman, `A = h_∞` and `B = h_0⁻¹` for the local monodromies `h_∞` and `h_0` at `∞` and
-`0` of a hypergeometric group, whose local monodromy `h_1 = A⁻¹ B` at `1` is then a
-pseudo-reflection. -/
+/-- A **Levelt pair** (used for LMFDB `hgm.levelt_matrices`) with characteristic polynomials `f` and
+`g`: two `n × n` matrices `A` and `B` over a field with characteristic polynomials `f` and `g` such
+that `A - B` has rank at most one. For coprime `f` and `g` such a pair exists and is unique up to
+simultaneous conjugation (`Matrix.isLeveltPair_companionMatrix`, `Matrix.IsLeveltPair.exists_conj`);
+for `n ≥ 1` the rank of `A - B` is then one. In the notation of Beukers and Heckman, `A = h_∞` and
+`B = h_0⁻¹` for the local monodromies `h_∞` and `h_0` at `∞` and `0` of a hypergeometric group,
+whose local monodromy `h_1 = A⁻¹ B` at `1` is then a pseudo-reflection. -/
 structure IsLeveltPair : Prop where
   /-- The characteristic polynomial of `A` is `f`. -/
   charpoly_left : A.charpoly = f
@@ -256,8 +254,8 @@ lemma mul_eq_mul_of_inv_mul_mul_eq
     congrArg (fun L ↦ (P : Matrix (Fin n) (Fin n) K) * L * (Q⁻¹ : GL (Fin n) K)) h
   simpa [mul_assoc] using h'
 
-/-- **Levelt's theorem**: a Levelt pair `(A, B)` with coprime characteristic polynomials `f` and
-`g` is simultaneously conjugate to the pair of companion matrices of `f` and `g`. -/
+/-- **Levelt's theorem**: a Levelt pair `(A, B)` with coprime characteristic polynomials `f` and `g`
+is simultaneously conjugate to the pair of companion matrices of `f` and `g`. -/
 lemma IsLeveltPair.exists_conj_companionMatrix (h : IsLeveltPair f g A B) (hfg : IsCoprime f g) :
     ∃ P : GL (Fin n) K, (↑P⁻¹ : Matrix (Fin n) (Fin n) K) * A * P = f.companionMatrix n ∧
       (↑P⁻¹ : Matrix (Fin n) (Fin n) K) * B * P = g.companionMatrix n := by

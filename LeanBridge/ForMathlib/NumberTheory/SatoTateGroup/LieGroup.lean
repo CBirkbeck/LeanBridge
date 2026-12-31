@@ -15,8 +15,8 @@ this image is a Lie group, and it is compact: a Sato–Tate group is a compact L
 `GL_d(ℂ)` (`SatoTateGroup.toUnitsEquiv`), which is locally path-connected, so `G` is locally
 path-connected. Hence its identity component `G⁰` (`Subgroup.connectedComponentOfOne`, a closed
 normal subgroup by Tau Ceti's instances) is open, of finite index (LMFDB
-`st_group.identity_component`, `st_group.index`), and lies in every subgroup of finite index of
-`G`, closed or not.
+`st_group.identity_component`, `st_group.index`), and lies in every subgroup of finite index of `G`,
+closed or not.
 
 The Lie group `GL_d(ℂ)` is Mathlib's group of units of the normed algebra of matrices, for the `L∞`
 operator norm, as in Tau Ceti and in `SatoTateGroup.realDimension`. The topology of this norm is the
@@ -25,8 +25,8 @@ the entrywise topology, and the topology of the operator norm is selected only i
 
 ## Main definitions
 
-* `SatoTateGroup.toUnitsEquiv`: the isomorphism of topological groups between a Sato–Tate group
-  and its image in `GL_d(ℂ)`.
+* `SatoTateGroup.toUnitsEquiv`: the isomorphism of topological groups between a Sato–Tate group and
+  its image in `GL_d(ℂ)`.
 
 ## Main results
 
@@ -37,8 +37,7 @@ the entrywise topology, and the topology of the operator norm is selected only i
 * `SatoTateGroup.isOpen_connectedComponentOfOne`: the identity component of a Sato–Tate group is
   open.
 * `SatoTateGroup.finiteIndex_connectedComponentOfOne` (LMFDB `st_group.identity_component`,
-  `st_group.index`): the identity component of a Sato–Tate group has finite index, also an
-  instance.
+  `st_group.index`): the identity component of a Sato–Tate group has finite index, also an instance.
 * `SatoTateGroup.connectedComponentOfOne_le_of_finiteIndex`: the identity component of a Sato–Tate
   group lies in each of its subgroups of finite index.
 -/
@@ -118,8 +117,8 @@ instance : (connectedComponentOfOne G.toSubgroup).FiniteIndex :=
   G.finiteIndex_connectedComponentOfOne
 
 /-- **The identity component `G⁰` of a Sato–Tate group `G` lies in every subgroup `H` of finite
-index of `G`**, closed or not: the image of `H` in `GL_d(ℂ)` has finite index in the image of `G`,
-a closed subgroup of the Lie group `GL_d(ℂ)`. -/
+index of `G`**, closed or not: the image of `H` in `GL_d(ℂ)` has finite index in the image of `G`, a
+closed subgroup of the Lie group `GL_d(ℂ)`. -/
 lemma connectedComponentOfOne_le_of_finiteIndex (H : Subgroup G.toSubgroup) [H.FiniteIndex] :
     connectedComponentOfOne G.toSubgroup ≤ H := by
   let _ : TopologicalSpace (Matrix (Fin G.degree) (Fin G.degree) ℂ) :=

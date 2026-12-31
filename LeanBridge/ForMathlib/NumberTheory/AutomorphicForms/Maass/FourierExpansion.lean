@@ -42,9 +42,9 @@ def HasMaassFourierExpansion (a : ℤ → ℂ) : Prop :=
 
 /-- A function `f` on the upper half-plane has the **cosine expansion** (LMFDB
 `mf.maass.mwf.fourierexpansion`, `mf.maass.mwf.coefficients`)
-`f(z) = ∑_{n ≥ 1} c(n) √y K_{ir}(2πny) cos(2πnx)` for every `z = x + iy ∈ ℍ`: the Fourier
-expansion of an even Maass form. For a Maass newform of weight `0` on `Γ₀(N)` with even symmetry,
-the `c(n)` are its **coefficients**, used for its `L`-function `∑ c(n) n^{-s}`. They are unique
+`f(z) = ∑_{n ≥ 1} c(n) √y K_{ir}(2πny) cos(2πnx)` for every `z = x + iy ∈ ℍ`: the Fourier expansion
+of an even Maass form. For a Maass newform of weight `0` on `Γ₀(N)` with even symmetry, the `c(n)`
+are its **coefficients**, used for its `L`-function `∑ c(n) n^{-s}`. They are unique
 (`HasMaassCosineExpansion.unique`). For `N ≠ 0` they exist for a cusp newform
 (`IsMaassCuspNewform.hasMaassCosineExpansion`) and for a newform with real spectral parameter
 (`IsMaassNewform.hasMaassCosineExpansion_ofReal`), but not for the constant `1` of level `1`
@@ -57,9 +57,8 @@ def HasMaassCosineExpansion (c : ℕ+ → ℂ) : Prop :=
 
 /-- A function `f` on the upper half-plane has the **sine expansion** (LMFDB
 `mf.maass.mwf.fourierexpansion`, `mf.maass.mwf.coefficients`)
-`f(z) = ∑_{n ≥ 1} c(n) √y K_{ir}(2πny) sin(2πnx)` for every `z = x + iy ∈ ℍ`: the Fourier
-expansion of an odd Maass form, whose `c(n)` are its coefficients as for
-`HasMaassCosineExpansion`. -/
+`f(z) = ∑_{n ≥ 1} c(n) √y K_{ir}(2πny) sin(2πnx)` for every `z = x + iy ∈ ℍ`: the Fourier expansion
+of an odd Maass form, whose `c(n)` are its coefficients as for `HasMaassCosineExpansion`. -/
 def HasMaassSineExpansion (c : ℕ+ → ℂ) : Prop :=
   ∀ z : ℍ, HasSum (fun n : ℕ+ ↦ c n * √z.im * (Complex.I * r).besselK (2 * π * n * z.im) *
     sin (2 * π * n * z.re)) (f z)

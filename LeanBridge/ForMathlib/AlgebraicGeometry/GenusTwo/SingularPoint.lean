@@ -281,8 +281,8 @@ lemma exists_isSingularPoint_iff (a : L) : (∃ y, F.IsSingularPoint a y) ↔
 /-- **Lockhart's criterion** (LMFDB `g2c.minimal_equation`): over an algebraically closed field of
 any characteristic, the discriminant of a Weierstrass equation `y² + h(x)y = f(x)` of genus `g`
 vanishes exactly when the equation has a singular point, either on the affine chart or at infinity,
-that is, a singular point with first coordinate `0` of the equation
-`HyperellipticEquation.reflect`. -/
+that is, a singular point with first coordinate `0` of the equation `HyperellipticEquation.reflect`.
+-/
 lemma Δ_toModel_eq_zero_iff :
     F.toModel.Δ = 0 ↔ (∃ x y, F.IsSingularPoint x y) ∨ ∃ y, F.reflect.IsSingularPoint 0 y := by
   rw [← sq_eq_zero_iff, ← resultant_singularForm, resultant_eq_zero_iff_of_isAlgClosed

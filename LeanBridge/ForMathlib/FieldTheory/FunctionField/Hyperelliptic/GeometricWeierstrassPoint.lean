@@ -70,8 +70,8 @@ point at infinity. For smooth curves they hold over every field
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Sections 3.6 and 6.2.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Sections
+  3.6 and 6.2.
 -/
 
 open Polynomial TauCeti AlgebraicGeometry

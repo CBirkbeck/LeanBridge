@@ -4,23 +4,23 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CuspNewformExpa
 # The constant term of a square-integrable Maass form with real spectral parameter
 
 Let `F` be a Maass form in `M(N, χ, λ)` (`UpperHalfPlane.maassSpace`, square-integrable on
-`Γ₀(N) \ ℍ`, and `1`-periodic as `T ∈ Γ₀(N)`) with Laplace eigenvalue `λ = 1/4 + r²` for a real
-`r`, that is `λ ≥ 1/4`. Its constant term `a_0(y) = ∫_0^1 F(t + iy) dt` at `∞` vanishes: it
-solves the Euler equation `y² a_0'' + (1/4 + r²) a_0 = 0`, whose solutions
-`α y^{1/2 + ir} + β y^{1/2 - ir}` (`√y (α + β log y)` for `r = 0`) are not square-integrable on
-`(1, ∞)` for `dy / y²` unless `0`, while `∫_1^∞ |a_0(y)|² dy / y² ≤ ∫∫ |F|² dx dy / y²` over the
-rectangle `(-1/2, 1/2) × (1, ∞)` of the standard fundamental domain (Cauchy–Schwarz and Fubini,
+`Γ₀(N) \ ℍ`, and `1`-periodic as `T ∈ Γ₀(N)`) with Laplace eigenvalue `λ = 1/4 + r²` for a real `r`,
+that is `λ ≥ 1/4`. Its constant term `a_0(y) = ∫_0^1 F(t + iy) dt` at `∞` vanishes: it solves the
+Euler equation `y² a_0'' + (1/4 + r²) a_0 = 0`, whose solutions `α y^{1/2 + ir} + β y^{1/2 - ir}`
+(`√y (α + β log y)` for `r = 0`) are not square-integrable on `(1, ∞)` for `dy / y²` unless `0`,
+while `∫_1^∞ |a_0(y)|² dy / y² ≤ ∫∫ |F|² dx dy / y²` over the rectangle `(-1/2, 1/2) × (1, ∞)` of
+the standard fundamental domain (Cauchy–Schwarz and Fubini,
 `UpperHalfPlane.integrableOn_sq_norm_fourierCoeff_div_sq`). In the proof the Wronskian
 `W = u a_0' - u' a_0` with `u(y) = y^{1/2 + ir}` is constant, and integrating it against the bump
 `φ(y) = log y (L - log y) / y` over `[1, e^L]` gives `|W| L³ / 6 ≤ C L^{5/2}`, so `W = 0` and
 `a_0 = a_0(1) u`, with `|a_0(y)|² / y² = |a_0(1)|² / y`.
 
-So for real spectral parameter `R` (the case of the LMFDB's Maass forms, `λ > 1/4`) the
-cuspidality hypothesis at `∞` of the expansion theorems is automatic: every even (odd) Maass
-newform `F` of weight `0` on `Γ₀(N)` with trivial character (`UpperHalfPlane.IsMaassNewform`, the
-LMFDB's definition `mf.maass.mwf`, without cuspidality) and real `R` has the cosine (sine)
-expansion with the coefficients `a = maassCoefficients R F` (LMFDB `mf.maass.mwf.coefficients`), and
-for `N ≠ 0`, `a(1) ≠ 0` and the normalised coefficients `a(n) / a(1)` are real for every `n`
+So for real spectral parameter `R` (the case of the LMFDB's Maass forms, `λ > 1/4`) the cuspidality
+hypothesis at `∞` of the expansion theorems is automatic: every even (odd) Maass newform `F` of
+weight `0` on `Γ₀(N)` with trivial character (`UpperHalfPlane.IsMaassNewform`, the LMFDB's
+definition `mf.maass.mwf`, without cuspidality) and real `R` has the cosine (sine) expansion with
+the coefficients `a = maassCoefficients R F` (LMFDB `mf.maass.mwf.coefficients`), and for `N ≠ 0`,
+`a(1) ≠ 0` and the normalised coefficients `a(n) / a(1)` are real for every `n`
 (`UpperHalfPlane.IsMaassNewform.maassCoefficients_one_ne_zero_of_even_ofReal`,
 `UpperHalfPlane.IsMaassNewform.conj_maassCoefficients_div_of_even_ofReal` and the odd versions, in
 `LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.NewformAtkinLehner`). The constant
@@ -280,10 +280,10 @@ lemma integral_comp_add_mul_I_eq_zero_of_euler (hf : ContDiffOn ℝ ∞ f {z | 0
       (by simpa using hint) hy
   simpa using h
 
-/-- **The constant term of a square-integrable Maass form with real spectral parameter
-vanishes**: for `F` in `M(N, χ, 1/4 + r²)` (`maassSpace`) with `r` real,
-`∫_0^1 F(t + iy) dt = 0` for every `y > 0`: the constant term is square-integrable on `(1, ∞)` for
-`dy / y²` (`integrableOn_sq_norm_fourierCoeff_div_sq`). -/
+/-- **The constant term of a square-integrable Maass form with real spectral parameter vanishes**:
+for `F` in `M(N, χ, 1/4 + r²)` (`maassSpace`) with `r` real, `∫_0^1 F(t + iy) dt = 0` for every
+`y > 0`: the constant term is square-integrable on `(1, ∞)` for `dy / y²`
+(`integrableOn_sq_norm_fourierCoeff_div_sq`). -/
 lemma integral_eq_zero_of_mem_maassSpace (hF : F ∈ maassSpace N χ (maassEigenvalue r))
     (hy : 0 < y) : ∫ t in (0 : ℝ)..1, (F ∘ ofComplex) (t + y * Complex.I) = 0 :=
   integral_comp_add_mul_I_eq_zero_of_euler hF.1 (fun _ ↦ comp_add_one_of_mem_maassSpace hF)

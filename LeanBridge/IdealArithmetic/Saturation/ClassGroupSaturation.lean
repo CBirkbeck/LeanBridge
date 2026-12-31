@@ -87,8 +87,8 @@ lemma addHom_injective_of_dvd {G : Type*} [AddGroup G] {ι : Type*} [Fintype ι]
     simp only [Nat.card_eq_fintype_card, ZMod.card] at this
     exact hc this
 
-/-- For a surjective map `(∀ i : ι , (ZMod (n i))) →+ G`, the corresponding
-isomorphism if the `p`-saturation condition is satisfied for every prime `p`. -/
+/-- For a surjective map `(∀ i : ι , (ZMod (n i))) →+ G`, the corresponding isomorphism if the
+`p`-saturation condition is satisfied for every prime `p`. -/
 noncomputable def EquivOfSurjectiveOfDvd {G : Type*} [AddGroup G] {ι : Type*} [Fintype ι]
     {n : ι → ℕ} [∀ i, NeZero (n i)]
     (φ : (∀ i : ι , (ZMod (n i))) →+ G) (hs : Function.Surjective φ)
@@ -144,8 +144,8 @@ lemma AddHomOfGenerators_surjective {G : Type*} [AddCommGroup G] {ι : Type*} [F
   rw [← ZMod.intCast_eq_intCast_iff_dvd_sub]
   simp only [ZMod.natCast_val, ZMod.intCast_cast, ZMod.cast_intCast']
 
-/-- The isomorphism induced by `AddHomOfGenerators` and the tuple
-`x` of elements in `G` if the `p`-saturation condition is satisfied for every prime `p`.-/
+/-- The isomorphism induced by `AddHomOfGenerators` and the tuple `x` of elements in `G` if the
+`p`-saturation condition is satisfied for every prime `p`.-/
 noncomputable def AddEquivOfGenerators {G : Type*} [AddCommGroup G] {ι : Type*} [Fintype ι]
     {g : ι → G} {n : ι → ℕ} [∀ i, NeZero (n i)] (h : ∀ i, (n i) • (g i) = 0)
     (hgen : AddSubgroup.closure (Set.range g) = ⊤)

@@ -17,13 +17,13 @@ give an isomorphism `H × K ≃* G`.
 
 * `Subgroup.IsDirectFactors` (LMFDB `group.direct_product`): normal subgroups `H` and `K` of `G`
   with `H ∩ K = {e}` and `HK = G`.
-* `Subgroup.IsDirectFactors.mulEquiv` (LMFDB `group.direct_product`): the isomorphism
-  `H × K ≃* G`, `(h, k) ↦ hk`, for direct factors `H` and `K`.
+* `Subgroup.IsDirectFactors.mulEquiv` (LMFDB `group.direct_product`): the isomorphism `H × K ≃* G`,
+  `(h, k) ↦ hk`, for direct factors `H` and `K`.
 
 ## Main results
 
-* `MonoidHom.isDirectFactors_range_inl_range_inr` (LMFDB `group.direct_product`): the subgroups
-  `H₁` and `H₂` of `G₁ × G₂` are normal, meet trivially and satisfy `H₁H₂ = G₁ × G₂`.
+* `MonoidHom.isDirectFactors_range_inl_range_inr` (LMFDB `group.direct_product`): the subgroups `H₁`
+  and `H₂` of `G₁ × G₂` are normal, meet trivially and satisfy `H₁H₂ = G₁ × G₂`.
 -/
 
 open Pointwise
@@ -32,9 +32,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] (H K : Subgroup G)
 
-/-- Normal subgroups `H` and `K` of `G` are **direct factors** of `G` (LMFDB
-`group.direct_product`) if `H ∩ K = {e}` and `HK = G`; then `G ≅ H × K`
-(`Subgroup.IsDirectFactors.mulEquiv`). -/
+/-- Normal subgroups `H` and `K` of `G` are **direct factors** of `G` (LMFDB `group.direct_product`)
+if `H ∩ K = {e}` and `HK = G`; then `G ≅ H × K` (`Subgroup.IsDirectFactors.mulEquiv`). -/
 structure IsDirectFactors : Prop where
   /-- The first factor is normal. -/
   normal_left : H.Normal
@@ -49,8 +48,8 @@ namespace IsDirectFactors
 
 variable {H K} (h : IsDirectFactors H K)
 
-/-- The **isomorphism `H × K ≃* G`**, `(h, k) ↦ hk`, of two direct factors `H` and `K` of `G`
-(LMFDB `group.direct_product`). -/
+/-- The **isomorphism `H × K ≃* G`**, `(h, k) ↦ hk`, of two direct factors `H` and `K` of `G` (LMFDB
+`group.direct_product`). -/
 noncomputable def mulEquiv : H × K ≃* G :=
   MulEquiv.ofBijective (H.subtype.noncommCoprod K.subtype fun x y ↦
     commute_of_normal_of_disjoint H K h.normal_left h.normal_right h.disjoint _ _ x.2 y.2) <| by
@@ -73,8 +72,8 @@ namespace MonoidHom
 variable (G₁ G₂ : Type*) [Group G₁] [Group G₂]
 
 /-- **The factors of a direct product are direct factors** (LMFDB `group.direct_product`): the
-subgroups `H₁ = {(a, e₂)}` and `H₂ = {(e₁, a)}` of `G₁ × G₂` are normal, `H₁ ∩ H₂ = {(e₁, e₂)}`
-and `H₁H₂ = G₁ × G₂`. -/
+subgroups `H₁ = {(a, e₂)}` and `H₂ = {(e₁, a)}` of `G₁ × G₂` are normal, `H₁ ∩ H₂ = {(e₁, e₂)}` and
+`H₁H₂ = G₁ × G₂`. -/
 lemma isDirectFactors_range_inl_range_inr :
     (inl G₁ G₂).range.IsDirectFactors (inr G₁ G₂).range := by
   refine ⟨⟨fun n hn g ↦ ?_⟩, ⟨fun n hn g ↦ ?_⟩, ?_, ?_⟩

@@ -8,10 +8,10 @@ import LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.SymplecticIsomorphism
 # Symplectic structures as nondegenerate alternating pairings
 
 Let `N ≥ 1` and let `μ_N` be the group of `N`-th roots of unity of an algebraically closed field `K`
-of characteristic not dividing `N`, written additively as a `ℤ/Nℤ`-module. A symplectic structure
-on a free `ℤ/Nℤ`-module `M` of rank `2` (LMFDB `alg.symplectic_isomorphism`) is an isomorphism
-`α : ⋀²M ≃ μ_N`, or equivalently a nondegenerate alternating pairing `M × M → μ_N`. This file
-proves that equivalence, gives the example `ℤ/Nℤ × μ_N` with the determinant pairing
+of characteristic not dividing `N`, written additively as a `ℤ/Nℤ`-module. A symplectic structure on
+a free `ℤ/Nℤ`-module `M` of rank `2` (LMFDB `alg.symplectic_isomorphism`) is an isomorphism
+`α : ⋀²M ≃ μ_N`, or equivalently a nondegenerate alternating pairing `M × M → μ_N`. This file proves
+that equivalence, gives the example `ℤ/Nℤ × μ_N` with the determinant pairing
 `((a, γ), (b, δ)) ↦ δ^a / γ^b`, and sets up the Galois-module variant of symplectic isomorphisms.
 The example `E[N]` with the Weil pairing is in
 `LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.WeilPairingSymplectic`.
@@ -22,11 +22,11 @@ universal property of `⋀²M`. For a basis `(e₁, e₂)` of `M` over any commu
 exterior power is free on `e₁ ∧ e₂` (`Module.Basis.exteriorSquareEquiv`), and
 `φ (x ∧ y) = det(x, y) • φ (e₁ ∧ e₂)`. So `φ` is injective exactly when `φ (e₁ ∧ e₂)` has zero
 annihilator, which is exactly when the pairing is left-separating (Tau Ceti's
-`LinearMap.IsAlt.eq_zero_of_smul_apply_basis_eq_zero` gives one direction); an alternating
-pairing is left-separating exactly when it is nondegenerate. Over `ℤ/Nℤ`, with `P` of order `N`,
-injective is bijective. Tau Ceti's `LinearMap.IsAlt.exteriorSquareEquiv` recognises `⋀²M ≃ P`
-when the values of the pairing on pairs of basis vectors are already known to form a basis of
-`P`; here `P` is only assumed to have `N` elements, and the converse is proved as well.
+`LinearMap.IsAlt.eq_zero_of_smul_apply_basis_eq_zero` gives one direction); an alternating pairing
+is left-separating exactly when it is nondegenerate. Over `ℤ/Nℤ`, with `P` of order `N`, injective
+is bijective. Tau Ceti's `LinearMap.IsAlt.exteriorSquareEquiv` recognises `⋀²M ≃ P` when the values
+of the pairing on pairs of basis vectors are already known to form a basis of `P`; here `P` is only
+assumed to have `N` elements, and the converse is proved as well.
 
 In the Galois-module variant a group `G`, such as an absolute Galois group, acts on `M` and on
 `μ_N`, hence on `⋀²M` (Tau Ceti's `Representation.exteriorPower`); a symplectic structure is then
@@ -42,29 +42,29 @@ second exterior power of a group scheme is in neither tree.
 ## Main definitions
 
 * `LinearMap.wedgeBilin`: the alternating pairing `(x, y) ↦ φ (x ∧ y)` of `φ : ⋀²M → P`.
-* `Module.Basis.exteriorSquareEquiv`: `⋀²M ≃ R`, `x ∧ y ↦ det(x, y)`, for a basis of `M` indexed
-  by `Fin 2`.
+* `Module.Basis.exteriorSquareEquiv`: `⋀²M ≃ R`, `x ∧ y ↦ det(x, y)`, for a basis of `M` indexed by
+  `Fin 2`.
 * `exteriorPower.linearEquivEquivPairing`: isomorphisms `⋀²M ≃ P` are nondegenerate alternating
   pairings `M × M → P`, for `M` free of rank `2` over `ℤ/Nℤ` and `P` of order `N`.
-* `LinearEquiv.IsGaloisSymplectic` (LMFDB `alg.symplectic_isomorphism`): a symplectic isomorphism
-  of Galois modules.
+* `LinearEquiv.IsGaloisSymplectic` (LMFDB `alg.symplectic_isomorphism`): a symplectic isomorphism of
+  Galois modules.
 * `rootsOfUnity.exteriorSquareEquivPairing` (LMFDB `alg.symplectic_isomorphism`): isomorphisms
-  `⋀²M ≃ μ_N` are nondegenerate alternating pairings `M × M → μ_N`, for `μ_N` in a separably
-  closed field, an algebraically closed one for instance, of characteristic not dividing `N`.
+  `⋀²M ≃ μ_N` are nondegenerate alternating pairings `M × M → μ_N`, for `μ_N` in a separably closed
+  field, an algebraically closed one for instance, of characteristic not dividing `N`.
 * `rootsOfUnity.detPairing`: the determinant pairing on `ℤ/Nℤ × μ_N`.
 * `rootsOfUnity.algEquivRepresentation`: the Galois action on `μ_N`.
 * `rootsOfUnity.prodBasis`: the basis `(1, 0), (0, ζ)` of `ℤ/Nℤ × μ_N` for a primitive `ζ`.
-* `rootsOfUnity.detSymplecticEquiv` (LMFDB `alg.symplectic_isomorphism`): the symplectic
-  structure `⋀²(ℤ/Nℤ × μ_N) ≃ μ_N` of the determinant pairing.
+* `rootsOfUnity.detSymplecticEquiv` (LMFDB `alg.symplectic_isomorphism`): the symplectic structure
+  `⋀²(ℤ/Nℤ × μ_N) ≃ μ_N` of the determinant pairing.
 
 ## Main results
 
 * `LinearMap.injective_iff_separatingLeft`: `φ` is injective exactly when its pairing is
   left-separating, for `M` free of rank `2`.
-* `exteriorPower.bijective_iff_nondegenerate`: over `ℤ/Nℤ`, with `P` of order `N`, `φ` is
-  bijective exactly when its pairing is nondegenerate.
-* `LinearEquiv.isGaloisSymplectic_neg`: `-1` is a symplectic automorphism of every symplectic
-  Galois module.
+* `exteriorPower.bijective_iff_nondegenerate`: over `ℤ/Nℤ`, with `P` of order `N`, `φ` is bijective
+  exactly when its pairing is nondegenerate.
+* `LinearEquiv.isGaloisSymplectic_neg`: `-1` is a symplectic automorphism of every symplectic Galois
+  module.
 * `rootsOfUnity.toMul_detPairing`: the determinant pairing is `((a, γ), (b, δ)) ↦ δ^a / γ^b`.
 * `rootsOfUnity.nondegenerate_detPairing`: it is nondegenerate.
 * `rootsOfUnity.isIntertwiningMap_detSymplecticEquiv`: its symplectic structure is equivariant for
@@ -78,8 +78,8 @@ namespace LinearMap
 variable {R M P : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup P] [Module R P]
   (φ : ⋀[R]^2 M →ₗ[R] P)
 
-/-- The **alternating pairing** `(x, y) ↦ φ (x ∧ y)` of a linear map `φ : ⋀²M → P` out of the
-second exterior power. -/
+/-- The **alternating pairing** `(x, y) ↦ φ (x ∧ y)` of a linear map `φ : ⋀²M → P` out of the second
+exterior power. -/
 noncomputable def wedgeBilin : M →ₗ[R] M →ₗ[R] P :=
   mk₂ R (fun x y ↦ φ.compAlternatingMap (ιMulti R 2) ![x, y])
     (fun x x' y ↦ (φ.compAlternatingMap (ιMulti R 2)).toMultilinearMap.cons_add ![y] x x')
@@ -124,9 +124,9 @@ namespace Module.Basis
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (b : Basis (Fin 2) R M)
 
-/-- The **trivialisation of the second exterior power** of a free module `M` of rank `2` given by
-a basis `b = (e₁, e₂)`: the isomorphism `⋀²M ≃ R` sending `x ∧ y` to the determinant of `(x, y)`
-in the basis `b`, with inverse `r ↦ r • (e₁ ∧ e₂)`. -/
+/-- The **trivialisation of the second exterior power** of a free module `M` of rank `2` given by a
+basis `b = (e₁, e₂)`: the isomorphism `⋀²M ≃ R` sending `x ∧ y` to the determinant of `(x, y)` in
+the basis `b`, with inverse `r ↦ r • (e₁ ∧ e₂)`. -/
 noncomputable def exteriorSquareEquiv : ⋀[R]^2 M ≃ₗ[R] R :=
   LinearEquiv.ofLinearMap (alternatingMapLinearEquiv b.det)
     (LinearMap.toSpanSingleton R _ (ιMulti R 2 b)) (LinearMap.ext_ring <| by simp [Basis.det_self])
@@ -232,11 +232,11 @@ variable {N : ℕ} {G K M M' : Type*} [Monoid G] [CommRing K] [AddCommGroup M] [
   (α : ⋀[ZMod N]^2 M ≃ₗ[ZMod N] Additive (rootsOfUnity N K))
 
 /-- A **symplectic isomorphism of Galois modules** (LMFDB `alg.symplectic_isomorphism`, its
-Galois-module variant). A group `G`, such as an absolute Galois group, acts `ℤ/Nℤ`-linearly on
-`M` by `ρ` and on `M'` by `ρ'`, and the symplectic structures `α : ⋀²M ≃ μ_N` and
-`α' : ⋀²M' ≃ μ_N` are isomorphisms of Galois modules when `G` acts on `μ_N`
-(`Representation.IsIntertwiningMap (ρ.exteriorPower 2) χ α`). An isomorphism `f : M ≃ M'` is then
-a symplectic isomorphism of Galois modules if it is `G`-equivariant and symplectic. -/
+Galois-module variant). A group `G`, such as an absolute Galois group, acts `ℤ/Nℤ`-linearly on `M`
+by `ρ` and on `M'` by `ρ'`, and the symplectic structures `α : ⋀²M ≃ μ_N` and `α' : ⋀²M' ≃ μ_N` are
+isomorphisms of Galois modules when `G` acts on `μ_N`
+(`Representation.IsIntertwiningMap (ρ.exteriorPower 2) χ α`). An isomorphism `f : M ≃ M'` is then a
+symplectic isomorphism of Galois modules if it is `G`-equivariant and symplectic. -/
 def IsGaloisSymplectic (ρ' : Representation (ZMod N) G M')
     (α' : ⋀[ZMod N]^2 M' ≃ₗ[ZMod N] Additive (rootsOfUnity N K)) : Prop :=
   ρ.IsIntertwiningMap ρ' f.toLinearMap ∧ f.IsSymplectic α α'
@@ -262,8 +262,8 @@ lemma natCard_additive [NeZero N] [HasEnoughRootsOfUnity K N] :
 /-- **A symplectic structure is a nondegenerate alternating pairing** (LMFDB
 `alg.symplectic_isomorphism`): with `μ_N` the group of `N`-th roots of unity of a separably closed
 field `K`, an algebraically closed one for instance, of characteristic not dividing `N`, the
-isomorphisms `α : ⋀²M ≃ μ_N` on a free `ℤ/Nℤ`-module `M` of rank `2` correspond to the
-nondegenerate alternating pairings `M × M → μ_N`, through `α ↦ ((x, y) ↦ α (x ∧ y))`. -/
+isomorphisms `α : ⋀²M ≃ μ_N` on a free `ℤ/Nℤ`-module `M` of rank `2` correspond to the nondegenerate
+alternating pairings `M × M → μ_N`, through `α ↦ ((x, y) ↦ α (x ∧ y))`. -/
 noncomputable def exteriorSquareEquivPairing [IsSepClosed K] [NeZero (N : K)] {M : Type*}
     [AddCommGroup M] [Module (ZMod N) M] (hM : Nonempty (Basis (Fin 2) (ZMod N) M)) :
     (⋀[ZMod N]^2 M ≃ₗ[ZMod N] Additive (rootsOfUnity N K)) ≃
@@ -288,9 +288,9 @@ lemma isAlt_detPairing : (detPairing N K).IsAlt :=
   fun x ↦ (detPairing_apply N K x x).trans <| sub_self _
 
 variable (F : Type*) [Field F] [Algebra F K] in
-/-- The **Galois action on `μ_N`**, as a representation over `ℤ/Nℤ`: an automorphism `σ` of `K`
-over `F` acts on the `N`-th roots of unity by `ζ ↦ σ ζ`. Through it the absolute Galois group acts
-by the cyclotomic character. -/
+/-- The **Galois action on `μ_N`**, as a representation over `ℤ/Nℤ`: an automorphism `σ` of `K` over
+`F` acts on the `N`-th roots of unity by `ζ ↦ σ ζ`. Through it the absolute Galois group acts by the
+cyclotomic character. -/
 noncomputable def algEquivRepresentation :
     Representation (ZMod N) (K ≃ₐ[F] K) (Additive (rootsOfUnity N K)) where
   toFun σ := (MonoidHom.toAdditive (restrictRootsOfUnity σ N)).toZModLinearMap N
@@ -316,8 +316,8 @@ noncomputable def prodBasis {ζ : Kˣ} (hζ : IsPrimitiveRoot ζ N) :
 
 variable [HasEnoughRootsOfUnity K N]
 
-/-- **The determinant pairing is nondegenerate**, over a field with a primitive `N`-th root of
-unity `ζ`: `(a, γ)` pairs with `(1, 1)` to `γ⁻¹` and with `(0, ζ)` to `ζ^a`. -/
+/-- **The determinant pairing is nondegenerate**, over a field with a primitive `N`-th root of unity
+`ζ`: `(a, γ)` pairs with `(1, 1)` to `γ⁻¹` and with `(0, ζ)` to `ζ^a`. -/
 lemma nondegenerate_detPairing : (detPairing N K).Nondegenerate := by
   rcases HasEnoughRootsOfUnity.exists_isPrimitiveRoot K N with ⟨ζ, hζ⟩
   let e : ZMod N ≃+ Additive (rootsOfUnity N K) :=
@@ -329,9 +329,9 @@ lemma nondegenerate_detPairing : (detPairing N K).Nondegenerate := by
   rw [← mul_one x.1, ← smul_eq_mul, ZMod.map_smul, h₁, Prod.fst_zero, map_zero]
 
 /-- The **symplectic structure of the determinant pairing** (LMFDB `alg.symplectic_isomorphism`):
-the isomorphism `⋀²(ℤ/Nℤ × μ_N) ≃ μ_N` sending `(a, γ) ∧ (b, δ)` to `δ^a / γ^b`, over a field with
-a primitive `N`-th root of unity, an algebraically closed field of characteristic not dividing
-`N` for instance. -/
+the isomorphism `⋀²(ℤ/Nℤ × μ_N) ≃ μ_N` sending `(a, γ) ∧ (b, δ)` to `δ^a / γ^b`, over a field with a
+primitive `N`-th root of unity, an algebraically closed field of characteristic not dividing `N` for
+instance. -/
 noncomputable def detSymplecticEquiv :
     ⋀[ZMod N]^2 (ZMod N × Additive (rootsOfUnity N K)) ≃ₗ[ZMod N] Additive (rootsOfUnity N K) :=
   (linearEquivEquivPairing ((HasEnoughRootsOfUnity.exists_isPrimitiveRoot K N).elim

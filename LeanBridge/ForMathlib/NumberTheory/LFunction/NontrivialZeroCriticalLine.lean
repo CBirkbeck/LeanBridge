@@ -22,14 +22,14 @@ hypothesis is equivalent to the statement that every nontrivial zero lies on the
 * `AnalyticLFunction.one_sub_conj_mem_zeros`: the reflection of a nontrivial zero in the critical
   line is a zero.
 * `AnalyticLFunction.RiemannHypothesis.zeros_diff_trivialZeros_subset_criticalLine` (LMFDB
-  `lfunction.zeros`): under the Riemann hypothesis, every nontrivial zero lies on the critical
-  line `re s = 1 / 2`.
+  `lfunction.zeros`): under the Riemann hypothesis, every nontrivial zero lies on the critical line
+  `re s = 1 / 2`.
 * `AnalyticLFunction.riemannHypothesis_iff_zeros_diff_trivialZeros_subset_criticalLine` (LMFDB
   `lfunction.zeros`): the Riemann hypothesis holds if and only if every nontrivial zero lies on the
   critical line.
-* `AnalyticLFunction.RiemannHypothesis.mem_arithmeticCriticalLine` (LMFDB `lfunction.zeros`): in
-  the arithmetic normalisation of weight `w`, under the Riemann hypothesis every nontrivial zero
-  lies on the critical line `re s = (1 + w) / 2`.
+* `AnalyticLFunction.RiemannHypothesis.mem_arithmeticCriticalLine` (LMFDB `lfunction.zeros`): in the
+  arithmetic normalisation of weight `w`, under the Riemann hypothesis every nontrivial zero lies on
+  the critical line `re s = (1 + w) / 2`.
 * `generalizedRiemannHypothesis_iff_zeros_diff_trivialZeros_subset_criticalLine` (LMFDB
   `lfunction.zeros`): the generalized Riemann hypothesis holds if and only if every nontrivial zero
   of every analytic L-function lies on the critical line.
@@ -116,8 +116,8 @@ lemma RiemannHypothesis.mem_arithmeticCriticalLine (h : L.RiemannHypothesis)
 
 end AnalyticLFunction
 
-/-- **The generalized Riemann hypothesis says that the nontrivial zeros of every analytic
-L-function lie on the critical line** (LMFDB `lfunction.zeros`, `lfunction.rh`). -/
+/-- **The generalized Riemann hypothesis says that the nontrivial zeros of every analytic L-function
+lie on the critical line** (LMFDB `lfunction.zeros`, `lfunction.rh`). -/
 lemma generalizedRiemannHypothesis_iff_zeros_diff_trivialZeros_subset_criticalLine :
     GeneralizedRiemannHypothesis ↔
       ∀ L : AnalyticLFunction, L.zeros \ L.trivialZeros ⊆ AnalyticLFunction.criticalLine :=

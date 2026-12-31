@@ -5,8 +5,8 @@ import TauCeti.Analysis.Complex.NondegenerateZeroDegree
 /-!
 # Small circles about a point give standard generators
 
-Let `Y` be a Riemann surface, `B` a finite set of points of `Y` and `b ∈ B`. A map `F : ℂ → Y`
-with `F p = b`, continuous at `p`, that the chart of `Y` at `b` turns into a map with an invertible
+Let `Y` be a Riemann surface, `B` a finite set of points of `Y` and `b ∈ B`. A map `F : ℂ → Y` with
+`F p = b`, continuous at `p`, that the chart of `Y` at `b` turns into a map with an invertible
 complex derivative at `p`, maps every small circle about `p` to a loop that goes once
 counterclockwise about `b`: its class is a standard generator at `b` of the fundamental group of
 `Y - B` (`TauCeti.RiemannSurface.IsStandardGenerator`). This is how standard generators are

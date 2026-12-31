@@ -21,8 +21,8 @@ the real place of `ℚ` they are the indices of the real form.
 
 ## Main results
 
-* `QuadraticForm.realSignature_eq_sigPos_sigNeg`: the signature of a rational form at the real
-  place of `ℚ` is its pair of indices of inertia.
+* `QuadraticForm.realSignature_eq_sigPos_sigNeg`: the signature of a rational form at the real place
+  of `ℚ` is its pair of indices of inertia.
 * `QuadraticForm.not_anisotropic_of_forall_realIndex_pos`: a quadratic form over a number field in
   at least five variables that is indefinite at every real place is isotropic.
 * `QuadraticForm.not_anisotropic_of_sigPos_pos_of_sigNeg_pos`: Meyer's theorem.

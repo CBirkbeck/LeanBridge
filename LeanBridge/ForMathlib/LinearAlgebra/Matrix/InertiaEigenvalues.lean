@@ -21,10 +21,10 @@ definite, are read off from its eigenvalues and are unchanged by enlarging the f
 
 * `Matrix.exists_isUnit_det_mul_mul_transpose_eq_diagonal`: a symmetric matrix is congruent to a
   diagonal matrix.
-* `Matrix.IsHermitian.equivalent_toQuadraticForm'`: the form of a real symmetric matrix is
-  isometric to the weighted sum of squares with its eigenvalues as weights.
-* `Matrix.IsHermitian.sigPos_toQuadraticForm'` and `Matrix.IsHermitian.sigNeg_toQuadraticForm'`:
-  the indices of inertia of a real symmetric matrix are its numbers of positive and of negative
+* `Matrix.IsHermitian.equivalent_toQuadraticForm'`: the form of a real symmetric matrix is isometric
+  to the weighted sum of squares with its eigenvalues as weights.
+* `Matrix.IsHermitian.sigPos_toQuadraticForm'` and `Matrix.IsHermitian.sigNeg_toQuadraticForm'`: the
+  indices of inertia of a real symmetric matrix are its numbers of positive and of negative
   eigenvalues.
 * `Matrix.IsHermitian.sigPos_toQuadraticForm'_eq_card_filter_roots` and
   `Matrix.IsHermitian.sigNeg_toQuadraticForm'_eq_card_filter_roots`: the same numbers, as the

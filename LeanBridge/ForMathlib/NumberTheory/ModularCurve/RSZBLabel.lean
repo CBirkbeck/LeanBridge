@@ -7,29 +7,29 @@ import Mathlib.LinearAlgebra.Matrix.Unique
 # RSZB labels of open subgroups of `GL₂(ℤ̂)`
 
 Rouse, Sutherland and Zureick-Brown label an open subgroup `H ≤ GL₂(ℤ̂)` with `det(H) = ℤ̂ˣ` by
-`N.i.g.n` (LMFDB `gl2.label`), where `N`, `i` and `g` are the level, the index and the genus of
-`H`, and `n` distinguishes the nonconjugate subgroups with the same level, index and genus. When
+`N.i.g.n` (LMFDB `gl2.label`), where `N`, `i` and `g` are the level, the index and the genus of `H`,
+and `n` distinguishes the nonconjugate subgroups with the same level, index and genus. When
 `det(H) ≠ ℤ̂ˣ`, the label is `M.d.m-N.i.g.n`: `M` and `d` are the level and the index of the open
 subgroup `det(H) ≤ GL₁(ℤ̂) = ℤ̂ˣ`, and `m` is the position of `det(H)` among the open subgroups of
-`GL₁(ℤ̂)` of level `M` and index `d`, ordered lexicographically by the lists of Conrey labels
-`M.a` of the Dirichlet characters `χ_M(a, ·)` of modulus `M` whose kernels contain them; then `N`
-and `i` are the level and the index of `H` relative to the inverse image of `det(H)` in `GL₂(ℤ̂)`
-([RSZB], Remark 2.4.2). Subgroups of `GL₂(ℤ_ℓ)` and of `GL₂(ℤ/nℤ)` are labelled by their inverse
-images in `GL₂(ℤ̂)`.
+`GL₁(ℤ̂)` of level `M` and index `d`, ordered lexicographically by the lists of Conrey labels `M.a`
+of the Dirichlet characters `χ_M(a, ·)` of modulus `M` whose kernels contain them; then `N` and `i`
+are the level and the index of `H` relative to the inverse image of `det(H)` in `GL₂(ℤ̂)` ([RSZB],
+Remark 2.4.2). Subgroups of `GL₂(ℤ_ℓ)` and of `GL₂(ℤ/nℤ)` are labelled by their inverse images in
+`GL₂(ℤ̂)`.
 
 As in `LeanBridge.ForMathlib.LinearAlgebra.Matrix.GL2.Level`, `GL_n(ℤ̂)` is the product
-`∏_ℓ GL_n(ℤ_ℓ)`; `GL₁(ℤ̂) = ∏_ℓ GL₁(ℤ_ℓ)` is identified with `ℤ̂ˣ = ∏_ℓ ℤ_ℓˣ` by taking the entry
-of a `1 × 1` matrix, its determinant (`Matrix.GeneralLinearGroup.adelicGLOneEquiv`), so that the
-levels of subgroups of `GL₁(ℤ̂)` are those of `Matrix.GeneralLinearGroup.adelicLevel`. The Conrey
-labels are Tau Ceti's `TauCeti.conreyCharacter`, written with the LMFDB's indices
+`∏_ℓ GL_n(ℤ_ℓ)`; `GL₁(ℤ̂) = ∏_ℓ GL₁(ℤ_ℓ)` is identified with `ℤ̂ˣ = ∏_ℓ ℤ_ℓˣ` by taking the entry of
+a `1 × 1` matrix, its determinant (`Matrix.GeneralLinearGroup.adelicGLOneEquiv`), so that the levels
+of subgroups of `GL₁(ℤ̂)` are those of `Matrix.GeneralLinearGroup.adelicLevel`. The Conrey labels
+are Tau Ceti's `TauCeti.conreyCharacter`, written with the LMFDB's indices
 (`DirichletCharacter.lmfdbConreyIndex`). Neither the knowl nor the text of [RSZB] says how the
 labels `M.a` of each list are ordered and compared; the code of [RSZB] (`GL1Characters` and
 `GL1Label` in `groups/gl2.m`) sorts the indices `a` increasingly and orders the lists
 lexicographically, among the subgroups of `(ℤ/Mℤ)ˣ` of index `d` and level `M`, and so do we. The
 genus is the rational number `Matrix.GeneralLinearGroup.adelicGenus` given by the genus formula.
 
-The tiebreaker `n` follows the ordering of [RSZB, §2.4] of the subgroups of `GL₂(ℤ/Nℤ)` with
-the same level, index and genus, through their parents, orbit and class signatures and minimal
+The tiebreaker `n` follows the ordering of [RSZB, §2.4] of the subgroups of `GL₂(ℤ/Nℤ)` with the
+same level, index and genus, through their parents, orbit and class signatures and minimal
 conjugates. Like the integers `c`, `m` and `n` of the labels of modular curves
 (`LeanBridge.ForMathlib.NumberTheory.ModularCurve.Label`), it is a database numbering and is not
 formalised.
@@ -38,16 +38,15 @@ formalised.
 
 * `Matrix.GeneralLinearGroup.adelicDetSubgroup`: the subgroup `det(H)` of `GL₁(ℤ̂)`.
 * `Matrix.GeneralLinearGroup.detPreimage`: the inverse image of `det(H)` in `GL₂(ℤ̂)`.
-* `Matrix.GeneralLinearGroup.kernelConreyIndices`: the Conrey labels of the characters of
-  modulus `M` whose kernels contain a subgroup of `GL₁(ℤ̂)`.
+* `Matrix.GeneralLinearGroup.kernelConreyIndices`: the Conrey labels of the characters of modulus
+  `M` whose kernels contain a subgroup of `GL₁(ℤ̂)`.
 * `Matrix.GeneralLinearGroup.glOneOrdinal`: the ordinal `m` of an open subgroup of `GL₁(ℤ̂)`.
 * `Matrix.GeneralLinearGroup.GLOneLabel`, `Matrix.GeneralLinearGroup.glOneLabel` (LMFDB
   `gl2.label`): the label `M.d.m` of an open subgroup of `GL₁(ℤ̂)`.
-* `Matrix.GeneralLinearGroup.RSZBLabel`, `Matrix.GeneralLinearGroup.rszbLabel` (LMFDB
-  `gl2.label`): the mathematically defined part of the RSZB label of an open subgroup of
-  `GL₂(ℤ̂)`.
-* `Matrix.GeneralLinearGroup.rszbLabelOfZMod`, `Matrix.GeneralLinearGroup.rszbLabelOfPadic`
-  (LMFDB `gl2.label`): those of subgroups of `GL₂(ℤ/nℤ)` and of `GL₂(ℤ_ℓ)`.
+* `Matrix.GeneralLinearGroup.RSZBLabel`, `Matrix.GeneralLinearGroup.rszbLabel` (LMFDB `gl2.label`):
+  the mathematically defined part of the RSZB label of an open subgroup of `GL₂(ℤ̂)`.
+* `Matrix.GeneralLinearGroup.rszbLabelOfZMod`, `Matrix.GeneralLinearGroup.rszbLabelOfPadic` (LMFDB
+  `gl2.label`): those of subgroups of `GL₂(ℤ/nℤ)` and of `GL₂(ℤ_ℓ)`.
 
 ## Main results
 
@@ -69,8 +68,8 @@ formalised.
 
 ## References
 
-* [J. Rouse, A. V. Sutherland, D. Zureick-Brown, *ℓ-adic images of Galois for elliptic curves
-  over ℚ*][RSZB], arXiv:2106.11141, §2.4.
+* [J. Rouse, A. V. Sutherland, D. Zureick-Brown, *ℓ-adic images of Galois for elliptic curves over
+  ℚ*][RSZB], arXiv:2106.11141, §2.4.
 * J. Rouse, A. V. Sutherland, D. Zureick-Brown, the code of [RSZB], `groups/gl2.m`,
   <https://github.com/AndrewVSutherland/ell-adic-galois-images>.
 -/
@@ -170,19 +169,18 @@ lemma isOpen_adelicDetSubgroup (hH : IsOpen (H : Set (∀ ℓ : Nat.Primes, GL (
 
 variable [NeZero M] in
 open scoped Classical in
-/-- The **Conrey labels of the characters of modulus `M` trivial on** a subgroup `D ≤ GL₁(ℤ̂)`, as
-a finite set: the Conrey indices `a` (`DirichletCharacter.lmfdbConreyIndex`) of the Dirichlet
+/-- The **Conrey labels of the characters of modulus `M` trivial on** a subgroup `D ≤ GL₁(ℤ̂)`, as a
+finite set: the Conrey indices `a` (`DirichletCharacter.lmfdbConreyIndex`) of the Dirichlet
 characters `χ_M(a, ·)` of modulus `M` whose kernels contain the reduction of `D` modulo `M`. -/
 noncomputable def kernelConreyIndexSet : Finset ℕ :=
   (Finset.univ.filter fun a : (ZMod M)ˣ ↦ ∀ g ∈ D,
     conreyCharacter M a (det (adelicReductionZMod M g)) = 1).image
       fun a ↦ (conreyCharacter M a).lmfdbConreyIndex
 
-/-- The **Conrey labels of the characters of modulus `M` trivial on** a subgroup `D ≤ GL₁(ℤ̂)`:
-the increasing list of the Conrey indices `a` (`DirichletCharacter.lmfdbConreyIndex`) of the
-Dirichlet characters `χ_M(a, ·)` of modulus `M` whose kernels contain the reduction of `D` modulo
-`M`, the group of Dirichlet characters of modulus `M` that corresponds to `D`. It is empty for
-`M = 0`. -/
+/-- The **Conrey labels of the characters of modulus `M` trivial on** a subgroup `D ≤ GL₁(ℤ̂)`: the
+increasing list of the Conrey indices `a` (`DirichletCharacter.lmfdbConreyIndex`) of the Dirichlet
+characters `χ_M(a, ·)` of modulus `M` whose kernels contain the reduction of `D` modulo `M`, the
+group of Dirichlet characters of modulus `M` that corresponds to `D`. It is empty for `M = 0`. -/
 noncomputable def kernelConreyIndices : List ℕ :=
   if h : M = 0 then [] else
     haveI : NeZero M := ⟨h⟩
@@ -193,11 +191,11 @@ noncomputable def kernelConreyIndices : List ℕ :=
 def glOneSubgroups : Set (Subgroup (∀ ℓ : Nat.Primes, GL (Fin 1) ℤ_[ℓ])) :=
   {D | IsOpen (D : Set (∀ ℓ : Nat.Primes, GL (Fin 1) ℤ_[ℓ])) ∧ adelicLevel ⊤ D = M ∧ D.index = d}
 
-/-- The **ordinal** `m` (LMFDB `gl2.label`) of an open subgroup `D ≤ GL₁(ℤ̂)` of level `M` and
-index `d`: its position, counted from `1`, among the open subgroups of `GL₁(ℤ̂)` of level `M` and
-index `d` (`glOneSubgroups`) ordered lexicographically by their lists of Conrey labels
-(`kernelConreyIndices`), that is, one more than the number of those whose list comes before that
-of `D`. -/
+/-- The **ordinal** `m` (LMFDB `gl2.label`) of an open subgroup `D ≤ GL₁(ℤ̂)` of level `M` and index
+`d`: its position, counted from `1`, among the open subgroups of `GL₁(ℤ̂)` of level `M` and index
+`d` (`glOneSubgroups`) ordered lexicographically by their lists of Conrey labels
+(`kernelConreyIndices`), that is, one more than the number of those whose list comes before that of
+`D`. -/
 noncomputable def glOneOrdinal : ℕ :=
   {D' ∈ glOneSubgroups (adelicLevel ⊤ D) D.index |
     kernelConreyIndices D' (adelicLevel ⊤ D) < kernelConreyIndices D (adelicLevel ⊤ D)}.ncard + 1
@@ -337,8 +335,8 @@ lemma injOn_glOneOrdinal : Set.InjOn glOneOrdinal (glOneSubgroups M d) := by
   · exact injOn_kernelConreyIndices M d hD hD' he
   · exact absurd h (hlt hD' hD hg).ne'
 
-/-- **The label `M.d.m` identifies an open subgroup of `GL₁(ℤ̂)`**: two open subgroups with the
-same level, index and ordinal are equal. -/
+/-- **The label `M.d.m` identifies an open subgroup of `GL₁(ℤ̂)`**: two open subgroups with the same
+level, index and ordinal are equal. -/
 lemma injOn_glOneLabel :
     Set.InjOn glOneLabel {D | IsOpen (D : Set (∀ ℓ : Nat.Primes, GL (Fin 1) ℤ_[ℓ]))} := by
   intro D hD D' hD' h
@@ -346,8 +344,8 @@ lemma injOn_glOneLabel :
     ⟨hD', (congr_arg GLOneLabel.level h).symm, (congr_arg GLOneLabel.index h).symm⟩
     (congr_arg GLOneLabel.ordinal h)
 
-/-- **The label of `GL₁(ℤ̂)` itself is `1.1.1`**: it has level `1` and index `1`, and it is the
-only open subgroup of level `1`. -/
+/-- **The label of `GL₁(ℤ̂)` itself is `1.1.1`**: it has level `1` and index `1`, and it is the only
+open subgroup of level `1`. -/
 lemma glOneLabel_top : glOneLabel ⊤ = ⟨1, 1, 1⟩ := by
   have : Subsingleton (ZMod 1) := ZMod.subsingleton_iff.mpr rfl
   have htop : (⊤ : Subgroup (∀ ℓ : Nat.Primes, GL (Fin 1) ℤ_[ℓ])) ∈ glOneSubgroups 1 1 :=
@@ -412,11 +410,10 @@ lemma glOneLabel_adelicPreimage_three_bot :
 
 /-- The mathematically defined part of the **RSZB label** (LMFDB `gl2.label`) of an open subgroup
 `H ≤ GL₂(ℤ̂)`: the part `N.i.g` of the label `N.i.g.n` when `det(H) = ℤ̂ˣ`, and the part
-`M.d.m-N.i.g` of the label `M.d.m-N.i.g.n` otherwise. The tiebreaker `n` is a database
-numbering. -/
+`M.d.m-N.i.g` of the label `M.d.m-N.i.g.n` otherwise. The tiebreaker `n` is a database numbering. -/
 structure RSZBLabel where
-  /-- The label `M.d.m` of `det(H) ≤ GL₁(ℤ̂)` when `det(H) ≠ ℤ̂ˣ`, and `none` when
-  `det(H) = ℤ̂ˣ`. -/
+  /-- The label `M.d.m` of `det(H) ≤ GL₁(ℤ̂)` when `det(H) ≠ ℤ̂ˣ`, and `none` when `det(H) = ℤ̂ˣ`.
+  -/
   detLabel : Option GLOneLabel
   /-- The level `N` of `H`, relative to the inverse image of `det(H)` in `GL₂(ℤ̂)`. -/
   level : ℕ

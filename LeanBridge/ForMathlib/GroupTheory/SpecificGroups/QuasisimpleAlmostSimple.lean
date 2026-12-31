@@ -22,8 +22,7 @@ not perfect, so it is not quasisimple. Conversely `SL(2, F)` is quasisimple when
 * `IsAlmostSimple.center_eq_bot`: an almost simple group has trivial centre.
 * `Equiv.Perm.isAlmostSimple` (LMFDB `group.quasisimple`, `group.almost_simple`): `S_n` is almost
   simple for `n ≥ 5`.
-* `Equiv.Perm.not_isQuasisimple` (LMFDB `group.quasisimple`): `S_n` is not quasisimple for
-  `n ≥ 2`.
+* `Equiv.Perm.not_isQuasisimple` (LMFDB `group.quasisimple`): `S_n` is not quasisimple for `n ≥ 2`.
 * `Equiv.Perm.isAlmostSimple_fin_five`, `Equiv.Perm.not_isQuasisimple_fin_five` (LMFDB
   `group.quasisimple`): `S_5` is almost simple and not quasisimple.
 * `Matrix.SpecialLinearGroup.isQuasisimple_two` (LMFDB `group.quasisimple`): `SL(2, F)` is
@@ -41,9 +40,9 @@ open scoped MatrixGroups
 
 variable {G : Type*} [Group G]
 
-/-- **An almost simple group has trivial centre**: a central element acts on the simple group `S`
-by an automorphism commuting with all inner automorphisms, hence trivially, as `S` has trivial
-centre. -/
+/-- **An almost simple group has trivial centre**: a central element acts on the simple group `S` by
+an automorphism commuting with all inner automorphisms, hence trivially, as `S` has trivial centre.
+-/
 lemma IsAlmostSimple.center_eq_bot (h : IsAlmostSimple G) : center G = ⊥ := by
   rcases h with ⟨S, _, hS, hSc, f, hf, hle⟩
   have hn : (center S).Normal := inferInstance
@@ -97,8 +96,8 @@ lemma isAlmostSimple (h5 : 5 ≤ Nat.card α) : IsAlmostSimple (Perm α) :=
     eq_one_of_forall_commute_alternatingGroup (by omega) fun k hk ↦
       (mem_centralizer_iff.mp hg k hk).symm
 
-/-- **The symmetric group `S_n` is not quasisimple for `n ≥ 2`** (LMFDB `group.quasisimple`): it
-is not perfect, its commutator subgroup lying in the alternating group. -/
+/-- **The symmetric group `S_n` is not quasisimple for `n ≥ 2`** (LMFDB `group.quasisimple`): it is
+not perfect, its commutator subgroup lying in the alternating group. -/
 lemma not_isQuasisimple (h2 : 2 ≤ Nat.card α) : ¬IsQuasisimple (Perm α) := fun h ↦ by
   rcases (Finite.one_lt_card_iff_nontrivial.mp h2).exists_pair_ne with ⟨a, b, hab⟩
   have hmem : swap a b ∈ alternatingGroup α :=
@@ -118,8 +117,8 @@ lemma isQuasisimple_two {a : F} (ha : a ≠ 0) (hasq : a ^ 2 ≠ 1) : IsQuasisim
   isQuasisimple_iff_isSimpleGroup_quotient_center.mpr
     ⟨⟨SL2.commutator_eq_top ha hasq⟩, ProjectiveSpecialLinearGroup.rank_two_simple' ⟨a, ha, hasq⟩⟩
 
-/-- **`SL(2, F)` is not almost simple when `-1 ≠ 1` in `F`** (LMFDB `group.quasisimple`): `-1` is
-a nontrivial central element, while almost simple groups have trivial centre. -/
+/-- **`SL(2, F)` is not almost simple when `-1 ≠ 1` in `F`** (LMFDB `group.quasisimple`): `-1` is a
+nontrivial central element, while almost simple groups have trivial centre. -/
 lemma not_isAlmostSimple_two (h : (-1 : F) ≠ 1) : ¬IsAlmostSimple SL(2, F) := fun hF ↦ by
   have hmem : (-1 : SL(2, F)) ∈ center SL(2, F) :=
     Subgroup.mem_center_iff.mpr fun B ↦ by rw [mul_neg_one, neg_one_mul]
@@ -133,8 +132,8 @@ lemma isQuasisimple_two_zmod_five : IsQuasisimple SL(2, ZMod 5) := by
   have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
   exact isQuasisimple_two h2 h4
 
-/-- **`SL(2, 5)` is not almost simple** (LMFDB `group.quasisimple`): quasisimple groups need not
-be almost simple. -/
+/-- **`SL(2, 5)` is not almost simple** (LMFDB `group.quasisimple`): quasisimple groups need not be
+almost simple. -/
 lemma not_isAlmostSimple_two_zmod_five : ¬IsAlmostSimple SL(2, ZMod 5) := by
   have h : (-1 : ZMod 5) ≠ 1 := by decide
   have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩

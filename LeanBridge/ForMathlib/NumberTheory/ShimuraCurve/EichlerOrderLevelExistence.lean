@@ -5,30 +5,30 @@ import LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.Standard
 /-!
 # Every Eichler order over `ℚ` has a level
 
-Let `B` be a quaternion algebra over `ℚ`, a central simple `ℚ`-algebra of dimension `4`, and `O`
-an Eichler order of `B`, an intersection of two maximal orders (LMFDB `shimcurve.eichler`). Its
-reduced discriminant is `discrd(O) = disc(B) M` with `M` coprime to `disc(B)`: `O` is Eichler of
-level `M`, and `M` is unique. As `disc(B)` is the product of the primes at which `B` ramifies, this
-means that every ramified prime `p` divides `discrd(O)` exactly once
+Let `B` be a quaternion algebra over `ℚ`, a central simple `ℚ`-algebra of dimension `4`, and `O` an
+Eichler order of `B`, an intersection of two maximal orders (LMFDB `shimcurve.eichler`). Its reduced
+discriminant is `discrd(O) = disc(B) M` with `M` coprime to `disc(B)`: `O` is Eichler of level `M`,
+and `M` is unique. As `disc(B)` is the product of the primes at which `B` ramifies, this means that
+every ramified prime `p` divides `discrd(O)` exactly once
 (`Subalgebra.exists_isEichlerOrderOfLevel_iff`), which is proved here.
 
 * `p ∣ discrd(O)`, for every order `O`. By the Chevalley–Warning theorem (Tau Ceti's
   `QuadraticForm.not_anisotropic_of_finite`) the reduced norm, a quadratic form in four variables,
   has a nontrivial zero modulo `p` on `O`: some `x ∈ O ∖ p O` has `p ∣ nrd(x)`. Then
   `|trd(x y)|_p² ≤ |nrd(x y)|_p < 1` for every `y ∈ O`, so `x` lies in the kernel of the reduced
-  trace form modulo `p`, whose Gram determinant `± disc(O) = ± discrd(O)²` is therefore divisible
-  by `p`.
+  trace form modulo `p`, whose Gram determinant `± disc(O) = ± discrd(O)²` is therefore divisible by
+  `p`.
 * `p² ∤ discrd(O)` for an Eichler order `O`, which is saturated at `p`
   (`Subalgebra.IsEichlerOrder.mem_of_padicNorm_le_one`). The element `x` above has `p² ∤ nrd(x)`,
   since otherwise `x / p` would lie in `O`; so it is a uniformiser `π`, with `nrd(π) = p m` and
   `p ∤ m`. There is also `ζ ∈ O` with `p ∤ trd(ζ)² - 4 nrd(ζ)`, which lifts a generator of the
-  residue field `𝔽_{p²}`: otherwise every element of `O` would be congruent to an integer modulo
-  the elements of reduced norm divisible by `p`, and applying this twice, through the conjugate
+  residue field `𝔽_{p²}`: otherwise every element of `O` would be congruent to an integer modulo the
+  elements of reduced norm divisible by `p`, and applying this twice, through the conjugate
   `π̄ = trd(π) - π`, saturation and Bézout's identity for `nrd(π) / p`, would give
   `O = ℤ + ℤ π + p O`, too small for the rank `4` of `O`. The Gram determinant of the reduced trace
-  form on `1, ζ, π, ζ π` is `-Δ²` with `Δ = c² - t s c + n s² + p m (t² - 4 n)`, where
-  `t = trd(ζ)`, `n = nrd(ζ)`, `s = trd(π)` and `c = trd(ζ π)`, the last two divisible by `p`. So
-  `p ∥ Δ`, and `discrd(O)` divides `Δ`.
+  form on `1, ζ, π, ζ π` is `-Δ²` with `Δ = c² - t s c + n s² + p m (t² - 4 n)`, where `t = trd(ζ)`,
+  `n = nrd(ζ)`, `s = trd(π)` and `c = trd(ζ π)`, the last two divisible by `p`. So `p ∥ Δ`, and
+  `discrd(O)` divides `Δ`.
 
 The level of an Eichler order is then the function `Subalgebra.eichlerLevel`, `discrd(O) / disc(B)`.
 The level of a Shimura curve is the level of its Eichler order (LMFDB `sh.level`). The Shimura
@@ -52,10 +52,10 @@ built from an Eichler order of level `M`, the level is `M`.
   reduced discriminant of an Eichler order only once.
 * `Subalgebra.IsEichlerOrderOfLevel.eichlerLevel_eq` (LMFDB `shimcurve.eichler`): the level of an
   Eichler order of level `M` is `M`.
-* `Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel` (LMFDB `shimcurve.eichler`):
-  every Eichler order of a quaternion algebra over `ℚ` is Eichler of level `eichlerLevel`.
-* `PolarizedQuaternionOrder.IsStandardShimuraCurve.eichlerLevel_eq` (LMFDB `sh.level`): the level
-  of the Eichler order of the Shimura curve `X(D,M;1)` is `M`.
+* `Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel` (LMFDB `shimcurve.eichler`): every
+  Eichler order of a quaternion algebra over `ℚ` is Eichler of level `eichlerLevel`.
+* `PolarizedQuaternionOrder.IsStandardShimuraCurve.eichlerLevel_eq` (LMFDB `sh.level`): the level of
+  the Eichler order of the Shimura curve `X(D,M;1)` is `M`.
 
 ## References
 
@@ -176,9 +176,9 @@ variable [Algebra ℚ B]
 variable (O) in
 /-- The **level** of an Eichler order `O` of a quaternion algebra `B` over `ℚ` (LMFDB
 `shimcurve.eichler`, `sh.level`): the integer `M` such that `discrd(O) = disc(B) M`, which exists
-and is coprime to `disc(B)` (`Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel`). It
-is defined as the floor of `discrd(O) / disc(B)`, a value without meaning when `O` is not an
-Eichler order. -/
+and is coprime to `disc(B)` (`Subalgebra.IsEichlerOrder.isEichlerOrderOfLevel_eichlerLevel`). It is
+defined as the floor of `discrd(O) / disc(B)`, a value without meaning when `O` is not an Eichler
+order. -/
 noncomputable def eichlerLevel : ℕ :=
   ⌊O.quaternionDiscrd / discriminant B⌋₊
 
@@ -267,10 +267,9 @@ lemma dvd_of_quaternionDiscrd_eq (h4 : finrank ℚ B = 4) (hp : IsRamifiedAt B �
   have hp' : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp Fact.out
   exact Int.natCast_dvd_natCast.mp (hp'.dvd_of_dvd_pow (hd2 ▸ (dvd_abs _ _).mpr hdet))
 
-/-- **An Eichler order contains a uniformiser at a ramified prime** `p`: an element of reduced
-norm `p m` with `p ∤ m`. The element `x ∈ O ∖ p O` with `p ∣ nrd(x)` given by the
-Chevalley–Warning theorem has `p² ∤ nrd(x)`, as otherwise `x / p` would lie in `O`, which is
-saturated at `p`. -/
+/-- **An Eichler order contains a uniformiser at a ramified prime** `p`: an element of reduced norm
+`p m` with `p ∤ m`. The element `x ∈ O ∖ p O` with `p ∣ nrd(x)` given by the Chevalley–Warning
+theorem has `p² ∤ nrd(x)`, as otherwise `x / p` would lie in `O`, which is saturated at `p`. -/
 lemma IsEichlerOrder.exists_reducedNorm_eq_mul (h4 : finrank ℚ B = 4)
     (hp : IsRamifiedAt B ⟨p, Fact.out⟩) (hO : O.IsEichlerOrder) :
     ∃ π ∈ O, ∃ m : ℤ, reducedNorm B π = p * m ∧ ¬(p : ℤ) ∣ m := by
@@ -379,10 +378,10 @@ lemma IsEichlerOrder.exists_eq_intCast_add (h4 : finrank ℚ B = 4)
     module
   rw [add_assoc, ← hu', hu_def, add_sub_cancel]
 
-/-- **An Eichler order contains a lift of a generator of the residue field `𝔽_{p²}`** at a
-ramified prime `p`: an element `ζ` with `p ∤ trd(ζ)² - 4 nrd(ζ)`. Otherwise every element of `O`
-would be an integer modulo the elements of reduced norm divisible by `p`, and then, for the
-uniformiser `π`, `O = ℤ + ℤ π + p O`, too small for an order of rank `4`. -/
+/-- **An Eichler order contains a lift of a generator of the residue field `𝔽_{p²}`** at a ramified
+prime `p`: an element `ζ` with `p ∤ trd(ζ)² - 4 nrd(ζ)`. Otherwise every element of `O` would be an
+integer modulo the elements of reduced norm divisible by `p`, and then, for the uniformiser `π`,
+`O = ℤ + ℤ π + p O`, too small for an order of rank `4`. -/
 lemma IsEichlerOrder.exists_not_dvd_sq_sub (h4 : finrank ℚ B = 4)
     (hp : IsRamifiedAt B ⟨p, Fact.out⟩) (hO : O.IsEichlerOrder) : ∃ ζ ∈ O, ∃ t n : ℤ,
       ratReducedTrace B ζ = t ∧ reducedNorm B ζ = n ∧ ¬(p : ℤ) ∣ t ^ 2 - 4 * n := by

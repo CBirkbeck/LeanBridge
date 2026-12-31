@@ -7,9 +7,9 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 /-!
 # Simple abelian varieties
 
-An abelian variety is simple if it is nonzero and not isogenous to a product of abelian varieties
-of lower dimension, and geometrically simple if it stays simple over an algebraic closure of its
-base field.
+An abelian variety is simple if it is nonzero and not isogenous to a product of abelian varieties of
+lower dimension, and geometrically simple if it stays simple over an algebraic closure of its base
+field.
 
 The products are those of all finite lists of abelian varieties of lower dimension, and, as in LMFDB
 `av.isogeny`, two abelian varieties are isogenous if there is an isogeny between them, so simplicity
@@ -41,8 +41,8 @@ and geometrically simple.
 ## Implementation notes
 
 `IsSimple` is the LMFDB's notion, in the namespace `LeanBridge.AbelianVariety`, apart from Tau
-Ceti's `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple` (no abelian subvariety other than `0`
-and `A`): the two agree through Poincaré's complete reducibility, which is not formalised.
+Ceti's `TauCeti.AlgebraicGeometry.AbelianVariety.IsSimple` (no abelian subvariety other than `0` and
+`A`): the two agree through Poincaré's complete reducibility, which is not formalised.
 -/
 
 open CategoryTheory Limits AlgebraicGeometry

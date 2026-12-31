@@ -13,8 +13,8 @@ every weight, the following hold.
   so the trace bound (LMFDB `cmf.trace_bound`) is `1` when the dimensions distinguish the Galois
   orbits of a space of newforms.
 * Distinct embeddings of a newform have distinct `L`-functions, and two embeddings have the same
-  Dirichlet character exactly when they agree on the field of values of the nebentypus
-  (LMFDB `cmf.embedding`).
+  Dirichlet character exactly when they agree on the field of values of the nebentypus (LMFDB
+  `cmf.embedding`).
 
 ## Main results
 
@@ -58,8 +58,8 @@ lemma abscissaOfAbsConv_coeff_lt_top :
   rw [strictWidthInfty_Gamma1] at h
   exact h.trans_lt (EReal.coe_lt_top _)
 
-/-- **Distinct newforms of a given level and weight have distinct `L`-functions**
-(LMFDB `cmf.embedding`). -/
+/-- **Distinct newforms of a given level and weight have distinct `L`-functions** (LMFDB
+`cmf.embedding`). -/
 lemma LSeries_coeff_injective :
     Function.Injective fun g : Newform N k ↦ LSeries fun n ↦ (qExpansion 1 g.toCuspForm).coeff n :=
   fun g g' h ↦ injective_qExpansion_coeff_pnat <| funext fun n ↦
@@ -72,9 +72,9 @@ lemma IsEmbedding.LSeries_ne (hι : f.IsEmbedding g ι) (hι' : f.IsEmbedding g'
       LSeries fun n ↦ (qExpansion 1 g'.toCuspForm).coeff n := fun h ↦
   hne <| hι.algHom_eq <| (LSeries_coeff_injective h).symm ▸ hι'
 
-/-- **The embeddings of a newform fall into blocks with the same Dirichlet character**
-(LMFDB `cmf.embedding`): two embeddings of a newform have the same nebentypus exactly when they
-induce the same embedding of the field of values of its nebentypus. -/
+/-- **The embeddings of a newform fall into blocks with the same Dirichlet character** (LMFDB
+`cmf.embedding`): two embeddings of a newform have the same nebentypus exactly when they induce the
+same embedding of the field of values of its nebentypus. -/
 lemma IsEmbedding.χ_eq_iff (hι : f.IsEmbedding g ι) (hι' : f.IsEmbedding g' ι') : g.χ = g'.χ ↔
     ι.comp (IntermediateField.inclusion (CharacterField_le_CoefficientField f)) =
       ι'.comp (IntermediateField.inclusion (CharacterField_le_CoefficientField f)) := by
@@ -88,8 +88,8 @@ lemma IsEmbedding.χ_eq_iff (hι : f.IsEmbedding g ι) (hι' : f.IsEmbedding g' 
   · rw [hι.χ_apply, hι'.χ_apply]
     exact DFunLike.congr_fun h ⟨f.χ u, char_mem_CharacterField f.χ u⟩
 
-/-- **The character of an embedding of a newform is Galois conjugate to its nebentypus**
-(LMFDB `cmf.embedding`). -/
+/-- **The character of an embedding of a newform is Galois conjugate to its nebentypus** (LMFDB
+`cmf.embedding`). -/
 lemma IsEmbedding.dirichletLift_mem_galoisOrbit (hι : f.IsEmbedding g ι) :
     g.dirichletLift ∈ f.dirichletLift.galoisOrbit :=
   (IntermediateField.exists_algEquiv_apply_eq_of_countable ι).elim fun _ hσ ↦

@@ -15,12 +15,12 @@ newform of trivial character by its Atkin–Lehner sign `±1`
 **Atkin–Lehner subspace** `S_k^new(Γ₀(N))^ε` is the subspace of the newspace on which each
 `𝒲_{p^{v_p(N)}}` acts by `ε_p`, and the LMFDB shows its dimension for each of the `2 ^ j` sign
 vectors, where `j` is the number of primes dividing `N`, ordered lexicographically with `1` before
-`-1` (LMFDB `cmf.atkin_lehner_dims`). As these operators are commuting involutions, the newspace
-is the direct sum of the Atkin–Lehner subspaces, whose dimensions therefore add up to that of the
-newspace. The knowl writes `S_k^new(Γ₀(N), χ)`, but for a nontrivial character `χ` the
-Atkin–Lehner operators need not preserve the space of character `χ` and need not square to `1`:
-the signs `±1` of the knowl are those of newforms of trivial character, on whose space
-`S_k(Γ₀(N))` the LMFDB defines the operators (LMFDB `cmf.atkin-lehner`), the case formalised here.
+`-1` (LMFDB `cmf.atkin_lehner_dims`). As these operators are commuting involutions, the newspace is
+the direct sum of the Atkin–Lehner subspaces, whose dimensions therefore add up to that of the
+newspace. The knowl writes `S_k^new(Γ₀(N), χ)`, but for a nontrivial character `χ` the Atkin–Lehner
+operators need not preserve the space of character `χ` and need not square to `1`: the signs `±1` of
+the knowl are those of newforms of trivial character, on whose space `S_k(Γ₀(N))` the LMFDB defines
+the operators (LMFDB `cmf.atkin-lehner`), the case formalised here.
 
 ## Main definitions
 
@@ -38,8 +38,8 @@ the signs `±1` of the knowl are those of newforms of trivial character, on whos
 * `LeanBridge.iSupIndep_atkinLehnerSubspace`: the Atkin–Lehner subspaces are independent.
 * `LeanBridge.iSup_atkinLehnerSubspace`: they span the newspace.
 * `LeanBridge.sum_atkinLehnerDim`: their dimensions add up to the dimension of the newspace.
-* `HeckeRing.GL2.Newform.toCuspFormGamma0_mem_atkinLehnerSubspace`: a newform of trivial
-  character lies in the Atkin–Lehner subspace of its sign vector.
+* `HeckeRing.GL2.Newform.toCuspFormGamma0_mem_atkinLehnerSubspace`: a newform of trivial character
+  lies in the Atkin–Lehner subspace of its sign vector.
 -/
 
 open CongruenceSubgroup Matrix SpecialLinearGroup Module TauCeti
@@ -121,8 +121,8 @@ noncomputable def atkinLehnerLexSignVector (i : ℕ) : N.primeFactors → ℤˣ 
   if i.testBit (N.primeFactors.card - 1 - (N.primeFactors.sort (· ≤ ·)).idxOf p.1) then -1 else 1
 
 /-- The **dimensions of the Atkin–Lehner subspaces** (LMFDB `cmf.atkin_lehner_dims`) as the LMFDB
-lists them: the dimensions `dim S_k^new(Γ₀(N))^ε` for the `2 ^ j` sign vectors `ε`, where `j` is
-the number of primes dividing `N`, ordered lexicographically with `1` before `-1`
+lists them: the dimensions `dim S_k^new(Γ₀(N))^ε` for the `2 ^ j` sign vectors `ε`, where `j` is the
+number of primes dividing `N`, ordered lexicographically with `1` before `-1`
 (`atkinLehnerLexSignVector`). -/
 noncomputable def atkinLehnerDims : List ℕ :=
   (List.range (2 ^ N.primeFactors.card)).map fun i ↦
@@ -196,8 +196,8 @@ lemma iSup_atkinLehnerSubspace : ⨆ ε, atkinLehnerSubspace N k ε = cuspFormsN
     (End.eigenspace_eq_bot_of_mul_self_eq_one (hg p) hp₁ hp₂).le), Submodule.map_bot]
   exact bot_le
 
-/-- **The Atkin–Lehner dimensions add up to the dimension of the newspace**
-`S_k^new(Γ₀(N))`, the newspace being the direct sum of the Atkin–Lehner subspaces. -/
+/-- **The Atkin–Lehner dimensions add up to the dimension of the newspace** `S_k^new(Γ₀(N))`, the
+newspace being the direct sum of the Atkin–Lehner subspaces. -/
 lemma sum_atkinLehnerDim :
     ∑ ε, atkinLehnerDim N k ε = Module.finrank ℂ (cuspFormsNewGamma0 N k) := by
   classical
@@ -212,8 +212,8 @@ namespace HeckeRing.GL2.Newform
 variable {N : ℕ} [NeZero N] {k : ℤ} (f : Newform N k) (hχ : f.χ = 1)
 
 /-- The **Atkin–Lehner sign vector** `(ε_p(f))_{p ∣ N}` of a newform `f` of trivial character: its
-Atkin–Lehner signs `ε_{p^{v_p(N)}}(f) = ±1` (`HeckeRing.GL2.Newform.atkinLehnerSign`) at the
-primes `p` dividing `N`. -/
+Atkin–Lehner signs `ε_{p^{v_p(N)}}(f) = ±1` (`HeckeRing.GL2.Newform.atkinLehnerSign`) at the primes
+`p` dividing `N`. -/
 noncomputable def atkinLehnerSignVector : N.primeFactors → ℤˣ := fun p ↦
   if f.atkinLehnerSign hχ (Nat.isExactDivisor_primePow (p := p.1)) = 1 then 1 else -1
 

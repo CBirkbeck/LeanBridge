@@ -10,19 +10,19 @@ import LeanBridge.IdealArithmetic.DedekindProject.Auxiliary.LinearAlgebraAuxilia
 /-!
 # Times Table with lists
 
-Given a times table (multiplication table) `T : Fin n → Fin n → Fin n → R`, we define
-multiplication on lists of length `n` (seen as coordinates of an element) with respect to
-this times table. We also define efficient exponentiation.
+Given a times table (multiplication table) `T : Fin n → Fin n → Fin n → R`, we define multiplication
+on lists of length `n` (seen as coordinates of an element) with respect to this times table. We also
+define efficient exponentiation.
 
 ## Main Definitions:
 - `table_mul_list'` : multiplication of lists with respect to a times table.
 - `nPow_sq_table` : exponentiation of lists with respect to a times table.
 
 ## Main results.
-- `table_mul_list_eq_mul` : in an algebra with times table `T`, this
-  multiplication on lists corresponds to multiplication in the algebra.
-- `table_nPow_sq_table_eq_pow` : in an algebra with times table `T`,
-  exponentiation on lists corresponds to exponentiation in the algebra.
+- `table_mul_list_eq_mul` : in an algebra with times table `T`, this multiplication on lists
+  corresponds to multiplication in the algebra.
+- `table_nPow_sq_table_eq_pow` : in an algebra with times table `T`, exponentiation on lists
+  corresponds to exponentiation in the algebra.
 
 -/
 
@@ -46,9 +46,9 @@ lemma list_sum_length {m : ℕ} (hn : n ≠ 0) (f : Fin n → List R) (h : ∀ i
 
 variable (T : Fin n → Fin n → Fin n → R)
 
-/-- This is the multiplication based on a times table `T`,
-  given by `(aᵢ) * (bᵢ) = ∑ᵢ∑ⱼ aᵢ * bⱼ • Tᵢⱼ`.
-  We allow lists of different lengths, filling out with zeros if the indices are out of range. -/
+/-- This is the multiplication based on a times table `T`, given by
+  `(aᵢ) * (bᵢ) = ∑ᵢ∑ⱼ aᵢ * bⱼ • Tᵢⱼ`. We allow lists of different lengths, filling out with zeros if
+  the indices are out of range. -/
 def table_mul_list' (a b : List R) : List R :=
   List.sum (List.ofFn (fun i => List.sum (List.ofFn
     (fun j => List.mulPointwise ((List.getD a i 0) * (List.getD b j 0))  (List.ofFn (T i j))))))
@@ -145,8 +145,8 @@ lemma table_mulPointwise_eq_smul
   rfl
   exact LinearEquiv.injective B.repr
 
-/-- Multiplication of lists with coordinates
-  corresponds to multiplication in the algebra with times table `T`. -/
+/-- Multiplication of lists with coordinates corresponds to multiplication in the algebra with times
+  table `T`. -/
 lemma table_mul_list_eq_mul
     {S : Type*} [NonUnitalNonAssocSemiring S] [Module R S] [SMulCommClass R S S]
     [IsScalarTower R S S] (B : Basis (Fin n) R S) (a b c : Fin n → R)
@@ -221,8 +221,8 @@ lemma table_sum_sum {l : ℕ} {S : Type*} {m : ℕ} [NonUnitalNonAssocSemiring S
       convert table_sum_smul' B _ _ hc
       simp only [Basis.equivFun_symm_apply, map_sum]
 
-/-- A version of `table_mul_list'` in which the entries of the times table
-  are given by lists instead of vectors `Fin n → R`. This performs better. -/
+/-- A version of `table_mul_list'` in which the entries of the times table are given by lists
+  instead of vectors `Fin n → R`. This performs better. -/
 def table_mul_list (T : Fin n → Fin n → List R) (a : List R) (b : List R) :=
   List.sum (List.ofFn (fun i => List.sum (List.ofFn
   (fun j => List.mulPointwise ((List.getD a i 0) * (List.getD b j 0))  (T i j)))))
@@ -297,8 +297,8 @@ lemma nPow_sq_table_length (T' : Fin n → Fin n → Fin n → R) (T : Fin n →
             dsimp
         rw [heq', table_mul_eq_table_mul' T' T heq, table_mul_list_length]
 
-/-- Exponentiation of lists with coordinates
-  corresponds to exponentiation in the algebra with times table `T`. -/
+/-- Exponentiation of lists with coordinates corresponds to exponentiation in the algebra with times
+  table `T`. -/
 lemma table_nPow_sq_table_eq_pow {S : Type*} [Semiring S] [Module R S] [SMulCommClass R S S]
     [IsScalarTower R S S] (T' :  Fin n → Fin n → Fin n → R ) (T : Fin n → Fin n → List R)
     (B : Basis (Fin n) R S) (a : Fin n → R)

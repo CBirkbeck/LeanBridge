@@ -47,16 +47,16 @@ namespace HyperbolicThreeSpace
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {E : Type*} [NormedAddCommGroup E]
   [NormedSpace ℝ E] (b : Fin 3) (w : ℂ) (Φ Φ₁ Φ₂ : SL(2, ℂ) → V)
 
-/-- The one-parameter subgroups `w ↦ exp(wX)` of `SL(2, ℂ)` for the basis `X = H, E, F` of
-`𝔰𝔩₂(ℂ)`: `exp(wH) = (e^w, 0; 0, e^{-w})`, `exp(wE) = (1, w; 0, 1)` and `exp(wF) = (1, 0; w, 1)`. -/
+/-- The one-parameter subgroups `w ↦ exp(wX)` of `SL(2, ℂ)` for the basis `X = H, E, F` of `𝔰𝔩₂(ℂ)`:
+`exp(wH) = (e^w, 0; 0, e^{-w})`, `exp(wE) = (1, w; 0, 1)` and `exp(wF) = (1, 0; w, 1)`. -/
 noncomputable def sl2Exp : Fin 3 → ℂ → SL(2, ℂ)
   | 0, w => ⟨!![exp w, 0; 0, exp (-w)], by simp [det_fin_two_of, ← exp_add]⟩
   | 1, w => ⟨!![1, w; 0, 1], by simp [det_fin_two_of]⟩
   | 2, w => ⟨!![1, 0; w, 1], by simp [det_fin_two_of]⟩
 
 /-- The derivative `(XΦ)(g) = d/dt Φ(g exp(tX))|_{t=0}` of `Φ : SL(2, ℂ) → V` along `X = wB`, for
-`w ∈ ℂ` and `B = H, E, F`: the action of the real Lie algebra `𝔰𝔩₂(ℂ)` on functions on `SL(2, ℂ)`
-by left-invariant differential operators (the right regular action). -/
+`w ∈ ℂ` and `B = H, E, F`: the action of the real Lie algebra `𝔰𝔩₂(ℂ)` on functions on `SL(2, ℂ)` by
+left-invariant differential operators (the right regular action). -/
 noncomputable def lieDeriv : SL(2, ℂ) → V :=
   fun g ↦ deriv (fun t : ℝ ↦ Φ (g * sl2Exp b (t * w))) 0
 
@@ -70,18 +70,18 @@ complexified Lie algebra, which is `(0, B)` in `𝔰𝔩₂(ℂ) × 𝔰𝔩₂(
 noncomputable def lieDerivTwo : SL(2, ℂ) → V :=
   (2⁻¹ : ℂ) • (lieDeriv b 1 Φ + I • lieDeriv b I Φ)
 
-/-- The **Casimir operator** `Ψ = H₁² / 2 + E₁F₁ + F₁E₁` (LMFDB `mf.bianchi`) of the first factor
-of the complexified Lie algebra `𝔰𝔩₂(ℂ) × 𝔰𝔩₂(ℂ)` of `SL(2, ℂ)`, acting on functions on `SL(2, ℂ)`
-as a differential operator. With `Ψ'`, it generates the centre of the universal enveloping algebra
+/-- The **Casimir operator** `Ψ = H₁² / 2 + E₁F₁ + F₁E₁` (LMFDB `mf.bianchi`) of the first factor of
+the complexified Lie algebra `𝔰𝔩₂(ℂ) × 𝔰𝔩₂(ℂ)` of `SL(2, ℂ)`, acting on functions on `SL(2, ℂ)` as a
+differential operator. With `Ψ'`, it generates the centre of the universal enveloping algebra
 (`ComplexSlTwo.center_eq_adjoin`), and it is the action of `ComplexSlTwo.casimirOne`
 (`coe_envelopingAction_casimirOne`). -/
 noncomputable def casimirOne : SL(2, ℂ) → V :=
   (2⁻¹ : ℂ) • lieDerivOne 0 (lieDerivOne 0 Φ) + lieDerivOne 1 (lieDerivOne 2 Φ) +
     lieDerivOne 2 (lieDerivOne 1 Φ)
 
-/-- The **Casimir operator** `Ψ' = H₂² / 2 + E₂F₂ + F₂E₂` (LMFDB `mf.bianchi`) of the second
-factor of the complexified Lie algebra `𝔰𝔩₂(ℂ) × 𝔰𝔩₂(ℂ)` of `SL(2, ℂ)`, acting on functions on
-`SL(2, ℂ)` as a differential operator. -/
+/-- The **Casimir operator** `Ψ' = H₂² / 2 + E₂F₂ + F₂E₂` (LMFDB `mf.bianchi`) of the second factor
+of the complexified Lie algebra `𝔰𝔩₂(ℂ) × 𝔰𝔩₂(ℂ)` of `SL(2, ℂ)`, acting on functions on `SL(2, ℂ)`
+as a differential operator. -/
 noncomputable def casimirTwo : SL(2, ℂ) → V :=
   (2⁻¹ : ℂ) • lieDerivTwo 0 (lieDerivTwo 0 Φ) + lieDerivTwo 1 (lieDerivTwo 2 Φ) +
     lieDerivTwo 2 (lieDerivTwo 1 Φ)

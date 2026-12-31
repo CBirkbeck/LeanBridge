@@ -17,19 +17,18 @@ two sides have the same derivative, since the logarithmic derivative of `η` is 
 `E₂(γz) = (cz + d)² E₂(z) - (6i/π) c (cz + d)`, so their difference is a constant; it is purely
 imaginary because `Δ = η²⁴` is invariant in weight `12`, which also gives `24 φ(γ) ∈ 2πℤ`.
 
-The **eta multiplier** of real weight `k` is `v_η^{2k}(γ) = e^{2ikφ(γ)}`. It has absolute value
-`1`, and `η^{2k}(γz) = v_η^{2k}(γ) (cz + d)^k η^{2k}(z)` with the principal power `(cz + d)^k`: it
-is the multiplier system of the form `η^{2k}` of weight `k`. For `k = 1/2` this is the
-transformation law `η(γz) = v_η(γ) (cz + d)^(1/2) η(z)` of the eta function.
+The **eta multiplier** of real weight `k` is `v_η^{2k}(γ) = e^{2ikφ(γ)}`. It has absolute value `1`,
+and `η^{2k}(γz) = v_η^{2k}(γ) (cz + d)^k η^{2k}(z)` with the principal power `(cz + d)^k`: it is the
+multiplier system of the form `η^{2k}` of weight `k`. For `k = 1/2` this is the transformation law
+`η(γz) = v_η(γ) (cz + d)^(1/2) η(z)` of the eta function.
 
 The LMFDB (`mf.maass.mwf.character`, and `mf.maass.mwf`) writes
 `v(A) = v_η^{2k} := η(Az)^{2k} / η(z)^{2k}`. This quotient depends on `z`: for `A = S` it is
 `v_η^{2k}(S) z^k` (`ModularForm.etaPow_S_smul_div_etaPow`), of absolute value `|z|^k`. The factor
-`(cz + d)^k` is missing, and the definition is
-`v_η^{2k}(A) = η(Az)^{2k} / ((cz + d)^k η(z)^{2k})`, which is `ModularForm.coe_etaMultiplier`.
-The right side does not depend on `z`, nor on the logarithm of `η` that defines `η^{2k}`: every
-holomorphic logarithm of `η` on `ℍ` gives the same multiplier
-(`ModularForm.coe_etaMultiplier_of_cexp_eq`).
+`(cz + d)^k` is missing, and the definition is `v_η^{2k}(A) = η(Az)^{2k} / ((cz + d)^k η(z)^{2k})`,
+which is `ModularForm.coe_etaMultiplier`. The right side does not depend on `z`, nor on the
+logarithm of `η` that defines `η^{2k}`: every holomorphic logarithm of `η` on `ℍ` gives the same
+multiplier (`ModularForm.coe_etaMultiplier_of_cexp_eq`).
 
 ## Main definitions
 
@@ -51,22 +50,21 @@ holomorphic logarithm of `η` on `ℍ` gives the same multiplier
   `v_η^{2k}(γ) = η^{2k}(γz) / ((cz + d)^k η^{2k}(z))` for every `z ∈ ℍ`.
 * `ModularForm.coe_etaMultiplier_of_cexp_eq`: the same formula with `exp(2k L)` in place of
   `η^{2k}`, for every holomorphic logarithm `L` of `η` on `ℍ`.
-* `ModularForm.etaPow_S_smul_div_etaPow`: `η^{2k}(Sz) / η^{2k}(z) = v_η^{2k}(S) z^k`, which
-  depends on `z`.
+* `ModularForm.etaPow_S_smul_div_etaPow`: `η^{2k}(Sz) / η^{2k}(z) = v_η^{2k}(S) z^k`, which depends
+  on `z`.
 * `ModularForm.etaMultiplier_mul_cpow_denom`: the consistency relation
   `v(γδ) j(γδ, z)^k = v(γ) v(δ) j(γ, δz)^k j(δ, z)^k` of a multiplier system of weight `k`, for
   `v = v_η^{2k}` and `j(γ, z) = cz + d`.
 * `ModularForm.etaMultiplier_twelve`: `v_η^{24} = 1` on `SL(2, ℤ)`.
-* `ModularForm.etaPhase_T`, `ModularForm.etaPhase_S`, `ModularForm.etaPhase_neg_one`:
-  `φ(T) = π/12`, `φ(S) = -π/4` and `φ(-1) = -π/2`, that is, `v_η(T) = e^{πi/12}` and
-  `v_η(S) = e^{-πi/4}`.
+* `ModularForm.etaPhase_T`, `ModularForm.etaPhase_S`, `ModularForm.etaPhase_neg_one`: `φ(T) = π/12`,
+  `φ(S) = -π/4` and `φ(-1) = -π/2`, that is, `v_η(T) = e^{πi/12}` and `v_η(S) = e^{-πi/4}`.
 * `ModularForm.etaMultiplier_neg_one`: `v_η^{2k}(-1) = e^{-πik}`.
 
 ## References
 
 * M. I. Knopp, *Modular Functions in Analytic Number Theory*, Markham, 1970, Chapter 3.
-* F. Strömberg, *Computation of Maass waveforms with nontrivial multiplier systems*, Math. Comp.
-  77 (2008), 2375–2416.
+* F. Strömberg, *Computation of Maass waveforms with nontrivial multiplier systems*, Math. Comp. 77
+  (2008), 2375–2416.
 -/
 
 open Complex EisensteinSeries Function Matrix
@@ -251,8 +249,8 @@ lemma etaMultiplier_neg : etaMultiplier (-k) g = (etaMultiplier k g)⁻¹ := by
   rw [etaMultiplier, mul_neg, neg_mul, Circle.exp_neg, etaMultiplier]
 
 /-- **The transformation law of the powers of `η`**: for `γ = (a, b; c, d)` in `SL(2, ℤ)`, real `k`
-and `z ∈ ℍ`, `η^{2k}(γz) = v_η^{2k}(γ) (cz + d)^k η^{2k}(z)`, with the principal power of
-`cz + d`. -/
+and `z ∈ ℍ`, `η^{2k}(γz) = v_η^{2k}(γ) (cz + d)^k η^{2k}(z)`, with the principal power of `cz + d`.
+-/
 lemma etaPow_smul :
     etaPow (2 * k) ↑(γ • z) = etaMultiplier k γ * denom γ z ^ (k : ℂ) * etaPow (2 * k) z := by
   rw [etaPow, etaLog_smul, etaMultiplier, Circle.coe_exp, cpow_def_of_ne_zero (denom_ne_zero γ z),
@@ -263,8 +261,8 @@ lemma etaPow_smul :
 
 /-- **The eta multiplier is the automorphy factor of `η^{2k}`** (LMFDB `mf.maass.mwf.character`,
 with the factor `(cz + d)^k` restored): for `γ = (a, b; c, d)` in `SL(2, ℤ)` and every `z ∈ ℍ`,
-`v_η^{2k}(γ) = η^{2k}(γz) / ((cz + d)^k η^{2k}(z))`. In particular the right side does not depend
-on `z`, and has absolute value `1`. -/
+`v_η^{2k}(γ) = η^{2k}(γz) / ((cz + d)^k η^{2k}(z))`. In particular the right side does not depend on
+`z`, and has absolute value `1`. -/
 lemma coe_etaMultiplier : (etaMultiplier k γ : ℂ) =
     etaPow (2 * k) ↑(γ • z) / (denom γ z ^ (k : ℂ) * etaPow (2 * k) z) := by
   rw [etaPow_smul, mul_assoc, mul_div_assoc, div_self <| mul_ne_zero
@@ -280,13 +278,12 @@ lemma hasDerivAt_sub_etaLog (hL : DifferentiableOn ℂ L ℍₒ) (hη : ∀ x �
       (exp_sub _ _).trans <| by rw [hη x hx, exp_etaLog ⟨x, hx⟩, div_self (eta_ne_zero hx)]
   exact (mul_eq_zero.mp <| hd.cexp.unique h).resolve_left (exp_ne_zero _) ▸ hd
 
-/-- **The eta multiplier does not depend on the logarithm of `η`**: for every holomorphic
-logarithm `L` of `η` on `ℍ`, that is, every holomorphic `L` with `exp(L) = η`, and for
-`γ = (a, b; c, d)` in `SL(2, ℤ)` and every `z ∈ ℍ`,
-`v_η^{2k}(γ) = exp(2k L(γz)) / ((cz + d)^k exp(2k L(z)))`. Two such logarithms differ by a
-constant, which cancels. So the LMFDB's formula, with the factor `(cz + d)^k` restored, gives
-`v_η^{2k}` for every holomorphic branch `exp(2k L)` of `η^{2k}`, taken in the numerator and in the
-denominator. -/
+/-- **The eta multiplier does not depend on the logarithm of `η`**: for every holomorphic logarithm
+`L` of `η` on `ℍ`, that is, every holomorphic `L` with `exp(L) = η`, and for `γ = (a, b; c, d)` in
+`SL(2, ℤ)` and every `z ∈ ℍ`, `v_η^{2k}(γ) = exp(2k L(γz)) / ((cz + d)^k exp(2k L(z)))`. Two such
+logarithms differ by a constant, which cancels. So the LMFDB's formula, with the factor `(cz + d)^k`
+restored, gives `v_η^{2k}` for every holomorphic branch `exp(2k L)` of `η^{2k}`, taken in the
+numerator and in the denominator. -/
 lemma coe_etaMultiplier_of_cexp_eq (hL : DifferentiableOn ℂ L ℍₒ)
     (hη : ∀ x ∈ ℍₒ, cexp (L x) = η x) : (etaMultiplier k γ : ℂ) =
     cexp (2 * k * L ↑(γ • z)) / (denom γ z ^ (k : ℂ) * cexp (2 * k * L z)) := by
@@ -299,18 +296,17 @@ lemma coe_etaMultiplier_of_cexp_eq (hL : DifferentiableOn ℂ L ℍₒ)
   congr 2
   linear_combination -(2 * (k : ℂ)) * h
 
-/-- **The quotient `η^{2k}(γz) / η^{2k}(z)` depends on `z`**: for the inversion `S : z ↦ -1/z` it
-is `v_η^{2k}(S) z^k`, of absolute value `|z|^k`. This quotient is the LMFDB's formula for
-`v_η^{2k}` (`mf.maass.mwf.character`), which lacks the factor `(cz + d)^k` of
-`coe_etaMultiplier`. -/
+/-- **The quotient `η^{2k}(γz) / η^{2k}(z)` depends on `z`**: for the inversion `S : z ↦ -1/z` it is
+`v_η^{2k}(S) z^k`, of absolute value `|z|^k`. This quotient is the LMFDB's formula for `v_η^{2k}`
+(`mf.maass.mwf.character`), which lacks the factor `(cz + d)^k` of `coe_etaMultiplier`. -/
 lemma etaPow_S_smul_div_etaPow : etaPow (2 * k) ↑(ModularGroup.S • z) / etaPow (2 * k) z =
     etaMultiplier k ModularGroup.S * (z : ℂ) ^ (k : ℂ) := by
   rw [etaPow_smul, ModularGroup.denom_S, mul_div_cancel_right₀ _ (etaPow_ne_zero _ _)]
 
 /-- **The eta multiplier is a multiplier system of weight `k`**: it satisfies the consistency
-relation `v(γδ) j(γδ, z)^k = v(γ) v(δ) j(γ, δz)^k j(δ, z)^k` on `SL(2, ℤ)`, where
-`j(γ, z) = cz + d` and the powers are principal. With `|v| = 1` and `v(-1) = e^{-πik}`
-(`etaMultiplier_neg_one`), these are the conditions on a multiplier system of real weight `k`. -/
+relation `v(γδ) j(γδ, z)^k = v(γ) v(δ) j(γ, δz)^k j(δ, z)^k` on `SL(2, ℤ)`, where `j(γ, z) = cz + d`
+and the powers are principal. With `|v| = 1` and `v(-1) = e^{-πik}` (`etaMultiplier_neg_one`), these
+are the conditions on a multiplier system of real weight `k`. -/
 lemma etaMultiplier_mul_cpow_denom : (etaMultiplier k ↑(γ * δ) : ℂ) * denom ↑(γ * δ) z ^ (k : ℂ) =
     etaMultiplier k γ * etaMultiplier k δ * denom γ ↑(δ • z) ^ (k : ℂ) * denom δ z ^ (k : ℂ) := by
   have h : etaPow (2 * k) ↑((γ * δ) • z) =
@@ -319,14 +315,14 @@ lemma etaMultiplier_mul_cpow_denom : (etaMultiplier k ↑(γ * δ) : ℂ) * deno
   rw [mul_smul, etaPow_smul, etaPow_smul] at h
   exact mul_right_cancel₀ (etaPow_ne_zero (2 * k) z) <| by linear_combination -h
 
-/-- **The transformation law of the Dedekind eta function** on `SL(2, ℤ)`: for
-`γ = (a, b; c, d)` and `z ∈ ℍ`, `η(γz) = v_η(γ) (cz + d)^(1/2) η(z)`, with the principal square
-root and the eta multiplier `v_η` of weight `1/2`. -/
+/-- **The transformation law of the Dedekind eta function** on `SL(2, ℤ)`: for `γ = (a, b; c, d)`
+and `z ∈ ℍ`, `η(γz) = v_η(γ) (cz + d)^(1/2) η(z)`, with the principal square root and the eta
+multiplier `v_η` of weight `1/2`. -/
 lemma eta_smul : η ↑(γ • z) = etaMultiplier (1 / 2) γ * denom γ z ^ (1 / 2 : ℂ) * η z := by
   simpa [etaPow, exp_etaLog] using etaPow_smul (1 / 2) γ z
 
-/-- **`v_η^{24} = 1`** on `SL(2, ℤ)`: the eta multiplier of weight `12` is trivial, as
-`Δ = η²⁴` is a modular form of weight `12` with trivial multiplier. That is, `24 φ(γ) ∈ 2πℤ`. -/
+/-- **`v_η^{24} = 1`** on `SL(2, ℤ)`: the eta multiplier of weight `12` is trivial, as `Δ = η²⁴` is
+a modular form of weight `12` with trivial multiplier. That is, `24 φ(γ) ∈ 2πℤ`. -/
 lemma etaMultiplier_twelve : etaMultiplier 12 γ = 1 := by
   refine Circle.ext ?_
   rw [etaMultiplier, Circle.coe_exp, Circle.coe_one, ← exp_etaLog_smul_sub γ UpperHalfPlane.I,
@@ -349,8 +345,8 @@ lemma etaPhase_T : etaPhase ModularGroup.T = π / 12 := by
   rw [etaPhase, ← ModularGroup.sl_moeb, h, hd, etaLog_add_one]
   simp
 
-/-- **`φ(S) = -π/4`**: the eta multiplier of the inversion `S : z ↦ -1/z` is
-`v_η(S) = e^{-πi/4}`, in accordance with `η(-1/z) = (z/i)^(1/2) η(z)`. -/
+/-- **`φ(S) = -π/4`**: the eta multiplier of the inversion `S : z ↦ -1/z` is `v_η(S) = e^{-πi/4}`,
+in accordance with `η(-1/z) = (z/i)^(1/2) η(z)`. -/
 lemma etaPhase_S : etaPhase ModularGroup.S = -(π / 4) := by
   have h : ((ModularGroup.S • UpperHalfPlane.I : ℍ) : ℂ) = UpperHalfPlane.I := by
     rw [modular_S_smul]
@@ -358,8 +354,8 @@ lemma etaPhase_S : etaPhase ModularGroup.S = -(π / 4) := by
   rw [etaPhase, ← ModularGroup.sl_moeb, h, ModularGroup.denom_S, coe_I, log_I]
   norm_num [div_div]
 
-/-- **`φ(-1) = -π/2`**: `-1` acts trivially on `ℍ` with `cz + d = -1`, and the principal
-logarithm of `-1` is `πi`. -/
+/-- **`φ(-1) = -π/2`**: `-1` acts trivially on `ℍ` with `cz + d = -1`, and the principal logarithm
+of `-1` is `πi`. -/
 lemma etaPhase_neg_one : etaPhase (-1) = -(π / 2) := by
   rw [etaPhase, UpperHalfPlane.neg_smul, one_smul, denom_neg, denom_one, log_neg_one]
   simp

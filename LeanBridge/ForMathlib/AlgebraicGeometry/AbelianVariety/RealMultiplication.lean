@@ -10,15 +10,14 @@ notions are given.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.AbelianVariety.HasRealMultiplication`
-  (LMFDB `ag.real_multiplication`).
-* `TauCeti.AlgebraicGeometry.AbelianVariety.HasNontrivialRealMultiplication`
-  (LMFDB `ag.real_multiplication`): real multiplication by a field other than `ℚ`.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.HasRealMultiplication` (LMFDB `ag.real_multiplication`).
+* `TauCeti.AlgebraicGeometry.AbelianVariety.HasNontrivialRealMultiplication` (LMFDB
+  `ag.real_multiplication`): real multiplication by a field other than `ℚ`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.AbelianVariety.hasRealMultiplication_congr`: having real
-  multiplication only depends on the isomorphism class of the abelian variety.
+* `TauCeti.AlgebraicGeometry.AbelianVariety.hasRealMultiplication_congr`: having real multiplication
+  only depends on the isomorphism class of the abelian variety.
 -/
 
 namespace TauCeti.AlgebraicGeometry.AbelianVariety
@@ -42,9 +41,8 @@ def HasRealMultiplication : Prop :=
 
 variable (A) in
 /-- An abelian variety `A` has **real multiplication** (LMFDB `ag.real_multiplication`) in the
-LMFDB's usual sense, excluding the trivial case of RM by `ℚ`: its endomorphism algebra
-`End(A) ⊗ ℚ` is isomorphic as a `ℚ`-algebra to a totally real number field `F` with
-`[F : ℚ] > 1`. -/
+LMFDB's usual sense, excluding the trivial case of RM by `ℚ`: its endomorphism algebra `End(A) ⊗ ℚ`
+is isomorphic as a `ℚ`-algebra to a totally real number field `F` with `[F : ℚ] > 1`. -/
 def HasNontrivialRealMultiplication : Prop :=
   ∃ (F : Type u) (_ : Field F) (_ : NumberField F), IsTotallyReal F ∧ 1 < Module.finrank ℚ F ∧
     Nonempty (A.EndAlgebra ≃ₐ[ℚ] F)

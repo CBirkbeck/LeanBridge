@@ -16,9 +16,9 @@ invariants of `M` read modulo `𝔪`, as needed to read canonical modules of `A`
 
 The socle `Hom_A(k, M_𝔪)` of `M_𝔪` is a simple `A`-module, a line over `k`, as soon as the elements
 of `M` killed by `𝔪` form the line spanned by a nonzero element `m₀`, for `R` Noetherian: an
-`A`-linear map `k → M_𝔪` lifts, up to an element of `R ∖ 𝔪`, to a map `R/𝔪 → M`, which is a
-multiple of `m₀`. Applied to `M/xM`, whose localisation is `M_𝔪/xM_𝔪`, this reads the socle of
-`M_𝔪/xM_𝔪` on the elements of `M` that `𝔪` sends into `xM`.
+`A`-linear map `k → M_𝔪` lifts, up to an element of `R ∖ 𝔪`, to a map `R/𝔪 → M`, which is a multiple
+of `m₀`. Applied to `M/xM`, whose localisation is `M_𝔪/xM_𝔪`, this reads the socle of `M_𝔪/xM_𝔪` on
+the elements of `M` that `𝔪` sends into `xM`.
 
 The minimal number of generators of `M_𝔪` over `A` is the dimension of `M/𝔪M` over `R/𝔪`, for `M`
 finite: by Nakayama's lemma it is the dimension of `M_𝔪/𝔪M_𝔪` over `k`, and `M_𝔪/𝔪M_𝔪` is the

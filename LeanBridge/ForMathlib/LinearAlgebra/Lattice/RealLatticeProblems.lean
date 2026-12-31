@@ -13,8 +13,8 @@ packing problem (LMFDB `lattice.density`) of `TauCeti.IntegralLattice.latticeKis
 `TauCeti.IntegralLattice.latticePackingDensity` are stated over the positive definite integral
 lattices of rank `n`. Classically they are problems over all lattices of full rank in `ℝⁿ`:
 `EuclideanSpace.latticeKissingNumber n` is the largest number of minimal vectors of such a lattice,
-and `EuclideanSpace.latticePackingDensity n` its largest packing density. The two agree (Voronoi).
-A lattice of `ℝⁿ` deforms into a perfect one with the same minimum, at least as many minimal vectors
+and `EuclideanSpace.latticePackingDensity n` its largest packing density. The two agree (Voronoi). A
+lattice of `ℝⁿ` deforms into a perfect one with the same minimum, at least as many minimal vectors
 and at least the same packing density (`ZLattice.exists_isPerfect_map`); a perfect lattice is
 arithmetic (`ZLattice.IsPerfect.isArithmetic`), and an arithmetic lattice is the image of a positive
 definite integral lattice of rank `n` under a map carrying its integral form to a multiple of the
@@ -64,13 +64,13 @@ both suprema over `ℝⁿ` are attained by perfect lattices.
 
 ## Implementation notes
 
-The packing densities are compared for `n ≥ 1` only: the zero lattice, the only lattice of `ℝ⁰`,
-has minimum `0`, so `ZLattice.packingDensity` gives it the volume of an empty ball.
+The packing densities are compared for `n ≥ 1` only: the zero lattice, the only lattice of `ℝ⁰`, has
+minimum `0`, so `ZLattice.packingDensity` gives it the volume of an empty ball.
 
 ## References
 
-* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes
-  quadratiques. Premier mémoire*, J. reine angew. Math. 133 (1908).
+* G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes quadratiques.
+  Premier mémoire*, J. reine angew. Math. 133 (1908).
 * J. Martinet, *Perfect lattices in Euclidean spaces*, Springer (2003), §3.4.
 -/
 
@@ -272,8 +272,8 @@ lemma ncard_minimalVectors_le_latticeKissingNumber :
 /-- **A lattice of `ℝⁿ` has packing density at most the lattice packing density of the integral
 lattices of rank `n`** (LMFDB `lattice.density`, Voronoi): deform it into a perfect lattice without
 lowering its packing density (`ZLattice.exists_isPerfect_map`,
-`ZLattice.packingDensity_le_packingDensity_map`), a realization of an integral lattice. In `ℝ⁰`
-the packing density is `0`. -/
+`ZLattice.packingDensity_le_packingDensity_map`), a realization of an integral lattice. In `ℝ⁰` the
+packing density is `0`. -/
 lemma ofReal_packingDensity_le_latticePackingDensity :
     ENNReal.ofReal (ZLattice.packingDensity Λ) ≤ latticePackingDensity (Fintype.card ι) := by
   rcases isEmpty_or_nonempty ι with _ | _
@@ -357,10 +357,10 @@ lemma exists_isPerfect_ncard_minimalVectors_eq_latticeKissingNumber :
   exact Nat.cast_le.mpr (hΛM.trans (hmax M (hT.mem_toFinset.mpr hM)))
 
 /-- **The lattice packing density of `ℝⁿ` is attained by a perfect lattice** (LMFDB
-`lattice.density`, Voronoi): a densest lattice of `ℝⁿ` exists. A lattice deforms into a perfect
-one without lowering its packing density (`ZLattice.exists_isPerfect_map`,
-`ZLattice.packingDensity_le_packingDensity_map`), the packing density is a similarity invariant,
-and finitely many perfect lattices represent all perfect lattices up to similarity
+`lattice.density`, Voronoi): a densest lattice of `ℝⁿ` exists. A lattice deforms into a perfect one
+without lowering its packing density (`ZLattice.exists_isPerfect_map`,
+`ZLattice.packingDensity_le_packingDensity_map`), the packing density is a similarity invariant, and
+finitely many perfect lattices represent all perfect lattices up to similarity
 (`ZLattice.exists_finite_forall_isPerfect_exists_isSimilarLattice`). -/
 lemma exists_isPerfect_ofReal_packingDensity_eq_latticePackingDensity :
     ∃ Λ : Submodule ℤ (EuclideanSpace ℝ (Fin n)), ZLattice.IsPerfect Λ ∧

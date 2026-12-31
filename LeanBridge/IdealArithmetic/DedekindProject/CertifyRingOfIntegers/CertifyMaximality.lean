@@ -11,8 +11,8 @@ import Mathlib.Data.ZMod.Basic
 
 # Certify Maximality
 
-With `O` a commutative ring and `Iₚ` the radical of `pO`, we construct the associated
-objects, maps, and bases that will help us certify the `p`-maximality of `O`.
+With `O` a commutative ring and `Iₚ` the radical of `pO`, we construct the associated objects, maps,
+and bases that will help us certify the `p`-maximality of `O`.
 
 ## Main definitions
 - `basis_radical_of_linear_independent_ker_im` : an explicit basis for `Iₚ / pIₚ`
@@ -20,12 +20,12 @@ objects, maps, and bases that will help us certify the `p`-maximality of `O`.
 
 ## Main results
 - `radical_eq_kernel_iter_frob_aux` : the kernel of the iterated Frobenius map is `Iₚ / pIₚ`.
-- `p_maximal_of_trivial_ker_map_to_end_lin` : Under certain hypothesis,
-    if the kernel of `map_to_end_lin` is trivial, then `O` is p-maximal.
-- `ker_map_to_end_lin_eq_bot_of_mul_ne_zero'` : a way to certify that the kernel
-  of `map_to_end_lin` is trivial.
-- `ker_map_to_end_lin_eq_bot_of_mul_ne_zero_of_single_eval` : another way to certify that the
-  kernel of `map_to_end_lin` is trivial using less operations.    -/
+- `p_maximal_of_trivial_ker_map_to_end_lin` : Under certain hypothesis, if the kernel of
+    `map_to_end_lin` is trivial, then `O` is p-maximal.
+- `ker_map_to_end_lin_eq_bot_of_mul_ne_zero'` : a way to certify that the kernel of `map_to_end_lin`
+  is trivial.
+- `ker_map_to_end_lin_eq_bot_of_mul_ne_zero_of_single_eval` : another way to certify that the kernel
+  of `map_to_end_lin` is trivial using less operations. -/
 
 open BigOperators Pointwise Module
 
@@ -67,8 +67,8 @@ lemma smul_top_mem_iff_eq_smul {R M : Type*} [AddCommGroup M][CommRing R][Module
     use a
     simp only [ * , Submodule.top_coe, Set.mem_univ, DistribSMul.toLinearMap_apply, and_self]
 
-/-- An `R` basis for the ideal `p • O` given an `R`-basis for `O`.
-  We don't assume `O` is a domain, so we don't make use of `Ideal.ringBasis` -/
+/-- An `R` basis for the ideal `p • O` given an `R`-basis for `O`. We don't assume `O` is a domain,
+  so we don't make use of `Ideal.ringBasis` -/
 noncomputable def idealSmulNatBasis {O τ R: Type*} [CommRing R] [IsDomain R]
     [IsPrincipalIdealRing R] (p : R) (hp : p ≠ 0) [CommRing O] [Algebra R O]
     [IsTorsionFree R O] (b : Basis τ R O ) :
@@ -348,8 +348,8 @@ lemma basis_is_modp [NeZero p] {τ : Type* } (b : Basis τ ℤ O ) (i : τ) :
     unfold zmodpBasisOfIntBasis
     erw [Basis.mk_apply] ; rfl
 
-/-- Reducing modulo `p` the coordinates of an element in `O` gives the coordinates
-  of the image of such element in `O / pO`, with respect to `basis_zmodp_algebra`·  -/
+/-- Reducing modulo `p` the coordinates of an element in `O` gives the coordinates of the image of
+  such element in `O / pO`, with respect to `basis_zmodp_algebra`· -/
 lemma basis_zmodp_repr_eq_zmodp_basis_repr {τ : Type* } [NeZero p] (b : Basis τ ℤ O ) (x : O) :
     (algebraMap ℤ (ZMod p)) ∘ (b.repr x) = (basis_zmodp_algebra O p b).repr (x mod p) := by
   unfold basis_zmodp_algebra
@@ -470,8 +470,8 @@ lemma ideal_span_eq_smul_top :
     Ideal.span ({↑p } : Set O) = (↑p : O) • (⊤ : Submodule O O) := by
   exact (smul_top_eq_span_singleton (p : O)).symm
 
-/-- If the reduction of `a` in `O/ pO` is in `Ip / pO` (as the image of `Ip` through the
-  reduction map), then `a` is in `Ip`·  -/
+/-- If the reduction of `a` in `O/ pO` is in `Ip / pO` (as the image of `Ip` through the reduction
+  map), then `a` is in `Ip`· -/
 lemma in_radical_of_in_radical_mod {a : O} :
      (a mod'' p) ∈ (Ip mod''' p) → a ∈ Ip := by
   intro hrad
@@ -489,10 +489,10 @@ lemma in_radical_mod_of_mod_eq  (b1 : Ip mod''' p) (b : O) :
 
 variable [Nontrivial O] [Module.Free ℤ O]
 
- /-- If `O` has rank `m + n` and `{b₁, …, bₘ, b'₁, …, b'ₙ}` are elements in `O` such that
- their image in `O / pO` is a `(ZMod p)`-basis, and the reductions of `{b₁, …, bₘ}`
- are a `(ZMod p)`-basis for the subspace `Iₚ / pO`, then the reductions of
- `{b₁, …, bₘ, p • b'₁, …, p • b'ₙ}` in `Iₚ / pIₚ` are a `(ZMod p)`-basis for this space· -/
+ /-- If `O` has rank `m + n` and `{b₁, …, bₘ, b'₁, …, b'ₙ}` are elements in `O` such that their
+ image in `O / pO` is a `(ZMod p)`-basis, and the reductions of `{b₁, …, bₘ}` are a `(ZMod p)`-basis
+ for the subspace `Iₚ / pO`, then the reductions of `{b₁, …, bₘ, p • b'₁, …, p • b'ₙ}` in `Iₚ / pIₚ`
+ are a `(ZMod p)`-basis for this space· -/
 noncomputable def basis_radical_of_basis_radical_mod [IsTorsionFree ℤ O]{n m : ℕ}
     [Nonempty (Fin m ⊕ Fin n)](b : Fin m → O ) (b' : Fin n → O )
     (b1 : Basis (Fin m) (ZMod p) (Ip mod''' p))
@@ -677,8 +677,8 @@ lemma basis_radical_of_linear_independent_ker_im_in_Ip [IsTorsionFree ℤ O]
     refine Ideal.mul_mem_left _ _ ?_
     exact Ideal.le_radical ((p_smul_top' O ↑p _ ).2 ⟨b' c, rfl⟩)
 
-/-- The coordinates of the image of `∑ sᵢ • bᵢ + ∑ tⱼ • (p * b'ⱼ)` in `Iₚ / pO`
-  with respect to the basis `basis_radical_of_linear_independent_ker_im`·  -/
+/-- The coordinates of the image of `∑ sᵢ • bᵢ + ∑ tⱼ • (p * b'ⱼ)` in `Iₚ / pO` with respect to the
+  basis `basis_radical_of_linear_independent_ker_im`· -/
 lemma basis_radical_of_linear_independent_ker_im_in_repr [IsTorsionFree ℤ O]
     {n m j : ℕ}[Nonempty (Fin m ⊕ Fin n)]
     (b : Fin m → O ) (b' : Fin n → O )(v : Fin m → R) (v' : Fin n → R )
@@ -947,9 +947,8 @@ lemma ker_map_to_end_lin_eq_bot_of_rad_eq_smul
   exact NeZero.natCast_ne p ℤ
 
 omit [Nontrivial O] [Module.Free ℤ O] in
-/-- A way to certify that the kernel of `map_to_end_lin` is trivial by, essentially,
-  looking at the entries of the matrix representations of the image of a tuple `v`
-  of elements in `O`· -/
+/-- A way to certify that the kernel of `map_to_end_lin` is trivial by, essentially, looking at the
+  entries of the matrix representations of the image of a tuple `v` of elements in `O`· -/
 lemma ker_map_to_end_lin_eq_bot_of_mul_ne_zero' {τ₁ τ₂: Type*} [Fintype τ₁] [Fintype τ₂]
     (v : τ₁ → O ) (w : τ₂ → O)
     (br : Basis τ₁ (ZMod p) R) (b : Basis τ₂ (ZMod p) (Ip mod' p)) (hw' : ∀ i, w i  ∈ Ip  )
@@ -966,9 +965,9 @@ lemma ker_map_to_end_lin_eq_bot_of_mul_ne_zero' {τ₁ τ₂: Type*} [Fintype τ
   exact h
 
 omit [Nontrivial O] [Module.Free ℤ O] in
-/-- A way to certify that the kernel of `map_to_end_lin` is trivial by
-  looking at the image of a tuple `v` of elements in `O`, and evaluating the
-  endomorphisms at an element `w` in `Iₚ /pIₚ ` · -/
+/-- A way to certify that the kernel of `map_to_end_lin` is trivial by looking at the image of a
+  tuple `v` of elements in `O`, and evaluating the endomorphisms at an element `w` in `Iₚ /pIₚ ` ·
+  -/
 lemma ker_map_to_end_lin_eq_bot_of_mul_ne_zero_of_single_eval {τ₁ τ₂: Type*} [Fintype τ₁]
   [Fintype τ₂] (v : τ₁ → O ) (w : O) (hw : w ∈ Ip )
     (br : Basis τ₁ (ZMod p) R) (b : Basis τ₂ (ZMod p) (Ip mod' p))

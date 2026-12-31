@@ -22,10 +22,10 @@ minimal polynomial of `a`, and `φ` is real exactly when `φ a` is real.
   real exactly when its image lies in `ℝ`.
 * `NumberField.ComplexEmbedding.ne_and_mk_eq_iff_eq_conjugate` (LMFDB `nf.embedding`): complex
   embeddings come in conjugate pairs, the embeddings of a complex place.
-* `NumberField.ComplexEmbedding.ext_of_adjoin_eq_top`: for `K = ℚ(a)`, two embeddings that agree
-  at `a` are equal.
-* `NumberField.ComplexEmbedding.isReal_iff_apply_mem_range` (LMFDB `nf.embedding`): for
-  `K = ℚ(a)`, an embedding `φ` is real exactly when `φ a` is real.
+* `NumberField.ComplexEmbedding.ext_of_adjoin_eq_top`: for `K = ℚ(a)`, two embeddings that agree at
+  `a` are equal.
+* `NumberField.ComplexEmbedding.isReal_iff_apply_mem_range` (LMFDB `nf.embedding`): for `K = ℚ(a)`,
+  an embedding `φ` is real exactly when `φ a` is real.
 -/
 
 open scoped IntermediateField
@@ -77,8 +77,8 @@ variable (φ) in
 lemma coe_equivRootSet_apply (ha : ℚ⟮a⟯ = ⊤) : (equivRootSet a ha φ : ℂ) = φ a :=
   rfl
 
-/-- **An embedding of `K = ℚ(a)` is real exactly when its value at `a` is real**
-(LMFDB `nf.embedding`): `φ` is real if `z = φ a ∈ ℝ` and complex if `z ∉ ℝ`. -/
+/-- **An embedding of `K = ℚ(a)` is real exactly when its value at `a` is real** (LMFDB
+`nf.embedding`): `φ` is real if `z = φ a ∈ ℝ` and complex if `z ∉ ℝ`. -/
 lemma isReal_iff_apply_mem_range (ha : ℚ⟮a⟯ = ⊤) : IsReal φ ↔ φ a ∈ Set.range ((↑) : ℝ → ℂ) := by
   refine ⟨fun h ↦ isReal_iff_range_subset.mp h ⟨a, rfl⟩, fun ⟨r, hr⟩ ↦ isReal_iff.mpr ?_⟩
   refine ext_of_adjoin_eq_top ha ?_

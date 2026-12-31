@@ -16,8 +16,8 @@ field `K(x)[Y] / (Y² + h(x)Y - f(x))` of the equation. Away from characteristic
 square, `x` and `w = 2y + h(x)` satisfy the simplified equation `w² = 4f(x) + h(x)²`, a model of the
 form `y² = f(x)`, and the function fields of the two equations are isomorphic.
 
-This covers the hyperelliptic curves of every genus `g ≥ 2` whose 2-to-1 map is defined over `K`.
-A hyperelliptic curve over `K` in the sense of `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver`
+This covers the hyperelliptic curves of every genus `g ≥ 2` whose 2-to-1 map is defined over `K`. A
+hyperelliptic curve over `K` in the sense of `AlgebraicGeometry.Scheme.IsHyperellipticCurveOver`
 only has such a map over an algebraic closure of `K`; over `K`, its canonical map is 2-to-1 onto a
 curve of genus zero, which is not formalised, and a curve of genus zero with a rational point is
 `ℙ¹_K` (Tau Ceti's
@@ -25,16 +25,16 @@ curve of genus zero, which is not formalised, and a curve of genus zero with a r
 
 ## Main definitions
 
-* `HyperellipticEquation.simplifiedAlgEquiv` (LMFDB `g2c.simple_equation`): away from
-  characteristic two, the function field of an equation is that of its simplified equation.
+* `HyperellipticEquation.simplifiedAlgEquiv` (LMFDB `g2c.simple_equation`): away from characteristic
+  two, the function field of an equation is that of its simplified equation.
 
 ## Main results
 
-* `HyperellipticEquation.IsWeierstrassCoordinates.simplified` (LMFDB `ag.hyperelliptic_curve`):
-  away from characteristic two, completing the square gives Weierstrass coordinates `x`,
-  `2y + h(x)` for the simplified equation `y² = 4f(x) + h(x)²`.
-* `AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates` (LMFDB `ag.hyperelliptic_curve`):
-  a smooth proper geometrically integral curve of genus `g` with a 2-to-1 map `π` to `ℙ¹_K` has
+* `HyperellipticEquation.IsWeierstrassCoordinates.simplified` (LMFDB `ag.hyperelliptic_curve`): away
+  from characteristic two, completing the square gives Weierstrass coordinates `x`, `2y + h(x)` for
+  the simplified equation `y² = 4f(x) + h(x)²`.
+* `AlgebraicGeometry.Scheme.Hom.exists_isWeierstrassCoordinates` (LMFDB `ag.hyperelliptic_curve`): a
+  smooth proper geometrically integral curve of genus `g` with a 2-to-1 map `π` to `ℙ¹_K` has
   Weierstrass coordinates whose first coordinate is the pullback of the coordinate of `ℙ¹_K`.
 * `AlgebraicGeometry.Scheme.Hom.exists_hyperellipticEquation_algEquiv_functionField` (LMFDB
   `ag.hyperelliptic_curve`): its function field is that of a Weierstrass equation of genus `g`.
@@ -44,8 +44,8 @@ curve of genus zero, which is not formalised, and a curve of genus zero with a r
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Section 6.2.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Section
+  6.2.
 -/
 
 open Polynomial TauCeti AlgebraicGeometry Scheme
@@ -74,9 +74,9 @@ lemma IsWeierstrassCoordinates.simplified (hW : E.IsWeierstrassCoordinates x y) 
 
 variable (E) [Invertible (2 : K)] [Fact (Irreducible E.equationPolynomial)] in
 /-- The isomorphism over `K` from the function field of an equation `y² + h(x)y = f(x)` to that of
-its simplified equation `y² = 4f(x) + h(x)²` (LMFDB `g2c.simple_equation`), away from
-characteristic two, sending `x` to `x` and `2y + h(x)` to the class of `Y`: both equations define
-the same curve. -/
+its simplified equation `y² = 4f(x) + h(x)²` (LMFDB `g2c.simple_equation`), away from characteristic
+two, sending `x` to `x` and `2y + h(x)` to the class of `Y`: both equations define the same curve.
+-/
 noncomputable def simplifiedAlgEquiv : E.FunctionField ≃ₐ[K] E.simplified.FunctionField :=
   E.isWeierstrassCoordinates.simplified.algEquiv.symm
 
@@ -86,10 +86,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 /-- **A curve with a 2-to-1 map to the projective line has Weierstrass coordinates** (LMFDB
 `ag.hyperelliptic_curve`): if a smooth proper geometrically integral curve `X` of genus `g` over `K`
-has a dominant `K`-morphism `π : X ⟶ ℙ¹_K` of degree two, then the pullback `x` of the coordinate
-of `ℙ¹_K` and some `y ∈ K(X)` are Weierstrass coordinates for an equation `y² + h(x)y = f(x)` with
-`deg h ≤ g + 1` and `deg f ≤ 2g + 2`, in every characteristic. The genus is
-`dim_K H¹(X, 𝒪_X)`. -/
+has a dominant `K`-morphism `π : X ⟶ ℙ¹_K` of degree two, then the pullback `x` of the coordinate of
+`ℙ¹_K` and some `y ∈ K(X)` are Weierstrass coordinates for an equation `y² + h(x)y = f(x)` with
+`deg h ≤ g + 1` and `deg f ≤ 2g + 2`, in every characteristic. The genus is `dim_K H¹(X, 𝒪_X)`. -/
 lemma exists_isWeierstrassCoordinates (hπ : π.functionFieldDegree = 2)
     (hg : Module.finrank K (Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = g) :
     ∃ (E : HyperellipticEquation g K) (y : X.functionField),
@@ -105,8 +104,8 @@ lemma exists_isWeierstrassCoordinates (hπ : π.functionFieldDegree = 2)
 /-- **A curve with a 2-to-1 map to the projective line has a Weierstrass model** (LMFDB
 `ag.hyperelliptic_curve`): if a smooth proper geometrically integral curve `X` of genus `g` over `K`
 has a dominant `K`-morphism `π : X ⟶ ℙ¹_K` of degree two, then its function field is isomorphic over
-`K` to that of a Weierstrass equation `y² + h(x)y = f(x)` with `deg h ≤ g + 1` and
-`deg f ≤ 2g + 2`, in every characteristic. -/
+`K` to that of a Weierstrass equation `y² + h(x)y = f(x)` with `deg h ≤ g + 1` and `deg f ≤ 2g + 2`,
+in every characteristic. -/
 lemma exists_hyperellipticEquation_algEquiv_functionField (hπ : π.functionFieldDegree = 2)
     (hg : Module.finrank K (Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = g) :
     ∃ E : HyperellipticEquation g K, Nonempty (E.FunctionField ≃ₐ[K] X.functionField) :=

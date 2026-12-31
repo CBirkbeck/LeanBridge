@@ -8,9 +8,9 @@ import TauCeti.Algebra.Lie.Symplectic.Killing
 # The diagonal Cartan subalgebra of the symplectic Lie algebra
 
 The diagonal matrices `diag(d, -d)` form a Cartan subalgebra `H` of the symplectic Lie algebra
-`𝔰𝔭(2g, ℂ) = Symplectic.sp (Fin g) ℂ`, and this file computes the root system of `H`: the
-roots are the `ε_a - ε_b`, where `ε_{inl i} = εᵢ` and `ε_{inr i} = -εᵢ`, and the simple roots
-`εᵢ - εᵢ₊₁`, `2 ε_g` give a base.
+`𝔰𝔭(2g, ℂ) = Symplectic.sp (Fin g) ℂ`, and this file computes the root system of `H`: the roots are
+the `ε_a - ε_b`, where `ε_{inl i} = εᵢ` and `ε_{inr i} = -εᵢ`, and the simple roots `εᵢ - εᵢ₊₁`,
+`2 ε_g` give a base.
 
 ## Main definitions
 

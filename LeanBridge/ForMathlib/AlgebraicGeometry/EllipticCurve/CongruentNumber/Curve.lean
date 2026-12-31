@@ -13,8 +13,8 @@ hypotenuse `Z` of area `n` gives the rational point `(Z² / 4, Z (X² - Y²) / 8
 `y`-coordinate is not `0` because `2` is not the square of a rational. Conversely, a rational point
 `(x, y)` of `E_n` with `y ≠ 0` gives the triangle with sides `|x² - n²| / |y|`, `|2 n x| / |y|` and
 `(x² + n²) / |y|`, of area `n`. So a positive rational `n` is congruent if and only if `E_n(ℚ)` has
-a point with `y ≠ 0` (LMFDB `ec.congruent_number_problem`). The points of `E_n(ℚ)` with `y = 0`
-are `(0, 0)` and `(± n, 0)`, the points of order `2`; hence `n` is congruent as soon as `E_n(ℚ)` is
+a point with `y ≠ 0` (LMFDB `ec.congruent_number_problem`). The points of `E_n(ℚ)` with `y = 0` are
+`(0, 0)` and `(± n, 0)`, the points of order `2`; hence `n` is congruent as soon as `E_n(ℚ)` is
 infinite.
 
 The point of a triangle is twice the rational point `(X (X + Z) / 2, X² (X + Z) / 2)`, so only
@@ -48,10 +48,10 @@ isogenous to `E_1`, which has conductor `32`.
   are units.
 * `WeierstrassCurve.equation_congruentNumberCurve_triangle`: the point of a triangle lies on `E_n`.
 * `WeierstrassCurve.congruentNumberCurve_triangle_y_ne_zero`: its `y`-coordinate is not `0`.
-* `WeierstrassCurve.two_nsmul_congruentNumberHalfPoint`: the point of a triangle is twice a
-  rational point.
-* `WeierstrassCurve.exists_two_nsmul_eq_some_congruentNumberCurve_iff`: a rational point `(x, y)`
-  of `E_n` is twice a rational point if and only if `x`, `x - n` and `x + n` are all squares.
+* `WeierstrassCurve.two_nsmul_congruentNumberHalfPoint`: the point of a triangle is twice a rational
+  point.
+* `WeierstrassCurve.exists_two_nsmul_eq_some_congruentNumberCurve_iff`: a rational point `(x, y)` of
+  `E_n` is twice a rational point if and only if `x`, `x - n` and `x + n` are all squares.
 * `WeierstrassCurve.two_nsmul_congruentNumberCurve_six`: the knowl's example, `2 (-3, 9)` on `E_6`
   is the point of the triangle `(3, 4, 5)`.
 * `Rat.isCongruentNumber_of_equation`: a rational point of `E_n` with `y ≠ 0` gives a triangle.
@@ -119,9 +119,9 @@ lemma equation_congruentNumberCurve_triangle (h₁ : X ^ 2 + Y ^ 2 = Z ^ 2) (h�
   rw [equation_congruentNumberCurve_iff]
   linear_combination Z ^ 2 / 64 * (X ^ 2 + Y ^ 2 + Z ^ 2) * h₁ - Z ^ 2 / 16 * (X * Y + 2 * n) * h₂
 
-/-- **The point of a triangle is not of order `2`**: for rationals `X`, `Y`, `Z` with
-`X² + Y² = Z²` and `X Y = 2 n ≠ 0`, the `y`-coordinate `Z (X² - Y²) / 8` is not `0`, since
-`X² = Y²` would give `(Z / X)² = 2`. -/
+/-- **The point of a triangle is not of order `2`**: for rationals `X`, `Y`, `Z` with `X² + Y² = Z²`
+and `X Y = 2 n ≠ 0`, the `y`-coordinate `Z (X² - Y²) / 8` is not `0`, since `X² = Y²` would give
+`(Z / X)² = 2`. -/
 lemma congruentNumberCurve_triangle_y_ne_zero (hn : n ≠ 0) (h₁ : X ^ 2 + Y ^ 2 = Z ^ 2)
     (h₂ : X * Y = 2 * n) : Z * (X ^ 2 - Y ^ 2) / 8 ≠ 0 := by
   have hX : X ≠ 0 :=
@@ -138,11 +138,10 @@ lemma congruentNumberCurve_triangle_y_ne_zero (hn : n ≠ 0) (h₁ : X ^ 2 + Y ^
     linear_combination h + h₁
   exact absurd h2 (by norm_num)
 
-/-- The rational point `(Z² / 4, Z (X² - Y²) / 8)` of the congruent number curve `E_n` attached to
-a rational right triangle with legs `X`, `Y` and hypotenuse `Z` of area `n ≠ 0`, that is to
-rationals with `X² + Y² = Z²` and `X Y = 2 n` (LMFDB `ec.congruent_number_curve`). It is not a
-point of order `2`, as its `y`-coordinate is not `0`
-(`congruentNumberCurve_triangle_y_ne_zero`). -/
+/-- The rational point `(Z² / 4, Z (X² - Y²) / 8)` of the congruent number curve `E_n` attached to a
+rational right triangle with legs `X`, `Y` and hypotenuse `Z` of area `n ≠ 0`, that is to rationals
+with `X² + Y² = Z²` and `X Y = 2 n` (LMFDB `ec.congruent_number_curve`). It is not a point of order
+`2`, as its `y`-coordinate is not `0` (`congruentNumberCurve_triangle_y_ne_zero`). -/
 def congruentNumberPoint (hn : n ≠ 0) (h₁ : X ^ 2 + Y ^ 2 = Z ^ 2) (h₂ : X * Y = 2 * n) :
     (congruentNumberCurve n).toAffine.Point :=
   .some (Z ^ 2 / 4) (Z * (X ^ 2 - Y ^ 2) / 8) <|
@@ -195,8 +194,8 @@ lemma two_nsmul_congruentNumberHalfPoint (hn : n ≠ 0) (h₁ : X ^ 2 + Y ^ 2 = 
 /-- **The points of `2 E_n(ℚ)`** (LMFDB `ec.congruent_number_curve`): for a rational `n ≠ 0`, a
 rational point `(x, y)` of `E_n` is twice a rational point if and only if `x`, `x - n` and `x + n`
 are all squares. Twice a point `(x₁, y₁)` with `y₁ ≠ 0` has `x = ((x₁² + n²) / (2 y₁))²`,
-`x - n = ((x₁² - 2 n x₁ - n²) / (2 y₁))²` and `x + n = ((x₁² + 2 n x₁ - n²) / (2 y₁))²`.
-Conversely, if `x = a²`, `x - n = b²` and `x + n = c²`, then `(x, y)` is the point of the triangle
+`x - n = ((x₁² - 2 n x₁ - n²) / (2 y₁))²` and `x + n = ((x₁² + 2 n x₁ - n²) / (2 y₁))²`. Conversely,
+if `x = a²`, `x - n = b²` and `x + n = c²`, then `(x, y)` is the point of the triangle
 `(c - b, c + b, ± 2 a)`, which is twice a rational point. -/
 lemma exists_two_nsmul_eq_some_congruentNumberCurve_iff (hn : n ≠ 0)
     (h : (congruentNumberCurve n).toAffine.Nonsingular x y) :
@@ -265,8 +264,8 @@ namespace Rat
 
 variable {n x y : ℚ}
 
-/-- **A rational point off `y = 0` gives a triangle**: if `(x, y)` is a rational point of `E_n`
-with `y ≠ 0`, for a positive rational `n`, then `n` is the area of the right triangle with legs
+/-- **A rational point off `y = 0` gives a triangle**: if `(x, y)` is a rational point of `E_n` with
+`y ≠ 0`, for a positive rational `n`, then `n` is the area of the right triangle with legs
 `|x² - n²| / |y|`, `|2 n x| / |y|` and hypotenuse `(x² + n²) / |y|`. -/
 lemma isCongruentNumber_of_equation (hn : 0 < n)
     (h : (congruentNumberCurve n).toAffine.Equation x y) (hy : y ≠ 0) : n.IsCongruentNumber := by
@@ -301,8 +300,8 @@ lemma isCongruentNumber_iff_exists_equation (hn : 0 < n) :
   exact ⟨_, _, equation_congruentNumberCurve_triangle h₁ h₂',
     congruentNumberCurve_triangle_y_ne_zero hn.ne' h₁ h₂'⟩
 
-/-- **If `E_n(ℚ)` is infinite, then `n` is congruent**: the points of `E_n(ℚ)` that give no
-triangle are the point at infinity and the points `(0, 0)` and `(± n, 0)` of order `2`. -/
+/-- **If `E_n(ℚ)` is infinite, then `n` is congruent**: the points of `E_n(ℚ)` that give no triangle
+are the point at infinity and the points `(0, 0)` and `(± n, 0)` of order `2`. -/
 lemma isCongruentNumber_of_infinite (hn : 0 < n)
     (h : Infinite (congruentNumberCurve n).toAffine.Point) : n.IsCongruentNumber := by
   by_contra hc

@@ -6,8 +6,8 @@ import TauCeti.RingTheory.Polynomial.Eisenstein.DiscreteValuationRing
 /-!
 # The totally ramified extensions `ℚ_p(p^{1/e})`
 
-The field `ℚ_p(p^{1/e})` is obtained by adjoining a root of `X^e − p` to `ℚ_p`, as Tau Ceti's
-worked example `TauCeti.DyadicSqrtTwo` adjoins one of `X² − 2` to `ℚ₂`. For `e ≥ 1` it carries the
+The field `ℚ_p(p^{1/e})` is obtained by adjoining a root of `X^e − p` to `ℚ_p`, as Tau Ceti's worked
+example `TauCeti.DyadicSqrtTwo` adjoins one of `X² − 2` to `ℚ₂`. For `e ≥ 1` it carries the
 structure of a nonarchimedean local field extending `ℚ_p` given by Tau Ceti's
 `TauCeti.algebraicExtensionValuativeRel`. The polynomial `X^e − p` is Eisenstein at `p`, so by Tau
 Ceti's results on Eisenstein extensions the extension has degree `e`, its generator `p^{1/e}` is a
@@ -34,9 +34,9 @@ namespace LeanBridge
 
 variable (p e : ℕ) [Fact p.Prime]
 
-/-- The local field `ℚ_p(p^{1/e})`, obtained by adjoining a root of `X^e − p` to `ℚ_p`. For
-`e ≥ 1` it carries the structure of a nonarchimedean local field extending `ℚ_p` given by Tau
-Ceti's `TauCeti.algebraicExtensionValuativeRel`. -/
+/-- The local field `ℚ_p(p^{1/e})`, obtained by adjoining a root of `X^e − p` to `ℚ_p`. For `e ≥ 1`
+it carries the structure of a nonarchimedean local field extending `ℚ_p` given by Tau Ceti's
+`TauCeti.algebraicExtensionValuativeRel`. -/
 def PadicRadical : Type :=
   AdjoinRoot (X ^ e - C (p : ℚ_[p]))
 

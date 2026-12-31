@@ -8,8 +8,8 @@ The LMFDB (knowl `shimcurve`) forms the double coset space
 points of the full level `N` Shimura curve, on which a subgroup `H` of level `N` of the enhanced
 group `Aut_{±μ}(O) ⋉ Ô^×` acts, and the Shimura curve `X_H` is the coarse space of the quotient
 stack `[H \ X(O;N)^big]`, whose complex points are `H \ X(O;N)^big(ℂ)`. The action is not spelled
-out by the knowl: an element `h` acts on `X(O;N)^big(ℂ)` by right translation
-`[z, b] ↦ [z, b y⁻¹]` by any lift `y ∈ B̂^×` of its image `f(h) ∈ B̂^× / ℚ^×` under the homomorphism
+out by the knowl: an element `h` acts on `X(O;N)^big(ℂ)` by right translation `[z, b] ↦ [z, b y⁻¹]`
+by any lift `y ∈ B̂^×` of its image `f(h) ∈ B̂^× / ℚ^×` under the homomorphism
 `f : Aut_{±μ}(O) ⋉ Ô^× → B̂^× / ℚ^×`, `(w, x) ↦ w x`, of
 `LeanBridge.ForMathlib.NumberTheory.ShimuraCurve.AdelicEllipticPoint`. It is well defined, since `y`
 normalizes `Γ(Ô, N)` and `ℚ^× ⊆ B^×` acts trivially on `ℋ^±`.
@@ -24,9 +24,9 @@ The algebraic curves over `ℚ` of Shimura and Deligne, the quotient stack and i
 not formalised: the orbits `H \ X(O;N)^big(ℂ)` are taken as the definition of `X_H(ℂ)`. The
 stabilizer group of a point `[z, b]` is the stabilizer of `(z, b)` in `B^× × K_H` modulo the
 rational scalars, which act trivially, that is, the stabilizer of `z` in the group of the component
-through `[z, b]` acting on `ℋ^±`, of order `1`, `2`, `3`, `4` or `6`. It does not depend on `N`.
-The stabilizer in `H` of the class of `[z, b]` in `X(O;N)^big(ℂ)` is not used: modulo the kernel of
-the action it is this group for `N ≥ 3` (not proved here), but not for `N ≤ 2`, where `Γ(Ô, N)` has
+through `[z, b]` acting on `ℋ^±`, of order `1`, `2`, `3`, `4` or `6`. It does not depend on `N`. The
+stabilizer in `H` of the class of `[z, b]` in `X(O;N)^big(ℂ)` is not used: modulo the kernel of the
+action it is this group for `N ≥ 3` (not proved here), but not for `N ≤ 2`, where `Γ(Ô, N)` has
 fixed points; for instance `H = Ô^×`, of level `1`, acts trivially on `X(O;1)^big(ℂ)`.
 
 ## Main definitions

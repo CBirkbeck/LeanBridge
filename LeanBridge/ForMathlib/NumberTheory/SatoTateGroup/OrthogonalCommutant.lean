@@ -14,8 +14,8 @@ has its rows in the cups.
 ## Main definitions
 
 * `SatoTateGroup.slotRep`: the action of the permutations of the slots on the tensors.
-* `SatoTateGroup.IsCupAt`: a tensor which is the Kronecker delta of two slots, times a tensor of
-  the others.
+* `SatoTateGroup.IsCupAt`: a tensor which is the Kronecker delta of two slots, times a tensor of the
+  others.
 * `SatoTateGroup.brauerMatrix`: the operator of a perfect matching of the slots of two tensor
   powers.
 * `SatoTateGroup.operatorTensor`: the tensor of an operator between tensor powers.
@@ -91,8 +91,8 @@ lemma commute_slotRep_tensorRep (σ : Perm P) (A : Matrix I I ℂ) (f : (P → I
 
 variable [DecidableEq I] {P' : Type u} [Fintype P']
 
-/-- The operator of a perfect matching of the slots of the target and of the source, a
-**Brauer diagram**. -/
+/-- The operator of a perfect matching of the slots of the target and of the source, a **Brauer
+diagram**. -/
 def brauerMatrix (π : PerfectMatching (P' ⊕ P)) : Matrix (P' → I) (P → I) ℂ :=
   of fun a b ↦ matchingTensor π (Sum.elim a b)
 
@@ -185,8 +185,8 @@ lemma tensorRep_mulVec_operatorTensor {A : Matrix (Fin d) (Fin d) ℂ} (hA : A *
   rw [h₂, hF, h₁, Matrix.mul_assoc, ← tensorRep_mul, hA, tensorRep_one, Matrix.mul_one]
   rfl
 
-/-- **An operator between tensor powers commuting with `O(d)` is a combination of Brauer
-diagrams.** -/
+/-- **An operator between tensor powers commuting with `O(d)` is a combination of Brauer diagrams.**
+-/
 lemma eq_sum_smul_brauerMatrix (hw : Even w) {F : Matrix (P' → Fin d) (P → Fin d) ℂ}
     (hF : ∀ g : ambientGroup w d, tensorRep (g : Matrix (Fin d) (Fin d) ℂ) * F =
       F * tensorRep (g : Matrix (Fin d) (Fin d) ℂ)) :

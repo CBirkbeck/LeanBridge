@@ -6,14 +6,14 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # LMFDB level-1 modular form `1.24.a.a` (one of two Galois-conjugate cusp forms in S₂₄)
 
-The Hecke field is `K = ℚ(α)` with minimal polynomial `α² - 1080 α - 20468736 = 0`. The two
-roots are `α = 540 ± 12√144169`. The LMFDB labels `1.24.a.a` and `1.24.a.b` denote the two
-Galois conjugates (we pick the `+` sign here).
+The Hecke field is `K = ℚ(α)` with minimal polynomial `α² - 1080 α - 20468736 = 0`. The two roots
+are `α = 540 ± 12√144169`. The LMFDB labels `1.24.a.a` and `1.24.a.b` denote the two Galois
+conjugates (we pick the `+` sign here).
 
-The form decomposes as `f = f_rat + α · f_irrat` where `f_rat` and `f_irrat` are level-1
-weight-24 modular forms with rational coefficients in `(E₄, E₆)`. Each is certified by the
-existing rational framework; the LMFDB-published `c_n = c_n^(0) + α · c_n^(1)` is then matched
-by `linear_combination` against the minimal-polynomial relation.
+The form decomposes as `f = f_rat + α · f_irrat` where `f_rat` and `f_irrat` are level-1 weight-24
+modular forms with rational coefficients in `(E₄, E₆)`. Each is certified by the existing rational
+framework; the LMFDB-published `c_n = c_n^(0) + α · c_n^(1)` is then matched by `linear_combination`
+against the minimal-polynomial relation.
 -/
 
 namespace LeanBridge.QExpansion
@@ -33,8 +33,8 @@ lemma β_24_sq : β_24 ^ 2 = 144169 := by
       Real.sq_sqrt (by positivity : (0 : ℝ) ≤ 144169)]
   norm_num
 
-/-- `α = 540 + 12 √144169`, a root of `x² - 1080 x - 20468736 = 0`.
-This is the Hecke eigenvalue `a₂` of the LMFDB form `1.24.a.a`. -/
+/-- `α = 540 + 12 √144169`, a root of `x² - 1080 x - 20468736 = 0`. This is the Hecke eigenvalue
+`a₂` of the LMFDB form `1.24.a.a`. -/
 noncomputable def α_24 : ℂ := 540 + 12 * β_24
 
 lemma α_24_minpoly : α_24 ^ 2 - 1080 * α_24 - 20468736 = 0 := by
@@ -131,8 +131,8 @@ lemma lmfdb_1_24_a_a_coeff_decomp (n : ℕ) :
 
 /-! ## Sturm-bound certificates
 
-Sturm bound for weight 24: ⌊24/12⌋ + 1 = 3. The first 3 q-coefficients of `1.24.a.a` are
-`[0, 1, α]` where `α` is our `α_24`. -/
+Sturm bound for weight 24: ⌊24/12⌋ + 1 = 3. The first 3 q-coefficients of `1.24.a.a` are `[0, 1, α]`
+where `α` is our `α_24`. -/
 
 /-- `c_0 = 0` (cusp form). -/
 example :
@@ -199,10 +199,10 @@ lemma lmfdb_1_24_a_a_qExpansion_coeff_two :
     show (evalEisList f_irrat_24_polyData 3).getD 2 0 = (1 : ℚ) from by decide +kernel]
   push_cast; ring
 
-/-- **Uniqueness theorem**. Any level-1 weight-24 modular form `f` whose first three
-q-coefficients are `[0, 1, α_24]` (the Sturm-bound-many published values for `1.24.a.a`)
-is equal to our explicit construction `lmfdb_1_24_a_a`. Proven via
-`ModularForm.eq_of_sturm_bound_levelOne` (Sturm bound for level-1 modular forms). -/
+/-- **Uniqueness theorem**. Any level-1 weight-24 modular form `f` whose first three q-coefficients
+are `[0, 1, α_24]` (the Sturm-bound-many published values for `1.24.a.a`) is equal to our explicit
+construction `lmfdb_1_24_a_a`. Proven via `ModularForm.eq_of_sturm_bound_levelOne` (Sturm bound for
+level-1 modular forms). -/
 theorem identifies_lmfdb_1_24_a_a (f : ModularForm 𝒮ℒ 24)
     (h_0 : (PowerSeries.coeff (R := ℂ) 0) (qExpansion 1 (f : ℍ → ℂ)) = 0)
     (h_1 : (PowerSeries.coeff (R := ℂ) 1) (qExpansion 1 (f : ℍ → ℂ)) = 1)

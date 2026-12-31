@@ -13,22 +13,22 @@ Let `V` be an irreducible complex representation of a finite group `G` with char
 `m` of `χ` over `F` (`FDRep.schurIndex`, LMFDB `group.representation.schur_index`) is the least
 degree `[E : F(χ)]` of a field `F(χ) ⊆ E ⊆ ℂ` over which `V` is realized. This file proves the
 classical theorem that `m` divides the multiplicity of `χ` in every character afforded over `F`
-(Isaacs, Corollary 10.2): an irreducible representation over `F` containing `χ` has character
-`m ψ`, where `ψ = ∑ σ ∘ χ` is the sum of the Galois conjugates of `χ` over `F`, over the
-embeddings `σ` of `F(χ)` into `ℂ` (`FDRep.galoisOrbitSum`). The Schur index is positive, since `V`
-is realized over `F(ζ)` for a root of unity `ζ` by Brauer's theorem, and restricting the scalars of
-a realization of degree `m` affords `m ψ` over `F`. So the characters afforded over `F` are the sums
-of the `m ψ`, and `c ψ` is afforded over `F` exactly when `m` divides `c`: exactly `m` copies of
-the `F`-valued character `ψ` are needed to produce a representation with matrix entries in `F`
-(LMFDB `group.min_faithful_linear`). Over `ℚ`, `ψ` is the irreducible rational character
+(Isaacs, Corollary 10.2): an irreducible representation over `F` containing `χ` has character `m ψ`,
+where `ψ = ∑ σ ∘ χ` is the sum of the Galois conjugates of `χ` over `F`, over the embeddings `σ` of
+`F(χ)` into `ℂ` (`FDRep.galoisOrbitSum`). The Schur index is positive, since `V` is realized over
+`F(ζ)` for a root of unity `ζ` by Brauer's theorem, and restricting the scalars of a realization of
+degree `m` affords `m ψ` over `F`. So the characters afforded over `F` are the sums of the `m ψ`,
+and `c ψ` is afforded over `F` exactly when `m` divides `c`: exactly `m` copies of the `F`-valued
+character `ψ` are needed to produce a representation with matrix entries in `F` (LMFDB
+`group.min_faithful_linear`). Over `ℚ`, `ψ` is the irreducible rational character
 `FDRep.rationalCharacter`, and over `ℝ` the real orbit sum `FDRep.realCharacter`.
 
 The proof follows Isaacs (Chapter 10) and Serre (§12.2) and avoids the Wedderburn decomposition of
 the group algebra. Let `U` be an irreducible representation over `F`. A maximal subfield `L` of its
 equivariant endomorphisms makes it an absolutely irreducible representation `X` over `L`, with
-character `Tr_{L/F} ∘ χ_X` (`EndomorphismSubfield.lean`), so `ℂ ⊗_F U` is the sum of the
-irreducible representations with characters `τ ∘ χ_X` over the embeddings `τ : L → ℂ`. If `V` is
-one of them, `X` realizes `V` over `E = τ(L)`, and the character of `U` is `[E : F(χ)] ψ`, since
+character `Tr_{L/F} ∘ χ_X` (`EndomorphismSubfield.lean`), so `ℂ ⊗_F U` is the sum of the irreducible
+representations with characters `τ ∘ χ_X` over the embeddings `τ : L → ℂ`. If `V` is one of them,
+`X` realizes `V` over `E = τ(L)`, and the character of `U` is `[E : F(χ)] ψ`, since
 `Tr_{E/F}(x) = [E : F(χ)] Tr_{F(χ)/F}(x)` for `x ∈ F(χ)`. The conjugates `σ ∘ χ` being distinct
 irreducible characters, `ℂ ⊗_F U` contains `V` exactly `[E : F(χ)] ≥ m` times. Two irreducible
 representations over `F` containing `V` are isomorphic, by Schur's lemma applied to a nonzero
@@ -42,31 +42,30 @@ theorem every multiplicity of `V` over `F` is a multiple of `c`. One of them is 
 
 ## Main results
 
-* `FDRep.algebraMap_trace_eq_galoisOrbitSum` (LMFDB `group.min_faithful_linear`): `ψ` has values
-  in `F`, its value at `g` being the trace from `F(χ)` to `F` of `χ(g)`.
+* `FDRep.algebraMap_trace_eq_galoisOrbitSum` (LMFDB `group.min_faithful_linear`): `ψ` has values in
+  `F`, its value at `g` being the trace from `F(χ)` to `F` of `χ(g)`.
 * `FDRep.schurIndex_ne_zero`: the Schur index over `F` is positive.
-* `FDRep.algebraMap_character_eq_schurIndex_mul_galoisOrbitSum`: an irreducible representation
-  over `F` containing `V` has character `m ψ`.
+* `FDRep.algebraMap_character_eq_schurIndex_mul_galoisOrbitSum`: an irreducible representation over
+  `F` containing `V` has character `m ψ`.
 * `FDRep.schurIndex_dvd_finrank_hom_baseChange` (Isaacs, Corollary 10.2; LMFDB
   `group.min_faithful_linear`): the Schur index divides the multiplicity of `V` in `ℂ ⊗_F U` for
   every representation `U` over `F`.
 * `FDRep.exists_character_eq_mul_galoisOrbitSum_iff`: `c ψ` is afforded over `F` exactly when
   `m ∣ c`.
-* `FDRep.exists_character_eq_iff_mem_closure`: the characters afforded over `F` are the sums of
-  the `m ψ`.
-* `FDRep.galoisOrbitSum_rat`, `FDRep.galoisOrbitSum_real`: over `ℚ` and `ℝ`, `ψ` is the
-  irreducible rational character and the real orbit sum.
-* `FDRep.schurIndex_real_pos`: the Schur index over `ℝ` of every complex representation is
-  positive.
-* `FDRep.exists_character_eq_schurIndex_mul_realCharacter` (LMFDB `group.min_faithful_linear`):
-  `m` copies of the real orbit sum are afforded over `ℝ`, for `m` the Schur index over `ℝ`.
+* `FDRep.exists_character_eq_iff_mem_closure`: the characters afforded over `F` are the sums of the
+  `m ψ`.
+* `FDRep.galoisOrbitSum_rat`, `FDRep.galoisOrbitSum_real`: over `ℚ` and `ℝ`, `ψ` is the irreducible
+  rational character and the real orbit sum.
+* `FDRep.schurIndex_real_pos`: the Schur index over `ℝ` of every complex representation is positive.
+* `FDRep.exists_character_eq_schurIndex_mul_realCharacter` (LMFDB `group.min_faithful_linear`): `m`
+  copies of the real orbit sum are afforded over `ℝ`, for `m` the Schur index over `ℝ`.
 * `FDRep.exists_character_eq_mul_rationalCharacter_iff`,
   `FDRep.exists_character_eq_mul_realCharacter_iff`: the multiples of the irreducible rational
   character afforded over `ℚ`, and of the real orbit sum afforded over `ℝ`, are those by multiples
   of the Schur index.
 * `FDRep.exists_character_eq_iff_mem_closure_rationalCharacter`,
-  `FDRep.exists_character_eq_iff_mem_closure_realCharacter` (LMFDB `group.min_faithful_linear`):
-  the characters afforded over `ℚ` are the sums of Schur index multiples of irreducible rational
+  `FDRep.exists_character_eq_iff_mem_closure_realCharacter` (LMFDB `group.min_faithful_linear`): the
+  characters afforded over `ℚ` are the sums of Schur index multiples of irreducible rational
   characters, and those afforded over `ℝ` the sums of Schur index multiples of real orbit sums.
 * `FDRep.isLeast_schurIndex_rationalCharacter`, `FDRep.isLeast_schurIndex_realCharacter` (LMFDB
   `group.min_faithful_linear`): exactly Schur index many copies are needed, over `ℚ` and over `ℝ`.
@@ -131,17 +130,17 @@ lemma finrank_hom_baseChange (X Y : FDRep F G) :
     ← scalar_product_char_eq_finrank_equivariant]
   simp
 
-/-- **A representation over a subfield realizing an irreducible complex representation is
-absolutely irreducible**: its equivariant endomorphisms are the scalars. -/
+/-- **A representation over a subfield realizing an irreducible complex representation is absolutely
+irreducible**: its equivariant endomorphisms are the scalars. -/
 lemma finrank_hom_self_eq_one_of_iso [Simple V] {W : FDRep F G}
     (e : FDRep.of (Representation.baseChange ℂ W.ρ) ≅ V) : finrank F (W ⟶ W) = 1 := by
   rw [← finrank_hom_baseChange, (Linear.homCongr ℂ e e).finrank_eq,
     finrank_endomorphism_simple_eq_one]
 
-/-- **The conjugates of an absolutely irreducible character are irreducible**: for a
-representation `X` over a field `L` whose equivariant endomorphisms are the scalars, and a field
-embedding `τ : L → ℂ`, the function `τ ∘ χ_X` is the character of an irreducible complex
-representation, being a virtual character of norm `1` and positive degree. -/
+/-- **The conjugates of an absolutely irreducible character are irreducible**: for a representation
+`X` over a field `L` whose equivariant endomorphisms are the scalars, and a field embedding
+`τ : L → ℂ`, the function `τ ∘ χ_X` is the character of an irreducible complex representation, being
+a virtual character of norm `1` and positive degree. -/
 lemma exists_simple_character_eq_comp {L : Type} [Field L] {X : FDRep L G}
     (hX : finrank L (X ⟶ X) = 1) (τ : L →+* ℂ) :
     ∃ Y : FDRep ℂ G, Simple Y ∧ Y.character = τ ∘ X.character := by
@@ -274,8 +273,8 @@ lemma algebraMap_trace_character_eq {E : IntermediateField F ℂ} [FiniteDimensi
   rw [hx, trace_inclusion, nsmul_eq_mul, map_mul, map_natCast, algebraMap_trace_eq_galoisOrbitSum]
 
 /-- **A multiple of the orbit sum of `χ` afforded over `F` contains `χ` that many times**: if the
-character of `U` is `d` times the sum of the embeddings of `F(χ)` into `ℂ` applied to `χ`, then
-`V` occurs `d` times in `ℂ ⊗_F U`. The conjugates `σ ∘ χ` are irreducible characters, distinct for
+character of `U` is `d` times the sum of the embeddings of `F(χ)` into `ℂ` applied to `χ`, then `V`
+occurs `d` times in `ℂ ⊗_F U`. The conjugates `σ ∘ χ` are irreducible characters, distinct for
 distinct embeddings `σ` since `F(χ)` is generated by the values of `χ`, so only `σ = id`
 contributes. -/
 lemma finrank_hom_baseChange_eq_of_isRealizedOver [Simple V] {E : IntermediateField F ℂ}
@@ -309,11 +308,11 @@ lemma finrank_hom_baseChange_eq_of_isRealizedOver [Simple V] {E : IntermediateFi
 
 /-- **An irreducible representation over `F` containing `V` contains it `[E : F(χ)]` times, with
 character `[E : F(χ)] ψ`, for a field `E` over which `V` is realized** (Isaacs, Chapter 10; Serre,
-§12.2), where `ψ` is the sum of the embeddings of `F(χ)` into `ℂ` applied to `χ`. A maximal
-subfield `L` of its equivariant endomorphisms makes it an absolutely irreducible representation `X`
-over `L` with character `Tr_{L/F} ∘ χ_X`, so its scalar extension to `ℂ` is the sum of the
-irreducible representations with characters `τ ∘ χ_X` over the embeddings `τ : L → ℂ`. One of them
-is `V`, and `X` realizes `V` over the image `E = τ(L)`. -/
+§12.2), where `ψ` is the sum of the embeddings of `F(χ)` into `ℂ` applied to `χ`. A maximal subfield
+`L` of its equivariant endomorphisms makes it an absolutely irreducible representation `X` over `L`
+with character `Tr_{L/F} ∘ χ_X`, so its scalar extension to `ℂ` is the sum of the irreducible
+representations with characters `τ ∘ χ_X` over the embeddings `τ : L → ℂ`. One of them is `V`, and
+`X` realizes `V` over the image `E = τ(L)`. -/
 lemma exists_relfinrank_eq_finrank_hom_baseChange [Simple V] {U : FDRep F G} [Simple U]
     (hU : 0 < finrank ℂ (V ⟶ FDRep.of (Representation.baseChange ℂ U.ρ))) :
     ∃ E : IntermediateField F ℂ, V.characterField F ≤ E ∧ V.IsRealizedOver F E ∧
@@ -401,10 +400,10 @@ lemma exists_finiteDimensional_relfinrank_eq_schurIndex (hm : 0 < V.schurIndex F
     rw [← hd, ← relfinrank_bot_left, ← relfinrank_bot_left, relfinrank_mul_relfinrank bot_le hE]
   exact ⟨E, Module.finite_of_finrank_pos <| hrank ▸ Nat.mul_pos finrank_pos hm, hE, hd, hV⟩
 
-/-- **Schur index many copies of the orbit sum of `χ` are afforded over `F`**: for a positive
-Schur index `m` of `χ` over `F`, `m` times the sum of the embeddings of `F(χ)` into `ℂ` applied to
-`χ` is the character of a representation over `F`, obtained by restricting the scalars of a
-realization of `V` over a field of degree `m` over `F(χ)`. -/
+/-- **Schur index many copies of the orbit sum of `χ` are afforded over `F`**: for a positive Schur
+index `m` of `χ` over `F`, `m` times the sum of the embeddings of `F(χ)` into `ℂ` applied to `χ` is
+the character of a representation over `F`, obtained by restricting the scalars of a realization of
+`V` over a field of degree `m` over `F(χ)`. -/
 lemma exists_character_eq_schurIndex_mul_galoisOrbitSum (hm : 0 < V.schurIndex F) : ∃ U : FDRep F G,
     ∀ g, algebraMap F ℂ (U.character g) = V.schurIndex F * V.galoisOrbitSum F g := by
   rcases exists_finiteDimensional_relfinrank_eq_schurIndex V hm with ⟨E, _, hE, hd, W, ⟨e⟩⟩
@@ -412,9 +411,9 @@ lemma exists_character_eq_schurIndex_mul_galoisOrbitSum (hm : 0 < V.schurIndex F
     rw [hU g, algebraMap_trace_character_eq V hE e g, hd]
 
 /-- **An irreducible representation over `F` containing `V` contains it Schur index many times**
-(Isaacs, Chapter 10): it contains `V` exactly `[E : F(χ)] ≥ m` times for a field `E` realizing
-`V`, so that the Schur index `m` is positive. Restricting the scalars of a realization of `V` over
-a field of degree `m` over `F(χ)` gives a representation over `F` containing `V` exactly `m` times,
+(Isaacs, Chapter 10): it contains `V` exactly `[E : F(χ)] ≥ m` times for a field `E` realizing `V`,
+so that the Schur index `m` is positive. Restricting the scalars of a realization of `V` over a
+field of degree `m` over `F(χ)` gives a representation over `F` containing `V` exactly `m` times,
 and the irreducible representations over `F` containing `V` all contain it equally often, so that
 this number divides `m`. -/
 lemma finrank_hom_baseChange_eq_schurIndex [Simple V] {U : FDRep F G} [Simple U]
@@ -465,8 +464,8 @@ lemma exists_character_eq_mul_galoisOrbitSum_iff [Simple V] (c : ℕ) :
   ring1
 
 /-- **The characters afforded over `F` are the sums of Schur index multiples of orbit sums**
-(Isaacs, Chapter 10; LMFDB `group.min_faithful_linear`): a function `θ : G → ℂ` is the character
-of a representation over `F` exactly when it is a sum of functions `m ψ`, for `χ` an irreducible
+(Isaacs, Chapter 10; LMFDB `group.min_faithful_linear`): a function `θ : G → ℂ` is the character of
+a representation over `F` exactly when it is a sum of functions `m ψ`, for `χ` an irreducible
 complex character, `m` its Schur index over `F` and `ψ` the sum of its Galois conjugates over `F`.
 The character of an irreducible representation over `F` is one of them, and `m ψ` is afforded over
 `F` by restriction of scalars. -/
@@ -542,10 +541,10 @@ lemma galoisOrbitSum_real : V.galoisOrbitSum ℝ = V.realCharacter := by
 
 /-- **Schur index many copies of the real orbit sum are afforded over `ℝ`** (LMFDB
 `group.min_faithful_linear`, `group.representation.schur_index`): for a complex representation `V`
-with character `χ` and Schur index `m` over `ℝ`, the multiple `m ψ` of the real orbit sum `ψ` of
-`χ` (`χ`, or `χ + χ̄` when `χ` is not real valued) is the character of a representation over `ℝ`,
-obtained by restricting the scalars of a realization of `V` over a field of degree `m` over
-`ℝ(χ)`. -/
+with character `χ` and Schur index `m` over `ℝ`, the multiple `m ψ` of the real orbit sum `ψ` of `χ`
+(`χ`, or `χ + χ̄` when `χ` is not real valued) is the character of a representation over `ℝ`,
+obtained by restricting the scalars of a realization of `V` over a field of degree `m` over `ℝ(χ)`.
+-/
 lemma exists_character_eq_schurIndex_mul_realCharacter :
     ∃ U : FDRep ℝ G, ∀ g, (U.character g : ℂ) = V.schurIndex ℝ * V.realCharacter g := by
   simpa only [galoisOrbitSum_real, Complex.coe_algebraMap] using
@@ -564,30 +563,30 @@ lemma exists_character_eq_mul_rationalCharacter_iff [Simple V] (c : ℕ) :
 
 /-- **Exactly the multiples of the real orbit sum by multiples of the Schur index are afforded over
 `ℝ`** (Isaacs, Corollary 10.2; LMFDB `group.min_faithful_linear`): for an irreducible complex
-representation `V` with character `χ` and Schur index `m` over `ℝ`, `c` times the real orbit sum
-`ψ` of `χ` is the character of a representation over `ℝ` exactly when `m` divides `c`. -/
+representation `V` with character `χ` and Schur index `m` over `ℝ`, `c` times the real orbit sum `ψ`
+of `χ` is the character of a representation over `ℝ` exactly when `m` divides `c`. -/
 lemma exists_character_eq_mul_realCharacter_iff [Simple V] (c : ℕ) :
     (∃ U : FDRep ℝ G, ∀ g, (U.character g : ℂ) = c * V.realCharacter g) ↔ V.schurIndex ℝ ∣ c := by
   simpa only [galoisOrbitSum_real, Complex.coe_algebraMap] using
     exists_character_eq_mul_galoisOrbitSum_iff (F := ℝ) V c
 
-/-- **The characters afforded over `ℚ` are the sums of Schur index multiples of irreducible
-rational characters** (Isaacs, Chapter 10; LMFDB `group.min_faithful_linear`): a function
-`θ : G → ℂ` is the character of a representation with matrix entries in `ℚ` exactly when it is a
-sum of functions `m ψ`, for `ψ` the sum of the Galois conjugates of an irreducible complex character
-`χ` and `m` the Schur index of `χ` over `ℚ`. So the characters afforded over `ℚ` are determined by
-the character table and the Schur indices over `ℚ`. -/
+/-- **The characters afforded over `ℚ` are the sums of Schur index multiples of irreducible rational
+characters** (Isaacs, Chapter 10; LMFDB `group.min_faithful_linear`): a function `θ : G → ℂ` is the
+character of a representation with matrix entries in `ℚ` exactly when it is a sum of functions
+`m ψ`, for `ψ` the sum of the Galois conjugates of an irreducible complex character `χ` and `m` the
+Schur index of `χ` over `ℚ`. So the characters afforded over `ℚ` are determined by the character
+table and the Schur indices over `ℚ`. -/
 lemma exists_character_eq_iff_mem_closure_rationalCharacter (θ : G → ℂ) :
     (∃ U : FDRep ℚ G, ∀ g, (U.character g : ℂ) = θ g) ↔ θ ∈ AddSubmonoid.closure
       {ψ | ∃ W : FDRep ℂ G, Simple W ∧ ∀ g, ψ g = W.schurIndex ℚ * W.rationalCharacter g} := by
   simpa only [galoisOrbitSum_rat, eq_ratCast] using exists_character_eq_iff_mem_closure (F := ℚ) θ
 
 /-- **The characters afforded over `ℝ` are the sums of Schur index multiples of real orbit sums**
-(Isaacs, Chapter 10; LMFDB `group.min_faithful_linear`): a function `θ : G → ℂ` is the character
-of a representation with matrix entries in `ℝ` exactly when it is a sum of functions `m ψ`, for `ψ`
-the real orbit sum of an irreducible complex character `χ` and `m` the Schur index of `χ` over `ℝ`.
-So the characters afforded over `ℝ` are determined by the character table and the Schur indices
-over `ℝ`. -/
+(Isaacs, Chapter 10; LMFDB `group.min_faithful_linear`): a function `θ : G → ℂ` is the character of
+a representation with matrix entries in `ℝ` exactly when it is a sum of functions `m ψ`, for `ψ` the
+real orbit sum of an irreducible complex character `χ` and `m` the Schur index of `χ` over `ℝ`. So
+the characters afforded over `ℝ` are determined by the character table and the Schur indices over
+`ℝ`. -/
 lemma exists_character_eq_iff_mem_closure_realCharacter (θ : G → ℂ) :
     (∃ U : FDRep ℝ G, ∀ g, (U.character g : ℂ) = θ g) ↔ θ ∈ AddSubmonoid.closure
       {ψ | ∃ W : FDRep ℂ G, Simple W ∧ ∀ g, ψ g = W.schurIndex ℝ * W.realCharacter g} := by
@@ -596,8 +595,8 @@ lemma exists_character_eq_iff_mem_closure_realCharacter (θ : G → ℂ) :
 
 /-- **Exactly Schur index many copies of the irreducible rational character are needed over `ℚ`**
 (LMFDB `group.min_faithful_linear`): the least positive `c` such that `c` times the sum `ψ` of the
-Galois conjugates of an irreducible complex character `χ` is the character of a representation
-with matrix entries in `ℚ` is the Schur index of `χ` over `ℚ`. -/
+Galois conjugates of an irreducible complex character `χ` is the character of a representation with
+matrix entries in `ℚ` is the Schur index of `χ` over `ℚ`. -/
 lemma isLeast_schurIndex_rationalCharacter [Simple V] : IsLeast
     {c : ℕ | 0 < c ∧ ∃ U : FDRep ℚ G, ∀ g, (U.character g : ℂ) = c * V.rationalCharacter g}
     (V.schurIndex ℚ) :=
@@ -606,8 +605,8 @@ lemma isLeast_schurIndex_rationalCharacter [Simple V] : IsLeast
 
 /-- **Exactly Schur index many copies of the real orbit sum are needed over `ℝ`** (LMFDB
 `group.min_faithful_linear`): the least positive `c` such that `c` times the real orbit sum `ψ` of
-an irreducible complex character `χ` is the character of a representation with matrix entries in
-`ℝ` is the Schur index of `χ` over `ℝ`. -/
+an irreducible complex character `χ` is the character of a representation with matrix entries in `ℝ`
+is the Schur index of `χ` over `ℝ`. -/
 lemma isLeast_schurIndex_realCharacter [Simple V] : IsLeast
     {c : ℕ | 0 < c ∧ ∃ U : FDRep ℝ G, ∀ g, (U.character g : ℂ) = c * V.realCharacter g}
     (V.schurIndex ℝ) :=

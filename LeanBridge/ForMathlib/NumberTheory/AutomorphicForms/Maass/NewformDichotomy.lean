@@ -13,11 +13,11 @@ The even and odd parts of `F` have the same eigenvalues of `T_p` for the primes 
 them is zero or a cusp newform with the spectral parameter `R` of `F`. So it is enough that an even
 and an odd cusp newform with the same `R` never have the same Hecke eigenvalues. If they had, the
 `L`-functions `L⁺` and `L⁻` of the two normalised newforms would satisfy `L⁺ D⁺ = L⁻ D⁻`, where `D⁺`
-and `D⁻` are products of factors `1 - a(p) p^{-s}` over the primes `p ∣ N`. Now let
-`s₀ = -iR - 2k`, `k ∈ ℕ`. The Gamma factor `Γ_ℝ(s + iR)` of `L⁺` has a pole at `s₀`, so that by the
-functional equation `L⁺` vanishes at `s₀` to a higher order than at `1 - s₀`. The Gamma factors of
-`L⁻` have no pole at `s₀`, and `L⁻` vanishes to the same order at `s₀` and at `1 - s₀`. For large
-`k`, `D⁺` and `D⁻` have no zeros at these two points, which is a contradiction
+and `D⁻` are products of factors `1 - a(p) p^{-s}` over the primes `p ∣ N`. Now let `s₀ = -iR - 2k`,
+`k ∈ ℕ`. The Gamma factor `Γ_ℝ(s + iR)` of `L⁺` has a pole at `s₀`, so that by the functional
+equation `L⁺` vanishes at `s₀` to a higher order than at `1 - s₀`. The Gamma factors of `L⁻` have no
+pole at `s₀`, and `L⁻` vanishes to the same order at `s₀` and at `1 - s₀`. For large `k`, `D⁺` and
+`D⁻` have no zeros at these two points, which is a contradiction
 (`UpperHalfPlane.IsMaassFrickeCoefficients.exists_LSeries_mul_prod_ne`).
 
 Hence what is known for even and for odd cusp newforms holds for every cusp newform `F`. The first
@@ -139,8 +139,8 @@ lemma IsMaassCuspNewform.maassParity_eq_one_iff (hF : IsMaassCuspNewform N R F) 
 /-- **A Maass cusp newform has `a(1) ≠ 0`** (LMFDB `portrait.maass`, `mf.maass.mwf.coefficients`),
 for its coefficients `a = maassCoefficients R F`. So every cusp newform `F` of weight `0` on `Γ₀(N)`
 with trivial character is a multiple of the normalised newform `F / a(1)`
-(`maassNormalisedNewform`), which is real-valued
-(`IsMaassCuspNewform.conj_maassNormalisedNewform`). -/
+(`maassNormalisedNewform`), which is real-valued (`IsMaassCuspNewform.conj_maassNormalisedNewform`).
+-/
 lemma IsMaassCuspNewform.maassCoefficients_one_ne_zero (hF : IsMaassCuspNewform N R F) :
     maassCoefficients R (F ∘ ofComplex) 1 ≠ 0 :=
   hF.isEvenMaassForm_or_isOddMaassForm.elim hF.maassCoefficients_one_ne_zero_of_even

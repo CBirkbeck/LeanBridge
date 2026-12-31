@@ -9,15 +9,14 @@ import LeanBridge.ForMathlib.Algebra.Polynomial.PolynomialsAsLists
 
 /-! # Irreducibility of polynomials
 
-We prove some results on irreducibility of polynomials over finite fields needed to prove
-Rabin's test. We formalize different versions of this certificate.
-We also prove a bound on the minimal degree of the factors of a polynomial based on
-reductions modulo primes. We formalize a certificate for polynomials over the integers
-based on degree analysis.
+We prove some results on irreducibility of polynomials over finite fields needed to prove Rabin's
+test. We formalize different versions of this certificate. We also prove a bound on the minimal
+degree of the factors of a polynomial based on reductions modulo primes. We formalize a certificate
+for polynomials over the integers based on degree analysis.
 
 ## Main results:
-- `natDegree_dvd_iff_dvd_X_pow_sub_X` : the irreducible factors of `X ^ q ^ n - X` are
-  the irreducible polynomials with degree dividing `n`.
+- `natDegree_dvd_iff_dvd_X_pow_sub_X` : the irreducible factors of `X ^ q ^ n - X` are the
+  irreducible polynomials with degree dividing `n`.
 - `irreducible_iff_dvd_X_pow_sub_X'` : statement used for Rabin's test.
 - `le_natDegree_of_partialSums` : bound on the degree of non-unit divisors of a polynomial, based on
   degree analysis.
@@ -26,14 +25,14 @@ based on degree analysis.
 - `IrreducibleCertificateIntPolynomial` : certifies irreducibility in `ℤ[X]` with degree analysis.
   Requires factorization information modulo primes. Uses list-based approach for polynomial
   arithemtic.
-- `CertificateIrreducibleZMod` : Based on Rabin's test, certifies irreducibility of
-  polynomials over `(ZMod p)`. Ranges through all divisors of the degree of the polynomial.
-- `CertificateIrreducibleZMod'` : a version of `CertificateIrreducibleZMod` which only ranges
-  over maximal proper divisors, but requires factorization data for the degree of the polynomial.
-- `CertificateIrreducibleZModList`: A version of `CertificateIrreducibleZMod` using the
-  list-based approach for polynomial arithmetic.
-- `CertificateIrreducibleZModList'`: A version of `CertificateIrreducibleZMod'` using the
-  list-based approach.  -/
+- `CertificateIrreducibleZMod` : Based on Rabin's test, certifies irreducibility of polynomials over
+  `(ZMod p)`. Ranges through all divisors of the degree of the polynomial.
+- `CertificateIrreducibleZMod'` : a version of `CertificateIrreducibleZMod` which only ranges over
+  maximal proper divisors, but requires factorization data for the degree of the polynomial.
+- `CertificateIrreducibleZModList`: A version of `CertificateIrreducibleZMod` using the list-based
+  approach for polynomial arithmetic.
+- `CertificateIrreducibleZModList'`: A version of `CertificateIrreducibleZMod'` using the list-based
+  approach. -/
 
 open BigOperators Polynomial Ideal Quotient
 
@@ -181,8 +180,8 @@ lemma isCoprime_X_pow_sub_X_of_dvd_of_maximal_dvd
         (dvd_pow_pow_sub_self_of_dvd (haux)))
 
 variable (f) [DecidableEq F] in
-/-- A version of `irreducible_iff_dvd_X_pow_sub_X` which only ranges through maximal proper
-  divisors of the degree of `f`. This is the statament used for Rabin's test. -/
+/-- A version of `irreducible_iff_dvd_X_pow_sub_X` which only ranges through maximal proper divisors
+  of the degree of `f`. This is the statament used for Rabin's test. -/
 lemma irreducible_iff_dvd_X_pow_sub_X' (hd : 0 < f.natDegree) :
     Irreducible f ↔
     f ∣ (X ^ ((Fintype.card F) ^ (f.natDegree)) - X) ∧
@@ -211,8 +210,8 @@ end IrreducibilityTheory
 
 section DegreeAnalysisTheory
 
-/-- If `a` divides `f`, there is a multiset of factors of `f` such that the
-  degree of `a` is the sum of the degrees of the factors in this set.  -/
+/-- If `a` divides `f`, there is a multiset of factors of `f` such that the degree of `a` is the sum
+  of the degrees of the factors in this set. -/
 lemma natDegree_eq_sum_natDegree_factors_of_dvd {R : Type*} [CommRing R] [IsDomain R]
     [DecidableEq R] [UniqueFactorizationMonoid R] [NormalizationMonoid R] (f a : R[X]) (hfz : f ≠ 0)
     (hdvd : a ∣ f) : ∃ (S : Multiset R[X]), S ≤ UniqueFactorizationMonoid.normalizedFactors f ∧
@@ -285,8 +284,8 @@ lemma multisetSum_mem_partialSums {R : Type*} [AddCommMonoid R] (S : Multiset R)
   exact List.mem_map_of_mem hL2
 
 /-- If `a` divides `f` and `σ : R →+* K` maps the leading coefficient of `f` to a non-zero element,
-  then the degree of `a` is contained in the list of partial sums of the degrees of the factors
-  of `f`. -/
+  then the degree of `a` is contained in the list of partial sums of the degrees of the factors of
+  `f`. -/
 lemma natDegree_in_partialSums {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
     [UniqueFactorizationMonoid R] [NormalizationMonoid R] (f a : Polynomial R) (hdvd : a ∣ f)
     (K : Type*) [CommRing K] [IsDomain K] [DecidableEq K] [UniqueFactorizationMonoid K]
@@ -412,9 +411,9 @@ lemma irreducible_of_partialSums (f : Polynomial ℤ) (n : ℕ) (hf : Monic f) (
   exact hL
 
 /-- For `f` primitive and a finite set of primes such that the leading coefficient of `f` is not
-  zero modulo those primes, if the minimal element (excluding zero) of the
-  intersection of the lists of partial sums of the degrees of the factors of `f` modulo those primes
-  is equal to `d`, then any non-unit divisor of `f` has degree greater or equal to `d`. -/
+  zero modulo those primes, if the minimal element (excluding zero) of the intersection of the lists
+  of partial sums of the degrees of the factors of `f` modulo those primes is equal to `d`, then any
+  non-unit divisor of `f` has degree greater or equal to `d`. -/
 lemma le_natDegree_of_partialSums (f : Polynomial ℤ) (d : ℕ) (hf : f.IsPrimitive) (m : ℕ) [NeZero m]
     (p : Fin m → ℕ) [∀ i, Fact $ Nat.Prime (p i)] (L : Fin m → List ℕ)
     (hmf : ∀ i, (algebraMap ℤ (ZMod (p i))) (f.leadingCoeff) ≠ 0)
@@ -443,8 +442,8 @@ lemma le_natDegree_of_partialSums (f : Polynomial ℤ) (d : ℕ) (hf : f.IsPrimi
   · exfalso
     exact hdz h2.2
 
-/-- The list of degrees of the normalized factors of `ofList l` is obtained from the lengths of
-  the lists corresponding to irreducible polynomials that when multiplied together equal `l`. -/
+/-- The list of degrees of the normalized factors of `ofList l` is obtained from the lengths of the
+  lists corresponding to irreducible polynomials that when multiplied together equal `l`. -/
 lemma natDegree_list_factors_of_lists {K : Type u} [Field K] [DecidableEq K] (l : List K) (m : ℕ)
     (F : Fin m → List K) (deg : Fin m → ℕ) (hl : ∀ i, (F i).length = deg i + 1)
     (hirr : ∀ i, Irreducible (ofList (F i))) (hm : ∀ i, (F i).getLast ((List.ne_nil_of_length_pos
@@ -482,8 +481,8 @@ purpose later.  -/
 
 /-- A certificate for the irreducibility of `T` using lists, based on degree analysis:
   - `n` is the length of the tuple of primes.
-  - `p` is a tuple of primes such that the leading coefficient of `T` is non-zero modulo
-      every `p i`.
+  - `p` is a tuple of primes such that the leading coefficient of `T` is non-zero modulo every
+      `p i`.
   - `d` is the degree of the polynomial.
   - `m` is the tuple with the number of irreducible factors of `f` modulo primes in `p`.
   - `F` has the irreducible factors of `f` modulo primes in `p` (as lists).
@@ -581,8 +580,8 @@ To prove irreducibility of polynomials over `(ZMod p)` we form a certificate bas
 `irreducible_iff_dvd_X_pow_sub_X`. In order to prove `f ∣ X ^ n - X` we use repeated `t`-powering,
 often taking `t = 2`, and provide certifying polynomials at each step.  -/
 
-/-- Takes a function `Fin n → ℕ` and interprets it as a list of digits of a number in base `t`.
-We use this instead of `Nat.ofDigits` to control for the number of digits.  -/
+/-- Takes a function `Fin n → ℕ` and interprets it as a list of digits of a number in base `t`. We
+use this instead of `Nat.ofDigits` to control for the number of digits. -/
 def FnToNat {n : ℕ} (t : ℕ) (b : Fin n → ℕ) : ℕ := ∑ i, (b i) * (t ^ (i : ℕ))
 
 lemma FnToNat_eval_single {n : ℕ}(t : ℕ)(j : Fin n):
@@ -594,8 +593,8 @@ lemma FnToNat_eval_single {n : ℕ}(t : ℕ)(j : Fin n):
   simp only [mul_eq_zero]
   simp only [hx, ↓reduceIte, pow_eq_zero_iff', ne_eq, true_or]
 
-/-- The `square-and-multiply`-type algorithm. Gives a way to prove `x ^ n` by
-  providing a list `y` with intermediate steps. -/
+/-- The `square-and-multiply`-type algorithm. Gives a way to prove `x ^ n` by providing a list `y`
+  with intermediate steps. -/
 lemma square_and_multiply_algorithm {R : Type*} [Monoid R] {s t : ℕ} (y : Fin (s + 1) → R)
     (bit : Fin (s + 1) → ℕ) (x : R) (hs : y (Fin.last s) = x ^ (bit (Fin.last s) : ℕ))
     (hmul : ∀ (i : Fin s),
@@ -699,9 +698,9 @@ lemma certificate_aux' (p n t s : ℕ) [NeZero n] [hp : Fact $ Nat.Prime p] (f :
 - `h` tuple with the values of `X ^ p ^ i (mod f)` for `0 ≤ i ≤ n`
 - `g` and `h'` certifiy the steps in the`t`-power-and-multiply algorithm to find `hᵢ ^ p mod f`.
 
-The degree of the polynomials needed in the certificate is at most `2 * n * (t - 1)`.
-The number of polynomials required is `2 * n * logₜ(p) + 3 * n`· Sometimes it might be advantageous
-to take `t = p` because computing `p`-powers is easy in characteristic `p`.  -/
+The degree of the polynomials needed in the certificate is at most `2 * n * (t - 1)`. The number of
+polynomials required is `2 * n * logₜ(p) + 3 * n`· Sometimes it might be advantageous to take
+`t = p` because computing `p`-powers is easy in characteristic `p`. -/
 structure CertificateIrreducibleZMod (p n t s : ℕ) [Fact $ Nat.Prime p] [NeZero n] (f : (ZMod p)[X])
     where
   hdeg : f.natDegree = n
@@ -741,9 +740,9 @@ lemma irreducible_of_CertificateIrreducibleZMod (p n t s: ℕ)[Fact $ Nat.Prime 
     convert C.hgcd ⟨m, hmlt1⟩ hmdvd
     rfl
 
-/-- Certificate for irreducibility of a polynomial `f` over `(ZMod p)`.
-This is the version of `CertificateIrreducibleZMod` in which `hgcd` only ranges through
-maximal proper divisors of `n`. This requires a factorization of `n`. -/
+/-- Certificate for irreducibility of a polynomial `f` over `(ZMod p)`. This is the version of
+`CertificateIrreducibleZMod` in which `hgcd` only ranges through maximal proper divisors of `n`.
+This requires a factorization of `n`. -/
 structure CertificateIrreducibleZMod' (p n t s : ℕ) [Fact $ Nat.Prime p] [NeZero n]
     (f : (ZMod p)[X]) where
   m : ℕ
@@ -800,8 +799,8 @@ lemma irreducible_of_CertificateIrreducibleZMod' (p n t s: ℕ)[Fact $ Nat.Prime
     · simp only [Fin.ofNat_eq_cast, Fin.val_natCast]
       rw [Nat.mod_eq_of_lt hmlt]
 
-/-- Certificate for irreducibility of a polynomial `f` over `(ZMod p)`.
-This is the version of `CertificateIrreducibleZMod` using lists, making the goals decidable.  -/
+/-- Certificate for irreducibility of a polynomial `f` over `(ZMod p)`. This is the version of
+`CertificateIrreducibleZMod` using lists, making the goals decidable. -/
 structure CertificateIrreducibleZModOfList (p n t s : ℕ) [Fact $ Nat.Prime p] [NeZero n]
   (l : List (ZMod p)) where
     hlen : l.length = n + 1
@@ -869,10 +868,10 @@ lemma irreducible_ofList_ofCertificateIrreducibleZModOfList {p n t s : ℕ} [Fac
        simp only [ofList_cons, ofList_nil, map_neg, map_one, mul_zero, add_zero,  neg_mul, one_mul]
        exact (sub_eq_add_neg _ _).symm }
 
-/-- Certificate for irreducibility of a polynomial `f` over `(ZMod p)`.
-This is the version of `CertificateIrreducibleZMod'` using lists, in which `hgcd` only ranges
-through maximal proper divisors of `n`. This requires a factorization of `n`. (See
-`CertificateIrreducibleZMod` for explanation). -/
+/-- Certificate for irreducibility of a polynomial `f` over `(ZMod p)`. This is the version of
+`CertificateIrreducibleZMod'` using lists, in which `hgcd` only ranges through maximal proper
+divisors of `n`. This requires a factorization of `n`. (See `CertificateIrreducibleZMod` for
+explanation). -/
 structure CertificateIrreducibleZModOfList' (p n t s : ℕ) [NeZero n] (l : List (ZMod p)) where
   m : ℕ
   P : Fin m → ℕ

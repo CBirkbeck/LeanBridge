@@ -12,13 +12,13 @@ so that `B_{1,χ} = 1/2` for the trivial character modulo `1`). These are the co
 Eisenstein series of weights `2` and `1` (LMFDB `cmf.eisenstein_series`).
 
 The value at `-1` is the value `ζ(-1, x) = -B₂(x) / 2` of the Hurwitz zeta function
-(`HurwitzZeta.hurwitzZeta_neg_nat`), summed over the residues. The value at `0` is the case of
-that formula that Mathlib leaves open. For an odd primitive `χ` it comes from the functional
-equation at `s = 1` (`ZMod.LFunction_one_sub`), which gives `L(0, χ) = -i τ(χ) L(1, χ̄) / π`,
-with the cotangent formula `L(1, χ̄) = π i τ(χ̄) B_{1,χ} / N`
+(`HurwitzZeta.hurwitzZeta_neg_nat`), summed over the residues. The value at `0` is the case of that
+formula that Mathlib leaves open. For an odd primitive `χ` it comes from the functional equation at
+`s = 1` (`ZMod.LFunction_one_sub`), which gives `L(0, χ) = -i τ(χ) L(1, χ̄) / π`, with the cotangent
+formula `L(1, χ̄) = π i τ(χ̄) B_{1,χ} / N`
 (`DirichletCharacter.two_mul_LFunction_one_eq_sum_mul_cot`,
-`DirichletCharacter.IsPrimitive.sum_inv_mul_pi_mul_cot`) and `τ(χ) τ(χ̄) = χ(-1) N`. For an even
-`χ` of modulus `N > 1` both sides vanish, and `L(0, 1) = ζ(0) = -1/2` at `N = 1`.
+`DirichletCharacter.IsPrimitive.sum_inv_mul_pi_mul_cot`) and `τ(χ) τ(χ̄) = χ(-1) N`. For an even `χ`
+of modulus `N > 1` both sides vanish, and `L(0, 1) = ζ(0) = -1/2` at `N = 1`.
 
 ## Main results
 
@@ -28,8 +28,8 @@ with the cotangent formula `L(1, χ̄) = π i τ(χ̄) B_{1,χ} / N`
 
 ## References
 
-* L. C. Washington, *Introduction to Cyclotomic Fields*, Graduate Texts in Mathematics 83,
-  Springer, 1997, Theorem 4.2.
+* L. C. Washington, *Introduction to Cyclotomic Fields*, Graduate Texts in Mathematics 83, Springer,
+  1997, Theorem 4.2.
 -/
 
 open Complex HurwitzZeta ZMod
@@ -41,8 +41,8 @@ namespace DirichletCharacter
 variable {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
 
 variable (χ) in
-/-- **The value of a Dirichlet `L`-function at `-1`**: `L(-1, χ) = -B_{2,χ} / 2` for every
-Dirichlet character `χ`. -/
+/-- **The value of a Dirichlet `L`-function at `-1`**: `L(-1, χ) = -B_{2,χ} / 2` for every Dirichlet
+character `χ`. -/
 lemma LFunction_neg_one_eq_generalizedBernoulli :
     χ.LFunction (-1) = -χ.generalizedBernoulli 2 / 2 := by
   have hζ (j : ZMod N) : hurwitzZeta (toAddCircle j) (-1) =
@@ -68,8 +68,8 @@ private lemma LFunction_const_mul (c : ℂ) (Φ : ZMod N → ℂ) (s : ℂ) :
   rw [ZMod.LFunction, ZMod.LFunction, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ ↦ by ring1
 
-/-- **The value of a primitive Dirichlet `L`-function at `0`**: `L(0, χ) = -B_{1,χ}` for a
-primitive character `χ`. -/
+/-- **The value of a primitive Dirichlet `L`-function at `0`**: `L(0, χ) = -B_{1,χ}` for a primitive
+character `χ`. -/
 lemma IsPrimitive.LFunction_zero_eq_generalizedBernoulli (hχ : χ.IsPrimitive) :
     χ.LFunction 0 = -χ.generalizedBernoulli 1 := by
   rcases eq_or_ne N 1 with rfl | hN

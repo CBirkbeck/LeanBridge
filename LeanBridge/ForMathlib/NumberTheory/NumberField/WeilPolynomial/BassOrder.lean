@@ -30,20 +30,20 @@ and the maximum Cohen–Macaulay type of its overorders; it is Bass exactly when
 * `Subalgebra.isBass_iff_maxCohenMacaulayType_eq_one`: an order is Bass if and only if the maximum
   Cohen–Macaulay type of its overorders is `1`, given that it has finitely many overorders, each of
   Cohen–Macaulay type at least `1`.
-* `Polynomial.hasBassFrobeniusOrder_iff_isGorenstein`: a maximal Frobenius order is Bass if and
-  only if it is Gorenstein.
+* `Polynomial.hasBassFrobeniusOrder_iff_isGorenstein`: a maximal Frobenius order is Bass if and only
+  if it is Gorenstein.
 -/
 
 namespace Subalgebra
 
 variable {K : Type*} [CommRing K] (R : Subalgebra ℤ K) {S : Subalgebra ℤ K}
 
-/-- The **overorders** (LMFDB `av.fq.order`) of an order `R` in an étale `ℚ`-algebra `K`: the
-orders of `K` containing `R`. They are the subrings of `K` between `R` and the maximal order `𝒪_K`
-of `K`, the integral closure of `ℤ` in `K`, which is how they are defined here: every order lies in
-`𝒪_K` (`Subalgebra.le_integralClosure_of_fg`), and a subring between two orders, which are free of
-full rank as abelian groups, is an order. They are finitely many, as `𝒪_K / R` is finite (not
-formalised here). The definition makes sense for any subring of a commutative ring. -/
+/-- The **overorders** (LMFDB `av.fq.order`) of an order `R` in an étale `ℚ`-algebra `K`: the orders
+of `K` containing `R`. They are the subrings of `K` between `R` and the maximal order `𝒪_K` of `K`,
+the integral closure of `ℤ` in `K`, which is how they are defined here: every order lies in `𝒪_K`
+(`Subalgebra.le_integralClosure_of_fg`), and a subring between two orders, which are free of full
+rank as abelian groups, is an order. They are finitely many, as `𝒪_K / R` is finite (not formalised
+here). The definition makes sense for any subring of a commutative ring. -/
 def overorders : Set (Subalgebra ℤ K) :=
   Set.Icc R (integralClosure ℤ K)
 
@@ -70,9 +70,9 @@ variable [Algebra ℚ K]
 
 variable (R) in
 /-- An order `R` in an étale `ℚ`-algebra `K` is **Gorenstein** (LMFDB `ag.cohen_macaulay_type`) if
-its Cohen–Macaulay type (`Subalgebra.cohenMacaulayType`) is `1`. For an order in a number field
-this is Tau Ceti's `TauCeti.GlobalNumberFields.NumberFieldOrder.IsGorenstein`, the invertibility of
-the trace dual (`TauCeti.GlobalNumberFields.NumberFieldOrder.isGorenstein_toSubalgebra_iff`). The
+its Cohen–Macaulay type (`Subalgebra.cohenMacaulayType`) is `1`. For an order in a number field this
+is Tau Ceti's `TauCeti.GlobalNumberFields.NumberFieldOrder.IsGorenstein`, the invertibility of the
+trace dual (`TauCeti.GlobalNumberFields.NumberFieldOrder.isGorenstein_toSubalgebra_iff`). The
 definition makes sense for any subring of a commutative `ℚ`-algebra. -/
 def IsGorenstein : Prop :=
   R.cohenMacaulayType = 1

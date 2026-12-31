@@ -43,8 +43,8 @@ private lemma ite_pos_mul_eq_add {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
 
 /-- The **signature** (LMFDB `nf.unit_signature_rank`) of a nonzero element `α` of `K`: the vector,
 indexed by the real places `w` of `K`, of the signs `sign(σ_w(α)) ∈ 𝔽₂` at the real embeddings
-`σ_w`, where `sign(x)` is `0` for `x > 0` and `1` for `x < 0`. It is additive in `α`, the product
-of two elements having the sum of their signatures. -/
+`σ_w`, where `sign(x)` is `0` for `x > 0` and `1` for `x < 0`. It is additive in `α`, the product of
+two elements having the sum of their signatures. -/
 noncomputable def elementSignature :
     Additive Kˣ →+ ({w : InfinitePlace K // w.IsReal} → ZMod 2) where
   toFun α w := if 0 < embedding_of_isReal w.2 (α.toMul : K) then 0 else 1
@@ -101,9 +101,9 @@ lemma coe_unitSignatureSpace :
 
 variable [NumberField K]
 
-/-- **The unit signature rank is the dimension of the space of signatures of units**
-(LMFDB `nf.unit_signature_rank`): `NumberField.unitSignatureRank K` is the dimension over `𝔽₂` of
-the subspace of `𝔽₂ ^ r₁` formed by the signatures of the units of `𝓞 K`. -/
+/-- **The unit signature rank is the dimension of the space of signatures of units** (LMFDB
+`nf.unit_signature_rank`): `NumberField.unitSignatureRank K` is the dimension over `𝔽₂` of the
+subspace of `𝔽₂ ^ r₁` formed by the signatures of the units of `𝓞 K`. -/
 lemma unitSignatureRank_eq_finrank :
     unitSignatureRank K = finrank (ZMod 2) (unitSignatureSpace K) := by
   have hcard : Nat.card (integerUnitSignatures (K := K)) = Nat.card (unitSignatureSpace K) := by

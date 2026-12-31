@@ -26,8 +26,8 @@ group `G`. If `F = K[x]/(f)`, then `#Aut(F/K)` is the number of roots of `f` in 
 ## Main results
 
 * `IsGalois.finrank_fixedField_stabilizer`: `[F : K] = |X|`.
-* `IsGalois.normalClosure_fixedField_stabilizer`: for a faithful action, the normal closure of
-  `F/K` in `L` is `L`.
+* `IsGalois.normalClosure_fixedField_stabilizer`: for a faithful action, the normal closure of `F/K`
+  in `L` is `L`.
 * `IsGalois.card_aut_fixedField_stabilizer`: `#Aut(F/K)` is the order of the centralizer of `G` in
   `Sym(X)`.
 * `Subgroup.exists_isGalois_range_eq`: every group of permutations of a finite set is the image of

@@ -6,11 +6,11 @@ import Mathlib.LinearAlgebra.Charpoly.Basic
 
 A Deligne module for the isogeny class of abelian varieties over `𝔽_q` with Weil polynomial `h` is a
 finitely generated free `ℤ`-module `M` with an endomorphism `F` of characteristic polynomial `h`
-that induces an action of the Frobenius order `ℤ[F, V]` on `M`. By Deligne, the category of
-ordinary abelian varieties over `𝔽_q` is equivalent to a category of Deligne modules, and by
-Centeleghe–Stix the same holds for the abelian varieties over `𝔽_p` whose Weil polynomials have no
-real roots; when `h` is squarefree, a Deligne module is a fractional `ℤ[F, V]`-ideal of the étale
-algebra `ℚ[F]`. None of these theorems is formalised here. As in
+that induces an action of the Frobenius order `ℤ[F, V]` on `M`. By Deligne, the category of ordinary
+abelian varieties over `𝔽_q` is equivalent to a category of Deligne modules, and by Centeleghe–Stix
+the same holds for the abelian varieties over `𝔽_p` whose Weil polynomials have no real roots; when
+`h` is squarefree, a Deligne module is a fractional `ℤ[F, V]`-ideal of the étale algebra `ℚ[F]`.
+None of these theorems is formalised here. As in
 `LeanBridge.ForMathlib.NumberTheory.NumberField.WeilPolynomial.FrobeniusOrder`, the Frobenius order
 is built from a Weil `q`-polynomial `h`.
 
@@ -32,14 +32,14 @@ variable {M : Type*} [AddCommGroup M] [Module.Free ℤ M] [Module.Finite ℤ M] 
   {F : Module.End ℤ M}
 
 variable (q h F) in
-/-- A finitely generated free `ℤ`-module `M` with an endomorphism `F` is a **Deligne module**
-(LMFDB `av.deligne_module`) for the isogeny class of abelian varieties over `𝔽_q` with Weil
-polynomial `h` if `F` has characteristic polynomial `h` and induces an action of the Frobenius
-order `ℤ[F, V]` of `h`: a ring homomorphism from `ℤ[F, V]` to the endomorphisms of `M` sending the
-Frobenius to `F`. Such an action makes `F` semisimple over `ℚ`, as the Frobenius of an abelian
-variety is, since the radical of `h` vanishes at the Frobenius of `ℤ[F, V]`. The LMFDB's `h` is the
-Weil polynomial of an isogeny class; here it is any Weil `q`-polynomial (which of them come from
-isogeny classes is Honda–Tate theory). -/
+/-- A finitely generated free `ℤ`-module `M` with an endomorphism `F` is a **Deligne module** (LMFDB
+`av.deligne_module`) for the isogeny class of abelian varieties over `𝔽_q` with Weil polynomial `h`
+if `F` has characteristic polynomial `h` and induces an action of the Frobenius order `ℤ[F, V]` of
+`h`: a ring homomorphism from `ℤ[F, V]` to the endomorphisms of `M` sending the Frobenius to `F`.
+Such an action makes `F` semisimple over `ℚ`, as the Frobenius of an abelian variety is, since the
+radical of `h` vanishes at the Frobenius of `ℤ[F, V]`. The LMFDB's `h` is the Weil polynomial of an
+isogeny class; here it is any Weil `q`-polynomial (which of them come from isogeny classes is
+Honda–Tate theory). -/
 structure IsDeligneModule : Prop where
   /-- The polynomial `h` is a Weil `q`-polynomial. -/
   isWeilPolynomial : h.IsWeilPolynomial q

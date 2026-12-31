@@ -4,22 +4,22 @@ import Mathlib.RingTheory.DedekindDomain.Factorization
 /-!
 # Strong approximation for `SL(𝒪_F ⊕ 𝔟)` and the level of its congruence subgroups
 
-Let `F` be a number field with ring of integers `𝒪_F` and `𝔟` a nonzero fractional ideal of `F`.
-For ideals `𝔐` and `𝔑` of `𝒪_F`, the principal congruence subgroups (LMFDB
-`hmsurface.congruence_subgroup`) of `SL(𝒪_F ⊕ 𝔟)` satisfy `Γ_𝔟(𝔐 + 𝔑) = Γ_𝔟(𝔐) Γ_𝔟(𝔑)`, a
-form of strong approximation for `SL₂`. The proof is Shimura's for `SL₂(ℤ)`. Write an element `g`
-of `Γ_𝔟(𝔐 + 𝔑)` as `1 + P + Q`, where `P` maps `𝒪_F ⊕ 𝔟` into `𝔐(𝒪_F ⊕ 𝔟)` and `Q` maps it into
+Let `F` be a number field with ring of integers `𝒪_F` and `𝔟` a nonzero fractional ideal of `F`. For
+ideals `𝔐` and `𝔑` of `𝒪_F`, the principal congruence subgroups (LMFDB
+`hmsurface.congruence_subgroup`) of `SL(𝒪_F ⊕ 𝔟)` satisfy `Γ_𝔟(𝔐 + 𝔑) = Γ_𝔟(𝔐) Γ_𝔟(𝔑)`, a form of
+strong approximation for `SL₂`. The proof is Shimura's for `SL₂(ℤ)`. Write an element `g` of
+`Γ_𝔟(𝔐 + 𝔑)` as `1 + P + Q`, where `P` maps `𝒪_F ⊕ 𝔟` into `𝔐(𝒪_F ⊕ 𝔟)` and `Q` maps it into
 `𝔑(𝒪_F ⊕ 𝔟)`. Then `1 + Q` has determinant `1` modulo `𝔐 ∩ 𝔑`, and a matrix `(a, b; c, d)`
-preserving `𝒪_F ⊕ 𝔟` with determinant `1` modulo a nonzero ideal `𝔄` is congruent modulo `𝔄` to
-an element of `SL(𝒪_F ⊕ 𝔟)`: make `c` nonzero, make `d` prime to `c𝔟⁻¹` by prime avoidance, solve
+preserving `𝒪_F ⊕ 𝔟` with determinant `1` modulo a nonzero ideal `𝔄` is congruent modulo `𝔄` to an
+element of `SL(𝒪_F ⊕ 𝔟)`: make `c` nonzero, make `d` prime to `c𝔟⁻¹` by prime avoidance, solve
 `xd + yc = 1` with `x ∈ 𝒪_F` and `y ∈ 𝔟⁻¹`, and add `ε(x, -y)` to the top row, where `ε` is `1`
 minus the determinant. This gives an element `k` of `Γ_𝔟(𝔑)` congruent to `g` modulo `𝔐`, so that
 `gk⁻¹ ∈ Γ_𝔟(𝔐)`.
 
-So for every subgroup `Γ` of `GL₂(F)`, the nonzero ideals `𝔑` with `Γ_𝔟(𝔑) ≤ Γ` in
-`SL(𝒪_F ⊕ 𝔟)` are closed under sums, and when there is one, the largest of them, which exists by
-noetherianity, is the level of `Γ` in the sense of `HilbertModularGroup.IsLevel`: a congruence
-subgroup of `SL(𝒪_F ⊕ 𝔟)` has a level.
+So for every subgroup `Γ` of `GL₂(F)`, the nonzero ideals `𝔑` with `Γ_𝔟(𝔑) ≤ Γ` in `SL(𝒪_F ⊕ 𝔟)` are
+closed under sums, and when there is one, the largest of them, which exists by noetherianity, is the
+level of `Γ` in the sense of `HilbertModularGroup.IsLevel`: a congruence subgroup of `SL(𝒪_F ⊕ 𝔟)`
+has a level.
 
 ## Main results
 
@@ -29,13 +29,13 @@ subgroup of `SL(𝒪_F ⊕ 𝔟)` has a level.
   modulo `𝔄` is congruent modulo `𝔄` to a matrix with determinant `1`.
 * `HilbertModularGroup.principalCongruenceSubgroup_sup` (LMFDB `hmsurface.congruence_subgroup`):
   `Γ_𝔟(𝔐 + 𝔑) = Γ_𝔟(𝔐) ⊔ Γ_𝔟(𝔑)` in `SL(𝒪_F ⊕ 𝔟)`.
-* `HilbertModularGroup.isLevel_level` (LMFDB `hmsurface.congruence_subgroup`): a congruence
-  subgroup of `SL(𝒪_F ⊕ 𝔟)` has a level, `HilbertModularGroup.level`.
+* `HilbertModularGroup.isLevel_level` (LMFDB `hmsurface.congruence_subgroup`): a congruence subgroup
+  of `SL(𝒪_F ⊕ 𝔟)` has a level, `HilbertModularGroup.level`.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
-  University Press (1971), Lemma 1.38.
+* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton University
+  Press (1971), Lemma 1.38.
 -/
 
 open IsDedekindDomain Matrix NumberField FractionalIdeal
@@ -264,9 +264,9 @@ lemma exists_add_eq_of_forall (h𝔟 : 𝔟 ≠ 0) (hM : ∀ v ∈ lattice 𝔟,
   ext i j
   fin_cases i <;> fin_cases j <;> simp [e₀₀, e₀₁, e₁₀, e₁₁]
 
-/-- **Lifting to `SL(𝒪_F ⊕ 𝔟)`**: if a matrix `M` preserving `𝒪_F ⊕ 𝔟` has determinant `1`
-modulo a nonzero ideal `𝔄`, then `M + Y` has determinant `1` for a matrix `Y` mapping
-`𝒪_F ⊕ 𝔟` into `𝔄(𝒪_F ⊕ 𝔟)`. -/
+/-- **Lifting to `SL(𝒪_F ⊕ 𝔟)`**: if a matrix `M` preserving `𝒪_F ⊕ 𝔟` has determinant `1` modulo a
+nonzero ideal `𝔄`, then `M + Y` has determinant `1` for a matrix `Y` mapping `𝒪_F ⊕ 𝔟` into
+`𝔄(𝒪_F ⊕ 𝔟)`. -/
 lemma exists_det_add_eq_one (h𝔟 : 𝔟 ≠ 0) (h𝔄 : 𝔄 ≠ ⊥) (hM : ∀ v ∈ lattice 𝔟, M *ᵥ v ∈ lattice 𝔟)
     (h : M.det - 1 ∈ (𝔄 : FractionalIdeal (𝓞 F)⁰ F)) : ∃ Y : Matrix (Fin 2) (Fin 2) F,
       (∀ v ∈ lattice 𝔟, Y *ᵥ v ∈ 𝔄 • lattice 𝔟) ∧ (M + Y).det = 1 := by
@@ -398,9 +398,9 @@ lemma principalCongruenceSubgroup_sup (h𝔟 : 𝔟 ≠ 0) : principalCongruence
     (principalCongruenceSubgroup_mono 𝔟 _ le_sup_right))
 
 /-- **A congruence subgroup of `SL(𝒪_F ⊕ 𝔟)` has a level** (LMFDB `hmsurface.congruence_subgroup`):
-if `Γ` contains the principal congruence subgroup `Γ_𝔟(𝔑)` of `SL(𝒪_F ⊕ 𝔟)` for a nonzero ideal
-`𝔑`, then `level 𝔟 (sl 𝔟) Γ` is its level: the nonzero ideals `𝔐` with `Γ_𝔟(𝔐) ≤ Γ` have a
-maximal element by noetherianity, which is the largest as they are closed under sums. -/
+if `Γ` contains the principal congruence subgroup `Γ_𝔟(𝔑)` of `SL(𝒪_F ⊕ 𝔟)` for a nonzero ideal `𝔑`,
+then `level 𝔟 (sl 𝔟) Γ` is its level: the nonzero ideals `𝔐` with `Γ_𝔟(𝔐) ≤ Γ` have a maximal
+element by noetherianity, which is the largest as they are closed under sums. -/
 lemma isLevel_level (Γ : Subgroup (GL (Fin 2) F)) (h𝔟 : 𝔟 ≠ 0) (h𝔑 : 𝔑 ≠ ⊥)
     (h : principalCongruenceSubgroup 𝔟 (sl 𝔟) 𝔑 ≤ Γ) : IsLevel 𝔟 (sl 𝔟) Γ (level 𝔟 (sl 𝔟) Γ) := by
   rcases set_has_maximal_iff_noetherian.mpr inferInstance

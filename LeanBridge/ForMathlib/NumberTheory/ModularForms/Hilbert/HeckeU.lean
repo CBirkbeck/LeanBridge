@@ -7,16 +7,16 @@ Let `F` be a number field, `𝔑` a nonzero ideal of `𝒪_F` and `(𝔟_c)` rep
 class group. Shimura (Duke Math. J. 45 (1978), §2) defines the Hecke operators of level `𝔑` with the
 matrices `α = (a, b; c, d)` of `HilbertModularGroup.heckeSet` (`a ∈ 𝒪_F`, `b ∈ 𝔟⁻¹`, `c ∈ 𝔑𝔠`,
 totally positive determinant, `(det α) 𝔟 = 𝔫𝔠`) that satisfy, in addition, `a𝒪_F + 𝔑 = 𝒪_F`, i.e.
-`a` is a unit modulo `𝔑`. This set is stable under `Γ₀(𝔑)_𝔟` on the right, so it defines an
-operator `T(𝔫)` on the space of Hilbert modular forms, as in `Hilbert/HeckeIdeal.lean`.
+`a` is a unit modulo `𝔑`. This set is stable under `Γ₀(𝔑)_𝔟` on the right, so it defines an operator
+`T(𝔫)` on the space of Hilbert modular forms, as in `Hilbert/HeckeIdeal.lean`.
 
 For a prime `𝔭 = (π) ⊇ 𝔑` with `π` totally positive, `T(𝔭)` is the operator `U_𝔭`. Its right cosets
 are those of the `(1, b; 0, π)`, `b ∈ 𝔟⁻¹ / π 𝔟⁻¹`, each exactly once: the argument for `a ∉ 𝔭` of
 `Hilbert/HeckeCosetDecomposition.lean` applies to every matrix of the set (`a` is a unit modulo
-`𝔑 ⊆ 𝔭`), and the representative `(π, 0; 0, 1)` of `T_𝔭` for `𝔭 ∤ 𝔑` is excluded, since `π ∈ 𝔭`
-is not a unit modulo `𝔑`. On Fourier expansions in parallel weight `m`, `U_𝔭` therefore has
-coefficients `N(𝔭)^{1 - m/2} a(πμ)`, so the normalised `N(𝔭)^{m/2 - 1} U_𝔭` has eigenvalue `a_𝔭`
-on a normalised eigenform. Only narrow-principal `𝔭` are treated, as in `Hilbert/HeckeFourier.lean`.
+`𝔑 ⊆ 𝔭`), and the representative `(π, 0; 0, 1)` of `T_𝔭` for `𝔭 ∤ 𝔑` is excluded, since `π ∈ 𝔭` is
+not a unit modulo `𝔑`. On Fourier expansions in parallel weight `m`, `U_𝔭` therefore has
+coefficients `N(𝔭)^{1 - m/2} a(πμ)`, so the normalised `N(𝔭)^{m/2 - 1} U_𝔭` has eigenvalue `a_𝔭` on
+a normalised eigenform. Only narrow-principal `𝔭` are treated, as in `Hilbert/HeckeFourier.lean`.
 
 ## Main definitions
 
@@ -71,8 +71,8 @@ def shimuraHeckeSet : Set (GL (Fin 2) F) :=
   {α | α ∈ heckeSet 𝔑 𝔫 𝔟 𝔠 ∧
     ∃ r : 𝓞 F, algebraMap (𝓞 F) F r = α.val 0 0 ∧ IsUnit (Ideal.Quotient.mk 𝔑 r)}
 
-/-- **Shimura's set is stable under `Γ₀(𝔑)_𝔟` on the right**: for `γ ∈ Γ₀(𝔑)_𝔟`, the entry `γ₀₀`
-is a unit modulo `𝔑` and `(αγ)₀₀ ≡ a γ₀₀` modulo `𝔑`. -/
+/-- **Shimura's set is stable under `Γ₀(𝔑)_𝔟` on the right**: for `γ ∈ Γ₀(𝔑)_𝔟`, the entry `γ₀₀` is
+a unit modulo `𝔑` and `(αγ)₀₀ ≡ a γ₀₀` modulo `𝔑`. -/
 lemma mul_mem_shimuraHeckeSet (h𝔟 : 𝔟 ≠ 0) {α γ : GL (Fin 2) F} (hα : α ∈ shimuraHeckeSet 𝔑 𝔫 𝔟 𝔠)
     (hγ : γ ∈ gammaZero 𝔟 (glPlus 𝔟) 𝔑) : α * γ ∈ shimuraHeckeSet 𝔑 𝔫 𝔟 𝔠 := by
   rcases hα with ⟨hα, r, hr, hu⟩

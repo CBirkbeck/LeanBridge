@@ -68,8 +68,8 @@ variable {g : ℕ} (E : HyperellipticEquation g ℤ)
 
 namespace HyperellipticEquation
 
-/-- **The discriminant of an integral equation is an integer** (LMFDB `g2c.minimal_equation`:
-"Each such equation has a discriminant `Δ`"): the discriminant over `ℚ` of an integral Weierstrass
+/-- **The discriminant of an integral equation is an integer** (LMFDB `g2c.minimal_equation`: "Each
+such equation has a discriminant `Δ`"): the discriminant over `ℚ` of an integral Weierstrass
 equation is Tau Ceti's discriminant `Δ ∈ ℤ` of the equation. -/
 lemma discriminant_toRat : E.toRat.discriminant = E.toModel.Δ := by
   rw [← Δ_toModel, toModel_map, Model.map_Δ, eq_intCast]
@@ -160,10 +160,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 /-- **A curve over `ℚ` with a 2-to-1 map to the projective line has a minimal equation** (LMFDB
 `g2c.minimal_equation`: "can be defined by an integral Weierstrass equation", and "Over `ℚ`, every
-hyperelliptic curve has a minimal equation"): if a smooth proper geometrically integral curve `X`
-of genus `g` over `ℚ` has a dominant `ℚ`-morphism `π : X ⟶ ℙ¹_ℚ` of degree two, then its function
-field is isomorphic over `ℚ` to that of a minimal integral Weierstrass equation
-`y² + h(x)y = f(x)` with `deg h ≤ g + 1` and `deg f ≤ 2g + 2`. -/
+hyperelliptic curve has a minimal equation"): if a smooth proper geometrically integral curve `X` of
+genus `g` over `ℚ` has a dominant `ℚ`-morphism `π : X ⟶ ℙ¹_ℚ` of degree two, then its function field
+is isomorphic over `ℚ` to that of a minimal integral Weierstrass equation `y² + h(x)y = f(x)` with
+`deg h ≤ g + 1` and `deg f ≤ 2g + 2`. -/
 lemma exists_isMinimal_algEquiv_functionField {X : Scheme.{0}} [X.Over (Spec (.of ℚ))]
     [IsIntegral X] [IsProper (X ↘ Spec (.of ℚ))] [SmoothOfRelativeDimension 1 (X ↘ Spec (.of ℚ))]
     [GeometricallyIntegral (X ↘ Spec (.of ℚ))] (π : X ⟶ projectiveLine ℚ) [π.IsOver (Spec (.of ℚ))]

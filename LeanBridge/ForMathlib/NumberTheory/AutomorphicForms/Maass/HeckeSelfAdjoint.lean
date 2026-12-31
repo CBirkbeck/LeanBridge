@@ -6,17 +6,17 @@ import TauCeti.MeasureTheory.Group.FundamentalDomain
 
 For a prime `p ∤ N`, the Hecke operator `T_p F(z) = p^{-1/2} (F(pz) + ∑_{j < p} F((z + j)/p))` of
 `UpperHalfPlane.maassHeckeOperator` is self-adjoint for the Petersson inner product
-`⟨F, G⟩ = ∫_{Γ₀(N) \ ℍ} F conj(G) dμ` (`UpperHalfPlane.maassPetersson`) on the space
-`M(N, 1, λ)` of square-integrable Maass forms of weight `0` on `Γ₀(N)` with trivial character
+`⟨F, G⟩ = ∫_{Γ₀(N) \ ℍ} F conj(G) dμ` (`UpperHalfPlane.maassPetersson`) on the space `M(N, 1, λ)` of
+square-integrable Maass forms of weight `0` on `Γ₀(N)` with trivial character
 (`UpperHalfPlane.maassSpace`). Hence the Hecke eigenvalues of a Maass newform are real.
 
 With `α = diag(p, 1)` and the twist `σ = !![m, n; N, p]` of `gamma0Twist`, the matrices `1` and
 `σ T^b`, `b < p`, are right coset representatives of `Γ₀(Np) = Γ₀(N) ∩ α⁻¹ Γ₀(N) α` in `Γ₀(N)`, and
-`T_p F(z) = p^{-1/2} ∑_i F(α r_i z)`, since `α σ = !![p m, n; N, 1] α⁻¹` up to a scalar. So
-the translates `r_i D` of a fundamental domain `D` of `Γ₀(N)` tile a fundamental domain `D'` of
-`Γ₀(Np)`, and `⟨T_p F, G⟩ = p^{-1/2} ∫_{D'} F(αw) conj(G(w)) dμ(w)`. The substitutions `w ↦ αw`
-and `w ↦ σw` turn both `∫_{D'} F(αw) conj(G(w)) dμ` and `∫_{D'} F(w) conj(G(αw)) dμ` into integrals
-of `F(u) conj(G(α⁻¹u))` over fundamental domains `α D'` and `σ⁻¹ D'` of the same group
+`T_p F(z) = p^{-1/2} ∑_i F(α r_i z)`, since `α σ = !![p m, n; N, 1] α⁻¹` up to a scalar. So the
+translates `r_i D` of a fundamental domain `D` of `Γ₀(N)` tile a fundamental domain `D'` of
+`Γ₀(Np)`, and `⟨T_p F, G⟩ = p^{-1/2} ∫_{D'} F(αw) conj(G(w)) dμ(w)`. The substitutions `w ↦ αw` and
+`w ↦ σw` turn both `∫_{D'} F(αw) conj(G(w)) dμ` and `∫_{D'} F(w) conj(G(αw)) dμ` into integrals of
+`F(u) conj(G(α⁻¹u))` over fundamental domains `α D'` and `σ⁻¹ D'` of the same group
 `Γ₀(N) ∩ Γ⁰(p) = α Γ₀(Np) α⁻¹ = σ⁻¹ Γ₀(Np) σ`, under which this function is invariant, so they are
 equal; this is `⟨T_p F, G⟩ = ⟨F, T_p G⟩`.
 
@@ -30,16 +30,16 @@ equal; this is `⟨T_p F, G⟩ = ⟨F, T_p G⟩`.
 
 * `UpperHalfPlane.heckeCosetRep_injective`, `UpperHalfPlane.exists_heckeCosetRep_mul_mem`: the
   representatives name distinct right cosets of `Γ₀(Np)` and every one of them.
-* `UpperHalfPlane.isFundamentalDomain_iUnion_heckeCosetRep_smul`: their translates of a
-  fundamental domain of `Γ₀(N)` tile a fundamental domain of `Γ₀(Np)`.
+* `UpperHalfPlane.isFundamentalDomain_iUnion_heckeCosetRep_smul`: their translates of a fundamental
+  domain of `Γ₀(N)` tile a fundamental domain of `Γ₀(Np)`.
 * `UpperHalfPlane.maassHeckeOperator_eq_sum_heckeCosetRep`: `T_p F(z) = p^{-1/2} ∑_i F(α r_i z)`.
 * `UpperHalfPlane.setIntegral_maassHeckeOperator_mul_conj`: the unfolding
   `⟨T_p F, G⟩ = p^{-1/2} ∫_{D'} F(αw) conj(G(w)) dμ(w)`.
 * `UpperHalfPlane.setIntegral_scaleRep_eq`:
   `∫_{D'} F(αw) conj(G(w)) dμ = ∫_{D'} F(w) conj(G(αw)) dμ`.
 * `UpperHalfPlane.maassPetersson_maassHeckeOperator`: `T_p` is self-adjoint.
-* `UpperHalfPlane.IsMaassNewform.conj_heckeEigenvalue`: the Hecke eigenvalues of a Maass newform
-  of trivial character are real.
+* `UpperHalfPlane.IsMaassNewform.conj_heckeEigenvalue`: the Hecke eigenvalues of a Maass newform of
+  trivial character are real.
 -/
 
 open MeasureTheory CongruenceSubgroup ModularGroup Matrix SpecialLinearGroup HeckeRing TauCeti
@@ -63,8 +63,8 @@ lemma sl_mul_apply_one_one : (x * y) 1 1 = x 1 0 * y 0 1 + x 1 1 * y 1 1 := by
 
 variable (Γ' Γ r) in
 /-- `r` is a **system of representatives of the right cosets** `Γ' r_i` of `Γ'` in `Γ`: every `r_i`
-lies in `Γ`, and every `γ ∈ Γ` lies in exactly one coset `Γ' r_i`. No inclusion `Γ' ≤ Γ` is
-asked for. -/
+lies in `Γ`, and every `γ ∈ Γ` lies in exactly one coset `Γ' r_i`. No inclusion `Γ' ≤ Γ` is asked
+for. -/
 def IsRightCosetTransversal : Prop :=
   (∀ i, r i ∈ Γ) ∧ ∀ γ ∈ Γ, ∃! i, r i * γ⁻¹ ∈ Γ'
 
@@ -132,8 +132,8 @@ noncomputable def heckeTwistInfty : SL(2, ℤ) :=
     linear_combination mul_sub_mul_eq_one_of_lowerRow (gamma0Twist_apply_one_zero hpN)
       (gamma0Twist_apply_one_one hpN)⟩
 
-/-- The `p + 1` right coset representatives `1` and `σ T^b = !![m, m b + n; N, N b + p]`,
-`b < p`, of `Γ₀(Np)` in `Γ₀(N)`, for the twist `σ = gamma0Twist N p = !![m, n; N, p]`. -/
+/-- The `p + 1` right coset representatives `1` and `σ T^b = !![m, m b + n; N, N b + p]`, `b < p`,
+of `Γ₀(Np)` in `Γ₀(N)`, for the twist `σ = gamma0Twist N p = !![m, n; N, p]`. -/
 noncomputable def heckeCosetRep : Option (Fin p) → SL(2, ℤ)
   | none => 1
   | some b => ⟨!![gamma0Twist N p hpN 0 0, gamma0Twist N p hpN 0 0 * b + gamma0Twist N p hpN 0 1;
@@ -160,8 +160,8 @@ lemma heckeCosetRep_some_apply_one_one : heckeCosetRep hpN (some b) 1 1 = N * b 
   rfl
 
 /-- **The coset representatives are distinct**: if `r_i r_j⁻¹ ∈ Γ₀(Np)` for the representatives
-`heckeCosetRep`, then `i = j`, the lower left entries of `r_i r_j⁻¹` being `∓N` and
-`N² (b - a)` otherwise. -/
+`heckeCosetRep`, then `i = j`, the lower left entries of `r_i r_j⁻¹` being `∓N` and `N² (b - a)`
+otherwise. -/
 lemma heckeCosetRep_injective (hp : p.Prime)
     (h : heckeCosetRep hpN i * (heckeCosetRep hpN j)⁻¹ ∈ Gamma0 (N * p)) : i = j := by
   have hN : (N : ℤ) ≠ 0 := by
@@ -278,8 +278,8 @@ lemma heckeCosetRep_some_smul :
   congr 1 <;> ring1
 
 /-- **`T_p` as a sum over the coset representatives**: for `F` in `M(N, 1, λ)` and a prime `p ∤ N`,
-`T_p F(z) = p^{-1/2} ∑_i F(α r_i z)` with `α = diag(p, 1)`, since `α σ T^b z` and `(z + b)/p` are
-in the same `Γ₀(N)`-orbit. -/
+`T_p F(z) = p^{-1/2} ∑_i F(α r_i z)` with `α = diag(p, 1)`, since `α σ T^b z` and `(z + b)/p` are in
+the same `Γ₀(N)`-orbit. -/
 lemma maassHeckeOperator_eq_sum_heckeCosetRep (hp : p.Prime) (hF : F ∈ maassSpace N 1 eigenvalue) :
     maassHeckeOperator p (F ∘ ofComplex) τ = ((√p)⁻¹ : ℝ) *
       ∑ i, F ((GL2.scaleRep p).map (Rat.castHom ℝ) • (heckeCosetRep hpN i • τ)) := by
@@ -423,10 +423,10 @@ lemma setIntegral_maassHeckeOperator_mul_conj (hp : p.Prime) (hF : F ∈ maassSp
         integrableOn_smul_gammaZeroDomain hF hG _]
   simp only [smul_eq_of_mem_maassSpace_one hG (heckeCosetRep_mem hpN _)]
 
-/-- **The symmetry behind the self-adjointness of `T_p`**: for `F`, `G` in `M(N, 1, λ)` and a
-prime `p ∤ N`, `∫_{D'} F(αw) conj(G(w)) dμ = ∫_{D'} F(w) conj(G(αw)) dμ` on the fundamental domain
-`D'` of `Γ₀(Np)`: both are integrals of `F(u) conj(G(α⁻¹u))` over fundamental domains `α D'` and
-`σ⁻¹ D'` of `Γ₀(N) ∩ Γ⁰(p)`, under which it is invariant. -/
+/-- **The symmetry behind the self-adjointness of `T_p`**: for `F`, `G` in `M(N, 1, λ)` and a prime
+`p ∤ N`, `∫_{D'} F(αw) conj(G(w)) dμ = ∫_{D'} F(w) conj(G(αw)) dμ` on the fundamental domain `D'` of
+`Γ₀(Np)`: both are integrals of `F(u) conj(G(α⁻¹u))` over fundamental domains `α D'` and `σ⁻¹ D'` of
+`Γ₀(N) ∩ Γ⁰(p)`, under which it is invariant. -/
 lemma setIntegral_scaleRep_eq (hp : p.Prime) (hF : F ∈ maassSpace N 1 eigenvalue)
     (hG : G ∈ maassSpace N 1 eigenvalue) :
     ∫ w in ⋃ i, heckeCosetRep hpN i • gammaZeroDomain N,
@@ -529,9 +529,9 @@ lemma maassPetersson_maassHeckeOperator (hpN : p.Coprime N) (hp : p.Prime)
     map_mul, Complex.conj_ofReal, ← integral_conj]
   simp only [map_mul, Complex.conj_conj, mul_comm]
 
-/-- **The Hecke eigenvalues of a Maass newform of trivial character are real**: if
-`T_p F = λ_p F` on `ℍ` for a Maass newform `F` on `Γ₀(N)` and a prime `p ∤ N`, then `λ_p` is real,
-since `λ_p ⟨F, F⟩ = ⟨T_p F, F⟩ = ⟨F, T_p F⟩ = conj(λ_p) ⟨F, F⟩` and `⟨F, F⟩ ≠ 0`. -/
+/-- **The Hecke eigenvalues of a Maass newform of trivial character are real**: if `T_p F = λ_p F`
+on `ℍ` for a Maass newform `F` on `Γ₀(N)` and a prime `p ∤ N`, then `λ_p` is real, since
+`λ_p ⟨F, F⟩ = ⟨T_p F, F⟩ = ⟨F, T_p F⟩ = conj(λ_p) ⟨F, F⟩` and `⟨F, F⟩ ≠ 0`. -/
 lemma IsMaassNewform.conj_heckeEigenvalue (hF : IsMaassNewform N 1 eigenvalue F) (hp : p.Prime)
     (hpN : ¬p ∣ N) {c : ℂ} (hc : ∀ z : ℍ, maassHeckeOperator p (F ∘ ofComplex) z = c * F z) :
     conj c = c := by

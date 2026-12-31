@@ -24,8 +24,8 @@ if the CM-involution preserves it. As for `Polynomial.EtaleAlgebra`, `K` is buil
 * `Polynomial.IsWeilPolynomial.isConjugateStable_iff`: `R` is conjugate stable if and only if
   `R̄ ⊆ R`.
 * `Polynomial.IsWeilPolynomial.isConjugateStable_frobeniusOrder` and
-  `Polynomial.IsWeilPolynomial.isConjugateStable_integralClosure`: the Frobenius order `ℤ[F, V]`
-  and the maximal order are conjugate stable.
+  `Polynomial.IsWeilPolynomial.isConjugateStable_integralClosure`: the Frobenius order `ℤ[F, V]` and
+  the maximal order are conjugate stable.
 -/
 
 open ComplexConjugate
@@ -47,10 +47,10 @@ lemma algHom_verschiebung (hh : h.IsWeilPolynomial q) (φ : h.EtaleAlgebra →�
 
 variable (hh : h.IsWeilPolynomial q) {R : Subalgebra ℤ h.EtaleAlgebra} (x : h.EtaleAlgebra)
 
-/-- The **CM-involution** (LMFDB `av.fq.conjugate_stable`) `x ↦ x̄` of the étale algebra `ℚ[F]` of
-a Weil `q`-polynomial `h` (for the LMFDB, the Weil polynomial of an isogeny class of abelian
-varieties over `𝔽_q`): the algebra involution induced by `F ↦ V = q / F`, well defined as `V` is a
-root of the radical of `h`. It is complex conjugation in every complex embedding of `ℚ[F]`
+/-- The **CM-involution** (LMFDB `av.fq.conjugate_stable`) `x ↦ x̄` of the étale algebra `ℚ[F]` of a
+Weil `q`-polynomial `h` (for the LMFDB, the Weil polynomial of an isogeny class of abelian varieties
+over `𝔽_q`): the algebra involution induced by `F ↦ V = q / F`, well defined as `V` is a root of the
+radical of `h`. It is complex conjugation in every complex embedding of `ℚ[F]`
 (`Polynomial.IsWeilPolynomial.algHom_cmInvolution`). -/
 noncomputable def cmInvolution : h.EtaleAlgebra ≃ₐ[ℚ] h.EtaleAlgebra :=
   letI σ : h.EtaleAlgebra →ₐ[ℚ] h.EtaleAlgebra :=

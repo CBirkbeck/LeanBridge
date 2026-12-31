@@ -72,8 +72,8 @@ of `LeanBridge.isBiellipticFunctionField_iff_exists_isBiellipticInvolution` and
 * Bars, arXiv:1308.3267, Definition 2.9.
 * Badr and Bars, arXiv:1805.02978, Definition 1.5.
 * Jeon, Kim and Schweizer, arXiv:1709.00510.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
-  Theorem 3.4.13.
+* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009, Theorem
+  3.4.13.
 -/
 
 namespace AlgebraicGeometry.Scheme

@@ -5,17 +5,17 @@ import TauCeti.NumberTheory.DirichletCharacter.Conrey
 
 The LMFDB writes the Dirichlet character `χ_N(n, ·)` of Conrey's labelling (Tau Ceti's
 `TauCeti.conreyCharacter`) as `N.n`, where the Conrey index `n` of `χ` is the unique positive
-integer `n < max(N, 2)` with `χ = χ_N(n, ·)` (LMFDB `character.dirichlet.conrey.index`): for
-`N > 1` it is the representative in `[1, N)` of the unit `(TauCeti.conreyCharacter N).symm χ` of
-`ℤ/N`, and for `N = 1` it is `1`. The labels of Siegel modular forms, of L-functions, of open
-subgroups of `GL₂(ℤ̂)` and of embedded classical newforms, cuspidal and Eisenstein (LMFDB
-`mf.siegel.label`, `lfunction.label`, `gl2.label`, `cmf.label`, `cmf.embedding_label`,
-`cmf.eisenstein_label`, `cmf.labels`), are written with these indices.
+integer `n < max(N, 2)` with `χ = χ_N(n, ·)` (LMFDB `character.dirichlet.conrey.index`): for `N > 1`
+it is the representative in `[1, N)` of the unit `(TauCeti.conreyCharacter N).symm χ` of `ℤ/N`, and
+for `N = 1` it is `1`. The labels of Siegel modular forms, of L-functions, of open subgroups of
+`GL₂(ℤ̂)` and of embedded classical newforms, cuspidal and Eisenstein (LMFDB `mf.siegel.label`,
+`lfunction.label`, `gl2.label`, `cmf.label`, `cmf.embedding_label`, `cmf.eisenstein_label`,
+`cmf.labels`), are written with these indices.
 
 ## Main definitions
 
-* `DirichletCharacter.lmfdbConreyIndex` (LMFDB `character.dirichlet.conrey.index`): the Conrey
-  index of a Dirichlet character.
+* `DirichletCharacter.lmfdbConreyIndex` (LMFDB `character.dirichlet.conrey.index`): the Conrey index
+  of a Dirichlet character.
 
 ## Main results
 
@@ -27,9 +27,9 @@ subgroups of `GL₂(ℤ̂)` and of embedded classical newforms, cuspidal and Eis
 * `DirichletCharacter.conreyCharacter_eq_of_coe_eq`: `χ = χ_N(n, ·)` for the Conrey index `n` of
   `χ`.
 * `DirichletCharacter.lmfdbConreyIndex_conreyCharacter_unitOfCoprime`,
-  `DirichletCharacter.lmfdbConreyIndex_eq_of_conreyCharacter_eq`: the Conrey index of `χ_N(n, ·)`
-  is `n` for `n` coprime to `N` with `1 ≤ n < max(N, 2)`, so the Conrey index is the unique such
-  `n` with `χ = χ_N(n, ·)`.
+  `DirichletCharacter.lmfdbConreyIndex_eq_of_conreyCharacter_eq`: the Conrey index of `χ_N(n, ·)` is
+  `n` for `n` coprime to `N` with `1 ≤ n < max(N, 2)`, so the Conrey index is the unique such `n`
+  with `χ = χ_N(n, ·)`.
 * `DirichletCharacter.lmfdbConreyIndex_injective`: the Conrey index determines the character.
 
 ## References
@@ -44,11 +44,11 @@ namespace DirichletCharacter
 
 variable {N : ℕ} (χ : DirichletCharacter ℂ N)
 
-/-- The **Conrey index** (LMFDB `character.dirichlet.conrey.index`) of a Dirichlet character `χ`
-of modulus `N`, as the LMFDB writes it in the Conrey label `N.n` of `χ`: the unique positive
-integer `n < max(N, 2)` with `χ = χ_N(n, ·)`, that is, the representative in `[1, N)` of the
-Conrey label `(TauCeti.conreyCharacter N).symm χ` of `χ` when `N > 1`, and `1` when `N = 1`. The
-value for `N = 0` carries no meaning. -/
+/-- The **Conrey index** (LMFDB `character.dirichlet.conrey.index`) of a Dirichlet character `χ` of
+modulus `N`, as the LMFDB writes it in the Conrey label `N.n` of `χ`: the unique positive integer
+`n < max(N, 2)` with `χ = χ_N(n, ·)`, that is, the representative in `[1, N)` of the Conrey label
+`(TauCeti.conreyCharacter N).symm χ` of `χ` when `N > 1`, and `1` when `N = 1`. The value for
+`N = 0` carries no meaning. -/
 noncomputable def lmfdbConreyIndex : ℕ :=
   if h : 1 < N then
     haveI : NeZero N := ⟨by omega⟩

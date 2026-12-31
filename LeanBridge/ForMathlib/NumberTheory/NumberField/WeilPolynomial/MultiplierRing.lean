@@ -15,9 +15,9 @@ localisations `I_𝔭` and `J_𝔭` being isomorphic `R_𝔭`-modules at every m
 The proof is local. Let `x ∈ (I : I)` and `y ∈ J`. At a maximal ideal `𝔭`, an isomorphism
 `φ : I_𝔭 ≃ J_𝔭` sends some `i / 1` to `t y / 1`, with `t ∉ 𝔭`. Some multiple `n x`, `n` a positive
 integer, lies in `R`, and `n (x i) = (n x) i`, so `n φ(x i / 1) = (n x) t y / 1`; writing
-`φ(x i / 1)` as `j / u` and cancelling the unit `n` of `K` gives `s (x y) ∈ J` for some `s ∉ 𝔭`.
-As this holds at every maximal ideal, `x y ∈ J`. Nothing else about `K` is used: the result holds
-for an order in any `ℚ`-algebra, and for any `R`-submodules `I` and `J` of `K`.
+`φ(x i / 1)` as `j / u` and cancelling the unit `n` of `K` gives `s (x y) ∈ J` for some `s ∉ 𝔭`. As
+this holds at every maximal ideal, `x y ∈ J`. Nothing else about `K` is used: the result holds for
+an order in any `ℚ`-algebra, and for any `R`-submodules `I` and `J` of `K`.
 
 ## Main results
 

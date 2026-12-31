@@ -6,15 +6,15 @@ import LeanBridge.ForMathlib.NumberTheory.ModularCurve.GammaZeroOneGroups
 # `X₀(N)`, `X₁(N)` and `X_{±1}(N)` level structures on elliptic curves
 
 Let `W` be an elliptic curve over a field `F`, `K` an extension of `F` (in the LMFDB a separable
-closure, so that `K ≃ₐ[F] K` is the absolute Galois group of `F`), and `E[N]` the `N`-torsion of
-`W` over `K`, on which `K ≃ₐ[F] K` acts by the mod-`N` Galois representation. The LMFDB describes
-the non-cuspidal `F`-points of three modular curves by Galois-stable data on `E[N]`, up to
-isomorphism over `K`:
+closure, so that `K ≃ₐ[F] K` is the absolute Galois group of `F`), and `E[N]` the `N`-torsion of `W`
+over `K`, on which `K ≃ₐ[F] K` acts by the mod-`N` Galois representation. The LMFDB describes the
+non-cuspidal `F`-points of three modular curves by Galois-stable data on `E[N]`, up to isomorphism
+over `K`:
 
-* `X₀(N)` (`modcurve.x0`, `ag.modcurve.x0`): pairs `(E, C)` with `C` a Galois-stable cyclic
-  subgroup of `E[N]` of order `N`, the kernel of a cyclic isogeny of degree `N` defined over `F`;
-* `X₁(N)` (`modcurve.x1`, `ag.modcurve.x1`): pairs `(E, P)` with `P ∈ E[N]` an `F`-rational point
-  of exact order `N`;
+* `X₀(N)` (`modcurve.x0`, `ag.modcurve.x0`): pairs `(E, C)` with `C` a Galois-stable cyclic subgroup
+  of `E[N]` of order `N`, the kernel of a cyclic isogeny of degree `N` defined over `F`;
+* `X₁(N)` (`modcurve.x1`, `ag.modcurve.x1`): pairs `(E, P)` with `P ∈ E[N]` an `F`-rational point of
+  exact order `N`;
 * `X_{±1}(N)` (`modcurve.xpm1`): pairs `(E, ±P)` with `P ∈ E[N]` a point of exact order `N` such
   that the set `{P, -P}` is Galois-stable.
 
@@ -24,18 +24,18 @@ representation in this basis takes values in one of these groups if and only if 
 is a structure of the corresponding kind. Conversely, when `E[N]` is free of rank `2` over `ℤ/Nℤ`,
 as it is for `K` separably closed and `N` invertible in `K`, every point of exact order `N` is the
 first vector of a basis, so `W` carries such a structure if and only if its mod-`N` image lies, in
-some basis, in the corresponding group: this is how an `F`-point of the modular curve of its
-inverse image in `GL₂(ℤ̂)` arises (LMFDB `modcurve.level_structure`).
+some basis, in the corresponding group: this is how an `F`-point of the modular curve of its inverse
+image in `GL₂(ℤ̂)` arises (LMFDB `modcurve.level_structure`).
 
 The maps `X₁(N) → X_{±1}(N) → X₀(N)` are `P ↦ ±P ↦ ⟨P⟩` on these structures, and `(ℤ/Nℤ)ˣ` acts on
 the pairs `(E, P)` by `(E, P) ↦ (E, dP)`: its orbits are exactly the fibres of `P ↦ ⟨P⟩`, so that
-`X₀(N)` is the quotient of `X₁(N)` by `(ℤ/Nℤ)ˣ` (LMFDB `ag.modcurve.x1`), whose subgroup `{±1}`
-acts trivially on isomorphism classes, the automorphism `[-1]` of `E` mapping `P` to `-P`. For
-`N ≤ 2`, `-P = P`, and the structures of `X₁(N)` and `X_{±1}(N)` coincide. The modular curves
-themselves, their cusps, the bijection between their points and isomorphism classes of these
-structures, and the cyclic isogeny over `F` with kernel `C` are not formalised. Tau Ceti has Vélu's
-isogeny over `K` (`WeierstrassCurve.Affine.veluIsogeny`) and, if `K / F` is Galois, a curve over `F`
-whose base change to `K` is its target (`WeierstrassCurve.exists_baseChange_eq_veluCurve`).
+`X₀(N)` is the quotient of `X₁(N)` by `(ℤ/Nℤ)ˣ` (LMFDB `ag.modcurve.x1`), whose subgroup `{±1}` acts
+trivially on isomorphism classes, the automorphism `[-1]` of `E` mapping `P` to `-P`. For `N ≤ 2`,
+`-P = P`, and the structures of `X₁(N)` and `X_{±1}(N)` coincide. The modular curves themselves,
+their cusps, the bijection between their points and isomorphism classes of these structures, and the
+cyclic isogeny over `F` with kernel `C` are not formalised. Tau Ceti has Vélu's isogeny over `K`
+(`WeierstrassCurve.Affine.veluIsogeny`) and, if `K / F` is Galois, a curve over `F` whose base
+change to `K` is its target (`WeierstrassCurve.exists_baseChange_eq_veluCurve`).
 
 ## Main definitions
 
@@ -47,10 +47,10 @@ whose base change to `K` is its target (`WeierstrassCurve.exists_baseChange_eq_v
 
 ## Main results
 
-* `ZMod.zmultiples_eq_zmultiples_iff`: two points of exact order `N` of a `ℤ/Nℤ`-module generate
-  the same subgroup if and only if they differ by a unit of `ℤ/Nℤ`.
-* `Module.Basis.exists_zmultiples_sup_eq_top`: in a free `ℤ/Nℤ`-module of rank `2`, every element
-  of exact order `N` is the first vector of a basis.
+* `ZMod.zmultiples_eq_zmultiples_iff`: two points of exact order `N` of a `ℤ/Nℤ`-module generate the
+  same subgroup if and only if they differ by a unit of `ℤ/Nℤ`.
+* `Module.Basis.exists_zmultiples_sup_eq_top`: in a free `ℤ/Nℤ`-module of rank `2`, every element of
+  exact order `N` is the first vector of a basis.
 * `WeierstrassCurve.range_modGaloisRepresentationGL_le_gl2Borel_iff`,
   `WeierstrassCurve.range_modGaloisRepresentationGL_le_gammaOneSubgroup_iff` and
   `WeierstrassCurve.range_modGaloisRepresentationGL_le_gammaPMOneSubgroup_iff`: the mod-`N` image in
@@ -61,8 +61,8 @@ whose base change to `K` is its target (`WeierstrassCurve.exists_baseChange_eq_v
   `WeierstrassCurve.exists_isGammaPMOneLevelStructure_iff`: over a separably closed field in which
   `N` is invertible, `W` carries such a level structure if and only if its mod-`N` image lies, in
   some basis, in the corresponding subgroup.
-* `WeierstrassCurve.IsGammaPMOneLevelStructure.isGammaZeroLevelStructure`: `⟨P⟩` is an
-  `X₀(N)`-level structure for an `X_{±1}(N)`-level structure `±P`.
+* `WeierstrassCurve.IsGammaPMOneLevelStructure.isGammaZeroLevelStructure`: `⟨P⟩` is an `X₀(N)`-level
+  structure for an `X_{±1}(N)`-level structure `±P`.
 * `WeierstrassCurve.IsGammaOneLevelStructure.zmultiples_eq_iff`: the fibres of `P ↦ ⟨P⟩` on
   `X₁(N)`-level structures are the orbits of `(ℤ/Nℤ)ˣ`.
 * `WeierstrassCurve.isGammaPMOneLevelStructure_iff_isGammaOneLevelStructure`: for `N ∣ 2` the two
@@ -187,8 +187,8 @@ variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] (W : We
   (P Q : AddSubgroup.torsionBy (W⁄K).toAffine.Point (N : ℤ))
 
 /-- An **`X₀(N)`-level structure** `C` on `W` over `F` (LMFDB `modcurve.x0`, `ag.modcurve.x0`): a
-Galois-stable cyclic subgroup `C` of `E[N]` of order `N`. The LMFDB equivalently describes it as
-the kernel of a cyclic isogeny of degree `N` defined over `F`, which exists by Vélu's formulas (not
+Galois-stable cyclic subgroup `C` of `E[N]` of order `N`. The LMFDB equivalently describes it as the
+kernel of a cyclic isogeny of degree `N` defined over `F`, which exists by Vélu's formulas (not
 formalised), and records the isogeny by its kernel as in
 `LeanBridge.ForMathlib.AlgebraicGeometry.EllipticCurve.LevelStructure`. The non-cuspidal `F`-points
 of `X₀(N)` parametrize the pairs `(E, C)` up to isomorphism over a separable closure. Such a
@@ -201,17 +201,17 @@ def IsGammaZeroLevelStructure : Prop :=
 point `P` of `E[N]` of exact order `N` that is `F`-rational, that is, fixed by every
 `σ : K ≃ₐ[F] K`. The non-cuspidal `F`-points of `X₁(N)` parametrize the pairs `(E, P)` up to
 isomorphism over a separable closure. Such a structure exists if and only if the mod-`N` image of
-`W` lies, in some basis, in the subgroup `!![1, *; 0, *]`
-(`exists_isGammaOneLevelStructure_iff`). -/
+`W` lies, in some basis, in the subgroup `!![1, *; 0, *]` (`exists_isGammaOneLevelStructure_iff`).
+-/
 def IsGammaOneLevelStructure : Prop :=
   addOrderOf P = N ∧ ∀ σ : K ≃ₐ[F] K, (W.modGaloisRepresentation N σ).val P = P
 
 /-- An **`X_{±1}(N)`-level structure** `±P` on `W` over `F` (LMFDB `modcurve.xpm1`): a point `P` of
 `E[N]` of exact order `N` such that the set `{P, -P}` is Galois-stable, that is, every
 `σ : K ≃ₐ[F] K` maps `P` to `P` or to `-P`; `P` and `-P` give the same structure
-(`IsGammaPMOneLevelStructure.neg`). The non-cuspidal `F`-points of `X_{±1}(N)` parametrize the
-pairs `(E, ±P)` up to isomorphism over a separable closure. Such a structure exists if and only if
-the mod-`N` image of `W` lies, in some basis, in the subgroup `!![±1, *; 0, *]`
+(`IsGammaPMOneLevelStructure.neg`). The non-cuspidal `F`-points of `X_{±1}(N)` parametrize the pairs
+`(E, ±P)` up to isomorphism over a separable closure. Such a structure exists if and only if the
+mod-`N` image of `W` lies, in some basis, in the subgroup `!![±1, *; 0, *]`
 (`exists_isGammaPMOneLevelStructure_iff`). -/
 def IsGammaPMOneLevelStructure : Prop :=
   addOrderOf P = N ∧ ∀ σ : K ≃ₐ[F] K,
@@ -249,9 +249,9 @@ lemma IsGammaOneLevelStructure.units_smul (h : W.IsGammaOneLevelStructure N P) (
   ⟨(addOrderOf_units_smul d).trans h.1, fun σ ↦ by rw [Units.smul_def, map_smul, h.2 σ]⟩
 
 variable (W N) [DecidableEq (SeparableClosure F)] [W.IsElliptic] in
-/-- **The automorphism `[-1]` of `W` acts on `E[N]` by `P ↦ -P`**, `E[N]` being the `N`-torsion
-over a separable closure: the pairs `(E, P)` and `(E, -P)` are isomorphic, so the subgroup `{±1}`
-of `(ℤ/Nℤ)ˣ` acts trivially on isomorphism classes of `X₁(N)`-level structures. -/
+/-- **The automorphism `[-1]` of `W` acts on `E[N]` by `P ↦ -P`**, `E[N]` being the `N`-torsion over
+a separable closure: the pairs `(E, P)` and `(E, -P)` are isomorphic, so the subgroup `{±1}` of
+`(ℤ/Nℤ)ˣ` acts trivially on isomorphism classes of `X₁(N)`-level structures. -/
 lemma torsionGeometricAutRepresentation_neg_one : W.torsionGeometricAutRepresentation N (-1) = -1 :=
   Units.ext <| LinearMap.ext fun P ↦ by simp [torsionGeometricAutRepresentation]
 
@@ -282,8 +282,8 @@ lemma range_modGaloisRepresentationGL_le_gammaOneSubgroup_iff :
   exact (toLin'_symm_mem_gammaOneSubgroup_iff b _).mpr (h σ)
 
 variable (W N) in
-/-- **The mod-`N` image of `W` in a basis `(P, Q)` of `E[N]` lies in the subgroup
-`!![±1, *; 0, *]` if and only if `±P` is an `X_{±1}(N)`-level structure.** -/
+/-- **The mod-`N` image of `W` in a basis `(P, Q)` of `E[N]` lies in the subgroup `!![±1, *; 0, *]`
+if and only if `±P` is an `X_{±1}(N)`-level structure.** -/
 lemma range_modGaloisRepresentationGL_le_gammaPMOneSubgroup_iff :
     (W.modGaloisRepresentationGL N b).range ≤ gammaPMOneSubgroup (ZMod N) ↔
     W.IsGammaPMOneLevelStructure N (b 0) := by
@@ -294,10 +294,10 @@ lemma range_modGaloisRepresentationGL_le_gammaPMOneSubgroup_iff :
 
 variable [NeZero N]
 
-/-- **The fibres of `P ↦ ⟨P⟩` on `X₁(N)`-level structures are the orbits of `(ℤ/Nℤ)ˣ`**: a point
-`Q` generates the same `X₀(N)`-level structure as `P` if and only if `Q = dP` for a unit `d` of
-`ℤ/Nℤ`, and `dP` is again an `X₁(N)`-level structure (`IsGammaOneLevelStructure.units_smul`), so
-that `X₀(N)` is the quotient of `X₁(N)` by `(ℤ/Nℤ)ˣ`, acting by `(E, P) ↦ (E, dP)`. -/
+/-- **The fibres of `P ↦ ⟨P⟩` on `X₁(N)`-level structures are the orbits of `(ℤ/Nℤ)ˣ`**: a point `Q`
+generates the same `X₀(N)`-level structure as `P` if and only if `Q = dP` for a unit `d` of `ℤ/Nℤ`,
+and `dP` is again an `X₁(N)`-level structure (`IsGammaOneLevelStructure.units_smul`), so that
+`X₀(N)` is the quotient of `X₁(N)` by `(ℤ/Nℤ)ˣ`, acting by `(E, P) ↦ (E, dP)`. -/
 lemma IsGammaOneLevelStructure.zmultiples_eq_iff (h : W.IsGammaOneLevelStructure N P) :
     AddSubgroup.zmultiples Q = AddSubgroup.zmultiples P ↔ ∃ d : (ZMod N)ˣ, Q = d • P :=
   ZMod.zmultiples_eq_zmultiples_iff h.1
@@ -305,8 +305,8 @@ lemma IsGammaOneLevelStructure.zmultiples_eq_iff (h : W.IsGammaOneLevelStructure
 variable [IsSepClosed K] [W.IsElliptic]
 
 variable (W N) in
-/-- **`W` carries an `X₀(N)`-level structure if and only if its mod-`N` image lies, in some basis
-of `E[N]`, in the upper triangular subgroup**, over a separably closed field in which `N` is
+/-- **`W` carries an `X₀(N)`-level structure if and only if its mod-`N` image lies, in some basis of
+`E[N]`, in the upper triangular subgroup**, over a separably closed field in which `N` is
 invertible: a generator of the cyclic subgroup is the first vector of a basis. -/
 lemma exists_isGammaZeroLevelStructure_iff (hN : (N : K) ≠ 0) :
     (∃ C, W.IsGammaZeroLevelStructure (K := K) N C) ↔
@@ -321,8 +321,8 @@ lemma exists_isGammaZeroLevelStructure_iff (hN : (N : K) ≠ 0) :
   exact ⟨hC, hcard, hs⟩
 
 variable (W N) in
-/-- **`W` carries an `X₁(N)`-level structure if and only if its mod-`N` image lies, in some basis
-of `E[N]`, in the subgroup `!![1, *; 0, *]`**, over a separably closed field in which `N` is
+/-- **`W` carries an `X₁(N)`-level structure if and only if its mod-`N` image lies, in some basis of
+`E[N]`, in the subgroup `!![1, *; 0, *]`**, over a separably closed field in which `N` is
 invertible: the point is the first vector of a basis. -/
 lemma exists_isGammaOneLevelStructure_iff (hN : (N : K) ≠ 0) :
     (∃ P, W.IsGammaOneLevelStructure (K := K) N P) ↔

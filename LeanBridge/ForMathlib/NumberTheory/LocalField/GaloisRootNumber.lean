@@ -11,8 +11,8 @@ the Langlands–Deligne local constant of `ρ`, and `ε(K) = ε(ρ_K)` for the p
 `TateLocalConstant.lean` has Tate's local root numbers `W(χ)` of the characters `χ` of `ℚ_p^×` and
 of `ℝ^×`. This file passes to characters of the Galois group, through Tau Ceti's local Artin map
 `Art : ℚ_p^× → G_{ℚ_p}^ab`, normalised by arithmetic Frobenius
-(`TauCeti.ClassFieldTheory.artinMap`), so that `ε(χ) = W(χ ∘ Art)` for a continuous character `χ`
-of `G_{ℚ_p}`, and `ε(K)` makes sense for abelian extensions `K / ℚ_p`.
+(`TauCeti.ClassFieldTheory.artinMap`), so that `ε(χ) = W(χ ∘ Art)` for a continuous character `χ` of
+`G_{ℚ_p}`, and `ε(K)` makes sense for abelian extensions `K / ℚ_p`.
 
 The normalisation of the passage is pinned by the cyclotomic characters: a Dirichlet character `ψ`
 modulo `p ^ n` gives the Galois character `σ ↦ ψ(χ_cyc(σ))`, which is `ψ(q)` on an arithmetic
@@ -23,10 +23,9 @@ of the local root numbers at `∞` and `p` is Mathlib's root number of `L(s, ψ)
 (`Padic.real_tateRootNumber_mul_galoisRootNumber`), as the knowl states for the global root number.
 
 If `K / ℚ_p` is finite and abelian with group `G`, then the character of `ρ_K` is the sum of the
-characters of `G`, inflated to `G_{ℚ_p}` (`Padic.natCast_permutationCharacter_eq_finsum`), so
-`ρ_K` is the direct sum of these characters. Multiplicativity, which the knowl lists as a property
-of the local root numbers, then gives `ε(K) = ∏_χ ε(χ)`, the definition of
-`Padic.abelianRootNumber`.
+characters of `G`, inflated to `G_{ℚ_p}` (`Padic.natCast_permutationCharacter_eq_finsum`), so `ρ_K`
+is the direct sum of these characters. Multiplicativity, which the knowl lists as a property of the
+local root numbers, then gives `ε(K) = ∏_χ ε(χ)`, the definition of `Padic.abelianRootNumber`.
 
 ## What remains for general `K` and dimension at least `2`
 
@@ -36,11 +35,11 @@ that is not abelian over `ℚ_p`, are not defined here. Their definition rests o
   characters `ψ_F = ψ_p ∘ Tr_{F/ℚ_p}` and the self-dual Haar measures, of which only the case
   `F = ℚ_p` is formalised.
 * Deligne's existence theorem (*Les constantes des équations fonctionnelles des fonctions L*, LNM
-  349, Théorème 4.1; Langlands' local proof is unpublished): there is a unique function `ε` on
-  the virtual representations of the Weil groups of all finite `F / ℚ_p` that is additive in `ρ`,
-  equal to Tate's constant on characters and inductive in degree `0`. Tau Ceti has Brauer induction,
-  which gives the uniqueness; the existence is a theorem on global L-functions (the functional
-  equations of the Hecke L-functions of all number fields with their factorisation into Tate's local
+  349, Théorème 4.1; Langlands' local proof is unpublished): there is a unique function `ε` on the
+  virtual representations of the Weil groups of all finite `F / ℚ_p` that is additive in `ρ`, equal
+  to Tate's constant on characters and inductive in degree `0`. Tau Ceti has Brauer induction, which
+  gives the uniqueness; the existence is a theorem on global L-functions (the functional equations
+  of the Hecke L-functions of all number fields with their factorisation into Tate's local
   constants), none of which is formalised.
 * The values `ε(K) ∈ {1, i, -1, -i}` of the knowl, which for abelian `K` also need the identity
   `W(χ) W(χ⁻¹) = χ(-1)`; they are not proved here.
@@ -351,8 +350,8 @@ noncomputable def inflateCharacter (η : (L ≃ₐ[ℚ_[p]] L) →* ℂˣ) :
 the product `∏_χ ε(χ)` of the local root numbers of the characters of `Gal(L / ℚ_p)`. Its
 permutation representation `ρ_L` is the direct sum of these characters
 (`natCast_permutationCharacter_eq_finsum`), so this is `ε(ρ_L)` by the multiplicativity of the local
-root numbers, and for `L` not abelian over `ℚ_p` it does not have this meaning: it is then the
-local root number of the maximal abelian subextension of `L`. -/
+root numbers, and for `L` not abelian over `ℚ_p` it does not have this meaning: it is then the local
+root number of the maximal abelian subextension of `L`. -/
 noncomputable def abelianRootNumber : ℂ :=
   ∏ᶠ χ : (L ≃ₐ[ℚ_[p]] L) →* ℂˣ, galoisRootNumber (inflateCharacter L χ)
 
@@ -390,8 +389,8 @@ lemma finsum_units_apply_eq_ite {G : Type*} [CommGroup G] [Finite G] (g : G) :
 
 open scoped IsMulCommutative in
 /-- **The permutation representation of an abelian extension** `L` of `ℚ_p` is the sum of the
-characters of `Gal(L / ℚ_p)`: at `σ`, the number of embeddings of `L` fixed by `σ` is
-`∑_χ χ(σ|_L)`. -/
+characters of `Gal(L / ℚ_p)`: at `σ`, the number of embeddings of `L` fixed by `σ` is `∑_χ χ(σ|_L)`.
+-/
 lemma natCast_permutationCharacter_eq_finsum [IsMulCommutative (L ≃ₐ[ℚ_[p]] L)]
     (σ : Field.absoluteGaloisGroup ℚ_[p]) : (permutationCharacter L σ : ℂ) =
       ∑ᶠ χ : (L ≃ₐ[ℚ_[p]] L) →* ℂˣ,

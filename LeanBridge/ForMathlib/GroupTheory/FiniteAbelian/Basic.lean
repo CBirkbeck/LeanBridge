@@ -8,8 +8,8 @@ import Mathlib.LinearAlgebra.FreeModule.PID
 
 A finitely generated abelian group `G` is the product of a free abelian group and of its torsion
 subgroup, the free factor having rank `Module.finrank ℤ G`. Mathlib's structure theorem
-`AddCommGroup.equiv_free_prod_directSum_zmod` writes `G` as `ℤ ^ n × ⨁ i, ZMod (p i ^ e i)` for
-some `n`, but identifies neither `n` with the rank of `G` nor the second factor with its torsion
+`AddCommGroup.equiv_free_prod_directSum_zmod` writes `G` as `ℤ ^ n × ⨁ i, ZMod (p i ^ e i)` for some
+`n`, but identifies neither `n` with the rank of `G` nor the second factor with its torsion
 subgroup.
 
 ## Main results

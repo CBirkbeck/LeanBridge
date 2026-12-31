@@ -12,9 +12,8 @@ read in `Ω`. This file states the Galois correspondence of `N / F` in these ter
 fixed field of `J` lies in an intermediate field `L ⊆ N` when `J` contains the group of `L`, and
 contains `E` when `J` lies in the group of `E`. It also shows that an intermediate field inside a
 finite, or separable, one is finite, or separable, over `F`, that for intermediate fields `L ⊆ E`
-the group of `L` in `Aut(E / F)` is the image of `Aut(E / L)`, and that an `F`-isomorphism
-`L ≃ L'`, for `Ω / F` normal, conjugates the groups of `L` and `L'` in `Aut(N / F)` for every normal
-`N`.
+the group of `L` in `Aut(E / F)` is the image of `Aut(E / L)`, and that an `F`-isomorphism `L ≃ L'`,
+for `Ω / F` normal, conjugates the groups of `L` and `L'` in `Aut(N / F)` for every normal `N`.
 -/
 
 variable {F Ω : Type*} [Field F] [Field Ω] [Algebra F Ω] {L E N : IntermediateField F Ω}

@@ -206,8 +206,8 @@ variable [Fact (Irreducible E.equationPolynomial)]
 /-- **A smooth proper curve with the function field of an equation is its weighted projective
 model** (LMFDB `g2c.g2curve`: the equation "can be viewed as defining the function field of the
 curve, or as a smooth model of the curve in the weighted projective plane"): when the model is
-smooth, an isomorphism `K(x, y) ≃ₐ[K] K(X)` induces an isomorphism of `X` with the model over
-`K`. -/
+smooth, an isomorphism `K(x, y) ≃ₐ[K] K(X)` induces an isomorphism of `X` with the model over `K`.
+-/
 noncomputable def isoProjModel (e : E.FunctionField ≃ₐ[K] X.functionField) : X ≅ E.projModel :=
   haveI h (Y : Scheme.{u}) [Y.Over (Spec (.of K))] [IsIntegral Y] [IsProper (Y ↘ Spec (.of K))]
       [SmoothOfRelativeDimension 1 (Y ↘ Spec (.of K))] (y : Y) :

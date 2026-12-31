@@ -27,9 +27,9 @@ integrals. This is how the Petersson product of an Eisenstein series with a cusp
   cover `t`.
 * `MeasureTheory.IsFundamentalDomain.integrableOn_of_setLIntegral_lt_top`: integrability on `s` from
   integrability on a cover.
-* `MeasureTheory.IsFundamentalDomain.setLIntegral_le_two_mul`: the integral of an invariant
-  function over a set meeting each orbit at most twice is at most twice its integral over a
-  fundamental domain.
+* `MeasureTheory.IsFundamentalDomain.setLIntegral_le_two_mul`: the integral of an invariant function
+  over a set meeting each orbit at most twice is at most twice its integral over a fundamental
+  domain.
 * `MeasureTheory.IsFundamentalDomain.integrableOn_of_setLIntegral_tsum_lt_top`: integrability on a
   fundamental domain of a subgroup, from the convergence of the periodisation on a cover.
 * `MeasureTheory.IsFundamentalDomain.smul_of_forall_smul_comm`: a measure-preserving transformation
@@ -82,8 +82,8 @@ lemma integrableOn_of_setLIntegral_lt_top (hs : IsFundamentalDomain G s μ) {f :
 
 /-- **Integrals over a set meeting each orbit at most twice**: if `s` is a fundamental domain of a
 countable group `G` acting on `X` with an invariant measure `μ`, and for every `x` at most two
-elements `g` of `G` map `x` into `t`, then `∫_t F ≤ 2 ∫_s F` for every measurable invariant
-`F ≥ 0`. -/
+elements `g` of `G` map `x` into `t`, then `∫_t F ≤ 2 ∫_s F` for every measurable invariant `F ≥ 0`.
+-/
 lemma setLIntegral_le_two_mul {F : X → ℝ≥0∞} (hs : IsFundamentalDomain G s μ) (ht : MeasurableSet t)
     (hF : Measurable F) (hFG : ∀ (g : G) (x : X), F (g • x) = F x)
     (h2 : ∀ x : X, ∃ g₀ g₁ : G, ∀ g : G, g • x ∈ t → g = g₀ ∨ g = g₁) :
@@ -173,8 +173,8 @@ variable [NormedSpace ℝ E] [CompleteSpace E] [SFinite μ] {c : ℝ → K} {f :
 
 /-- **Vanishing by averaging**: if `T_u = c u` are measure-preserving and `T_u s` is a fundamental
 domain for every `u ∈ [0, 1]`, an invariant function `f`, integrable on `s`, with
-`∫_0^1 f(T_u x) du = 0` for all `x`, has `∫_s f = 0`: for each `u`,
-`∫_s f(T_u x) dμ = ∫_s f dμ`, and the integrals over `u` and `x` can be exchanged. -/
+`∫_0^1 f(T_u x) du = 0` for all `x`, has `∫_s f = 0`: for each `u`, `∫_s f(T_u x) dμ = ∫_s f dμ`,
+and the integrals over `u` and `x` can be exchanged. -/
 lemma setIntegral_eq_zero_of_average (hs : IsFundamentalDomain G s μ)
     (hc : ∀ u ∈ Icc (0 : ℝ) 1, IsFundamentalDomain G (c u • s) μ)
     (hf : ∀ (g : G) (x : X), f (g • x) = f x) (hfs : IntegrableOn f s μ)

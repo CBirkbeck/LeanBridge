@@ -8,18 +8,18 @@ import Mathlib.RingTheory.IntegralDomain
 
 The linear degree `lin_ℂ(G)` of a finite group (LMFDB `group.min_faithful_linear`, LeanBridge's
 `linearDegree`) is the least `n` with a faithful matrix representation `G ↪ GL_n(ℂ)`. Unlike the
-irreducible degree `irr_ℂ(G)`, it is not the degree of a single row of the character table: it
-is the least degree `∑ mᵢ χᵢ(1)` of a faithful combination `∑ mᵢ χᵢ` of the irreducible characters
-with coefficients `mᵢ ∈ ℕ`, a character being faithful when `χ(g) = χ(1)` only for `g = 1`. A
+irreducible degree `irr_ℂ(G)`, it is not the degree of a single row of the character table: it is
+the least degree `∑ mᵢ χᵢ(1)` of a faithful combination `∑ mᵢ χᵢ` of the irreducible characters with
+coefficients `mᵢ ∈ ℕ`, a character being faithful when `χ(g) = χ(1)` only for `g = 1`. A
 representation of degree `n` has a character `∑ mᵢ χᵢ` with `∑ mᵢ χᵢ(1) = n`, the `mᵢ` being the
-multiplicities of the irreducible representations in it; conversely the direct sum of `mᵢ` copies
-of the representation affording `χᵢ` has character `∑ mᵢ χᵢ`; and a representation is faithful
-exactly when its character is (`Representation.injective_iff_character_eq_character_one`).
+multiplicities of the irreducible representations in it; conversely the direct sum of `mᵢ` copies of
+the representation affording `χᵢ` has character `∑ mᵢ χᵢ`; and a representation is faithful exactly
+when its character is (`Representation.injective_iff_character_eq_character_one`).
 
-There may be no faithful irreducible representation, in which case `irr_ℂ(G) = -1`. This happens
-for every finite abelian group `G` that is not cyclic: its irreducible complex representations
-are one-dimensional, and a faithful one embeds `G` into `ℂˣ`, whose finite subgroups are cyclic.
-The Klein four-group `C₂ × C₂` is the smallest example.
+There may be no faithful irreducible representation, in which case `irr_ℂ(G) = -1`. This happens for
+every finite abelian group `G` that is not cyclic: its irreducible complex representations are
+one-dimensional, and a faithful one embeds `G` into `ℂˣ`, whose finite subgroups are cyclic. The
+Klein four-group `C₂ × C₂` is the smallest example.
 
 ## Main results
 
@@ -27,13 +27,13 @@ The Klein four-group `C₂ × C₂` is the smallest example.
   complex representation is cyclic.
 * `irreducibleDegree_complex_eq_neg_one_of_not_isCyclic` (LMFDB `group.min_faithful_linear`): a
   finite abelian group that is not cyclic has `irr_ℂ(G) = -1`.
-* `IsKleinFour.irreducibleDegree_complex_eq_neg_one` (LMFDB `group.min_faithful_linear`): the
-  Klein four-group has no faithful irreducible complex representation.
+* `IsKleinFour.irreducibleDegree_complex_eq_neg_one` (LMFDB `group.min_faithful_linear`): the Klein
+  four-group has no faithful irreducible complex representation.
 * `exists_injective_iff_exists_nsmul_sum` (LMFDB `group.min_faithful_linear`): `G` has a faithful
   representation of degree `n` over `ℂ` exactly when some `ℕ`-combination of the irreducible
   characters of degree `n` is faithful.
-* `linearDegree_complex_eq` (LMFDB `group.min_faithful_linear`): `lin_ℂ(G)` is the least degree of
-  a faithful `ℕ`-combination of the irreducible characters.
+* `linearDegree_complex_eq` (LMFDB `group.min_faithful_linear`): `lin_ℂ(G)` is the least degree of a
+  faithful `ℕ`-combination of the irreducible characters.
 -/
 
 open Matrix Module Representation TauCeti
@@ -53,9 +53,8 @@ lemma isCyclic_of_injective_of_isIrreducible [Finite G] [IsMulCommutative G] {ρ
   rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
   simpa using hgh
 
-/-- **A finite abelian group that is not cyclic has no faithful irreducible complex
-representation** (LMFDB `group.min_faithful_linear`), so its irreducible degree is
-`irr_ℂ(G) = -1`. -/
+/-- **A finite abelian group that is not cyclic has no faithful irreducible complex representation**
+(LMFDB `group.min_faithful_linear`), so its irreducible degree is `irr_ℂ(G) = -1`. -/
 lemma irreducibleDegree_complex_eq_neg_one_of_not_isCyclic [Finite G] [IsMulCommutative G]
     (hG : ¬IsCyclic G) : irreducibleDegree ℂ G = -1 := by
   rw [irreducibleDegree,
@@ -148,8 +147,8 @@ lemma exists_injective_iff_exists_nsmul_sum : (∃ ρ : G →* GL (Fin n) ℂ, F
     rw [← hY, hg]
 
 /-- **The linear degree `lin_ℂ(G)` is the least degree of a faithful `ℕ`-combination of the
-irreducible characters** (LMFDB `group.min_faithful_linear`): `lin_ℂ(G)` is the least
-`∑ mᵢ χᵢ(1)`, `mᵢ ∈ ℕ`, such that `ψ = ∑ mᵢ χᵢ` is faithful, `ψ(g) = ψ(1)` only for `g = 1`. -/
+irreducible characters** (LMFDB `group.min_faithful_linear`): `lin_ℂ(G)` is the least `∑ mᵢ χᵢ(1)`,
+`mᵢ ∈ ℕ`, such that `ψ = ∑ mᵢ χᵢ` is faithful, `ψ(g) = ψ(1)` only for `g = 1`. -/
 lemma linearDegree_complex_eq : linearDegree ℂ G = sInf {n |
     ∃ m : Fin (Nat.card (ConjClasses G)) → ℕ, ∑ i, m i * characterDegree ℂ i = n ∧ ∀ g : G,
       (∑ i, m i • irreducibleCharacter ℂ i) g = n → g = 1} :=

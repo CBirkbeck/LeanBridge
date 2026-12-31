@@ -8,9 +8,9 @@ import TauCeti.RepresentationTheory.Induction.Cyclotomic.SplittingField
 
 Let `V` be a representation of a group `G` over a field `K`, with character `χ`, and let `F` be a
 subfield of `K`. The field `F(χ)` generated over `F` by the values of `χ` is Tau Ceti's
-`FDRep.characterField`. Every field `E` with `F(χ) ⊆ E ⊆ K` over which `V` is realized, in the
-sense that `V ≃ K ⊗_E W` for a representation `W` of `G` over `E`, contains `F(χ)`, and the Schur
-index of `χ` over `F` is the least degree `[E : F(χ)]` of such a field.
+`FDRep.characterField`. Every field `E` with `F(χ) ⊆ E ⊆ K` over which `V` is realized, in the sense
+that `V ≃ K ⊗_E W` for a representation `W` of `G` over `E`, contains `F(χ)`, and the Schur index of
+`χ` over `F` is the least degree `[E : F(χ)]` of such a field.
 
 For an irreducible complex representation of a finite group, Brauer's theorem (Tau Ceti's
 `FDRep.exists_simple_nonempty_iso_baseChange_adjoin_of_isPrimitiveRoot`) realizes `V` over the
@@ -46,15 +46,15 @@ if it is isomorphic to the scalar extension `K ⊗_E W` of a representation `W` 
 def IsRealizedOver (E : IntermediateField F K) : Prop :=
   ∃ W : FDRep E G, Nonempty (FDRep.of (Representation.baseChange K W.ρ) ≅ V)
 
-/-- The **Schur index** over `F` of the character `χ` of a representation `V` of `G` over `K`
-(LMFDB `group.representation.schur_index`), for a subfield `F` of `K`: the least degree
-`[E : F(χ)]` of an intermediate field `F(χ) ⊆ E ⊆ K` over which `V` is realized, where
-`F(χ) = V.characterField F` is generated over `F` by the values of `χ`.
+/-- The **Schur index** over `F` of the character `χ` of a representation `V` of `G` over `K` (LMFDB
+`group.representation.schur_index`), for a subfield `F` of `K`: the least degree `[E : F(χ)]` of an
+intermediate field `F(χ) ⊆ E ⊆ K` over which `V` is realized, where `F(χ) = V.characterField F` is
+generated over `F` by the values of `χ`.
 
 The LMFDB takes `K ⊆ ℂ`, a representation that is irreducible over `K`, and the minimum over all
-such fields `E`. The minimum here runs over the fields of finite degree over `F(χ)`, which gives
-the same value whenever one of them realizes `V`; when none does, the value is `0`. In the setting
-of the LMFDB, irreducible complex representations of finite groups and `F = ℚ`, the Schur index is
+such fields `E`. The minimum here runs over the fields of finite degree over `F(χ)`, which gives the
+same value whenever one of them realizes `V`; when none does, the value is `0`. In the setting of
+the LMFDB, irreducible complex representations of finite groups and `F = ℚ`, the Schur index is
 positive (`FDRep.schurIndex_pos`), so the minimum is attained
 (`FDRep.exists_relfinrank_eq_schurIndex`). -/
 noncomputable def schurIndex : ℕ :=
@@ -63,8 +63,8 @@ noncomputable def schurIndex : ℕ :=
 
 variable {V F}
 
-/-- **A positive Schur index is attained**: it is the degree over `F(χ)` of a field
-`F(χ) ⊆ E ⊆ K` over which the representation is realized. -/
+/-- **A positive Schur index is attained**: it is the degree over `F(χ)` of a field `F(χ) ⊆ E ⊆ K`
+over which the representation is realized. -/
 lemma exists_relfinrank_eq_schurIndex (h : 0 < V.schurIndex F) : ∃ E : IntermediateField F K,
     V.characterField F ≤ E ∧ (V.characterField F).relfinrank E = V.schurIndex F ∧
       V.IsRealizedOver F E := by
@@ -87,8 +87,8 @@ section Complex
 variable {G : Type} [Group G] [Finite G] (V : FDRep ℂ G) [Simple V]
 
 /-- **The Schur index over `ℚ` of an irreducible complex representation of a finite group is
-positive**: by Brauer's theorem the representation is realized over the cyclotomic field `ℚ(ζₑ)`
-of the exponent `e` of `G`, which has finite degree over `ℚ(χ)`. -/
+positive**: by Brauer's theorem the representation is realized over the cyclotomic field `ℚ(ζₑ)` of
+the exponent `e` of `G`, which has finite degree over `ℚ(χ)`. -/
 lemma schurIndex_pos : 0 < V.schurIndex ℚ := by
   have hn : Monoid.exponent G ≠ 0 := Monoid.exponent_ne_zero_of_finite
   rcases (⟨_, Complex.isPrimitiveRoot_exp _ hn⟩ : ∃ ζ : ℂ, IsPrimitiveRoot ζ (Monoid.exponent G))

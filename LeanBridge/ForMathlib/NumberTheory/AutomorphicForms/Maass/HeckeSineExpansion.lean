@@ -4,10 +4,10 @@ import LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Maass.CoefficientsUni
 # Hecke operators and sine expansions of Maass forms
 
 If `f` has the sine expansion `f(x + iy) = ∑_{n ≥ 1} c(n) √y K_{iR}(2πny) sin(2πnx)`, then `T_p f`
-has the sine expansion with coefficients `c(pn) + c(n/p)` (the second term only for `p ∣ n`),
-with no hypothesis of absolute convergence: `∑_{j < p} sin(2πn(x + j)/p)` is `p sin(2πnx/p)` if
-`p ∣ n` and `0` otherwise. With the uniqueness of the sine coefficients, an odd `T_p`-eigenfunction
-with eigenvalue `λ_p` has `c(p) = λ_p c(1)` (LMFDB `mf.maass.mwf.coefficients`): this removes the
+has the sine expansion with coefficients `c(pn) + c(n/p)` (the second term only for `p ∣ n`), with
+no hypothesis of absolute convergence: `∑_{j < p} sin(2πn(x + j)/p)` is `p sin(2πnx/p)` if `p ∣ n`
+and `0` otherwise. With the uniqueness of the sine coefficients, an odd `T_p`-eigenfunction with
+eigenvalue `λ_p` has `c(p) = λ_p c(1)` (LMFDB `mf.maass.mwf.coefficients`): this removes the
 hypothesis of absolute convergence from `UpperHalfPlane.HasMaassSineExpansion.coeff_prime_eq`. For
 cosine expansions, the non-vanishing of `K_{iR}` somewhere on `(0, ∞)` removes the hypothesis on
 `K_{iR}` from `UpperHalfPlane.HasMaassCosineExpansion.coeff_prime_eq`.

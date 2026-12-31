@@ -37,8 +37,8 @@ proved in `LeanBridge.ForMathlib.NumberTheory.LocalField.MongeAmbiguityBound`.
   invariants of the extensions in a family are admissible.
 * `IsNonarchimedeanLocalField.HerbrandInvariant.isInvariantOf_of_mem_mongeSemicanonicalPolynomials`:
   the converse of Monge's theorem inside `K̄`.
-* `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation` (LMFDB
-  `lf.family_polynomial`): Monge's representation theorem.
+* `IsNonarchimedeanLocalField.HerbrandInvariant.mongeRepresentation` (LMFDB `lf.family_polynomial`):
+  Monge's representation theorem.
 -/
 
 open Algebra Finset Ideal IntermediateField IsDiscreteValuationRing IsLocalRing Polynomial TauCeti

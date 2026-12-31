@@ -15,14 +15,14 @@ of `K` over `ℚ` is nondegenerate, so the trace dual `Iᵗ = {x ∈ K | Tr(xI) 
 the trace dual of `I Iᵗ`, so `(I : I) = R` gives `I Iᵗ = Rᵗ`; if moreover `Rᵗ` is invertible, then
 so is `I`. Also `(Rᵗ : I) = Iᵗ`, so `(Rᵗ : (Rᵗ : I)) = I`, and in particular `(Rᵗ : Rᵗ) = R`.
 
-The Cohen–Macaulay type of `R` is the largest dimension of `Rᵗ / 𝔩Rᵗ` over `R / 𝔩` for `𝔩` a
-maximal ideal (`Subalgebra.cohenMacaulayType`, LMFDB `ag.cohen_macaulay_type`), and `R` is
-Gorenstein if it is `1` (`Subalgebra.IsGorenstein`). As `Rᵗ` is finitely generated and contains `1`,
-the type is attained and at least `1` (for `K ≠ 0`), and it is `1` exactly when `Rᵗ` is locally
-principal, that is invertible. Hence every fractional ideal `I` of a Gorenstein order with
-`(I : I) = R` is invertible (LMFDB `av.fq.singular_dimensions`), and conversely an order whose
-fractional ideals with `(I : I) = R` are invertible is Gorenstein, as `(Rᵗ : Rᵗ) = R`. This extends
-to all orders in étale `ℚ`-algebras what Tau Ceti proves for orders in number fields
+The Cohen–Macaulay type of `R` is the largest dimension of `Rᵗ / 𝔩Rᵗ` over `R / 𝔩` for `𝔩` a maximal
+ideal (`Subalgebra.cohenMacaulayType`, LMFDB `ag.cohen_macaulay_type`), and `R` is Gorenstein if it
+is `1` (`Subalgebra.IsGorenstein`). As `Rᵗ` is finitely generated and contains `1`, the type is
+attained and at least `1` (for `K ≠ 0`), and it is `1` exactly when `Rᵗ` is locally principal, that
+is invertible. Hence every fractional ideal `I` of a Gorenstein order with `(I : I) = R` is
+invertible (LMFDB `av.fq.singular_dimensions`), and conversely an order whose fractional ideals with
+`(I : I) = R` are invertible is Gorenstein, as `(Rᵗ : Rᵗ) = R`. This extends to all orders in étale
+`ℚ`-algebras what Tau Ceti proves for orders in number fields
 (`TauCeti.GlobalNumberFields.NumberFieldOrder.IsGorenstein`). For such an order, a number field
 being an étale `ℚ`-algebra, the Cohen–Macaulay type is therefore attained and at least `1`, and it
 is `1` exactly when the order is Gorenstein in Tau Ceti's sense, its trace dual being invertible.
@@ -41,8 +41,8 @@ is `1` exactly when the order is Gorenstein in Tau Ceti's sense, its trace dual 
   `Subalgebra.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType_of_isLattice` and
   `Subalgebra.one_le_cohenMacaulayType_of_isLattice`: the Cohen–Macaulay type of an order is the
   largest of its local types, attained at some maximal ideal, and at least `1`.
-* `Subalgebra.IsGorenstein.isUnit_traceDualFractionalIdeal`: the trace dual of a Gorenstein order
-  is invertible.
+* `Subalgebra.IsGorenstein.isUnit_traceDualFractionalIdeal`: the trace dual of a Gorenstein order is
+  invertible.
 * `Subalgebra.cohenMacaulayType_eq_one_iff_isUnit_traceDualFractionalIdeal`: an order has
   Cohen–Macaulay type `1` if and only if its trace dual is invertible.
 * `Subalgebra.IsGorenstein.isUnit_of_div_self_eq_one` (LMFDB `av.fq.singular_dimensions`): a
@@ -50,11 +50,11 @@ is `1` exactly when the order is Gorenstein in Tau Ceti's sense, its trace dual 
 * `Subalgebra.isGorenstein_iff_forall_isUnit_of_isLattice` (LMFDB `ag.cohen_macaulay_type`): an
   order is Gorenstein if and only if its fractional ideals `I` with `(I : I) = R` are invertible.
 * `TauCeti.GlobalNumberFields.NumberFieldOrder.cohenMacaulayTypeAt_le_cohenMacaulayType` and
-  `TauCeti.GlobalNumberFields.NumberFieldOrder.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType`:
-  the Cohen–Macaulay type of an order in a number field is the largest of its local types,
-  attained at some maximal ideal.
-* `TauCeti.GlobalNumberFields.NumberFieldOrder.cohenMacaulayType_eq_one_iff_isGorenstein`: an
-  order in a number field has Cohen–Macaulay type `1` if and only if it is Gorenstein.
+  `TauCeti.GlobalNumberFields.NumberFieldOrder.exists_cohenMacaulayTypeAt_eq_cohenMacaulayType`: the
+  Cohen–Macaulay type of an order in a number field is the largest of its local types, attained at
+  some maximal ideal.
+* `TauCeti.GlobalNumberFields.NumberFieldOrder.cohenMacaulayType_eq_one_iff_isGorenstein`: an order
+  in a number field has Cohen–Macaulay type `1` if and only if it is Gorenstein.
 * `TauCeti.GlobalNumberFields.NumberFieldOrder.cohenMacaulayType_eq_one_iff_forall_isUnit`: an order
   in a number field has Cohen–Macaulay type `1` if and only if its proper fractional ideals are
   invertible.
@@ -334,8 +334,8 @@ lemma bddAbove_range_cohenMacaulayTypeAt :
     BddAbove (Set.range (O.toSubalgebra.cohenMacaulayTypeAt ∘ MaximalSpectrum.asIdeal)) :=
   O.toSubalgebra.bddAbove_range_cohenMacaulayTypeAt_of_isLattice
 
-/-- **The Cohen–Macaulay type of an order in a number field bounds its local Cohen–Macaulay
-types.** -/
+/-- **The Cohen–Macaulay type of an order in a number field bounds its local Cohen–Macaulay types.**
+-/
 lemma cohenMacaulayTypeAt_le_cohenMacaulayType [𝔩.IsMaximal] :
     O.toSubalgebra.cohenMacaulayTypeAt 𝔩 ≤ O.toSubalgebra.cohenMacaulayType :=
   O.toSubalgebra.cohenMacaulayTypeAt_le_cohenMacaulayType_of_isLattice 𝔩
@@ -351,8 +351,8 @@ lemma one_le_cohenMacaulayTypeAt [𝔩.IsMaximal] : 1 ≤ O.toSubalgebra.cohenMa
 lemma one_le_cohenMacaulayType : 1 ≤ O.toSubalgebra.cohenMacaulayType :=
   O.toSubalgebra.one_le_cohenMacaulayType_of_isLattice
 
-/-- **An order in a number field has Cohen–Macaulay type `1` if and only if it is Gorenstein**,
-that is its trace dual is invertible. -/
+/-- **An order in a number field has Cohen–Macaulay type `1` if and only if it is Gorenstein**, that
+is its trace dual is invertible. -/
 lemma cohenMacaulayType_eq_one_iff_isGorenstein :
     O.toSubalgebra.cohenMacaulayType = 1 ↔ O.IsGorenstein :=
   O.toSubalgebra.cohenMacaulayType_eq_one_iff_isUnit_traceDualFractionalIdeal.trans

@@ -5,17 +5,17 @@ import LeanBridge.ForMathlib.NumberTheory.ModularForms.QExpansion.DeltaBridge
 
 This file demonstrates two things:
 
-1. The **manual usage pattern** for `qexp_coeff_via_E4E6`: a `rw` to push the abstract
-   coefficient equality through to a list-side rational, then `decide +kernel` for the
-   rational arithmetic, finishing with a cast.
-2. A small **`qexp_certify` macro** that bundles this pattern, so a single coefficient check
-   becomes a one-liner.
+1. The **manual usage pattern** for `qexp_coeff_via_E4E6`: a `rw` to push the abstract coefficient
+   equality through to a list-side rational, then `decide +kernel` for the rational arithmetic,
+   finishing with a cast.
+2. A small **`qexp_certify` macro** that bundles this pattern, so a single coefficient check becomes
+   a one-liner.
 
-Both routes prove the same theorem: the `n`-th q-coefficient of the modular discriminant
-matches the corresponding Ramanujan tau value.
+Both routes prove the same theorem: the `n`-th q-coefficient of the modular discriminant matches the
+corresponding Ramanujan tau value.
 
-The values used below are τ(n) for n = 0, 1, ..., 11. Reference (OEIS A000594):
-0, 1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920, 534612.
+The values used below are τ(n) for n = 0, 1, ..., 11. Reference (OEIS A000594): 0, 1, -24, 252,
+-1472, 4830, -6048, -16744, 84480, -113643, -115920, 534612.
 -/
 
 namespace LeanBridge.QExpansion
@@ -43,10 +43,10 @@ example : (PowerSeries.coeff (R := ℂ) 1)
 Bundles the manual pattern: given a precision `N` and an index `n`, the macro generates the
 `rw + decide +kernel + push_cast + rfl` chain. The user only writes the target. -/
 
-/-- Certifies a single q-expansion coefficient of `ModularForm.discriminant` against the
-generic E₄/E₆ list-based computation. Usage:
-`by qexp_certify_delta (precision := N) (idx := n) (value := q)` where `q : ℚ` is the
-expected value (which must equal the goal's right-hand side after casting `ℚ → ℂ`). -/
+/-- Certifies a single q-expansion coefficient of `ModularForm.discriminant` against the generic
+E₄/E₆ list-based computation. Usage:
+`by qexp_certify_delta (precision := N) (idx := n) (value := q)` where `q : ℚ` is the expected value
+(which must equal the goal's right-hand side after casting `ℚ → ℂ`). -/
 syntax "qexp_certify_delta" "(" "precision" ":=" num ")" "(" "idx" ":=" num ")"
   "(" "value" ":=" term ")" : tactic
 
@@ -111,9 +111,9 @@ example : (PowerSeries.coeff (R := ℂ) 11)
 
 /-! ## Higher precision: τ at index 20
 
-The same `precision := 12` macro fails the index-bound side condition for `idx := 20`; bump
-the precision argument and the rest of the proof goes through unchanged. The increased work
-is purely in the `decide +kernel` step (longer convolution). -/
+The same `precision := 12` macro fails the index-bound side condition for `idx := 20`; bump the
+precision argument and the rest of the proof goes through unchanged. The increased work is purely in
+the `decide +kernel` step (longer convolution). -/
 
 /-- τ(20) = -7109760. -/
 example : (PowerSeries.coeff (R := ℂ) 20)

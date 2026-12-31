@@ -32,8 +32,8 @@ private lemma perronStep_add_inv (hy : 0 < y) : perronStep y⁻¹ + perronStep y
   · rw [perronStep_of_lt_one (inv_lt_one_of_one_lt₀ h), perronStep_of_one_lt h, zero_add]
 
 /-- **The residue of `y ^ (-s) / s` at `0`**: for `a < 0 < b`, the integrals of `y ^ (-s) / s` over
-the lines `Re s = b` and `Re s = a`, truncated at height `T`, differ by a quantity tending to
-`2π`. -/
+the lines `Re s = b` and `Re s = a`, truncated at height `T`, differ by a quantity tending to `2π`.
+-/
 lemma tendsto_sub_integral_cpow_div (hy : 0 < y) (ha : a < 0) (hb : 0 < b) : Tendsto
     (fun T : ℝ ↦ (∫ t in -T..T, (y : ℂ) ^ (-((b : ℂ) + t * I)) / ((b : ℂ) + t * I)) -
       ∫ t in -T..T, (y : ℂ) ^ (-((a : ℂ) + t * I)) / ((a : ℂ) + t * I)) atTop

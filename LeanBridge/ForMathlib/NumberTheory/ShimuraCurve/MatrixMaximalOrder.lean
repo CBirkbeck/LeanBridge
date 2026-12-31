@@ -28,8 +28,8 @@ Here `M₂(ℤ)` is the range of the entrywise map `M₂(ℤ) → M₂(ℚ)`, an
 * `QuaternionAlgebra.ratReducedTrace_matrix`: the reduced trace of `M₂(ℚ)` is the trace.
 * `Subalgebra.isMaximalQuaternionOrder_range_mapMatrix` (LMFDB `shimcurve.order`): the integral
   matrices form a maximal order of `M₂(ℚ)`.
-* `Subalgebra.exists_le_map_conj_range_mapMatrix` (LMFDB `shimcurve.order`): every order of
-  `M₂(ℚ)` lies in a conjugate of `M₂(ℤ)`.
+* `Subalgebra.exists_le_map_conj_range_mapMatrix` (LMFDB `shimcurve.order`): every order of `M₂(ℚ)`
+  lies in a conjugate of `M₂(ℤ)`.
 * `Subalgebra.isMaximalQuaternionOrder_iff_exists_eq_map_conj` (LMFDB `shimcurve.order`): the
   maximal orders of `M₂(ℚ)` are the conjugates of `M₂(ℤ)`.
 * `Subalgebra.exists_eq_map_conj_of_isMaximalQuaternionOrder` (LMFDB `shimcurve.order`): any two
@@ -85,8 +85,8 @@ lemma isMaximalQuaternionOrder_range_mapMatrix :
   simp [← hz, ratReducedTrace_matrix, trace_single_mul]
 
 /-- **Every order of `M₂(ℚ)` lies in a conjugate of `M₂(ℤ)`** (LMFDB `shimcurve.order`): the
-`ℤ`-span `L` of the columns of the elements of an order `O` is a lattice of `ℚ²` which `O` maps
-into itself, and for a matrix `γ` whose columns form a `ℤ`-basis of `L`, `γ⁻¹ O γ ⊆ M₂(ℤ)`. -/
+`ℤ`-span `L` of the columns of the elements of an order `O` is a lattice of `ℚ²` which `O` maps into
+itself, and for a matrix `γ` whose columns form a `ℤ`-basis of `L`, `γ⁻¹ O γ ⊆ M₂(ℤ)`. -/
 lemma exists_le_map_conj_range_mapMatrix (hO : O.IsQuaternionOrder) :
     ∃ γ : (Matrix (Fin 2) (Fin 2) ℚ)ˣ, O ≤ ((Algebra.ofId ℤ ℚ).mapMatrix (m := Fin 2)).range.map
       (MulSemiringAction.toAlgHom ℤ _ (ConjAct.toConjAct γ)) := by

@@ -14,9 +14,9 @@ The knowl LMFDB `ag.shimura_variety` defines the **connected Shimura varieties**
 `Γ \ M` of Hermitian symmetric domains `M` (`IsHermitianSymmetricDomain`) by torsion-free subgroups
 `Γ` of the group of holomorphic automorphisms of `M`. As the knowl leaves implicit, `Γ` must be
 arithmetic: in Milne's definition (*Introduction to Shimura varieties*, §3), a subgroup `Γ` of
-`Hol(M)⁺` is arithmetic when there are an algebraic group `G` over `ℚ` and a surjective
-homomorphism `φ : G(ℝ)⁺ → Hol(M)⁺` of Lie groups with compact kernel such that `Γ` is commensurable
-with `φ(G(ℤ) ∩ G(ℝ)⁺)`; without this condition `Γ \ M` need not even be Hausdorff.
+`Hol(M)⁺` is arithmetic when there are an algebraic group `G` over `ℚ` and a surjective homomorphism
+`φ : G(ℝ)⁺ → Hol(M)⁺` of Lie groups with compact kernel such that `Γ` is commensurable with
+`φ(G(ℤ) ∩ G(ℝ)⁺)`; without this condition `Γ \ M` need not even be Hausdorff.
 
 Here an algebraic group over `ℚ` is given, through a faithful representation, as a subgroup `G` of
 `GL_n(ℂ)` that is the zero locus of polynomials with rational coefficients in the entries; its real
@@ -43,8 +43,7 @@ congruence subgroups, of which the knowl says nothing. That such a quotient is a
 ## Main results
 
 * `Subgroup.isDefinedOverRat_ker_det`: `SL_n` is an algebraic group over `ℚ`.
-* `IsArithmeticSubgroup.of_le`: a subgroup of finite index of an arithmetic subgroup is
-  arithmetic.
+* `IsArithmeticSubgroup.of_le`: a subgroup of finite index of an arithmetic subgroup is arithmetic.
 * `IsConnectedShimuraVarietyGroup.of_le`: a subgroup of finite index of a group giving a connected
   Shimura variety gives a connected Shimura variety.
 * `isConnectedShimuraVarietyGroup_bot_ball_zero`: a point is a connected Shimura variety, of
@@ -66,8 +65,8 @@ def IsDefinedOverRat : Prop :=
   ∃ S : Set (MvPolynomial (Fin n × Fin n) ℚ), ∀ g : GL (Fin n) ℂ,
     g ∈ G ↔ ∀ p ∈ S, MvPolynomial.aeval (fun ij : Fin n × Fin n ↦ g.1 ij.1 ij.2) p = 0
 
-/-- The group `G(ℝ)` of **real points** of a subgroup `G` of `GL_n(ℂ)`: the real invertible
-matrices that lie in `G`, a closed subgroup of `GL_n(ℝ)` when `G` is defined over `ℚ`. -/
+/-- The group `G(ℝ)` of **real points** of a subgroup `G` of `GL_n(ℂ)`: the real invertible matrices
+that lie in `G`, a closed subgroup of `GL_n(ℝ)` when `G` is defined over `ℚ`. -/
 noncomputable def realPoints : Subgroup (GL (Fin n) ℝ) :=
   G.comap (GeneralLinearGroup.map (algebraMap ℝ ℂ))
 
@@ -126,8 +125,8 @@ abbrev ConnectedShimuraVariety : Type _ :=
 
 variable {M Γ} {Γ' : Subgroup (biholomorphismGroup (E := E) M)}
 
-/-- **A subgroup of finite index of an arithmetic subgroup is arithmetic**, being commensurable
-with it. -/
+/-- **A subgroup of finite index of an arithmetic subgroup is arithmetic**, being commensurable with
+it. -/
 lemma IsArithmeticSubgroup.of_le (hΓ : IsArithmeticSubgroup M Γ) (hle : Γ' ≤ Γ)
     [Γ'.IsFiniteRelIndex Γ] : IsArithmeticSubgroup M Γ' := by
   rcases hΓ with ⟨n, G, φ, hG, hφ, hker, hrange, hΓφ, hcomm⟩

@@ -11,8 +11,7 @@ The hexagonal lattice of `ℝ²` (`ZLattice.hexagonalLattice`, spanned by `(1, 0
 
 ## Main results
 
-* `ZLattice.isExtreme_hexagonalLattice` (LMFDB `lattice.extreme`): the hexagonal lattice is
-  extreme.
+* `ZLattice.isExtreme_hexagonalLattice` (LMFDB `lattice.extreme`): the hexagonal lattice is extreme.
 -/
 
 namespace ZLattice

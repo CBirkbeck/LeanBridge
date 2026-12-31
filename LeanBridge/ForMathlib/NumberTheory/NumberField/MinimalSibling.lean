@@ -26,15 +26,14 @@ their Galois groups have the same order, and the T-numbers compared are those of
 of the same degree and the same order: they are compared by the order in which GAP's library lists
 the groups of the same order, a convention of that library and not mathematics, which is not
 formalised. It enters as a parameter, a numbering `t : NumberField.TNumbering` of the subgroups of
-the symmetric groups that is invariant under conjugation and agrees with Tau Ceti's
-transitive-group labels `nTj` (`TauCeti.TransitiveGroupLabel`, `TauCeti.HasGaloisLabel`) in
-degrees at most five, where Tau Ceti proves them unique. As every transitive group of degree at
-most five has such a label (Tau Ceti's classification), the T-numbers of the candidates of degree
-at most five are those of the LMFDB for every numbering
-(`NumberField.TNumbering.galoisNum_eq_of_hasGaloisLabel`). With the T-numbers of GAP, the
-definition is that of the LMFDB. A numbering exists
-(`NumberField.TNumbering.ofTransitiveGroupLabel`), and for every numbering, a minimal sibling
-exists (`NumberField.exists_isMinimalSibling`) and is unique up to isomorphism
+the symmetric groups that is invariant under conjugation and agrees with Tau Ceti's transitive-group
+labels `nTj` (`TauCeti.TransitiveGroupLabel`, `TauCeti.HasGaloisLabel`) in degrees at most five,
+where Tau Ceti proves them unique. As every transitive group of degree at most five has such a label
+(Tau Ceti's classification), the T-numbers of the candidates of degree at most five are those of the
+LMFDB for every numbering (`NumberField.TNumbering.galoisNum_eq_of_hasGaloisLabel`). With the
+T-numbers of GAP, the definition is that of the LMFDB. A numbering exists
+(`NumberField.TNumbering.ofTransitiveGroupLabel`), and for every numbering, a minimal sibling exists
+(`NumberField.exists_isMinimalSibling`) and is unique up to isomorphism
 (`NumberField.IsMinimalSibling.nonempty_algEquiv`), the last key, the normalised defining
 polynomial, determining the field.
 
@@ -59,10 +58,9 @@ polynomial, determining the field.
 * `NumberField.siblingKey_eq_of_ringEquiv`: the key is an isomorphism invariant.
 * `NumberField.nonempty_algEquiv_galoisClosure_iff`: the candidates are `K` and its siblings.
 * `NumberField.exists_isMinimalSibling`: every number field has a minimal sibling.
-* `NumberField.IsMinimalSibling.nonempty_algEquiv`: the minimal sibling is unique up to
-  isomorphism.
-* `NumberField.IsMinimalSibling.isSibling_or_nonempty_algEquiv`: the minimal sibling is a sibling
-  of `K` or `K` itself.
+* `NumberField.IsMinimalSibling.nonempty_algEquiv`: the minimal sibling is unique up to isomorphism.
+* `NumberField.IsMinimalSibling.isSibling_or_nonempty_algEquiv`: the minimal sibling is a sibling of
+  `K` or `K` itself.
 * `NumberField.exists_isMinimalSiblingPolynomial` and `NumberField.IsMinimalSiblingPolynomial.eq`:
   the normalised defining polynomial of the minimal sibling exists and is unique.
 -/
@@ -97,11 +95,11 @@ namespace NumberField
 
 /-- A **numbering of transitive groups** (LMFDB `gg.tnumber`): a function `num n` on the subgroups
 of the symmetric group `S_n`, constant on conjugacy classes, that gives the number `j` to the
-subgroups with Tau Ceti's transitive-group label `nTj` (`TauCeti.TransitiveGroupLabel`, whose
-index `j - 1` counts from `0`) in degrees at most five. The LMFDB uses the T-numbers of the
-classification of transitive groups in GAP's library, which sorts the transitive groups of each
-degree up to `47` weakly increasingly by order, and the groups of the same order in an order of the
-library, a database convention not formalised here; they form such a numbering. A numbering exists
+subgroups with Tau Ceti's transitive-group label `nTj` (`TauCeti.TransitiveGroupLabel`, whose index
+`j - 1` counts from `0`) in degrees at most five. The LMFDB uses the T-numbers of the classification
+of transitive groups in GAP's library, which sorts the transitive groups of each degree up to `47`
+weakly increasingly by order, and the groups of the same order in an order of the library, a
+database convention not formalised here; they form such a numbering. A numbering exists
 (`TNumbering.ofTransitiveGroupLabel`). -/
 structure TNumbering where
   /-- The number of a subgroup of `S_n`, its T-number for a transitive subgroup. -/
@@ -160,8 +158,8 @@ noncomputable def galoisNum (f : ℚ[X]) : ℕ :=
   t.num _ ((Gal.galActionHom f f.SplittingField).range.map
     (Fintype.equivFin (f.rootSet f.SplittingField)).permCongrHom.toMonoidHom)
 
-/-- **The number of a Galois group with a Tau Ceti label `nTj` is `j`**, whatever the numbering:
-in degrees at most five, numberings agree with the T-numbers. -/
+/-- **The number of a Galois group with a Tau Ceti label `nTj` is `j`**, whatever the numbering: in
+degrees at most five, numberings agree with the T-numbers. -/
 lemma galoisNum_eq_of_hasGaloisLabel {f : ℚ[X]} {n : ℕ} (hn : n ≤ 5) {j : TransitiveGroupIndex n}
     (h : HasGaloisLabel f j) : t.galoisNum f = (j : ℕ) + 1 := by
   rcases h with ⟨-, -, e, he⟩
@@ -177,8 +175,8 @@ variable (F) in
 of transitive groups, whose least value among `K` and its siblings singles out the minimal sibling
 of `K`: its degree `n`, the number (`TNumbering.galoisNum`) of the Galois group of its normalised
 defining polynomial `xⁿ + a_{n-1} xⁿ⁻¹ + ⋯ + a₀` (`polredabs`), the absolute value of its
-discriminant, and the vector `(a₀, a₁, …, a_{n-1})`, ordered lexicographically. For the T-numbers
-of GAP, the second entry is the T-number of the Galois group of `F`. -/
+discriminant, and the vector `(a₀, a₁, …, a_{n-1})`, ordered lexicographically. For the T-numbers of
+GAP, the second entry is the T-number of the Galois group of `F`. -/
 noncomputable def siblingKey : Lex (ℕ × Lex (ℕ × Lex (ℕ × List ℤ))) :=
   toLex (finrank ℚ F, toLex (t.galoisNum ((polredabs F).map (Int.castRingHom ℚ)),
     toLex ((discr F).natAbs, (List.range (finrank ℚ F)).map (polredabs F).coeff)))
@@ -190,8 +188,8 @@ itself or a sibling of `K` up to isomorphism (`nonempty_algEquiv_galoisClosure_i
 (`siblingKey`) of `F` is the least among such fields: its degree, then the T-number of its Galois
 group, then its absolute discriminant, then the coefficients of its normalised defining polynomial
 are minimal. The competitors are taken in `Type`, where every number field has an isomorphic copy
-(`IsMinimalSibling.siblingKey_le` compares with fields in any universe). With the T-numbers of
-GAP, a database convention not formalised here, this is the LMFDB's minimal sibling. It exists
+(`IsMinimalSibling.siblingKey_le` compares with fields in any universe). With the T-numbers of GAP,
+a database convention not formalised here, this is the LMFDB's minimal sibling. It exists
 (`exists_isMinimalSibling`) and is unique up to isomorphism (`IsMinimalSibling.nonempty_algEquiv`).
 -/
 def IsMinimalSibling : Prop :=
@@ -200,8 +198,8 @@ def IsMinimalSibling : Prop :=
 
 variable (K P) in
 /-- `P` is the **normalised defining polynomial of the minimal sibling** of a number field `K`
-(LMFDB `nf.minimal_sibling`, whose database stores the minimal sibling by it) for a numbering `t`
-of transitive groups: the reduced defining polynomial (`polredabs`) of a minimal sibling of `K`. It
+(LMFDB `nf.minimal_sibling`, whose database stores the minimal sibling by it) for a numbering `t` of
+transitive groups: the reduced defining polynomial (`polredabs`) of a minimal sibling of `K`. It
 exists (`exists_isMinimalSiblingPolynomial`) and is unique (`IsMinimalSiblingPolynomial.eq`). -/
 def IsMinimalSiblingPolynomial : Prop :=
   ∃ (F : Type) (_ : Field F) (_ : NumberField F), IsMinimalSibling t K F ∧ polredabs F = P
@@ -228,9 +226,9 @@ lemma nonempty_algEquiv_of_polredabs_eq (h : polredabs F = polredabs F') :
   rw [h] at e
   exact ⟨e.symm.trans e'⟩
 
-/-- **The candidates for the minimal sibling of `K` are `K` and its siblings**: a number field has
-a Galois closure isomorphic to that of `K` exactly when it is a sibling of `K` or isomorphic to
-`K`. -/
+/-- **The candidates for the minimal sibling of `K` are `K` and its siblings**: a number field has a
+Galois closure isomorphic to that of `K` exactly when it is a sibling of `K` or isomorphic to `K`.
+-/
 lemma nonempty_algEquiv_galoisClosure_iff : Nonempty (galoisClosure ℚ F ≃ₐ[ℚ] galoisClosure ℚ K) ↔
     IsSibling ℚ K F ∨ Nonempty (K ≃ₐ[ℚ] F) := by
   refine ⟨fun h ↦ (isEmpty_or_nonempty (K ≃ₐ[ℚ] F)).imp (fun h' ↦ ⟨h', h.map AlgEquiv.symm⟩) id,
@@ -246,9 +244,9 @@ lemma exists_ringEquiv_intermediateField (h : galoisClosure ℚ F = galoisClosur
 
 variable (K) in
 /-- **Every number field has a minimal sibling**, for every numbering of transitive groups: the
-number fields whose Galois closure is isomorphic to that of `K` embed into this Galois closure
-`L`, a finite extension of `ℚ` with finitely many subfields, so their keys take finitely many
-values, and the subfield of `L` of least key is a minimal sibling. -/
+number fields whose Galois closure is isomorphic to that of `K` embed into this Galois closure `L`,
+a finite extension of `ℚ` with finitely many subfields, so their keys take finitely many values, and
+the subfield of `L` of least key is a minimal sibling. -/
 lemma exists_isMinimalSibling :
     ∃ (F : Type) (_ : Field F) (_ : NumberField F), IsMinimalSibling t K F := by
   have : NumberField (galoisClosure ℚ K) := { to_finiteDimensional := inferInstance }

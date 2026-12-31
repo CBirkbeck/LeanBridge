@@ -18,10 +18,10 @@ actions on `ℍ`, so that the two images of `Γ₀(N)` have the same fundamental
 
 ## Main results
 
-* `UpperHalfPlane.isFundamentalDomain_pgl_iff`: the two images of `Γ₀(N)` have the same
-  fundamental domains in `ℍ`.
-* `UpperHalfPlane.isMaassFormWithCharacter_one_iff`: the Maass forms on `Γ₀(N)` of trivial
-  character are those of `UpperHalfPlane.IsMaassForm`.
+* `UpperHalfPlane.isFundamentalDomain_pgl_iff`: the two images of `Γ₀(N)` have the same fundamental
+  domains in `ℍ`.
+* `UpperHalfPlane.isMaassFormWithCharacter_one_iff`: the Maass forms on `Γ₀(N)` of trivial character
+  are those of `UpperHalfPlane.IsMaassForm`.
 -/
 
 open MeasureTheory CongruenceSubgroup Matrix SpecialLinearGroup
@@ -32,9 +32,9 @@ namespace UpperHalfPlane
 
 variable {N : ℕ} {f : ℂ → ℂ} {eigenvalue : ℂ} {D : Set ℍ} {γ : SL(2, ℤ)}
 
-/-- The map `PSL(2, ℤ) → PGL(2, ℝ)` induced by `SL(2, ℤ) → GL(2, ℝ)`: it is well defined since
-`±1` act trivially on `ℍ`, on which `PGL(2, ℝ)` acts faithfully, and it is injective and compatible
-with the actions on `ℍ` (`pslToPGL_smul`). -/
+/-- The map `PSL(2, ℤ) → PGL(2, ℝ)` induced by `SL(2, ℤ) → GL(2, ℝ)`: it is well defined since `±1`
+act trivially on `ℍ`, on which `PGL(2, ℝ)` acts faithfully, and it is injective and compatible with
+the actions on `ℍ` (`pslToPGL_smul`). -/
 noncomputable def pslToPGL : PSL(2, ℤ) →* PGL(2, ℝ) :=
   QuotientGroup.lift (Subgroup.center SL(2, ℤ)) (ProjGenLinGroup.mk.comp (mapGL ℝ)) fun z hz ↦ by
     refine MonoidHom.mem_ker.mpr <| eq_of_smul_eq_smul (α := ℍ) fun x ↦ ?_
@@ -71,8 +71,8 @@ lemma gammaZeroPSLEquivPGL_smul (g : (Gamma0 N).map (QuotientGroup.mk' (Subgroup
     (z : ℍ) : gammaZeroPSLEquivPGL N g • z = g • z :=
   pslToPGL_smul g z
 
-/-- **The images of `Γ₀(N)` in `PGL(2, ℝ)` and in `PSL(2, ℤ)` have the same fundamental
-domains** in `ℍ`, for the invariant measure. -/
+/-- **The images of `Γ₀(N)` in `PGL(2, ℝ)` and in `PSL(2, ℤ)` have the same fundamental domains** in
+`ℍ`, for the invariant measure. -/
 lemma isFundamentalDomain_pgl_iff :
     IsFundamentalDomain (((Gamma0 N).map (mapGL ℝ)).map ProjGenLinGroup.mk) D volume ↔
       IsFundamentalDomain ((Gamma0 N).map (QuotientGroup.mk' (Subgroup.center SL(2, ℤ)))) D

@@ -14,8 +14,8 @@ Galois extension with Galois group `G` (LMFDB `gg.field_automorphisms`).
 
 ## Main results
 
-* `MulAction.card_centralizer_eq_card_fixedPoints`: `|C_{Sym(X)}(G)|` is the number of points
-  fixed by `H`.
+* `MulAction.card_centralizer_eq_card_fixedPoints`: `|C_{Sym(X)}(G)|` is the number of points fixed
+  by `H`.
 * `MulAction.card_fixedPoints_stabilizer_eq_relIndex`: that number is `[N_Γ(H) : H]`.
 * `MulAction.card_centralizer_eq_relIndex`: `|C_{Sym(X)}(G)| = [N_Γ(H) : H]`.
 -/
@@ -34,9 +34,9 @@ lemma smul_apply_of_mem_centralizer {c : Equiv.Perm X} (hc : c ∈ centralizer (
 
 variable [IsPretransitive Γ X] (x : X) [Finite Γ]
 
-/-- **The points fixed by the stabilizer `H` of a point in a transitive action of a finite group
-`Γ` are counted by `[N_Γ(H) : H]`**: they are the images of the cosets `g H` fixed by `H`, which
-are those with `g` in the normalizer of `H`. -/
+/-- **The points fixed by the stabilizer `H` of a point in a transitive action of a finite group `Γ`
+are counted by `[N_Γ(H) : H]`**: they are the images of the cosets `g H` fixed by `H`, which are
+those with `g` in the normalizer of `H`. -/
 lemma card_fixedPoints_stabilizer_eq_relIndex : Nat.card (fixedPoints (stabilizer Γ x) X) =
     (stabilizer Γ x).relIndex (normalizer (stabilizer Γ x)) := by
   refine (Nat.card_congr <| ((quotientStabilizerEquiv Γ x).subtypeEquiv fun q ↦ ?_).symm).trans

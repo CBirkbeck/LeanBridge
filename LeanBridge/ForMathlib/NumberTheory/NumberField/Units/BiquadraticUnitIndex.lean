@@ -53,9 +53,9 @@ lemma zpow_two_mul_sub_one_eq_one {G : Type*} [Group G] {g : G} {m : ℤ} (h : g
 
 namespace NumberField.Units.MazurUllomType
 
-/-- **The arithmetic heart of Kubota's theorem**: there are no positive rationals `x₀, x₁, x₂`,
-none a square but with `x₀ x₁ x₂` a square, such that for each `i` some integer `n` has `n + 2`
-and `n - 2` in the square classes of `xⱼ` and `xₖ` for the two indices `j, k ≠ i`. -/
+/-- **The arithmetic heart of Kubota's theorem**: there are no positive rationals `x₀, x₁, x₂`, none
+a square but with `x₀ x₁ x₂` a square, such that for each `i` some integer `n` has `n + 2` and
+`n - 2` in the square classes of `xⱼ` and `xₖ` for the two indices `j, k ≠ i`. -/
 lemma false_of_forall_exists {x : Fin 3 → ℚ} (hpos : ∀ j, 0 < x j) (hnsq : ∀ j, ¬IsSquare (x j))
     (hsq : IsSquare (x 0 * x 1 * x 2))
     (hpair : ∀ i : Fin 3, ∃ (n : ℤ) (j k : Fin 3) (q q' : ℚ), j ≠ i ∧ k ≠ i ∧ j ≠ k ∧
@@ -201,10 +201,10 @@ lemma exists_isKummerGenerator : ∃ r : K, f.IsKummerGenerator j r := by
     ring1
   · rw [map_pow, map_sub, he, hτe]
 
-/-- **A square class among the fundamental units gives a pair of square roots**: if the class of
-the fundamental unit `eᵢ` is a square, there are an integer `n` and square roots `t` of `n + 2` and
-`s` of `n - 2`, both negated by `σᵢ` and lying in different quadratic subfields: `σⱼ` negates
-`t * s`. Here `u ^ 2 = ±eᵢ` for a unit `u`, `η = u ^ 2` and `n = η + η⁻¹`, `t = (1 + η) / u` and
+/-- **A square class among the fundamental units gives a pair of square roots**: if the class of the
+fundamental unit `eᵢ` is a square, there are an integer `n` and square roots `t` of `n + 2` and `s`
+of `n - 2`, both negated by `σᵢ` and lying in different quadratic subfields: `σⱼ` negates `t * s`.
+Here `u ^ 2 = ±eᵢ` for a unit `u`, `η = u ^ 2` and `n = η + η⁻¹`, `t = (1 + η) / u` and
 `s = (η - 1) / u`. -/
 lemma exists_sq_add_two (hij : i ≠ j) (h : IsSquare (f.unitClass i)) : ∃ (n : ℤ) (t s : K),
     t ^ 2 = n + 2 ∧ s ^ 2 = n - 2 ∧ t ≠ 0 ∧ s ≠ 0 ∧ f.aut i t = -t ∧ f.aut i s = -s ∧

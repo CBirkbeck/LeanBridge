@@ -14,9 +14,9 @@ is implicitly rational or, equivalently, holomorphic
 (`SiegelUpperHalfSpace.isHolomorphicRep_iff_isRationalRep`).
 
 We define the highest weight of a representation as its lexicographically largest weight. For a
-nonzero rational representation it is dominant and is the weight of a highest weight vector; for
-the rational Weyl module `V_λ` (Tau Ceti's `TauCeti.rationalWeylRep`), irreducible by Tau Ceti, it
-is `λ`, so it is the highest weight in the usual sense on every representation isomorphic to some
+nonzero rational representation it is dominant and is the weight of a highest weight vector; for the
+rational Weyl module `V_λ` (Tau Ceti's `TauCeti.rationalWeylRep`), irreducible by Tau Ceti, it is
+`λ`, so it is the highest weight in the usual sense on every representation isomorphic to some
 `V_λ`. The determinant and the standard representation have highest weights `(1, …, 1)` and
 `(1, 0, …, 0)`, as in the knowl. That every irreducible rational representation has a unique highest
 weight line and is isomorphic to a unique `V_λ`, the theorem of the highest weight, is proved in
@@ -54,12 +54,12 @@ def IsGLHighestWeightVector (v : W) (l : Fin n → ℤ) : Prop :=
     ∀ (i j : Fin n) (hij : i < j) (c : ℂ), ρ (transvectionUnit hij.ne c) v = v
 
 open scoped Classical in
-/-- The **highest weight** of a representation `ρ` of `GL(n, ℂ)` (LMFDB `repn.highest.weight`):
-the lexicographically largest weight of `ρ`, or `0` if `ρ` has none.
+/-- The **highest weight** of a representation `ρ` of `GL(n, ℂ)` (LMFDB `repn.highest.weight`): the
+lexicographically largest weight of `ρ`, or `0` if `ρ` has none.
 
-For a nonzero rational representation, this weight is dominant and is the weight of a highest
-weight vector (`Representation.exists_isGLHighestWeightVector_highestWeight`), and for the rational
-Weyl module `V_λ` it is `λ` (`Representation.highestWeight_rationalWeylRep`). -/
+For a nonzero rational representation, this weight is dominant and is the weight of a highest weight
+vector (`Representation.exists_isGLHighestWeightVector_highestWeight`), and for the rational Weyl
+module `V_λ` it is `λ` (`Representation.highestWeight_rationalWeylRep`). -/
 noncomputable def highestWeight : Fin n → ℤ :=
   if h : ∃ l, weightSpace ρ l ≠ ⊥ ∧ ∀ l', weightSpace ρ l' ≠ ⊥ → toLex l' ≤ toLex l then
     h.choose else 0
@@ -109,9 +109,8 @@ lemma toLex_le_highestWeight (hl : weightSpace ρ l ≠ ⊥) (h : IsRationalRep 
   rw [highestWeight_eq hl₀ hmax]
   exact hmax l hl
 
-/-- **The highest weight of a nonzero rational representation is dominant**: transposing two
-entries in increasing position gives another weight, which would otherwise be lexicographically
-larger. -/
+/-- **The highest weight of a nonzero rational representation is dominant**: transposing two entries
+in increasing position gives another weight, which would otherwise be lexicographically larger. -/
 lemma antitone_highestWeight (h : IsRationalRep ρ) : Antitone ρ.highestWeight := by
   intro a b hab
   rcases hab.lt_or_eq with hab | rfl
@@ -163,8 +162,8 @@ lemma highestWeight_rationalWeylRep (μ : DominantWeight n) :
   highestWeight_eq (weightSpace_rationalWeylRep_self_ne_bot ℂ μ) fun _ ha ↦
     toLex_le_of_forall_sum_le (sum_le_sum_of_weightSpace_rationalWeylRep_ne_bot ha)
 
-/-- **The highest weight of `det ^ m` is `(m, …, m)`**; for `m = 1` this is the knowl's
-`(1, …, 1)`. -/
+/-- **The highest weight of `det ^ m` is `(m, …, m)`**; for `m = 1` this is the knowl's `(1, …, 1)`.
+-/
 lemma highestWeight_detPowerRep (m : ℤ) : (detPowerRep ℂ n m).highestWeight = fun _ ↦ m := by
   have hm : weightSpace (detPowerRep ℂ n m) (fun _ ↦ m) = ⊤ := weightSpace_detPowerRep m
   refine highestWeight_eq (hm ▸ top_ne_bot) fun l hl ↦ le_of_eq ?_

@@ -10,14 +10,14 @@ import Mathlib.RingTheory.Unramified.Field
 
 For a number field `L` and a prime `ℓ`, the local `ℓ`-adic algebra `ℚ_ℓ ⊗ L` (LMFDB
 `nf.local_algebra`) is a finite-dimensional `ℚ_ℓ`-algebra, so an Artinian ring, and it is reduced:
-it is unramified over `ℚ_ℓ`, being the base change of the separable extension `L / ℚ`. So it is
-the product of its quotients `(ℚ_ℓ ⊗ L) / 𝔪` by its maximal ideals, which are fields of finite
-degree over `ℚ_ℓ`, that is `ℓ`-adic fields (LMFDB `modlgal.top_slope`).
+it is unramified over `ℚ_ℓ`, being the base change of the separable extension `L / ℚ`. So it is the
+product of its quotients `(ℚ_ℓ ⊗ L) / 𝔪` by its maximal ideals, which are fields of finite degree
+over `ℚ_ℓ`, that is `ℓ`-adic fields (LMFDB `modlgal.top_slope`).
 
 ## Main definitions
 
-* `NumberField.localAlgebraEquivPi` (LMFDB `modlgal.top_slope`): the isomorphism of `ℚ_ℓ ⊗ L`
-  with the product of the fields `(ℚ_ℓ ⊗ L) / 𝔪`.
+* `NumberField.localAlgebraEquivPi` (LMFDB `modlgal.top_slope`): the isomorphism of `ℚ_ℓ ⊗ L` with
+  the product of the fields `(ℚ_ℓ ⊗ L) / 𝔪`.
 
 ## Main results
 
@@ -33,8 +33,8 @@ variable (L : Type*) [Field L] [NumberField L] (ℓ : ℕ) [Fact ℓ.Prime]
 
 /-- The **decomposition of the local algebra** `ℚ_ℓ ⊗ L` of a number field `L` (LMFDB
 `nf.local_algebra`, `modlgal.top_slope`) into the product of its quotients `(ℚ_ℓ ⊗ L) / 𝔪` by its
-maximal ideals, fields of finite degree over `ℚ_ℓ`: the local algebra is Artinian, being finite
-over `ℚ_ℓ`, and reduced, being unramified over `ℚ_ℓ`. -/
+maximal ideals, fields of finite degree over `ℚ_ℓ`: the local algebra is Artinian, being finite over
+`ℚ_ℓ`, and reduced, being unramified over `ℚ_ℓ`. -/
 noncomputable def localAlgebraEquivPi :
     ℚ_[ℓ] ⊗[ℚ] L ≃ₐ[ℚ_[ℓ]] ∀ 𝔪 : MaximalSpectrum (ℚ_[ℓ] ⊗[ℚ] L), (ℚ_[ℓ] ⊗[ℚ] L) ⧸ 𝔪.asIdeal :=
   haveI : IsArtinianRing (ℚ_[ℓ] ⊗[ℚ] L) := IsArtinianRing.of_finite ℚ_[ℓ] _

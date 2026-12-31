@@ -10,17 +10,17 @@ import LeanBridge.IdealArithmetic.DedekindProject.TimesTable.Defs
 /-!
 ## Certificates for p-maximality
 
-With `K` a torsion-free ring and `O` and `Oₘ` subalgebras, finite and free as `ℤ`-modules,
-and such that `O ≤ Oₘ`, we give some certificates for `p`-maximality of `O`.
+With `K` a torsion-free ring and `O` and `Oₘ` subalgebras, finite and free as `ℤ`-modules, and such
+that `O ≤ Oₘ`, we give some certificates for `p`-maximality of `O`.
 
 # Certificates:
 
-- `MaximalOrderCertificateLists`: a certificate for `p`-maximality which always exists for
-  a ring of integers· Requires verification of `n` identities in `O / pO` and `n ^ 2` in `O`.
-- `MaximalOrderCertificateOfUnramifiedLists` : a shorter certificate for `p`-maximality
-  applicable when `p` is unramified in `K`.
-- `MaximalOrderCertificateWLists` : a certificate for `p`-maximality using a witness
-  evaluation· This requires verification of `n` identities in `O / pO` and `n` in `O`·   -/
+- `MaximalOrderCertificateLists`: a certificate for `p`-maximality which always exists for a ring of
+  integers· Requires verification of `n` identities in `O / pO` and `n ^ 2` in `O`.
+- `MaximalOrderCertificateOfUnramifiedLists` : a shorter certificate for `p`-maximality applicable
+  when `p` is unramified in `K`.
+- `MaximalOrderCertificateWLists` : a certificate for `p`-maximality using a witness evaluation·
+  This requires verification of `n` identities in `O / pO` and `n` in `O`· -/
 
 open BigOperators Pointwise Module
 
@@ -673,8 +673,8 @@ local notation "O*" => Subalgebra.toSubmodule (AlgHom.range (Subalgebra.inclusio
 
 attribute [-instance]  Lean.Omega.IntList.instAdd
 
-/-- A certificate for `p`-maximality which requires verifying `n` identities in `O / pO`
-and `n ^ 2` identities in `O` :
+/-- A certificate for `p`-maximality which requires verifying `n` identities in `O / pO` and `n ^ 2`
+identities in `O` :
 - `m` : the nullity of the iterated Frobenius map `Frob ^ t`.
 - `n` : The rank of the iterated Frobenius map.
 - `t` : The number of iterations of the Frobenius map.
@@ -693,8 +693,8 @@ and `n ^ 2` identities in `O` :
 - `c` : The coefficients of the `(p * b2ᵢ)'s` in the expansion of `gᵢ * b1`ⱼ
 - `d` : The coefficients of the `b1ᵢ's` in the expansion of `gᵢ * (p * b2ⱼ)`
 - `e` : The coefficients of the `(p * b2ᵢ)'s` in the expansion of `gᵢ * (p * b2ⱼ)`
-- `ab_ind` : indices to check for linear independence of
-  the matrices representing endomorphisms of `Iₚ/pIₚ` -/
+- `ab_ind` : indices to check for linear independence of the matrices representing endomorphisms of
+  `Iₚ/pIₚ` -/
 
 structure MaximalOrderCertificateLists {K : Type*} [CommRing K]
   (p : ℕ) [hpI : Fact $ Nat.Prime p] (O : Subalgebra ℤ K) (Om : Subalgebra ℤ K) (hm : O ≤ Om) where
@@ -784,8 +784,8 @@ theorem pMaximal_of_MaximalOrderCertificateOfUnramifiedLists [Module.Free ℤ Om
   exact hwFrobComp_lists C.TT.basis C.TT.table C.T C.heq C.TT.basis_mul_basis C.TMod C.hTMod C.w
     C.wFrob _ (C.hwFrobComp j)
 
-/-- We get a proof of the `p`-maximality of `O` from a term of type
-   `MaximalOrderCertificateLists` -/
+/-- We get a proof of the `p`-maximality of `O` from a term of type `MaximalOrderCertificateLists`
+   -/
 theorem pMaximal_of_MaximalOrderCertificateLists [Module.Free ℤ Om] [Module.Finite ℤ Om]
   (C : MaximalOrderCertificateLists p O Om hm) :
   piMaximal (p : ℤ) O* := by
@@ -801,11 +801,10 @@ theorem pMaximal_of_MaximalOrderCertificateLists [Module.Free ℤ Om] [Module.Fi
   · exact fun i j => hmul2_lists C.TT.basis C.b1 C.b2 C.g C.TT.table C.T C.heq C.TT.basis_mul_basis
       C.d C.e i j (C.hmul2 i j)
 
-/-- A certificate for `p`-maximality which requires verifying `n` identities in `O / pO`
-  and only `n` identities in `O`.
-  This is similar to `MaximalOrderCertificateLists` (see for details) but we prove
-  the linear independence of endomorphisms of `Iₚ/pIₚ` by providing a 'witness'
-  for evaluation· The new components are:
+/-- A certificate for `p`-maximality which requires verifying `n` identities in `O / pO` and only
+  `n` identities in `O`. This is similar to `MaximalOrderCertificateLists` (see for details) but we
+  prove the linear independence of endomorphisms of `Iₚ/pIₚ` by providing a 'witness' for
+  evaluation· The new components are:
   - `w1` : the coefficients of the `b1ᵢ's` in the expansion of the witness
   - `w2` : the coefficients of the `(p * b2ᵢ)'s` in the expansion of the witness
   - `ac_indw` : the coefficients to check for linear independence    -/
@@ -850,8 +849,8 @@ structure MaximalOrderCertificateWLists {K : Type*} [CommRing K] [CommRing K]
     ((Sum.elim (fun j => a i j) (fun j => c i j)) (ac_indw i)) ≠ 0 ∧ ∀ k , k ≠ i →
     (algebraMap ℤ (ZMod p)) ((Sum.elim (fun j => a k j) (fun j => c k j)) (ac_indw i)) = 0)
 
-/-- We get a proof of the `p`-maximality of `O` from a term of type
-   `MaximalOrderCertificateWLists` -/
+/-- We get a proof of the `p`-maximality of `O` from a term of type `MaximalOrderCertificateWLists`
+   -/
 theorem pMaximal_of_MaximalOrderCertificateWLists [Module.Free ℤ Om] [Module.Finite ℤ Om]
   (C : MaximalOrderCertificateWLists p O Om hm) :
   piMaximal (p : ℤ) O* := by

@@ -4,31 +4,31 @@ import LeanBridge.ForMathlib.AlgebraicGeometry.GenusTwo.GeometricInvariants
 /-!
 # The Igusa invariant `J₁₀` is the discriminant
 
-The Igusa–Clebsch invariant `I₁₀ = c¹⁰ ∏ (ij)²` of a polynomial `p` of degree at most `6`, read as
-a binary sextic, is the discriminant of that binary sextic (LMFDB `g2c.igusa_clebsch_invariants`):
+The Igusa–Clebsch invariant `I₁₀ = c¹⁰ ∏ (ij)²` of a polynomial `p` of degree at most `6`, read as a
+binary sextic, is the discriminant of that binary sextic (LMFDB `g2c.igusa_clebsch_invariants`):
 `disc p` if `p` has degree `6`, `lc(p)² disc p` if it has degree `5`, and `0` otherwise. In
 particular it lies in the base field. The complete graph on six vertices is its own `S₆`-orbit, and
-the product of the squared brackets `(ij)²` over its edges is the discriminant of the product of
-the linear forms of the roots.
+the product of the squared brackets `(ij)²` over its edges is the discriminant of the product of the
+linear forms of the roots.
 
-For a genus two Weierstrass equation `y² + h(x)y = f(x)` over a field of characteristic not two,
-the invariants are those of `4f + h²`, whose discriminant as a binary sextic is `2¹² Δ`, with `Δ`
-the discriminant of the equation (Tau Ceti's `TauCeti.HyperellipticCurve.Model.two_pow_mul_Δ`).
-So the Igusa invariant `J₁₀ = I₁₀/4096` (LMFDB `g2c.igusa_invariants`) is `Δ`, and for an integral
-equation it is the integer `Δ`, Tau Ceti's discriminant `TauCeti.HyperellipticCurve.Model.Δ` of
-the equation. For integral equations, `J₂, …, J₈` are integers divided by powers of `2`, and `J₂`
-and `J₄` are integers (`HyperellipticEquation.igusa_toRat`,
-`HyperellipticEquation.igusa_zero_toRat`, `HyperellipticEquation.igusa_one_toRat`), as are all five
-invariants of the equation `y² + 2h(x)y = 4f(x)`, isomorphic to it over `ℚ`
-(`HyperellipticEquation.igusa_toRat_twoMulY`). The integrality at `2` of `J₆` and `J₈` of the
-equation itself, and the bad reduction at the primes dividing the normalised `J₁₀`, are not proved.
+For a genus two Weierstrass equation `y² + h(x)y = f(x)` over a field of characteristic not two, the
+invariants are those of `4f + h²`, whose discriminant as a binary sextic is `2¹² Δ`, with `Δ` the
+discriminant of the equation (Tau Ceti's `TauCeti.HyperellipticCurve.Model.two_pow_mul_Δ`). So the
+Igusa invariant `J₁₀ = I₁₀/4096` (LMFDB `g2c.igusa_invariants`) is `Δ`, and for an integral equation
+it is the integer `Δ`, Tau Ceti's discriminant `TauCeti.HyperellipticCurve.Model.Δ` of the equation.
+For integral equations, `J₂, …, J₈` are integers divided by powers of `2`, and `J₂` and `J₄` are
+integers (`HyperellipticEquation.igusa_toRat`, `HyperellipticEquation.igusa_zero_toRat`,
+`HyperellipticEquation.igusa_one_toRat`), as are all five invariants of the equation
+`y² + 2h(x)y = 4f(x)`, isomorphic to it over `ℚ` (`HyperellipticEquation.igusa_toRat_twoMulY`). The
+integrality at `2` of `J₆` and `J₈` of the equation itself, and the bad reduction at the primes
+dividing the normalised `J₁₀`, are not proved.
 
 ## Main results
 
-* `Polynomial.igusaClebsch_three` (LMFDB `g2c.igusa_clebsch_invariants`): `I₁₀` is the
-  discriminant of the binary sextic.
-* `Polynomial.igusaClebsch_three_of_natDegree_eq` (LMFDB `g2c.igusa_clebsch_invariants`): `I₁₀` of
-  a sextic is its discriminant.
+* `Polynomial.igusaClebsch_three` (LMFDB `g2c.igusa_clebsch_invariants`): `I₁₀` is the discriminant
+  of the binary sextic.
+* `Polynomial.igusaClebsch_three_of_natDegree_eq` (LMFDB `g2c.igusa_clebsch_invariants`): `I₁₀` of a
+  sextic is its discriminant.
 * `HyperellipticEquation.igusa_four` (LMFDB `g2c.igusa_invariants`): `J₁₀` is the discriminant of
   the equation.
 * `HyperellipticEquation.igusa_four_toRat` (LMFDB `g2c.igusa_invariants`): `J₁₀` of an integral

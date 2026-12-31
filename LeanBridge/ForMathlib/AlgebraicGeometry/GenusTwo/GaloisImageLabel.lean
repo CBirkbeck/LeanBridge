@@ -16,12 +16,12 @@ Neither is the mod-`ℓ` representation of the Jacobian, which needs the Galois 
 `ℓ`-torsion of the Jacobian of a genus 2 curve and its Weil pairing, not available here.
 
 What is formalised is the group `GSp(2n, R)` of symplectic similitudes over a commutative ring `R`,
-the invertible matrices `A` with `A J Aᵀ = c J` for a unit `c`, where `J` is the standard
-symplectic form `Matrix.J` of Mathlib's symplectic group `Matrix.symplecticGroup`, and the fact that
-the index `i = [GSp(4, 𝔽_ℓ) : G]` of a subgroup `G` (`Subgroup.relIndex`) does not change under
-conjugation in `GSp(4, 𝔽_ℓ)`, so that `L.i` is a function of the conjugacy class of `G`. The knowl
-does not say which symplectic form defines `GSp(4, 𝔽_ℓ)`; another nondegenerate alternating form
-gives a conjugate group in `GL₄(𝔽_ℓ)`, and the same indices.
+the invertible matrices `A` with `A J Aᵀ = c J` for a unit `c`, where `J` is the standard symplectic
+form `Matrix.J` of Mathlib's symplectic group `Matrix.symplecticGroup`, and the fact that the index
+`i = [GSp(4, 𝔽_ℓ) : G]` of a subgroup `G` (`Subgroup.relIndex`) does not change under conjugation in
+`GSp(4, 𝔽_ℓ)`, so that `L.i` is a function of the conjugacy class of `G`. The knowl does not say
+which symplectic form defines `GSp(4, 𝔽_ℓ)`; another nondegenerate alternating form gives a
+conjugate group in `GL₄(𝔽_ℓ)`, and the same indices.
 
 ## Main definitions
 

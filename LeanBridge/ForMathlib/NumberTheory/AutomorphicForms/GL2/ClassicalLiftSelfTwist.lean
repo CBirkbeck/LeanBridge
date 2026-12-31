@@ -13,11 +13,11 @@ knowl `mf.cm` (`AdelicGL2.HasCMEigenvalues`) holds for `φ_f` exactly when `f` a
 `ψ` in the classical sense of the LMFDB (`HeckeRing.GL2.Newform.HasSelfTwist`, LMFDB
 `cmf.self_twist`): the Hecke eigenvalue of `φ_f` at `p ∤ N` is `p ^ (1 - k / 2) a_p`
 (`AdelicGL2.heckeEigenvalue_adelicLift`), `ψ_𝔸` is unramified at `p` exactly when `p ∤ M`, where its
-value at `p` is `ψ(p)`, and a self twist at almost all primes holds at all the primes prime to
-`N M` (`HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.isTwistBy`). In particular complex
-multiplication of the adelic lift by `ψ_𝔸`, in the sense that `φ_f` is equal to its twist
-(`AdelicGL2.HasCMBy`), gives the classical self twist, and the character of the condition on the
-eigenvalues is quadratic, as the self twists of a classical newform are
+value at `p` is `ψ(p)`, and a self twist at almost all primes holds at all the primes prime to `N M`
+(`HeckeRing.GL2.Newform.IsTwistAtAlmostAllPrimes.isTwistBy`). In particular complex multiplication
+of the adelic lift by `ψ_𝔸`, in the sense that `φ_f` is equal to its twist (`AdelicGL2.HasCMBy`),
+gives the classical self twist, and the character of the condition on the eigenvalues is quadratic,
+as the self twists of a classical newform are
 (`HeckeRing.GL2.Newform.HasSelfTwist.isQuadratic_character`). The converse, from the classical self
 twist to the equality of the representations, is strong multiplicity one, which is not proved here.
 
@@ -112,9 +112,9 @@ lemma isQuadratic_of_hasCMEigenvalues_adelicLift (hψ : ψ.IsPrimitive)
   (hasCMEigenvalues_adelicLift_iff f hψ fun h₁ ↦ h.1 (by rw [h₁, map_one])).mp h
     |>.isQuadratic_character
 
-/-- **Complex multiplication of the adelic lift of a newform gives the classical self twist**
-(LMFDB `mf.cm`): if the adelic lift of `f` is equal to its twist by the Hecke character of a
-primitive Dirichlet character `ψ`, then `f` admits a self twist by `ψ`. -/
+/-- **Complex multiplication of the adelic lift of a newform gives the classical self twist** (LMFDB
+`mf.cm`): if the adelic lift of `f` is equal to its twist by the Hecke character of a primitive
+Dirichlet character `ψ`, then `f` admits a self twist by `ψ`. -/
 lemma HasCMBy.hasSelfTwist (hψ : ψ.IsPrimitive)
     (h : HasCMBy (HeckeCharacter.ofDirichletCharacter M (NeZero.ne M) ψ)
       (adelicLift N k f.toCuspForm)) : f.HasSelfTwist ψ := by

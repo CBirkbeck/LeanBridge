@@ -10,9 +10,9 @@ Let `θ(z) = ∑_{n ∈ ℤ} e(n² z)`, where `e(x) = e^{2πix}`. Shimura's thet
 `j(γ, z) = (c / d) ε_d⁻¹ (c z + d) ^ (1/2)`, `ModularForm.thetaFactor`, is the automorphy factor of
 `θ` on `Γ₀(4)`: `θ(γ z) = j(γ, z) θ(z)`. The LMFDB defines the multiplier in
 `mf.half_integral_weight` as the quotient `θ(γ z) / θ(z)`, and `ModularForm.halfIntegralWeightSpace`
-left this unproved. The law is stated as a product; that the quotient is `j(γ, z)` at every `z`
-also needs `θ(z) ≠ 0`, which `ModularForm.thetaSeries_apply_ne_zero` proves from the valence formula
-for `θ²` (`ModularForm.thetaFactor_eq_div`).
+left this unproved. The law is stated as a product; that the quotient is `j(γ, z)` at every `z` also
+needs `θ(z) ≠ 0`, which `ModularForm.thetaSeries_apply_ne_zero` proves from the valence formula for
+`θ²` (`ModularForm.thetaFactor_eq_div`).
 
 The proof needs no cocycle computation and no reciprocity law. For `γ = (a, b; 4 c, d)` with `a > 0`
 and `c > 0`, the inversion `θ(-1 / (4 w)) = (-2 i w) ^ (1/2) θ(w)` at `w = γ z` moves the problem to
@@ -20,8 +20,8 @@ the point `-c / a`, of odd denominator, where Poisson summation over the classes
 `θ(-c / a + x) = (-i τ) ^ (-1/2) ∑_k G(-c, k; a) e^{-π i k² / τ}`, `τ = 2 a² x`. With
 `x = -1 / (4 a (a z + b))` the exponential is `e(k² (z + b / a))`, and completing the square gives
 `G(-c, k; a) = e(-b k² / a) G(-c, a)`, so that the sum over `k` is exactly `G(-c, a) θ(z)`. The two
-square roots combine to `√a⁻¹ (4 c z + d) ^ (1/2)`, and
-`G(-c, a) = (-c / a) ε_a √a` by the evaluation of quadratic Gauss sums of odd modulus.
+square roots combine to `√a⁻¹ (4 c z + d) ^ (1/2)`, and `G(-c, a) = (-c / a) ε_a √a` by the
+evaluation of quadratic Gauss sums of odd modulus.
 
 ## Main definitions
 

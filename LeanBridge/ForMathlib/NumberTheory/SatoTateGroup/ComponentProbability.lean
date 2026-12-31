@@ -32,9 +32,9 @@ For the event probabilities `Pr[aᵢ = n]` (LMFDB `st_group.probabilities`):
 * `Pr[aᵢ = n] = 0` exactly when `{g | aᵢ(g) = n}` has measure zero
   (`SatoTateGroup.probability_eq_zero_iff`), and on a finite group exactly when that set is empty
   (`SatoTateGroup.probability_eq_zero_iff_of_finite`), but not in general: on the Sato–Tate group
-  `U(1)` of weight `1` and degree `2` (`SatoTateGroup.torusU1`), `a₁ = -(u + ū)` vanishes at
-  `u = i` (`SatoTateGroup.nonempty_setOfPred_charpolyCoeff_torusU1_one_eq_zero`), though with
-  probability zero (`SatoTateGroup.probability_torusU1_one_zero`).
+  `U(1)` of weight `1` and degree `2` (`SatoTateGroup.torusU1`), `a₁ = -(u + ū)` vanishes at `u = i`
+  (`SatoTateGroup.nonempty_setOfPred_charpolyCoeff_torusU1_one_eq_zero`), though with probability
+  zero (`SatoTateGroup.probability_torusU1_one_zero`).
 
 The knowl writes the characteristic polynomial as `∑ aᵢ xⁱ`, while the LMFDB, and
 `SatoTateGroup.charpolyCoeff`, take `aᵢ` to be the coefficient of `x ^ (d - i)`. Every coefficient
@@ -52,10 +52,10 @@ identity component contains a Hodge circle whose Hodge numbers `h^{p,q}` vanish 
 those of a motive of weight `w` do: such a circle passes through `-1`
 (`SatoTateGroup.matrix_eq_neg_one_of_hasHodgeEigenvalues`), so a constant trace is zero
 (`SatoTateGroup.eq_zero_of_trace_eq_of_hasHodgeEigenvalues`). The Hodge circle of `U(1)` is an
-example (`SatoTateGroup.hasHodgeEigenvalues_torusU1HodgeCircle`). A `SatoTateGroup` carries no
-Hodge circle, and without one the claim fails: the trivial subgroup of `USp(2)`, of weight `1`, has
-the constant trace `2`. That there is a Hodge circle whose Hodge numbers vanish off `p + q = w` is
-the Hodge condition (`SatoTateGroup.HodgeCondition`).
+example (`SatoTateGroup.hasHodgeEigenvalues_torusU1HodgeCircle`). A `SatoTateGroup` carries no Hodge
+circle, and without one the claim fails: the trivial subgroup of `USp(2)`, of weight `1`, has the
+constant trace `2`. That there is a Hodge circle whose Hodge numbers vanish off `p + q = w` is the
+Hodge condition (`SatoTateGroup.HodgeCondition`).
 
 ## Main definitions
 
@@ -71,8 +71,8 @@ the Hodge condition (`SatoTateGroup.HodgeCondition`).
 * `SatoTateGroup.probability_eq_card_div_card`,
   `SatoTateGroup.finite_setOfPred_probability_ne_zero`, `SatoTateGroup.probability_eq_zero_iff`,
   `SatoTateGroup.probability_eq_zero_iff_of_finite`, `SatoTateGroup.probability_torusU1_one_zero`,
-  `SatoTateGroup.nonempty_setOfPred_charpolyCoeff_torusU1_one_eq_zero`
-  (LMFDB `st_group.probabilities`).
+  `SatoTateGroup.nonempty_setOfPred_charpolyCoeff_torusU1_one_eq_zero` (LMFDB
+  `st_group.probabilities`).
 * `SatoTateGroup.trace_const_or_forall_measure_eq_zero`,
   `SatoTateGroup.traceZeroDensity_eq_card_div_card`,
   `SatoTateGroup.eq_zero_of_trace_eq_of_neg_one_mem`,
@@ -101,8 +101,8 @@ namespace SatoTateGroup.IsEntryPolynomial
 variable {G : SatoTateGroup} {f : G.toSubgroup → ℂ} (z : ℂ)
 
 /-- **Almost every point of a level set of a polynomial in the entries of a Sato–Tate group `G` has
-its whole coset `G⁰ g` in the level set**: the polynomial is real-analytic along the
-one-parameter subgroups `t ↦ exp (t • X)` of `G`, which generate a subgroup containing `G⁰`. -/
+its whole coset `G⁰ g` in the level set**: the polynomial is real-analytic along the one-parameter
+subgroups `t ↦ exp (t • X)` of `G`, which generate a subgroup containing `G⁰`. -/
 lemma measure_setOfPred_eq_sdiff_eq_zero (hf : G.IsEntryPolynomial f) : haarProb G.toSubgroup
     ({g | f g = z} \ {g | ∀ h ∈ connectedComponentOfOne G.toSubgroup, f (h * g) = z}) = 0 := by
   have hFγ (X : G.matrixLieAlgebra) (w g : G.toSubgroup) :
@@ -134,8 +134,8 @@ lemma forall_eq_or_measure_eq_zero (hf : G.IsEntryPolynomial f)
   exact ConnectedComponents.coe_eq_coe.mp hg ▸ mem_connectedComponent
 
 /-- **The probability that a polynomial in the entries of a Sato–Tate group `G` equals `z` is the
-proportion of the connected components of `G` on which it is identically `z`** (Serre,
-Proposition 8.4.3.3), the connected components being finitely many. -/
+proportion of the connected components of `G` on which it is identically `z`** (Serre, Proposition
+8.4.3.3), the connected components being finitely many. -/
 lemma measureReal_setOfPred_eq (hf : G.IsEntryPolynomial f) :
     (haarProb G.toSubgroup).real {g | f g = z} = Nat.card {c : ConnectedComponents G.toSubgroup //
       ∀ g, ConnectedComponents.mk g = c → f g = z} / Nat.card (ConnectedComponents G.toSubgroup) :=
@@ -149,8 +149,8 @@ variable (G : SatoTateGroup) (i : ℕ) (n : ℤ)
 
 /-! ### Event probabilities -/
 
-/-- **`Pr[aᵢ = n]` is a rational number, the proportion of the connected components of `G` on
-which `aᵢ` is identically `n`** (LMFDB `st_group.probabilities`; Serre, Proposition 8.4.3.3). -/
+/-- **`Pr[aᵢ = n]` is a rational number, the proportion of the connected components of `G` on which
+`aᵢ` is identically `n`** (LMFDB `st_group.probabilities`; Serre, Proposition 8.4.3.3). -/
 lemma probability_eq_card_div_card : G.probability i n = ((Nat.card
     {c : ConnectedComponents G.toSubgroup // ∀ g, ConnectedComponents.mk g = c →
       G.charpolyCoeff i g = n} / Nat.card (ConnectedComponents G.toSubgroup) : ℚ) : ℝ) := by
@@ -158,8 +158,8 @@ lemma probability_eq_card_div_card : G.probability i n = ((Nat.card
   exact (G.isEntryPolynomial_charpolyCoeff i).measureReal_setOfPred_eq n
 
 /-- **`Pr[aᵢ = n]` vanishes unless `n` is one of finitely many integers** (LMFDB
-`st_group.probabilities`): the values of `aᵢ` on the connected components on which it is
-constant. -/
+`st_group.probabilities`): the values of `aᵢ` on the connected components on which it is constant.
+-/
 lemma finite_setOfPred_probability_ne_zero : {n : ℤ | G.probability i n ≠ 0}.Finite := by
   let v : ConnectedComponents G.toSubgroup → ℂ := fun c ↦
     G.charpolyCoeff i (Function.surjInv ConnectedComponents.surjective_coe c)
@@ -233,9 +233,9 @@ lemma nonempty_setOfPred_charpolyCoeff_torusU1_one_eq_zero :
 
 variable (c : ConnectedComponents G.toSubgroup) {t : ℂ}
 
-/-- **On each connected component of a Sato–Tate group, the trace is either constant or takes
-each value with probability zero** (LMFDB `st_group.trace_zero_density`, corrected: a constant
-trace need not be zero). -/
+/-- **On each connected component of a Sato–Tate group, the trace is either constant or takes each
+value with probability zero** (LMFDB `st_group.trace_zero_density`, corrected: a constant trace need
+not be zero). -/
 lemma trace_const_or_forall_measure_eq_zero : (∃ t, ∀ g, ConnectedComponents.mk g = c →
     G.trace g = t) ∨ ∀ t, haarProb G.toSubgroup
       ({g | G.trace g = t} ∩ ConnectedComponents.mk ⁻¹' {c}) = 0 := by
@@ -244,16 +244,16 @@ lemma trace_const_or_forall_measure_eq_zero : (∃ t, ∀ g, ConnectedComponents
   · exact Or.inr fun t ↦
       (G.isEntryPolynomial_trace.forall_eq_or_measure_eq_zero t c).resolve_left fun h' ↦ h ⟨t, h'⟩
 
-/-- **The trace zero density of a Sato–Tate group is the proportion of its connected components
-on which the trace is identically zero** (LMFDB `st_group.trace_zero_density`). -/
+/-- **The trace zero density of a Sato–Tate group is the proportion of its connected components on
+which the trace is identically zero** (LMFDB `st_group.trace_zero_density`). -/
 lemma traceZeroDensity_eq_card_div_card : G.traceZeroDensity = Nat.card
     {c : ConnectedComponents G.toSubgroup // ∀ g, ConnectedComponents.mk g = c → G.trace g = 0} /
       Nat.card (ConnectedComponents G.toSubgroup) :=
   G.isEntryPolynomial_trace.measureReal_setOfPred_eq 0
 
-/-- **A trace constant on a connected component is zero when `-1` lies in the identity
-component** (LMFDB `st_group.trace_zero_density`): translating by `-1` keeps the component and
-changes the sign of the trace. -/
+/-- **A trace constant on a connected component is zero when `-1` lies in the identity component**
+(LMFDB `st_group.trace_zero_density`): translating by `-1` keeps the component and changes the sign
+of the trace. -/
 lemma eq_zero_of_trace_eq_of_neg_one_mem {ε : G.toSubgroup}
     (hε : ε ∈ connectedComponentOfOne G.toSubgroup) (hε' : G.matrix ε = -1)
     (ht : ∀ g, ConnectedComponents.mk g = c → G.trace g = t) : t = 0 := by
@@ -274,10 +274,10 @@ lemma eq_zero_of_trace_eq_of_neg_one_mem {ε : G.toSubgroup}
 
 variable {h : Circle →ₜ* G.toSubgroup} {hodge : ℕ → ℕ → ℕ}
 
-/-- **In odd weight, a trace constant on a connected component of a Sato–Tate group is zero**
-(LMFDB `st_group.trace_zero_density`), when `G⁰` contains a Hodge circle whose Hodge numbers
-`h^{p,q}` vanish off `p + q = w`, as for the Sato–Tate group of a motive of odd weight `w`: the
-Hodge circle passes through `-1`. -/
+/-- **In odd weight, a trace constant on a connected component of a Sato–Tate group is zero** (LMFDB
+`st_group.trace_zero_density`), when `G⁰` contains a Hodge circle whose Hodge numbers `h^{p,q}`
+vanish off `p + q = w`, as for the Sato–Tate group of a motive of odd weight `w`: the Hodge circle
+passes through `-1`. -/
 lemma eq_zero_of_trace_eq_of_hasHodgeEigenvalues (hw : Odd G.weight)
     (h₀ : ∀ u, h u ∈ connectedComponentOfOne G.toSubgroup) (hh : G.HasHodgeEigenvalues h hodge)
     (hpq : ∀ p q, hodge p q ≠ 0 → p + q = G.weight)
@@ -299,8 +299,8 @@ lemma torusU1HodgeCircle_mem (u : Circle) :
   exact Subgroup.mem_top _
 
 /-- **The Hodge circle of `U(1)` has the Hodge numbers `h^{1,0} = h^{0,1} = 1` of an elliptic
-curve**, which vanish off `p + q = 1`: `diag(u, ū)` has the eigenvalues `u^{1-0}` and `u^{0-1}`.
-So `U(1)` satisfies the hypotheses of `SatoTateGroup.eq_zero_of_trace_eq_of_hasHodgeEigenvalues`. -/
+curve**, which vanish off `p + q = 1`: `diag(u, ū)` has the eigenvalues `u^{1-0}` and `u^{0-1}`. So
+`U(1)` satisfies the hypotheses of `SatoTateGroup.eq_zero_of_trace_eq_of_hasHodgeEigenvalues`. -/
 lemma hasHodgeEigenvalues_torusU1HodgeCircle :
     torusU1.HasHodgeEigenvalues torusU1HodgeCircle fun p q ↦ if p + q = 1 then 1 else 0 := by
   refine ⟨rfl, fun u ↦ ?_⟩

@@ -280,8 +280,8 @@ lemma scalarSubgroup_subgroupOf_specialOrthogonalGroup_parabolicForm_eq_bot :
 
 variable [PerfectRing F 2] in
 /-- **`PΩ(2m + 1, q)` is simple for even `q`** (LMFDB `group.lie_type`), for `m ≥ 1` and `(m, q)`
-other than `(1, 2)` and `(2, 2)`, and more generally over every perfect field of characteristic
-`2`. -/
+other than `(1, 2)` and `(2, 2)`, and more generally over every perfect field of characteristic `2`.
+-/
 lemma isSimpleGroup_projectiveSpecialOrthogonalGroup_parabolicForm (hm : m ≠ 0)
     (hmq : 3 ≤ m ∨ Nat.card F ≠ 2) :
     IsSimpleGroup (projectiveSpecialOrthogonalGroup (parabolicForm F m)) :=

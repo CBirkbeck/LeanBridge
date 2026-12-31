@@ -34,9 +34,9 @@ namespace TauCeti.IntegralLattice
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] (L : IntegralLattice V) (hL : L.IsEven)
 
-/-- The **torsion quadratic form** (LMFDB `lattice.discriminant_group`)
-`Q_L : L^∨ / L → ℚ / 2ℤ`, `u + L ↦ B(u, u) + 2ℤ`, of an even integral lattice `L`: twice Tau Ceti's
-half-norm form `TauCeti.IntegralLattice.discriminantQuadraticMap` with values in `ℚ / ℤ`. -/
+/-- The **torsion quadratic form** (LMFDB `lattice.discriminant_group`) `Q_L : L^∨ / L → ℚ / 2ℤ`,
+`u + L ↦ B(u, u) + 2ℤ`, of an even integral lattice `L`: twice Tau Ceti's half-norm form
+`TauCeti.IntegralLattice.discriminantQuadraticMap` with values in `ℚ / ℤ`. -/
 noncomputable def torsionQuadraticForm : QuadraticMap ℤ L.DiscriminantGroup (AddCircle (2 : ℚ)) :=
   (AddCircle.equivAddCircle 1 2 one_ne_zero two_ne_zero).toIntLinearEquiv.toLinearMap
     |>.compQuadraticMap (L.discriminantQuadraticMap hL)

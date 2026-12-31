@@ -21,8 +21,8 @@ of `G` gives an embedding of `G` in the symmetric group `S_m`.
 ## Main results
 
 * `TauCeti.PermutationTriple.IsRegular.eq_eighty_four_mul_genus_sub_one`: a regular permutation
-  triple of degree `n ≠ 1` whose components have orders dividing `2`, `3` and `7` has genus `g`
-  with `n = 84 (g - 1)`.
+  triple of degree `n ≠ 1` whose components have orders dividing `2`, `3` and `7` has genus `g` with
+  `n = 84 (g - 1)`.
 * `LeanBridge.TriangleGroup.eq_eighty_four_mul_genus_cosetTriple_sub_one`: the coset triple of a
   normal subgroup `N ≠ Δ(2, 3, 7)` of finite index `n` has genus `g` with `n = 84 (g - 1)`.
 * `LeanBridge.TriangleGroup.surjective_of_isSimpleGroup`: a criterion for a nontrivial homomorphism
@@ -43,8 +43,8 @@ variable {n : ℕ} {t : PermutationTriple n} {N : Subgroup (TriangleGroup 2 3 7)
 
 namespace TauCeti.PermutationTriple
 
-/-- In a regular permutation triple, an element `σ ≠ 1` of the monodromy group with `σ ^ p = 1`,
-for a prime `p`, moves every sheet, so its cycles all have length `p`. -/
+/-- In a regular permutation triple, an element `σ ≠ 1` of the monodromy group with `σ ^ p = 1`, for
+a prime `p`, moves every sheet, so its cycles all have length `p`. -/
 lemma IsRegular.prime_mul_orbitCount {p : ℕ} [Fact p.Prime] (ht : t.IsRegular) {σ : Perm (Fin n)}
     (hσ : σ ∈ t.monodromyGroup) (hp : σ ^ p = 1) (hne : σ ≠ 1) : p * orbitCount σ = n := by
   have hfix : #{i | σ i = i} = 0 := card_eq_zero.mpr <| filter_eq_empty_iff.mpr fun i _ ↦
@@ -59,8 +59,8 @@ lemma IsRegular.eq_one_of_σ0_eq_one_of_σ1_eq_one (ht : t.IsRegular) (h0 : t.σ
   simp
 
 /-- The component `σ0` of a regular permutation triple of degree `n ≠ 1` whose components have
-orders dividing `2`, `3` and `7` is nontrivial: otherwise `σ1 = σ∞⁻¹` would have order dividing
-both `3` and `7`. -/
+orders dividing `2`, `3` and `7` is nontrivial: otherwise `σ1 = σ∞⁻¹` would have order dividing both
+`3` and `7`. -/
 lemma IsRegular.σ0_ne_one_of_hasDividingOrders (ht : t.IsRegular) (h : t.HasDividingOrders 2 3 7)
     (hn : n ≠ 1) : t.σ0 ≠ 1 := fun h0 ↦ by
   rcases h with ⟨-, h1, h2⟩
@@ -68,8 +68,8 @@ lemma IsRegular.σ0_ne_one_of_hasDividingOrders (ht : t.IsRegular) (h : t.HasDiv
   exact hn <| ht.eq_one_of_σ0_eq_one_of_σ1_eq_one h0 <| by simpa using pow_gcd_eq_one.mpr ⟨h1, h2⟩
 
 /-- The component `σ1` of a regular permutation triple of degree `n ≠ 1` whose components have
-orders dividing `2`, `3` and `7` is nontrivial: otherwise `σ0 = σ∞⁻¹` would have order dividing
-both `2` and `7`. -/
+orders dividing `2`, `3` and `7` is nontrivial: otherwise `σ0 = σ∞⁻¹` would have order dividing both
+`2` and `7`. -/
 lemma IsRegular.σ1_ne_one_of_hasDividingOrders (ht : t.IsRegular) (h : t.HasDividingOrders 2 3 7)
     (hn : n ≠ 1) : t.σ1 ≠ 1 := fun h1 ↦ by
   rcases h with ⟨h0, -, h2⟩
@@ -77,8 +77,8 @@ lemma IsRegular.σ1_ne_one_of_hasDividingOrders (ht : t.IsRegular) (h : t.HasDiv
   exact hn <| ht.eq_one_of_σ0_eq_one_of_σ1_eq_one (by simpa using pow_gcd_eq_one.mpr ⟨h0, h2⟩) h1
 
 /-- The component `σ∞` of a regular permutation triple of degree `n ≠ 1` whose components have
-orders dividing `2`, `3` and `7` is nontrivial: otherwise `σ1 = σ0⁻¹` would have order dividing
-both `2` and `3`. -/
+orders dividing `2`, `3` and `7` is nontrivial: otherwise `σ1 = σ0⁻¹` would have order dividing both
+`2` and `3`. -/
 lemma IsRegular.σinf_ne_one_of_hasDividingOrders (ht : t.IsRegular) (h : t.HasDividingOrders 2 3 7)
     (hn : n ≠ 1) : t.σinf ≠ 1 := fun h2 ↦ by
   rcases h with ⟨h0, h1, -⟩
