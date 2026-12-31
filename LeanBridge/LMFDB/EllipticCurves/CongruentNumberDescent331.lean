@@ -20,12 +20,12 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_331 : IsTrivialCongruentDescent 331 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-331 : ℤ) 331, b₁ ∣ 331 → ∀ b₂ ∈ Finset.Icc (-331 : ℤ) 331,
-      b₂ ∣ 331 → 0 < b₁ * b₂ → CongruentDescentAtTwo 331 b₁ b₂ → CongruentDescentAt 331 331 b₁ b₂ →
-      b₁ = 1 ∧ b₂ = 1 := by
+  have key : ∀ b₁ ∈ Int.divisors 331, ∀ b₂ ∈ Int.divisors 331, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 331 b₁ b₂ → CongruentDescentAt 331 331 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 (hp 331 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    (hp 331 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 /-- **`E_331(ℚ)` has rank `0`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`): the
 2-descent leaves only the trivial class. -/

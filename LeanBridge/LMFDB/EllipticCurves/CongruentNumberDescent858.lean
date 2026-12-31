@@ -20,12 +20,13 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_858 : IsTrivialCongruentDescent 858 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-858 : ℤ) 858, b₁ ∣ 858 → ∀ b₂ ∈ Finset.Icc (-858 : ℤ) 858,
-      b₂ ∣ 858 → 0 < b₁ * b₂ → CongruentDescentAtTwo 858 b₁ b₂ → CongruentDescentAt 858 3 b₁ b₂ ∧
+  have key : ∀ b₁ ∈ Int.divisors 858, ∀ b₂ ∈ Int.divisors 858, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 858 b₁ b₂ → CongruentDescentAt 858 3 b₁ b₂ ∧
       CongruentDescentAt 858 11 b₁ b₂ ∧ CongruentDescentAt 858 13 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 ⟨hp 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    ⟨hp 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num),
     hp 11 (by norm_num) (by norm_num) (by norm_num) (by norm_num),
     hp 13 (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
 

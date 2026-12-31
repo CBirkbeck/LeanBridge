@@ -28,11 +28,11 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_1 : IsTrivialCongruentDescent 1 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 _
-  have key : ∀ b₁ ∈ Finset.Icc (-1 : ℤ) 1, b₁ ∣ 1 → ∀ b₂ ∈ Finset.Icc (-1 : ℤ) 1, b₂ ∣ 1 →
-      0 < b₁ * b₂ → CongruentDescentAtTwo 1 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
+  have key : ∀ b₁ ∈ Int.divisors 1, ∀ b₂ ∈ Int.divisors 1, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 1 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
 
 /-- **`E_1(ℚ)` has rank `0`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`): the
 2-descent leaves only the trivial class. -/

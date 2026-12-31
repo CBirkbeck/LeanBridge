@@ -20,12 +20,13 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_417 : IsTrivialCongruentDescent 417 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-417 : ℤ) 417, b₁ ∣ 417 → ∀ b₂ ∈ Finset.Icc (-417 : ℤ) 417,
-      b₂ ∣ 417 → 0 < b₁ * b₂ → CongruentDescentAtTwo 417 b₁ b₂ → CongruentDescentAt 417 3 b₁ b₂ →
+  have key : ∀ b₁ ∈ Int.divisors 417, ∀ b₂ ∈ Int.divisors 417, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 417 b₁ b₂ → CongruentDescentAt 417 3 b₁ b₂ →
       CongruentDescentAt 417 139 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 (hp 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    (hp 3 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
     (hp 139 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 /-- **`E_417(ℚ)` has rank `0`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`): the

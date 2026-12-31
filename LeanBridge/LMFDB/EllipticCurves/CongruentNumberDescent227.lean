@@ -20,12 +20,12 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_227 : IsTrivialCongruentDescent 227 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-227 : ℤ) 227, b₁ ∣ 227 → ∀ b₂ ∈ Finset.Icc (-227 : ℤ) 227,
-      b₂ ∣ 227 → 0 < b₁ * b₂ → CongruentDescentAtTwo 227 b₁ b₂ → CongruentDescentAt 227 227 b₁ b₂ →
-      b₁ = 1 ∧ b₂ = 1 := by
+  have key : ∀ b₁ ∈ Int.divisors 227, ∀ b₂ ∈ Int.divisors 227, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 227 b₁ b₂ → CongruentDescentAt 227 227 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 (hp 227 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    (hp 227 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 /-- **`E_227(ℚ)` has rank `0`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`): the
 2-descent leaves only the trivial class. -/

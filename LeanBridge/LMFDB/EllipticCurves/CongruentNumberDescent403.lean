@@ -20,12 +20,13 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_403 : IsTrivialCongruentDescent 403 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-403 : ℤ) 403, b₁ ∣ 403 → ∀ b₂ ∈ Finset.Icc (-403 : ℤ) 403,
-      b₂ ∣ 403 → 0 < b₁ * b₂ → CongruentDescentAtTwo 403 b₁ b₂ → CongruentDescentAt 403 13 b₁ b₂ →
+  have key : ∀ b₁ ∈ Int.divisors 403, ∀ b₂ ∈ Int.divisors 403, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 403 b₁ b₂ → CongruentDescentAt 403 13 b₁ b₂ →
       CongruentDescentAt 403 31 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 (hp 13 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    (hp 13 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
     (hp 31 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 /-- **`E_403(ℚ)` has rank `0`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`): the

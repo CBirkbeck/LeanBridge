@@ -20,12 +20,13 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_899 : IsTrivialCongruentDescent 899 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-899 : ℤ) 899, b₁ ∣ 899 → ∀ b₂ ∈ Finset.Icc (-899 : ℤ) 899,
-      b₂ ∣ 899 → 0 < b₁ * b₂ → CongruentDescentAtTwo 899 b₁ b₂ → CongruentDescentAt 899 29 b₁ b₂ →
+  have key : ∀ b₁ ∈ Int.divisors 899, ∀ b₂ ∈ Int.divisors 899, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 899 b₁ b₂ → CongruentDescentAt 899 29 b₁ b₂ →
       CongruentDescentAt 899 31 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 (hp 29 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    (hp 29 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
     (hp 31 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 /-- **`E_899(ℚ)` has rank `0`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`): the

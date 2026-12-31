@@ -20,12 +20,13 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_515 : IsTrivialCongruentDescent 515 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-515 : ℤ) 515, b₁ ∣ 515 → ∀ b₂ ∈ Finset.Icc (-515 : ℤ) 515,
-      b₂ ∣ 515 → 0 < b₁ * b₂ → CongruentDescentAtTwo 515 b₁ b₂ → CongruentDescentAt 515 5 b₁ b₂ →
+  have key : ∀ b₁ ∈ Int.divisors 515, ∀ b₂ ∈ Int.divisors 515, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 515 b₁ b₂ → CongruentDescentAt 515 5 b₁ b₂ →
       CongruentDescentAt 515 103 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 (hp 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    (hp 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
     (hp 103 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 /-- **`E_515(ℚ)` has rank `0`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`): the

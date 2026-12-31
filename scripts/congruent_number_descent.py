@@ -161,7 +161,7 @@ def curve_file(m):
     for d in docs:
         out.append(pack("", d.split(" "), 2) if d.startswith("* ") else pack("", d.split(" "), 0))
     out += ["-/", "", "namespace WeierstrassCurve", ""]
-    icc = "Finset.Icc (-%d : ℤ) %d," % (m, m)
+    divs = "Int.divisors %d," % m
     conds = ["CongruentDescentAt %d %d b₁ b₂" % (m, p) for p in ps]
     hps = ["(hp %d (by norm_num) (by norm_num) (by norm_num) (by norm_num))" % p for p in ps]
     if len(ps) < 3:
@@ -172,10 +172,10 @@ def curve_file(m):
         conds = [c + " ∧" for c in conds[:-1]] + [conds[-1] + " →"]
         hps = [h[1:-1] for h in hps]
         hps = ["⟨" + hps[0] + ","] + [h + "," for h in hps[1:-1]] + [hps[-1] + "⟩"]
-    stmt = (["∀ b₁ ∈ " + icc, "b₁ ∣ %d →" % m, "∀ b₂ ∈ " + icc, "b₂ ∣ %d →" % m, "0 < b₁ * b₂ →",
+    stmt = (["∀ b₁ ∈ " + divs, "∀ b₂ ∈ " + divs, "0 < b₁ * b₂ →",
              "CongruentDescentAtTwo %d b₁ b₂ →" % m] + conds + ["b₁ = 1 ∧ b₂ = 1 := by"])
-    args = (["key", "b₁", "(Int.mem_Icc_of_dvd (by norm_num) hb₁)", "hb₁", "b₂",
-             "(Int.mem_Icc_of_dvd (by norm_num) hb₂)", "hb₂", "hr", "h2"] + hps)
+    args = (["key", "b₁", "(Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩)", "b₂",
+             "(Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩)", "hr", "h2"] + hps)
     out += ["lemma isTrivialCongruentDescent_%d : IsTrivialCongruentDescent %d := by" % (m, m),
             "  intro b₁ b₂ hb₁ hb₂ hr h2 %s" % ("hp" if ps else "_"),
             pack("  have key :", stmt, 6),

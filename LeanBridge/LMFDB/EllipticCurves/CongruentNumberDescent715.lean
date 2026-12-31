@@ -20,12 +20,13 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_715 : IsTrivialCongruentDescent 715 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-715 : ℤ) 715, b₁ ∣ 715 → ∀ b₂ ∈ Finset.Icc (-715 : ℤ) 715,
-      b₂ ∣ 715 → 0 < b₁ * b₂ → CongruentDescentAtTwo 715 b₁ b₂ → CongruentDescentAt 715 5 b₁ b₂ ∧
+  have key : ∀ b₁ ∈ Int.divisors 715, ∀ b₂ ∈ Int.divisors 715, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 715 b₁ b₂ → CongruentDescentAt 715 5 b₁ b₂ ∧
       CongruentDescentAt 715 11 b₁ b₂ ∧ CongruentDescentAt 715 13 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 ⟨hp 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num),
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    ⟨hp 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num),
     hp 11 (by norm_num) (by norm_num) (by norm_num) (by norm_num),
     hp 13 (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
 

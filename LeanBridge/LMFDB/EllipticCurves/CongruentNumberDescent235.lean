@@ -20,12 +20,13 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_235 : IsTrivialCongruentDescent 235 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-235 : ℤ) 235, b₁ ∣ 235 → ∀ b₂ ∈ Finset.Icc (-235 : ℤ) 235,
-      b₂ ∣ 235 → 0 < b₁ * b₂ → CongruentDescentAtTwo 235 b₁ b₂ → CongruentDescentAt 235 5 b₁ b₂ →
+  have key : ∀ b₁ ∈ Int.divisors 235, ∀ b₂ ∈ Int.divisors 235, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 235 b₁ b₂ → CongruentDescentAt 235 5 b₁ b₂ →
       CongruentDescentAt 235 47 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 (hp 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    (hp 5 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
     (hp 47 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 /-- **`E_235(ℚ)` has rank `0`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`): the

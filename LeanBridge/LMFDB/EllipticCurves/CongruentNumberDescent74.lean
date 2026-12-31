@@ -20,12 +20,12 @@ namespace WeierstrassCurve
 
 lemma isTrivialCongruentDescent_74 : IsTrivialCongruentDescent 74 := by
   intro b₁ b₂ hb₁ hb₂ hr h2 hp
-  have key : ∀ b₁ ∈ Finset.Icc (-74 : ℤ) 74, b₁ ∣ 74 → ∀ b₂ ∈ Finset.Icc (-74 : ℤ) 74, b₂ ∣ 74 →
-      0 < b₁ * b₂ → CongruentDescentAtTwo 74 b₁ b₂ → CongruentDescentAt 74 37 b₁ b₂ →
-      b₁ = 1 ∧ b₂ = 1 := by
+  have key : ∀ b₁ ∈ Int.divisors 74, ∀ b₂ ∈ Int.divisors 74, 0 < b₁ * b₂ →
+      CongruentDescentAtTwo 74 b₁ b₂ → CongruentDescentAt 74 37 b₁ b₂ → b₁ = 1 ∧ b₂ = 1 := by
     decide +kernel
-  exact key b₁ (Int.mem_Icc_of_dvd (by norm_num) hb₁) hb₁ b₂ (Int.mem_Icc_of_dvd (by norm_num) hb₂)
-    hb₂ hr h2 (hp 37 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
+  exact key b₁ (Int.mem_divisors.mpr ⟨hb₁, by norm_num⟩) b₂
+    (Int.mem_divisors.mpr ⟨hb₂, by norm_num⟩) hr h2
+    (hp 37 (by norm_num) (by norm_num) (by norm_num) (by norm_num))
 
 /-- **`E_74(ℚ)` has rank `0`** (LMFDB `ec.congruent_number`, `ec.congruent_number_curve`): the
 2-descent leaves only the trivial class. -/
