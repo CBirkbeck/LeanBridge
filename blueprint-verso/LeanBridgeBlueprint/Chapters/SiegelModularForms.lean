@@ -577,7 +577,7 @@ $$`\chi_5= \prod_{i=1}^{10} \vartheta_{i}\, .`
 
 Also see F. Cle;ry, G. van der Geer, S. Grushevsky, \[[arXiv:1306.6018](https://arxiv.org/abs/1306.6018)\] and J. Bergstrom, C. Faber, G. van der Geer \[[MR:2439544](https://www.ams.org/mathscinet-getitem?mr=2439544), [10.1093/imrn/rnn100](https://doi.org/10.1093/imrn/rnn100)\].
 
-*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SymplecticGroup.quotientGammaTwoEquivPerm`, `SiegelUpperHalfSpace.levelTwoMultiplicity`, `SiegelUpperHalfSpace.IgusaLevelTwo.IgusaLevelTwoStructure`, `SiegelUpperHalfSpace.levelTwoEisenstein`, `SiegelUpperHalfSpace.modularFormsKJ_principal_eq_sup`, `SiegelUpperHalfSpace.finiteDimensional_modularFormsKJ_principal`.
+*Partially formalised*: the Work tracker says what is missing. Declarations (LeanBridge): `SymplecticGroup.quotientGammaTwoEquivPerm`, `SiegelUpperHalfSpace.levelTwoMultiplicity`, `SiegelUpperHalfSpace.IgusaLevelTwo.IgusaLevelTwoStructure`, `SiegelUpperHalfSpace.IgusaLevelTwo.igusaLevelTwoStructure`, `SiegelUpperHalfSpace.Ibukiyama.chi5_ne_zero`, `SiegelUpperHalfSpace.levelTwoEisenstein`, `SiegelUpperHalfSpace.modularFormsKJ_principal_eq_sup`, `SiegelUpperHalfSpace.finiteDimensional_modularFormsKJ_principal`.
 :::
 
 :::definition "mf.siegel.family.kp"

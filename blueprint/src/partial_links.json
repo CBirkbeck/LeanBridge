@@ -2115,6 +2115,8 @@
     "SymplecticGroup.quotientGammaTwoEquivPerm": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoOddCharacteristics",
     "SiegelUpperHalfSpace.levelTwoMultiplicity": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoIsotypic",
     "SiegelUpperHalfSpace.IgusaLevelTwo.IgusaLevelTwoStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwo",
+    "SiegelUpperHalfSpace.IgusaLevelTwo.igusaLevelTwoStructure": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoQuartic",
+    "SiegelUpperHalfSpace.Ibukiyama.chi5_ne_zero": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.IgusaLevelTwoSteps",
     "SiegelUpperHalfSpace.levelTwoEisenstein": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoEisenstein",
     "SiegelUpperHalfSpace.modularFormsKJ_principal_eq_sup": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoEisenstein",
     "SiegelUpperHalfSpace.finiteDimensional_modularFormsKJ_principal": "LeanBridge.ForMathlib.NumberTheory.AutomorphicForms.Siegel.LevelTwoEisenstein"
